@@ -1,0 +1,97 @@
+{
+  "root": "/tmp/sextant79/base",
+  "node": "v24.23.0",
+  "timerMapping": {
+    "deadlineMs": 250,
+    "quietMs": 25
+  },
+  "results": [
+    {
+      "name": "never-responds",
+      "patched": false,
+      "ok": false,
+      "error": "never-responds: requests did not settle: http://example.test/_next/static/chunks/a.js",
+      "elapsedMs": 251,
+      "httpErrors": []
+    },
+    {
+      "name": "response-before-wait",
+      "patched": false,
+      "ok": true,
+      "elapsedMs": 25,
+      "httpErrors": []
+    },
+    {
+      "name": "response-after-wait-no-finish",
+      "patched": false,
+      "ok": false,
+      "error": "response-after-wait-no-finish: requests did not settle: ",
+      "elapsedMs": 251,
+      "httpErrors": []
+    },
+    {
+      "name": "response-and-finished",
+      "patched": false,
+      "ok": true,
+      "elapsedMs": 66,
+      "httpErrors": []
+    },
+    {
+      "name": "response-and-unrelated-event",
+      "patched": false,
+      "ok": true,
+      "elapsedMs": 67,
+      "httpErrors": []
+    },
+    {
+      "name": "same-url-second-request",
+      "patched": false,
+      "ok": true,
+      "elapsedMs": 26,
+      "httpErrors": []
+    },
+    {
+      "name": "never-responds",
+      "patched": true,
+      "ok": false,
+      "error": "never-responds: requests did not settle: http://example.test/_next/static/chunks/a.js",
+      "elapsedMs": 251,
+      "httpErrors": []
+    },
+    {
+      "name": "response-before-wait",
+      "patched": true,
+      "ok": true,
+      "elapsedMs": 25,
+      "httpErrors": []
+    },
+    {
+      "name": "response-after-wait-no-finish",
+      "patched": true,
+      "ok": true,
+      "elapsedMs": 66,
+      "httpErrors": []
+    },
+    {
+      "name": "response-and-finished",
+      "patched": true,
+      "ok": true,
+      "elapsedMs": 66,
+      "httpErrors": []
+    },
+    {
+      "name": "response-and-unrelated-event",
+      "patched": true,
+      "ok": true,
+      "elapsedMs": 66,
+      "httpErrors": []
+    },
+    {
+      "name": "same-url-second-request",
+      "patched": true,
+      "ok": true,
+      "elapsedMs": 25,
+      "httpErrors": []
+    }
+  ]
+}

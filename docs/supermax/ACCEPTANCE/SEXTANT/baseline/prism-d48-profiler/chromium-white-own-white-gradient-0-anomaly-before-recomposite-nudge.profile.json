@@ -1,0 +1,25 @@
+{
+  "file": "/tmp/sextant80/prism/docs/61-AUDIT-EVIDENCE/arena-43849a52/retention-witness/chromium-white-own-white-gradient-0-anomaly-before-recomposite-nudge.png",
+  "dimensions": [
+    390,
+    900
+  ],
+  "sampleRect": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 900
+  },
+  "sampled": 351000,
+  "defective": 0,
+  "share": 0,
+  "alphaValues": [],
+  "firstPixels": [],
+  "defectBounds": null,
+  "hottestRows": [],
+  "hottestCols": [],
+  "verdicts": {
+    "strictOpaqueGate": "pass",
+    "ladderLeakVote": "withheld for a defective sample (measure-first): a clean-but-leaking box alone can trigger the ladder"
+  }
+}

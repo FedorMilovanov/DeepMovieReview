@@ -1,0 +1,24 @@
+# SEXTANT · reader audit quiet-state event controls
+
+## Exact scope and provenance
+
+Independent execution of the actual extracted `observe()` from #160 `34daf42a174e0e5bccaf9e90be41262a026207b6` and NEXUS #172 `5d1b47387a416a312a0a81207c14a455bfdcae5f` (run `47950970341` was on `084fe734533bcd6147359ea229b5f2796fa36fb7`, not #160). SHA256 of extracted `observe()` is `ce142774e900910dc74b96a3b81d831ed99456071e105c0c7575424ac04c291a` in #160 and 084; no changes to either involved source file from 084 to 5d1. The URL-keyed delivered-static helper is unchanged. Thus the issues below are **pre-existing at #160**, not attributed to NEXUS 5d1.
+
+Node 24.23.0/Linux, Chromium via Playwright and local HTTP; each case fresh page. Only timer constants were scaled inside isolated VM (10,000→350ms deadline, 500→40ms quiet). The exact source's callbacks ran with real Playwright request objects; for the missing-event case a wrapper intentionally suppresses that request's `requestfinished` from the audit callbacks, while a separate trace records the event Chromium actually emitted. The `response-update` and `identity` variants are **scratch diagnostic mutations**, not integrated fixes. One trial per case per tree, not field rates or actual CI reproduction. [Source, scripts, traces, JSON and CI metadata](../baseline/reader-quiet-080/), [real network harness](../harness/probes/reader-quiet-real-network.mjs), [event-double controls](../harness/probes/reader-quiet-event-controls.mjs).
+
+## Results, same outcome for both trees
+
+| Case | original `observe()` | diagnostic mutation / control |
+|---|---|---|
+| one script, response and finish | pass ~104ms | genuine browser event flow |
+| response *after* quiet wait starts; finish deliberately suppressed | **failure ~351ms with empty `requests did not settle:` list** | adding `response`→`update` listener passes ~103–104ms |
+| one script never responds | fails ~351ms, names URL, one held HTTP response | response-listener variant also fails; no lost negative |
+| two actual requests same URL, first delivered+finished, second held without response | **passes ~41ms while second is pending**, two server requests, only one response in trace | changing scratch membership to response's request identity fails ~351ms naming URL |
+
+Why: response callback records `response.url()` but quiet re-evaluation is driven by request/requestfinished/requestfailed, not response. A new response can change `stillLoading()` to empty without scheduling the quiet timer; if no subsequent relevant event arrives, timeout formats the then-empty list. Conversely `responded` is a set of URLs, so the response to an earlier request also exempts a later same-URL script/stylesheet. Fresh event-double probes additionally show response before wait passes and an unrelated subsequent finish triggers a re-evaluation. Neither mutation is a complete proposed patch: response timing, HTTP errors, duplicate requests, cleanup, request failure, concurrent/event ordering and audit behavior need owner tests; response headers are not proof of body completion. Do not broaden exemptions or weaken the gate based on this isolated diagnostic.
+
+## Existing CI receipt — not the synthetic failure above
+
+#172 run `47950970341` on `084fe734...`, app-shell job `147088646739` **FAILURE**. Its bounded check annotation reports `full article and SIRIUS round trip on desktop (11496 ms): reader-dive-desktop: requests did not settle: .../_next/static/chunks/148e-jffm0eym.js`. The deadline starts only when `waitForQuiet()` is called, so whole-check 11,496ms includes earlier journey work; it is not by itself a 3.9× slowdown measurement. In contrast to our intentionally suppressed event control, the CI message contains a URL. The source's `stillLoading()` excludes an already responded URL only when the request is script/stylesheet; the annotation alone does **not** establish actual resource type, response history, causation or duplicate requests. The browser-audit artifact `16121971080` is 200,883,060 bytes; metadata only, contents not examined. Do not assert the synthetic defects caused this CI failure. Same run macOS Actual AT job `147088646752` was **CANCELLED with zero steps**, not a completed AT failure. Native job `147088647035` is a separate receipt; no device/AT conclusion from this note.
+
+Reproduce using exact archives and dependencies: `REPO_ROOT=/path/to/archive PLAYWRIGHT_ROOT=/path/to/playwright-core SPARTICUZ_ROOT=/path/to/@sparticuz/chromium OUTPUT_FILE=/tmp/real.json node harness/probes/reader-quiet-real-network.mjs` from this acceptance directory (Chromium runtime libraries may require `LD_LIBRARY_PATH`). Event-only script takes `REPO_ROOT` and `OUTPUT_FILE`. Results do not constitute Reader user-input/focus/history/font/no-JS acceptance, native Safari, WebKit, AT, or end-to-end CI verification; no product code edited, no thresholds relaxed, no merge/deploy.

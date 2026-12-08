@@ -1,0 +1,25 @@
+{
+  "file": "/tmp/sextant80/profile-controls/fixture.png",
+  "dimensions": [
+    8,
+    6
+  ],
+  "sampleRect": {
+    "x": null,
+    "y": 1,
+    "width": 2,
+    "height": 1
+  },
+  "sampled": 0,
+  "defective": 0,
+  "share": 0,
+  "alphaValues": [],
+  "firstPixels": [],
+  "defectBounds": null,
+  "hottestRows": [],
+  "hottestCols": [],
+  "verdicts": {
+    "strictOpaqueGate": "pass",
+    "ladderLeakVote": "withheld for a defective sample (measure-first): a clean-but-leaking box alone can trigger the ladder"
+  }
+}

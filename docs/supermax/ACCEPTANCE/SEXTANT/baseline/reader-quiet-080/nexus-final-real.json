@@ -1,0 +1,175 @@
+{
+  "root": "/tmp/sextant80/nexus",
+  "node": "v24.23.0",
+  "browser": "158.0.8127.0",
+  "timerMapping": {
+    "deadlineMs": 350,
+    "quietMs": 40
+  },
+  "output": [
+    {
+      "name": "normal-finish",
+      "variant": "original",
+      "ok": true,
+      "elapsedMs": 104,
+      "requests": 1,
+      "suppressed": 0,
+      "heldUnanswered": 0,
+      "trace": [
+        {
+          "event": "request",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        },
+        {
+          "event": "response",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        },
+        {
+          "event": "requestfinished",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        }
+      ],
+      "httpErrors": []
+    },
+    {
+      "name": "missing-finish",
+      "variant": "original",
+      "ok": false,
+      "error": "missing-finish: requests did not settle: ",
+      "elapsedMs": 351,
+      "requests": 1,
+      "suppressed": 2,
+      "heldUnanswered": 0,
+      "trace": [
+        {
+          "event": "request",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        },
+        {
+          "event": "response",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        },
+        {
+          "event": "requestfinished",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        }
+      ],
+      "httpErrors": []
+    },
+    {
+      "name": "missing-finish",
+      "variant": "response-update",
+      "ok": true,
+      "elapsedMs": 104,
+      "requests": 1,
+      "suppressed": 2,
+      "heldUnanswered": 0,
+      "trace": [
+        {
+          "event": "request",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        },
+        {
+          "event": "response",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        },
+        {
+          "event": "requestfinished",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        }
+      ],
+      "httpErrors": []
+    },
+    {
+      "name": "never-responds",
+      "variant": "original",
+      "ok": false,
+      "error": "never-responds: requests did not settle: http://127.0.0.1:45891/_next/static/chunks/a.js",
+      "elapsedMs": 351,
+      "requests": 1,
+      "suppressed": 0,
+      "heldUnanswered": 1,
+      "trace": [
+        {
+          "event": "request",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        }
+      ],
+      "httpErrors": []
+    },
+    {
+      "name": "never-responds",
+      "variant": "response-update",
+      "ok": false,
+      "error": "never-responds: requests did not settle: http://127.0.0.1:45891/_next/static/chunks/a.js",
+      "elapsedMs": 351,
+      "requests": 1,
+      "suppressed": 0,
+      "heldUnanswered": 1,
+      "trace": [
+        {
+          "event": "request",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        }
+      ],
+      "httpErrors": []
+    },
+    {
+      "name": "same-url-second",
+      "variant": "original",
+      "ok": true,
+      "elapsedMs": 41,
+      "requests": 2,
+      "suppressed": 0,
+      "heldUnanswered": 1,
+      "trace": [
+        {
+          "event": "request",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        },
+        {
+          "event": "response",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        },
+        {
+          "event": "requestfinished",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        },
+        {
+          "event": "request",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        }
+      ],
+      "httpErrors": []
+    },
+    {
+      "name": "same-url-second",
+      "variant": "identity",
+      "ok": false,
+      "error": "same-url-second: requests did not settle: http://127.0.0.1:45891/_next/static/chunks/a.js",
+      "elapsedMs": 351,
+      "requests": 2,
+      "suppressed": 0,
+      "heldUnanswered": 1,
+      "trace": [
+        {
+          "event": "request",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        },
+        {
+          "event": "response",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        },
+        {
+          "event": "requestfinished",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        },
+        {
+          "event": "request",
+          "url": "http://127.0.0.1:45891/_next/static/chunks/a.js"
+        }
+      ],
+      "httpErrors": []
+    }
+  ]
+}
