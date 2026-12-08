@@ -1,0 +1,99 @@
+{
+  "workflow": "/tmp/sextant-b725/tree/.github/workflows/ci.yml",
+  "bashFlags": "--noprofile --norc -e -o pipefail",
+  "externalCommands": "stubbed; no real browser",
+  "results": [
+    {
+      "name": "all-success",
+      "exit": 0,
+      "events": [
+        "reader:chromium",
+        "mobile:chromium",
+        "reading:chromium",
+        "pdf:chromium",
+        "reader:firefox",
+        "mobile:firefox",
+        "reading:firefox",
+        "reader:webkit",
+        "mobile:webkit",
+        "reading:webkit",
+        "browser:all"
+      ],
+      "reportedTeeError": false
+    },
+    {
+      "name": "reader-chromium-fails",
+      "exit": 1,
+      "events": [
+        "reader:chromium",
+        "mobile:chromium",
+        "reading:chromium",
+        "pdf:chromium",
+        "reader:firefox",
+        "mobile:firefox",
+        "reading:firefox",
+        "reader:webkit",
+        "mobile:webkit",
+        "reading:webkit",
+        "browser:all"
+      ],
+      "reportedTeeError": false
+    },
+    {
+      "name": "reader-and-mobile-chromium-fail",
+      "exit": 17,
+      "events": [
+        "reader:chromium",
+        "mobile:chromium"
+      ],
+      "reportedTeeError": false
+    },
+    {
+      "name": "reading-chromium-fails",
+      "exit": 17,
+      "events": [
+        "reader:chromium",
+        "mobile:chromium",
+        "reading:chromium"
+      ],
+      "reportedTeeError": false
+    },
+    {
+      "name": "pdf-fails",
+      "exit": 17,
+      "events": [
+        "reader:chromium",
+        "mobile:chromium",
+        "reading:chromium",
+        "pdf:chromium"
+      ],
+      "reportedTeeError": false
+    },
+    {
+      "name": "tee-only-fails",
+      "exit": 29,
+      "events": [
+        "reader:chromium"
+      ],
+      "reportedTeeError": true
+    },
+    {
+      "name": "reader-and-tee-both-fail",
+      "exit": 1,
+      "events": [
+        "reader:chromium",
+        "mobile:chromium",
+        "reading:chromium",
+        "pdf:chromium",
+        "reader:firefox",
+        "mobile:firefox",
+        "reading:firefox",
+        "reader:webkit",
+        "mobile:webkit",
+        "reading:webkit",
+        "browser:all"
+      ],
+      "reportedTeeError": false
+    }
+  ]
+}
