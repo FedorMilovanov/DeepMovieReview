@@ -1,0 +1,37 @@
+{
+  "candidate": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "source": "577108c2418ad8088df4cb356b8bd130f9d48e6c",
+  "standaloneAB": {
+    "baseline": "0/4",
+    "source": "3/4 (array report loses rows)",
+    "adapted": "4/4"
+  },
+  "cumulative": {
+    "paths": [
+      "scripts/lib/native-safari.mjs",
+      "scripts/lib/evidence-publisher.mjs",
+      "tests/evidence-transfer.test.mjs",
+      "tests/style-contract.test.mjs",
+      "package.json",
+      "scripts/report-interrupted-reader.mjs",
+      "tests/interrupted-reader-diagnostics.test.mjs",
+      "src/components/film-article/article-view.tsx",
+      "src/components/film-study/scene-study.tsx"
+    ],
+    "changedExistingPaths": 8,
+    "addedTestPaths": 1,
+    "freshApplyCheckAndByteEquality": "PASS",
+    "selectedTests": "162/162",
+    "lockedInstall": "PASS",
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "patchSha256": "7a9113c5287b7e8ea171356948b4722737817315df159cafd41a8b3830317ea3"
+  },
+  "limits": [
+    "No actual Checks write/network/native/browser/AT/independent acceptance",
+    "GIT_DIR personal repo supplied only to mocked git-recovery fixtures in cumulative candidate tests",
+    "Full npm test not rerun; missing ffmpeg remains recorded, no full PASS claim",
+    "Single-line package.json edits from standalone patches conflict if stacked; cumulative patch resolves runner union from exact base, use instead of stacking",
+    "Diagnostic files may be stale; emitted revision is reported, not authenticated against candidate HEAD"
+  ]
+}

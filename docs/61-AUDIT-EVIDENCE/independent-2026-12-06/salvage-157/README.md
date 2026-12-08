@@ -1,4 +1,4 @@
-# PROVENANCE — selective #157 salvage, current ledger (checkpoints 1–5)
+# PROVENANCE — selective #157 salvage, current ledger (checkpoints 1–6)
 
 ## Authority and boundaries
 
@@ -131,3 +131,10 @@ Replay order on a disposable exact candidate: captions/candidate-caption-only.pa
 ## Checkpoint 5 — domain-library review, no product transfer
 
 Reviewed all **15 differing src/lib paths** between exact candidate/source: [domain/README.md](domain/README.md), exact blob inventory in domain/paths.json. Real Node24 imports of exact helpers reproduce source loss of unsigned-review count and accessible-alt helper; candidate alt idempotence/non-generated behavior and both 25-combination spoiler predicates pass. Source nextSpoilerLevel passes five boundary cases but has no consumer; not landed as dead code. Preserve candidate audit/session/handover contracts and provenance; hero preference, OG image and indexing-policy conflict remain deliberate owner decisions, not rejected for filename overlap. Table distinguishes runtime witnesses from static semantic review. No new application changes. Full salvage/context review incomplete; HOLD remains.
+
+
+## Checkpoint 6 — adapted interrupted diagnostics and coherent selected package
+
+[diagnostics/README.md](diagnostics/README.md) records nine more tooling-path decisions. Implemented/exported source's useful diagnostic-path and errors-fallback delta, correcting its JSON-array projection loss. Real CLI A/B baseline 0/4, source 3/4, adapted 4/4; retained source failure specifically detects lost investigation rows. Personal related 30/30 + domain 284/284, fresh locked install/lint/typecheck PASS. No audit verdict changes.
+
+**diagnostics/candidate-selected-cumulative.patch** is now the coherent alternative to stacking individual salvage patches: exact candidate plus selected native diagnostic message, transport, captions+contract, security suite registration and reporter adaptation, nine paths total. Fresh apply/check and byte equality PASS; fresh locked candidate install, selected 162/162 tests, lint/typecheck PASS. Package runner union resolved explicitly. No pre-salvage waves added. Full npm test not rerun and ffmpeg limitation remains; candidate iOS fixtures use personal Git metadata only, not native hardware. Publisher timeout source deltas remain unresolved, PDF old-kicker rollback rejected, logging-only deltas not represented as new coverage. HOLD/full-salvage/context limits unchanged; MAX alone integrates.

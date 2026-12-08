@@ -1,0 +1,38 @@
+✔ multipart evidence publishes and reads back a lossless receipt over 1,000 chunks (96.075316ms)
+✔ security evidence uses a distinct check and preserves a failed source verdict (1.273285ms)
+✔ eventually visible Checks annotations are verified without appending duplicates (3.04318ms)
+✔ permanently invisible annotations fail closed after a finite read-back budget (0.66806ms)
+✔ new GitHub checks reconcile a 404 whether the first PATCH committed or not (1.028759ms)
+✔ a transient annotation append is reconciled before any retry, including partial or complete writes (5.703925ms)
+✔ reconciliation covers previous pages and a transient read without duplicating a later batch (7.018983ms)
+✔ ambiguous or persistent annotation errors fail closed and retain the original source verdict (1.858195ms)
+✔ corrupt multipart read-back marks every created check failed (16.399439ms)
+✔ publisher and reader CLIs round-trip multipart evidence through a simulated Checks API (1235.678777ms)
+✔ historical iOS diagnostics keep only bounded transport errors from that step (5.531115ms)
+✔ historical app-shell diagnostics identify the step without copying arbitrary logs (0.470228ms)
+✔ optional recovery does not fail when no previous successful CI run exists (43.381677ms)
+✔ historical diagnostic reports only an earlier failed publication, never the current head (147.477234ms)
+✔ interrupted reading diagnostics expose the engine, revision and original failure (42.188159ms)
+✔ publisher errors before check creation are visible in workflow annotations (43.618519ms)
+✔ transport ECONNRESET reconciles none/partial/all accepted chunks before retry (2.12175ms)
+✔ transport ETIMEDOUT reconciles none/partial/all accepted chunks before retry (1.39177ms)
+✔ transport EAI_AGAIN reconciles none/partial/all accepted chunks before retry (1.162366ms)
+✔ transport annotation reads are bounded and non-transport exceptions never retry (1.172566ms)
+✔ transport reconciliation preserves duplicate, changed, unstable and persistent failure guards (1.675844ms)
+✔ transport retries never replay check creation or final status updates (0.52694ms)
+✔ canonical checkpoint preserves errors, identity and recent rows (35.643581ms)
+✔ investigation array reports do not collapse to empty objects (72.745575ms)
+✔ explicit failures take precedence over auxiliary errors (34.425851ms)
+✔ incomplete JSON remains bounded and command-escaped (38.786659ms)
+✔ secret scanning is explicitly read-only (1.476178ms)
+✔ every external action is pinned to a full SHA and version comment (0.366818ms)
+✔ Gitleaks container image is pinned by version and immutable linux/amd64 digest (0.11467ms)
+✔ full-history scan runs on main PRs, pushes, schedule and manual dispatch (1.004284ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2145.219376

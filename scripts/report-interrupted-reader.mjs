@@ -19,6 +19,12 @@ const paths = [
     `/tmp/dmr-mobile-${engine}.log`,
     `browser-audit/mobile-${engine}/summary.json`,
   ]),
+  "/tmp/dmr-investigation.log",
+  "browser-audit/canonical-reader/report.json",
+  "browser-audit/reader-gate-mutations/report.json",
+  "browser-audit/investigation/report.json",
+  "browser-audit/investigation-acts/report.json",
+  "/tmp/dmr-investigation-next.log",
   "/tmp/dmr-browser-audit.log",
   "/tmp/dmr-axe-audit.log",
   "/tmp/deep-movie-review-browser-next.log",
@@ -31,8 +37,10 @@ for (const path of paths) {
   if (path.endsWith(".json")) {
     try {
       const report = JSON.parse(body);
-      body = JSON.stringify({ revision: report.revision, browser: report.browser, completed: report.completed, inProgress: report.inProgress,
-        checks: report.results?.length, recent: report.results?.slice(-3), failures: report.failures }, null, 2);
+      // Investigation audits persist arrays, not checkpoint objects. Preserve
+      // their count and last rows instead of reducing a valid report to {}.
+      body = JSON.stringify(Array.isArray(report) ? { checks: report.length, recent: report.slice(-3) } : { revision: report.revision, browser: report.browser, completed: report.completed, inProgress: report.inProgress,
+        checks: report.results?.length, recent: report.results?.slice(-3), failures: report.failures ?? report.errors }, null, 2);
     } catch { /* keep the incomplete bytes as diagnostic evidence */ }
   }
   // GitHub truncates an individual annotation around 4096 characters. Leave
