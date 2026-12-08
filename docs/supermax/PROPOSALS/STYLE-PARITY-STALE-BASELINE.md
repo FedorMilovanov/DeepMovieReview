@@ -111,3 +111,58 @@ CHROME_BIN=/tmp/chromium BASE_URL=http://127.0.0.1:3400 \
 Сервер должен быть собран тем же флагом, что и запись базы; в шапке сайта
 `data-observatory` присутствует всегда (правило `.siteHeader[data-observatory]`
 в `observatory.css`), поэтому расхождение шапки флагом контента не объясняется.
+
+---
+
+# Приложение: CR11 (`premium-audit`) — одно ложное обвинение из девяти
+
+Проверка называлась «нет мёртвых стилей: каждый класс статьи используется», но
+сканировала **фиксированный список файлов** (компоненты `film-article`, три
+страницы, несколько модулей). Всё, что рендерится за пределами списка, она
+объявляла мёртвым.
+
+## Измерение на полном дереве
+
+Воспроизведение её логики плюс обход всего `src/`:
+
+| | |
+|---|---|
+| классов в CSS статьи | **188** |
+| CR11 называет сиротами | **9** |
+| действительно отсутствуют в `src` | **8** |
+| **ложно обвинён** | **1 — `claimLedger`** |
+
+Ложное обвинение:
+
+```
+src/components/claim-ledger-note.tsx:66:  <p className="claimLedger" data-derived={derived ?? "unrecorded"}>
+src/styles/article/reading.css:224     .articleShell .filmDecisionJudgment > p:not(.filmCounterevidence, .claimLedger)
+src/styles/modules/analysis.css:333     .filmDecisionJudgment > p:not(.filmCounterevidence, .claimLedger)
+src/styles/verdict/composition.css:283  .filmFinalVerdict > p:not(.claimLedger)
+```
+
+Класс не только рендерится — три стилевых файла специально исключают его из
+селекторов `:not()`, то есть на нём держится типографика финального вердикта.
+
+**Исправление:** `CR11` теперь обходит весь `src/` (`walkTs`) вместо списка,
+который «оказался не границей приложения». `claimLedger` из списка ушёл.
+
+## Что осталось и почему это не поменялось
+
+Восемь классов действительно мертвы (вне CSS — ноль вхождений):
+
+`articleSpoilerBar`, `articleVerdictCore`, `articleSupportSingle`,
+`articleVerdictBody`, `articleAnalysis`, `diveArtMeta`, `diveHomeLegend`,
+`diveRailFuture`.
+
+Причём **9 из 17** их вхождений лежат внутри `@media print` (глубина
+вложенности 1, проверено подсчётом скобок), а `articleSupportSingle` объявлен
+как «A single source is a direct link, avoiding an unnecessary disclosure step» —
+при том что живой компонент рендерит `className="articleSupport"` и сворачивает
+источники в `<details>`. Похоже на несостоявшийся редизайн, где правило
+написали, а разметку не перевели.
+
+**Удалять не стал.** Это редакционно-дизайнерское решение (возможно, задел), а
+не побочный эффект аудита. `CR11` остаётся красным — но теперь он красный
+**честно**: восемь настоящих, ни одного выдуманного. Число проверок не менялось
+(62/69, 90/100): дефект был в точности обвинения, не в оценке.

@@ -800,8 +800,24 @@ check("CR", "CR11", "нет мёртвых стилей: каждый класс
     read("src/components/experience/experience-diagnostics.tsx"),
     read("src/components/film-modules/module-components.tsx"),
   ].join("\n");
+  // The fixed list above is a start, not the boundary of the app: a class can
+  // be rendered by any component in src/. Scanning only these files reported
+  // claimLedger as dead although src/components/claim-ledger-note.tsx:66
+  // renders className="claimLedger" and three article stylesheets special-case
+  // it in :not(...) selectors. Walk all of src/ so a live class can never be
+  // called dead just because it lives in a file nobody listed here.
+  const walkTs = (dir) => {
+    let text = "";
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) text += walkTs(path);
+      else if (/\.(?:ts|tsx)$/.test(entry.name)) text += "\n" + readFileSync(path, "utf8");
+    }
+    return text;
+  };
+  const allSource = components + walkTs("src");
   const classes = [...new Set([...articleCss.matchAll(/\.([a-zA-Z][a-zA-Z0-9]+)/g)].map((m) => m[1]))];
-  const orphans = classes.filter((name) => !components.includes(name));
+  const orphans = classes.filter((name) => !allSource.includes(name));
   return orphans.length === 0 || `не найдено в разметке: ${orphans.slice(0, 6).join(",")}`;
 });
 
