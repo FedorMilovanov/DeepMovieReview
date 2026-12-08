@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Optional forensic helper for an already-saved capture PNG. This reports
 // alpha distribution only; it is not the rendered-contrast product gate.
-import { readFileSync, writeFileSync } from "node:fs";
-import { basename, resolve } from "node:path";
+import { randomUUID } from "node:crypto";
+import { closeSync, fsyncSync, lstatSync, openSync, readFileSync, realpathSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
 import { PNG } from "pngjs";
 
 const usage = "Usage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]";
@@ -30,8 +31,50 @@ function parseArgs(args) {
     else throw new Error(`Unexpected positional argument: ${arg}`);
   }
   if (!inputPath) throw new Error("A PNG input path is required");
-  if (jsonPath && resolve(jsonPath) === resolve(inputPath)) throw new Error("JSON report path must not overwrite the input PNG");
   return { inputPath, rectText, jsonPath };
+}
+
+function safeReportPath(inputPath, jsonPath) {
+  const inputAbsolute = resolve(inputPath);
+  const reportAbsolute = resolve(jsonPath);
+  const inputRealPath = realpathSync(inputAbsolute);
+  const inputStat = statSync(inputAbsolute);
+  const reportDirectory = realpathSync(dirname(reportAbsolute));
+  const reportPath = join(reportDirectory, basename(reportAbsolute));
+  if (reportPath === inputRealPath) throw new Error("JSON report path must not overwrite the input PNG");
+  let reportLstat;
+  try { reportLstat = lstatSync(reportPath); }
+  catch (error) { if (error.code !== "ENOENT") throw error; }
+  if (reportLstat?.isSymbolicLink()) throw new Error("JSON report path must not be a symbolic link");
+  if (reportLstat && !reportLstat.isFile()) throw new Error("JSON report path must be a regular file");
+  if (reportLstat) {
+    const reportStat = statSync(reportPath);
+    if (inputStat.dev === reportStat.dev && inputStat.ino === reportStat.ino) {
+      throw new Error("JSON report path must not alias the input PNG");
+    }
+  }
+  return reportPath;
+}
+
+function writeJsonAtomically(reportPath, report) {
+  const contents = `${JSON.stringify(report, null, 2)}\n`;
+  const temporaryPath = join(dirname(reportPath), `.${basename(reportPath)}.${randomUUID()}.tmp`);
+  let descriptor;
+  try {
+    descriptor = openSync(temporaryPath, "wx", 0o600);
+    writeFileSync(descriptor, contents, "utf8");
+    fsyncSync(descriptor);
+    const completeDescriptor = descriptor;
+    descriptor = undefined;
+    closeSync(completeDescriptor);
+    // rename replaces the destination entry atomically; it never follows a
+    // symlink/hardlink created there after the preflight check.
+    renameSync(temporaryPath, reportPath);
+  } catch (error) {
+    if (descriptor !== undefined) closeSync(descriptor);
+    try { unlinkSync(temporaryPath); } catch {}
+    throw error;
+  }
 }
 
 function parseRect(text, width, height) {
@@ -112,6 +155,15 @@ async function main() {
     process.exitCode = 2;
     return;
   }
+  let reportPath = null;
+  if (options.jsonPath) {
+    try { reportPath = safeReportPath(options.inputPath, options.jsonPath); }
+    catch (error) {
+      console.error(`Unsafe JSON report path ${options.jsonPath}: ${error.message}`);
+      process.exitCode = 2;
+      return;
+    }
+  }
   let report;
   try { report = profileFrame(options.inputPath, readFileSync(options.inputPath), options.rectText); }
   catch (error) {
@@ -119,10 +171,10 @@ async function main() {
     process.exitCode = 2;
     return;
   }
-  if (options.jsonPath) {
-    try { writeFileSync(options.jsonPath, `${JSON.stringify(report, null, 2)}\n`); }
+  if (reportPath) {
+    try { writeJsonAtomically(reportPath, report); }
     catch (error) {
-      console.error(`Cannot write JSON report ${options.jsonPath}: ${error.message}`);
+      console.error(`Cannot write JSON report ${reportPath}: ${error.message}`);
       process.exitCode = 2;
       return;
     }

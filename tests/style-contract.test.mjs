@@ -1129,6 +1129,7 @@ test("contrast capture CLI summarizes nested artifact directories and fails on a
 
 test("optional anomaly-frame profiler validates rectangles and reports only sampled alpha evidence", async () => {
   const { PNG } = await import("pngjs");
+  const { linkSync, lstatSync, symlinkSync } = await import("node:fs");
   const root = mkdtempSync(join(tmpdir(), "dmr-anomaly-frame-profile-"));
   const input = join(root, "capture.png");
   const reportFile = join(root, "profile.json");
@@ -1178,6 +1179,54 @@ test("optional anomaly-frame profiler validates rectangles and reports only samp
     assert.equal(missingRect.stdout, "");
     const overwrite = run(input, "--json", input);
     assert.equal(overwrite.status, 2, "the JSON output cannot overwrite the evidence PNG");
+    const sourceBytes = readFileSync(input);
+    const rewriteExistingReport = run(input, "--json", reportFile);
+    assert.equal(rewriteExistingReport.status, 1, "a distinct report path can be atomically replaced");
+    assert.deepEqual(readFileSync(input), sourceBytes, "writing a separate report never changes the evidence PNG");
+
+    const cleanInput = join(root, "clean.png");
+    const cleanImage = new PNG({ width: 4, height: 3 });
+    for (let offset = 0; offset < cleanImage.data.length; offset += 4) cleanImage.data.set([10, 20, 30, 255], offset);
+    const cleanBytes = PNG.sync.write(cleanImage);
+    writeFileSync(cleanInput, cleanBytes);
+    const cleanReport = join(root, "clean-profile.json");
+    const cleanResult = run(cleanInput, "--json", cleanReport);
+    assert.equal(cleanResult.status, 0, "a clean PNG retains the normal zero exit status");
+    assert.deepEqual(readFileSync(cleanInput), cleanBytes);
+    assert.equal(JSON.parse(readFileSync(cleanReport, "utf8")).defective, 0);
+
+    for (const [source, label, bytes] of [[input, "defective", sourceBytes], [cleanInput, "clean", cleanBytes]]) {
+      const symlinkReport = join(root, `${label}-symlink-report.png`);
+      symlinkSync(source, symlinkReport);
+      const symlinkResult = run(source, "--json", symlinkReport);
+      assert.equal(symlinkResult.status, 2, `${label} symlink alias must be rejected before profiling output`);
+      assert.equal(symlinkResult.stdout, "");
+      assert.match(symlinkResult.stderr, /symbolic link/);
+      assert.deepEqual(readFileSync(source), bytes, `${label} source remains byte-identical through a symlink alias`);
+      assert.ok(lstatSync(symlinkReport).isSymbolicLink(), "rejection leaves the caller's symlink intact");
+
+      const hardlinkReport = join(root, `${label}-hardlink-report.png`);
+      linkSync(source, hardlinkReport);
+      const hardlinkResult = run(source, "--json", hardlinkReport);
+      assert.equal(hardlinkResult.status, 2, `${label} hardlink alias must be rejected`);
+      assert.equal(hardlinkResult.stdout, "");
+      assert.match(hardlinkResult.stderr, /alias the input/);
+      assert.deepEqual(readFileSync(source), bytes, `${label} hardlinked source remains byte-identical`);
+      assert.deepEqual(readFileSync(hardlinkReport), bytes, "the hardlink alias remains the original PNG");
+    }
+
+    const inputSymlink = join(root, "input-symlink.png");
+    symlinkSync(cleanInput, inputSymlink);
+    const inputSymlinkResult = run(inputSymlink, "--json", cleanInput);
+    assert.equal(inputSymlinkResult.status, 2, "a symlinked input cannot be overwritten through its target path");
+    assert.deepEqual(readFileSync(cleanInput), cleanBytes);
+    assert.ok(lstatSync(inputSymlink).isSymbolicLink());
+
+    const parentAlias = join(root, "parent-alias");
+    symlinkSync(root, parentAlias, "dir");
+    const parentAliasedReport = run(cleanInput, "--json", join(parentAlias, "clean.png"));
+    assert.equal(parentAliasedReport.status, 2, "symlinked parent directories resolve to the source identity");
+    assert.deepEqual(readFileSync(cleanInput), cleanBytes);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
