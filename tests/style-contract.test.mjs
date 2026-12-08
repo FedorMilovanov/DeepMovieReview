@@ -703,6 +703,78 @@ test("non-opaque contrast infimum is exact for interior substrates and general f
   }
 });
 
+test("non-opaque contrast infimum holds against dense substrate sampling", async () => {
+  const { nonOpaqueContrastInfimum, contrast } = await import("../scripts/lib/contrast-pixels.mjs");
+  let seed = 165;
+  const next = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  for (let n = 0; n < 10; n++) {
+    const foreground = [Math.floor(next() * 256), Math.floor(next() * 256), Math.floor(next() * 256), n % 2 ? 1 : 0.05 + next() * 0.95];
+    const pixel = [Math.floor(next() * 256), Math.floor(next() * 256), Math.floor(next() * 256)];
+    for (const alpha of [1, 64, 128, 254]) {
+      const result = nonOpaqueContrastInfimum(foreground, pixel, alpha);
+      const ap = alpha / 255, mix = 1 - ap;
+      let sampled = Infinity;
+      for (let r = 0; r <= 255; r += 8) for (let g = 0; g <= 255; g += 8) for (let b = 0; b <= 255; b += 8) {
+        sampled = Math.min(sampled, contrast(foreground, [pixel[0] * ap + r * mix, pixel[1] * ap + g * mix, pixel[2] * ap + b * mix]));
+      }
+      for (let k = 0; k < 400; k++) {
+        const substrate = [next() * 255, next() * 255, next() * 255];
+        sampled = Math.min(sampled, contrast(foreground, pixel.map((value, i) => value * ap + substrate[i] * mix)));
+      }
+      // The proven bound never exceeds a real sample, and its witness reaches it.
+      assert.ok(result.bound <= sampled + 1e-9);
+      assert.ok(result.ratio >= result.bound - 1e-9);
+      assert.equal(result.exact, true);
+      if (result.bound === 1) assert.ok(Math.abs(result.ratio - 1) < 1e-9);
+    }
+  }
+});
+
+test("exact infimum exposes the endpoint and interior-luminance estimators as unsound", async () => {
+  const { nonOpaqueContrastInfimum, contrast, luminance } = await import("../scripts/lib/contrast-pixels.mjs");
+  // The two earlier bounds, reproduced exactly as they were shipped.
+  const endpoint = (foreground, pixel, alpha) => {
+    const ap = alpha / 255;
+    return Math.min(contrast(foreground, pixel.map(value => value * ap)), contrast(foreground, pixel.map(value => value * ap + 255 * (1 - ap))));
+  };
+  const interior = (foreground, pixel, alpha) => {
+    const ap = alpha / 255;
+    const onBlack = pixel.map(value => value * ap), onWhite = pixel.map(value => value * ap + 255 * (1 - ap));
+    const lumFg = luminance(foreground.slice(0, 3));
+    return luminance(onBlack) <= lumFg && lumFg <= luminance(onWhite) ? 1 : Math.min(contrast(foreground, onBlack), contrast(foreground, onWhite));
+  };
+  let seed = 20261208 % 0x7fffffff;
+  const next = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  const samples = 2000;
+  const observed = { endpointOverAt1: 0, endpointFalsePassAt1: 0, interiorOverAt128: 0, interiorUnderAt128: 0, interiorOverAt254: 0 };
+  for (let i = 0; i < samples; i++) {
+    const foreground = [Math.floor(next() * 256), Math.floor(next() * 256), Math.floor(next() * 256), next() < 0.5 ? 1 : 0.05 + next() * 0.95];
+    const pixel = [Math.floor(next() * 256), Math.floor(next() * 256), Math.floor(next() * 256)];
+    for (const alpha of [1, 128, 254]) {
+      const truth = nonOpaqueContrastInfimum(foreground, pixel, alpha).bound;
+      const byEndpoint = endpoint(foreground, pixel, alpha), byInterior = interior(foreground, pixel, alpha);
+      if (alpha === 1) {
+        if (byEndpoint > truth + 1e-9) observed.endpointOverAt1++;
+        if (truth < 4.5 && byEndpoint >= 4.5) observed.endpointFalsePassAt1++;
+      }
+      if (alpha === 128) {
+        if (byInterior > truth + 1e-9) observed.interiorOverAt128++;
+        if (byInterior < truth - 1e-9) observed.interiorUnderAt128++;
+      }
+      if (alpha === 254 && byInterior > truth + 1e-9) observed.interiorOverAt254++;
+    }
+  }
+  // Documented defects: black/white endpoints overstate the bound for nearly
+  // every alpha=1 pixel and can pass 4.5 where the true infimum fails it; the
+  // interior-luminance refinement errs in both directions once the text itself
+  // has alpha < 1.
+  assert.ok(observed.endpointOverAt1 / samples > 0.99);
+  assert.ok(observed.endpointFalsePassAt1 > 0);
+  assert.ok(observed.interiorOverAt128 > 0);
+  assert.ok(observed.interiorUnderAt128 > 0);
+  assert.ok(observed.interiorOverAt254 > 0);
+});
+
 test("contrast background isolation preserves color/currentColor paint and restores inline style", async () => {
   const { maskTextPaint, restoreTextPaint } = await import("../scripts/lib/rendered-contrast.mjs");
   const values = new Map([["color", "rgb(200, 200, 200)"], ["background-color", "currentColor"], ["-webkit-text-fill-color", "rgb(200, 200, 200)"]]);
