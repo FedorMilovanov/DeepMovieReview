@@ -91,3 +91,9 @@ BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs   # ожидани
 - Байты — размер тел ответов `next start` локально, не carrier transfer.
 - Hosted CI на патче не запускался: продуктовые файлы на этой ветке не меняются. Проверка CI передаётся MAX вместе с патчем.
 - `seamless-loop` при любом `playing=false` (в т.ч. уход карточки из viewport) теперь снимает `src`; возврат в viewport прикрепляет его заново (обычно из HTTP-кэша). Это сознательное усиление контракта «нет разрешения — нет источника».
+
+## Re-check on `12ff898` (= 6526f11d + FORGE toolchain guards, MAX wave 3)
+
+`git apply --index` 0001/0002/0003: clean (8 files, +220/−20). `patches/pulse-fonts/0001` `--check`: clean after series.
+`tsc --noEmit`: 0. `scripts/run-regression-tests.mjs`: **271/271**. Browser-audit not re-run on this head
+(FORGE patch touches only `tests/*` and the `npm test` list — no runtime surface; 6526f11d result 569/569 stands).
