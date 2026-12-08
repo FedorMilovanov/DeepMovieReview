@@ -19,6 +19,8 @@ export type LedgerEntryLike = {
   reviewedBy?: string;
   /** When the check happened, ISO calendar date, when the ledger records it. */
   reviewedAt?: string;
+  /** When the observation was dated, when the ledger dates observations. */
+  observedAt?: string;
 };
 
 const MATERIAL: Record<LedgerEntryLike["status"], EvidenceReviewBasis["material"]> = {
@@ -99,6 +101,15 @@ export function reviewBasis(entry: LedgerEntryLike | undefined, anchorSeconds?: 
   // collapse "signed" into "not checked", which is the three-state confusion the
   // reliability layer already had to be taught apart.
   basis.unrecorded = missing;
+
+  // The fields the check just read have to survive the trip. Reading a name to
+  // decide the notice, then dropping it, produces a basis that says "signed"
+  // while carrying no signature — and every downstream reader (the confidence
+  // grade included) then has nothing to inspect. `auditEvidenceBasis` can only
+  // catch a malformed signature if the signature reaches it.
+  if (!isBlankText(entry.reviewedBy)) basis.reviewedBy = entry.reviewedBy!.trim();
+  if (!isBlankText(entry.reviewedAt)) basis.reviewedAt = entry.reviewedAt!.trim();
+  if (!isBlankText(entry.observedAt)) basis.observedAt = entry.observedAt!.trim();
   return basis;
 }
 

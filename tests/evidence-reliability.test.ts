@@ -1937,3 +1937,86 @@ test("a recorded signature is read, and a malformed one is reported", () => {
     "claiming the reviewer is missing while naming one is a contradiction, not a detail",
   );
 });
+
+/**
+ * The round trip, which is where the signature was actually lost.
+ *
+ * PROVENANCE reproduced it on a pure-function call: `reviewBasis` read
+ * reviewedBy/reviewedAt to decide `unrecorded`, then returned a basis carrying
+ * neither. The confidence grade said HIGH — a signed result — while the object
+ * held no signature to inspect, and the auditor could not flag a malformed date
+ * it never received. Testing the auditor on a hand-built basis (as the earlier
+ * test does) cannot see this, because the hand-built basis has the field the
+ * producer drops. So this walks the real chain end to end.
+ */
+test("a signature survives producer -> confidence -> audit", () => {
+  const frames = [{ frameTimeSeconds: 100 }];
+  const produced = (entry: Record<string, unknown>) =>
+    reviewBasis({ status: "VISUAL_CONFIRMED", frames, ...entry })!;
+
+  // Valid signature: carried, graded HIGH, and the auditor finds nothing.
+  const valid = produced({ reviewedBy: "Редакция", reviewedAt: "2026-12-06" });
+  assert.equal(valid.reviewedBy, "Редакция", "the producer must copy the name it read");
+  assert.equal(valid.reviewedAt, "2026-12-06", "and the date");
+  assert.deepEqual(valid.unrecorded, []);
+  assert.equal(deriveConfidence(valid), "HIGH");
+  const record = (basis: unknown) => ({ id: "r", basis }) as never;
+  assert.deepEqual(auditEvidenceBasis([record(valid)]), []);
+
+  // Impossible date: it must reach the auditor, or the auditor is decoration.
+  const impossible = produced({ reviewedBy: "Редакция", reviewedAt: "2026-02-30" });
+  assert.equal(impossible.reviewedAt, "2026-02-30", "a wrong date is still what the ledger said");
+  assert.ok(
+    auditEvidenceBasis([record(impossible)]).some((f) => f.code === "signature-malformed"),
+    "the auditor can only reject 2026-02-30 if the producer hands it over",
+  );
+
+  // Partial: a name with no date loses exactly the date half.
+  const partial = produced({ reviewedBy: "Редакция" });
+  assert.equal(partial.reviewedBy, "Редакция");
+  assert.equal(partial.reviewedAt, undefined);
+  assert.deepEqual(partial.unrecorded, ["date"]);
+  assert.equal(deriveConfidence(partial), "MEDIUM");
+
+  // Missing: today's real ledger. Still unsigned, and nothing is invented.
+  const missing = produced({});
+  assert.equal(missing.reviewedBy, undefined);
+  assert.equal(missing.reviewedAt, undefined);
+  assert.deepEqual(missing.unrecorded, ["reviewer", "date"]);
+  assert.equal(deriveConfidence(missing), "MEDIUM");
+
+  // Blank text is not a signature and must not be promoted into one by the copy.
+  const blank = produced({ reviewedBy: "   ", reviewedAt: "" });
+  assert.equal(blank.reviewedBy, undefined, "whitespace must not become a recorded name");
+  assert.deepEqual(blank.unrecorded, ["reviewer", "date"]);
+});
+
+test("a signature dated before the observation it signs is refused", () => {
+  const record = (basis: Record<string, unknown>) =>
+    ({
+      id: "r",
+      basis: { observations: 1, outcome: "seen", material: "frames", unrecorded: [], ...basis },
+    }) as never;
+
+  // Signing a check before the check happened is not a signature.
+  assert.ok(
+    auditEvidenceBasis([record({ reviewedBy: "Редакция", reviewedAt: "2026-12-01", observedAt: "2026-12-06" })])
+      .some((f) => f.code === "signature-malformed"),
+    "an endorsement dated before its observation has the order backwards",
+  );
+
+  // Same day and after are both fine: a reviewer may sign the day they looked.
+  assert.deepEqual(
+    auditEvidenceBasis([record({ reviewedBy: "Редакция", reviewedAt: "2026-12-06", observedAt: "2026-12-06" })]),
+    [],
+  );
+  assert.deepEqual(
+    auditEvidenceBasis([record({ reviewedBy: "Редакция", reviewedAt: "2026-12-07", observedAt: "2026-12-06" })]),
+    [],
+  );
+  // Absent observedAt: nothing to compare, so nothing is claimed.
+  assert.deepEqual(
+    auditEvidenceBasis([record({ reviewedBy: "Редакция", reviewedAt: "2026-12-01" })]),
+    [],
+  );
+});

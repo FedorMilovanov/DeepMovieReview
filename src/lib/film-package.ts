@@ -88,6 +88,13 @@ export type EvidenceReviewBasis = {
   /** When the check happened (ISO calendar date), when the ledger records it. */
   reviewedAt?: string;
   /**
+   * When the observation itself was dated, if the ledger dates observations.
+   * Today it does not; a signature earlier than the thing it signs is a
+   * contradiction rather than a detail, and this is the field that lets the
+   * auditor say so instead of trusting the ordering.
+   */
+  observedAt?: string;
+  /**
    * Research record this one was split from. The check was performed once, on the
    * compound record. A parent window describes only the observed endpoints, not
    * every intermediate second or an additional independent check.

@@ -435,6 +435,19 @@ export function auditEvidenceBasis(records: readonly EvidenceRecord[]): BasisFin
     if (basis.reviewedAt !== undefined && !isIsoCalendarDate(basis.reviewedAt)) {
       report(record.id, "signature-malformed", `reviewedAt = ${JSON.stringify(basis.reviewedAt)}`);
     }
+    // A signature dated before the observation it signs is not a signature; it
+    // is a second event the ledger never explained. Only checked when the ledger
+    // records observation dates, which today it does not — the check exists so
+    // that the first ledger that does record them cannot slip past.
+    if (basis.reviewedAt && isIsoCalendarDate(basis.reviewedAt) && basis.observedAt) {
+      if (basis.reviewedAt < basis.observedAt) {
+        report(
+          record.id,
+          "signature-malformed",
+          `reviewedAt ${basis.reviewedAt} precedes observedAt ${basis.observedAt}`,
+        );
+      }
+    }
     const claimsMissingReviewer = basis.unrecorded?.includes("reviewer") ?? false;
     if (claimsMissingReviewer && !isBlank(basis.reviewedBy)) {
       report(
