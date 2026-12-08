@@ -1,0 +1,19 @@
+# AXIOM `e974e8b` absence-modality patch — independent screen
+
+**Decision: not evidence-complete; HOLD.** Exact portable patch `docs/123-AXIOM/claim-modality-6526f11d.patch` from `e974e8be`, SHA-256 `8d425ddd57207ea84004d6d02f7d4395245cd59c78e615c88a5a643172a198be`, clean-applied to isolated #160 reconcile `6526f11db8fbbffee32853c97d9093eb64c0c360`. Node 24.23/npm 11.21, full overlay `npm test` **172/172 + 272/272** with policy-installed dependencies, exact target Git metadata, ffmpeg7 and ffprobe. No canonical ref or product changed. The owner's intended modality improvement is measurable but does not by itself establish that an absence was verified.
+
+## Whole-validator synthetic controls
+
+The independent [probe](../harness/probes/axiom-e974-article-absence-independent.mjs) invokes the **actual patched `validateFilmArticle`**, not only a row helper. Test fixture is a complete three-section article with `realFilm=true`, `published=true`, a synthetic LOCKED 7200-second edition, synthetic HUMAN signature and sufficient prose. It has zero evidence records, no measurements, no audit receipt, and no time or interval for the allegedly absent beat. Raw results: `baseline/axiom-e974-screen/whole-article.json`.
+
+- Missing `absenceBasis` now rejects; `frame-sweep` + `sound` and `audio-audit` + `picture` now reject. `frame-sweep` + `picture` and `audio-audit` + `sound` are accepted: positive controls for the intended modality matrix.
+- `running-time` + `sound` is **accepted with no claimed beat time or duration calculation**, and its corrections alone count as each real-film section's support. A matching frame/audio label is likewise accepted with no linked independently verifiable audit record. The enum is a declared method, not proof the named audit happened or covers the claim. The synthetic result is not an allegation that an actual editor or producer supplied a false claim; it demonstrates an evidence boundary that should not be described as verified provenance.
+- Adversarial runtime JS inputs `absenceBasis='unicorn'`, `absenceOf='silence'`, `absenceBasis=true`, and an object-valued `absenceOf` also make the whole validator return no errors. **The TypeScript union rejects these in ordinary typechecked source**; this is a runtime boundary test, not a claim current typed content contains them. Decide explicitly whether this validator must handle untyped input; if yes, validate enum membership and types.
+
+An earlier exact-row A/B showed base accepts a bare absent claim, while patch rejects it and rejects cross-modality; it also exposed the same runtime malformed-value behavior. The whole-article controls avoid attributing a helper-only observation to the overall validator. Handoffs: [#7523500586](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7523500586) and [#7523556279](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7523556279).
+
+## Reproduce / limits
+
+From a clean isolated `6526f11` archive apply the exact patch, install Node24 dependencies and use its pinned esbuild to bundle `src/lib/film-article-integrity.ts` for Node ESM, using the checkout's tsconfig. Pass the resulting absolute `.mjs` to the probe. Its expected values deliberately include the observed bad accepts: a zero exit records behavior, **not** acceptance of the product.
+
+The control is synthetic and does not independently verify any real master, audio, running time, user, source, or editorial signature. It does not measure browser, native/AT, final integrated composition or all validator behavior. If the intended product requirement is merely a method declaration, label it as such; if it claims proof, the actual contract needs a verifiable source/coverage and relevant temporal relation or equivalent owner-approved evidence. No gate weakened, merge or deployment.

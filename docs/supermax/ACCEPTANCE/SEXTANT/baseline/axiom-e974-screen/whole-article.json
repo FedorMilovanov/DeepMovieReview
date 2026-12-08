@@ -1,0 +1,101 @@
+{
+  "node": "v24.23.0",
+  "syntheticContext": {
+    "published": true,
+    "realFilm": true,
+    "lockedRuntimeSeconds": 7200,
+    "sections": 3,
+    "evidenceRecords": 0,
+    "measurements": 0,
+    "absentBeatTimeProvided": false
+  },
+  "rows": [
+    {
+      "name": "picture-frame",
+      "basis": "frame-sweep",
+      "modality": "picture",
+      "expected": "accept",
+      "errors": []
+    },
+    {
+      "name": "sound-audio",
+      "basis": "audio-audit",
+      "modality": "sound",
+      "expected": "accept",
+      "errors": []
+    },
+    {
+      "name": "sound-running-time-without-time",
+      "basis": "running-time",
+      "modality": "sound",
+      "expected": "accept",
+      "errors": []
+    },
+    {
+      "name": "missing-basis",
+      "basis": null,
+      "modality": "sound",
+      "expected": "reject",
+      "errors": [
+        "article/section-1/corrections-1/row-1: a correction for an absent beat must record how its absence was established (absenceBasis).",
+        "article/section-1: a real-film section needs at least one evidence-supported claim, timeline or correction.",
+        "article/section-2/corrections-2/row-2: a correction for an absent beat must record how its absence was established (absenceBasis).",
+        "article/section-2: a real-film section needs at least one evidence-supported claim, timeline or correction.",
+        "article/section-3/corrections-3/row-3: a correction for an absent beat must record how its absence was established (absenceBasis).",
+        "article/section-3: a real-film section needs at least one evidence-supported claim, timeline or correction."
+      ]
+    },
+    {
+      "name": "sound-frame",
+      "basis": "frame-sweep",
+      "modality": "sound",
+      "expected": "reject",
+      "errors": [
+        "article/section-1/corrections-1/row-1: a frame sweep cannot establish that sound is absent — it never examines the track.",
+        "article/section-2/corrections-2/row-2: a frame sweep cannot establish that sound is absent — it never examines the track.",
+        "article/section-3/corrections-3/row-3: a frame sweep cannot establish that sound is absent — it never examines the track."
+      ]
+    },
+    {
+      "name": "picture-audio",
+      "basis": "audio-audit",
+      "modality": "picture",
+      "expected": "reject",
+      "errors": [
+        "article/section-1/corrections-1/row-1: an audio audit cannot establish that a picture is absent.",
+        "article/section-2/corrections-2/row-2: an audio audit cannot establish that a picture is absent.",
+        "article/section-3/corrections-3/row-3: an audio audit cannot establish that a picture is absent."
+      ]
+    },
+    {
+      "name": "invented-basis",
+      "basis": "unicorn",
+      "modality": "picture",
+      "expected": "accept",
+      "errors": []
+    },
+    {
+      "name": "invented-modality",
+      "basis": "frame-sweep",
+      "modality": "silence",
+      "expected": "accept",
+      "errors": []
+    },
+    {
+      "name": "boolean-basis",
+      "basis": true,
+      "modality": "sound",
+      "expected": "accept",
+      "errors": []
+    },
+    {
+      "name": "object-modality",
+      "basis": "frame-sweep",
+      "modality": {
+        "kind": "sound"
+      },
+      "expected": "accept",
+      "errors": []
+    }
+  ]
+}
