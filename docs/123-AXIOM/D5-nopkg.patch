@@ -1,17 +1,3 @@
-diff --git a/scripts/run-regression-tests.mjs b/scripts/run-regression-tests.mjs
-index c7ba04d7..30503c07 100644
---- a/scripts/run-regression-tests.mjs
-+++ b/scripts/run-regression-tests.mjs
-@@ -34,7 +34,8 @@ try {
-       buildDir + "/tests/evidence-reliability.test.js",
-       buildDir + "/tests/evidence-audit.test.js",
-       buildDir + "/tests/docs-numbering.test.js",
--      buildDir + "/tests/preview-cover-reel-gate.test.js",
-+      buildDir + "/tests/preview-gate-witness.test.js",
-+      buildDir + "/tests/preview-api-surface-coverage.test.js",
-     ]);
-   }
- } finally {
 diff --git a/tests/preview-api-surface-coverage.test.ts b/tests/preview-api-surface-coverage.test.ts
 new file mode 100644
 index 00000000..8c936bfe
