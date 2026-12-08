@@ -14,6 +14,58 @@ const out = "a11y-report";
 const engines = { chromium, firefox, webkit };
 const selected = (process.env.A11Y_BROWSERS ?? "chromium,firefox,webkit").split(",");
 const routes = ["/", "/films", "/films/the-truman-show?spoilers=ENDING", "/films/the-truman-show?spoilers=full", "/films/the-truman-show/making"];
+// Every navigation and networkidle wait below previously inherited Playwright's
+// DEFAULT_PLAYWRIGHT_TIMEOUT of 30 s (verified in playwright-core's
+// TimeoutSettings, not assumed). With 3 engines x 2 widths x 5 routes that is up
+// to 15 minutes of stalls on top of a normal 5-6 minute scan — and on CI
+// 48088536282 this job was killed at its 20-minute cap having never finished,
+// after every earlier run of the same commit range completed in 5-6 minutes.
+// The cap ate the whole job, including the `if: always()` steps that publish the
+// evidence, so the failure retained nothing.
+//
+// A lower idle bound makes a stalled page fail fast and SAY so, instead of
+// consuming the budget quietly. It is not a relaxation: nothing that used to
+// pass can now fail, because 30 s of networkidle was never a passing state in
+// this app — it is local, and every normal scan settles in seconds.
+// 15 s navigation / 8 s idle: against the 30 page-loads in this matrix the
+// pathological worst case is 30 x 23 s = 11.5 min, which fits the 20-minute job
+// with room to publish. Both are far above any observed success — the whole
+// three-engine scan finishes in 5-6 minutes, so no individual page takes seconds.
+const NAVIGATION_TIMEOUT_MS = 15000;
+const IDLE_TIMEOUT_MS = 8000;
+// A single browser+width pass must not outlive its share of the job. 3 engines x
+// 2 widths x 5 routes normally finish in 5-6 minutes total; this bounds the
+// pathological case so the job can still publish what it learned.
+const CONTEXT_BUDGET_MS = 150000;
+
+// The job that runs this has a 20-minute cap, and on CI 48088536282 and
+// 48098158248 it hit that cap — which killed the `if: always()` publish and
+// upload steps too, so the failure retained NOTHING. Bounding the navigation
+// (commit 0bb15ff) did not stop it: page.evaluate ignores setDefaultTimeout
+// entirely, so the per-route assertion and scan awaits are unbounded, and any
+// one of them can stall.
+//
+// Rather than guess which await hangs, this watchdog guarantees the audit
+// FINISHES with evidence: it writes whatever it has, names the route it was on,
+// and exits non-zero. Exiting is not passing — the job stays red — but the next
+// run will say which engine, width and route was in flight.
+const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? 15 * 60 * 1000);
+// A route may not exceed this. 30 routes x this must stay under AUDIT_BUDGET_MS,
+// hence 20 s: a normal route finishes in seconds, and a hang is reported as a
+// failure on that route rather than ending the audit.
+const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? 20000);
+
+/** Reject if `work` outlives its budget. The work keeps running and is abandoned. */
+function withRouteBudget(label, work, budgetMs) {
+  let timer;
+  const expiry = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label}: route exceeded its ${budgetMs} ms budget`)), budgetMs);
+  });
+  return Promise.race([work(), expiry]).finally(() => clearTimeout(timer));
+}
+const auditStarted = Date.now();
+let currentEngine = null, currentTarget = null;
+
 const report = { requestedBrowsers: selected, revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), axe: axe.version,
   playwright: require("playwright-core/package.json").version, results: [], failures: [] };
 mkdirSync(out, { recursive: true });
@@ -23,7 +75,30 @@ function failure(message) {
   console.error(process.env.GITHUB_ACTIONS === "true" ? workflowError(message) : message);
 }
 
+function writeEvidence() {
+  clearTimeout(watchdog);
+  writeFileSync(`${out}/summary.json`, JSON.stringify(report, null, 2));
+}
+const watchdog = setTimeout(() => {
+  const elapsedMs = Date.now() - auditStarted;
+  const where = `${currentEngine ?? "startup"} / ${currentTarget ?? "between routes"}`;
+  const message = `axe audit exceeded its ${AUDIT_BUDGET_MS} ms budget after ${elapsedMs} ms, in flight: ${where}. ` +
+    `Exiting non-zero with the results collected so far so the job can publish them instead of losing them to the cap.`;
+  report.failures.push(message);
+  try { writeEvidence(); } catch { /* the exit code below is what matters */ }
+  console.error(process.env.GITHUB_ACTIONS === "true" ? workflowError(message) : message);
+  // A hung browser is a failed audit, never a pass: exit non-zero explicitly
+  // rather than letting the event loop drain.
+  process.exit(1);
+}, AUDIT_BUDGET_MS);
+// The timer MUST stay ref'd. Measured while writing this: with `.unref()` a
+// process whose only remaining work is a hung await exits on "unsettled
+// top-level await" (exit 13) and records no failure at all — strictly worse than
+// the cap it was meant to survive, because it fails without evidence. It is
+// cleared on the clean path below, so it never delays a successful run.
+
 for (const name of selected) {
+  currentEngine = name;
   let browser;
   try {
     assert.ok(engines[name], `Unknown browser: ${name}`);
@@ -38,15 +113,32 @@ for (const name of selected) {
     for (const width of [1440, 390]) {
       for (const [index, route] of routes.entries()) {
         const id = `${name}-${width}-${index}`;
+        currentTarget = `${width}px ${route}`;
         const context = await browser.newContext({ viewport: { width, height: 900 }, locale: "ru-RU" });
+        // Explicit bounds rather than Playwright's invisible 30 s default: the
+        // same numbers everywhere, and a stall names itself.
+        context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT_MS);
+        context.setDefaultTimeout(IDLE_TIMEOUT_MS);
+        const contextStarted = Date.now();
         const page = await context.newPage();
         const errors = [];
         const failuresBefore = report.failures.length;
         page.on("pageerror", error => errors.push(error.message));
+        // Each route is bounded as a unit. Measured on 48136086616 and
+        // 48123150060: the audit hung on `/films/the-truman-show/making` at 390px
+        // in BOTH webkit and chromium, and /making is the one route that runs the
+        // 390px menu block — where waitForFunction waits for a frame that a busy
+        // page may never deliver. page.evaluate and waitForFunction ignore
+        // setDefaultTimeout, so without this a single route can consume the whole
+        // budget. Timing out here turns a silent hang into a named failure and the
+        // audit continues to the remaining routes.
         try {
-          const response = await page.goto(base + route);
+          await withRouteBudget(`${id} ${route}`, async () => {
+          const response = await page.goto(base + route, { timeout: NAVIGATION_TIMEOUT_MS });
           assert.ok(response?.ok(), `${route}: HTTP ${response?.status()}`);
-          await page.waitForLoadState("networkidle");
+          assert.ok(Date.now() - contextStarted < CONTEXT_BUDGET_MS,
+            `${route}: this context exceeded its ${CONTEXT_BUDGET_MS} ms budget before settling`);
+          await page.waitForLoadState("networkidle", { timeout: IDLE_TIMEOUT_MS });
           await page.evaluate(() => document.fonts.ready);
           if (route.includes("/films/the-truman-show?")) {
             // Audit the settled interactive state; the no-script fallback is
@@ -346,6 +438,7 @@ for (const name of selected) {
             await scan("spoilers-none");
           }
           assert.deepEqual(errors, [], "no runtime errors");
+          }, ROUTE_BUDGET_MS);
           console.log(`${report.failures.length === failuresBefore ? "PASS" : "FAIL"} ${id} ${route}`);
         } catch (error) {
           failure(`${id} ${route}: ${error.stack ?? error}`);
@@ -362,7 +455,7 @@ for (const name of selected) {
     await browser?.close();
   }
 }
-writeFileSync(`${out}/summary.json`, JSON.stringify(report, null, 2));
+writeEvidence();
 const axeScans = report.results.filter(result => Number.isInteger(result.violations)).length;
 const renderedScans = report.results.filter(result => result.state.endsWith("-rendered-contrast")).length;
 console.log(`axe: ${axeScans} scans; ${renderedScans} separate rendered assessments; ${report.failures.length} failures. Raw incomplete results retained; see ${out}/summary.json.`);
