@@ -12,6 +12,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { waitForStableNativeTarget } from "../scripts/lib/native-safari.mjs";
 
 const TIMEOUT_SYMBOL = "The operation was aborted due to timeout";
@@ -90,4 +91,25 @@ test("the budget timer is ref'd, so a stalled read cannot let the process exit e
   // an exception any in-process assertion can observe.
   const source = readFileSync(new URL("../scripts/lib/native-safari.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(source, /ref:\s*false/, "the settle budget timer must not be unref'd");
+});
+
+test("a successful settle leaves no timer behind, so the process can exit", async () => {
+  // The ref'd budget timer must be cleared when the race settles. Measured
+  // while fixing this: a bare `delay()` timer survives its own race, so every
+  // successful read kept the process alive for up to the remaining budget —
+  // in the iOS audit that is up to 45 s of dead time per settled target, on a
+  // job whose whole reason for existing is a watchdog budget.
+  const source = readFileSync(new URL("../scripts/lib/native-safari.mjs", import.meta.url), "utf8");
+  assert.match(source, /clearTimeout\(expiredTimer\)/, "the settle budget timer must be cleared once the race settles");
+
+  // Behavioural check: run the settle in a child process. A leaked ref'd timer
+  // keeps that child alive past its own work; a cleared one lets it exit now.
+  const child = spawnSync(process.execPath, ["--input-type=module", "-e", `
+    import { waitForStableNativeTarget } from ${JSON.stringify(new URL("../scripts/lib/native-safari.mjs", import.meta.url).href)};
+    await waitForStableNativeTarget(() => Promise.resolve({ ready: true, conditions: {} }), { timeout: 45000 });
+    console.log("settled");
+  `], { encoding: "utf8", timeout: 10000 });
+  assert.equal(child.status, 0, `child exited ${child.status}: ${child.stderr}`);
+  assert.match(child.stdout, /settled/);
+  // If a 45 s timer had survived, this call would have been killed at 10 s.
 });

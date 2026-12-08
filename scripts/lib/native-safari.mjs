@@ -39,17 +39,21 @@ export async function waitForStableNativeTarget(read, { timeout = 45000, now = D
     // Nothing is relaxed: an expired read is never counted as a sample, and
     // running out of budget still throws.
     const EXPIRED = Symbol("settle-read-expired");
-    let target;
+    let target, expiredTimer;
     try {
       const readPromise = read();
       // The race loser may settle later; never let that become an unhandled
       // rejection (the aborting fetch rejects after this loop has moved on).
       readPromise.catch(() => {});
-      // The timer must be ref'd: it is the only thing bounding a read that never
-      // answers, so an unref'd timer lets a process whose sole pending work is
-      // this budget exit before the budget can expire (measured: exit 13,
-      // "unsettled top-level await", with no failure recorded at all).
-      const outcome = await Promise.race([readPromise, delay(Math.max(0, deadline - readStarted), EXPIRED)]);
+      // The timer must be ref'd while racing: it is the only thing bounding a
+      // read that never answers, and an unref'd timer lets a process whose sole
+      // pending work is this budget exit before it can expire (measured: exit
+      // 13, "unsettled top-level await", with no failure recorded at all). It
+      // must also be CLEARED once the race settles — a bare `delay()` timer
+      // survives its own race, so every successful read would keep the process
+      // alive for up to the remaining budget.
+      const budget = new Promise(resolve => { expiredTimer = setTimeout(() => resolve(EXPIRED), Math.max(0, deadline - readStarted)); });
+      const outcome = await Promise.race([readPromise, budget]);
       if (outcome === EXPIRED) {
         expiredReads++;
         recent.push({ ready: false, stableMatches: 0, expired: true,
@@ -63,6 +67,8 @@ export async function waitForStableNativeTarget(read, { timeout = 45000, now = D
       // keep the evidence that explains it.
       error.nativeTargetDiagnostics = { ...diagnostics(), lastReadError: error.message };
       throw error;
+    } finally {
+      clearTimeout(expiredTimer);
     }
     const key = target?.ready === true ? JSON.stringify(target) : undefined;
     stable = key && key === previous ? stable + 1 : 0;
