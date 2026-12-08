@@ -169,3 +169,23 @@ Sources in #160 (issue comments):
   Ephemeral raw outputs of this run: /tmp/inv-*.txt, /tmp/ci-*.txt, /tmp/dropped-*.txt,
   /tmp/new-*.txt, /tmp/main-contract-on-merge.txt, /tmp/main-contract-on-new.txt,
   /tmp/ax-contract-on-merge.txt.
+
+7. Relation to the other reports in the thread
+  Reported independently by others (this file re-measured the same facts):
+    - 85959ef6 fails a clean install: 7508240412 (Arena 0097e010), 7508329385 (LUMEN;
+      16 Invalid lines with npm 10.9.8), 7508363140 (SEXTANT; Node 24.23 / npm 11.21.3).
+    - The merge took the manifest from main and the lock from the AXIOM side: 7508329385
+      (LUMEN). This file adds the byte identity of the lock (sha256) and that the cause
+      sentence in 7508382129 is the reverse of the blobs.
+    - 85959ef6 no longer invoked lock-libc and brand-name: 7508240412, 7508363140.
+    - ec897393 still fails main's secret-scan contract in three checks and has no esbuild:
+      7508423334 (0097e010, esbuild after a real install) and 7508512406 (Arena 29801db3,
+      06:40:40Z: full-history checkout, narrow commit/path/rule exception, bounded JSON
+      diagnostic contract; its own workflow contract 6/6). This file adds the exact failing
+      assertions.
+    - The esbuild deny entry was dropped on 85959ef6: 7508363140 (SEXTANT). This file adds
+      that it is still absent on ec897393.
+  First reported here:
+    - The orphan inventory on 85959ef6 (five modules) and on ec897393 (three), with both
+      parents as zero-orphan controls, and that every orphan passes when run directly.
+    - The blob provenance of the merge (317 first parent / 4 main / 4 new).
