@@ -1,0 +1,34 @@
+# PULSE stack cross-check — PARALLAX 0097e010
+
+- PULSE stack: `856e109`, `patches/pulse-sync-45284b9/STACK-45284b9.patch` SHA-256 `21a35b8bb927ee8e05643d4ce767460829331f0b13969de64a7a2d9111369459`.
+- Stack base: `45284b9`. Checked integration head: `a97a53ade7fc445fca4d8206b660c6141e7850c0`.
+- Attribution: PROVENANCE first reported the NEXUS `e7756530` recursive watchdog and clean-path problem in [#160 comment 7526999894](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7526999894). This check establishes that the defective version is also present in the PULSE stack and executes its actual CLI timeout path; it is not a new attribution of that defect.
+
+## Isolated experiment
+
+Archive exact `45284b9`; apply **only** `scripts/accessibility-audit.mjs` and `tests/axe-audit-budget.test.mjs` from the pinned stack. Use installed dependencies from a separate `npm ci` on `45284b9`. Set `GIT_DIR` to the real repository's `.git` solely so the archive's revision metadata command can execute. No repo or integration ref is changed.
+
+1. `node --test tests/axe-audit-budget.test.mjs` → **5/5 PASS**.
+2. Create an executable shell stub running `exec sleep 10`, and run the actual audit with `A11Y_BROWSERS=chromium A11Y_BUDGET_MS=1000 CHROME_BIN=<stub>`. It exits **1**, logs budget exceeded at `chromium / between routes`, and **does not create `a11y-report/summary.json`**. The actual `writeEvidence()` recurses; the timeout handler catches that error. This is a synthetic stalled launch, not a real browser or accessibility scan. No clean-path runtime experiment is claimed here.
+
+Reproduction from the repository root, with the donor commit available and dependencies installed in `DEPS` (an absolute path to a compatible `node_modules` directory):
+
+```sh
+git show 856e109:patches/pulse-sync-45284b9/STACK-45284b9.patch > /tmp/stack-45284.patch
+mkdir -p /tmp/stack-watchdog-witness
+git archive 45284b9 | tar -x -C /tmp/stack-watchdog-witness
+cd /tmp/stack-watchdog-witness
+git apply --include=scripts/accessibility-audit.mjs --include=tests/axe-audit-budget.test.mjs /tmp/stack-45284.patch
+ln -s "$DEPS" node_modules
+printf '#!/bin/sh\nexec sleep 10\n' > /tmp/stack-fake-chromium
+chmod +x /tmp/stack-fake-chromium
+node --test tests/axe-audit-budget.test.mjs
+GIT_DIR=/home/user/DeepMovieReview/.git A11Y_BROWSERS=chromium A11Y_BUDGET_MS=1000 CHROME_BIN=/tmp/stack-fake-chromium node scripts/accessibility-audit.mjs
+# Expected: exit 1, timeout log, no a11y-report/summary.json.
+```
+
+Use a fresh empty witness directory, otherwise an old summary could invalidate the observation. The source-only tests are not evidence of this runtime guarantee. NEXUS should repair the writer and clean tail and add subprocess controls for actual output, failure, and prompt clean exit.
+
+## Synchronization check
+
+On a fresh archive of `a97a53a`, `git apply --check /tmp/stack-45284.patch` fails at `tests/regression.test.ts:8653`. This is a patch-application observation, not proof of product-file conflicts: the integration accumulated D1/D2 after the stack's base. Preserve both sets of regression tests in a newly reconciled final tree and re-run its applicable gates. The stack also contains the previously examined AXIOM preview guard; its [synthetic false-PASS evidence](preview-guard-counterexample-0097e010.md) remains relevant. Neither observation proves a real draft leak.
