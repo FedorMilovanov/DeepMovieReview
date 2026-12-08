@@ -1,0 +1,19 @@
+// Execute actual scan closure from donor and predecessor; stub browser/axe and renderer.
+// node probe.mjs /absolute/old-audit.mjs /absolute/bd-audit.mjs
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {resolve} from 'node:path';
+const [oldPath,newPath,actualPath]=process.argv.slice(2);assert.ok(oldPath&&newPath);const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
+function extract(path){const s=readFileSync(resolve(path),'utf8');let a=s.indexOf('const scan = async (state, scope = "document") => {');let b=s.indexOf('await scan("page");',a);assert.ok(a>=0&&b>a);return s.slice(a,b)+'\nawait scan("page");';}
+async function run(source,contrast,kind,actualResult){const events=[],files={},failures=[],report={results:[]};
+ const node={target:['#synthetic'],failureSummary:'synthetic violation',any:[],all:[],none:[]};
+ const result=actualResult??{passes:[{id:'label-content-name-mismatch'}],violations:kind==='violation'?[{id:'color-contrast',nodes:[node]}]:[],incomplete:kind.startsWith('incomplete')?[{id:'color-contrast',nodes:[node]}]:[],inapplicable:[]};
+ const window={axe:{run:async (_root,opts)=>{events.push({axeRunOnly:opts.runOnly});return result}}};const document={querySelector:()=>({})};
+ const page={waitForFunction:async()=>{},addScriptTag:async()=>{},evaluate:async(fn,arg)=>fn(arg),url:()=>'/synthetic'};
+ const render=async (_page,nodes)=>{events.push({renderedNodes:nodes.length});return {pass:kind==='incomplete-pass',ranges:[{pass:kind==='incomplete-pass'}],missing:[],tileLimit:false}};
+ const args={assert,page,axe:{source:''},ownsAxeScan:!contrast,CONTRAST_ONLY:contrast,route:'/',out:'synthetic',name:'chromium',width:390,id:'synthetic',browser:{version:()=> 'stub'},report,failure:message=>failures.push(message),writeFileSync:(p,data)=>{files[p]=JSON.parse(data)},restrictContrastToTargets:()=>false,renderedContrast:render,document,window};
+ const prior=process.env.A11Y_RENDERED_CONTRAST;process.env.A11Y_RENDERED_CONTRAST=String(contrast);try{await new AsyncFunction(...Object.keys(args),source)(...Object.values(args));}finally{if(prior===undefined)delete process.env.A11Y_RENDERED_CONTRAST;else process.env.A11Y_RENDERED_CONTRAST=prior;}
+ return {contrast,kind,events,failures,report,files};}
+const old=extract(oldPath),donor=extract(newPath);
+const rows={oldContrastViolation:await run(old,true,'violation'),newFullViolation:await run(donor,false,'violation'),newContrastViolation:await run(donor,true,'violation'),newContrastIncomplete:await run(donor,true,'incomplete'),newContrastIncompletePass:await run(donor,true,'incomplete-pass'),newContrastClean:await run(donor,true,'clean')};
+if(actualPath){const x=JSON.parse(readFileSync(resolve(actualPath),'utf8'));rows.actualChromiumFailure=await run(donor,true,'actual',x.find(r=>r.label==='failing-contrast').raw);rows.actualChromiumPass=await run(donor,true,'actual',x.find(r=>r.label==='passing-contrast').raw);assert.equal(rows.actualChromiumFailure.failures.length,0);assert.equal(rows.actualChromiumFailure.report.results.length,0);assert.equal(rows.actualChromiumPass.failures.length,0);}
+assert.equal(rows.oldContrastViolation.failures.length,1);assert.equal(rows.newFullViolation.failures.length,1);assert.equal(rows.newContrastViolation.failures.length,0);assert.equal(rows.newContrastViolation.report.results.length,0);assert.equal(Object.keys(rows.newContrastViolation.files).length,0);assert.equal(rows.newContrastIncomplete.failures.length,1);assert.ok(rows.newContrastIncomplete.events.some(e=>e.renderedNodes===1));assert.equal(rows.newContrastIncompletePass.failures.length,0);assert.ok(rows.newContrastIncompletePass.events.some(e=>e.renderedNodes===1));assert.equal(rows.newContrastClean.failures.length,0);
+console.log(JSON.stringify({old:resolve(oldPath),donor:resolve(newPath),scope:'actual scan closure; synthetic axe results and renderer, not full job/browser',rows},null,2));

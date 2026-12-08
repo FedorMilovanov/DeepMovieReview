@@ -1,0 +1,321 @@
+{
+  "old": "/tmp/sextant-bd/previous-audit.mjs",
+  "donor": "/tmp/sextant-bd/accessibility-audit.mjs",
+  "scope": "actual scan closure; synthetic axe results and renderer, not full job/browser",
+  "rows": {
+    "oldContrastViolation": {
+      "contrast": true,
+      "kind": "violation",
+      "events": [
+        {
+          "axeRunOnly": {
+            "type": "tag",
+            "values": [
+              "wcag2a",
+              "wcag2aa",
+              "wcag21a",
+              "wcag21aa",
+              "wcag22aa",
+              "best-practice"
+            ]
+          }
+        }
+      ],
+      "failures": [
+        "synthetic/page: color-contrast: [{\"target\":[\"#synthetic\"],\"summary\":\"synthetic violation\"}]"
+      ],
+      "report": {
+        "results": [
+          {
+            "browser": "chromium",
+            "version": "stub",
+            "width": 390,
+            "route": "/",
+            "url": "/synthetic",
+            "state": "page",
+            "scope": "document",
+            "violations": 1,
+            "review": [],
+            "file": "synthetic-page.json"
+          }
+        ]
+      },
+      "files": {
+        "synthetic/synthetic-page.json": {
+          "passes": [
+            {
+              "id": "label-content-name-mismatch"
+            }
+          ],
+          "violations": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "#synthetic"
+                  ],
+                  "failureSummary": "synthetic violation",
+                  "any": [],
+                  "all": [],
+                  "none": []
+                }
+              ]
+            }
+          ],
+          "incomplete": [],
+          "inapplicable": []
+        }
+      }
+    },
+    "newFullViolation": {
+      "contrast": false,
+      "kind": "violation",
+      "events": [
+        {
+          "axeRunOnly": {
+            "type": "tag",
+            "values": [
+              "wcag2a",
+              "wcag2aa",
+              "wcag21a",
+              "wcag21aa",
+              "wcag22aa",
+              "best-practice"
+            ]
+          }
+        }
+      ],
+      "failures": [
+        "synthetic/page: color-contrast: [{\"target\":[\"#synthetic\"],\"summary\":\"synthetic violation\"}]"
+      ],
+      "report": {
+        "results": [
+          {
+            "browser": "chromium",
+            "version": "stub",
+            "width": 390,
+            "route": "/",
+            "url": "/synthetic",
+            "state": "page",
+            "scope": "document",
+            "violations": 1,
+            "review": [],
+            "file": "synthetic-page.json"
+          }
+        ]
+      },
+      "files": {
+        "synthetic/synthetic-page.json": {
+          "passes": [
+            {
+              "id": "label-content-name-mismatch"
+            }
+          ],
+          "violations": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "#synthetic"
+                  ],
+                  "failureSummary": "synthetic violation",
+                  "any": [],
+                  "all": [],
+                  "none": []
+                }
+              ]
+            }
+          ],
+          "incomplete": [],
+          "inapplicable": []
+        }
+      }
+    },
+    "newContrastViolation": {
+      "contrast": true,
+      "kind": "violation",
+      "events": [
+        {
+          "axeRunOnly": {
+            "type": "rule",
+            "values": [
+              "color-contrast"
+            ]
+          }
+        }
+      ],
+      "failures": [],
+      "report": {
+        "results": []
+      },
+      "files": {}
+    },
+    "newContrastIncomplete": {
+      "contrast": true,
+      "kind": "incomplete",
+      "events": [
+        {
+          "axeRunOnly": {
+            "type": "rule",
+            "values": [
+              "color-contrast"
+            ]
+          }
+        },
+        {
+          "renderedNodes": 1
+        }
+      ],
+      "failures": [
+        "synthetic/page: rendered contrast requires review: 1 ranges, 0 missing owners, tileLimit=false"
+      ],
+      "report": {
+        "results": [
+          {
+            "browser": "chromium",
+            "version": "stub",
+            "width": 390,
+            "route": "/",
+            "state": "page-rendered-contrast",
+            "scope": "whole-document targets: paired native renderer text-range backgrounds",
+            "file": "synthetic-page-rendered.json",
+            "needsReview": true
+          }
+        ]
+      },
+      "files": {
+        "synthetic/synthetic-page-rendered.json": {
+          "violations": [],
+          "incomplete": [],
+          "actions": [
+            {
+              "label": "finite rendered contrast assessment",
+              "assessment": {
+                "pass": false,
+                "ranges": [
+                  {
+                    "pass": false
+                  }
+                ],
+                "missing": [],
+                "tileLimit": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "newContrastIncompletePass": {
+      "contrast": true,
+      "kind": "incomplete-pass",
+      "events": [
+        {
+          "axeRunOnly": {
+            "type": "rule",
+            "values": [
+              "color-contrast"
+            ]
+          }
+        },
+        {
+          "renderedNodes": 1
+        }
+      ],
+      "failures": [],
+      "report": {
+        "results": [
+          {
+            "browser": "chromium",
+            "version": "stub",
+            "width": 390,
+            "route": "/",
+            "state": "page-rendered-contrast",
+            "scope": "whole-document targets: paired native renderer text-range backgrounds",
+            "file": "synthetic-page-rendered.json",
+            "needsReview": false
+          }
+        ]
+      },
+      "files": {
+        "synthetic/synthetic-page-rendered.json": {
+          "violations": [],
+          "incomplete": [],
+          "actions": [
+            {
+              "label": "finite rendered contrast assessment",
+              "assessment": {
+                "pass": true,
+                "ranges": [
+                  {
+                    "pass": true
+                  }
+                ],
+                "missing": [],
+                "tileLimit": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "newContrastClean": {
+      "contrast": true,
+      "kind": "clean",
+      "events": [
+        {
+          "axeRunOnly": {
+            "type": "rule",
+            "values": [
+              "color-contrast"
+            ]
+          }
+        }
+      ],
+      "failures": [],
+      "report": {
+        "results": []
+      },
+      "files": {}
+    },
+    "actualChromiumFailure": {
+      "contrast": true,
+      "kind": "actual",
+      "events": [
+        {
+          "axeRunOnly": {
+            "type": "rule",
+            "values": [
+              "color-contrast"
+            ]
+          }
+        }
+      ],
+      "failures": [],
+      "report": {
+        "results": []
+      },
+      "files": {}
+    },
+    "actualChromiumPass": {
+      "contrast": true,
+      "kind": "actual",
+      "events": [
+        {
+          "axeRunOnly": {
+            "type": "rule",
+            "values": [
+              "color-contrast"
+            ]
+          }
+        }
+      ],
+      "failures": [],
+      "report": {
+        "results": []
+      },
+      "files": {}
+    }
+  }
+}
