@@ -47,7 +47,15 @@ export function rectangleContrast(image, rectangle, foreground) {
       const onWhite = [r * a + 255 * (1 - a), g * a + 255 * (1 - a), b * a + 255 * (1 - a)];
       const ratioBlack = contrast(foreground, onBlack);
       const ratioWhite = contrast(foreground, onWhite);
-      if (ratioBlack <= ratioWhite) {
+      const lumBlack = luminance(onBlack);
+      const lumWhite = luminance(onWhite);
+      const lumFg = luminance(foreground.slice(0, 3));
+      if (lumBlack <= lumFg && lumFg <= lumWhite) {
+        // L(C(B)) spans [lumBlack, lumWhite] continuously; when L(fg) lies
+        // inside this interval, an interior background B* yields contrast 1.0.
+        ratio = 1;
+        worstRgb = foreground.slice(0, 3);
+      } else if (ratioBlack <= ratioWhite) {
         ratio = ratioBlack;
         worstRgb = onBlack;
       } else {

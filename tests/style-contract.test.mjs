@@ -625,6 +625,10 @@ test("rendered contrast conservatively composites near-opaque pixels and rejects
   const opaqueMin = rectangleContrast(opaque, { x: 0, y: 0, width: 1, height: 1 }, [245, 245, 245, 1]).minimum;
   const nearOpaqueMin = rectangleContrast(nearOpaque, { x: 0, y: 0, width: 1, height: 1 }, [245, 245, 245, 1]).minimum;
   assert.ok(nearOpaqueMin > 1 && nearOpaqueMin < opaqueMin);
+  // Counterexample: when L(fg) lies inside [L(onBlack), L(onWhite)], endpoints
+  // overestimate contrast (~4.545), whereas an interior substrate yields 1.0.
+  const interior = { width: 1, height: 1, data: Buffer.from([117, 117, 117, 1]) };
+  assert.equal(rectangleContrast(interior, { x: 0, y: 0, width: 1, height: 1 }, [117, 117, 117, 1]).minimum, 1);
   assert.throws(() => rectangleContrast(transparent, { x: 0, y: 0, width: 1, height: 1 }, [245, 245, 245, 1]), /transparent/);
 });
 
