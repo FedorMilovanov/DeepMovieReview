@@ -137,7 +137,21 @@ export async function nativeSafari(capabilities = {}, { beforeSession = async ()
       assert.ok(response.ok && !result.value?.error, JSON.stringify(result));
       return result.value;
     } catch (error) {
-      throw new Error(`SafariDriver ${method} ${path}: ${error.message}`, { cause: error });
+      // A dead socket says nothing on its own. Measured on run 47960168987: the
+      // audit failed with `SafariDriver POST /session/…/url: fetch failed` and
+      // the annotation carried no evidence of why — while the driver's exit
+      // status and the last 8 KB of its own stderr sat in `diagnostics`,
+      // captured and unreachable. A socket that dies mid-session is the one case
+      // where that output IS the diagnosis, so attach it here instead of only in
+      // the outer catch (which is not reached when a later phase swallows the
+      // error, as the audit's does).
+      const exited = driver.exitCode !== null || driver.signalCode !== null;
+      const driverState = exited
+        ? `driver exited (code=${driver.exitCode}, signal=${driver.signalCode})`
+        : "driver still running";
+      throw new Error(
+        `SafariDriver ${method} ${path}: ${error.message} — ${driverState}; driver output tail:\n${diagnostics.slice(-4000)}`,
+        { cause: error });
     }
   }
   try {
