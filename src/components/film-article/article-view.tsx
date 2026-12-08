@@ -389,7 +389,10 @@ function OpeningKnowledgeDiagram() {
   );
 }
 
-/** Editorial placement, using only items that survived the server spoiler/rights projection. */
+/** Editorial placement, using only items that survived the server spoiler/rights projection.
+ *  The table is Film 001's layout: its ids name paragraphs inside that one
+ *  article. It is looked up only for the film that declared it, so a second
+ *  package reusing a local id does not inherit these positions. */
 const trumanStillPlacement: Record<string, string> = {
   "truman-article-anchor-rain": "truman-article-machine-rain",
   "truman-article-anchor-ghost": "truman-article-machine-4",
@@ -409,13 +412,15 @@ const trumanStillPlacement: Record<string, string> = {
   "truman-article-anchor-nothing-left": "truman-article-morality-4",
 };
 
-function readingBlocks(section: ArticleSection): ArticleBlock[] {
+function readingBlocks(section: ArticleSection, filmSlug: string): ArticleBlock[] {
   const targets = new Set(section.blocks.map(block => block.id));
   const placements = new Map<string, Extract<ArticleBlock, { kind: "timeline" }>["items"]>();
   const rest = section.blocks.map(block => {
     if (block.kind !== "timeline") return block;
     const items = block.items.filter(item => {
-      const target = trumanStillPlacement[item.id];
+      // The placement belongs to one film's article; another film keeps its
+      // frames in the timeline it authored.
+      const target = filmSlug === "the-truman-show" ? trumanStillPlacement[item.id] : undefined;
       if (!item.still || !target || !targets.has(target)) return true;
       placements.set(target, [...(placements.get(target) ?? []), item]);
       return false;
@@ -533,7 +538,7 @@ export function ArticleView({
           <div className="articleBody">
             {/* Projection keeps every block in its original section order; the
                 compact position key avoids serializing long editorial IDs twice. */}
-            {readingBlocks(section).map((block) => (
+            {readingBlocks(section, filmSlug).map((block) => (
               <Fragment key={block.id}>
                 <TrumanArticleBlock block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel}
                   sessionInvite={sessionInvite} bondsInvite={bondsInvite}
