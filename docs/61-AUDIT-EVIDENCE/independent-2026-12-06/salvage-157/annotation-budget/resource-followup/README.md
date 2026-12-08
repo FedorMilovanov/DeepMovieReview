@@ -18,3 +18,7 @@ Only inputs of at most 4096 UTF-16 units are encoded whole to preserve exact sho
 Scratch memory failures ran outside repository; A/B negative control disabled core dumps. Replay logs retain the exact test verdicts; log trailing whitespace normalized. Output remains <=4096 escaped UTF-8 bytes including workflow prefix/excluding stdout newline. No audit verdict or evidence failure weakened.
 
 Reproduction: Node24 `node --test tests/interrupted-reader-diagnostics.test.mjs`; A/B set DMR_DIAGNOSTIC_SCRIPT to archived ee64 reporter with its real helper. CLI child inherits current Node and limits only its own heap. Do not substitute fake fs or workflow escaping.
+
+## Closed-scope readiness on stabilization head 97607faf
+
+Exact #160 head remained `97607faf8a1f3b79becb2bae8a16a221c2fc496d` at this check. Reporter, helper and original test file are byte-identical from a97 to 976 (`canonical-976-scope.json`). The **same replacement patch**, SHA256 `106dc664cb18eec71f9ffad07aaccaa7af31b421ec7094496894b56b60236365`, applies with git apply --check and actual apply on a fresh partial archive; CLI **14/14 PASS**, including limited-heap input (`canonical-976-replay.log`). No new patch variant, manifest edit, or claim of full-tree acceptance. It is ready for explicit integrator adoption/deferral, NOT already integrated. Current docs/116 §14 has no disposition for this replacement; requested one in that existing matrix rather than opening another delivery list.

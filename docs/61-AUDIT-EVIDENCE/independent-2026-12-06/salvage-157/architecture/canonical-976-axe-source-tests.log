@@ -1,0 +1,15 @@
+✔ no navigation or idle wait is left on Playwright's invisible default (2.029945ms)
+✔ the bounds are faster than the default they replace (0.509442ms)
+✔ Playwright's own default is what the old code inherited (59.230473ms)
+✔ a hung audit still writes evidence and exits non-zero (0.766818ms)
+✔ the watchdog is cleared on the clean path so it cannot delay a success (0.32734ms)
+✔ a single hung route is bounded, so the audit continues instead of dying (0.516488ms)
+✔ the route budget cannot itself overrun the audit budget (1.842697ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.828829

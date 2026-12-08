@@ -1,0 +1,17 @@
+[
+  {
+    "path": "scripts/report-interrupted-reader.mjs",
+    "a97To976Unchanged": true,
+    "sha256": "11555895bda359023cae5752a000c041aa3be6a579ec7b15681fef2eea382e26"
+  },
+  {
+    "path": "scripts/lib/audit-report.mjs",
+    "a97To976Unchanged": true,
+    "sha256": "195d5bc7610250672ee6e45db838e2bd554ca24a440a05fe4fa7673ec94803ae"
+  },
+  {
+    "path": "tests/interrupted-reader-diagnostics.test.mjs",
+    "a97To976Unchanged": true,
+    "sha256": "8b8b242069808108544fed6189b2c5ccbf2dabea504932f1979accb3dbad7bcd"
+  }
+]
