@@ -356,7 +356,29 @@ the job emits no log line at all, and a job that never starts cannot be diagnose
 from its own output. Everything this branch changed in that job is the readiness
 barrier above; the XCTest timeout in run 2 remains unexplained by this work.
 
-A second job failed in the same run and is **not** attributable to this branch:
+`app-shell` also failed in run 47950970341, in the reading-quality audit:
+`full article and SIRIUS round trip on desktop` reported
+`requests did not settle: /_next/static/chunks/148e-….js`. It is **not** a
+deterministic regression and it is **not** proven to be a flake either:
+
+- The same check passes locally on this branch's code: 33/33 checks, 0 failures,
+  zero "did not settle" lines, against a cold `next start` built from the same
+  commit.
+- It passed in run 47924552060 and failed in 47950970341. Between them this
+  branch changed `scripts/lib/native-safari.mjs` (imported only by the iOS
+  scripts, not by this audit), `package.json`, tests and docs — nothing this
+  audit executes.
+- The mechanical reason it can pass and fail on identical code is in the numbers:
+  the check takes 2 954 ms locally and 11 496 ms on the runner, against a 10 000 ms
+  settle deadline. The gate excuses a delivered script even without a
+  `requestfinished` event, so the failure needs a chunk with **no response at
+  all** inside that window — reachable when the whole check is already 3.9×
+  slower, and the reason this is intermittent rather than deterministic.
+
+So: reproduced as a margin problem, not reproduced as a failure, and no cause
+claimed. Recorded rather than dismissed.
+
+`Actual AT (macos-15)` failed in the same run and is not attributable either:
 `Actual AT (macos-15)` passed on run 47924552060's predecessor and failed here on
 `structural heading navigation` — VoiceOver reported `Heading not found` and the
 audit asserted the real spoken output rather than accepting the rotor. The two
