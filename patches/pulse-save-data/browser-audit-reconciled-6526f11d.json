@@ -1,0 +1,64 @@
+{
+  "tree": "6526f11db8fbbffee32853c97d9093eb64c0c360 + pulse-save-data 0001-0003",
+  "total": 569,
+  "passed": 569,
+  "failed": [],
+  "saveDataChecks": [
+    {
+      "name": "home save-data: the provider reads the connection and reports data saver",
+      "passed": true,
+      "details": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "videos": 7,
+        "videosWithSource": 0,
+        "posters": 3
+      }
+    },
+    {
+      "name": "home save-data: no video element carries a source",
+      "passed": true,
+      "details": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "videos": 7,
+        "videosWithSource": 0,
+        "posters": 3
+      }
+    },
+    {
+      "name": "home save-data: the hero stays on its still plate",
+      "passed": true,
+      "details": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "videos": 7,
+        "videosWithSource": 0,
+        "posters": 3
+      }
+    },
+    {
+      "name": "home save-data: zero .mp4 requests with the reel in view",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "home full data (control): the hero loop attaches its source and requests media",
+      "passed": true,
+      "details": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "heroWithSource": 2,
+        "requests": 1
+      }
+    }
+  ],
+  "gates": {
+    "tsc": "clean",
+    "eslint": "0/0",
+    "run-regression-tests": "271/271",
+    "style-contract": "PASS",
+    "build": "OK (DMR_PREVIEW_CONTENT_ENABLED=true)"
+  },
+  "fontsPatch": "git apply --check PASS after series (not built/measured on this tree)"
+}

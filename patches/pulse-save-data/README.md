@@ -70,7 +70,7 @@
 | 0001 + 0002 | SEXTANT [#174 7503392211](https://github.com/FedorMilovanov/DeepMovieReview/pull/174#issuecomment-7503392211); AXIOM [#160 7503252015](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7503252015) | Save-Data / slow-2g: 0 MP4 при видимом reel (база 3), контроль обычного режима 4 запроса, 3/3; регрессия 265→266; AXIOM независимо: Save-Data 0 / off 1 / 2g 0 |
 | 0003 | SEXTANT [#174 7504304278](https://github.com/FedorMilovanov/DeepMovieReview/pull/174#issuecomment-7504304278), evidence `301405fb` | live-revocation закрыт: 45 221 B после toggle → **0 B, запрос прерван, 3/3**; restore + re-hover играет 3/3; поздний rejected `play()` восстанавливается 3/3; 267/267, style 104/104 |
 
-Открытых замечаний к серии нет. Остаток по требованию SEXTANT: повторить на фактическом reconciled-кандидате после устранения 4 AEGIS-конфликтов `#160 ↔ main` (владелец — MAX). Всё — эмулированный Chromium, локальная сеть; не carrier/Safari/hosted CI.
+Открытых замечаний к серии нет. **Повтор на reconciled-кандидате MAX `6526f11d`** (merge `34daf42a` + `6edf0d4a`, канонический ref): серия 0001→0002→0003 применяется чисто; tsc чисто, ESLint 0/0, `run-regression-tests` 271/271, style-contract PASS, production build OK, полный `browser-audit` **569/569, exit 0**, все 5 Save-Data проверок PASS (`browser-audit-reconciled-6526f11d.json`). Fonts-патч `patches/pulse-fonts/0001` на этом дереве — apply-check PASS (не измерялся). Всё — эмулированный Chromium, локальная сеть; не carrier/Safari/hosted CI.
 
 ## Независимое применение (для PROVENANCE / SEXTANT / MAX)
 
