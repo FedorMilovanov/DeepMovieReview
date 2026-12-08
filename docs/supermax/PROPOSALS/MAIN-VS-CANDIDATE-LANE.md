@@ -467,3 +467,80 @@ check("COMPAT", "C03", ":has() используется только внутр�
 `sceneStudyEntry.anchorBlockId === block.id` по-прежнему сопоставляются по ID.
 Для них нужна привязка в данных фильма, а не в JSX — это отдельная дельта,
 и `article-view` тут не единственный владелец.
+
+---
+
+# 11. Измеренные числа Film 001 применялись к каждому пакету
+
+## Дефект, названный в `PR #153` комментарий `7506066722` (ASTRO W01, пункт 1)
+
+> `src/data/film-registry.ts:20–21` адресует measurement resolver только slug
+> Трумана, но передаёт `trumanMeasuredDigitStrings` всем фильмам.
+
+Так и было: `resolveArticleMeasurement` скоупился по slug, а
+`articleMeasuredValues` — **нет**, это был один массив на все пакеты.
+
+## Замер
+
+```
+Truman measured digit strings: 20
+sample: [ '1019', '695', '6.06', '1018', '5.64', '6177.792' ]
+```
+
+Двадцать чисел мастер-записи Film 001 проверялись в прозе **любого** фильма.
+Прогон через настоящий `validateFilmArticle`:
+
+| контекст | вердикт на «Документ упоминает 1019 год.» во втором фильме |
+|---|---|
+| значения Трумана (как было) | **FAIL** — `prose contains the measured value "1019"` |
+| собственный набор фильма (пустой) | ошибок нет |
+
+То есть второй фильм получал сразу два неверных ответа: его собственное
+измеренное число объявлялось «набранным руками», а число Трумана считалось
+проверенным там, где оно ничем не подтверждено.
+
+## Почему это не сработало как продуктовая регрессия сегодня
+
+В реестре 4 пакета, и **только у Трумана есть статья** (`pilot-film`,
+`second-fixture`, `the-fast-and-the-furious` — без `article`). Поэтому дефект
+латентен, как и находка AXIOM в `b21d4484`: он ждал первого фильма со своей
+статьёй. Латентность — не оправдание: класс дефекта реален, а цена ошибки —
+ложный отказ публикации чужой статьи.
+
+## Правка
+
+Тип стал функцией slug, как и соседний resolver:
+
+```diff
+-  articleMeasuredValues?: string[];
++  articleMeasuredValues?: (slug: string) => readonly string[] | undefined;
+```
+
+```diff
+-  articleMeasuredValues: trumanMeasuredDigitStrings,
++  articleMeasuredValues: (slug) => slug === "the-truman-show" ? trumanMeasuredDigitStrings : undefined,
+```
+
+Оба места вызова в `film-package-integrity.ts` (статья и investigation) теперь
+спрашивают набор **этого** slug. Заодно `measuredValues` в
+`film-article-integrity.ts` и `film-investigation-integrity.ts` стал
+`readonly string[]` — потребитель не должен уметь менять чужой dataset.
+
+## Гейт
+
+`tests/measured-values-scope.test.mjs` (3 проверки, стадия 1):
+
+1. реестр объявляет `articleMeasuredValues` либо функцией по slug, либо никак —
+   но не голым массивом;
+2. каждое место вызова в валидаторе передаёт
+   `options.articleMeasuredValues?.(filmPackage.film.slug)`;
+3. негативный контроль: голый массив обязан быть найден.
+
+Мутация: вернуть `trumanMeasuredDigitStrings` напрямую → **FAIL 1/3**,
+восстановить → **3/3**.
+
+## Границы
+
+Это закрывает только пункт 1 находки ASTRO. Пункт 2 — 16 раскладок кадров и
+`anchorBlockId` по литеральным ID — остаётся открытым и требует привязки в
+данных фильма. Ни один чужой `ref` при этом не менялся.

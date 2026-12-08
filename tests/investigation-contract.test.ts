@@ -50,7 +50,7 @@ function trumanValidationOptions(): FilmPackageValidationOptions {
   return {
     resolveArticleMeasurement: (ref, slug) =>
       slug === "the-truman-show" ? trumanMeasurementMetadata(ref) : undefined,
-    articleMeasuredValues: trumanMeasuredDigitStrings,
+    articleMeasuredValues: (slug) => (slug === "the-truman-show" ? trumanMeasuredDigitStrings : undefined),
     resolveArticleContextSources: () =>
       new Set(theTrumanShowProductionDossier.sources.map((source) => source.id)),
     resolveProductionClaims: (slug) => productionClaimValidationMap(getProductionDossier(slug)),

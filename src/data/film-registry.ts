@@ -18,7 +18,10 @@ const rawFilmPackages = [...fixtureFilmPackages, theTrumanShowCanonicalPackage, 
 
 assertValidFilmRegistry(rawFilmPackages, {
   resolveArticleMeasurement: (ref, slug) => slug === "the-truman-show" ? trumanMeasurementMetadata(ref) : undefined,
-  articleMeasuredValues: trumanMeasuredDigitStrings,
+  // The measured digits belong to Film 001's master. Handing them to every
+  // package made a second film's own numbers read as retyped prose, and made
+  // Truman's numbers unverified for it at the same time.
+  articleMeasuredValues: (slug) => slug === "the-truman-show" ? trumanMeasuredDigitStrings : undefined,
   resolveArticleContextSources: (slug) => {
     const dossier = getProductionDossier(slug);
     return dossier ? new Set(dossier.sources.map((source) => source.id)) : undefined;

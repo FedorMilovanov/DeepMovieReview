@@ -143,8 +143,13 @@ function sourceModules(filmPackage: FilmPackage): SourcesMethodModule[] {
  */
 export type FilmPackageValidationOptions = {
   resolveArticleMeasurement?: (ref: ArticleMeasurementRef, filmSlug: string) => ArticleMeasurementMetadata | undefined;
-  /** Digit strings the master measured; prose may not retype them. */
-  articleMeasuredValues?: string[];
+  /**
+   * Digit strings the film's own master measured; prose may not retype them.
+   * Scoped by slug for the same reason `resolveArticleMeasurement` is: the
+   * numbers belong to one film's dataset, and a number that is measured for
+   * Film 001 is unverified prose in any other package.
+   */
+  articleMeasuredValues?: (slug: string) => readonly string[] | undefined;
   /** Per-film dossier source resolver; avoids treating ideas as film evidence. */
   resolveArticleContextSources?: (slug: string) => ReadonlySet<string> | undefined;
   /**
@@ -978,7 +983,7 @@ export function validateFilmPackage(
       resolveMeasurement: options.resolveArticleMeasurement
         ? (ref) => options.resolveArticleMeasurement!(ref, filmPackage.film.slug)
         : undefined,
-      measuredValues: options.articleMeasuredValues,
+      measuredValues: options.articleMeasuredValues?.(filmPackage.film.slug),
       contextSourceIds: options.resolveArticleContextSources?.(filmPackage.film.slug),
       moduleLevels: new Map(filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.spoilerLevel])),
       // Illustrations are declared once, in their own registry: the package only
@@ -1002,7 +1007,7 @@ export function validateFilmPackage(
       resolveMeasurement: options.resolveArticleMeasurement
         ? (ref) => options.resolveArticleMeasurement!(ref, filmPackage.film.slug)
         : undefined,
-      measuredValues: options.articleMeasuredValues,
+      measuredValues: options.articleMeasuredValues?.(filmPackage.film.slug),
       resolveIllustration: options.resolveIllustration,
       productionClaimsById: options.resolveProductionClaims?.(filmPackage.film.slug),
     }),

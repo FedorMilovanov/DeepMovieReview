@@ -4151,7 +4151,7 @@ test("Film 001 research scene rewire bridges the old registry to the canonical i
 test("Film 001 canonical package satisfies the full integrity graph", () => {
   const errors = validateFilmPackage(theTrumanShowCanonicalPackage, {
     resolveArticleMeasurement: (ref, slug) => slug === "the-truman-show" ? trumanMeasurementMetadata(ref) : undefined,
-    articleMeasuredValues: trumanMeasuredDigitStrings,
+    articleMeasuredValues: (slug) => (slug === "the-truman-show" ? trumanMeasuredDigitStrings : undefined),
     resolveArticleContextSources: () => new Set(theTrumanShowProductionDossier.sources.map((source) => source.id)),
     resolveProductionClaims: () => productionClaimValidationMap(theTrumanShowProductionDossier),
     resolveIllustration: illustrationFacts,

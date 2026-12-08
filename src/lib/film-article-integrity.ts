@@ -127,7 +127,7 @@ export type ArticleIntegrityContext = {
    * contain any of them: measured numbers are rendered from the dataset so they
    * cannot drift.
    */
-  measuredValues?: string[];
+  measuredValues?: readonly string[];
   /**
    * Resolves an illustration by asset id. Returns what the picture is and
    * where it came from, so the validator can refuse anything that is not an
