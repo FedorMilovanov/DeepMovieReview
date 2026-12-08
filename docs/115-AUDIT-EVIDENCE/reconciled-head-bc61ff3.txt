@@ -1,0 +1,99 @@
+Exact head bc61ff3: inventory, runner, reader gate, the head's own audit, and the portable gate delta
+(read-only for every ref except this branch, 2026-12-08 17:26-17:59 UTC)
+
+Branch: arena/9b33a47f-deepmoviereview (VECTOR), head fe6dc51; this file and the patch beside it are
+what this round adds. Canonical head: arena/79915da1-deepmoviereview =
+bc61ff3de81dbe65c07be864d83651c77eccbb9c ("fix(evidence): intake PROVENANCE tooling+ledger portable
+(no captions) with FORGE test-list union", 2026-12-08 17:07:35Z), parent 12ff898c.
+Node 24.19.0, npm 11.17.0, Chromium 158.0.8127.0 (headless), playwright-core 1.64.1,
+ffmpeg 9.0.2 / ffprobe 4.0.2 on PATH. Servers: bc61ff3 on 3214, 6526f11d on 3215 (production builds).
+
+1. The head is the union measured in next-landing-inventory.txt section 6
+  Delta from 12ff898c: exactly eight paths - package.json, scripts/lib/evidence-publisher.mjs,
+  scripts/lib/native-safari.mjs, scripts/report-interrupted-reader.mjs, src/lib/evidence-review.ts,
+  tests/evidence-transfer.test.mjs, and the new tests/interrupted-reader-diagnostics.test.mjs and
+  tests/ledger-status-contract.test.mjs.
+  The seven non-package.json blobs are byte-identical to that section's overlay
+  (997fc65e, 486ba86f, 96ef212f, 2424787a, a072f007, 41c4baee, 7d82885b).
+  package.json differs from 12ff898c in the npm test line only: 14 tokens - the nine, FORGE's two,
+  then interrupted-reader-diagnostics, workflow-security-contract, ledger-status-contract.
+  The article document is the same on both builds: /films/the-truman-show?spoilers=full is 2330726
+  bytes on each, and the two responses differ in one 20-character value only, the Next.js build ID.
+
+2. Inventory on the exact head
+  15 .test.mjs checked in, 14 named by npm test, 1 by the secret-scan step
+  (tests/gitleaks-report.test.mjs), 0 orphans; 6 .test.ts executed by the regression runner;
+  21 test files in all. That is the 15/14/1/0 union predicted in next-landing-inventory.txt.
+  This branch's runner (tests/test-inventory.test.mjs, copied in as tests/zz-inventory-runner.mjs):
+    v every checked-in Node test module is executed by npm test or by a workflow   PASS
+    x every compiled TypeScript test is executed by the regression runner         FAIL (hand list)
+    v every checked-in Python test is discovered by a workflow                     PASS
+  The second assertion is the runner's known limitation, the same on every tree it has been run on.
+
+3. Runner on the exact head
+  Tree: git archive of bc61ff3, given the real commit as HEAD (objects through an alternate, index
+  from the same tree); git status clean, 656 tracked files.
+  npm ci: 325 packages, exit 0.
+  npm test: 195/195 + 269/269, exit 0.   lint: 0 warnings, 0 errors (274 files).
+  Without the Git metadata the same tree fails four tests that call git rev-parse HEAD or
+  git ls-files (evidence-transfer x2, ios-gesture x2): a harness artifact, not a tree defect.
+
+4. Portable gate delta
+  docs/115-AUDIT-EVIDENCE/reader-control-gate-bc61ff3.patch, sha256
+  5bd8b0ccba0a2f5605f39870530d6a02275b815ded9bf7af2532a2d24cc94c41, 732 lines: one new file
+  scripts/reader-control-audit.mjs (blob e229c43d), no other path.
+  On a fresh archive of bc61ff3: git apply --check exit 0, applied, blob e229c43d.
+  In the exact-head tree: lint with the delta 0/0 (275 files).
+  The script needs playwright-core (already a devDependency of the head), CHROME_BIN and a running
+  server; its usage is in the file header. It is not registered in the head's npm test, and nothing
+  else in the head is touched.
+
+5. Reader gate on the exact head (port 3214, delta applied)
+  24 cases x 3 rounds: 72 runs, 18 not as expected - the same six cases as on this branch and on
+  6526f11d - 0 harness errors, 0 runs with page errors; exit 1.
+  Page scroll calls: 2 corrective (wheel-during-hold, pagedown-during-hold), 27 overriding.
+  residual early input 12, restored position overridden 9, other script scroll after input 6,
+  corrected geometry only 2.
+  Request identity: the page named the request in 0 of 72 runs.
+  observer-cleanup: leaked 3/3 - one page observer on body, {childList, subtree}, created
+  981 / 1027 / 907 ms, hold settled 3840 / 3874 / 3801 ms, deliveries 4, never disconnected;
+  control-observer-disconnected clean 3/3; control-observer-leaking leaked 3/3.
+  Reading measure 564.48px in 9 of the 63 runs that measure it; 720px otherwise.
+
+6. The head's own canonical reader audit (scripts/canonical-reader-audit.mjs, blob 54477ab1)
+  It is intermittent in this sandbox, on both trees. Every failure is the cold-anchor check at a
+  300 ms font delay with negative drift; DMR_COLD_ANCHOR_DEFECT was not set, so it was fatal. The
+  script documents that signature as its known defect and quarantines it only with an explicit
+  issue reference; the head's workflows do not set the variable.
+  run   bc61ff3 (3214)                              6526f11d (3215)
+  1     fail 768x1024   top -423.41 expected 206    fail 1440x900  top -113.52 expected 194
+  2     fail 1440x900   top -113.52 expected 194    pass 91/91 (106 s)
+  3     pass 91/91 (103 s)                          fail 768x1024  top -423.41 expected 206
+  4     pass 91/91 (114 s)                          fail 1280x800  top 1.28 expected 182
+  5     pass 91/91 (118 s)                          pass 91/91 (123 s)
+  6     fail 768x1024   top -423.41 expected 206    pass 91/91 (118 s)
+  7     fail 1920x1080  top -28.05 expected 206     -
+  total 4 failed / 3 passed of 7                   3 failed / 3 passed of 6
+  Run 1 on 3214 followed the reader gate in the same process; runs 2-7 are alternating rounds.
+  The two trees fail with the same geometry per viewport. The article document is identical
+  (section 1), so the eight-path delta of the new head is not what fails.
+
+  Cold landings measured on their own (docs/115-AUDIT-EVIDENCE/cold-anchor-10x.mjs and a copy with
+  the delay as an argument; 10 cold landings per viewport, 768x1024 and 1280x800):
+    700 ms  bc61ff3   10/10 and 10/10, drifts -0.41 and +0.28      6526f11d  10/10 and 10/10, same
+    300 ms  bc61ff3   10/10 and 10/10, drifts -0.41 and +0.28      6526f11d   9/10 and  9/10
+                     (one run -159.41 at 768, one run -180.72 at 1280)
+  These are the drifts this branch's own build gives at 700 ms (cold-anchor-10x-700ms.txt).
+  At 1280 the browser's own fragment landing is 180.7px past the line before the anchor corrects
+  it, which is the -180.72 drift of the failing run.
+
+7. Not established
+  - The head's own audit in hosted CI: not run here.
+  - Why the 300 ms cold landing loses its aim in this sandbox about half of the audit's runs and
+    rarely in the 10x procedure: not established. The audit launches Chromium without
+    --disable-dev-shm-usage and runs seven history journeys first; /dev/shm is 2 GB; no other
+    process of mine was running during the alternating rounds.
+  - That the new head is better or worse than 6526f11d here: 4/7 against 3/6 and 0/20 against
+    2/20 are not distinguishable.
+  - The gate's hold-phase inputs race the landing aim; in every run the aim preceded the input.
+  - #167 is not closed by this; a 91/91 run is not a closure.
