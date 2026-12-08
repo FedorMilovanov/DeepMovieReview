@@ -65,10 +65,34 @@ const low = 'SYNTHETIC NONE NOTE';
     await blocked.goto(`${url}?act=sirius`, {waitUntil:'domcontentloaded'});
     await blocked.waitForFunction(() => { const t = document.querySelector('textarea'); return t && !t.disabled; });
     await blocked.locator('textarea').fill('UNSAVED FIRST');
+    assert.equal(await blocked.locator('[role=status]').filter({hasText:'при переходе или обновлении'}).count(), 1);
     await blocked.locator('textarea').fill('UNSAVED SECOND');
     assert.equal(await blocked.locator('textarea').inputValue(), 'UNSAVED SECOND');
-    assert.equal(await blocked.locator('[role=status]').filter({hasText:'Не удалось сохранить'}).count(), 1);
+    assert.equal(await blocked.locator('[role=status]').filter({hasText:'при переходе или обновлении'}).count(), 1);
     await denied.close();
     console.log('PASS: failed writes preserve subsequent in-memory editing with warning');
+    await page.evaluate(() => localStorage.clear());
+    t = await go('?spoilers=full&act=sirius');
+    const peer = await context.newPage();
+    await peer.goto(`${url}?spoilers=full&act=craft-fear`, {waitUntil:'domcontentloaded'});
+    await peer.waitForFunction(() => { const t = document.querySelector('textarea'); return t && !t.disabled; });
+    await page.evaluate(() => {
+      const original = Storage.prototype.setItem;
+      window.injectQuota = true;
+      Storage.prototype.setItem = function (key, value) {
+        if (window.injectQuota) throw new Error('synthetic quota');
+        return original.call(this, key, value);
+      };
+    });
+    await t.fill('UNSAVED A');
+    await peer.locator('textarea').fill('PERSISTED B');
+    await page.evaluate(() => { window.injectQuota = false; });
+    await t.fill('UNSAVED A AFTER RECOVERY');
+    const saved = JSON.parse(await page.evaluate(key => localStorage.getItem(key), highKey));
+    assert.equal(saved.acts['truman-act-craft-fear']?.personalNote, 'PERSISTED B');
+    assert.equal(await t.inputValue(), 'UNSAVED A AFTER RECOVERY');
+    assert.equal(await page.locator('[role=status]').filter({hasText:'при переходе или обновлении'}).count(), 1);
+    await peer.close();
+    console.log('PASS: quota recovery cannot silently overwrite another tab; pending edit is explicitly volatile');
   } finally { await context.close(); await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode=1; });
