@@ -8522,3 +8522,34 @@ test("ambient media has one owner: Save-Data and constrained links keep every op
   assert.equal(readDataSaver({ effectiveType: "slow-2g" }), true);
   assert.equal(readDataSaver({ saveData: true, effectiveType: "4g" }), true, "an explicit Save-Data request on a fast link still wins");
 });
+
+test("no route declares more than one robots directive", () => {
+  // The defect this guards: a page shipped two robots tags with opposite
+  // meanings, and which one a crawler honoured depended on document order —
+  // order that differed between the server HTML and the hydrated DOM. One
+  // directive per page removes the ambiguity entirely.
+  const sources = [
+    "src/app/layout.tsx",
+    "src/app/not-found.tsx",
+    "src/app/page.tsx",
+    "src/app/films/page.tsx",
+    "src/app/methodology/page.tsx",
+    "src/app/films/[slug]/page.tsx",
+    "src/app/films/[slug]/making/page.tsx",
+  ];
+  for (const file of sources) {
+    const source = readFileSync(file, "utf8");
+    const metadataExports = [...source.matchAll(/export const metadata[^=]*=\s*\{([\s\S]*?)\n\};/g)];
+    const robotsKeys = metadataExports.reduce(
+      (count, match) => count + (match[1].match(/\brobots\s*:/g)?.length ?? 0),
+      0,
+    );
+    assert.ok(
+      robotsKeys <= 1,
+      `${file} declares robots ${robotsKeys} times; a route must own exactly one directive`,
+    );
+  }
+  // not-found contributes none: Next emits the 404 directive itself, and a
+  // second one was the source of the double tag.
+  assert.doesNotMatch(readFileSync("src/app/not-found.tsx", "utf8"), /robots\s*:/);
+});

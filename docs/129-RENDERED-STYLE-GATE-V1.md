@@ -534,3 +534,39 @@ against a clean build:
 These are the reading checks that previously produced empty output on Chrome 92.
 They now run where hydration exists, and they pass — which is a different and
 stronger statement than "they did not fail".
+
+## Closing the SEO loop: both directions, and a rule instead of a patch
+
+Checking the inventory in one direction (sitemap → pages) is half a check. Both
+directions on Chromium 158:
+
+- every sitemap entry returns 200 and is indexable — 5 of 5;
+- every linked indexable route appears in the sitemap — 0 missing.
+
+`/films/the-truman-show/making` was in the sitemap but looked unlinked; that was
+my crawler dropping `?spoilers=` from the href, not a defect. Followed by a real
+click, the link leads to the page, H1 present, 85 856 characters of text.
+
+**A test now encodes the rule** rather than the patch: no route may declare
+`robots` twice, and `not-found` may declare it zero times because Next owns the
+404 directive. Mutation-checked — restoring the duplicate export fails it;
+restoring the file passes 271/271. The previous guard only checked that the file
+*mentioned* `siteIndexingEnabled()`, which a broken value satisfies just as well.
+
+## Reading metrics, measured rather than assumed
+
+Before changing anything I measured the article text at 390 and 1280:
+
+| element | measure | verdict |
+|---|---|---|
+| `.articleBody` | 720 px / 92 characters | top of the recommended 90–95 |
+| `.articleStandfirst` | 930 px / 78 | fine |
+| `.sectionIntro` | 768 px / 77 | fine |
+| source-list annotations | 875 px / 112 | technical metadata, not prose |
+| `.filmEntryPlateQuestion` | line-height 1.16 | display thesis line, not body copy |
+
+Two alarms turned out to be my selector's fault, not the product's: a `p` with a
+display font and 1.16 leading is a thesis line by design, and 112-character lines
+inside a metadata list are byte counts and SHA-256 digests. Recording this because
+"measure first" only helps if the measurement is then read against what the
+element is for.
