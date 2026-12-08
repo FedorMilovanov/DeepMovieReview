@@ -194,4 +194,8 @@ loads on both builds (target document offset 17794 or 18704 at 1280x900; 16653 o
 and SEXTANT's own committed runs show the same variation on #160 and on both candidates
 (`baseline/nexus-c811-ab/observer.json`, `baseline/nexus-5e4-ab/observer.json`). Measured directly
 (`font-hold-drift.txt`): the target ends exactly on its line in 48 of 48 runs, the second layout
-included (8 runs). The cause of the layout variation was not established.
+included (8 runs). The cause is the reading measure, not the landing: `max-width: 72ch` on
+`.articleBody` settles at 564.48px (72 x half the font size) instead of 720px when the probe forces a
+layout while it holds the fonts — 12 of 40 under SEXTANT's own sequence, 17 of 60 and 11 of 60 with two
+`scrollY` reads on the candidate and on this branch, 0 of 30 without them, 0 of 49 with the fonts
+delayed 700 ms instead of held (`reading-measure-collapse.txt`).

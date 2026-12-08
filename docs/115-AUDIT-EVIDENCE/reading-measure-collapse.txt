@@ -1,0 +1,107 @@
+# The two final layouts of the font-held no-input load: the reading measure collapses (2026-12-07)
+
+## Question
+SEXTANT's `reader-observer-font-stop.mjs` in no-input mode ends with `scrollY` 17600 or 18510 at 1280x900
+(16459 or 17088 at 768x900) on identical loads — on #160, on both candidates, and on this branch.
+Which one is the article, and is the landing still exact in both?
+
+## Answer
+Both landings are exact. The two values are two widths of the reading column, both with the target on its
+line (top 193.8–194.3 px, drift 0):
+
+    720px     max-width: 72ch with Inter's zero (10px at 15.68px)        target document offset 17794
+    564.48px  the same 72ch resolved to 72 x 15.68px / 2 (7.84px)        target document offset 18704
+
+The second width is 21.6% narrower. It is what the probe's own snapshots produce: a forced style/layout
+read while the harness holds the `.woff2` requests, followed by the release. It is not a landing defect
+and it is not the product's behaviour with slow fonts.
+
+## What differs in the layout
+`p#truman-article-method-1` is the first element that differs; everything above it is identical
+(718 elements above the target in both layouts):
+
+    normal   1754|112|  p#truman-article-method-1.articleParagraph   (4 lines, 720px wide)
+    variant  1754|140|  p#truman-article-method-1.articleParagraph   (5 lines, 564.47px wide)
+    normal   1738|2701| div.articleBody          variant 1738|2811| div.articleBody
+    normal   1978|240|  ul                       variant 2006|257|  ul
+
+Computed styles of that paragraph are identical in both layouts: `font-family: "Inter Variable", Inter,
+"Segoe UI", Roboto, Helvetica, Arial, sans-serif`, 15.68px, line-height 27.9104px, weight 400,
+`hyphens: auto`, `text-wrap: pretty`, `lang="ru"`. Chromium reports the same platform fonts
+(`Inter (web)`, 303 vs 302 glyphs; the title in `Open Sans (system)`, 18 glyphs), the same four
+stylesheets (729/932/328/202 rules) and the same font-face states (Inter, Oswald and JetBrains Mono:
+cyrillic and latin loaded, the other subsets unloaded).
+
+## Why 564.48px
+`1ch` measured at 15.68px at the end of the run, in both layouts:
+
+    Inter Variable 400 = 10   Inter 100 = 9   Inter 900 = 11   Oswald 200/400 = 8   Oswald 700 = 9
+    JetBrains Mono = 9   sans-serif = 9   serif = 9   monospace = 9   unknown family = 9
+    var(--font-body) = 10   var(--font-display) = 8   var(--font-meta) = 9
+    inherited inside .articleBody = 10
+
+So 72ch is 720px in Inter, 648px in the fallback the browser uses while Inter is pending, and 576px in
+Oswald. The collapsed value is none of them: it is 72 x 7.84px, exactly half the font size. On the
+collapsed page the element keeps it:
+
+    getComputedStyle(.articleBody).maxWidth              564.48px
+    the same with an inline `max-width: 72ch`             564.48px
+    after a forced style recalc (class toggled on <html>) 564.48px
+    after document.fonts.load() and document.fonts.ready 564.48px
+    a child element created afterwards, `width: 1ch`     10px
+
+The h2's own `max-width: 26ch` stays 598px in both layouts; in the collapsed one its box is 564.47px
+because the parent is.
+
+## When it happens
+1280x900, reduced motion, cold deep link, no input. "Reads" are two `scrollY` reads with the sentinel
+mutation between them, while the fonts are held.
+
+    scenario                                                    reads while pending   runs   564.48px
+    fonts held until the hold mounted, sentinel only (candidate)  no                  30     0
+    fonts held until the hold mounted, sentinel only (baseline)    no                  30     0
+    fonts delayed 300 ms (candidate)                               no                  30     0
+    fonts delayed 700 ms (candidate; fonts pending at the hold in 29 of 30)
+                                                                  no                  30     0
+    fonts delayed 700 ms, no reads (candidate)                     no                  27     0
+    fonts delayed 700 ms + two reads while in flight (candidate)  yes (not held)      49     0
+    fonts held + two reads (candidate)                            yes                 60     17
+    fonts held + two reads (baseline)                              yes                 60     11
+    SEXTANT's sequence, no-input 1280 (candidate)                  yes (two snapshots) 40     12
+    fonts held + a 50–100 ms sampling loop (candidate)            yes                 60/52/90  1/1/1
+
+The target ended on its line in every run of every row (`|top - 194| > 2`: 0 of 30, 0 of 60, 0 of 40, …).
+
+Under SEXTANT's own sequence the two outcomes are exactly the two `scrollY` values their archives show:
+28 runs `720px` / `17600`, 12 runs `564.48px` / `18510`, 0 errors.
+
+## What this means
+- `final.y` of that probe in no-input mode is not a landing verdict. It reports the width of the reading
+  column, and the width depends on whether the probe forced a layout while it was holding the fonts.
+  A landing verdict needs the target's own position (`top`), which was exact in every run.
+- The collapse needs the harness's hold: fonts in flight for 700 ms plus the same two reads gave 0 of 49,
+  and a held load without reads gave 0 of 30 on both builds. The product's own reads at hold mount did
+  not trigger it in those 30 runs.
+- Not established: which browser object resolves `ch` to half the font size and keeps it; whether any
+  product path can force the same read while the font requests are held. No product code was changed.
+
+## Product rules involved
+`src/styles/article/body.css` — `.articleBody { max-width: 80ch }`, `.articleSectionHead { max-width: 80ch }`.
+`src/styles/article/reading-apparatus.css` — inside `@media screen`,
+`.articleShell .articleBody, .articleShell .articleSectionHead { max-width: 72ch }`.
+
+## Raw
+Candidate, held fonts, 50 ms sampling (`font-hold-measure2`): normal round 1 —
+`1382@17978, 2424@17600`; measure `1756ms 648px (offset 18172, top 193.7) -> 2411ms 720px (offset 17794,
+top 194.3) -> 2463ms fonts loaded`. Variant round 4 — `1194@17978, 1927@17782, 1994@18510`, no aim;
+measure `1545ms 648px -> 1987ms 564.48px (offset 18704, top 193.8) -> 2039ms fonts loaded`.
+Baseline: normal round 1 — `1195@17978, 2055@17781, 2437@17600`, aim at 2388;
+variant round 7 — `1015@17978, 1696@17815, 1799@18510`, no aim; `1208ms 648px -> 1789ms 564.48px`.
+
+Minimal trigger, candidate: `snapshot gate: 60 rounds; 564.48px x17; 720px x43`; every collapsed run
+`bodyMax 564.48px top 193.8 offset 18704 scrollY 18510`. Baseline: `564.48px x11; 720px x49`, same values.
+Delayed fonts: `snapshot delay:700: 49 rounds; 720px x49`; `none delay:700: 27 rounds; 720px x27`.
+
+SEXTANT's probe with the loop narrowed to candidate / 1280 / no-input / 40 rounds (the sequence is
+unchanged; one read of the measure is appended after the final snapshot):
+`measure 720px final y 17600 x28; measure 564.48px final y 18510 x12; cases 40, errors 0`.

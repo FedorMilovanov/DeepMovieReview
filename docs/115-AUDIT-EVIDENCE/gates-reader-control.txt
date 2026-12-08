@@ -18,10 +18,19 @@ directory's `reader-control.txt`, `reader-control-run.txt`, `reader-control-run-
     SEXTANT reader-observer-font-stop.mjs
       (unmodified, 3ea3f7f)           exit 0   16 cases, 0 errors, both builds
     font-hold drift probe                      48 runs, target drift 0 px in every run
+    reading-measure collapse scoping            held + reads 17/60 and 11/60; held, no reads 0/30
+                                                (both builds); 700 ms delay + reads 0/49
 
 Candidate build: `arena/13dcd5c0-deepmoviereview` at `7fb74eb`, archived to `/tmp`, `npm ci`,
 preview-mode build `HIwVY3BBDn_sAJk1pWWkE`, 27 pages, served on :3213. Servers were started after
 their builds and not rebuilt while running.
+
+Re-run after the sandbox was rebuilt (same commits, new BUILD_IDs `GdOepseO5NQjhwLJiQFsr` and
+`aZG2zVZtjiSBCXu-svfeE`): reader-control on this branch and on the candidate both reproduced
+36 runs, 12 not as expected, 0 harness errors, 0 page errors, with the same verdict in all 12 cases;
+only measured scroll positions and release lags differ from the committed raw output. The candidate
+branch has since moved to `ac6628f`; the diff from `7fb74eb` touches `docs/98-FRAGMENT-LANDING-SINGLE-OWNER.md`
+and `tests/ios-native-readiness-order.test.mjs` only, no product file.
 
 Inventory mutation check (unchanged from the first package): removing `tests/lock-libc.test.mjs` from
 the `test` script makes `tests/test-inventory.test.mjs` fail with 1 failure naming the orphan.

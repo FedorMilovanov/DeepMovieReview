@@ -16,8 +16,10 @@ appear in the probe's final `scrollY` (target document offset 17794 or 18704 at 
 17282 at 768x900) both land exactly on the line: 8 of the 48 runs ended in the
 second layout, all with drift 0. The final `scrollY` of that probe is therefore not a landing verdict.
 
-The layout difference was not localised. Font routes and font-face states were identical in all 12
-runs of the third batch, the variant run included:
+The layout difference is localised: it is the width of the reading column — `max-width: 72ch` on
+`.articleBody` resolved to 564.48px instead of 720px — see `reading-measure-collapse.txt` in this
+directory for the cause, the trigger and the rates. Font routes and font-face states were identical in
+all 12 runs of the third batch, the variant run included:
   routes: inter-cyrillic-wght-no:ok,oswald-latin-wght-norm:ok,jetbrains-mono-latin-w:ok,jetbrains-mono-cyrilli:ok,inter-latin-wght-norma:ok,oswald-cyrillic-wght-n:ok
   faces:  Inter Vari:unloaded Inter Vari:loaded Inter Vari:unloaded Inter Vari:unloaded Inter Vari:unloaded Inter Vari:unloaded Inter Vari:loaded Oswald Var:unloaded Oswald Var:loaded Oswald Var:unloaded Oswald Var:unloaded Oswald Var:loaded JetBrains :unloaded JetBrains :loaded JetBrains :unloaded JetBrains :unloaded JetBrains :unloaded JetBrains :loaded
 Two further probes without scroll instrumentation (28 + 20 runs) saw only the 17794 layout.
