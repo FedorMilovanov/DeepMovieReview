@@ -507,8 +507,23 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
           }));
           const captureAttempts = [];
           let previousCaptureAttempt = null;
+          // PRISM merge: the manifest builder is hoisted out of checkBackground
+          // (phase passed explicitly) so the post-ladder judge can record its
+          // failures through the same evidence layer.
+          const browser = page.context().browser();
+          const details = (phase, status) => ({
+            scan: id,
+            browser: browser?.browserType().name() ?? "unknown",
+            browserVersion: browser?.version() ?? "unknown",
+            tile,
+            phase,
+            status,
+            scroll: snapshot.scroll,
+            viewport: { width: snapshot.width, height: snapshot.height },
+            boxes: diagnosticBoxes,
+            captureAttempts: captureAttempts.map(item => ({ ...item })),
+          });
           const checkBackground = (bytes, phase) => {
-            const browser = page.context().browser();
             if (previousCaptureAttempt) {
               const index = captureAttempts.length;
               const file = `${name}-attempt-${index}.png`;
@@ -525,27 +540,15 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
               phase,
               status: "validation-pending",
             };
-            const details = status => ({
-              scan: id,
-              browser: browser?.browserType().name() ?? "unknown",
-              browserVersion: browser?.version() ?? "unknown",
-              tile,
-              phase,
-              status,
-              scroll: snapshot.scroll,
-              viewport: { width: snapshot.width, height: snapshot.height },
-              boxes: diagnosticBoxes,
-              captureAttempts: captureAttempts.map(item => ({ ...item })),
-            });
             // Write before PNG decoding and pixel validation. If either throws,
             // replace only the manifest status and rethrow the original failure.
-            writeContrastCapture(directory, name, original, bytes, details("validation-pending"));
+            writeContrastCapture(directory, name, original, bytes, details(phase, "validation-pending"));
             try {
               const leakedIds = leaked(PNG.sync.read(bytes), snapshot.boxes);
               attempt.status = "foreground-leak-check-complete";
               attempt.leakedBoxIds = leakedIds;
               backgroundCapture = writeContrastCapture(directory, name, original, bytes, {
-                ...details("foreground-leak-check-complete"), leakedBoxIds: leakedIds,
+                ...details(phase, "foreground-leak-check-complete"), leakedBoxIds: leakedIds,
               });
               previousCaptureAttempt = { descriptor: attempt, bytes };
               return leakedIds;
@@ -553,7 +556,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
               attempt.status = "background-validation-error";
               attempt.error = { name: error.name ?? "Error", message: String(error.message ?? error) };
               backgroundCapture = writeContrastCapture(directory, name, original, bytes, {
-                ...details("background-validation-error"), error: attempt.error,
+                ...details(phase, "background-validation-error"), error: attempt.error,
               });
               throw error;
             }
@@ -586,6 +589,29 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
               box.issue = "Text geometry changed during background capture";
             }
           }
+          // PRISM merge (W39 judge-after): opacity is judged HERE - after the
+          // recovery ladder has had its chance and after every capture is
+          // recorded. Final-frame strictness is unchanged: any alpha<255 fails
+          // with an address. Failures feed the capture-record layer (status
+          // background-validation-error, no leakedBoxIds - the leak-list check
+          // completed; the failure is opacity) and then rethrow, preserving the
+          // evidence contract under both policies. POLICY SWITCH: move this
+          // block into checkBackground and delete the retry allowance to get
+          // SPECTRUM's fail-closed-immediate behaviour (mixed path throws
+          // before retry).
+          try {
+            const judged = PNG.sync.read(background);
+            for (const box of snapshot.boxes) {
+              if (box.issue) continue;
+              assertOpaqueBackground(rectangleContrast(judged, box.sample, box.foreground), `${id}-${tile} ${box.id}`);
+            }
+          } catch (error) {
+            const errorRecord = { name: error.name ?? "Error", message: String(error.message ?? error) };
+            writeContrastCapture(directory, name, original, background, {
+              ...details("judge-after", "background-validation-error"), error: errorRecord,
+            });
+            throw error;
+          }
         } finally {
           await page.evaluate(restoreTextPaint, state);
         }
@@ -594,17 +620,6 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
         // The exact pair and a geometry manifest were already flushed before
         // validation. Keep their hashes and manifest path in successful reports.
         frames.push({ tile, scroll: snapshot.scroll, ...backgroundCapture });
-        // PRISM merge (W39 judge-after): opacity is judged HERE - after the
-        // recovery ladder has had its chance and after the captures are already
-        // recorded. Final-frame strictness is unchanged: any alpha<255 fails,
-        // with an address instead of a bare "254 !== 255". (This is NOT
-        // per-capture strictness and NOT alpha>=254 tolerance on the final
-        // frame; intermediate attempts are exactly what the attempt series
-        // above preserves.)
-        for (const box of snapshot.boxes) {
-          if (box.issue) continue;
-          assertOpaqueBackground(rectangleContrast(image, box.sample, box.foreground), `${id}-${tile} ${box.id}`);
-        }
         // Bounds are computed before they are recorded so that every below-threshold
         // box can be verified against a capture with only its own glyph paint
         // removed. A real failure keeps failing there; a compositor leak does not.
