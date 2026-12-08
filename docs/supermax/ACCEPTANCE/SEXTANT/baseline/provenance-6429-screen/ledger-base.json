@@ -1,0 +1,84 @@
+{
+  "mode": "base",
+  "output": [
+    {
+      "status": "UNREVIEWED",
+      "frameCount": 0,
+      "returned": false,
+      "materialType": "undefined",
+      "outcomeType": "undefined",
+      "value": null,
+      "error": null
+    },
+    {
+      "status": "constructor",
+      "frameCount": 0,
+      "returned": false,
+      "materialType": "undefined",
+      "outcomeType": "undefined",
+      "value": null,
+      "error": null
+    },
+    {
+      "status": "toString",
+      "frameCount": 1,
+      "returned": true,
+      "materialType": "function",
+      "outcomeType": "function",
+      "value": {
+        "observations": 1,
+        "unrecorded": [
+          "reviewer",
+          "date"
+        ]
+      },
+      "error": null
+    },
+    {
+      "status": "VISUAL_CONFIRMED",
+      "frameCount": 1,
+      "returned": true,
+      "materialType": "string",
+      "outcomeType": "string",
+      "value": {
+        "material": "frames",
+        "observations": 1,
+        "outcome": "seen",
+        "window": {
+          "from": 42,
+          "to": 42
+        },
+        "observationTimes": [
+          42
+        ],
+        "anchorRelation": "listed",
+        "unrecorded": [
+          "reviewer",
+          "date"
+        ]
+      },
+      "error": null
+    },
+    {
+      "status": "TRANSCRIPT_CONFIRMED",
+      "frameCount": 1,
+      "returned": true,
+      "materialType": "string",
+      "outcomeType": "string",
+      "value": {
+        "material": "subtitle-track",
+        "observations": 1,
+        "outcome": "subtitle",
+        "window": {
+          "from": 42,
+          "to": 42
+        },
+        "unrecorded": [
+          "reviewer",
+          "date"
+        ]
+      },
+      "error": null
+    }
+  ]
+}

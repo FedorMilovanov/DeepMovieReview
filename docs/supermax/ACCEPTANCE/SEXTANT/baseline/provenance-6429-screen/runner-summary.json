@@ -1,0 +1,18 @@
+{
+  "target": "6526f11db8fbbffee32853c97d9093eb64c0c360",
+  "donor": "6429c1daa9fd678dd8879dc997166b0a33ef9a52",
+  "patchSha256": "b31f45d784ae8ae5bd874f38d236cd5344bba86fce0691a4ee2938056108f489",
+  "testCommand": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/interrupted-reader-diagnostics.test.mjs tests/workflow-security-contract.test.mjs && node scripts/run-regression-tests.mjs",
+  "testTokens": {
+    "tests/lock-libc.test.mjs": true,
+    "tests/brand-name.test.mjs": true,
+    "tests/interrupted-reader-diagnostics.test.mjs": true,
+    "tests/workflow-security-contract.test.mjs": true,
+    "tests/ledger-status-contract.test.mjs": false
+  },
+  "overlayNpmTest": "190/190 + 269/269",
+  "overlayLedgerDirect": "3/3",
+  "baselineLedgerLogicMutantNpmTest": "190/190 + 269/269",
+  "baselineLedgerLogicMutantDirect": "2/3, exit 1",
+  "limits": "Mutant reverts only evidence-review.ts to exact base, all other patch files intact; synthetic malformed statuses do not assert real producer data."
+}
