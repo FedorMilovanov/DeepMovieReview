@@ -1,0 +1,2394 @@
+{
+  "node": "v24.23.0",
+  "browser": "158.0.8127.0",
+  "results": [
+    {
+      "base": "http://127.0.0.1:4162",
+      "variant": "patched",
+      "scenario": "hover-toggle",
+      "requests": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4",
+          "t": 1796696562950
+        },
+        {
+          "url": "/art/caustics-hover.mp4",
+          "t": 1796696565189
+        }
+      ],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": "/art/caustics-hover.mp4",
+          "paused": false,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": null,
+      "toggleAt": 1796696565238,
+      "events": [
+        {
+          "type": "data",
+          "id": "DBE5ADAD29801A4CB668619AA97CDCBE",
+          "bytes": 40265,
+          "t": 1796696562559
+        },
+        {
+          "type": "finished",
+          "id": "DBE5ADAD29801A4CB668619AA97CDCBE",
+          "bytes": 10084,
+          "t": 1796696562563
+        },
+        {
+          "type": "data",
+          "id": "3413.2",
+          "bytes": 84539,
+          "t": 1796696562570
+        },
+        {
+          "type": "data",
+          "id": "3413.2",
+          "bytes": 20341,
+          "t": 1796696562572
+        },
+        {
+          "type": "data",
+          "id": "3413.2",
+          "bytes": 0,
+          "t": 1796696562578
+        },
+        {
+          "type": "finished",
+          "id": "3413.2",
+          "bytes": 20872,
+          "t": 1796696562578
+        },
+        {
+          "type": "data",
+          "id": "3413.16",
+          "bytes": 44920,
+          "t": 1796696562584
+        },
+        {
+          "type": "data",
+          "id": "3413.16",
+          "bytes": 0,
+          "t": 1796696562584
+        },
+        {
+          "type": "finished",
+          "id": "3413.16",
+          "bytes": 45734,
+          "t": 1796696562584
+        },
+        {
+          "type": "data",
+          "id": "3413.4",
+          "bytes": 51116,
+          "t": 1796696562585
+        },
+        {
+          "type": "finished",
+          "id": "3413.4",
+          "bytes": 9715,
+          "t": 1796696562587
+        },
+        {
+          "type": "data",
+          "id": "3413.15",
+          "bytes": 38544,
+          "t": 1796696562588
+        },
+        {
+          "type": "data",
+          "id": "3413.15",
+          "bytes": 0,
+          "t": 1796696562590
+        },
+        {
+          "type": "finished",
+          "id": "3413.15",
+          "bytes": 39340,
+          "t": 1796696562590
+        },
+        {
+          "type": "data",
+          "id": "3413.19",
+          "bytes": 3281,
+          "t": 1796696562594
+        },
+        {
+          "type": "data",
+          "id": "3413.3",
+          "bytes": 65536,
+          "t": 1796696562594
+        },
+        {
+          "type": "data",
+          "id": "3413.3",
+          "bytes": 67285,
+          "t": 1796696562594
+        },
+        {
+          "type": "finished",
+          "id": "3413.3",
+          "bytes": 23829,
+          "t": 1796696562599
+        },
+        {
+          "type": "data",
+          "id": "3413.19",
+          "bytes": 94161,
+          "t": 1796696562600
+        },
+        {
+          "type": "finished",
+          "id": "3413.19",
+          "bytes": 98257,
+          "t": 1796696562600
+        },
+        {
+          "type": "data",
+          "id": "3413.5",
+          "bytes": 350,
+          "t": 1796696562600
+        },
+        {
+          "type": "data",
+          "id": "3413.5",
+          "bytes": 0,
+          "t": 1796696562600
+        },
+        {
+          "type": "finished",
+          "id": "3413.5",
+          "bytes": 1212,
+          "t": 1796696562600
+        },
+        {
+          "type": "data",
+          "id": "3413.70",
+          "bytes": 238,
+          "t": 1796696562697
+        },
+        {
+          "type": "finished",
+          "id": "3413.70",
+          "bytes": 0,
+          "t": 1796696562697
+        },
+        {
+          "type": "data",
+          "id": "3413.21",
+          "bytes": 105596,
+          "t": 1796696562697
+        },
+        {
+          "type": "data",
+          "id": "3413.21",
+          "bytes": 0,
+          "t": 1796696562697
+        },
+        {
+          "type": "finished",
+          "id": "3413.21",
+          "bytes": 106412,
+          "t": 1796696562697
+        },
+        {
+          "type": "data",
+          "id": "3413.6",
+          "bytes": 13109,
+          "t": 1796696562697
+        },
+        {
+          "type": "data",
+          "id": "3413.6",
+          "bytes": 15436,
+          "t": 1796696562697
+        },
+        {
+          "type": "data",
+          "id": "3413.6",
+          "bytes": 0,
+          "t": 1796696562697
+        },
+        {
+          "type": "finished",
+          "id": "3413.6",
+          "bytes": 8481,
+          "t": 1796696562697
+        },
+        {
+          "type": "data",
+          "id": "3413.9",
+          "bytes": 9974,
+          "t": 1796696562697
+        },
+        {
+          "type": "data",
+          "id": "3413.9",
+          "bytes": 0,
+          "t": 1796696562697
+        },
+        {
+          "type": "finished",
+          "id": "3413.9",
+          "bytes": 4816,
+          "t": 1796696562698
+        },
+        {
+          "type": "data",
+          "id": "3413.10",
+          "bytes": 13994,
+          "t": 1796696562700
+        },
+        {
+          "type": "data",
+          "id": "3413.10",
+          "bytes": 0,
+          "t": 1796696562700
+        },
+        {
+          "type": "finished",
+          "id": "3413.10",
+          "bytes": 4425,
+          "t": 1796696562700
+        },
+        {
+          "type": "data",
+          "id": "3413.11",
+          "bytes": 26549,
+          "t": 1796696562701
+        },
+        {
+          "type": "data",
+          "id": "3413.11",
+          "bytes": 0,
+          "t": 1796696562701
+        },
+        {
+          "type": "finished",
+          "id": "3413.11",
+          "bytes": 10361,
+          "t": 1796696562701
+        },
+        {
+          "type": "data",
+          "id": "3413.12",
+          "bytes": 1109,
+          "t": 1796696562702
+        },
+        {
+          "type": "data",
+          "id": "3413.12",
+          "bytes": 0,
+          "t": 1796696562702
+        },
+        {
+          "type": "finished",
+          "id": "3413.12",
+          "bytes": 1512,
+          "t": 1796696562702
+        },
+        {
+          "type": "data",
+          "id": "3413.7",
+          "bytes": 8384,
+          "t": 1796696562702
+        },
+        {
+          "type": "data",
+          "id": "3413.7",
+          "bytes": 41602,
+          "t": 1796696562702
+        },
+        {
+          "type": "data",
+          "id": "3413.7",
+          "bytes": 15063,
+          "t": 1796696562702
+        },
+        {
+          "type": "data",
+          "id": "3413.7",
+          "bytes": 92721,
+          "t": 1796696562702
+        },
+        {
+          "type": "data",
+          "id": "3413.7",
+          "bytes": 72086,
+          "t": 1796696562702
+        },
+        {
+          "type": "data",
+          "id": "3413.7",
+          "bytes": 4446,
+          "t": 1796696562702
+        },
+        {
+          "type": "data",
+          "id": "3413.7",
+          "bytes": 0,
+          "t": 1796696562703
+        },
+        {
+          "type": "finished",
+          "id": "3413.7",
+          "bytes": 74256,
+          "t": 1796696562703
+        },
+        {
+          "type": "data",
+          "id": "3413.8",
+          "bytes": 85752,
+          "t": 1796696562720
+        },
+        {
+          "type": "data",
+          "id": "3413.8",
+          "bytes": 39014,
+          "t": 1796696562720
+        },
+        {
+          "type": "data",
+          "id": "3413.8",
+          "bytes": 45253,
+          "t": 1796696562720
+        },
+        {
+          "type": "data",
+          "id": "3413.8",
+          "bytes": 0,
+          "t": 1796696562720
+        },
+        {
+          "type": "finished",
+          "id": "3413.8",
+          "bytes": 47454,
+          "t": 1796696562720
+        },
+        {
+          "type": "data",
+          "id": "3413.13",
+          "bytes": 8965,
+          "t": 1796696562720
+        },
+        {
+          "type": "data",
+          "id": "3413.13",
+          "bytes": 252,
+          "t": 1796696562720
+        },
+        {
+          "type": "data",
+          "id": "3413.13",
+          "bytes": 0,
+          "t": 1796696562720
+        },
+        {
+          "type": "finished",
+          "id": "3413.13",
+          "bytes": 4214,
+          "t": 1796696562720
+        },
+        {
+          "type": "data",
+          "id": "3413.14",
+          "bytes": 1799,
+          "t": 1796696562720
+        },
+        {
+          "type": "data",
+          "id": "3413.14",
+          "bytes": 0,
+          "t": 1796696562720
+        },
+        {
+          "type": "finished",
+          "id": "3413.14",
+          "bytes": 1885,
+          "t": 1796696562720
+        },
+        {
+          "type": "data",
+          "id": "3413.58",
+          "bytes": 3281,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.58",
+          "bytes": 44975,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.58",
+          "bytes": 0,
+          "t": 1796696562804
+        },
+        {
+          "type": "finished",
+          "id": "3413.58",
+          "bytes": 49071,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.63",
+          "bytes": 3281,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.63",
+          "bytes": 25207,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.63",
+          "bytes": 0,
+          "t": 1796696562804
+        },
+        {
+          "type": "finished",
+          "id": "3413.63",
+          "bytes": 29303,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.69",
+          "bytes": 3281,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.69",
+          "bytes": 37123,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.69",
+          "bytes": 0,
+          "t": 1796696562804
+        },
+        {
+          "type": "finished",
+          "id": "3413.69",
+          "bytes": 41219,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.65",
+          "bytes": 3281,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.65",
+          "bytes": 8827,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.65",
+          "bytes": 0,
+          "t": 1796696562804
+        },
+        {
+          "type": "finished",
+          "id": "3413.65",
+          "bytes": 12923,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.53",
+          "bytes": 3281,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.53",
+          "bytes": 15467,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.53",
+          "bytes": 0,
+          "t": 1796696562804
+        },
+        {
+          "type": "finished",
+          "id": "3413.53",
+          "bytes": 19563,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.60",
+          "bytes": 3281,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.60",
+          "bytes": 12407,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.60",
+          "bytes": 0,
+          "t": 1796696562804
+        },
+        {
+          "type": "finished",
+          "id": "3413.60",
+          "bytes": 16503,
+          "t": 1796696562804
+        },
+        {
+          "type": "data",
+          "id": "3413.74",
+          "bytes": 284,
+          "t": 1796696563070
+        },
+        {
+          "type": "data",
+          "id": "3413.77",
+          "bytes": 65536,
+          "t": 1796696563070
+        },
+        {
+          "type": "data",
+          "id": "3413.76",
+          "bytes": 310,
+          "t": 1796696563070
+        },
+        {
+          "type": "data",
+          "id": "3413.74",
+          "bytes": 0,
+          "t": 1796696563070
+        },
+        {
+          "type": "finished",
+          "id": "3413.74",
+          "bytes": 1123,
+          "t": 1796696563070
+        },
+        {
+          "type": "data",
+          "id": "3413.76",
+          "bytes": 0,
+          "t": 1796696563075
+        },
+        {
+          "type": "finished",
+          "id": "3413.76",
+          "bytes": 1109,
+          "t": 1796696563075
+        },
+        {
+          "type": "data",
+          "id": "3413.77",
+          "bytes": 1048576,
+          "t": 1796696563085
+        },
+        {
+          "type": "data",
+          "id": "3413.78",
+          "bytes": 16603,
+          "t": 1796696563091
+        },
+        {
+          "type": "finished",
+          "id": "3413.78",
+          "bytes": 5770,
+          "t": 1796696563091
+        },
+        {
+          "type": "data",
+          "id": "3413.79",
+          "bytes": 4001,
+          "t": 1796696563103
+        },
+        {
+          "type": "finished",
+          "id": "3413.79",
+          "bytes": 2485,
+          "t": 1796696563107
+        },
+        {
+          "type": "data",
+          "id": "3413.75",
+          "bytes": 338,
+          "t": 1796696563109
+        },
+        {
+          "type": "data",
+          "id": "3413.75",
+          "bytes": 0,
+          "t": 1796696563112
+        },
+        {
+          "type": "finished",
+          "id": "3413.75",
+          "bytes": 1144,
+          "t": 1796696563113
+        },
+        {
+          "type": "data",
+          "id": "3413.80",
+          "bytes": 22950,
+          "t": 1796696563124
+        },
+        {
+          "type": "finished",
+          "id": "3413.80",
+          "bytes": 7226,
+          "t": 1796696563124
+        },
+        {
+          "type": "data",
+          "id": "3413.77",
+          "bytes": 643735,
+          "t": 1796696563159
+        },
+        {
+          "type": "data",
+          "id": "3413.77",
+          "bytes": 0,
+          "t": 1796696563168
+        },
+        {
+          "type": "finished",
+          "id": "3413.77",
+          "bytes": 1758717,
+          "t": 1796696563168
+        },
+        {
+          "type": "emblem-request",
+          "id": "3413.81",
+          "url": "http://127.0.0.1:4162/art/caustics-hover.mp4",
+          "t": 1796696565189
+        }
+      ],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4162",
+      "variant": "patched",
+      "scenario": "hover-toggle",
+      "requests": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4",
+          "t": 1796696571866
+        },
+        {
+          "url": "/art/caustics-hover.mp4",
+          "t": 1796696573978
+        }
+      ],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": "/art/caustics-hover.mp4",
+          "paused": false,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": null,
+      "toggleAt": 1796696574012,
+      "events": [
+        {
+          "type": "data",
+          "id": "B8704F4562839C9085C0B042E96520AA",
+          "bytes": 40265,
+          "t": 1796696571551
+        },
+        {
+          "type": "finished",
+          "id": "B8704F4562839C9085C0B042E96520AA",
+          "bytes": 10084,
+          "t": 1796696571556
+        },
+        {
+          "type": "data",
+          "id": "3429.2",
+          "bytes": 13356,
+          "t": 1796696571556
+        },
+        {
+          "type": "data",
+          "id": "3429.2",
+          "bytes": 91524,
+          "t": 1796696571556
+        },
+        {
+          "type": "finished",
+          "id": "3429.2",
+          "bytes": 20872,
+          "t": 1796696571558
+        },
+        {
+          "type": "data",
+          "id": "3429.3",
+          "bytes": 65536,
+          "t": 1796696571560
+        },
+        {
+          "type": "data",
+          "id": "3429.3",
+          "bytes": 67285,
+          "t": 1796696571560
+        },
+        {
+          "type": "finished",
+          "id": "3429.3",
+          "bytes": 23829,
+          "t": 1796696571566
+        },
+        {
+          "type": "data",
+          "id": "3429.16",
+          "bytes": 3282,
+          "t": 1796696571566
+        },
+        {
+          "type": "data",
+          "id": "3429.4",
+          "bytes": 16036,
+          "t": 1796696571573
+        },
+        {
+          "type": "data",
+          "id": "3429.15",
+          "bytes": 3300,
+          "t": 1796696571575
+        },
+        {
+          "type": "data",
+          "id": "3429.4",
+          "bytes": 35080,
+          "t": 1796696571576
+        },
+        {
+          "type": "finished",
+          "id": "3429.4",
+          "bytes": 9715,
+          "t": 1796696571576
+        },
+        {
+          "type": "data",
+          "id": "3429.16",
+          "bytes": 41638,
+          "t": 1796696571576
+        },
+        {
+          "type": "data",
+          "id": "3429.16",
+          "bytes": 0,
+          "t": 1796696571576
+        },
+        {
+          "type": "finished",
+          "id": "3429.16",
+          "bytes": 45734,
+          "t": 1796696571576
+        },
+        {
+          "type": "data",
+          "id": "3429.15",
+          "bytes": 35244,
+          "t": 1796696571576
+        },
+        {
+          "type": "data",
+          "id": "3429.15",
+          "bytes": 0,
+          "t": 1796696571576
+        },
+        {
+          "type": "finished",
+          "id": "3429.15",
+          "bytes": 39340,
+          "t": 1796696571576
+        },
+        {
+          "type": "data",
+          "id": "3429.70",
+          "bytes": 238,
+          "t": 1796696571675
+        },
+        {
+          "type": "finished",
+          "id": "3429.70",
+          "bytes": 0,
+          "t": 1796696571675
+        },
+        {
+          "type": "data",
+          "id": "3429.19",
+          "bytes": 97442,
+          "t": 1796696571676
+        },
+        {
+          "type": "data",
+          "id": "3429.19",
+          "bytes": 0,
+          "t": 1796696571676
+        },
+        {
+          "type": "finished",
+          "id": "3429.19",
+          "bytes": 98257,
+          "t": 1796696571676
+        },
+        {
+          "type": "data",
+          "id": "3429.21",
+          "bytes": 105596,
+          "t": 1796696571683
+        },
+        {
+          "type": "data",
+          "id": "3429.21",
+          "bytes": 0,
+          "t": 1796696571683
+        },
+        {
+          "type": "finished",
+          "id": "3429.21",
+          "bytes": 106412,
+          "t": 1796696571683
+        },
+        {
+          "type": "data",
+          "id": "3429.58",
+          "bytes": 48256,
+          "t": 1796696571685
+        },
+        {
+          "type": "data",
+          "id": "3429.58",
+          "bytes": 0,
+          "t": 1796696571685
+        },
+        {
+          "type": "finished",
+          "id": "3429.58",
+          "bytes": 49071,
+          "t": 1796696571685
+        },
+        {
+          "type": "data",
+          "id": "3429.5",
+          "bytes": 350,
+          "t": 1796696571686
+        },
+        {
+          "type": "data",
+          "id": "3429.5",
+          "bytes": 0,
+          "t": 1796696571686
+        },
+        {
+          "type": "finished",
+          "id": "3429.5",
+          "bytes": 1212,
+          "t": 1796696571686
+        },
+        {
+          "type": "data",
+          "id": "3429.6",
+          "bytes": 28545,
+          "t": 1796696571688
+        },
+        {
+          "type": "data",
+          "id": "3429.6",
+          "bytes": 0,
+          "t": 1796696571688
+        },
+        {
+          "type": "finished",
+          "id": "3429.6",
+          "bytes": 8481,
+          "t": 1796696571688
+        },
+        {
+          "type": "data",
+          "id": "3429.9",
+          "bytes": 9974,
+          "t": 1796696571689
+        },
+        {
+          "type": "data",
+          "id": "3429.9",
+          "bytes": 0,
+          "t": 1796696571689
+        },
+        {
+          "type": "finished",
+          "id": "3429.9",
+          "bytes": 4816,
+          "t": 1796696571689
+        },
+        {
+          "type": "data",
+          "id": "3429.10",
+          "bytes": 13994,
+          "t": 1796696571692
+        },
+        {
+          "type": "data",
+          "id": "3429.10",
+          "bytes": 0,
+          "t": 1796696571692
+        },
+        {
+          "type": "finished",
+          "id": "3429.10",
+          "bytes": 4425,
+          "t": 1796696571693
+        },
+        {
+          "type": "data",
+          "id": "3429.11",
+          "bytes": 7297,
+          "t": 1796696571699
+        },
+        {
+          "type": "data",
+          "id": "3429.11",
+          "bytes": 19252,
+          "t": 1796696571699
+        },
+        {
+          "type": "data",
+          "id": "3429.11",
+          "bytes": 0,
+          "t": 1796696571699
+        },
+        {
+          "type": "finished",
+          "id": "3429.11",
+          "bytes": 10361,
+          "t": 1796696571699
+        },
+        {
+          "type": "data",
+          "id": "3429.63",
+          "bytes": 28488,
+          "t": 1796696571700
+        },
+        {
+          "type": "data",
+          "id": "3429.63",
+          "bytes": 0,
+          "t": 1796696571700
+        },
+        {
+          "type": "finished",
+          "id": "3429.63",
+          "bytes": 29303,
+          "t": 1796696571700
+        },
+        {
+          "type": "data",
+          "id": "3429.69",
+          "bytes": 3281,
+          "t": 1796696571702
+        },
+        {
+          "type": "data",
+          "id": "3429.69",
+          "bytes": 37123,
+          "t": 1796696571702
+        },
+        {
+          "type": "data",
+          "id": "3429.69",
+          "bytes": 0,
+          "t": 1796696571702
+        },
+        {
+          "type": "finished",
+          "id": "3429.69",
+          "bytes": 41219,
+          "t": 1796696571702
+        },
+        {
+          "type": "data",
+          "id": "3429.65",
+          "bytes": 12108,
+          "t": 1796696571704
+        },
+        {
+          "type": "data",
+          "id": "3429.65",
+          "bytes": 0,
+          "t": 1796696571704
+        },
+        {
+          "type": "finished",
+          "id": "3429.65",
+          "bytes": 12923,
+          "t": 1796696571704
+        },
+        {
+          "type": "data",
+          "id": "3429.53",
+          "bytes": 18748,
+          "t": 1796696571706
+        },
+        {
+          "type": "data",
+          "id": "3429.53",
+          "bytes": 0,
+          "t": 1796696571706
+        },
+        {
+          "type": "finished",
+          "id": "3429.53",
+          "bytes": 19563,
+          "t": 1796696571706
+        },
+        {
+          "type": "data",
+          "id": "3429.60",
+          "bytes": 15688,
+          "t": 1796696571708
+        },
+        {
+          "type": "data",
+          "id": "3429.60",
+          "bytes": 0,
+          "t": 1796696571708
+        },
+        {
+          "type": "finished",
+          "id": "3429.60",
+          "bytes": 16503,
+          "t": 1796696571708
+        },
+        {
+          "type": "data",
+          "id": "3429.8",
+          "bytes": 59831,
+          "t": 1796696571711
+        },
+        {
+          "type": "data",
+          "id": "3429.8",
+          "bytes": 25921,
+          "t": 1796696571711
+        },
+        {
+          "type": "data",
+          "id": "3429.8",
+          "bytes": 65536,
+          "t": 1796696571711
+        },
+        {
+          "type": "data",
+          "id": "3429.8",
+          "bytes": 18731,
+          "t": 1796696571711
+        },
+        {
+          "type": "data",
+          "id": "3429.8",
+          "bytes": 0,
+          "t": 1796696571711
+        },
+        {
+          "type": "finished",
+          "id": "3429.8",
+          "bytes": 47454,
+          "t": 1796696571711
+        },
+        {
+          "type": "data",
+          "id": "3429.12",
+          "bytes": 1109,
+          "t": 1796696571713
+        },
+        {
+          "type": "data",
+          "id": "3429.12",
+          "bytes": 0,
+          "t": 1796696571713
+        },
+        {
+          "type": "finished",
+          "id": "3429.12",
+          "bytes": 1512,
+          "t": 1796696571713
+        },
+        {
+          "type": "data",
+          "id": "3429.7",
+          "bytes": 49986,
+          "t": 1796696571715
+        },
+        {
+          "type": "data",
+          "id": "3429.7",
+          "bytes": 15063,
+          "t": 1796696571715
+        },
+        {
+          "type": "data",
+          "id": "3429.7",
+          "bytes": 37489,
+          "t": 1796696571715
+        },
+        {
+          "type": "data",
+          "id": "3429.7",
+          "bytes": 55232,
+          "t": 1796696571715
+        },
+        {
+          "type": "data",
+          "id": "3429.7",
+          "bytes": 65536,
+          "t": 1796696571715
+        },
+        {
+          "type": "data",
+          "id": "3429.7",
+          "bytes": 10996,
+          "t": 1796696571715
+        },
+        {
+          "type": "data",
+          "id": "3429.7",
+          "bytes": 0,
+          "t": 1796696571715
+        },
+        {
+          "type": "finished",
+          "id": "3429.7",
+          "bytes": 74256,
+          "t": 1796696571715
+        },
+        {
+          "type": "data",
+          "id": "3429.14",
+          "bytes": 1799,
+          "t": 1796696571716
+        },
+        {
+          "type": "data",
+          "id": "3429.14",
+          "bytes": 0,
+          "t": 1796696571716
+        },
+        {
+          "type": "finished",
+          "id": "3429.14",
+          "bytes": 1885,
+          "t": 1796696571716
+        },
+        {
+          "type": "data",
+          "id": "3429.13",
+          "bytes": 9217,
+          "t": 1796696571724
+        },
+        {
+          "type": "data",
+          "id": "3429.13",
+          "bytes": 0,
+          "t": 1796696571724
+        },
+        {
+          "type": "finished",
+          "id": "3429.13",
+          "bytes": 4214,
+          "t": 1796696571724
+        },
+        {
+          "type": "data",
+          "id": "3429.74",
+          "bytes": 284,
+          "t": 1796696571878
+        },
+        {
+          "type": "data",
+          "id": "3429.75",
+          "bytes": 338,
+          "t": 1796696571878
+        },
+        {
+          "type": "data",
+          "id": "3429.76",
+          "bytes": 310,
+          "t": 1796696571879
+        },
+        {
+          "type": "data",
+          "id": "3429.74",
+          "bytes": 0,
+          "t": 1796696571884
+        },
+        {
+          "type": "finished",
+          "id": "3429.74",
+          "bytes": 1123,
+          "t": 1796696571884
+        },
+        {
+          "type": "data",
+          "id": "3429.75",
+          "bytes": 0,
+          "t": 1796696571887
+        },
+        {
+          "type": "finished",
+          "id": "3429.75",
+          "bytes": 1144,
+          "t": 1796696571887
+        },
+        {
+          "type": "data",
+          "id": "3429.76",
+          "bytes": 0,
+          "t": 1796696571892
+        },
+        {
+          "type": "finished",
+          "id": "3429.76",
+          "bytes": 1109,
+          "t": 1796696571892
+        },
+        {
+          "type": "data",
+          "id": "3429.77",
+          "bytes": 65536,
+          "t": 1796696571896
+        },
+        {
+          "type": "data",
+          "id": "3429.77",
+          "bytes": 65536,
+          "t": 1796696571905
+        },
+        {
+          "type": "data",
+          "id": "3429.77",
+          "bytes": 65536,
+          "t": 1796696571927
+        },
+        {
+          "type": "data",
+          "id": "3429.78",
+          "bytes": 16603,
+          "t": 1796696571928
+        },
+        {
+          "type": "data",
+          "id": "3429.79",
+          "bytes": 22950,
+          "t": 1796696571929
+        },
+        {
+          "type": "data",
+          "id": "3429.78",
+          "bytes": 0,
+          "t": 1796696571931
+        },
+        {
+          "type": "finished",
+          "id": "3429.78",
+          "bytes": 5770,
+          "t": 1796696571932
+        },
+        {
+          "type": "data",
+          "id": "3429.80",
+          "bytes": 773,
+          "t": 1796696571932
+        },
+        {
+          "type": "data",
+          "id": "3429.79",
+          "bytes": 0,
+          "t": 1796696571935
+        },
+        {
+          "type": "finished",
+          "id": "3429.79",
+          "bytes": 7226,
+          "t": 1796696571935
+        },
+        {
+          "type": "data",
+          "id": "3429.80",
+          "bytes": 186,
+          "t": 1796696571936
+        },
+        {
+          "type": "data",
+          "id": "3429.80",
+          "bytes": 34,
+          "t": 1796696571936
+        },
+        {
+          "type": "data",
+          "id": "3429.80",
+          "bytes": 3008,
+          "t": 1796696571938
+        },
+        {
+          "type": "data",
+          "id": "3429.80",
+          "bytes": 0,
+          "t": 1796696571943
+        },
+        {
+          "type": "finished",
+          "id": "3429.80",
+          "bytes": 2485,
+          "t": 1796696571943
+        },
+        {
+          "type": "data",
+          "id": "3429.77",
+          "bytes": 1048576,
+          "t": 1796696571968
+        },
+        {
+          "type": "data",
+          "id": "3429.77",
+          "bytes": 512663,
+          "t": 1796696571981
+        },
+        {
+          "type": "finished",
+          "id": "3429.77",
+          "bytes": 1758717,
+          "t": 1796696571981
+        },
+        {
+          "type": "emblem-request",
+          "id": "3429.81",
+          "url": "http://127.0.0.1:4162/art/caustics-hover.mp4",
+          "t": 1796696573980
+        }
+      ],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4162",
+      "variant": "patched",
+      "scenario": "hover-toggle",
+      "requests": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4",
+          "t": 1796696580741
+        },
+        {
+          "url": "/art/caustics-hover.mp4",
+          "t": 1796696582867
+        }
+      ],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": "/art/caustics-hover.mp4",
+          "paused": false,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": null,
+      "toggleAt": 1796696582902,
+      "events": [
+        {
+          "type": "data",
+          "id": "D9F2642D80C0EEFFA25F436232B2A224",
+          "bytes": 40265,
+          "t": 1796696580332
+        },
+        {
+          "type": "finished",
+          "id": "D9F2642D80C0EEFFA25F436232B2A224",
+          "bytes": 10084,
+          "t": 1796696580335
+        },
+        {
+          "type": "data",
+          "id": "3446.2",
+          "bytes": 13356,
+          "t": 1796696580341
+        },
+        {
+          "type": "data",
+          "id": "3446.2",
+          "bytes": 65536,
+          "t": 1796696580341
+        },
+        {
+          "type": "data",
+          "id": "3446.2",
+          "bytes": 25988,
+          "t": 1796696580341
+        },
+        {
+          "type": "finished",
+          "id": "3446.2",
+          "bytes": 20872,
+          "t": 1796696580351
+        },
+        {
+          "type": "data",
+          "id": "3446.3",
+          "bytes": 13427,
+          "t": 1796696580353
+        },
+        {
+          "type": "data",
+          "id": "3446.3",
+          "bytes": 119394,
+          "t": 1796696580353
+        },
+        {
+          "type": "finished",
+          "id": "3446.3",
+          "bytes": 23829,
+          "t": 1796696580358
+        },
+        {
+          "type": "data",
+          "id": "3446.16",
+          "bytes": 3282,
+          "t": 1796696580359
+        },
+        {
+          "type": "data",
+          "id": "3446.15",
+          "bytes": 3300,
+          "t": 1796696580362
+        },
+        {
+          "type": "data",
+          "id": "3446.19",
+          "bytes": 3281,
+          "t": 1796696580362
+        },
+        {
+          "type": "data",
+          "id": "3446.4",
+          "bytes": 51116,
+          "t": 1796696580363
+        },
+        {
+          "type": "data",
+          "id": "3446.4",
+          "bytes": 0,
+          "t": 1796696580364
+        },
+        {
+          "type": "finished",
+          "id": "3446.4",
+          "bytes": 9715,
+          "t": 1796696580364
+        },
+        {
+          "type": "data",
+          "id": "3446.16",
+          "bytes": 41638,
+          "t": 1796696580365
+        },
+        {
+          "type": "data",
+          "id": "3446.15",
+          "bytes": 35244,
+          "t": 1796696580365
+        },
+        {
+          "type": "data",
+          "id": "3446.71",
+          "bytes": 238,
+          "t": 1796696580462
+        },
+        {
+          "type": "finished",
+          "id": "3446.71",
+          "bytes": 0,
+          "t": 1796696580462
+        },
+        {
+          "type": "data",
+          "id": "3446.19",
+          "bytes": 94161,
+          "t": 1796696580462
+        },
+        {
+          "type": "data",
+          "id": "3446.19",
+          "bytes": 0,
+          "t": 1796696580462
+        },
+        {
+          "type": "finished",
+          "id": "3446.19",
+          "bytes": 98257,
+          "t": 1796696580462
+        },
+        {
+          "type": "data",
+          "id": "3446.16",
+          "bytes": 0,
+          "t": 1796696580468
+        },
+        {
+          "type": "finished",
+          "id": "3446.16",
+          "bytes": 45734,
+          "t": 1796696580468
+        },
+        {
+          "type": "data",
+          "id": "3446.15",
+          "bytes": 0,
+          "t": 1796696580479
+        },
+        {
+          "type": "finished",
+          "id": "3446.15",
+          "bytes": 39340,
+          "t": 1796696580479
+        },
+        {
+          "type": "data",
+          "id": "3446.21",
+          "bytes": 105596,
+          "t": 1796696580480
+        },
+        {
+          "type": "data",
+          "id": "3446.21",
+          "bytes": 0,
+          "t": 1796696580480
+        },
+        {
+          "type": "finished",
+          "id": "3446.21",
+          "bytes": 106412,
+          "t": 1796696580480
+        },
+        {
+          "type": "data",
+          "id": "3446.5",
+          "bytes": 350,
+          "t": 1796696580480
+        },
+        {
+          "type": "data",
+          "id": "3446.5",
+          "bytes": 0,
+          "t": 1796696580480
+        },
+        {
+          "type": "finished",
+          "id": "3446.5",
+          "bytes": 1212,
+          "t": 1796696580480
+        },
+        {
+          "type": "data",
+          "id": "3446.9",
+          "bytes": 7812,
+          "t": 1796696580481
+        },
+        {
+          "type": "data",
+          "id": "3446.9",
+          "bytes": 2162,
+          "t": 1796696580481
+        },
+        {
+          "type": "data",
+          "id": "3446.9",
+          "bytes": 0,
+          "t": 1796696580481
+        },
+        {
+          "type": "finished",
+          "id": "3446.9",
+          "bytes": 4816,
+          "t": 1796696580481
+        },
+        {
+          "type": "data",
+          "id": "3446.6",
+          "bytes": 13109,
+          "t": 1796696580481
+        },
+        {
+          "type": "data",
+          "id": "3446.6",
+          "bytes": 15436,
+          "t": 1796696580481
+        },
+        {
+          "type": "data",
+          "id": "3446.6",
+          "bytes": 0,
+          "t": 1796696580481
+        },
+        {
+          "type": "finished",
+          "id": "3446.6",
+          "bytes": 8481,
+          "t": 1796696580481
+        },
+        {
+          "type": "data",
+          "id": "3446.10",
+          "bytes": 13994,
+          "t": 1796696580481
+        },
+        {
+          "type": "data",
+          "id": "3446.10",
+          "bytes": 0,
+          "t": 1796696580481
+        },
+        {
+          "type": "finished",
+          "id": "3446.10",
+          "bytes": 4425,
+          "t": 1796696580481
+        },
+        {
+          "type": "data",
+          "id": "3446.11",
+          "bytes": 26549,
+          "t": 1796696580481
+        },
+        {
+          "type": "data",
+          "id": "3446.11",
+          "bytes": 0,
+          "t": 1796696580481
+        },
+        {
+          "type": "finished",
+          "id": "3446.11",
+          "bytes": 10361,
+          "t": 1796696580481
+        },
+        {
+          "type": "data",
+          "id": "3446.12",
+          "bytes": 1109,
+          "t": 1796696580486
+        },
+        {
+          "type": "data",
+          "id": "3446.12",
+          "bytes": 0,
+          "t": 1796696580486
+        },
+        {
+          "type": "finished",
+          "id": "3446.12",
+          "bytes": 1512,
+          "t": 1796696580486
+        },
+        {
+          "type": "data",
+          "id": "3446.13",
+          "bytes": 8965,
+          "t": 1796696580486
+        },
+        {
+          "type": "data",
+          "id": "3446.13",
+          "bytes": 252,
+          "t": 1796696580486
+        },
+        {
+          "type": "data",
+          "id": "3446.13",
+          "bytes": 0,
+          "t": 1796696580486
+        },
+        {
+          "type": "finished",
+          "id": "3446.13",
+          "bytes": 4214,
+          "t": 1796696580486
+        },
+        {
+          "type": "data",
+          "id": "3446.59",
+          "bytes": 3281,
+          "t": 1796696580509
+        },
+        {
+          "type": "data",
+          "id": "3446.59",
+          "bytes": 44975,
+          "t": 1796696580509
+        },
+        {
+          "type": "data",
+          "id": "3446.59",
+          "bytes": 0,
+          "t": 1796696580509
+        },
+        {
+          "type": "finished",
+          "id": "3446.59",
+          "bytes": 49071,
+          "t": 1796696580509
+        },
+        {
+          "type": "data",
+          "id": "3446.14",
+          "bytes": 1799,
+          "t": 1796696580509
+        },
+        {
+          "type": "data",
+          "id": "3446.14",
+          "bytes": 0,
+          "t": 1796696580509
+        },
+        {
+          "type": "finished",
+          "id": "3446.14",
+          "bytes": 1885,
+          "t": 1796696580509
+        },
+        {
+          "type": "data",
+          "id": "3446.64",
+          "bytes": 28488,
+          "t": 1796696580509
+        },
+        {
+          "type": "data",
+          "id": "3446.64",
+          "bytes": 0,
+          "t": 1796696580509
+        },
+        {
+          "type": "finished",
+          "id": "3446.64",
+          "bytes": 29303,
+          "t": 1796696580509
+        },
+        {
+          "type": "data",
+          "id": "3446.8",
+          "bytes": 8890,
+          "t": 1796696580510
+        },
+        {
+          "type": "data",
+          "id": "3446.8",
+          "bytes": 161129,
+          "t": 1796696580510
+        },
+        {
+          "type": "data",
+          "id": "3446.8",
+          "bytes": 0,
+          "t": 1796696580510
+        },
+        {
+          "type": "finished",
+          "id": "3446.8",
+          "bytes": 47454,
+          "t": 1796696580510
+        },
+        {
+          "type": "data",
+          "id": "3446.7",
+          "bytes": 8384,
+          "t": 1796696580516
+        },
+        {
+          "type": "data",
+          "id": "3446.7",
+          "bytes": 225918,
+          "t": 1796696580516
+        },
+        {
+          "type": "data",
+          "id": "3446.7",
+          "bytes": 0,
+          "t": 1796696580516
+        },
+        {
+          "type": "finished",
+          "id": "3446.7",
+          "bytes": 74256,
+          "t": 1796696580516
+        },
+        {
+          "type": "data",
+          "id": "3446.70",
+          "bytes": 3281,
+          "t": 1796696580567
+        },
+        {
+          "type": "data",
+          "id": "3446.70",
+          "bytes": 37123,
+          "t": 1796696580567
+        },
+        {
+          "type": "data",
+          "id": "3446.70",
+          "bytes": 0,
+          "t": 1796696580567
+        },
+        {
+          "type": "finished",
+          "id": "3446.70",
+          "bytes": 41219,
+          "t": 1796696580567
+        },
+        {
+          "type": "data",
+          "id": "3446.66",
+          "bytes": 3281,
+          "t": 1796696580568
+        },
+        {
+          "type": "data",
+          "id": "3446.66",
+          "bytes": 8827,
+          "t": 1796696580568
+        },
+        {
+          "type": "data",
+          "id": "3446.66",
+          "bytes": 0,
+          "t": 1796696580568
+        },
+        {
+          "type": "finished",
+          "id": "3446.66",
+          "bytes": 12923,
+          "t": 1796696580568
+        },
+        {
+          "type": "data",
+          "id": "3446.54",
+          "bytes": 3281,
+          "t": 1796696580568
+        },
+        {
+          "type": "data",
+          "id": "3446.54",
+          "bytes": 15467,
+          "t": 1796696580568
+        },
+        {
+          "type": "data",
+          "id": "3446.54",
+          "bytes": 0,
+          "t": 1796696580568
+        },
+        {
+          "type": "finished",
+          "id": "3446.54",
+          "bytes": 19563,
+          "t": 1796696580568
+        },
+        {
+          "type": "data",
+          "id": "3446.61",
+          "bytes": 3281,
+          "t": 1796696580570
+        },
+        {
+          "type": "data",
+          "id": "3446.61",
+          "bytes": 12407,
+          "t": 1796696580570
+        },
+        {
+          "type": "data",
+          "id": "3446.61",
+          "bytes": 0,
+          "t": 1796696580570
+        },
+        {
+          "type": "finished",
+          "id": "3446.61",
+          "bytes": 16503,
+          "t": 1796696580570
+        },
+        {
+          "type": "data",
+          "id": "3446.74",
+          "bytes": 284,
+          "t": 1796696580755
+        },
+        {
+          "type": "data",
+          "id": "3446.75",
+          "bytes": 338,
+          "t": 1796696580756
+        },
+        {
+          "type": "data",
+          "id": "3446.76",
+          "bytes": 310,
+          "t": 1796696580757
+        },
+        {
+          "type": "data",
+          "id": "3446.74",
+          "bytes": 0,
+          "t": 1796696580765
+        },
+        {
+          "type": "finished",
+          "id": "3446.74",
+          "bytes": 1123,
+          "t": 1796696580765
+        },
+        {
+          "type": "data",
+          "id": "3446.75",
+          "bytes": 0,
+          "t": 1796696580775
+        },
+        {
+          "type": "finished",
+          "id": "3446.75",
+          "bytes": 1144,
+          "t": 1796696580775
+        },
+        {
+          "type": "data",
+          "id": "3446.77",
+          "bytes": 65536,
+          "t": 1796696580776
+        },
+        {
+          "type": "data",
+          "id": "3446.76",
+          "bytes": 0,
+          "t": 1796696580782
+        },
+        {
+          "type": "finished",
+          "id": "3446.76",
+          "bytes": 1109,
+          "t": 1796696580782
+        },
+        {
+          "type": "data",
+          "id": "3446.77",
+          "bytes": 65536,
+          "t": 1796696580786
+        },
+        {
+          "type": "data",
+          "id": "3446.77",
+          "bytes": 65536,
+          "t": 1796696580787
+        },
+        {
+          "type": "data",
+          "id": "3446.78",
+          "bytes": 16603,
+          "t": 1796696580795
+        },
+        {
+          "type": "data",
+          "id": "3446.78",
+          "bytes": 0,
+          "t": 1796696580817
+        },
+        {
+          "type": "finished",
+          "id": "3446.78",
+          "bytes": 5770,
+          "t": 1796696580817
+        },
+        {
+          "type": "data",
+          "id": "3446.79",
+          "bytes": 22950,
+          "t": 1796696580820
+        },
+        {
+          "type": "data",
+          "id": "3446.80",
+          "bytes": 773,
+          "t": 1796696580821
+        },
+        {
+          "type": "data",
+          "id": "3446.79",
+          "bytes": 0,
+          "t": 1796696580825
+        },
+        {
+          "type": "finished",
+          "id": "3446.79",
+          "bytes": 7226,
+          "t": 1796696580825
+        },
+        {
+          "type": "data",
+          "id": "3446.80",
+          "bytes": 186,
+          "t": 1796696580829
+        },
+        {
+          "type": "data",
+          "id": "3446.80",
+          "bytes": 34,
+          "t": 1796696580831
+        },
+        {
+          "type": "data",
+          "id": "3446.80",
+          "bytes": 3008,
+          "t": 1796696580831
+        },
+        {
+          "type": "data",
+          "id": "3446.80",
+          "bytes": 0,
+          "t": 1796696580834
+        },
+        {
+          "type": "finished",
+          "id": "3446.80",
+          "bytes": 2485,
+          "t": 1796696580834
+        },
+        {
+          "type": "data",
+          "id": "3446.77",
+          "bytes": 1048576,
+          "t": 1796696580859
+        },
+        {
+          "type": "data",
+          "id": "3446.77",
+          "bytes": 512663,
+          "t": 1796696580879
+        },
+        {
+          "type": "finished",
+          "id": "3446.77",
+          "bytes": 1758717,
+          "t": 1796696580879
+        },
+        {
+          "type": "emblem-request",
+          "id": "3446.81",
+          "url": "http://127.0.0.1:4162/art/caustics-hover.mp4",
+          "t": 1796696582867
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

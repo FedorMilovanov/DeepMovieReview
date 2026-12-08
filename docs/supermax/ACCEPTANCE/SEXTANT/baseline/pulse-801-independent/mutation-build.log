@@ -1,0 +1,49 @@
+
+> deep-movie-review@0.1.0 build
+> next build
+
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 40ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 853ms
+  Running TypeScript ...
+  Finished TypeScript in 3.8s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/27) ...
+  Generating static pages using 1 worker (6/27) 
+  Generating static pages using 1 worker (13/27) 
+  Generating static pages using 1 worker (20/27) 
+✓ Generating static pages using 1 worker (27/27) in 972ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /apple-icon.png
+├ ƒ /film-stills/[file]
+├ ○ /films
+├ ƒ /films/[slug]
+├ ƒ /films/[slug]/article
+├ ƒ /films/[slug]/dive
+├   /films/[slug]/making
+│ └ ● /films/the-truman-show/making
+├ ƒ /films/[slug]/session
+├ ƒ /films/[slug]/session/[sessionId]
+├ ƒ /films/[slug]/study/[studyId]
+├ ○ /icon.svg
+├ ○ /labs/living-frame
+├ ○ /labs/moral-lens
+├ ○ /labs/narrative-permission
+├ ○ /labs/relationship-observatory
+├ ○ /labs/scene-autopsy
+├ ○ /labs/six-lenses
+├ ○ /methodology
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

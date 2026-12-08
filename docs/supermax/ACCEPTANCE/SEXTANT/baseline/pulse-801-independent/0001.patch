@@ -1,0 +1,329 @@
+From e39af442779227f35ef05c5aa13ce406bc73b3e9 Mon Sep 17 00:00:00 2001
+From: PULSE <pulse@arena.local>
+Date: Mon, 7 Dec 2026 21:21:42 +0000
+Subject: [PATCH] =?UTF-8?q?fix(home):=20one=20owner=20for=20ambient=20medi?=
+ =?UTF-8?q?a=20=E2=80=94=20Save-Data=20and=202g=20keep=20every=20loop=20on?=
+ =?UTF-8?q?=20the=20poster?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The experience provider now reads navigator.connection (saveData, slow-2g/2g)
+once on mount and on 'change', and exposes a single 'ambientMedia' decision
+that already folds reduced motion, forced colors, Lite and visibility. The
+hero depth loop, the cover reel and the brand emblem consume that decision
+instead of re-deriving it; SeamlessLoop detaches sources when playback is
+revoked so a paused element cannot keep filling its buffer. The decision is
+null → closed until the connection has been read, so no bytes move in the
+hydration gap.
+---
+ .../experience/experience-diagnostics.tsx     |  2 +
+ .../experience-quality-provider.tsx           | 36 +++++++++++++++-
+ src/components/home/observatory-hero.tsx      | 14 ++++---
+ src/components/home/seamless-loop.tsx         | 10 ++++-
+ src/components/site-header.tsx                |  8 ++--
+ src/lib/experience-quality.ts                 | 42 +++++++++++++++++++
+ tests/regression.test.ts                      | 27 +++++++++++-
+ 7 files changed, 127 insertions(+), 12 deletions(-)
+
+diff --git a/src/components/experience/experience-diagnostics.tsx b/src/components/experience/experience-diagnostics.tsx
+index 111ceff9..5eb2c7c3 100644
+--- a/src/components/experience/experience-diagnostics.tsx
++++ b/src/components/experience/experience-diagnostics.tsx
+@@ -14,6 +14,8 @@ export function ExperienceDiagnostics() {
+       <span>DPR {quality.dpr.toFixed(2)}</span>
+       <span>{quality.reducedMotion ? "reduced motion" : "motion"}</span>
+       <span>{quality.documentVisible ? "visible" : "hidden"}</span>
++      <span>{quality.dataSaver === null ? "connection ?" : quality.dataSaver ? "save-data" : "full data"}</span>
++      <span>{quality.ambientMedia ? "ambient media" : "posters only"}</span>
+       {quality.downgradeReason ? <span title={quality.downgradeReason}>downgraded</span> : null}
+     </output>
+   );
+diff --git a/src/components/experience/experience-quality-provider.tsx b/src/components/experience/experience-quality-provider.tsx
+index f314f6e2..1f412063 100644
+--- a/src/components/experience/experience-quality-provider.tsx
++++ b/src/components/experience/experience-quality-provider.tsx
+@@ -12,9 +12,11 @@ import {
+   type ReactNode,
+ } from "react";
+ import {
++  ambientMediaAllowed,
+   downgradeTier,
+   frameBudgetForTier,
+   lowerOfTier,
++  readDataSaver,
+   selectInitialTier,
+   type ExperienceCapabilities,
+   type ExperienceQualityState,
+@@ -29,6 +31,8 @@ type RuntimeBackend = Exclude<GraphicsBackend, "unknown">;
+ type ExperienceQualityContextValue = ExperienceQualityState & {
+   experienceMode: ExperienceMode;
+   motionPreference: MotionPreference;
++  /** Single owner of the "may optional video attach a source" decision. */
++  ambientMedia: boolean;
+   reportFrameSample: (frameMs: number) => void;
+   reportRendererBackend: (backend: Exclude<RuntimeBackend, "none">) => void;
+   reportRendererFailure: (reason: string) => void;
+@@ -45,8 +49,15 @@ const INITIAL_STATE: ExperienceQualityState = {
+   reducedMotion: false,
+   forcedColors: false,
+   documentVisible: true,
++  dataSaver: null,
+ };
+ 
++type ConnectionLike = { saveData?: boolean; effectiveType?: string } & Partial<EventTarget>;
++
++function currentConnection(): ConnectionLike | undefined {
++  return (navigator as Navigator & { connection?: ConnectionLike }).connection;
++}
++
+ const STORAGE_EXPERIENCE_MODE = "dmr:experience-mode";
+ const STORAGE_MOTION_PREFERENCE = "dmr:motion-preference";
+ const PREFERENCE_CHANGE_EVENT = "dmr:experience-preference-change";
+@@ -216,6 +227,17 @@ export function ExperienceQualityProvider({ children }: { children: ReactNode })
+       }));
+     };
+ 
++    // Data-saver is read synchronously on mount (not inside the capability
++    // frame) so the decision is settled before any loop's first render after
++    // hydration; `change` keeps it live when the reader toggles the setting.
++    const connection = currentConnection();
++    const updateDataSaver = () => {
++      const dataSaver = readDataSaver(currentConnection());
++      setState((current) => (current.dataSaver === dataSaver ? current : { ...current, dataSaver }));
++    };
++    updateDataSaver();
++    connection?.addEventListener?.("change", updateDataSaver);
++
+     const initialFrame = window.requestAnimationFrame(() => applyCapabilities(true));
+     window.addEventListener("resize", updateForResize, { passive: true });
+     document.addEventListener("visibilitychange", updateVisibility);
+@@ -223,6 +245,7 @@ export function ExperienceQualityProvider({ children }: { children: ReactNode })
+     forcedColorsQuery.addEventListener("change", updateForAccessibilityChange);
+ 
+     return () => {
++      connection?.removeEventListener?.("change", updateDataSaver);
+       window.cancelAnimationFrame(initialFrame);
+       window.removeEventListener("resize", updateForResize);
+       document.removeEventListener("visibilitychange", updateVisibility);
+@@ -243,7 +266,8 @@ export function ExperienceQualityProvider({ children }: { children: ReactNode })
+     root.dataset.documentVisible = String(state.documentVisible);
+     root.dataset.experienceMode = experienceMode;
+     root.dataset.motionPreference = motionPreference;
+-  }, [experienceMode, motionPreference, state.backend, state.documentVisible, state.reducedMotion, state.tier]);
++    root.dataset.dataSaver = state.dataSaver === null ? "unknown" : String(state.dataSaver);
++  }, [experienceMode, motionPreference, state.backend, state.dataSaver, state.documentVisible, state.reducedMotion, state.tier]);
+ 
+   const setExperienceMode = useCallback((mode: ExperienceMode) => {
+     rendererBackendRef.current = null;
+@@ -320,11 +344,20 @@ export function ExperienceQualityProvider({ children }: { children: ReactNode })
+     });
+   }, [experienceMode]);
+ 
++  const ambientMedia = ambientMediaAllowed({
++    reducedMotion: state.reducedMotion,
++    forcedColors: state.forcedColors,
++    documentVisible: state.documentVisible,
++    experienceMode,
++    dataSaver: state.dataSaver,
++  });
++
+   const value = useMemo<ExperienceQualityContextValue>(
+     () => ({
+       ...state,
+       experienceMode,
+       motionPreference,
++      ambientMedia,
+       reportFrameSample,
+       reportRendererBackend,
+       reportRendererFailure,
+@@ -332,6 +365,7 @@ export function ExperienceQualityProvider({ children }: { children: ReactNode })
+       setMotionPreference,
+     }),
+     [
++      ambientMedia,
+       experienceMode,
+       motionPreference,
+       reportFrameSample,
+diff --git a/src/components/home/observatory-hero.tsx b/src/components/home/observatory-hero.tsx
+index fb653ed6..78ffe67b 100644
+--- a/src/components/home/observatory-hero.tsx
++++ b/src/components/home/observatory-hero.tsx
+@@ -15,16 +15,20 @@ import type { CoverReelEntry } from "@/data/cover-reel";
+ // the owner's film supplies all the motion through the seamless crossfade loop.
+ export function ObservatoryHero({artwork,films}:{artwork:ObservatoryArtwork;films:CoverReelEntry[]}) {
+   const hydrated=useHydrated();
+-  const {reducedMotion,experienceMode,documentVisible,forcedColors}=useExperienceQuality();
++  // One owner for optional video: the experience provider folds reduced
++  // motion, Lite, forced colors, visibility AND Save-Data / 2g into
++  // `ambientMedia`. The hero never re-derives that decision locally.
++  const {ambientMedia,documentVisible}=useExperienceQuality();
+   // Start off-screen until the IntersectionObserver confirms visibility: this
+   // also lets the experience provider settle reduced-motion before any loop is
+   // allowed to fetch a frame, so a reduce reader never downloads video bytes.
+   const [visible,setVisible]=useState(false);
+   const root=useRef<HTMLElement>(null);
+-  // Motion is governed by the reader's system preference and the site-wide
+-  // quality widget (lite stops it) — no per-hero pause button is needed.
+-  const canMove=hydrated&&!reducedMotion&&experienceMode!=="lite"&&!forcedColors;
+-  const motion=canMove;
++  // Motion is governed by the reader's system preference, the site-wide
++  // quality widget (lite stops it) and the connection — no per-hero pause
++  // button is needed. `ambientMedia` is false until the provider has read
++  // the connection, so no bytes move in the hydration gap.
++  const motion=hydrated&&ambientMedia;
+   const inView=visible&&documentVisible;
+   useEffect(()=>{
+     if(!root.current||typeof IntersectionObserver==="undefined")return;
+diff --git a/src/components/home/seamless-loop.tsx b/src/components/home/seamless-loop.tsx
+index 57db8622..a5695be1 100644
+--- a/src/components/home/seamless-loop.tsx
++++ b/src/components/home/seamless-loop.tsx
+@@ -84,7 +84,15 @@ export function SeamlessLoop({ src, poster, width, height, playing, className }:
+       g.pause();
+       void f.play().catch(() => { hide(f); });
+     } else {
+-      vids.forEach(v => { v.pause(); v.removeAttribute("data-playing"); });
++      // Honour the contract in the header comment literally: while playback is
++      // not allowed no copy keeps a source. A paused element with a src may
++      // still fill its buffer, which is exactly the traffic a Save-Data or
++      // Lite reader asked us not to spend. `load()` with no src resets the
++      // element to its poster without raising a media error.
++      vids.forEach(v => {
++        v.pause(); v.removeAttribute("data-playing");
++        if (v.getAttribute("src") !== null) { v.removeAttribute("src"); v.load(); }
++      });
+     }
+ 
+     return () => {
+diff --git a/src/components/site-header.tsx b/src/components/site-header.tsx
+index f9a01f42..bb24b9f5 100644
+--- a/src/components/site-header.tsx
++++ b/src/components/site-header.tsx
+@@ -20,11 +20,13 @@ export function SiteHeader() {
+   const observatory = pathname === "/";
+   const navLinks = NAV_LINKS;
+   const hydrated = useHydrated();
+-  const { reducedMotion, forcedColors, experienceMode, documentVisible } = useExperienceQuality();
++  const { ambientMedia } = useExperienceQuality();
+   const emblemVideoRef = useRef<HTMLVideoElement>(null);
+   const emblemSession = useRef({ generation: 0 });
+   const emblemFailed = useRef(false);
+-  const emblemAllowed = hydrated && !reducedMotion && !forcedColors && experienceMode !== "lite" && documentVisible;
++  // Save-Data / 2g now lives in the provider's single decision, together with
++  // reduced motion, forced colors, Lite and visibility.
++  const emblemAllowed = hydrated && ambientMedia;
+ 
+   // One persistent video surface: poster = decoded first frame. Pausing
+   // leaves the actual decoded frame on screen, with no image substitution.
+@@ -156,8 +158,6 @@ export function SiteHeader() {
+       <Link className="brand" href="/" aria-label="CAUSTICS Beyond the frame — на главную"
+         onPointerEnter={event => {
+           if (event.pointerType !== "mouse" || !emblemAllowed || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+-          const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+-          if (connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType ?? "")) return;
+           const video = emblemVideoRef.current;
+           if (!video || emblemFailed.current) return;
+           const session = ++emblemSession.current.generation;
+diff --git a/src/lib/experience-quality.ts b/src/lib/experience-quality.ts
+index 14b9b11a..a4fa8c2b 100644
+--- a/src/lib/experience-quality.ts
++++ b/src/lib/experience-quality.ts
+@@ -14,6 +14,8 @@ export type ExperienceQualityState = ExperienceCapabilities & {
+   tier: ExperienceTier;
+   downgradeReason?: string;
+   documentVisible: boolean;
++  /** Save-Data / constrained link; `null` until read on the client. */
++  dataSaver: boolean | null;
+ };
+ 
+ const TIER_ORDER: ExperienceTier[] = ["LITE", "MEDIUM", "HIGH", "ULTRA"];
+@@ -57,3 +59,43 @@ export function frameBudgetForTier(tier: ExperienceTier): number {
+       return Number.POSITIVE_INFINITY;
+   }
+ }
++
++/**
++ * Ambient media (the hero depth loop, the cover-reel crossfades, the brand
++ * emblem hover clip) is a courtesy, never content: every frame it fetches is
++ * optional. One decision owns whether any of it may attach a source.
++ */
++export type NetworkInformationLike = {
++  saveData?: boolean;
++  effectiveType?: string;
++};
++
++const CONSTRAINED_EFFECTIVE_TYPES = new Set(["slow-2g", "2g"]);
++
++/** True when the reader asked to save data or the link is too slow for
++ * optional video. Unknown API (Safari, Firefox) reads as "not constrained":
++ * those readers keep the reduced-motion and Lite controls. */
++export function readDataSaver(connection: NetworkInformationLike | undefined | null): boolean {
++  if (!connection) return false;
++  if (connection.saveData === true) return true;
++  return CONSTRAINED_EFFECTIVE_TYPES.has(connection.effectiveType ?? "");
++}
++
++export type AmbientMediaInputs = {
++  reducedMotion: boolean;
++  forcedColors: boolean;
++  documentVisible: boolean;
++  experienceMode: "auto" | "lite";
++  /** `null` until the provider has actually read the connection: fail closed. */
++  dataSaver: boolean | null;
++};
++
++/** The single quality decision for optional video. Any constraint wins; an
++ * unmeasured connection is treated as constrained so no loop can fetch bytes
++ * in the frames between hydration and the first capability read. */
++export function ambientMediaAllowed(inputs: AmbientMediaInputs): boolean {
++  if (inputs.dataSaver !== false) return false;
++  if (inputs.reducedMotion || inputs.forcedColors) return false;
++  if (inputs.experienceMode === "lite") return false;
++  return inputs.documentVisible;
++}
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index b2322a01..ccfe9d8a 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -69,7 +69,7 @@ import {
+   resolveSiteOrigin,
+ } from "../src/lib/site-publication-policy";
+ import { validateVisualAssetManifest } from "../src/lib/visual-assets";
+-import { downgradeTier, lowerOfTier, selectInitialTier } from "../src/lib/experience-quality";
++import { ambientMediaAllowed, downgradeTier, lowerOfTier, readDataSaver, selectInitialTier } from "../src/lib/experience-quality";
+ import { continueIntervalBenchmark, intervalP95, validInterval } from "../src/lib/interval-benchmark";
+ import { canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
+ import { filterFilmIndex, filmIndexStatusLabel, projectFilmIndex } from "../src/lib/film-index";
+@@ -8411,3 +8411,28 @@ test("a session invitation prints the clock of the session it opens, not one typ
+   // not being printed twice by accident.
+   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+ });
++
++test("ambient media has one owner: Save-Data and constrained links keep every optional loop on the poster", () => {
++  // The decision must fail closed until the connection has actually been read.
++  const open = { reducedMotion: false, forcedColors: false, documentVisible: true, experienceMode: "auto" as const };
++  assert.equal(ambientMediaAllowed({ ...open, dataSaver: null }), false, "unmeasured connection must not attach video");
++  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false }), true, "positive control: an ordinary reader keeps the motion");
++  assert.equal(ambientMediaAllowed({ ...open, dataSaver: true }), false, "Save-Data wins over every other allowance");
++
++  // Every existing constraint still wins on its own; Save-Data adds to them, never replaces them.
++  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, reducedMotion: true }), false);
++  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, forcedColors: true }), false);
++  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, experienceMode: "lite" }), false);
++  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, documentVisible: false }), false);
++
++  // Network Information API reading: explicit Save-Data, or a link too slow for optional video.
++  assert.equal(readDataSaver(undefined), false, "browsers without the API are not constrained by default");
++  assert.equal(readDataSaver(null), false);
++  assert.equal(readDataSaver({}), false);
++  assert.equal(readDataSaver({ saveData: true }), true);
++  assert.equal(readDataSaver({ saveData: false, effectiveType: "4g" }), false);
++  assert.equal(readDataSaver({ saveData: false, effectiveType: "3g" }), false, "3g is not treated as data saving: the reader keeps their controls");
++  assert.equal(readDataSaver({ effectiveType: "2g" }), true);
++  assert.equal(readDataSaver({ effectiveType: "slow-2g" }), true);
++  assert.equal(readDataSaver({ saveData: true, effectiveType: "4g" }), true, "an explicit Save-Data request on a fast link still wins");
++});
+-- 
+2.39.5
+

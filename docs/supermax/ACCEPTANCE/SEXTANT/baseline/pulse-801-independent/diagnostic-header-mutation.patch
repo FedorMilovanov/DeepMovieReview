@@ -1,0 +1,12 @@
+--- original
++++ mutation
+@@ -35,7 +35,8 @@
+     const session = emblemSession.current;
+     if (!emblemAllowed) {
+       emblemSession.current.generation++;
+-      video?.pause();
++      if (video) { video.pause(); video.removeAttribute("src"); video.load(); }
++      setEmblemPlaying(false);
+     }
+     return () => { session.generation++; video?.pause(); };
+   }, [emblemAllowed, pathname]);

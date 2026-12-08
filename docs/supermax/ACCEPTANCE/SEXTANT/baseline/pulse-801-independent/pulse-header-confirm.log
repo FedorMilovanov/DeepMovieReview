@@ -1,0 +1,44 @@
+[
+  {
+    "variant": "patched",
+    "scenario": "hover-toggle",
+    "requests": 2,
+    "motion": "on",
+    "reel": 0,
+    "emblem": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0
+    },
+    "afterMotion": "off",
+    "postToggleEmblemData": 45221
+  },
+  {
+    "variant": "patched",
+    "scenario": "hover-toggle",
+    "requests": 2,
+    "motion": "on",
+    "reel": 0,
+    "emblem": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0
+    },
+    "afterMotion": "off",
+    "postToggleEmblemData": 45221
+  },
+  {
+    "variant": "patched",
+    "scenario": "hover-toggle",
+    "requests": 2,
+    "motion": "on",
+    "reel": 0,
+    "emblem": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0
+    },
+    "afterMotion": "off",
+    "postToggleEmblemData": 45221
+  }
+]
