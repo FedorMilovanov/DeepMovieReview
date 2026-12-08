@@ -60,7 +60,7 @@ import {
   characterPresentationLabels,
   identificationLabels,
 } from "../src/lib/presentation-labels";
-import { validateFilmArticle } from "../src/lib/film-article-integrity";
+import { checkCorrectionRow, validateFilmArticle } from "../src/lib/film-article-integrity";
 import { reviewBasis, tallyReviewBasis } from "../src/lib/evidence-review";
 import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "../src/lib/presentation-labels";
 import {
@@ -8512,4 +8512,100 @@ test("a session invitation prints the clock of the session it opens, not one typ
   // And the two definitions really are different sessions, so a single clock is
   // not being printed twice by accident.
   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+});
+
+test("an absent beat is an assertion that must say how the absence was established", () => {
+  // The defect: `absentFromMaster` was counted among the row's cited grounds, so
+  // "this is not in the master" was accepted on the strength of itself. Nothing
+  // in the data uses the flag today, which means the hole was reachable only by
+  // writing a new row — the worst kind of hole to leave open.
+  const context = { evidenceById: new Map(), realFilm: true } as never;
+  const run = (row: Record<string, unknown>): string[] => {
+    const errors: string[] = [];
+    const base = {
+      id: "absent-row",
+      commonClaim: "общее утверждение",
+      onScreen: "что видно",
+      contentSpoilerLevel: "NONE" as const,
+    };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
+    return errors;
+  };
+
+  assert.ok(
+    run({ absentFromMaster: true }).some((e) => /absenceBasis/.test(e)),
+    "declaring a beat absent without recording how it was established must fail",
+  );
+  assert.deepEqual(
+    run({ absentFromMaster: true, absenceBasis: "frame-sweep", absenceOf: "picture" }),
+    [],
+    "positive control: a recorded basis and modality satisfy the check",
+  );
+  assert.ok(
+    run({ absentFromMaster: true, absenceBasis: "frame-sweep", measurement: { pointer: "x", value: 1 } }).length > 0,
+    "an absent beat still cannot also cite evidence or a measurement",
+  );
+});
+
+test("a frame sweep cannot prove that sound is absent", () => {
+  // Watching pictures is not listening. An off-screen voice, a cue or a
+  // voice-over leaves every frame untouched, so a picture sweep is silent
+  // evidence about sound — the same defect as citing an assertion to support
+  // itself, one level down.
+  const context = { evidenceById: new Map(), realFilm: true } as never;
+  const run = (row: Record<string, unknown>): string[] => {
+    const errors: string[] = [];
+    const base = {
+      id: "a",
+      commonClaim: "c",
+      onScreen: "o",
+      contentSpoilerLevel: "NONE" as const,
+      absentFromMaster: true,
+    };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
+    return errors;
+  };
+
+  assert.ok(
+    run({ absenceOf: "sound", absenceBasis: "frame-sweep" }).some((e) => /never examines the track/.test(e)),
+    "a frame sweep offered as proof of silence must be refused",
+  );
+  assert.ok(
+    run({ absenceBasis: "frame-sweep" }).some((e) => /absenceOf/.test(e)),
+    "an absent beat must say which modality it is about",
+  );
+  // Positive controls, so the rule does not simply reject every absence.
+  assert.deepEqual(run({ absenceOf: "picture", absenceBasis: "frame-sweep" }), [], "a picture sweep proves a picture absence");
+  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "audio-audit" }), [], "an audio audit proves a sound absence");
+  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "master-audit" }), [], "a master audit covers both");
+  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "running-time" }), [], "duration arithmetic is modality-independent");
+});
+
+test("a corrections block of bare absences does not make its section supported", () => {
+  // The third hole: any `corrections` block set `supported = true`, so a section
+  // whose only content was a row saying "this beat is absent" counted as
+  // evidence-supported. Asserting the rule at source level because driving the
+  // whole validator needs a three-section, 2000-character article to reach the
+  // section loop at all — the fixture would be testing the fixture.
+  const source = readFileSync("src/lib/film-article-integrity.ts", "utf8");
+  assert.doesNotMatch(
+    source,
+    /block\.kind === "corrections"\) supported = true;/,
+    "a corrections block must not be support merely by existing",
+  );
+  assert.match(
+    source,
+    /block\.kind === "corrections" && block\.rows\.some\(/,
+    "a corrections block counts only when a row records evidence, a measurement or an absence basis",
+  );
+  // And the row-level rule the section rule depends on.
+  assert.match(
+    source,
+    /a correction for an absent beat must record how its absence was established/,
+    "an absence still needs its own record",
+  );
+  // Positive control: the timeline branch, which is legitimate support, is untouched.
+  assert.match(source, /block\.kind === "timeline"\) supported = true;/, "a timeline still supports its section");
 });

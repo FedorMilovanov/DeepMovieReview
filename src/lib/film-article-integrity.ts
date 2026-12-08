@@ -269,7 +269,7 @@ function checkProse(
   }
 }
 
-function checkCorrectionRow(
+export function checkCorrectionRow(
   row: ArticleCorrectionRow,
   path: string,
   sectionLevel: SpoilerLevel,
@@ -281,13 +281,46 @@ function checkCorrectionRow(
   checkContentLevel(row.contentSpoilerLevel, `${path}/content`, sectionLevel, errors);
   const refs = [...(row.evidenceId ? [row.evidenceId] : []), ...(row.evidenceIds ?? [])];
   if (row.evidenceIds && row.evidenceIds.length === 0) errors.push(`${path}: evidenceIds must not be empty.`);
-  const cited = [refs.length ? "evidence" : null, row.measurement ? "measurement" : null, row.absentFromMaster ? "absent" : null].filter(Boolean);
-  if (cited.length === 0) {
-    errors.push(`${path}: a correction must cite evidence, a measurement, or declare absentFromMaster.`);
+  // A declaration that a beat is absent is an assertion, not a citation for
+  // itself. The old code counted `absentFromMaster` as one of the "cited"
+  // grounds, so a row could assert "this is not in the master" and be accepted
+  // on the strength of that same assertion. What backs the assertion has to be
+  // recorded somewhere: the ledger entry that established the master has no
+  // such beat, or a measurement that combed the range.
+  const cited = [refs.length ? "evidence" : null, row.measurement ? "measurement" : null].filter(Boolean);
+  if (row.absentFromMaster) {
+    if (cited.length > 0) {
+      errors.push(`${path}: a correction for an absent beat cannot also cite evidence or a measurement.`);
+    } else if (!row.absenceBasis) {
+      errors.push(
+        `${path}: a correction for an absent beat must record how its absence was established (absenceBasis).`,
+      );
+    } else {
+      // A picture sweep is not evidence about sound. `frame-sweep` watches the
+      // image and never hears the track, so it cannot establish that a line,
+      // a cue or a noise is missing — an off-screen voice leaves every frame
+      // untouched. This was accepted as proof of a silent beat before the
+      // modality was named, which is the same defect as citing an assertion
+      // to support itself, one level down.
+      if (!row.absenceOf) {
+        errors.push(
+          `${path}: an absent beat must say what is missing (absenceOf: "picture" | "sound").`,
+        );
+      }
+      if (row.absenceOf === "sound" && row.absenceBasis === "frame-sweep") {
+        errors.push(
+          `${path}: a frame sweep cannot establish that sound is absent — it never examines the track.`,
+        );
+      }
+      if (row.absenceOf === "picture" && row.absenceBasis === "audio-audit") {
+        errors.push(
+          `${path}: an audio audit cannot establish that a picture is absent.`,
+        );
+      }
+    }
+  } else if (cited.length === 0) {
+    errors.push(`${path}: a correction must cite evidence or a measurement.`);
     return;
-  }
-  if (row.absentFromMaster && cited.length > 1) {
-    errors.push(`${path}: a correction for an absent beat cannot also cite evidence or a measurement.`);
   }
   for (const id of duplicates(refs)) errors.push(`${path}: duplicate evidence reference "${id}".`);
   for (const id of refs) {
@@ -660,7 +693,14 @@ export function validateFilmArticle(
     let supported = Boolean(section.support);
     for (const block of section.blocks) {
       if ("support" in block && block.support) supported = true;
-      if (block.kind === "timeline" || block.kind === "corrections") supported = true;
+      // A timeline cites the material it summarises. A corrections block does
+      // not: "the beat is absent" with no recorded basis is the weakest claim in
+      // the article, and it used to make its whole section count as supported.
+      // A correction backed by evidence or a measurement still can.
+      if (block.kind === "timeline") supported = true;
+      if (block.kind === "corrections" && block.rows.some((row) => row.absenceBasis || row.evidenceId || row.evidenceIds?.length || row.measurement)) {
+        supported = true;
+      }
       checkBlock(block, section.spoilerLevel, `${sectionPath}/${block.id}`, context, errors);
       if (proseKinds.has(block.kind)) proseLength += blockText(block).length;
     }
