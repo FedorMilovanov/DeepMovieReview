@@ -120,3 +120,30 @@ $ node --test tests/brand-name.test.mjs tests/does-not-exist.test.mjs      # Nod
 - PRISM: `fix-shape.patch` не применяется `git apply` (hunk-заголовок `@@` без номеров строк). Правка
   `[updateEdges, allFilms.length]`, применённая вручную: tsc 0, eslint 0, oxlint 0, TS-регрессия 284/284.
   Браузерный red→green — за PRISM/SEXTANT.
+
+## 7. app-shell и donor NEXUS `bd096bf`
+
+### 7.1 app-shell: два прогона — два разных шага
+
+| head | шаг | что известно |
+|---|---|---|
+| `8b4bf819` | 21 «Browser visual and reader audit» | ERR-trap назвал `tee "/tmp/dmr-reading-$engine.log"`; `browser-audit/reading-chromium/results.json` → `failures: [{ label: "browser errors/network", pageErrors: [], console: ["Failed to load resource: the server responded with a status of 404 (Not Found)"], httpErrors: [], unexpected: [] }]` (извлечено из annotations API, логи недоступны) |
+| `97607faf` | 19 «Investigation and canonical-reader production evidence» | единственная annotation — общий exit code: у шага нет ERR-trap, а диагностический шаг 22 пропущен, потому что шаг 21 пропущен |
+| `a97a53a` | — | job зелёный |
+
+Почему улики не называют URL: `scripts/reading-quality-audit.mjs:100-104` хранит только `message.text()`,
+`:129-134` пишет в `httpErrors` только same-origin ответы ≥ 400 (origin сравнивается с `base`),
+а диагностика печатает лишь хвост здорового server-log. Единственный новый браузерный запрос кандидата относительно
+`a97a53a` — `fetch("/api/preview-cover-reel")` (форма 1, `a3508770`). Это гипотеза, не находка; проверяется записью
+`message.location().url` в консольном обработчике.
+
+### 7.2 NEXUS `bd096bf` (contrast split) — переносится 3-way, не заменой
+
+Донор меняет только `scripts/accessibility-audit.mjs` и его тест: в contrast-режиме axe-скан ограничен правилом
+`color-contrast`, а полные результаты и нарушения WCAG пишутся только владельцу (axe job). Донор по-прежнему содержит
+рекурсию `writeEvidence` и бюджеты 15 мин / 20 с.
+
+`git merge-file` (ours `97607faf`, base `006ddee2`, theirs `bd096bf`): один конфликт — блок бюджетов; остальное чисто,
+`writeEvidence` и вызов на чистом пути остаются кандидатскими. Замена файла целиком откатила бы и ремонт watchdog,
+и калибровку. Split дополняет калибровку: убирает дублирующий WCAG-скан из трёх contrast-job'ов — именно там
+20-секундный бюджет срабатывал на `8b4bf819`.
