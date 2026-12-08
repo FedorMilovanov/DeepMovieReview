@@ -1,0 +1,101 @@
+{
+  "ref": "44ccf122eebeb90002c3cf9b20eac0c54b46c03c",
+  "cases": [
+    {
+      "name": "unsigned",
+      "input": {
+        "status": "VISUAL_CONFIRMED",
+        "frames": [
+          {
+            "frameTimeSeconds": 10
+          }
+        ]
+      },
+      "derived": {
+        "material": "frames",
+        "observations": 1,
+        "outcome": "seen",
+        "window": {
+          "from": 10,
+          "to": 10
+        },
+        "observationTimes": [
+          10
+        ],
+        "anchorRelation": "listed",
+        "unrecorded": [
+          "reviewer",
+          "date"
+        ]
+      },
+      "confidence": "MEDIUM",
+      "findings": []
+    },
+    {
+      "name": "valid-signed",
+      "input": {
+        "status": "VISUAL_CONFIRMED",
+        "frames": [
+          {
+            "frameTimeSeconds": 10
+          }
+        ],
+        "reviewedBy": "Synthetic reviewer",
+        "reviewedAt": "2026-12-01"
+      },
+      "derived": {
+        "material": "frames",
+        "observations": 1,
+        "outcome": "seen",
+        "window": {
+          "from": 10,
+          "to": 10
+        },
+        "observationTimes": [
+          10
+        ],
+        "anchorRelation": "listed",
+        "unrecorded": []
+      },
+      "confidence": "HIGH",
+      "findings": []
+    },
+    {
+      "name": "invalid-calendar",
+      "input": {
+        "status": "VISUAL_CONFIRMED",
+        "frames": [
+          {
+            "frameTimeSeconds": 10
+          }
+        ],
+        "reviewedBy": "Synthetic reviewer",
+        "reviewedAt": "2026-02-30"
+      },
+      "derived": {
+        "material": "frames",
+        "observations": 1,
+        "outcome": "seen",
+        "window": {
+          "from": 10,
+          "to": 10
+        },
+        "observationTimes": [
+          10
+        ],
+        "anchorRelation": "listed",
+        "unrecorded": []
+      },
+      "confidence": "HIGH",
+      "findings": []
+    }
+  ],
+  "directMalformed": [
+    {
+      "recordId": "direct-control",
+      "code": "signature-malformed",
+      "detail": "reviewedAt = \"2026-02-30\""
+    }
+  ],
+  "limits": "Exact pure function composition, audit excerpt includes its real helpers, no mocks or source rewrites beyond TS stripping/export removal. Synthetic input, not actual ledger data, full registry validation, UI or product acceptance."
+}
