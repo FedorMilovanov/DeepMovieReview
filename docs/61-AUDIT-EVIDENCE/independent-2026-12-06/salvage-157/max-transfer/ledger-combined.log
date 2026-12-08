@@ -1,0 +1,15 @@
+(node:1849) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/dmr-max-transfer-combined/src/lib/evidence-review.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/dmr-max-transfer-combined/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unknown and inherited ledger statuses reject before observation derivation (1.186026ms)
+✔ all four recorded ledger statuses preserve distinct material and outcome (0.216748ms)
+✔ valid ledger basis retains unsigned metadata rather than inventing a signature (0.585574ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.754627

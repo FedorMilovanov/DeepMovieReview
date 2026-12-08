@@ -1,0 +1,23 @@
+# Addressed transfer to MAX MOVIE 26be2cde — directive 7509575582
+
+Own lane PROVENANCE 19bc778b. No foreign-ref writes. MAX personal ref read back at 6599d09f58ee980a6410fce2ab297488b97e896b; designation is not a claim canonical writer binding completed. Prior vague MAX identity is superseded by explicit owner decision. No need to wait for AXIOM claim completion.
+
+## Ready chain and exact order
+
+1. MAX reconciles current main 6edf0d4a and #160 34daf42a with both contracts preserved (own integration scope). No wholesale AXIOM 859/ec897 or #153/#156 import. Other owners independently reported install/esbuild/security issues; do not inherit their green claims.
+2. `../diagnostics/candidate-selected-cumulative.patch`: existing nine-file source-salvage package, exact base 34daf42a174e0e5bccaf9e90be41262a026207b6. Focused 162/162 + locked install/lint/typecheck evidence already delivered at a254ca4; package/main test-command reconciliation apply-check at 4bb09cf. This is not a patch for bare main. Native message changes are diagnostic only, not native fix.
+3. **candidate-ledger-status-only.patch** here: newly isolated dependency-free portion of own historical **5a80ca5184f9672764e36b17d5c1f92a64620807**, adapted directly to exact #160. Two files only: evidence-review.ts status own-key check before empty frames, plus Node24 native-TS CLI suite. Does not require the wave2/3/4 chain, add a parallel validator, change material union or alter claim/signature policy. New test must be registered in final npm test list (append tests/ledger-status-contract.test.mjs); patch deliberately does not replace MAX's evolving package.json. Explicit replay `node --test tests/ledger-status-contract.test.mjs` under Node24. Actual baseline **2/3 PASS**, adapted **3/3 PASS**, reverse apply-check PASS. Fresh exact-candidate archive: nine-file package then ledger-only package both check/apply PASS; resulting ledger suite **3/3 PASS**, combined log retained. Valid statuses/materials/outcomes and unsigned metadata preserved. No full package/build/runtime gate rerun for this two-file subset.
+4. **04320a223ef25da48f48c3c276a0f2d3c4f948d5 is review evidence, NOT a product fix to cherry-pick.** Architecture folder contains exact AXIOM 859 function-boundary negatives; coordinate actual newer AXIOM claim fix separately. Unknown vs signed requires positive resolvable reviewer/date record; absenceBasis enum alone cannot establish global audio absence.
+
+## Important correction to historical 5a80 portability
+
+Original wave5 patch is explicitly incremental AFTER wave2/3/4; do not apply it alone to candidate or cherry-pick all historical product files. Its extracted evidence-review-integrity whitelist has only frames/clip-frames/subtitle-track. Exact #160 material union also supports interview/secondary/production-doc. Blind copying would reject legitimate candidate material types and lose source-axis distinctions. The ledger-only patch avoids this regression. General material validation needs adaptation to all six supported discriminants in the canonical owner validator; not selected as a ready dependency-free patch here. This is a concrete compatibility boundary, not grounds to delay the independent status guard.
+
+## Intersections and acceptance
+
+- Ledger subset edits evidence-review.ts. AXIOM 859 claim changes inspected were in evidence-reliability.ts/film-package.ts/film-article-integrity.ts: path-disjoint. Any later evidence-review migration needs hunk union; never replace entire file. Function derives no positive verification automatically.
+- Existing nine-file package intersects AXIOM/LOGOS placement work in article-view.tsx (caption hunk), shared style tests and package registration. Preserve alt/provenance/credit/media attributes and both test inventories. Ledger subset is path-disjoint from all nine selected paths.
+- LOGOS remote head observed 3faf06036a9d83c9bdef5c7f168368167ba21460, not independently reviewed here. Per-film measurement binding must cover BOTH article and investigation contexts. Placement ownership must be film-package data, not local block ID alone. Required SSR/noJS/spoiler/focus tests remain implementing owner's work; no claim those pass here.
+- Existing full-test ffmpeg limit remains; focused Node24 proof is not full install/build/browser/AT/native acceptance. SEXTANT independently checks selected final delta; no new global gate or blocker on unrelated fixes.
+
+The first nine-file package remains unchanged; this handoff adds only a tested optional status guard subset and warns about old incremental-patch dependencies. Existing exact base/raw evidence is retained, not rewritten. Ready scoped packages should proceed without waiting for the rest of historical salvage or all peer fixes.

@@ -1,0 +1,44 @@
+--- a/src/lib/evidence-review.ts
++++ b/src/lib/evidence-review.ts
+@@ -39,7 +39,12 @@
+  * reader who is told the second when the first is true is being misled.
+  */
+ export function reviewBasis(entry: LedgerEntryLike | undefined, anchorSeconds?: number): EvidenceReviewBasis | undefined {
+-  if (!entry || entry.frames.length === 0) return undefined;
++  if (!entry) return undefined;
++  // A ledger mapping may contain inherited keys; only recorded statuses derive a basis.
++  if (typeof entry.status !== "string" || !Object.hasOwn(MATERIAL, entry.status)) {
++    throw new Error("Review basis: status must name a recorded ledger result.");
++  }
++  if (entry.frames.length === 0) return undefined;
+
+   const times = entry.frames
+     .map((frame) => frame.frameTimeSeconds)
+--- /dev/null
++++ b/tests/ledger-status-contract.test.mjs
+@@ -0,0 +1,25 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { reviewBasis } from '../src/lib/evidence-review.ts';
++test('unknown and inherited ledger statuses reject before observation derivation', () => {
++  for (const status of ['UNREVIEWED', 'visual_confirmed', 'constructor', '__proto__', 'toString', undefined, null, { toString: () => 'VISUAL_CONFIRMED' }]) {
++    for (const frames of [[], [{ frameTimeSeconds: 10 }]]) {
++      assert.throws(() => reviewBasis({ status, frames }, 10), /status must name a recorded ledger result/);
++    }
++  }
++});
++test('all four recorded ledger statuses preserve distinct material and outcome', () => {
++  for (const [status, material, outcome] of [
++    ['VISUAL_CONFIRMED', 'frames', 'seen'], ['TRANSCRIPT_CONFIRMED', 'subtitle-track', 'subtitle'],
++    ['PENDING_LOCAL_REVIEW', 'frames', 'pending'], ['CONTRADICTED', 'frames', 'refused'],
++  ]) {
++    const basis = reviewBasis({ status, frames: [{ frameTimeSeconds: 10 }] }, 10);
++    assert.equal(basis.material, material); assert.equal(basis.outcome, outcome);
++    assert.equal(reviewBasis({ status, frames: [] }, 10), undefined);
++  }
++  assert.equal(reviewBasis(undefined), undefined);
++});
++test('valid ledger basis retains unsigned metadata rather than inventing a signature', () => {
++  const basis = reviewBasis({ status: 'VISUAL_CONFIRMED', frames: [{ frameTimeSeconds: 10 }] }, 10);
++  assert.deepEqual(basis.unrecorded, ['reviewer', 'date']);
++});
