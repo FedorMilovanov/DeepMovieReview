@@ -19,7 +19,7 @@
     "evidence:session": "node scripts/session-evidence.mjs",
     "lint": "eslint . --max-warnings=0 && oxlint --config .oxlintrc.json --deny-warnings .",
     "start": "next start",
-    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs && node scripts/run-regression-tests.mjs",
+    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs && node scripts/run-regression-tests.mjs",
     "test:a11y": "node scripts/accessibility-audit.mjs",
     "typecheck": "tsc --noEmit"
   },
@@ -57,7 +57,7 @@
     "postcss": "8.5.32",
     "tailwindcss": "4.3.3",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "typescript-eslint": "8.72.2"
+    "typescript-eslint": "^8.72.2"
   },
   "allowScripts": {
     "ffmpeg-static": false
