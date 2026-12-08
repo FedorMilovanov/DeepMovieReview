@@ -1,0 +1,30 @@
+{
+  "base": "6526f11db8fbbffee32853c97d9093eb64c0c360",
+  "paths": [
+    "scripts/lib/native-safari.mjs",
+    "scripts/lib/evidence-publisher.mjs",
+    "tests/evidence-transfer.test.mjs",
+    "tests/style-contract.test.mjs",
+    "package.json",
+    "scripts/report-interrupted-reader.mjs",
+    "tests/interrupted-reader-diagnostics.test.mjs",
+    "src/components/film-article/article-view.tsx",
+    "src/components/film-study/scene-study.tsx",
+    "src/lib/evidence-review.ts",
+    "tests/ledger-status-contract.test.mjs"
+  ],
+  "patchSha256": "b31f45d784ae8ae5bd874f38d236cd5344bba86fce0691a4ee2938056108f489",
+  "freshApplyCheckAndByteEquality": "PASS",
+  "focused": "170/170",
+  "domain": "269/269",
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "lockedInstall": "PASS",
+  "runnerRegistration": "Includes both diagnostics and ledger suites, preserving all reconciled existing suites",
+  "limits": [
+    "Self-verified donor package, not independent acceptance",
+    "GIT_DIR personal repository only for mocked historical recovery fixture",
+    "Full npm test, build/browser/SSR/CLS/AT/native not run",
+    "No foreign-ref edits; actual MAX final head must rerun applicable gates"
+  ]
+}
