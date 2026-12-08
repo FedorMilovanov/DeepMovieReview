@@ -1,0 +1,219 @@
+/* ────────────────────────────────────────────────────────────────────────────
+   Editorial Film Showcase — the returned FilmHero as a universal multi-film
+   spread, below the cover reel (owner-approved exploration 2026-12-08).
+   The spread reuses the original hero language (heroGrid/heroCopy/heroVisual
+   from hero.css) so the remembered aesthetic is the real one, not a rebuild.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+.editorialShowcase { --showcase-edge: clamp(1rem, 5.6vw, 6.6rem); }
+
+/* The spread returns the OLD FilmHero's editorial anatomy (heroGrid/heroCopy/
+   heroVisual from hero.css) inside the home's current dark cinematic canvas:
+   remembered layout and type, today's surface. */
+.editorialShowcase .sectionIndex {
+  font-family: var(--font-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-size: 0.68rem;
+  margin-bottom: 0.9rem;
+}
+
+/* ── Variant A: shared selection cards + one large editorial panel ─────────── */
+
+.showcasePicker {
+  list-style: none;
+  margin: 0 0 clamp(1.6rem, 3vw, 2.6rem);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
+.showcaseCard {
+  appearance: none;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--ink-1) 22%, transparent);
+  border-radius: 2px;
+  padding: 0.85rem 1.05rem 0.95rem;
+  min-width: 11.5rem;
+  max-width: 17rem;
+  flex: 1 1 11.5rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "index title" "meta meta";
+  column-gap: 0.75rem;
+  row-gap: 0.45rem;
+  text-align: left;
+  color: var(--ink-1);
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 140ms ease, background-color 140ms ease;
+}
+
+.showcaseCardIndex {
+  grid-area: index;
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: var(--tracking-meta);
+  color: var(--ink-3);
+  padding-top: 0.28rem;
+}
+
+.showcaseCardTitle {
+  grid-area: title;
+  font-family: var(--font-display, inherit);
+  font-size: 1.02rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.showcaseCardMeta {
+  grid-area: meta;
+  display: flex;
+  gap: 0.7rem;
+  color: var(--ink-3);
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.showcaseCardMeta small[data-state="draft"] { color: var(--accent-restoration, var(--ink-3)); }
+
+.showcaseCard:hover,
+.showcaseCard:focus-visible {
+  border-color: color-mix(in srgb, var(--ink-1) 55%, transparent);
+  background: color-mix(in srgb, var(--ink-1) 3%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .showcaseCard:hover { transform: translateY(-2px); }
+}
+
+.showcaseCard[aria-pressed="true"] {
+  border-color: var(--ink-1);
+  background: color-mix(in srgb, var(--ink-1) 6%, transparent);
+}
+
+.showcaseOverflow { display: flex; align-items: center; }
+
+.showcaseOverflow a,
+.showcaseOverflowLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-2);
+  padding: 0.85rem 0.6rem;
+  text-underline-offset: 4px;
+}
+
+.showcaseOverflow svg,
+.showcaseOverflowLink svg { width: 1.05rem; height: 1.05rem; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── Variant B: compact index/title/arrows nav inside the spread ───────────── */
+
+.showcaseControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
+  margin: 0 0 clamp(1.6rem, 3vw, 2.6rem);
+  padding: 0.85rem 0 0.95rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink-1) 16%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-1) 16%, transparent);
+}
+
+.showcaseControlsLabel {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.showcaseControlsLabel span {
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
+  letter-spacing: var(--tracking-meta);
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.showcaseControlsLabel strong {
+  font-family: var(--font-display, inherit);
+  font-weight: 500;
+  font-size: 1.05rem;
+  text-wrap: balance;
+}
+
+.showcaseControlsNav { display: flex; gap: 0.55rem; }
+
+.showcaseControlsNav button {
+  appearance: none;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--ink-1) 28%, transparent);
+  border-radius: 2px;
+  width: 2.55rem;
+  height: 2.55rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink-1);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.showcaseControlsNav button svg { width: 1.15rem; height: 1.15rem; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.showcaseControlsNav button:hover:not(:disabled),
+.showcaseControlsNav button:focus-visible {
+  border-color: var(--ink-1);
+  background: color-mix(in srgb, var(--ink-1) 5%, transparent);
+}
+
+.showcaseControlsNav button:disabled { opacity: 0.35; cursor: default; }
+
+.showcaseOverflowLink { margin-left: auto; }
+
+/* ── Shared panel adjustments ─────────────────────────────────────────────── */
+
+/* Status pill where a draft spread has no honest link to offer. */
+.showcaseStatus {
+  align-self: center;
+  font-family: var(--font-meta);
+  font-size: 0.68rem;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border: 1px solid color-mix(in srgb, var(--ink-1) 28%, transparent);
+  border-radius: 2px;
+  padding: 0.72rem 1rem;
+}
+
+/* The film title is this section's heading, not the page h1. */
+.editorialShowcase .heroCopy h2 {
+  margin: 0.55rem 0 0;
+  font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* One honest step down for very long titles (checked in the Visual Loop at
+   320–1920): the title wraps, never truncates, and stays readable in the grid. */
+.editorialShowcase .heroCopy[data-long-title] h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.55rem);
+}
+
+/* Below the reel the spread is never a full-viewport hero. */
+.editorialShowcase.heroSection { min-height: 0; align-content: start; }
+
+.editorialShowcase .sectionIntro { max-width: 42rem; color: var(--ink-2); }
+
+/* Narrow screens: the panel stacks via responsive.css; the picker scrolls
+   sideways instead of growing tall (bounded DOM stays bounded). */
+@media (max-width: 560px) {
+  .showcasePicker { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 0.4rem; }
+  .showcasePicker li { scroll-snap-align: start; flex: 0 0 min(76vw, 16.5rem); }
+  .showcaseOverflow { flex: 0 0 auto; }
+}

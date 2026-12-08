@@ -1,0 +1,31 @@
+{
+  "nojs-home-1440": {
+    "showcaseRendered": true,
+    "explicitCtaLink": true
+  },
+  "cards-real-1440": {
+    "cls": 0.0086,
+    "transferKB": 302,
+    "errors": []
+  },
+  "controls-real-1440": {
+    "cls": 0.0019,
+    "transferKB": 302,
+    "errors": []
+  },
+  "cards-real-390": {
+    "cls": 0.0058,
+    "transferKB": 256,
+    "errors": []
+  },
+  "home-1440": {
+    "cls": 0.0001,
+    "transferKB": 2260,
+    "errors": []
+  },
+  "home-390": {
+    "cls": 0.0001,
+    "transferKB": 2264,
+    "errors": []
+  }
+}
