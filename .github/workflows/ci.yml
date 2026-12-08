@@ -328,6 +328,11 @@ jobs:
             exit 1
           fi
 
+          # The runtime-gate witness (docs/77): the full gated inventory as one
+          # audit — the visibility positive control included, so a future leak
+          # and a future blind audit fail in the same named place.
+          node scripts/preview-runtime-gate-audit.mjs http://127.0.0.1:3210 --expect=on
+
       - name: Preview-built film index honors runtime opt-out
         env:
           # The job built with preview enabled above; serving with it disabled
@@ -367,6 +372,10 @@ jobs:
               exit 1
             fi
           done
+
+          # The same witness on the opt-out side: this is the exact scenario of
+          # the docs/77 leak (preview-built artifact, runtime gate closed).
+          node scripts/preview-runtime-gate-audit.mjs http://127.0.0.1:3213 --expect=off
 
       - name: Install portable accessibility browsers
         run: npx playwright-core install --with-deps chromium firefox webkit
