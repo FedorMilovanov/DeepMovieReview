@@ -1,0 +1,62 @@
+{
+  "root-clean": {
+    "exit": 0,
+    "expected": 0,
+    "stdout": "✔ package-lock root identity and dependency declarations match package.json (1.228363ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 67.527958\n",
+    "stderr": ""
+  },
+  "workflow-clean": {
+    "exit": 0,
+    "expected": 0,
+    "stdout": "✔ the study-evidence workflow runs its loop harness under the locked fail-closed install (4.547718ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 66.576083\n",
+    "stderr": ""
+  },
+  "manifest-lock-mismatch": {
+    "exit": 1,
+    "expected": 1,
+    "stdout": "✖ package-lock root identity and dependency declarations match package.json (2.667467ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 71.305133\n\n✖ failing tests:\n\ntest at ../../../tmp/sextant89/base/tests/package-lock-root-contract.test.mjs:16:1\n✖ package-lock root identity and dependency declarations match package.json (2.667467ms)\n  AssertionError [ERR_ASSERTION]: package-lock root devDependencies must match package.json\n  + actual - expected\n  ... Skipped lines\n  \n    {\n      '@guidepup/guidepup': '0.39.0',\n      '@guidepup/setup': '0.29.3',\n      '@next/eslint-plugin-next': '16.4.3',\n      '@tailwindcss/postcss': '4.3.3',\n  ...\n      'typescript-eslint': '8.72.2',\n  +   esbuild: '0.25.10',\n  -   esbuild: '0.25.9',\n      eslint: '10.14.0',\n      globals: '17.13.0',\n      oxlint: '1.90.0',\n      pngjs: '7.0.0',\n      postcss: '8.5.32',\n  \n      at TestContext.<anonymous> (file:///tmp/sextant89/base/tests/package-lock-root-contract.test.mjs:30:12)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: { '@guidepup/guidepup': '0.39.0', '@guidepup/setup': '0.29.3', '@next/eslint-plugin-next': '16.4.3', '@tailwindcss/postcss': '4.3.3', '@types/node': '^24.19.2', '@types/react': '^19.0.0', '@types/react-dom': '^19.0.0', '@types/three': '0.187.0', '@typescript/native': 'npm:typescript@7.0.2', '@xmldom/xmldom': '0.9.12', 'axe-core': '4.14.0', esbuild: '0.25.10', eslint: '10.14.0', 'eslint-plugin-jsx-a11y-x': '0.2.0', 'eslint-plugin-react-hooks': '7.1.1', globals: '17.13.0', oxlint: '1.90.0', 'playwright-core': '1.64.1', pngjs: '7.0.0', postcss: '8.5.32', tailwindcss: '4.3.3', typescript: 'npm:@typescript/typescript6@6.0.2', 'typescript-eslint': '8.72.2' },\n    expected: { '@guidepup/guidepup': '0.39.0', '@guidepup/setup': '0.29.3', '@next/eslint-plugin-next': '16.4.3', '@tailwindcss/postcss': '4.3.3', '@types/node': '^24.19.2', '@types/react': '^19.0.0', '@types/react-dom': '^19.0.0', '@types/three': '0.187.0', '@typescript/native': 'npm:typescript@7.0.2', '@xmldom/xmldom': '0.9.12', 'axe-core': '4.14.0', esbuild: '0.25.9', eslint: '10.14.0', 'eslint-plugin-jsx-a11y-x': '0.2.0', 'eslint-plugin-react-hooks': '7.1.1', globals: '17.13.0', oxlint: '1.90.0', 'playwright-core': '1.64.1', pngjs: '7.0.0', postcss: '8.5.32', tailwindcss: '4.3.3', typescript: 'npm:@typescript/typescript6@6.0.2', 'typescript-eslint': '8.72.2' },\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n",
+    "stderr": ""
+  },
+  "esbuild-lifecycle-allow": {
+    "exit": 1,
+    "expected": 1,
+    "stdout": "✖ the study-evidence workflow runs its loop harness under the locked fail-closed install (4.984239ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 68.670685\n\n✖ failing tests:\n\ntest at ../../../tmp/sextant89/base/tests/study-evidence-toolchain-contract.test.mjs:13:1\n✖ the study-evidence workflow runs its loop harness under the locked fail-closed install (4.984239ms)\n  AssertionError [ERR_ASSERTION]: esbuild's install script must stay denied while its optional platform binary is used\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///tmp/sextant89/base/tests/study-evidence-toolchain-contract.test.mjs:44:10)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+    "stderr": ""
+  },
+  "missing-direct-esbuild-root-consistent": {
+    "exit": 0,
+    "expected": 0,
+    "stdout": "✔ package-lock root identity and dependency declarations match package.json (1.216203ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 66.554159\n",
+    "stderr": ""
+  },
+  "missing-direct-esbuild-workflow": {
+    "exit": 1,
+    "expected": 1,
+    "stdout": "✖ the study-evidence workflow runs its loop harness under the locked fail-closed install (4.766215ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 69.436109\n\n✖ failing tests:\n\ntest at ../../../tmp/sextant89/base/tests/study-evidence-toolchain-contract.test.mjs:13:1\n✖ the study-evidence workflow runs its loop harness under the locked fail-closed install (4.766215ms)\n  AssertionError [ERR_ASSERTION]: loop-source harness imports esbuild but package.json has no direct esbuild dependency\n      at TestContext.<anonymous> (file:///tmp/sextant89/base/tests/study-evidence-toolchain-contract.test.mjs:42:10)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n",
+    "stderr": ""
+  },
+  "workflow-ignore-scripts": {
+    "exit": 1,
+    "expected": 1,
+    "stdout": "✖ the study-evidence workflow runs its loop harness under the locked fail-closed install (1.69424ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 67.31621\n\n✖ failing tests:\n\ntest at ../../../tmp/sextant89/base/tests/study-evidence-toolchain-contract.test.mjs:13:1\n✖ the study-evidence workflow runs its loop harness under the locked fail-closed install (1.69424ms)\n  AssertionError [ERR_ASSERTION]: workflow must not bypass lifecycle policy between install and harness execution\n      at TestContext.<anonymous> (file:///tmp/sextant89/base/tests/study-evidence-toolchain-contract.test.mjs:29:10)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: `          if ! npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tee /tmp/npm-ci.log; then\\n            echo \"::error title=npm-ci::npm ci failed (tail below)\"\\n            tail -n 40 /tmp/npm-ci.log | while IFS= read -r line; do echo \"::error title=npm-ci::$line\"; done\\n            exit 1\\n          fi\\n\\n      # Code-correctness gates BEFORE the build: a green Next build does not\\n      # prove strict TypeScript compiles or that the domain contract holds\\n      # (MAX AGENT 2 audit №4 §3; AGENTS.md \"Quality gates\"). Mirrors the\\n      # GM-04 session-evidence gate. If typecheck is red, fix it — never skip.\\n      - name: Type check\\n        run: npm run typecheck\\n\\n      - name: Lint\\n        run: npm run lint\\n\\n      - name: Style contract\\n        run: node scripts/style-contract.mjs\\n\\n      - name: Domain regression tests\\n        run: node scripts/run-regression-tests.mjs\\n\\n      - name: Build\\n        run: npm run build\\n\\n      - name: Install chromium for evidence capture\\n        run: npx playwright-core install --with-deps chromium\\n\\n      - name: Capture study evidence and run browser asserts\\n        shell: bash\\n        run: |\\n          set -euo pipefail\\n          PORT=3210 npm run start -- -p 3210 > /tmp/study-evidence-next.log 2>&1 &\\n          server_pid=$!\\n          trap 'kill \"$server_pid\" 2>/dev/null || true' EXIT\\n          ready=false\\n          for _ in $(seq 1 30); do\\n            if curl --fail --silent http://127.0.0.1:3210/ > /dev/null; then ready=true; break; fi\\n            sleep 1\\n          done\\n          if [[ \"$ready\" != \"true\" ]]; then echo \"server not ready\"; cat /tmp/study-evidence-next.log; exit 1; fi\\n          BASE_URL=http://127.0.0.1:3210 EVIDENCE_DIR=study-evidence node scripts/study-evidence.mjs\\n\\n      # ENG #154 negative control: the mounted SeamlessLoop must re-point both\\n      # copies when the src prop changes (stale-src bug), fetch the new URL,\\n      # and survive a mid-dissolve swap plus a quality off/on cycle.\\n      - name: Loop source-replacement regression\\n        shell: bash\\n        run: |\\n          set -o pipefail\\n          mkdir -p study-evidence\\n`,\n    expected: /--ignore-scripts|--dangerously-allow-all-scripts|NPM_CONFIG_IGNORE_SCRIPTS/i,\n    operator: 'doesNotMatch',\n    diff: 'simple'\n  }\n",
+    "stderr": ""
+  },
+  "workflow-node-22": {
+    "exit": 1,
+    "expected": 1,
+    "stdout": "✖ the study-evidence workflow runs its loop harness under the locked fail-closed install (1.548345ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 68.361759\n\n✖ failing tests:\n\ntest at ../../../tmp/sextant89/base/tests/study-evidence-toolchain-contract.test.mjs:13:1\n✖ the study-evidence workflow runs its loop harness under the locked fail-closed install (1.548345ms)\n  AssertionError [ERR_ASSERTION]: study-evidence lifecycle policy requires the Node 24 toolchain\n      at TestContext.<anonymous> (file:///tmp/sextant89/base/tests/study-evidence-toolchain-contract.test.mjs:23:10)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: null,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n",
+    "stderr": ""
+  },
+  "workflow-browser-provision-removed": {
+    "exit": 1,
+    "expected": 1,
+    "stdout": "✖ the study-evidence workflow runs its loop harness under the locked fail-closed install (1.845569ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 67.226037\n\n✖ failing tests:\n\ntest at ../../../tmp/sextant89/base/tests/study-evidence-toolchain-contract.test.mjs:13:1\n✖ the study-evidence workflow runs its loop harness under the locked fail-closed install (1.845569ms)\n  AssertionError [ERR_ASSERTION]: workflow must provision Chromium before the browser-level harness\n      at TestContext.<anonymous> (file:///tmp/sextant89/base/tests/study-evidence-toolchain-contract.test.mjs:32:10)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: null,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n",
+    "stderr": ""
+  },
+  "absent-workflow-explicit-skip": {
+    "exit": 0,
+    "expected": 0,
+    "stdout": "✔ the study-evidence workflow runs its loop harness under the locked fail-closed install (0.761668ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 63.316862\n",
+    "stderr": ""
+  }
+}
