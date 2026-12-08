@@ -466,6 +466,14 @@ jobs:
           echo '::notice title=CI progress::Calibrating the passive native-iOS observer in Chromium (not an iOS test)'
           BASE_URL=http://127.0.0.1:3212 node scripts/ios-observer-smoke.mjs
           echo '::notice title=CI progress::Starting three-engine reader regression'
+          # One engine failing must not cancel the other two, nor the reading-quality,
+          # PDF and browser audits that follow. Measured on 48123150060: a single
+          # `chromium no-js duel reaches the exact subtitle record` timeout hit the
+          # `exit` below, so firefox, webkit, reading-quality for all three engines,
+          # PDF inspection and the browser audit never ran — 93 reader checks became
+          # whatever chromium got through, and the job reported one line about it.
+          # Failures are collected and the step still fails at the end.
+          engine_failures=()
           for engine in chromium firefox webkit; do
             echo "::notice title=Reader engine::Starting $engine (8 minute deadline)"
             set +e
@@ -479,7 +487,7 @@ jobs:
             fi
             if [[ "$status" -ne 0 ]]; then
               echo "::error title=Reader engine::$engine failed or exceeded its deadline (exit $status)"
-              exit "$status"
+              engine_failures+=("reader $engine (exit $status)")
             fi
             echo "::notice title=Reader engine::Completed $engine; checking mobile scene/evidence paths"
             timeout 3m env BASE_URL=http://127.0.0.1:3212 MOBILE_BROWSER="$engine" MOBILE_AUDIT_DIR="browser-audit/mobile-$engine" node scripts/mobile-path-audit.mjs 2>&1 | tee "/tmp/dmr-mobile-$engine.log"
@@ -500,6 +508,14 @@ jobs:
           echo '::notice title=CI progress::Reader regression finished; starting browser audit'
           BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs 2>&1 | tee /tmp/dmr-browser-audit.log
           echo '::notice title=CI progress::Browser and reader audits finished; axe runs independently'
+
+          # The step must still fail if any engine failed, but only AFTER the rest
+          # of the audit ran. Failing fast is what turned one reader timeout into
+          # a loss of four audits and two engines of coverage.
+          if [[ ${#engine_failures[@]} -gt 0 ]]; then
+            printf '::error title=Reader engines::%s\n' "${engine_failures[*]}"
+            exit 1
+          fi
 
       - name: Preserve interrupted reader diagnostics
         if: always() && steps.browser_audit.outcome == 'failure'
