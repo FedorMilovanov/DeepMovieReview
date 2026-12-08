@@ -1,0 +1,348 @@
+{
+  "browser": "153.0.8010.0",
+  "node": "v24.23.0",
+  "results": [
+    {
+      "scenario": "normal",
+      "run": 1,
+      "requests": [
+        "/covers/kling-hypnotic-motion.mp4",
+        "/covers/truman-show-motion.mp4",
+        "/covers/cinematic-nocturnal-light.mp4",
+        "/art/caustics-hover.mp4"
+      ],
+      "snap": {
+        "dataSaver": null,
+        "heroMotion": "on",
+        "hero": [
+          "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+          "/covers/kling-hypnotic-motion.mp4?v=b5c33165"
+        ],
+        "reel": [
+          "/covers/truman-show-motion.mp4",
+          "/covers/truman-show-motion.mp4",
+          "/covers/cinematic-nocturnal-light.mp4",
+          "/covers/cinematic-nocturnal-light.mp4"
+        ],
+        "emblem": "/art/caustics-hover.mp4",
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "scenario": "normal",
+      "run": 2,
+      "requests": [
+        "/covers/kling-hypnotic-motion.mp4",
+        "/covers/truman-show-motion.mp4",
+        "/covers/cinematic-nocturnal-light.mp4",
+        "/art/caustics-hover.mp4"
+      ],
+      "snap": {
+        "dataSaver": null,
+        "heroMotion": "on",
+        "hero": [
+          "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+          "/covers/kling-hypnotic-motion.mp4?v=b5c33165"
+        ],
+        "reel": [
+          "/covers/truman-show-motion.mp4",
+          "/covers/truman-show-motion.mp4",
+          "/covers/cinematic-nocturnal-light.mp4",
+          "/covers/cinematic-nocturnal-light.mp4"
+        ],
+        "emblem": "/art/caustics-hover.mp4",
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "scenario": "normal",
+      "run": 3,
+      "requests": [
+        "/covers/kling-hypnotic-motion.mp4",
+        "/covers/truman-show-motion.mp4",
+        "/covers/cinematic-nocturnal-light.mp4",
+        "/art/caustics-hover.mp4"
+      ],
+      "snap": {
+        "dataSaver": null,
+        "heroMotion": "on",
+        "hero": [
+          "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+          "/covers/kling-hypnotic-motion.mp4?v=b5c33165"
+        ],
+        "reel": [
+          "/covers/truman-show-motion.mp4",
+          "/covers/truman-show-motion.mp4",
+          "/covers/cinematic-nocturnal-light.mp4",
+          "/covers/cinematic-nocturnal-light.mp4"
+        ],
+        "emblem": "/art/caustics-hover.mp4",
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "scenario": "save",
+      "run": 1,
+      "requests": [
+        "/covers/kling-hypnotic-motion.mp4",
+        "/covers/truman-show-motion.mp4",
+        "/covers/cinematic-nocturnal-light.mp4"
+      ],
+      "snap": {
+        "dataSaver": null,
+        "heroMotion": "on",
+        "hero": [
+          "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+          "/covers/kling-hypnotic-motion.mp4?v=b5c33165"
+        ],
+        "reel": [
+          "/covers/truman-show-motion.mp4",
+          "/covers/truman-show-motion.mp4",
+          "/covers/cinematic-nocturnal-light.mp4",
+          "/covers/cinematic-nocturnal-light.mp4"
+        ],
+        "emblem": null,
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "scenario": "save",
+      "run": 2,
+      "requests": [
+        "/covers/kling-hypnotic-motion.mp4",
+        "/covers/truman-show-motion.mp4",
+        "/covers/cinematic-nocturnal-light.mp4"
+      ],
+      "snap": {
+        "dataSaver": null,
+        "heroMotion": "on",
+        "hero": [
+          "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+          "/covers/kling-hypnotic-motion.mp4?v=b5c33165"
+        ],
+        "reel": [
+          "/covers/truman-show-motion.mp4",
+          "/covers/truman-show-motion.mp4",
+          "/covers/cinematic-nocturnal-light.mp4",
+          "/covers/cinematic-nocturnal-light.mp4"
+        ],
+        "emblem": null,
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "scenario": "save",
+      "run": 3,
+      "requests": [
+        "/covers/kling-hypnotic-motion.mp4",
+        "/covers/truman-show-motion.mp4",
+        "/covers/cinematic-nocturnal-light.mp4"
+      ],
+      "snap": {
+        "dataSaver": null,
+        "heroMotion": "on",
+        "hero": [
+          "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+          "/covers/kling-hypnotic-motion.mp4?v=b5c33165"
+        ],
+        "reel": [
+          "/covers/truman-show-motion.mp4",
+          "/covers/truman-show-motion.mp4",
+          "/covers/cinematic-nocturnal-light.mp4",
+          "/covers/cinematic-nocturnal-light.mp4"
+        ],
+        "emblem": null,
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "scenario": "reduced",
+      "run": 1,
+      "requests": [],
+      "snap": {
+        "dataSaver": null,
+        "heroMotion": "off",
+        "hero": [
+          null,
+          null
+        ],
+        "reel": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "emblem": null,
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "scenario": "reduced",
+      "run": 2,
+      "requests": [],
+      "snap": {
+        "dataSaver": null,
+        "heroMotion": "off",
+        "hero": [
+          null,
+          null
+        ],
+        "reel": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "emblem": null,
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "scenario": "reduced",
+      "run": 3,
+      "requests": [],
+      "snap": {
+        "dataSaver": null,
+        "heroMotion": "off",
+        "hero": [
+          null,
+          null
+        ],
+        "reel": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "emblem": null,
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "errors": []
+    }
+  ]
+}

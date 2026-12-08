@@ -1,0 +1,19 @@
+✔ Gitleaks diagnostics expose location metadata but never report content (1.130323ms)
+✔ untrusted metadata cannot inject workflow commands or raw line breaks (0.319743ms)
+✔ diagnostics are bounded if the scan reports many findings (1.537716ms)
+✔ secret scanning is explicitly read-only (1.686551ms)
+✔ every external action is pinned to a full SHA and version comment (1.352944ms)
+✔ Gitleaks container image is pinned by version and immutable linux/amd64 digest (0.154144ms)
+✔ full-history scan runs on main PRs, pushes, schedule and manual dispatch (0.279426ms)
+✔ a red scan names its findings instead of dying silently (0.140693ms)
+✔ the scan reads a config that extends, never replaces, the default rules (0.145399ms)
+✔ Gitleaks extends default rules and scopes its false-positive suppression narrowly (0.254928ms)
+✔ failed scans publish only bounded, sanitized diagnostic metadata (0.170463ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 148.861289
