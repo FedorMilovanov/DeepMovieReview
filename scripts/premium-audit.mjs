@@ -205,8 +205,20 @@ check("TY", "TY10", "служебный текст имеет разрядку �
 });
 
 check("TY", "TY11", "заголовки размечены text-wrap: balance", () => {
-  return /h1,\s*\n?\s*h2,\s*\n?\s*h3[\s\S]{0,120}text-wrap:\s*balance/.test(allCss) ||
-    /text-wrap:\s*balance/.test(allCss);
+  // The old fallback `|| /text-wrap: balance/.test(allCss)` accepted ANY
+  // occurrence anywhere, so the check could not fail while printing its own
+  // pass: with `text-wrap: balance` removed from every global heading rule it
+  // still said "ok" (measured 08.12). Declarations apply to the elements their
+  // selector names, so the rule has to target headings themselves — `h1, h2,
+  // h3` qualifies, `.diveRoom h2` is a scaffold heading, not the document
+  // default.
+  const headingOnly = (selector) =>
+    selector.split(",").map((part) => part.trim()).filter(Boolean)
+      .some((part) => /^(?:[a-z0-9-]+|html|body|:root)?\s*[>+~]?\s*h[1-6]$/i.test(part));
+  const blocks = [...allCss.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+  const ok = blocks.some(([, selector, body]) =>
+    /text-wrap:\s*balance/.test(body) && headingOnly(selector.replace(/\/\*[\s\S]*?\*\//g, "")));
+  return ok || "no rule targeting h1-h6 carries text-wrap: balance";
 });
 
 check("TY", "TY12", "абзацы размечены text-wrap: pretty", () => {
