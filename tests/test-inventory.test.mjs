@@ -44,11 +44,11 @@ test("every committed test module is invoked by npm test or a workflow", () => {
   assert.ok(modules.length > 0, "the tests directory must not be empty");
 
   const orphans = [];
-  for (const module of modules) {
-    const namedInScript = testScript.includes(module);
-    const namedInRunner = runner.includes(module.replace(/\.ts$/, ""));
-    const namedInWorkflow = workflows.includes(module);
-    if (!namedInScript && !namedInRunner && !namedInWorkflow) orphans.push(module);
+  for (const testModule of modules) {
+    const namedInScript = testScript.includes(testModule);
+    const namedInRunner = runner.includes(testModule.replace(/\.ts$/, ""));
+    const namedInWorkflow = workflows.includes(testModule);
+    if (!namedInScript && !namedInRunner && !namedInWorkflow) orphans.push(testModule);
   }
   assert.deepEqual(orphans, [], "these tests exist but nothing executes them");
 });

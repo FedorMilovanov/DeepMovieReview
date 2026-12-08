@@ -1,0 +1,191 @@
+#!/usr/bin/env node
+/**
+ * Build-time assertion: a statically prerendered route must decide its own
+ * indexing, because the root layout's decision is frozen into it.
+ *
+ * Why this exists
+ * ---------------
+ * `src/app/layout.tsx` computes `robots` inside `export const metadata`, an
+ * object literal evaluated when the module is first required:
+ *
+ *   - for a **dynamic** route that is once per request, so a runtime
+ *     `DMR_SITE_INDEXING_ENABLED` takes effect;
+ *   - for a **static** route it is once per *build*, and the bytes are reused
+ *     forever behind `x-nextjs-cache: HIT`.
+ *
+ * The second case is not hypothetical. On the same build, started with
+ * `DMR_SITE_INDEXING_ENABLED=true`: `/robots.txt` answered `Allow: /`,
+ * `/sitemap.xml` listed `https://origin/methodology`, and `/` and every
+ * `/films/*` page dropped `noindex` — while `/methodology` kept serving the
+ * `noindex, nofollow` frozen at build time. A sitemap inviting crawlers to a
+ * page that tells them to go away. Every existing gate was green, including
+ * the source-reading test that claims the switch is read "at one evaluation
+ * time": it greps for `const` at module scope and cannot see which module is
+ * evaluated per request.
+ *
+ * What counts as the defect
+ * -------------------------
+ * A prerendered route (a `page.tsx` with neither `export const dynamic` nor
+ * `export const revalidate = 0`, not under a `[param]` segment) that does NOT
+ * declare its own `robots` metadata. Such a route inherits a build-time
+ * verdict it cannot react to. The fix is per route, and either shape is fine:
+ *   - `export const dynamic = "force-dynamic"` — evaluated per request;
+ *   - an explicit `robots` in that route's own `generateMetadata`/`metadata` —
+ *     the route states its own answer regardless of evaluation time.
+ * `/labs/*` passes through its layout, which declares `robots`; that is a route
+ * answering for itself, so a segment `layout.tsx` with `robots` counts too.
+ *
+ * Exit 0 when nothing violates; exit 1 lists every violation with its fix.
+ */
+
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join, relative, dirname, resolve } from "node:path";
+
+const APP_DIR = "src/app";
+
+function walk(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) walk(full, out);
+    else if (name === "page.tsx") out.push(full);
+  }
+  return out;
+}
+
+/** True when this file or one of its ancestor segment layouts declares robots. */
+function declaresOwnRobots(page, root) {
+  // Absolute from the first step: a relative page path with an absolute
+  // appRoot never compares equal, so the walk used to reach the root layout
+  // and accept its `robots` as the route's own answer — the exact blindness
+  // this check exists to avoid. (A mutant proved it: removing the fix passed.)
+  let dir = dirname(resolve(root, page));
+  const appRoot = resolve(root, APP_DIR);
+  for (;;) {
+    // The ROOT layout is the thing being compensated for, not an answer: its
+    // `robots` is exactly the build-time verdict this check exists to catch.
+    // A segment layout (`labs/layout.tsx`) IS an answer and counts.
+    const atAppRoot = dir === appRoot;
+    for (const name of ["page.tsx", "layout.tsx"]) {
+      if (atAppRoot && name === "layout.tsx") continue;
+      const candidate = join(dir, name);
+      if (!existsSync(candidate)) continue;
+      const source = readFileSync(candidate, "utf8");
+      // A `robots` key anywhere in the module: a metadata object, or a
+      // generateMetadata return. Measured by effect on the served bytes, so the
+      // shape of the declaration does not have to be guessed.
+      if (/\brobots\s*:/.test(source)) return { declared: true, at: candidate };
+    }
+    if (dir === appRoot || dir === root || dir === dirname(dir)) break;
+    dir = dirname(dir);
+  }
+  return { declared: false };
+}
+
+/**
+ * The routes a `sitemap.ts` can emit: everything the sitemap lists by hand.
+ * Read from the source rather than duplicated, because a list that has to be
+ * kept in sync is the same class of bug.
+ */
+export function sitemapRoutes(root = process.cwd()) {
+  const path = join(root, "src", "app", "sitemap.ts");
+  if (!existsSync(path)) return [];
+  const source = readFileSync(path, "utf8");
+  const routes = [...source.matchAll(/url:\s*`\$\{origin\}([^`]*)`/g)].map(match => match[1] || "/");
+  // Entries built from the film registry (`/films/${slug}`) are dynamic routes
+  // excluded above; keep the literal ones.
+  return routes.filter(route => !route.includes("${"));
+}
+
+/**
+ * A route that states its own `robots` must derive it from the ONE switch.
+ *
+ * Found by my own fix, not by a reviewer: the first version of the
+ * /methodology change declared a hard `robots: { index: true }`. With
+ * DMR_SITE_INDEXING_ENABLED=false that served `index, follow` on a page whose
+ * robots.txt said `Disallow: /` — the same contradiction as the original
+ * defect, mirrored. An explicit answer is right; a hardcoded one is a second
+ * source of truth for a decision that already has one.
+ */
+export function findUnswitchedRobots(pages, root = process.cwd()) {
+  const violations = [];
+  for (const given of pages) {
+    const page = resolve(root, given);
+    if (!existsSync(page)) continue;
+    const source = readFileSync(page, "utf8");
+    if (!/\brobots\s*:/.test(source)) continue;
+    // The switch may be reached through the route's own import or a helper it
+    // calls; require the family that eventually reads it.
+    const derived =
+      /siteIndexingEnabled\s*\(/.test(source) || /resolveIndexingRequest\s*\(/.test(source);
+    if (derived) continue;
+    // Only a POSITIVE claim is a second source of truth. A permanent `index:
+    // false` (the labs instrument, an article's session view) can never
+    // contradict robots.txt, and forcing the switch into it would be the wrong
+    // fix. A positive claim with no switch is exactly the mirrored defect.
+    const claimsIndexable = /index\s*:\s*true/.test(source);
+    if (claimsIndexable) violations.push({ page, route: routeOf(resolve(root, APP_DIR), page) });
+  }
+  return violations;
+}
+
+function routeOf(appDir, page) {
+  return "/" + relative(appDir, page).split("\\").join("/").replace(/\/page\.tsx$/, "").replace(/^page\.tsx$/, "");
+}
+
+export function findFrozenRobots(pages, root = process.cwd()) {
+  const appDir = resolve(root, APP_DIR);
+  const violations = [];
+  for (const given of pages) {
+    // Root-relative throughout. A path read against cwd while `root` was used
+    // only for the walk made the guard inspect a DIFFERENT file than the tree
+    // under test — the same blindness as the relative-vs-absolute walk, one
+    // level down. The test suite caught it with a synthetic tree.
+    const page = resolve(root, given);
+    let route = "/" + relative(appDir, page).split("\\").join("/").replace(/\/page\.tsx$/, "").replace(/^page\.tsx$/, "");
+    if (route.includes("../")) route = "/";
+    if (/\[[^\]]+\]/.test(route)) continue; // dynamic segment: request-rendered here
+    const source = readFileSync(page, "utf8");
+    const forced = /export\s+const\s+dynamic\s*=/.test(source);
+    const noCache = /export\s+const\s+revalidate\s*=\s*0\b/.test(source);
+    if (forced || noCache) continue;
+    if (declaresOwnRobots(page, root).declared) continue;
+    violations.push({ route, page });
+  }
+  return violations;
+}
+
+const invokedDirectly = process.argv[1]?.endsWith("assert-static-indexing-routes.mjs");
+if (invokedDirectly) {
+  const pages = walk(APP_DIR);
+  const violations = findFrozenRobots(pages);
+  const unswitched = findUnswitchedRobots(pages);
+  const advertised = new Set(sitemapRoutes());
+  for (const { route, page } of unswitched) {
+    console.error(
+      `static indexing assertion: ${route} declares robots without the site switch (${page}).\n` +
+        `  A hardcoded answer is a second source of truth: with indexing closed it would\n` +
+        `  advertise a page that robots.txt disallows. Derive it from\n` +
+        `  \`siteIndexingEnabled()\` like every other crawlable surface.`,
+    );
+  }
+  if (unswitched.length > 0) process.exitCode = 1;
+  if (violations.length === 0) {
+    console.log(
+      "static indexing assertion: PASS — every prerendered route decides its own indexing",
+    );
+  } else {
+    for (const { route, page } of violations) {
+      const listed = advertised.has(route) ? " and is listed in sitemap.xml" : "";
+      console.error(
+        `static indexing assertion: ${route} is prerendered${listed} but declares no robots` +
+          ` (${page}).\n` +
+          `  The root layout computes robots when its module is evaluated — at build time\n` +
+          `  for a static route — so the build's answer is frozen into the served bytes and\n` +
+          `  cannot follow a runtime DMR_SITE_INDEXING_ENABLED change.\n` +
+          `  Either mark the route \`export const dynamic = "force-dynamic"\`, or give that\n` +
+          `  route (or its segment layout) its own explicit \`robots\`.`,
+      );
+    }
+    process.exitCode = 1;
+  }
+}

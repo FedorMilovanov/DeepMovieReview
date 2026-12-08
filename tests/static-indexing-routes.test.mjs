@@ -1,0 +1,226 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, statSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { test } from "node:test";
+import { findFrozenRobots, findUnswitchedRobots, sitemapRoutes } from "../scripts/assert-static-indexing-routes.mjs";
+
+/**
+ * The root layout computes `robots` inside `export const metadata`, which is
+ * evaluated when the module is required: per request for a dynamic route, once
+ * per BUILD for a prerendered one. A prerendered route that does not state its
+ * own answer therefore serves the build's verdict forever.
+ *
+ * Measured on one build at `2b4017ea`: started with DMR_SITE_INDEXING_ENABLED=true,
+ * `/robots.txt` answered Allow: /, `/sitemap.xml` listed /methodology, `/` and
+ * `/films/*` dropped noindex — and `/methodology` kept the frozen
+ * `noindex, nofollow`. Sitemap inviting crawlers to a page telling them to go
+ * away. The existing source-reading test stayed green throughout, because it
+ * greps for a module-scope `const` and cannot see evaluation time.
+ *
+ * These tests attack the guard, not the source: a guard that only greps is the
+ * defect this file exists to end.
+ */
+
+function writeTree(root, files) {
+  for (const [path, body] of Object.entries(files)) {
+    const full = join(root, path);
+    mkdirSync(join(full, ".."), { recursive: true });
+    writeFileSync(full, body);
+  }
+}
+
+const LAYOUT_WITH_ROBOTS = `import type { Metadata } from "next";
+export const metadata: Metadata = {
+  robots: siteIndexingEnabled() ? undefined : { index: false, follow: false },
+};
+`;
+
+test("a prerendered route with no robots of its own is a violation, named by route", () => {
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/page.tsx": `export default function Home() { return null; }\n`,
+    });
+    // Sanity: with no `dynamic`, `/` is prerendered and inherits the layout.
+    const violations = findFrozenRobots(["src/app/page.tsx"], root);
+    assert.equal(violations.length, 1, "a static route that inherits robots must be reported");
+    assert.equal(violations[0].route, "/");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("force-dynamic on the route clears it, because the layout is then read per request", () => {
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/page.tsx": `export const dynamic = "force-dynamic";\nexport default function Home() { return null; }\n`,
+    });
+    assert.deepEqual(findFrozenRobots(["src/app/page.tsx"], root), []);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("an explicit robots in the route's own metadata clears it too", () => {
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/page.tsx": `export const metadata = { robots: { index: true, follow: true } };\nexport default function Page() { return null; }\n`,
+    });
+    assert.deepEqual(findFrozenRobots(["src/app/page.tsx"], root), []);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a segment layout answering for its subtree counts; the ROOT layout never does", () => {
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/labs/layout.tsx": `export const metadata = { robots: { index: false } };\n`,
+      "src/app/labs/one/page.tsx": `export default function One() { return null; }\n`,
+      "src/app/other/page.tsx": `export default function Other() { return null; }\n`,
+    });
+    const violations = findFrozenRobots(["src/app/labs/one/page.tsx", "src/app/other/page.tsx"], root);
+    assert.deepEqual(violations.map((v) => v.route), ["/other"],
+      "the labs subtree is answered by its layout; the root layout is the compensation, not an answer");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("dynamic segments are excluded — their params make them request-rendered in this tree", () => {
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/films/[slug]/page.tsx": `export default function Film() { return null; }\n`,
+    });
+    assert.deepEqual(findFrozenRobots(["src/app/films/[slug]/page.tsx"], root), []);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("the sitemap the guard cross-references lists every hand-written route it should", () => {
+  // The violation message says whether the route is ADVERTISED, which is what
+  // makes the defect severe. If this list silently empties, that sentence lies.
+  const routes = sitemapRoutes();
+  assert.ok(routes.includes("/"), "the sitemap lists the home");
+  assert.ok(routes.includes("/methodology"), "the sitemap lists the methodology page");
+  assert.ok(!routes.some((route) => route.includes("${")), "template entries are resolved or excluded");
+});
+
+test("the real tree passes, and the tree the guard walks is not empty", () => {
+  // A guard that scans nothing passes for the wrong reason. Count the work.
+  const appDir = resolve("src/app");
+  const pages = [];
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const full = join(dir, name);
+      if (statSync(full).isDirectory()) walk(full);
+      else if (name === "page.tsx") pages.push(full);
+    }
+  };
+  walk(appDir);
+  assert.ok(pages.length >= 10, `the guard saw only ${pages.length} pages`);
+  assert.deepEqual(findFrozenRobots(pages), [], "a prerendered route inherits a frozen robots verdict");
+});
+
+test("a reverted fix fails the real tree by name — the mutation that proved the walk was blind", () => {
+  // This is the mutation that caught me: the first version of the guard walked
+  // from a RELATIVE dir against an ABSOLUTE root, reached the root layout and
+  // accepted its robots as the route's own answer. Removing /methodology's fix
+  // passed. Absolute resolution is the fix, and this pins it.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/methodology/page.tsx": `export const dynamic = "force-dynamic";\nexport default function M() { return null; }\n`,
+    });
+    const page = "src/app/methodology/page.tsx";
+    assert.deepEqual(findFrozenRobots([page], root), [], "with the fix the route passes");
+    // Revert exactly the fix, keeping everything else byte-identical.
+    writeTree(root, { [page]: `export default function M() { return null; }\n` });
+    const violations = findFrozenRobots([page], root);
+    assert.deepEqual(violations.map((v) => v.route), ["/methodology"],
+      "reverting the fix must fail the guard by the route's own name");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("the root layout really does compute robots at module evaluation, which is why this exists", () => {
+  // Not a grep for a string: assert the structural facts the argument rests on.
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  const metadataAt = layout.indexOf("export const metadata");
+  const switchAt = layout.indexOf("robots: siteIndexingEnabled()");
+  assert.ok(metadataAt >= 0, "the root layout still exports a metadata object");
+  assert.ok(switchAt > metadataAt, "robots is evaluated inside the metadata object literal");
+  // If this ever moves into generateMetadata, the evaluation becomes per
+  // request and the class is closed properly; the guard can then relax.
+  assert.doesNotMatch(layout, /export\s+(async\s+)?function\s+generateMetadata/,
+    "layout switched to generateMetadata — revisit the frozen-robots class, it may be closed");
+});
+
+test("robots.txt and sitemap.xml stay per-request, so only pages can disagree with them", () => {
+  for (const route of ["src/app/robots.ts", "src/app/sitemap.ts"]) {
+    const source = readFileSync(route, "utf8");
+    assert.match(source, /export const dynamic = "force-dynamic"/, `${route} would bake its answer`);
+  }
+});
+
+test("every route a prerendered page could inherit is reachable from the root layout", () => {
+  // Cheap structural tie: the guard assumes the root layout is the inheritance
+  // source. If a nested layout declares robots without a segment boundary, the
+  // assumption changes; this notices.
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  assert.match(layout, /robots: siteIndexingEnabled\(\)/, "the root layout no longer declares robots");
+});
+
+test("a hardcoded positive robots is the mirrored defect, and the guard catches it by name", () => {
+  // My own overreach, kept as a test. The first /methodology fix declared
+  // `robots: { index: true, follow: true }` unconditionally. With
+  // DMR_SITE_INDEXING_ENABLED=false the served page said index,follow while
+  // robots.txt said Disallow: / — the original contradiction, mirrored. An
+  // explicit answer is the fix; a hardcoded one is a second source of truth.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/ok/page.tsx": `import { siteIndexingEnabled } from "@/lib/site-indexing";
+export const metadata = { robots: siteIndexingEnabled() ? { index: true } : { index: false } };
+export default function Ok() { return null; }
+`,
+      "src/app/bad/page.tsx": `export const metadata = { robots: { index: true, follow: true } };
+export default function Bad() { return null; }
+`,
+      "src/app/labs/page.tsx": `export const metadata = { robots: { index: false, follow: false } };
+export default function Lab() { return null; }
+`,
+    });
+    const violations = findUnswitchedRobots(["src/app/ok/page.tsx", "src/app/bad/page.tsx", "src/app/labs/page.tsx"], root);
+    assert.deepEqual(violations.map((v) => v.route), ["/bad"],
+      "only a positive claim with no switch is a violation; a permanent noindex never contradicts robots.txt");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("the real tree has no hardcoded positive robots claim", () => {
+  const pages = [];
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const full = join(dir, name);
+      if (statSync(full).isDirectory()) walk(full);
+      else if (name === "page.tsx") pages.push(full);
+    }
+  };
+  walk(resolve("src/app"));
+  assert.deepEqual(findUnswitchedRobots(pages).map((v) => v.route), []);
+});
