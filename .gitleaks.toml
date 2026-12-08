@@ -18,8 +18,8 @@ targetRules = ["generic-api-key"]
 # rule. Do not widen it to the path or the file's history — a later edit to the
 # same file must be scanned on its own.
 [[allowlists]]
-description = "A public commit SHA written after the word API in an archived review note"
+description = "A public commit SHA written after the word API in an archived review note (full 40-hex id required)"
 condition = "AND"
-commits = ["04320a223ef2"]
+commits = ["04320a223ef25da48f48c3c276a0f2d3c4f948d5"]
 paths = ['''^docs/61-AUDIT-EVIDENCE/independent-2026-12-06/salvage-157/architecture/REVIEW\.md$''']
 targetRules = ["generic-api-key"]

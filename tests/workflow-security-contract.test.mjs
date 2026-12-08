@@ -50,7 +50,7 @@ test("Gitleaks extends default rules and scopes its false-positive suppression n
   assert.ok(gitleaksConfig.includes('commits = ["6b48feafe45628957424826bc30892f76b3abfb3"]'));
   assert.ok(gitleaksConfig.includes("paths = ['''^\\.capture/gm-02/canonical-finding/provenance-checksum/occurrence-audit\\.json$''']"));
   assert.ok(gitleaksConfig.includes('targetRules = ["generic-api-key"]'));
-  assert.ok(gitleaksConfig.includes('commits = ["04320a223ef2"]'), "the SHA false positive is pinned to its own commit");
+  assert.ok(gitleaksConfig.includes('commits = ["04320a223ef25da48f48c3c276a0f2d3c4f948d5"]'), "the SHA false positive is pinned to its own commit");
   for (const block of gitleaksConfig.split("[[allowlists]]").slice(1)) {
     assert.match(block, /^condition = "AND"$/m, "every suppression must be conjunctive");
     assert.match(block, /^commits = \[/m, "every suppression must name commits");
