@@ -17,12 +17,16 @@
 // reads, the probe adds one style tag that pins the same two selectors to `max-width: 720px`. The
 // product CSS is untouched; nothing is written to the page beyond that tag. MEASURE=ch-tag is the
 // control for the injection itself: the same tag with `max-width: 72ch`, so only the unit differs
-// from MEASURE=px.
+// from MEASURE=px. MEASURE=em keeps the scaling `ch` has — `calc(72 * 0.6377551em)`, the ratio of
+// Inter's zero (10px) to the body size (15.68px) measured at 1280 — and is the closer candidate for
+// a fix, because a fixed px or rem width does not follow the fluid body type.
+//
+// A round counts as collapsed when the body's computed max-width is more than 1px away from 720px.
 //
 // Exit 0 means the mode behaved as measured: MODE=snapshot with MEASURE=ch or MEASURE=ch-tag collapsed
-// at least one round and left the target on its line in every round; MODE=none and MEASURE=px
-// collapsed no round and left the target on its line. Exit 1 means the opposite, including a round
-// that ended off the line.
+// at least one round and left the target on its line in every round; MODE=none, MEASURE=px and
+// MEASURE=em collapsed no round and left the target on its line. Exit 1 means the opposite, including
+// a round that ended off the line.
 import { chromium } from "playwright-core";
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -55,6 +59,7 @@ for (let round = 1; round <= rounds; round++) {
   }
   if (measure === "px") await page.addStyleTag({ content: ".articleShell .articleBody,.articleShell .articleSectionHead{max-width:720px!important}" });
   if (measure === "ch-tag") await page.addStyleTag({ content: ".articleShell .articleBody,.articleShell .articleSectionHead{max-width:72ch!important}" });
+  if (measure === "em") await page.addStyleTag({ content: ".articleShell .articleBody,.articleShell .articleSectionHead{max-width:calc(72 * 0.6377551em)!important}" });
   if (mode === "snapshot") {
     await page.evaluate(() => ({ y: scrollY, behavior: document.documentElement.style.scrollBehavior, fonts: document.fonts.status }));
     await page.evaluate(() => { const e = document.createElement("div"); e.id = "sextant-before-font-release"; document.querySelector("main").append(e); e.remove(); });
@@ -83,6 +88,6 @@ console.log(`${mode}${delay ? ` delay:${delay}` : " held"}${measure === "ch" ? "
 for (const row of rows.filter(row => row.bodyMax !== "720px")) console.log(`    bodyMax ${row.bodyMax} top ${row.top} (line ${row.line}) offset ${row.offset} scrollY ${row.scrollY}`);
 const offLine = rows.filter(row => Math.abs(row.top - row.line) > 2).length;
 console.log(`    target off its line (|top - line| > 2): ${offLine} of ${rows.length}`);
-const collapsed = rows.filter(row => row.bodyMax !== "720px").length;
-const asMeasured = mode === "snapshot" && measure !== "px" ? collapsed > 0 && offLine === 0 : collapsed === 0 && offLine === 0;
+const collapsed = rows.filter(row => Math.abs(parseFloat(row.bodyMax) - 720) > 1).length;
+const asMeasured = mode === "snapshot" && measure !== "px" && measure !== "em" ? collapsed > 0 && offLine === 0 : collapsed === 0 && offLine === 0;
 if (!asMeasured) process.exitCode = 1;
