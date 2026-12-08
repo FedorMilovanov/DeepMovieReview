@@ -1,0 +1,121 @@
+{
+  "schema": "dmr-anomaly-frame-profile/v1",
+  "file": "fixture.png",
+  "dimensions": {
+    "width": 8,
+    "height": 6
+  },
+  "sampleRect": {
+    "x": 0,
+    "y": 0,
+    "width": 8,
+    "height": 6
+  },
+  "sampled": 48,
+  "defective": 4,
+  "share": 0.08333333333333333,
+  "alphaHistogram": [
+    {
+      "alpha": 0,
+      "count": 1
+    },
+    {
+      "alpha": 128,
+      "count": 1
+    },
+    {
+      "alpha": 253,
+      "count": 1
+    },
+    {
+      "alpha": 254,
+      "count": 1
+    }
+  ],
+  "firstPixels": [
+    {
+      "x": 7,
+      "y": 0,
+      "alpha": 253,
+      "rgb": [
+        27,
+        30,
+        40
+      ]
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "alpha": 254,
+      "rgb": [
+        22,
+        31,
+        40
+      ]
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "alpha": 0,
+      "rgb": [
+        24,
+        34,
+        40
+      ]
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "alpha": 128,
+      "rgb": [
+        27,
+        35,
+        40
+      ]
+    }
+  ],
+  "defectBounds": {
+    "x": 2,
+    "y": 0,
+    "width": 6,
+    "height": 6
+  },
+  "hottestRows": [
+    {
+      "y": 0,
+      "count": 1
+    },
+    {
+      "y": 1,
+      "count": 1
+    },
+    {
+      "y": 4,
+      "count": 1
+    },
+    {
+      "y": 5,
+      "count": 1
+    }
+  ],
+  "hottestColumns": [
+    {
+      "x": 7,
+      "count": 2
+    },
+    {
+      "x": 2,
+      "count": 1
+    },
+    {
+      "x": 4,
+      "count": 1
+    }
+  ],
+  "verdicts": {
+    "sampledOpaque": false,
+    "strictAlpha255": "fail: 4 non-opaque pixel(s) of 48",
+    "leakVote": "not-assessed-by-this-profiler"
+  },
+  "limitation": "PNG alpha profile only; this does not establish the sampled contrast box, capture cause, or a WCAG verdict."
+}

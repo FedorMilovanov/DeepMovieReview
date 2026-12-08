@@ -1,0 +1,956 @@
+{
+  "root": "/tmp/sextant82/mutant",
+  "node": "v24.23.0",
+  "fixtureSha256": "e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba",
+  "results": [
+    {
+      "name": "full",
+      "status": 1,
+      "profile": {
+        "schema": "dmr-anomaly-frame-profile/v1",
+        "file": "fixture.png",
+        "dimensions": {
+          "width": 8,
+          "height": 6
+        },
+        "sampleRect": {
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 6
+        },
+        "sampled": 48,
+        "defective": 4,
+        "share": 0.08333333333333333,
+        "alphaHistogram": [
+          {
+            "alpha": 0,
+            "count": 1
+          },
+          {
+            "alpha": 128,
+            "count": 1
+          },
+          {
+            "alpha": 253,
+            "count": 1
+          },
+          {
+            "alpha": 254,
+            "count": 1
+          }
+        ],
+        "firstPixels": [
+          {
+            "x": 7,
+            "y": 0,
+            "alpha": 253,
+            "rgb": [
+              27,
+              30,
+              40
+            ]
+          },
+          {
+            "x": 2,
+            "y": 1,
+            "alpha": 254,
+            "rgb": [
+              22,
+              31,
+              40
+            ]
+          },
+          {
+            "x": 4,
+            "y": 4,
+            "alpha": 0,
+            "rgb": [
+              24,
+              34,
+              40
+            ]
+          },
+          {
+            "x": 7,
+            "y": 5,
+            "alpha": 128,
+            "rgb": [
+              27,
+              35,
+              40
+            ]
+          }
+        ],
+        "defectBounds": {
+          "x": 2,
+          "y": 0,
+          "width": 6,
+          "height": 6
+        },
+        "hottestRows": [
+          {
+            "y": 0,
+            "count": 1
+          },
+          {
+            "y": 1,
+            "count": 1
+          },
+          {
+            "y": 4,
+            "count": 1
+          },
+          {
+            "y": 5,
+            "count": 1
+          }
+        ],
+        "hottestColumns": [
+          {
+            "x": 7,
+            "count": 2
+          },
+          {
+            "x": 2,
+            "count": 1
+          },
+          {
+            "x": 4,
+            "count": 1
+          }
+        ],
+        "verdicts": {
+          "sampledOpaque": false,
+          "strictAlpha255": "fail: 4 non-opaque pixel(s) of 48",
+          "leakVote": "not-assessed-by-this-profiler"
+        },
+        "limitation": "PNG alpha profile only; this does not establish the sampled contrast box, capture cause, or a WCAG verdict."
+      },
+      "oracle": {
+        "sampled": 48,
+        "defective": 4,
+        "first": [
+          {
+            "x": 7,
+            "y": 0,
+            "alpha": 253,
+            "rgb": [
+              27,
+              30,
+              40
+            ]
+          },
+          {
+            "x": 2,
+            "y": 1,
+            "alpha": 254,
+            "rgb": [
+              22,
+              31,
+              40
+            ]
+          },
+          {
+            "x": 4,
+            "y": 4,
+            "alpha": 0,
+            "rgb": [
+              24,
+              34,
+              40
+            ]
+          },
+          {
+            "x": 7,
+            "y": 5,
+            "alpha": 128,
+            "rgb": [
+              27,
+              35,
+              40
+            ]
+          }
+        ],
+        "hist": [
+          {
+            "alpha": 0,
+            "count": 1
+          },
+          {
+            "alpha": 128,
+            "count": 1
+          },
+          {
+            "alpha": 253,
+            "count": 1
+          },
+          {
+            "alpha": 254,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "clean",
+      "status": 0,
+      "profile": {
+        "schema": "dmr-anomaly-frame-profile/v1",
+        "file": "fixture.png",
+        "dimensions": {
+          "width": 8,
+          "height": 6
+        },
+        "sampleRect": {
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        "sampled": 1,
+        "defective": 0,
+        "share": 0,
+        "alphaHistogram": [],
+        "firstPixels": [],
+        "defectBounds": null,
+        "hottestRows": [],
+        "hottestColumns": [],
+        "verdicts": {
+          "sampledOpaque": true,
+          "strictAlpha255": "pass",
+          "leakVote": "not-assessed-by-this-profiler"
+        },
+        "limitation": "PNG alpha profile only; this does not establish the sampled contrast box, capture cause, or a WCAG verdict."
+      },
+      "oracle": {
+        "sampled": 1,
+        "defective": 0,
+        "first": [],
+        "hist": []
+      }
+    },
+    {
+      "name": "single-defect",
+      "status": 1,
+      "profile": {
+        "schema": "dmr-anomaly-frame-profile/v1",
+        "file": "fixture.png",
+        "dimensions": {
+          "width": 8,
+          "height": 6
+        },
+        "sampleRect": {
+          "x": 2,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        "sampled": 1,
+        "defective": 1,
+        "share": 1,
+        "alphaHistogram": [
+          {
+            "alpha": 254,
+            "count": 1
+          }
+        ],
+        "firstPixels": [
+          {
+            "x": 2,
+            "y": 1,
+            "alpha": 254,
+            "rgb": [
+              22,
+              31,
+              40
+            ]
+          }
+        ],
+        "defectBounds": {
+          "x": 2,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        "hottestRows": [
+          {
+            "y": 1,
+            "count": 1
+          }
+        ],
+        "hottestColumns": [
+          {
+            "x": 2,
+            "count": 1
+          }
+        ],
+        "verdicts": {
+          "sampledOpaque": false,
+          "strictAlpha255": "fail: 1 non-opaque pixel(s) of 1",
+          "leakVote": "not-assessed-by-this-profiler"
+        },
+        "limitation": "PNG alpha profile only; this does not establish the sampled contrast box, capture cause, or a WCAG verdict."
+      },
+      "oracle": {
+        "sampled": 1,
+        "defective": 1,
+        "first": [
+          {
+            "x": 2,
+            "y": 1,
+            "alpha": 254,
+            "rgb": [
+              22,
+              31,
+              40
+            ]
+          }
+        ],
+        "hist": [
+          {
+            "alpha": 254,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "right-edge",
+      "status": 1,
+      "profile": {
+        "schema": "dmr-anomaly-frame-profile/v1",
+        "file": "fixture.png",
+        "dimensions": {
+          "width": 8,
+          "height": 6
+        },
+        "sampleRect": {
+          "x": 7,
+          "y": 0,
+          "width": 1,
+          "height": 6
+        },
+        "sampled": 6,
+        "defective": 2,
+        "share": 0.3333333333333333,
+        "alphaHistogram": [
+          {
+            "alpha": 128,
+            "count": 1
+          },
+          {
+            "alpha": 253,
+            "count": 1
+          }
+        ],
+        "firstPixels": [
+          {
+            "x": 7,
+            "y": 0,
+            "alpha": 253,
+            "rgb": [
+              27,
+              30,
+              40
+            ]
+          },
+          {
+            "x": 7,
+            "y": 5,
+            "alpha": 128,
+            "rgb": [
+              27,
+              35,
+              40
+            ]
+          }
+        ],
+        "defectBounds": {
+          "x": 7,
+          "y": 0,
+          "width": 1,
+          "height": 6
+        },
+        "hottestRows": [
+          {
+            "y": 0,
+            "count": 1
+          },
+          {
+            "y": 5,
+            "count": 1
+          }
+        ],
+        "hottestColumns": [
+          {
+            "x": 7,
+            "count": 2
+          }
+        ],
+        "verdicts": {
+          "sampledOpaque": false,
+          "strictAlpha255": "fail: 2 non-opaque pixel(s) of 6",
+          "leakVote": "not-assessed-by-this-profiler"
+        },
+        "limitation": "PNG alpha profile only; this does not establish the sampled contrast box, capture cause, or a WCAG verdict."
+      },
+      "oracle": {
+        "sampled": 6,
+        "defective": 2,
+        "first": [
+          {
+            "x": 7,
+            "y": 0,
+            "alpha": 253,
+            "rgb": [
+              27,
+              30,
+              40
+            ]
+          },
+          {
+            "x": 7,
+            "y": 5,
+            "alpha": 128,
+            "rgb": [
+              27,
+              35,
+              40
+            ]
+          }
+        ],
+        "hist": [
+          {
+            "alpha": 128,
+            "count": 1
+          },
+          {
+            "alpha": 253,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "bottom-right",
+      "status": 1,
+      "profile": {
+        "schema": "dmr-anomaly-frame-profile/v1",
+        "file": "fixture.png",
+        "dimensions": {
+          "width": 8,
+          "height": 6
+        },
+        "sampleRect": {
+          "x": 7,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        },
+        "sampled": 1,
+        "defective": 1,
+        "share": 1,
+        "alphaHistogram": [
+          {
+            "alpha": 128,
+            "count": 1
+          }
+        ],
+        "firstPixels": [
+          {
+            "x": 7,
+            "y": 5,
+            "alpha": 128,
+            "rgb": [
+              27,
+              35,
+              40
+            ]
+          }
+        ],
+        "defectBounds": {
+          "x": 7,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        },
+        "hottestRows": [
+          {
+            "y": 5,
+            "count": 1
+          }
+        ],
+        "hottestColumns": [
+          {
+            "x": 7,
+            "count": 1
+          }
+        ],
+        "verdicts": {
+          "sampledOpaque": false,
+          "strictAlpha255": "fail: 1 non-opaque pixel(s) of 1",
+          "leakVote": "not-assessed-by-this-profiler"
+        },
+        "limitation": "PNG alpha profile only; this does not establish the sampled contrast box, capture cause, or a WCAG verdict."
+      },
+      "oracle": {
+        "sampled": 1,
+        "defective": 1,
+        "first": [
+          {
+            "x": 7,
+            "y": 5,
+            "alpha": 128,
+            "rgb": [
+              27,
+              35,
+              40
+            ]
+          }
+        ],
+        "hist": [
+          {
+            "alpha": 128,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "left-half",
+      "status": 1,
+      "profile": {
+        "schema": "dmr-anomaly-frame-profile/v1",
+        "file": "fixture.png",
+        "dimensions": {
+          "width": 8,
+          "height": 6
+        },
+        "sampleRect": {
+          "x": 0,
+          "y": 0,
+          "width": 4,
+          "height": 6
+        },
+        "sampled": 24,
+        "defective": 1,
+        "share": 0.041666666666666664,
+        "alphaHistogram": [
+          {
+            "alpha": 254,
+            "count": 1
+          }
+        ],
+        "firstPixels": [
+          {
+            "x": 2,
+            "y": 1,
+            "alpha": 254,
+            "rgb": [
+              22,
+              31,
+              40
+            ]
+          }
+        ],
+        "defectBounds": {
+          "x": 2,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        "hottestRows": [
+          {
+            "y": 1,
+            "count": 1
+          }
+        ],
+        "hottestColumns": [
+          {
+            "x": 2,
+            "count": 1
+          }
+        ],
+        "verdicts": {
+          "sampledOpaque": false,
+          "strictAlpha255": "fail: 1 non-opaque pixel(s) of 24",
+          "leakVote": "not-assessed-by-this-profiler"
+        },
+        "limitation": "PNG alpha profile only; this does not establish the sampled contrast box, capture cause, or a WCAG verdict."
+      },
+      "oracle": {
+        "sampled": 24,
+        "defective": 1,
+        "first": [
+          {
+            "x": 2,
+            "y": 1,
+            "alpha": 254,
+            "rgb": [
+              22,
+              31,
+              40
+            ]
+          }
+        ],
+        "hist": [
+          {
+            "alpha": 254,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "full-rect",
+      "status": 1,
+      "profile": {
+        "schema": "dmr-anomaly-frame-profile/v1",
+        "file": "fixture.png",
+        "dimensions": {
+          "width": 8,
+          "height": 6
+        },
+        "sampleRect": {
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 6
+        },
+        "sampled": 48,
+        "defective": 4,
+        "share": 0.08333333333333333,
+        "alphaHistogram": [
+          {
+            "alpha": 0,
+            "count": 1
+          },
+          {
+            "alpha": 128,
+            "count": 1
+          },
+          {
+            "alpha": 253,
+            "count": 1
+          },
+          {
+            "alpha": 254,
+            "count": 1
+          }
+        ],
+        "firstPixels": [
+          {
+            "x": 7,
+            "y": 0,
+            "alpha": 253,
+            "rgb": [
+              27,
+              30,
+              40
+            ]
+          },
+          {
+            "x": 2,
+            "y": 1,
+            "alpha": 254,
+            "rgb": [
+              22,
+              31,
+              40
+            ]
+          },
+          {
+            "x": 4,
+            "y": 4,
+            "alpha": 0,
+            "rgb": [
+              24,
+              34,
+              40
+            ]
+          },
+          {
+            "x": 7,
+            "y": 5,
+            "alpha": 128,
+            "rgb": [
+              27,
+              35,
+              40
+            ]
+          }
+        ],
+        "defectBounds": {
+          "x": 2,
+          "y": 0,
+          "width": 6,
+          "height": 6
+        },
+        "hottestRows": [
+          {
+            "y": 0,
+            "count": 1
+          },
+          {
+            "y": 1,
+            "count": 1
+          },
+          {
+            "y": 4,
+            "count": 1
+          },
+          {
+            "y": 5,
+            "count": 1
+          }
+        ],
+        "hottestColumns": [
+          {
+            "x": 7,
+            "count": 2
+          },
+          {
+            "x": 2,
+            "count": 1
+          },
+          {
+            "x": 4,
+            "count": 1
+          }
+        ],
+        "verdicts": {
+          "sampledOpaque": false,
+          "strictAlpha255": "fail: 4 non-opaque pixel(s) of 48",
+          "leakVote": "not-assessed-by-this-profiler"
+        },
+        "limitation": "PNG alpha profile only; this does not establish the sampled contrast box, capture cause, or a WCAG verdict."
+      },
+      "oracle": {
+        "sampled": 48,
+        "defective": 4,
+        "first": [
+          {
+            "x": 7,
+            "y": 0,
+            "alpha": 253,
+            "rgb": [
+              27,
+              30,
+              40
+            ]
+          },
+          {
+            "x": 2,
+            "y": 1,
+            "alpha": 254,
+            "rgb": [
+              22,
+              31,
+              40
+            ]
+          },
+          {
+            "x": 4,
+            "y": 4,
+            "alpha": 0,
+            "rgb": [
+              24,
+              34,
+              40
+            ]
+          },
+          {
+            "x": 7,
+            "y": 5,
+            "alpha": 128,
+            "rgb": [
+              27,
+              35,
+              40
+            ]
+          }
+        ],
+        "hist": [
+          {
+            "alpha": 0,
+            "count": 1
+          },
+          {
+            "alpha": 128,
+            "count": 1
+          },
+          {
+            "alpha": 253,
+            "count": 1
+          },
+          {
+            "alpha": 254,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "negative",
+      "status": 2,
+      "stderr": "--rect must be four non-negative integer coordinates: x,y,width,height\n",
+      "reportCreated": false
+    },
+    {
+      "name": "fractional",
+      "status": 2,
+      "stderr": "--rect must be four non-negative integer coordinates: x,y,width,height\n",
+      "reportCreated": false
+    },
+    {
+      "name": "outside",
+      "status": 2,
+      "stderr": "--rect 20,1,2,1 lies outside the 8x6 PNG\n",
+      "reportCreated": false
+    },
+    {
+      "name": "partly-outside",
+      "status": 2,
+      "stderr": "--rect 7,0,2,1 lies outside the 8x6 PNG\n",
+      "reportCreated": false
+    },
+    {
+      "name": "empty",
+      "status": 2,
+      "stderr": "--rect coordinates must be safe integers with positive width and height\n",
+      "reportCreated": false
+    },
+    {
+      "name": "malformed",
+      "status": 2,
+      "stderr": "--rect must be four non-negative integer coordinates: x,y,width,height\n",
+      "reportCreated": false
+    },
+    {
+      "name": "too-large",
+      "status": 2,
+      "stderr": "--rect coordinates must be safe integers with positive width and height\n",
+      "reportCreated": false
+    },
+    {
+      "name": "overflow-sum",
+      "status": 2,
+      "stderr": "--rect 9007199254740991,0,1,1 lies outside the 8x6 PNG\n",
+      "reportCreated": false
+    },
+    {
+      "name": "trailing",
+      "status": 2,
+      "stderr": "--rect must be four non-negative integer coordinates: x,y,width,height\n",
+      "reportCreated": false
+    },
+    {
+      "name": "empty-field",
+      "status": 2,
+      "stderr": "--rect must be four non-negative integer coordinates: x,y,width,height\n",
+      "reportCreated": false
+    },
+    {
+      "name": "negative-zero",
+      "status": 2,
+      "stderr": "--rect must be four non-negative integer coordinates: x,y,width,height\n",
+      "reportCreated": false
+    },
+    {
+      "name": "missing-rect",
+      "status": 2,
+      "stderr": "--rect requires a value\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n"
+    },
+    {
+      "name": "missing-json",
+      "status": 2,
+      "stderr": "--json requires a value\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n"
+    },
+    {
+      "name": "duplicate-rect",
+      "status": 2,
+      "stderr": "--rect may be specified only once\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n"
+    },
+    {
+      "name": "unknown",
+      "status": 2,
+      "stderr": "Unknown option: --bogus\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n"
+    },
+    {
+      "name": "separate-report",
+      "status": 1,
+      "inputHash": "e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba"
+    },
+    {
+      "name": "direct",
+      "status": 2,
+      "stderr": "JSON report path must not overwrite the input PNG\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n",
+      "stdout": "",
+      "beforeHash": "e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba",
+      "afterHash": "e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba",
+      "sourceUnchanged": true,
+      "afterPrefix": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000\b\u0000\u0000\u0000\u0006\b\u0006\u0000\u0000\u0000�\u0005�"
+    },
+    {
+      "name": "symlink-output",
+      "status": 2,
+      "stderr": "JSON report aliases the input PNG\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n",
+      "stdout": "",
+      "beforeHash": "e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba",
+      "afterHash": "e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba",
+      "sourceUnchanged": true,
+      "afterPrefix": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000\b\u0000\u0000\u0000\u0006\b\u0006\u0000\u0000\u0000�\u0005�"
+    },
+    {
+      "name": "symlink-input",
+      "status": 2,
+      "stderr": "JSON report aliases the input PNG\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n",
+      "stdout": "",
+      "beforeHash": "e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba",
+      "afterHash": "e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba",
+      "sourceUnchanged": true,
+      "afterPrefix": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000\b\u0000\u0000\u0000\u0006\b\u0006\u0000\u0000\u0000�\u0005�"
+    },
+    {
+      "name": "hardlink-output",
+      "status": 2,
+      "stderr": "JSON report aliases the input PNG\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n",
+      "stdout": "",
+      "beforeHash": "e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba",
+      "afterHash": "e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba",
+      "sourceUnchanged": true,
+      "afterPrefix": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000\b\u0000\u0000\u0000\u0006\b\u0006\u0000\u0000\u0000�\u0005�"
+    },
+    {
+      "name": "direct-clean",
+      "status": 2,
+      "stderr": "JSON report path must not overwrite the input PNG\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n",
+      "stdout": "",
+      "beforeHash": "a4f444e0cc54f6a8c2b620b66f781b4e22cb981b7a52af8039f75f5a34c816e4",
+      "afterHash": "a4f444e0cc54f6a8c2b620b66f781b4e22cb981b7a52af8039f75f5a34c816e4",
+      "sourceUnchanged": true,
+      "afterPrefix": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000\b\u0000\u0000\u0000\u0006\b\u0006\u0000\u0000\u0000�\u0005�"
+    },
+    {
+      "name": "symlink-output-clean",
+      "status": 2,
+      "stderr": "JSON report aliases the input PNG\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n",
+      "stdout": "",
+      "beforeHash": "a4f444e0cc54f6a8c2b620b66f781b4e22cb981b7a52af8039f75f5a34c816e4",
+      "afterHash": "a4f444e0cc54f6a8c2b620b66f781b4e22cb981b7a52af8039f75f5a34c816e4",
+      "sourceUnchanged": true,
+      "afterPrefix": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000\b\u0000\u0000\u0000\u0006\b\u0006\u0000\u0000\u0000�\u0005�"
+    },
+    {
+      "name": "hardlink-output-clean",
+      "status": 2,
+      "stderr": "JSON report aliases the input PNG\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n",
+      "stdout": "",
+      "beforeHash": "a4f444e0cc54f6a8c2b620b66f781b4e22cb981b7a52af8039f75f5a34c816e4",
+      "afterHash": "a4f444e0cc54f6a8c2b620b66f781b4e22cb981b7a52af8039f75f5a34c816e4",
+      "sourceUnchanged": true,
+      "afterPrefix": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000\b\u0000\u0000\u0000\u0006\b\u0006\u0000\u0000\u0000�\u0005�"
+    }
+  ]
+}

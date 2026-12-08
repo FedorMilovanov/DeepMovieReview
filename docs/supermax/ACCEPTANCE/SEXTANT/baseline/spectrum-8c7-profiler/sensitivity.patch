@@ -1,0 +1,24 @@
+--- exact
++++ scratch-mutation
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env node
+ // Optional forensic helper for an already-saved capture PNG. This reports
+ // alpha distribution only; it is not the rendered-contrast product gate.
+-import { readFileSync, writeFileSync } from "node:fs";
++import { readFileSync, writeFileSync, statSync } from "node:fs";
+ import { basename, resolve } from "node:path";
+ import { PNG } from "pngjs";
+ 
+@@ -31,6 +31,12 @@
+   }
+   if (!inputPath) throw new Error("A PNG input path is required");
+   if (jsonPath && resolve(jsonPath) === resolve(inputPath)) throw new Error("JSON report path must not overwrite the input PNG");
++  if (jsonPath) {
++    try {
++      const inputStat = statSync(inputPath), outputStat = statSync(jsonPath);
++      if (inputStat.dev === outputStat.dev && inputStat.ino === outputStat.ino) throw new Error("JSON report aliases the input PNG");
++    } catch (error) { if (error.code !== "ENOENT") throw error; }
++  }
+   return { inputPath, rectText, jsonPath };
+ }
+ 
