@@ -5,7 +5,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 import { validateProjectedReadingTimes } from "./lib/reader-reading-time.mjs";
 
-const base = (process.argv[2] ?? "http://127.0.0.1:3219").replace(/\/$/, "");
+// BASE_URL wins, then argv, then the old default. These scripts used to ignore
+// BASE_URL entirely and navigate to a port nothing was serving, which turned
+// every check into an error page that "passed" more often than it failed.
+const base = (process.env.BASE_URL ?? process.argv[2] ?? "http://127.0.0.1:3219").replace(/\/$/, "");
 const out =
   process.env.CANONICAL_READER_AUDIT_DIR ?? "browser-audit/canonical-reader";
 mkdirSync(out, { recursive: true });

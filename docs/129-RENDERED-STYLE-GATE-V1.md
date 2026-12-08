@@ -511,3 +511,26 @@ one `noindex` before *and* after hydration.
 
 **Result: 558 passing checks, 0 failing**, where the same audit previously
 reported 17 failures against a page that had never rendered.
+
+## four reader audits that never reached the page
+
+`canonical-reader`, `reader-continuation`, `reader-gate-mutation` and
+`reader-outline-handover` all hard-coded `http://127.0.0.1:3219` and ignored
+`BASE_URL`. Nothing has served 3219 in this environment, so every one of them
+navigated to a refused connection. `outline-handover` failed loudly; the others
+reported journeys against an error page.
+
+`BASE_URL` now wins, then `argv[2]`, then the old default — the same precedence
+`browser-audit.mjs` and `reading-quality-audit.mjs` already use. On Chromium 158
+against a clean build:
+
+| audit | result |
+|---|---|
+| reading-quality | 33 results, 0 failures |
+| outline-handover | 8 reader-class/viewport journeys |
+| canonical-reader | 91 level/viewport/mode journeys |
+| continuation | 14 PASS, 56 real consent transitions |
+
+These are the reading checks that previously produced empty output on Chrome 92.
+They now run where hydration exists, and they pass — which is a different and
+stronger statement than "they did not fail".
