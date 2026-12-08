@@ -707,6 +707,21 @@ export type ArticleCorrectionRow = {
   /** What kind of thing the row claims is absent. */
   absenceOf?: "picture" | "sound";
   absenceBasis?: "master-audit" | "frame-sweep" | "audio-audit" | "running-time";
+  /**
+   * Where the absence was established, for the two bases that can name a
+   * committed record: `measurement` for a dataset entry that covers the span,
+   * `master-audit-record` for an audit recorded against the locked edition.
+   *
+   * This is deliberately not required for `frame-sweep` and `audio-audit`: the
+   * ledger does not register sweeps as addressable records, and demanding a
+   * reference nobody can produce would either stop the build on honest rows or
+   * teach people to cite the wrong thing. The validator states which bases are
+   * resolvable and which are only declared — it does not let a declaration read
+   * as a proof.
+   */
+  absenceSource?:
+    | { kind: "measurement"; measurement: ArticleMeasurementRef }
+    | { kind: "master-audit-record"; recordId: string };
 };
 
 export type ArticleDuelSide = {

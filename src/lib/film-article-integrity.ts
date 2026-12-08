@@ -34,6 +34,14 @@ import { canRevealSpoiler, isSpoilerLevel, type SpoilerLevel } from "./spoilers"
  *   6. a published article needs a human signature the build cannot supply.
  */
 
+const ABSENCE_BASES = new Set([
+  "master-audit",
+  "frame-sweep",
+  "audio-audit",
+  "running-time",
+]);
+const ABSENCE_MODALITIES = new Set(["picture", "sound"]);
+
 const PROSE_MAX_LENGTH = 1200;
 const PROSE_MIN_TOTAL = 2000;
 const PROSE_MAX_TOTAL = 60000;
@@ -288,6 +296,23 @@ export function checkCorrectionRow(
   // recorded somewhere: the ledger entry that established the master has no
   // such beat, or a measurement that combed the range.
   const cited = [refs.length ? "evidence" : null, row.measurement ? "measurement" : null].filter(Boolean);
+
+  // The type narrows these at compile time; this validator also runs on data
+  // that did not come through the type checker — a JSON import, a fixture, a
+  // producer written against an older package. SEXTANT's synthetic boundary
+  // screen showed `absenceBasis: "unicorn"` and `absenceOf: "silence"` passing
+  // every runtime check, so membership is verified here rather than assumed.
+  if (row.absenceBasis !== undefined && !ABSENCE_BASES.has(row.absenceBasis)) {
+    errors.push(
+      `${path}: absenceBasis ${JSON.stringify(row.absenceBasis)} is not a known basis (${[...ABSENCE_BASES].join(", ")}).`,
+    );
+  }
+  if (row.absenceOf !== undefined && !ABSENCE_MODALITIES.has(row.absenceOf)) {
+    errors.push(
+      `${path}: absenceOf ${JSON.stringify(row.absenceOf)} is not a known modality ("picture", "sound").`,
+    );
+  }
+
   if (row.absentFromMaster) {
     if (cited.length > 0) {
       errors.push(`${path}: a correction for an absent beat cannot also cite evidence or a measurement.`);
@@ -316,6 +341,43 @@ export function checkCorrectionRow(
         errors.push(
           `${path}: an audio audit cannot establish that a picture is absent.`,
         );
+      }
+
+      // `running-time` is the one basis the tree can resolve on its own: the
+      // locked edition carries a measured runtime, so "this beat does not fit
+      // the duration" is checkable against a committed number instead of being
+      // taken on the row's word. A claim that an interval lies beyond the
+      // measured runtime must actually lie beyond it.
+      if (row.absenceBasis === "running-time") {
+        const measured = context.edition?.state === "MASTER_IDENTIFIED"
+          ? context.edition.measuredRuntimeSeconds
+          : undefined;
+        if (measured === undefined) {
+          errors.push(
+            `${path}: running-time absence needs a locked edition with a measured runtime; this package has none.`,
+          );
+        } else if (row.absenceSource?.kind === "measurement") {
+          const metadata = context.resolveMeasurement?.(row.absenceSource.measurement);
+          if (!metadata) {
+            errors.push(`${path}: absenceSource names a measurement that did not resolve.`);
+          } else if (metadata.context.kind === "span" && metadata.context.from < measured) {
+            errors.push(
+              `${path}: a beat inside the measured runtime (${metadata.context.from}s < ${measured}s) cannot be absent for running-time reasons.`,
+            );
+          }
+        }
+      }
+
+      // The other two bases name the records that would back them. When a source
+      // is present it has to resolve; when the basis is resolvable and no source
+      // is given, the row is a declaration and the reader is told so elsewhere.
+      if (row.absenceSource?.kind === "measurement" && row.absenceBasis !== "running-time") {
+        if (!context.resolveMeasurement?.(row.absenceSource.measurement)) {
+          errors.push(`${path}: absenceSource names a measurement that did not resolve.`);
+        }
+      }
+      if (row.absenceSource?.kind === "master-audit-record" && isBlank(row.absenceSource.recordId)) {
+        errors.push(`${path}: a master-audit-record absenceSource needs a record id.`);
       }
     }
   } else if (cited.length === 0) {
