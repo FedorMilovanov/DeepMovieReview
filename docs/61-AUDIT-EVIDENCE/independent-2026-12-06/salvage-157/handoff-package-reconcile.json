@@ -1,0 +1,15 @@
+{
+  "base": "4fc661bfb564318bee37c0df771a5e32c9069dd6",
+  "candidate": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+  "main": "6edf0d4a2052202238e9779010a1452893c24b39",
+  "packageThreeWayMergeExit": 0,
+  "cumulativePatchOnMergedPackage": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "otherEightPathsApplyCheck": 0,
+  "mergedTestCommand": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs && node scripts/run-regression-tests.mjs",
+  "adaptedTestCommand": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/workflow-security-contract.test.mjs tests/interrupted-reader-diagnostics.test.mjs && node scripts/run-regression-tests.mjs",
+  "otherMergedPackageFieldsPreserved": true,
+  "limits": "Content-only package three-way merge; not full candidate/main merge, security conflict resolution, build or runtime proof. Initial merge-tree could not determine ancestry in shallow checkout; no unrelated-history bypass used."
+}
