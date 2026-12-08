@@ -1,0 +1,1 @@
+preview runtime-gate audit (off): PASS — 9 routes checked (5 gate-evidence, 4 content-assertion-only)

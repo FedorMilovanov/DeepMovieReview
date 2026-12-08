@@ -1,0 +1,36 @@
+{
+  "guard": "/tmp/sextant8b/exact/scripts/assert-static-preview-routes.mjs",
+  "kind": "synthetic sources, guard only; not a Next.js build",
+  "rows": [
+    {
+      "name": "direct-positive",
+      "file": "src/app/a/page.tsx",
+      "violations": 1
+    },
+    {
+      "name": "transitive-double-quote-positive",
+      "file": "src/app/b/page.tsx",
+      "violations": 1
+    },
+    {
+      "name": "forced-dynamic-expected-exclusion",
+      "file": "src/app/c/page.tsx",
+      "violations": 0
+    },
+    {
+      "name": "force-static-false-negative",
+      "file": "src/app/d/page.tsx",
+      "violations": 0
+    },
+    {
+      "name": "single-quoted-import-false-negative",
+      "file": "src/app/e/page.tsx",
+      "violations": 0
+    },
+    {
+      "name": "prerendered-dynamic-segment-false-negative",
+      "file": "src/app/films/[slug]/making/page.tsx",
+      "violations": 0
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "browser": "153.0.8010.0",
+  "rows": [
+    {
+      "port": 3216,
+      "width": 390,
+      "js": true,
+      "initial": {
+        "cards": [
+          "Шоу Трумана",
+          "Форсаж"
+        ],
+        "nextDisabled": true,
+        "trackWidth": 346,
+        "scrollWidth": 639,
+        "scrollLeft": 0
+      },
+      "afterResize": {
+        "cards": [
+          "Шоу Трумана",
+          "Форсаж"
+        ],
+        "nextDisabled": false,
+        "trackWidth": 346,
+        "scrollWidth": 639,
+        "scrollLeft": 0
+      },
+      "chunks": [],
+      "chunkCount": 10
+    },
+    {
+      "port": 3216,
+      "width": 390,
+      "js": false,
+      "initial": {
+        "cards": [
+          "Шоу Трумана"
+        ],
+        "nextDisabled": false,
+        "trackWidth": 346,
+        "scrollWidth": 346,
+        "scrollLeft": 0
+      },
+      "afterResize": {
+        "cards": [
+          "Шоу Трумана"
+        ],
+        "nextDisabled": false,
+        "trackWidth": 346,
+        "scrollWidth": 346,
+        "scrollLeft": 0
+      },
+      "chunks": [],
+      "chunkCount": 0
+    },
+    {
+      "port": 3216,
+      "width": 1440,
+      "js": true,
+      "initial": {
+        "cards": [
+          "Шоу Трумана",
+          "Форсаж"
+        ],
+        "nextDisabled": true,
+        "trackWidth": 1279,
+        "scrollWidth": 1376,
+        "scrollLeft": 0
+      },
+      "afterResize": {
+        "cards": [
+          "Шоу Трумана",
+          "Форсаж"
+        ],
+        "nextDisabled": false,
+        "trackWidth": 1279,
+        "scrollWidth": 1376,
+        "scrollLeft": 0
+      },
+      "chunks": [],
+      "chunkCount": 10
+    },
+    {
+      "port": 3216,
+      "width": 1440,
+      "js": false,
+      "initial": {
+        "cards": [
+          "Шоу Трумана"
+        ],
+        "nextDisabled": false,
+        "trackWidth": 1279,
+        "scrollWidth": 1279,
+        "scrollLeft": 0
+      },
+      "afterResize": {
+        "cards": [
+          "Шоу Трумана"
+        ],
+        "nextDisabled": false,
+        "trackWidth": 1279,
+        "scrollWidth": 1279,
+        "scrollLeft": 0
+      },
+      "chunks": [],
+      "chunkCount": 0
+    },
+    {
+      "port": 3217,
+      "width": 390,
+      "js": true,
+      "initial": {
+        "cards": [
+          "Шоу Трумана"
+        ],
+        "nextDisabled": true,
+        "trackWidth": 346,
+        "scrollWidth": 346,
+        "scrollLeft": 0
+      },
+      "afterResize": {
+        "cards": [
+          "Шоу Трумана"
+        ],
+        "nextDisabled": true,
+        "trackWidth": 346,
+        "scrollWidth": 346,
+        "scrollLeft": 0
+      },
+      "chunks": [],
+      "chunkCount": 10
+    },
+    {
+      "port": 3217,
+      "width": 390,
+      "js": false,
+      "initial": {
+        "cards": [
+          "Шоу Трумана"
+        ],
+        "nextDisabled": false,
+        "trackWidth": 346,
+        "scrollWidth": 346,
+        "scrollLeft": 0
+      },
+      "afterResize": {
+        "cards": [
+          "Шоу Трумана"
+        ],
+        "nextDisabled": false,
+        "trackWidth": 346,
+        "scrollWidth": 346,
+        "scrollLeft": 0
+      },
+      "chunks": [],
+      "chunkCount": 0
+    },
+    {
+      "port": 3217,
+      "width": 1440,
+      "js": true,
+      "initial": {
+        "cards": [
+          "Шоу Трумана"
+        ],
+        "nextDisabled": true,
+        "trackWidth": 1279,
+        "scrollWidth": 1279,
+        "scrollLeft": 0
+      },
+      "afterResize": {
+        "cards": [
+          "Шоу Трумана"
+        ],
+        "nextDisabled": true,
+        "trackWidth": 1279,
+        "scrollWidth": 1279,
+        "scrollLeft": 0
+      },
+      "chunks": [],
+      "chunkCount": 10
+    },
+    {
+      "port": 3217,
+      "width": 1440,
+      "js": false,
+      "initial": {
+        "cards": [
+          "Шоу Трумана"
+        ],
+        "nextDisabled": false,
+        "trackWidth": 1279,
+        "scrollWidth": 1279,
+        "scrollLeft": 0
+      },
+      "afterResize": {
+        "cards": [
+          "Шоу Трумана"
+        ],
+        "nextDisabled": false,
+        "trackWidth": 1279,
+        "scrollWidth": 1279,
+        "scrollLeft": 0
+      },
+      "chunks": [],
+      "chunkCount": 0
+    }
+  ]
+}

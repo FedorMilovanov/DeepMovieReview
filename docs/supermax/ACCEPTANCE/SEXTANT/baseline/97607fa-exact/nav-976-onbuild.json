@@ -1,0 +1,86 @@
+{
+  "browser": "Chromium 153.0.8010.0",
+  "runtime": "on",
+  "build": "preview on",
+  "reducedMotion": true,
+  "rows": [
+    {
+      "width": 390,
+      "run": 1,
+      "before": {
+        "width": 346,
+        "scrollWidth": 639,
+        "scrollLeft": 0
+      },
+      "disabled": true,
+      "blocked": true,
+      "enabledAfterResize": true,
+      "scrollAfterClick": 293
+    },
+    {
+      "width": 390,
+      "run": 2,
+      "before": {
+        "width": 346,
+        "scrollWidth": 639,
+        "scrollLeft": 0
+      },
+      "disabled": true,
+      "blocked": true,
+      "enabledAfterResize": true,
+      "scrollAfterClick": 293
+    },
+    {
+      "width": 390,
+      "run": 3,
+      "before": {
+        "width": 346,
+        "scrollWidth": 639,
+        "scrollLeft": 0
+      },
+      "disabled": true,
+      "blocked": true,
+      "enabledAfterResize": true,
+      "scrollAfterClick": 293
+    },
+    {
+      "width": 1440,
+      "run": 1,
+      "before": {
+        "width": 1279,
+        "scrollWidth": 1376,
+        "scrollLeft": 0
+      },
+      "disabled": true,
+      "blocked": true,
+      "enabledAfterResize": true,
+      "scrollAfterClick": 97
+    },
+    {
+      "width": 1440,
+      "run": 2,
+      "before": {
+        "width": 1279,
+        "scrollWidth": 1376,
+        "scrollLeft": 0
+      },
+      "disabled": true,
+      "blocked": true,
+      "enabledAfterResize": true,
+      "scrollAfterClick": 97
+    },
+    {
+      "width": 1440,
+      "run": 3,
+      "before": {
+        "width": 1279,
+        "scrollWidth": 1376,
+        "scrollLeft": 0
+      },
+      "disabled": true,
+      "blocked": true,
+      "enabledAfterResize": true,
+      "scrollAfterClick": 97
+    }
+  ]
+}
