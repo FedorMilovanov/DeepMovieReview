@@ -1,0 +1,12 @@
+✔ an absence row is marked as a claim, not a checked result (1.691578ms)
+✔ the absence marker is emitted only for absence rows (0.36834ms)
+✔ the column header does not claim the absence was verified (0.270595ms)
+✔ the check is not vacuous: the old component would be caught (0.221595ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83.970627
