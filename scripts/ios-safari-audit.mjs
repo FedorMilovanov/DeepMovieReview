@@ -133,8 +133,20 @@ async function runNativeGestureOnIndependentSimulator() {
     return;
   }
   if (automation) {
-    automation.restore();
-    report.restoredAutomationPreference = automation.original;
+    // Cleanup must never stand in for the failure it runs after. A cold Simulator
+    // whose `xcrun simctl spawn … defaults read` hangs (measured: spawnSync
+    // xcrun ETIMEDOUT from restore()'s read()) used to abort this whole fallback
+    // before the independent XCUITest even started, so the annotation named the
+    // cleanup instead of the real driver failure. Restore is still attempted and
+    // a failure is still recorded — it just no longer masks what came first.
+    // The finally blocks below and the outer finally also restore it.
+    try {
+      automation.restore();
+      report.restoredAutomationPreference = automation.original;
+    } catch (error) {
+      report.automationPreferenceRestoreError = String(error.message ?? error);
+      report.failures.push(`Simulator Safari preference restoration here failed: ${error.message}`);
+    }
     automation = undefined;
   }
   report.nativeGestureIsolation = { method: "fresh iPhone after SafariDriver", lifecycle: [] };
