@@ -33,6 +33,18 @@ export function ArticleCorrectionTable({ block, filmSlug, spoilerLevel, evidence
               <th scope="row">{row.commonClaim}</th>
               <td>
                 <span>{row.onScreen}</span>
+                {/*
+                  A claim of absence is the weakest claim the table can carry:
+                  no scan of the master proves that a beat is not there. Printed
+                  under «Что удалось проверить» it would borrow the authority of
+                  a check that was never performed, so it says so in words where
+                  the reader looks — not in an attribute, and not only in alt.
+                */}
+                {row.absentFromMaster ? (
+                  <small className="articleTableAbsence" data-absence-claim="true">
+                    Заявлено, но не проверено: отсутствие во всём материале нельзя доказать выборочным просмотром.
+                  </small>
+                ) : null}
                 {records.length ? (
                   <ul className="articleCorrectionEvidence" aria-label="Опоры этой поправки">
                     {records.map((record) => (
