@@ -1,0 +1,10 @@
+{
+  "mode": "base",
+  "browser": "143.0.7499.0",
+  "rows": [
+    {
+      "name": "SPA FULL to NONE with stored FULL note",
+      "result": "PASS"
+    }
+  ]
+}

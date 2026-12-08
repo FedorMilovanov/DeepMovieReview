@@ -1,0 +1,7 @@
+# Independent status controls — MAX preview audit `6dbc11b`
+
+The exact `scripts/preview-runtime-gate-audit.mjs` from MAX `6dbc11b0d99c2713bc6db1265f0bc08ab4a62680` has SHA-256 `46bfa26ca05b304296f3b0816b435150fddc7b8b42c112d51c527b1434a4bcce`; it is byte-identical at later MAX `fff5c6b978ac41b693ca84fba68200f2dbf12040`. Both descend from main `6edf0d4`, but neither includes #160 `34daf42` as an ancestor. They are not the reconciled candidate. No deployment or fix acceptance is claimed.
+
+Using Node 24.23 and independent synthetic HTTP responses, `harness/probes/preview-status-6dbc-independent.mjs` and `baseline/max-6dbc11b/status.json` record nine controls: clean OFF and clean ON pass; OFF draft leakage, homepage 500, homepage 302, absent-route bare 200, and ON homepage 500/302 fail; streamed soft 404 with canonical boundary and echoed slug passes. This corrects the specific status-blind false passes measured earlier against `6599d09`. The fixture includes all three ON inventory positives, not just Fast & Furious. Separately, the same audit's ON CLI passed on our isolated unmodified #160 production build served with preview enabled; that does not test the runtime-off fix or a reconciled build.
+
+This tests status handling against controlled HTTP bodies only, not all possible content/route inventories, protocol failures, CDN behavior or the final deployment. Re-run the audit and full 2×2 runtime matrix on the actual integrated target; preserve legitimate absent dossier controls and security, lockfile and test gates.

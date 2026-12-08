@@ -1,0 +1,77 @@
+[
+  {
+    "mode": "off",
+    "variant": "clean",
+    "expected": true,
+    "ok": true,
+    "findings": []
+  },
+  {
+    "mode": "off",
+    "variant": "leak",
+    "expected": false,
+    "ok": false,
+    "findings": [
+      "/: body carries preview marker \"Форсаж\""
+    ]
+  },
+  {
+    "mode": "off",
+    "variant": "home-500",
+    "expected": false,
+    "ok": false,
+    "findings": [
+      "/: expected content, got server error 500"
+    ]
+  },
+  {
+    "mode": "off",
+    "variant": "home-302",
+    "expected": false,
+    "ok": false,
+    "findings": [
+      "/: expected content, got redirect 302 — a redirect excuses nothing"
+    ]
+  },
+  {
+    "mode": "off",
+    "variant": "absent-bare-200",
+    "expected": false,
+    "ok": false,
+    "findings": [
+      "/films/pilot-film: expected semantic not-found (404 / Не найдено or HTTP 404), got 200 without the boundary"
+    ]
+  },
+  {
+    "mode": "off",
+    "variant": "absent-soft-404",
+    "expected": true,
+    "ok": true,
+    "findings": []
+  },
+  {
+    "mode": "on",
+    "variant": "clean",
+    "expected": true,
+    "ok": true,
+    "findings": []
+  },
+  {
+    "mode": "on",
+    "variant": "home-500",
+    "expected": false,
+    "ok": false,
+    "findings": [
+      "/: expected content, got server error 500"
+    ]
+  },
+  {
+    "mode": "on",
+    "variant": "home-302",
+    "expected": false,
+    "ok": false,
+    "findings": [
+      "/: expected content, got redirect 302 — a redirect excuses nothing"
+    ]
+  }
+]
