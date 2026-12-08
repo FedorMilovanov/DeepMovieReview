@@ -69,7 +69,7 @@ import {
   resolveSiteOrigin,
 } from "../src/lib/site-publication-policy";
 import { validateVisualAssetManifest } from "../src/lib/visual-assets";
-import { downgradeTier, lowerOfTier, selectInitialTier } from "../src/lib/experience-quality";
+import { ambientMediaAllowed, downgradeTier, lowerOfTier, readDataSaver, selectInitialTier } from "../src/lib/experience-quality";
 import { continueIntervalBenchmark, intervalP95, validInterval } from "../src/lib/interval-benchmark";
 import { canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
 import { filterFilmIndex, filmIndexStatusLabel, projectFilmIndex } from "../src/lib/film-index";
@@ -8608,4 +8608,48 @@ test("a corrections block of bare absences does not make its section supported",
   );
   // Positive control: the timeline branch, which is legitimate support, is untouched.
   assert.match(source, /block\.kind === "timeline"\) supported = true;/, "a timeline still supports its section");
+});
+
+
+test("ambient media has one owner: Save-Data and constrained links keep every optional loop on the poster", () => {
+  // The decision must fail closed until the connection has actually been read.
+  const open = { reducedMotion: false, forcedColors: false, documentVisible: true, experienceMode: "auto" as const };
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: null }), false, "unmeasured connection must not attach video");
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false }), true, "positive control: an ordinary reader keeps the motion");
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: true }), false, "Save-Data wins over every other allowance");
+
+  // Every existing constraint still wins on its own; Save-Data adds to them, never replaces them.
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, reducedMotion: true }), false);
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, forcedColors: true }), false);
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, experienceMode: "lite" }), false);
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, documentVisible: false }), false);
+
+  // Network Information API reading: explicit Save-Data, or a link too slow for optional video.
+  assert.equal(readDataSaver(undefined), false, "browsers without the API are not constrained by default");
+  assert.equal(readDataSaver(null), false);
+  assert.equal(readDataSaver({}), false);
+  assert.equal(readDataSaver({ saveData: true }), true);
+  assert.equal(readDataSaver({ saveData: false, effectiveType: "4g" }), false);
+  assert.equal(readDataSaver({ saveData: false, effectiveType: "3g" }), false, "3g is not treated as data saving: the reader keeps their controls");
+  assert.equal(readDataSaver({ effectiveType: "2g" }), true);
+  assert.equal(readDataSaver({ effectiveType: "slow-2g" }), true);
+  assert.equal(readDataSaver({ saveData: true, effectiveType: "4g" }), true, "an explicit Save-Data request on a fast link still wins");
+});
+
+test("revoking ambient media detaches the emblem source: a paused video still downloads", () => {
+  // SEXTANT live-revocation case: the header is hovered, `caustics-hover.mp4`
+  // is in flight, then Save-Data is toggled on. `pause()` alone keeps the
+  // request open and the bytes keep arriving; only removing the source and
+  // re-running the load algorithm aborts it. The failure path (`restoreEmblemPoster`)
+  // already did this; the permission path must too, without marking failure,
+  // so a later permitted hover re-attaches the clip.
+  const header = readFileSync("src/components/site-header.tsx", "utf8");
+  const detach = /function detachEmblemSource\(video: HTMLVideoElement\) \{([\s\S]*?)\n  \}/.exec(header)?.[1] ?? "";
+  assert.ok(detach, "the header owns a detach routine for revoked permission");
+  assert.match(detach, /video\.removeAttribute\("src"\)/, "revocation removes the source");
+  assert.match(detach, /video\.load\(\)/, "revocation re-runs the load algorithm so the in-flight request is aborted");
+  assert.ok(!/emblemFailed\.current = true/.test(detach), "revocation is not a failure: the next permitted hover may re-attach");
+  const revoke = /if \(!emblemAllowed\) \{([\s\S]*?)\n    \}/.exec(header)?.[1] ?? "";
+  assert.match(revoke, /detachEmblemSource\(video\)/, "the permission effect detaches instead of only pausing");
+  assert.ok(!/^\s*video\?\.pause\(\);\s*$/m.test(revoke), "a bare pause() is exactly the regression: bytes keep flowing");
 });

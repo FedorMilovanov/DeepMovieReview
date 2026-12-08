@@ -84,7 +84,15 @@ export function SeamlessLoop({ src, poster, width, height, playing, className }:
       g.pause();
       void f.play().catch(() => { hide(f); });
     } else {
-      vids.forEach(v => { v.pause(); v.removeAttribute("data-playing"); });
+      // Honour the contract in the header comment literally: while playback is
+      // not allowed no copy keeps a source. A paused element with a src may
+      // still fill its buffer, which is exactly the traffic a Save-Data or
+      // Lite reader asked us not to spend. `load()` with no src resets the
+      // element to its poster without raising a media error.
+      vids.forEach(v => {
+        v.pause(); v.removeAttribute("data-playing");
+        if (v.getAttribute("src") !== null) { v.removeAttribute("src"); v.load(); }
+      });
     }
 
     return () => {

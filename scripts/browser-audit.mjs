@@ -95,6 +95,11 @@ chrome.stderr.on("data", (chunk) => {
 });
 
 const checks = [];
+// Every optional-video (.mp4) request the page makes, tagged with the Save-Data
+// scenario that was active when it was sent. Ambient media is a courtesy: a
+// reader who asked to save data must get posters and zero media requests.
+const ambientMediaRequests = [];
+let ambientMediaScenario = "untagged";
 const browserErrors = [];
 const networkErrors = [];
 const expectedNetworkErrors = [];
@@ -136,6 +141,9 @@ try {
       return;
     }
 
+    if (message.method === "Network.requestWillBeSent" && /\.mp4(\?|$)/.test(message.params?.request?.url ?? "")) {
+      ambientMediaRequests.push({ url: message.params.request.url, scenario: ambientMediaScenario });
+    }
     if (message.method === "Network.responseReceived" && message.params?.response?.status >= 400) {
       networkErrors.push({
         status: message.params.response.status,
@@ -696,6 +704,52 @@ try {
     assertCheck("home reduced motion: Knowledge Fog transition is disabled", veilDurations.length > 0 && veilDurations.every((value) => value <= 0.00001), veilDurations);
   }
   await capture("home-reduced-motion", false);
+
+  // Save-Data: the experience provider owns one decision for every ambient
+  // loop (hero depth video, cover reel, brand emblem). With the Network
+  // Information API reporting saveData the homepage must attach no video
+  // source and send no .mp4 request, even with the reel scrolled into view;
+  // the same page without the flag is the positive control, so a silently
+  // broken loop cannot pass as "saved data".
+  const saveDataScript = await send("Page.addScriptToEvaluateOnNewDocument", {
+    source: "Object.defineProperty(navigator,'connection',{configurable:true,value:Object.assign(new EventTarget(),{saveData:true,effectiveType:'4g',downlink:10,rtt:50})});",
+  });
+  ambientMediaScenario = "save-data";
+  await navigate("/", 1280, 900);
+  // Settle without throwing: an older build never writes the attribute, and
+  // that must surface as failed checks below, not as an aborted audit.
+  const saveDataSettled = await waitForExpression("document.documentElement.dataset.dataSaver === 'true'", 60).catch(() => false);
+  await evaluate("document.getElementById('films')?.scrollIntoView({block:'start',behavior:'instant'})");
+  await sleep(1500);
+  const saveDataHome = JSON.parse(await evaluate(
+    "JSON.stringify((() => ({dataSaver:document.documentElement.dataset.dataSaver,heroMotion:document.querySelector('.observatoryHero')?.getAttribute('data-motion') ?? null," +
+      "videos:document.querySelectorAll('video').length,videosWithSource:[...document.querySelectorAll('video')].filter((video)=>video.getAttribute('src')).length," +
+      "posters:document.querySelectorAll('.observatoryPicture img, .coverReelPoster img').length}))())"
+  ));
+  const saveDataRequests = ambientMediaRequests.filter((entry) => entry.scenario === "save-data");
+  assertCheck("home save-data: the provider reads the connection and reports data saver", Boolean(saveDataSettled) && saveDataHome.dataSaver === "true", saveDataHome);
+  assertCheck("home save-data: no video element carries a source", saveDataHome.videos > 0 && saveDataHome.videosWithSource === 0, saveDataHome);
+  assertCheck("home save-data: the hero stays on its still plate", saveDataHome.heroMotion === "off" && saveDataHome.posters > 0, saveDataHome);
+  assertCheck("home save-data: zero .mp4 requests with the reel in view", saveDataRequests.length === 0, saveDataRequests);
+  await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: saveDataScript.identifier });
+
+  // Positive control: the same homepage without Save-Data still attaches the
+  // hero loop, otherwise the zero above would also hold for a dead feature.
+  ambientMediaScenario = "full-data";
+  await navigate("/", 1280, 900);
+  // The control deliberately does not read the data-saver attribute: it must
+  // pass on any build whose hero loop works, so that the four checks above
+  // are the only ones that distinguish a fixed build from a leaking one.
+  const fullDataSettled = await waitForExpression(
+    "[...document.querySelectorAll('video.heroDepthVideo')].some((video)=>video.getAttribute('src'))", 80,
+  ).catch(() => false);
+  const fullDataHome = JSON.parse(await evaluate(
+    "JSON.stringify((() => ({dataSaver:document.documentElement.dataset.dataSaver,heroMotion:document.querySelector('.observatoryHero')?.getAttribute('data-motion') ?? null," +
+      "heroWithSource:[...document.querySelectorAll('video.heroDepthVideo')].filter((video)=>video.getAttribute('src')).length}))())"
+  ));
+  const fullDataRequests = ambientMediaRequests.filter((entry) => entry.scenario === "full-data");
+  assertCheck("home full data (control): the hero loop attaches its source and requests media", Boolean(fullDataSettled) && fullDataHome.heroMotion === "on" && fullDataHome.heroWithSource > 0 && fullDataRequests.length > 0, { ...fullDataHome, requests: fullDataRequests.length });
+  ambientMediaScenario = "untagged";
 
   await navigate("/labs/living-frame", 1280, 900);
   await inspectBasic("living frame desktop");
