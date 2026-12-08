@@ -1,0 +1,12 @@
+# This archived capture records synthetic long-text fixtures for a layout/overflow audit.
+# Scope suppression to only that historical file, commit, and detector rule; all other
+# commits, paths, and rules remain subject to the full-history scan.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic overflow-layout text in one archived occurrence audit"
+condition = "AND"
+commits = ["6b48feafe45628957424826bc30892f76b3abfb3"]
+paths = ['''^\.capture/gm-02/canonical-finding/provenance-checksum/occurrence-audit\.json$''']
+targetRules = ["generic-api-key"]
