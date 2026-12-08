@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: a frozen draft card on the homepage fails the opt-out audit by name
+ok 1 - a frozen draft card on the homepage fails the opt-out audit by name
+  ---
+  duration_ms: 56.946076
+  type: 'test'
+  ...
+# Subtest: a clean artifact passes the opt-out audit
+ok 2 - a clean artifact passes the opt-out audit
+  ---
+  duration_ms: 21.852967
+  type: 'test'
+  ...
+# Subtest: an empty or wrong index cannot masquerade as a clean one
+ok 3 - an empty or wrong index cannot masquerade as a clean one
+  ---
+  duration_ms: 10.694391
+  type: 'test'
+  ...
+# Subtest: a server error on a content route is a FAIL, never a silent pass
+ok 4 - a server error on a content route is a FAIL, never a silent pass
+  ---
+  duration_ms: 21.36754
+  type: 'test'
+  ...
+# Subtest: a redirect on a content route is a FAIL, never a silent pass
+ok 5 - a redirect on a content route is a FAIL, never a silent pass
+  ---
+  duration_ms: 19.05214
+  type: 'test'
+  ...
+# Subtest: a streamed not-found (200 + canonical boundary) counts as absent; the slug echo is not a leak
+ok 6 - a streamed not-found (200 + canonical boundary) counts as absent; the slug echo is not a leak
+  ---
+  duration_ms: 10.839131
+  type: 'test'
+  ...
+# Subtest: a bare 200 without the not-found boundary fails an absent route even when marker-free
+ok 7 - a bare 200 without the not-found boundary fails an absent route even when marker-free
+  ---
+  duration_ms: 8.578759
+  type: 'test'
+  ...
+# Subtest: the visibility positive control passes only when draft content is really visible
+ok 8 - the visibility positive control passes only when draft content is really visible
+  ---
+  duration_ms: 20.19527
+  type: 'test'
+  ...
+# Subtest: an absent/absent row is a content assertion, not gate evidence (AXIOM admissibility rule)
+ok 9 - an absent/absent row is a content assertion, not gate evidence (AXIOM admissibility rule)
+  ---
+  duration_ms: 0.535193
+  type: 'test'
+  ...
+# Subtest: content on a making route fails even though the row cannot witness the flag
+ok 10 - content on a making route fails even though the row cannot witness the flag
+  ---
+  duration_ms: 8.80041
+  type: 'test'
+  ...
+# Subtest: an inventory with zero gate-evidence rows fails: it cannot witness the flag
+ok 11 - an inventory with zero gate-evidence rows fails: it cannot witness the flag
+  ---
+  duration_ms: 4.010258
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 297.834826

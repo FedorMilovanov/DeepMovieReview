@@ -1,0 +1,303 @@
+{
+  "kind": "finite review snapshot, not replacement acceptance ledger",
+  "canonical": "45284b9d2539fff0a3e2b5881707955b6de258e4",
+  "colleagueHeads": {
+    "MAX": {
+      "sha": "6d1e247ec5d1931cb7e16e9a118d4fbb9d1b5933",
+      "subject": "docs: record wave 5c (composed-tree local verification: lint/build/smoke matrix)"
+    },
+    "NEXUS": {
+      "sha": "e7756530b797d471712262d192a736dff3d5ef5b",
+      "subject": "Guarantee the axe audit finishes with evidence instead of dying at the cap"
+    },
+    "LOGOS": {
+      "sha": "a0eb2d89450dc7201206f8a1d3c0ccaa0ab699c6",
+      "subject": "test(spoiler): pin the reveal ladder so a raise cannot skip a level"
+    },
+    "PRISM": {
+      "sha": "fa1fcc3162d877815c107f49684d00b4fd872e28",
+      "subject": "Visually verify the SaveData surface of integration delta 6526f11d..45284b9d"
+    },
+    "AXIOM": {
+      "sha": "eb76b7f73f157cb48c3f082929e28e45592187ab",
+      "subject": "fix(claims): the signature must reach the auditor, or the auditor is decoration"
+    },
+    "PULSE": {
+      "sha": "516730390d8ff79c735dae6bcaf79fd487563bf2",
+      "subject": "pulse: README count exact"
+    },
+    "FORGE": {
+      "sha": "7a783d4f3d7e3b92323e74f6447091d4ac9d6ffd",
+      "subject": "docs: verify PR 160 Gitleaks evidence"
+    },
+    "SEXTANT": {
+      "sha": "cd53a3669d253aa35e3a8aab644db77c146b7b6e",
+      "subject": "Screen absence notice rendering and guard sensitivity"
+    }
+  },
+  "reviewedCommitScopes": {
+    "MAX-witness": {
+      "sha": "c17d9a9cb126800261bd94461b89c22ea29531ea",
+      "parent": "433a51c478b98c7802f499d578069bde8516829a",
+      "files": [
+        "scripts/preview-runtime-gate-audit.mjs",
+        "tests/preview-runtime-gate-audit.test.mjs"
+      ]
+    },
+    "NEXUS-watchdog": {
+      "sha": "e7756530b797d471712262d192a736dff3d5ef5b",
+      "parent": "0bb15ffef66c5d21b1b682b10f7fb53faedd4b6c",
+      "files": [
+        "scripts/accessibility-audit.mjs",
+        "tests/axe-audit-budget.test.mjs"
+      ]
+    },
+    "LOGOS-absence": {
+      "sha": "af160f527787016135a280a53dce068a77cdaa86",
+      "parent": "f7c6c17009f64895dc80a96bf1b769ce8936a17f",
+      "files": [
+        "docs/supermax/PROPOSALS/MAIN-VS-CANDIDATE-LANE.md",
+        "package.json",
+        "src/components/film-article/article-correction-table.tsx",
+        "tests/absence-claim-marking.test.mjs"
+      ]
+    },
+    "LOGOS-spoiler-test": {
+      "sha": "a0eb2d89450dc7201206f8a1d3c0ccaa0ab699c6",
+      "parent": "af160f527787016135a280a53dce068a77cdaa86",
+      "files": [
+        "docs/supermax/PROPOSALS/MAIN-VS-CANDIDATE-LANE.md",
+        "package.json",
+        "tests/spoiler-ladder.test.mjs"
+      ]
+    },
+    "PRISM-showcase": {
+      "sha": "74763f3baea76cca0cf707c46694f1bf7f4dfced",
+      "parent": "61007a7a1756fbd59b19e7a540f7e84681e057ef",
+      "files": [
+        "docs/61-AUDIT-EVIDENCE/arena-43849a52/editorial-showcase/FINDINGS.md",
+        "docs/61-AUDIT-EVIDENCE/arena-43849a52/editorial-showcase/lab-showcase-page.tsx",
+        "docs/61-AUDIT-EVIDENCE/arena-43849a52/editorial-showcase/metrics.json",
+        "docs/61-AUDIT-EVIDENCE/arena-43849a52/editorial-showcase/shots/cards-20-1440.png",
+        "docs/61-AUDIT-EVIDENCE/arena-43849a52/editorial-showcase/shots/cards-long-390-v2.png",
+        "docs/61-AUDIT-EVIDENCE/arena-43849a52/editorial-showcase/shots/cards-real-1440.png",
+        "docs/61-AUDIT-EVIDENCE/arena-43849a52/editorial-showcase/shots/cards-real-390.png",
+        "docs/61-AUDIT-EVIDENCE/arena-43849a52/editorial-showcase/shots/controls-real-1440-v2.png",
+        "docs/61-AUDIT-EVIDENCE/arena-43849a52/editorial-showcase/shots/controls-real-1440.png",
+        "docs/61-AUDIT-EVIDENCE/arena-43849a52/editorial-showcase/shots/home-1440.png",
+        "docs/61-AUDIT-EVIDENCE/arena-43849a52/editorial-showcase/shots/home-public-1440-spread.png",
+        "docs/61-AUDIT-EVIDENCE/arena-43849a52/editorial-showcase/shots/nojs-home-1440.png",
+        "docs/61-AUDIT-EVIDENCE/arena-43849a52/editorial-showcase/shots/rm-cards-5-390.png",
+        "scripts/run-regression-tests.mjs",
+        "src/app/page.tsx",
+        "src/components/home/editorial-showcase.tsx",
+        "src/data/editorial-showcase.ts",
+        "src/styles/home/editorial-showcase.css",
+        "src/styles/homepage.css",
+        "tests/editorial-showcase.test.ts"
+      ]
+    },
+    "AXIOM-signature-fix": {
+      "sha": "eb76b7f73f157cb48c3f082929e28e45592187ab",
+      "parent": "e9373f131d6012576b98c3d5275e9f564dfcd2c2",
+      "files": [
+        "src/lib/evidence-audit.ts",
+        "src/lib/evidence-review.ts",
+        "src/lib/film-package.ts",
+        "tests/evidence-reliability.test.ts"
+      ]
+    },
+    "PULSE-accepted": {
+      "sha": "45284b9d2539fff0a3e2b5881707955b6de258e4",
+      "parent": "4bbc9d2d9dcd625a7841f2a6d5e1fc3751a15dff",
+      "files": [
+        "scripts/browser-audit.mjs",
+        "src/components/experience/experience-diagnostics.tsx",
+        "src/components/experience/experience-quality-provider.tsx",
+        "src/components/home/observatory-hero.tsx",
+        "src/components/home/seamless-loop.tsx",
+        "src/components/site-header.tsx",
+        "src/lib/experience-quality.ts",
+        "tests/regression.test.ts"
+      ]
+    }
+  },
+  "hostedSnapshot": {
+    "checks": [
+      {
+        "conclusion": "FAILURE",
+        "context": null,
+        "name": "Gitleaks full-history scan",
+        "state": null,
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "",
+        "context": null,
+        "name": "app-shell",
+        "state": null,
+        "status": "IN_PROGRESS"
+      },
+      {
+        "conclusion": "SUCCESS",
+        "context": null,
+        "name": "Analyze (actions)",
+        "state": null,
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "SUCCESS",
+        "context": null,
+        "name": "Analyze (javascript-typescript)",
+        "state": null,
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "SUCCESS",
+        "context": null,
+        "name": "Analyze (python)",
+        "state": null,
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "",
+        "context": null,
+        "name": "Accessibility axe (three engines)",
+        "state": null,
+        "status": "QUEUED"
+      },
+      {
+        "conclusion": "",
+        "context": null,
+        "name": "Actual AT (macos-15)",
+        "state": null,
+        "status": "QUEUED"
+      },
+      {
+        "conclusion": "SUCCESS",
+        "context": null,
+        "name": "Actual AT (windows-2022)",
+        "state": null,
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "",
+        "context": null,
+        "name": "Swift CodeQL (native test harness)",
+        "state": null,
+        "status": "QUEUED"
+      },
+      {
+        "conclusion": "SUCCESS",
+        "context": null,
+        "name": "Full CodeQL (javascript)",
+        "state": null,
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "SUCCESS",
+        "context": null,
+        "name": "Full CodeQL (python)",
+        "state": null,
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "SUCCESS",
+        "context": null,
+        "name": "Full CodeQL (actions)",
+        "state": null,
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "",
+        "context": null,
+        "name": "Native iOS Safari",
+        "state": null,
+        "status": "IN_PROGRESS"
+      },
+      {
+        "conclusion": "",
+        "context": null,
+        "name": "Rendered contrast (chromium)",
+        "state": null,
+        "status": "QUEUED"
+      },
+      {
+        "conclusion": "",
+        "context": null,
+        "name": "Rendered contrast (firefox)",
+        "state": null,
+        "status": "QUEUED"
+      },
+      {
+        "conclusion": "",
+        "context": null,
+        "name": "Rendered contrast (webkit)",
+        "state": null,
+        "status": "QUEUED"
+      },
+      {
+        "conclusion": null,
+        "context": "Vercel",
+        "name": null,
+        "state": "FAILURE",
+        "status": null
+      },
+      {
+        "conclusion": "NEUTRAL",
+        "context": null,
+        "name": "Prior iOS forensic (historical only)",
+        "state": null,
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "SUCCESS",
+        "context": null,
+        "name": "CodeQL",
+        "state": null,
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "SUCCESS",
+        "context": null,
+        "name": "Accessibility evidence (chrome-nvda)",
+        "state": null,
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "SUCCESS",
+        "context": null,
+        "name": "Security evidence (actions-codeql)",
+        "state": null,
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "SUCCESS",
+        "context": null,
+        "name": "Security evidence (javascript-codeql)",
+        "state": null,
+        "status": "COMPLETED"
+      },
+      {
+        "conclusion": "SUCCESS",
+        "context": null,
+        "name": "Security evidence (python-codeql)",
+        "state": null,
+        "status": "COMPLETED"
+      }
+    ],
+    "headRefOid": "45284b9d2539fff0a3e2b5881707955b6de258e4",
+    "state": "OPEN"
+  },
+  "hostedCounts": {
+    "FAILURE": 2,
+    "IN_PROGRESS": 2,
+    "SUCCESS": 12,
+    "QUEUED": 6,
+    "NEUTRAL": 1
+  },
+  "sourceHashes": {
+    "nexus-audit": "80ceca3b095e78e4b9587cc2bababd9c67dc0b6928efd8873b261c80334c4c8f",
+    "nexus-test": "d2d85d4ceadef094b8fe375e077cdfafc1cb1b7762730d4047465d5b83da3257"
+  }
+}

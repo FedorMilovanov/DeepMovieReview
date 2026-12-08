@@ -1,0 +1,13 @@
+{
+  "donor": "e7756530b797d471712262d192a736dff3d5ef5b",
+  "scope": "exact extracted writer+watchdog, injected scheduler/fs/process; normal tail source assertion",
+  "directWriter": "RangeError: Maximum call stack size exceeded",
+  "watchdog": {
+    "exitCode": 1,
+    "writes": 0,
+    "failures": 1,
+    "routeMessageRetained": true
+  },
+  "normalTail": "writes summary directly but leaves refd watchdog scheduled",
+  "consequence": "timeout loses summary; normal completion can wait for watchdog and subsequently fail"
+}

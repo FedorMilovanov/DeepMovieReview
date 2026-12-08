@@ -1,0 +1,8 @@
+error: patch failed: src/lib/evidence-audit.ts:435
+error: src/lib/evidence-audit.ts: patch does not apply
+error: patch failed: src/lib/evidence-review.ts:19
+error: src/lib/evidence-review.ts: patch does not apply
+error: patch failed: src/lib/film-package.ts:87
+error: src/lib/film-package.ts: patch does not apply
+error: patch failed: tests/evidence-reliability.test.ts:1937
+error: tests/evidence-reliability.test.ts: patch does not apply
