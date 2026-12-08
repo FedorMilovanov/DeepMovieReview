@@ -1,0 +1,78 @@
+{
+  "mode": "patched",
+  "output": [
+    {
+      "status": "UNREVIEWED",
+      "frameCount": 0,
+      "returned": false,
+      "materialType": "undefined",
+      "outcomeType": "undefined",
+      "value": null,
+      "error": "Review basis: status must name a recorded ledger result."
+    },
+    {
+      "status": "constructor",
+      "frameCount": 0,
+      "returned": false,
+      "materialType": "undefined",
+      "outcomeType": "undefined",
+      "value": null,
+      "error": "Review basis: status must name a recorded ledger result."
+    },
+    {
+      "status": "toString",
+      "frameCount": 1,
+      "returned": false,
+      "materialType": "undefined",
+      "outcomeType": "undefined",
+      "value": null,
+      "error": "Review basis: status must name a recorded ledger result."
+    },
+    {
+      "status": "VISUAL_CONFIRMED",
+      "frameCount": 1,
+      "returned": true,
+      "materialType": "string",
+      "outcomeType": "string",
+      "value": {
+        "material": "frames",
+        "observations": 1,
+        "outcome": "seen",
+        "window": {
+          "from": 42,
+          "to": 42
+        },
+        "observationTimes": [
+          42
+        ],
+        "anchorRelation": "listed",
+        "unrecorded": [
+          "reviewer",
+          "date"
+        ]
+      },
+      "error": null
+    },
+    {
+      "status": "TRANSCRIPT_CONFIRMED",
+      "frameCount": 1,
+      "returned": true,
+      "materialType": "string",
+      "outcomeType": "string",
+      "value": {
+        "material": "subtitle-track",
+        "observations": 1,
+        "outcome": "subtitle",
+        "window": {
+          "from": 42,
+          "to": 42
+        },
+        "unrecorded": [
+          "reviewer",
+          "date"
+        ]
+      },
+      "error": null
+    }
+  ]
+}

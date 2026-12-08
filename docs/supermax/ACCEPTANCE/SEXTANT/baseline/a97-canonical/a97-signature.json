@@ -1,0 +1,95 @@
+{
+  "node": "v24.23.0",
+  "scope": "synthetic pure-function producer / confidence / auditor; not integration or actual ledger",
+  "rows": [
+    {
+      "name": "valid-same",
+      "basis": {
+        "reviewedBy": "Synthetic reviewer",
+        "reviewedAt": "2026-03-01",
+        "observedAt": "2026-03-01",
+        "unrecorded": []
+      },
+      "confidence": "HIGH",
+      "findings": []
+    },
+    {
+      "name": "valid-after",
+      "basis": {
+        "reviewedBy": "Synthetic reviewer",
+        "reviewedAt": "2026-03-02",
+        "observedAt": "2026-03-01",
+        "unrecorded": []
+      },
+      "confidence": "HIGH",
+      "findings": []
+    },
+    {
+      "name": "review-before",
+      "basis": {
+        "reviewedBy": "Synthetic reviewer",
+        "reviewedAt": "2026-03-01",
+        "observedAt": "2026-03-02",
+        "unrecorded": []
+      },
+      "confidence": "HIGH",
+      "findings": [
+        {
+          "recordId": "synthetic",
+          "code": "signature-malformed",
+          "detail": "reviewedAt 2026-03-01 precedes observedAt 2026-03-02"
+        }
+      ]
+    },
+    {
+      "name": "invalid-observation-date",
+      "basis": {
+        "reviewedBy": "Synthetic reviewer",
+        "reviewedAt": "2026-03-01",
+        "observedAt": "2026-02-30",
+        "unrecorded": []
+      },
+      "confidence": "HIGH",
+      "findings": []
+    },
+    {
+      "name": "invalid-observation-day-zero",
+      "basis": {
+        "reviewedBy": "Synthetic reviewer",
+        "reviewedAt": "2026-03-01",
+        "observedAt": "2026-03-00",
+        "unrecorded": []
+      },
+      "confidence": "HIGH",
+      "findings": []
+    },
+    {
+      "name": "invalid-review-date",
+      "basis": {
+        "reviewedBy": "Synthetic reviewer",
+        "reviewedAt": "2026-02-30",
+        "observedAt": "2026-02-28",
+        "unrecorded": []
+      },
+      "confidence": "HIGH",
+      "findings": [
+        {
+          "recordId": "synthetic",
+          "code": "signature-malformed",
+          "detail": "reviewedAt = \"2026-02-30\""
+        }
+      ]
+    },
+    {
+      "name": "absent-observation-date",
+      "basis": {
+        "reviewedBy": "Synthetic reviewer",
+        "reviewedAt": "2026-03-01",
+        "observedAt": null,
+        "unrecorded": []
+      },
+      "confidence": "HIGH",
+      "findings": []
+    }
+  ]
+}

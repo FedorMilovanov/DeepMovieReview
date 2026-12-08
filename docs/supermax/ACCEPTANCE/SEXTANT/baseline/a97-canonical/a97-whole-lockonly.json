@@ -1,0 +1,53 @@
+{
+  "mode": "lock-only",
+  "synthetic": {
+    "runtime": 7200,
+    "threeSections": true,
+    "published": true,
+    "realFilm": true,
+    "sourceResolver": "test stub"
+  },
+  "rows": [
+    {
+      "name": "audio-control",
+      "errors": []
+    },
+    {
+      "name": "locked-no-source",
+      "errors": []
+    },
+    {
+      "name": "locked-beyond-span",
+      "errors": []
+    },
+    {
+      "name": "locked-inside-span",
+      "errors": [
+        "article/sec-1/corrections-1/row-1: a beat inside the measured runtime (1200s < 7200s) cannot be absent for running-time reasons.",
+        "article/sec-2/corrections-2/row-2: a beat inside the measured runtime (1200s < 7200s) cannot be absent for running-time reasons.",
+        "article/sec-3/corrections-3/row-3: a beat inside the measured runtime (1200s < 7200s) cannot be absent for running-time reasons."
+      ]
+    },
+    {
+      "name": "locked-aggregate",
+      "errors": []
+    },
+    {
+      "name": "identified-beyond-span",
+      "errors": [
+        "article: an article requires a LOCKED edition; found \"MASTER_IDENTIFIED\".",
+        "article/sec-1/corrections-1/row-1: running-time absence needs a locked edition with a measured runtime; this package has none.",
+        "article/sec-2/corrections-2/row-2: running-time absence needs a locked edition with a measured runtime; this package has none.",
+        "article/sec-3/corrections-3/row-3: running-time absence needs a locked edition with a measured runtime; this package has none."
+      ]
+    },
+    {
+      "name": "unknown-basis",
+      "errors": [
+        "article/sec-1/corrections-1/row-1: absenceBasis \"unicorn\" is not a known basis (master-audit, frame-sweep, audio-audit, running-time).",
+        "article/sec-2/corrections-2/row-2: absenceBasis \"unicorn\" is not a known basis (master-audit, frame-sweep, audio-audit, running-time).",
+        "article/sec-3/corrections-3/row-3: absenceBasis \"unicorn\" is not a known basis (master-audit, frame-sweep, audio-audit, running-time)."
+      ]
+    }
+  ]
+}
