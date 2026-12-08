@@ -102,7 +102,7 @@ BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs   # ожидани
 
 - `pulse-save-data-bc61ff3.patch` = 0001+0002+0003 combined, exported with `git diff --cached` after `git apply --index`
   on exact `bc61ff3de81dbe65c07be864d83651c77eccbb9c`. SHA-256 in `.sha256` next to it. 8 paths, +220/−20.
-- Paths: `src/components/ambient-video.tsx`-side owner (0001), browser-audit Save-Data gate (0002), site-header detach on revocation (0003);
+- Paths: `scripts/browser-audit.mjs`, `src/components/experience/{experience-diagnostics,experience-quality-provider}.tsx`, `src/components/home/{observatory-hero,seamless-loop}.tsx`, `src/components/site-header.tsx`, `src/lib/experience-quality.ts`, `tests/regression.test.ts`;
   no package.json/lock, no test-list hunk, no security/report workflows, no Reader/PDF.
 - Verified on exact `bc61ff3d` + patch: `tsc` 0, `eslint --max-warnings=0` 0, regression **271/271**, `npm test` **194/195**
   (the one FAIL is `bundle-tools` ffmpeg ENOENT — sandbox has no ffmpeg; same on bare head). Fonts `0001` still `--check` clean after it.
