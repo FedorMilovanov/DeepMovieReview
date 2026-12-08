@@ -38,6 +38,21 @@ const IDLE_TIMEOUT_MS = 8000;
 // pathological case so the job can still publish what it learned.
 const CONTEXT_BUDGET_MS = 150000;
 
+// The job that runs this has a 20-minute cap, and on CI 48088536282 and
+// 48098158248 it hit that cap — which killed the `if: always()` publish and
+// upload steps too, so the failure retained NOTHING. Bounding the navigation
+// (commit 0bb15ff) did not stop it: page.evaluate ignores setDefaultTimeout
+// entirely, so the per-route assertion and scan awaits are unbounded, and any
+// one of them can stall.
+//
+// Rather than guess which await hangs, this watchdog guarantees the audit
+// FINISHES with evidence: it writes whatever it has, names the route it was on,
+// and exits non-zero. Exiting is not passing — the job stays red — but the next
+// run will say which engine, width and route was in flight.
+const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? 15 * 60 * 1000);
+const auditStarted = Date.now();
+let currentEngine = null, currentTarget = null;
+
 const report = { requestedBrowsers: selected, revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), axe: axe.version,
   playwright: require("playwright-core/package.json").version, results: [], failures: [] };
 mkdirSync(out, { recursive: true });
@@ -47,7 +62,30 @@ function failure(message) {
   console.error(process.env.GITHUB_ACTIONS === "true" ? workflowError(message) : message);
 }
 
+function writeEvidence() {
+  clearTimeout(watchdog);
+writeEvidence();
+}
+const watchdog = setTimeout(() => {
+  const elapsedMs = Date.now() - auditStarted;
+  const where = `${currentEngine ?? "startup"} / ${currentTarget ?? "between routes"}`;
+  const message = `axe audit exceeded its ${AUDIT_BUDGET_MS} ms budget after ${elapsedMs} ms, in flight: ${where}. ` +
+    `Exiting non-zero with the results collected so far so the job can publish them instead of losing them to the cap.`;
+  report.failures.push(message);
+  try { writeEvidence(); } catch { /* the exit code below is what matters */ }
+  console.error(process.env.GITHUB_ACTIONS === "true" ? workflowError(message) : message);
+  // A hung browser is a failed audit, never a pass: exit non-zero explicitly
+  // rather than letting the event loop drain.
+  process.exit(1);
+}, AUDIT_BUDGET_MS);
+// The timer MUST stay ref'd. Measured while writing this: with `.unref()` a
+// process whose only remaining work is a hung await exits on "unsettled
+// top-level await" (exit 13) and records no failure at all — strictly worse than
+// the cap it was meant to survive, because it fails without evidence. It is
+// cleared on the clean path below, so it never delays a successful run.
+
 for (const name of selected) {
+  currentEngine = name;
   let browser;
   try {
     assert.ok(engines[name], `Unknown browser: ${name}`);
@@ -62,6 +100,7 @@ for (const name of selected) {
     for (const width of [1440, 390]) {
       for (const [index, route] of routes.entries()) {
         const id = `${name}-${width}-${index}`;
+        currentTarget = `${width}px ${route}`;
         const context = await browser.newContext({ viewport: { width, height: 900 }, locale: "ru-RU" });
         // Explicit bounds rather than Playwright's invisible 30 s default: the
         // same numbers everywhere, and a stall names itself.

@@ -49,3 +49,25 @@ test("Playwright's own default is what the old code inherited", () => {
   assert.ok(match, "the default must be findable in the installed package");
   assert.equal(Number(match[1]), 30000);
 });
+
+test("a hung audit still writes evidence and exits non-zero", () => {
+  // CI 48088536282 and 48098158248 both hit the job's 20-minute cap, which killed
+  // the `if: always()` publish and upload steps — the audit retained nothing.
+  // Bounding navigation (0bb15ff) did not stop it, because page.evaluate ignores
+  // setDefaultTimeout. The watchdog is the guarantee that a hang produces a
+  // named route and a summary.json instead of silence.
+  const source = readFileSync(AUDIT, "utf8");
+  assert.match(source, /const AUDIT_BUDGET_MS = Number\(process\.env\.A11Y_BUDGET_MS/, "the budget must be overridable for this test");
+  assert.match(source, /process\.exit\(1\)/, "hitting the budget is a failure, never a pass");
+  assert.match(source, /writeEvidence\(\)/, "the budget path must write what it collected");
+  // The unref'd-timer failure mode is specific and was measured twice in this
+  // repo (native-safari settle, now here): an unref'd watchdog lets the process
+  // die on unsettled top-level await with no evidence at all.
+  assert.doesNotMatch(source, /watchdog\.unref/, "an unref'd watchdog cannot outlive a hung await");
+  assert.match(source, /currentTarget = `\$\{width\}px \$\{route\}`/, "the watchdog must be able to name the route in flight");
+});
+
+test("the watchdog is cleared on the clean path so it cannot delay a success", () => {
+  const source = readFileSync(AUDIT, "utf8");
+  assert.match(source, /clearTimeout\(watchdog\)/, "a finished audit must not wait for its watchdog");
+});
