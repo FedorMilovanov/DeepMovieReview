@@ -399,6 +399,15 @@ commits between those runs touched `docs/` and one test file, with zero changes 
 `src/` or `scripts/`, so this is a real-AT flake in a step this work did not
 modify, and it failed closed. It is left as recorded, not explained away.
 
+The 75-minute cap has now been checked against real runs rather than only
+against the script's declared bounds. The declared worst case is
+`480 s` cold boot + `660 s` XCUITest + `5 s` SIGKILL grace = `1145 s` per attempt,
+`2290 s` for the designed retry path, `53.2 min` with the 900 s setup overhead —
+`21.8 min` of headroom. The two runs that actually executed took **17.2 min** and
+**27.1 min** end to end, both inside that. Neither reached the XCUITest deadline,
+so the retry path itself is still unexercised by a real run; the cap rests on the
+arithmetic, not on having seen it spent.
+
 Not run here, and therefore not claimed: `assistive-audit` (needs native
 assistive technology), `ios-safari-audit` (needs macOS), CodeQL, and the Firefox
 and WebKit legs of the contrast matrix (Chromium only was available on this host).
