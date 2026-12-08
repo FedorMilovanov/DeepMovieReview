@@ -1,0 +1,42 @@
+[
+  {
+    "path": ".github",
+    "start_line": 20,
+    "end_line": 20,
+    "annotation_level": "failure",
+    "title": "",
+    "message": "Process completed with exit code 1."
+  },
+  {
+    "path": ".github",
+    "start_line": 19,
+    "end_line": 19,
+    "annotation_level": "failure",
+    "title": "Gitleaks",
+    "message": "The full-history scan failed; the bounded finding metadata above names each finding."
+  },
+  {
+    "path": ".github",
+    "start_line": 18,
+    "end_line": 18,
+    "annotation_level": "warning",
+    "title": "Gitleaks finding",
+    "message": "rule=generic-api-key file=docs/61-AUDIT-EVIDENCE/independent-2026-12-06/salvage-157/architecture/REVIEW.md line=35 commit=04320a223ef2"
+  },
+  {
+    "path": ".github",
+    "start_line": 17,
+    "end_line": 17,
+    "annotation_level": "notice",
+    "title": "Gitleaks diagnostics",
+    "message": "1 finding(s); secret values omitted."
+  },
+  {
+    "path": ".github",
+    "start_line": 33,
+    "end_line": 33,
+    "annotation_level": "failure",
+    "title": "",
+    "message": "Process completed with exit code 2."
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "variant": "candidate",
+  "homepageStatus": 200,
+  "homeContainsDraftTitle": false,
+  "homeContainsDraftSlug": false,
+  "homepageReferencedJs": 12,
+  "allStaticJs": 34,
+  "remote": [
+    {
+      "href": "/_next/static/chunks/364qa3d4mq47k.js",
+      "status": 200,
+      "bytes": 884737,
+      "sha256": "8604d232529d62bfdf6feb7ff23c3272882d9ba1a00c41ed891d6264817c5729",
+      "hits": [
+        "draftSlug",
+        "draftTitle",
+        "draftPremise",
+        "fixture"
+      ]
+    }
+  ],
+  "local": [
+    {
+      "relative": "chunks/364qa3d4mq47k.js",
+      "bytes": 884737,
+      "sha256": "8604d232529d62bfdf6feb7ff23c3272882d9ba1a00c41ed891d6264817c5729",
+      "hits": [
+        "draftSlug",
+        "draftTitle",
+        "draftPremise",
+        "fixture"
+      ]
+    }
+  ]
+}

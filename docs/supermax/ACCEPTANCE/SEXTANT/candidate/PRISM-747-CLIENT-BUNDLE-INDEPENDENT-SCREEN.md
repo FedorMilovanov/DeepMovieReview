@@ -1,0 +1,21 @@
+# PRISM `74763f3` showcase — independent public-bundle screen
+
+**Block this candidate from integration pending correction. HOLD remains.** This is an isolated exploratory overlay, **not** a claim that #160 or a live deployment contains the showcase. The owner authorized PRISM's exploration, not a merge; MAX is the sole integrator.
+
+## Scope and result
+
+Seven product/test paths from PRISM commit `74763f3baea76cca0cf707c46694f1bf7f4dfced` relative to parent `61007a7a1756fbd59b19e7a540f7e84681e057ef` were extracted as a scoped patch, SHA-256 `26379e8e4015d72b8c982fbdc856727765ae84387e765670539b49aa47267527`. It clean-applied to exact #160 `45284b9d2539fff0a3e2b5881707955b6de258e4` scratch. Its `npm test` **195/195 + 280/280**, lint and typecheck pass. Build flags `DMR_PREVIEW_CONTENT_ENABLED=false`, `DMR_SITE_INDEXING_ENABLED=true`, `DMR_SITE_URL=https://deepwaters.example.test` both at fresh production build and runtime. Node 24.23/npm 11.21/Next 16.4.5.
+
+The public `/` HTML and Flight did **not** contain sampled draft title/slug. Nevertheless, it references `/_next/static/chunks/364qa3d4mq47k.js`, fetched over HTTP **200**; the actual 884,737-byte JS contains the draft slug, title, a distinctive draft premise, and `Second renderer fixture` content. Chromium 153 JS-on fetched this chunk while rendering the published showcase without page errors; JS-off displayed the published film without visible draft. Static assets remain publicly fetchable regardless of JS preference. Filtering serialized props/HTML alone did not guard the client bundle.
+
+An exact `45284b9` clean control, separately built with the same public flags, had **no sampled markers in any of 33 static JS files**. Candidate had the four sampled markers in **one of 34 static JS files**, which the homepage referenced; bytes/hash and a summary of marker identities, not the leaked payload, are in `baseline/prism-747-bundle/`. [Independent probe](../harness/probes/prism-747-client-bundle-independent.mjs) scans all built `.next/static/**/*.js` and fetches every homepage-referenced chunk. This is a local build/control, not a hosted-production observation or an exhaustive privacy scan; no source-map or all possible marker guarantee.
+
+## Isolated causality control
+
+The client component imports the runtime `planShowcaseSelection` value from `src/data/editorial-showcase.ts`; that same module statically imports the full film registry, including draft and fixtures. A **diagnostic-only scratch mutation** copied that exact pure selection function into a separate import-free module, changed the client's value import to that module, and retained the old module only as an erased `import type` for `ShowcaseEntry`. It did not alter the registry or projection. A separate fresh public build passed and no sampled markers appeared in any of its 33 static JS files. Its published showcase rendered with JS on and off, with no observed page error. This narrows the mechanism but is not a production-ready fix, full interaction/accessibility acceptance, or proof every untested data source is protected. The diagnostic mutation was removed afterward.
+
+Promptly reported [#7526457992](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7526457992) and control [#7526514718](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7526514718). Donor/integrator should decide and test the fix, including actual accessible JS, Flight, static payloads and representative draft/fixture sentinels; do not weaken existing preview gates. Probe success on the `candidate` variant **asserts the known leak** and is not product acceptance.
+
+## Hosted readback, separate concern
+
+On exact `45284b9`, hosted `Gitleaks full-history scan` check `147664830003` completed failure; bounded annotation reports one `generic-api-key` finding at historical `docs/61-AUDIT-EVIDENCE/independent-2026-12-06/salvage-157/architecture/REVIEW.md:35`, commit `04320a223ef2`. Annotation says secret values omitted; the matched field was not independently inspected here, so no secret or false-positive determination. Other checks were queued or in progress at readback. No gate, foreign ref, merge or deployment changed.

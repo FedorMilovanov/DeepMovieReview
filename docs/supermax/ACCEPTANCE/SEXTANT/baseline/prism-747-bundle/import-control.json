@@ -1,0 +1,10 @@
+{
+  "variant": "control",
+  "homepageStatus": 200,
+  "homeContainsDraftTitle": false,
+  "homeContainsDraftSlug": false,
+  "homepageReferencedJs": 11,
+  "allStaticJs": 33,
+  "remote": [],
+  "local": []
+}
