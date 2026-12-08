@@ -1,0 +1,243 @@
+{
+  "node": "v24.23.0",
+  "npm": "11.21.3",
+  "conflictedTree": "8f923b78d7d26aff0c58c02801871f6e9ceded75",
+  "conflictPaths": [
+    ".github/workflows/secret-scan.yml",
+    ".gitleaks.toml",
+    "tests/lint-toolchain.test.mjs",
+    "tests/workflow-security-contract.test.mjs"
+  ],
+  "results": {
+    "main": {
+      "ref": "6edf0d4a2052202238e9779010a1452893c24b39",
+      "files": {
+        "package.json": "d9ea09d667ffbede935fae98b78dcfdec99bdc4402aadc892b805a3f96f82650",
+        "package-lock.json": "afd58ced4d66d0b5a868b37ef173d6eda763df8f0928b11fa3267d40ba897092",
+        ".npmrc": "85ac7f4813845d58948886bb4153fa7b8b797bc3e66d8d96d75506d581077e8c"
+      },
+      "testCommand": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs && node scripts/run-regression-tests.mjs",
+      "allowScripts": {
+        "ffmpeg-static": false
+      },
+      "direct": {
+        "motion": {
+          "manifest": "14.9.0",
+          "lockRoot": "14.9.0"
+        },
+        "next": {
+          "manifest": "16.4.5",
+          "lockRoot": "16.4.5"
+        },
+        "@next/eslint-plugin-next": {
+          "manifest": "16.4.3",
+          "lockRoot": "16.4.3"
+        },
+        "typescript-eslint": {
+          "manifest": "8.72.2",
+          "lockRoot": "8.72.2"
+        },
+        "esbuild": {
+          "manifest": null,
+          "lockRoot": null
+        }
+      },
+      "dryRun": {
+        "exit": 0,
+        "stdoutTail": ".72.2\nadd @typescript-eslint/project-service 8.72.2\nadd @typescript-eslint/parser 8.72.2\nadd @typescript-eslint/eslint-plugin 8.72.2\nadd ignore 7.0.17\nadd @types/webxr 0.5.24\nadd @types/three 0.187.0\nadd @types/stats.js 0.17.4\nadd @types/react-reconciler 0.28.9\nadd @types/react-dom 19.3.0\nadd @types/react 19.3.0\nadd @types/offscreencanvas 2019.7.3\nadd @types/node 24.19.2\nadd @types/json-schema 7.0.15\nadd @types/estree 1.0.9\nadd @types/esrecurse 4.3.1\nadd @types/draco3d 1.4.10\nadd @tweenjs/tween.js 23.1.3\nadd @tailwindcss/postcss 4.3.3\nadd @tailwindcss/oxide-linux-x64-musl 4.3.3\nadd @tailwindcss/oxide-linux-x64-gnu 4.3.3\nadd @tailwindcss/oxide 4.3.3\nadd @tailwindcss/node 4.3.3\nadd @swc/helpers 0.5.23\nadd @react-three/fiber 9.8.2\nadd @react-three/drei 10.7.9\nadd @oxlint/binding-linux-x64-musl 1.90.0\nadd @oxlint/binding-linux-x64-gnu 1.90.0\nadd @nodelib/fs.walk 1.2.8\nadd @nodelib/fs.stat 2.0.5\nadd @nodelib/fs.scandir 2.1.5\nadd @next/swc-linux-x64-musl 16.4.5\nadd @next/swc-linux-x64-gnu 16.4.5\nadd @next/eslint-plugin-next 16.4.3\nadd eslint-visitor-keys 3.4.3\nadd @eslint-community/eslint-utils 4.9.1\nadd @next/env 16.4.5\nadd @monogrid/gainmap-js 3.4.0\nadd @mediapipe/tasks-vision 0.10.17\nadd @keyv/serialize 1.1.1\nadd @keyv/bigmap 1.3.1\nadd @jridgewell/trace-mapping 0.3.31\nadd @jridgewell/sourcemap-codec 1.6.0\nadd @jridgewell/resolve-uri 3.1.2\nadd @jridgewell/remapping 2.3.5\nadd @jridgewell/gen-mapping 0.3.13\nadd @isaacs/nonrecursive-glob-match 1.1.0\nadd @img/sharp-linuxmusl-x64 0.35.5\nadd @img/sharp-linux-x64 0.35.5\nadd @img/sharp-libvips-linuxmusl-x64 1.3.4\nadd @img/sharp-libvips-linux-x64 1.3.4\nadd @img/colour 1.1.0\nadd @humanwhocodes/retry 0.4.3\nadd @humanwhocodes/module-importer 1.0.1\nadd @humanfs/types 0.15.0\nadd @humanfs/node 0.16.8\nadd @humanfs/core 0.19.2\nadd @guidepup/setup 0.29.3\nadd semver 7.8.5\nadd @guidepup/record 0.3.0\nadd @guidepup/guidepup 0.39.0\nadd @fontsource-variable/oswald 5.3.0\nadd @fontsource-variable/jetbrains-mono 5.3.0\nadd @fontsource-variable/inter 5.3.0\nadd @eslint/plugin-kit 0.7.3\nadd @eslint/object-schema 3.0.5\nadd @eslint/core 1.2.1\nadd @eslint/config-helpers 0.7.0\nadd @eslint/config-array 0.23.5\nadd @eslint-community/regexpp 4.12.2\nadd @eslint-community/eslint-utils 4.10.1\nadd eslint-visitor-keys 3.4.3\nadd @dimforge/rapier3d-compat 0.12.0\nadd @derhuerst/http-basic 8.2.4\nadd @cacheable/utils 2.5.0\nadd @cacheable/memory 2.2.0\nadd @babel/types 7.29.8\nadd @babel/traverse 7.29.8\nadd @babel/template 7.29.7\nadd @babel/runtime 7.29.7\nadd @babel/parser 7.29.8\nadd @babel/helpers 7.29.7\nadd @babel/helper-validator-option 7.29.7\nadd @babel/helper-validator-identifier 7.29.7\nadd @babel/helper-string-parser 7.29.7\nadd @babel/helper-module-transforms 7.29.7\nadd @babel/helper-module-imports 7.29.7\nadd @babel/helper-globals 7.29.7\nadd @babel/helper-compilation-targets 7.29.7\nadd @babel/generator 7.29.8\nadd @babel/core 7.29.7\nadd @babel/compat-data 7.29.7\nadd @babel/code-frame 7.29.7\nadd @alloc/quick-lru 5.3.0\n\nadded 329 packages in 458ms\n",
+        "stderrHead": "",
+        "stderrTail": ""
+      }
+    },
+    "candidate": {
+      "ref": "34daf42a174e0e5bccaf9e90be41262a026207b6",
+      "files": {
+        "package.json": "4dbc1010fe1a6cfeb2cc3441a1a43c84a7fad9936dfe15b53992eab6edc4f161",
+        "package-lock.json": "8e256743d63a6045db8e1dd6dfd51bec905e01956d9410e0266075ff114e6ffc",
+        ".npmrc": "85ac7f4813845d58948886bb4153fa7b8b797bc3e66d8d96d75506d581077e8c"
+      },
+      "testCommand": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs && node scripts/run-regression-tests.mjs",
+      "allowScripts": {
+        "ffmpeg-static": false,
+        "esbuild": false
+      },
+      "direct": {
+        "motion": {
+          "manifest": "14.9.0",
+          "lockRoot": "14.9.0"
+        },
+        "next": {
+          "manifest": "16.4.5",
+          "lockRoot": "16.4.5"
+        },
+        "@next/eslint-plugin-next": {
+          "manifest": "16.4.3",
+          "lockRoot": "16.4.3"
+        },
+        "typescript-eslint": {
+          "manifest": "8.72.1",
+          "lockRoot": "8.72.1"
+        },
+        "esbuild": {
+          "manifest": "0.25.10",
+          "lockRoot": "0.25.10"
+        }
+      },
+      "dryRun": {
+        "exit": 0,
+        "stdoutTail": "ver 7.8.5\nadd @typescript-eslint/types 8.72.1\nadd @typescript-eslint/type-utils 8.72.1\nadd @typescript-eslint/tsconfig-utils 8.72.1\nadd @typescript-eslint/scope-manager 8.72.1\nadd @typescript-eslint/project-service 8.72.1\nadd @typescript-eslint/parser 8.72.1\nadd @typescript-eslint/eslint-plugin 8.72.1\nadd ignore 7.0.14\nadd @types/webxr 0.5.24\nadd @types/three 0.187.0\nadd @types/stats.js 0.17.4\nadd @types/react-reconciler 0.28.9\nadd @types/react-dom 19.3.0\nadd @types/react 19.3.0\nadd @types/offscreencanvas 2019.7.3\nadd @types/node 24.19.2\nadd @types/json-schema 7.0.15\nadd @types/estree 1.0.9\nadd @types/esrecurse 4.3.1\nadd @types/draco3d 1.4.10\nadd @tweenjs/tween.js 23.1.3\nadd @tailwindcss/postcss 4.3.3\nadd @tailwindcss/oxide-linux-x64-gnu 4.3.3\nadd @tailwindcss/oxide 4.3.3\nadd @tailwindcss/node 4.3.3\nadd @swc/helpers 0.5.23\nadd @react-three/fiber 9.8.2\nadd @react-three/drei 10.7.9\nadd @oxlint/binding-linux-x64-gnu 1.90.0\nadd @nodelib/fs.walk 1.2.8\nadd @nodelib/fs.stat 2.0.5\nadd @nodelib/fs.scandir 2.1.5\nadd @next/swc-linux-x64-gnu 16.4.5\nadd @next/eslint-plugin-next 16.4.3\nadd eslint-visitor-keys 3.4.3\nadd @eslint-community/eslint-utils 4.9.1\nadd @next/env 16.4.5\nadd @monogrid/gainmap-js 3.4.0\nadd @mediapipe/tasks-vision 0.10.17\nadd @keyv/serialize 1.1.1\nadd @keyv/bigmap 1.3.1\nadd @jridgewell/trace-mapping 0.3.31\nadd @jridgewell/sourcemap-codec 1.6.0\nadd @jridgewell/resolve-uri 3.1.2\nadd @jridgewell/remapping 2.3.5\nadd @jridgewell/gen-mapping 0.3.13\nadd @isaacs/nonrecursive-glob-match 1.1.0\nadd @img/sharp-linux-x64 0.35.5\nadd @img/sharp-libvips-linux-x64 1.3.4\nadd @img/colour 1.1.0\nadd @humanwhocodes/retry 0.4.3\nadd @humanwhocodes/module-importer 1.0.1\nadd @humanfs/types 0.15.0\nadd @humanfs/node 0.16.8\nadd @humanfs/core 0.19.2\nadd @guidepup/setup 0.29.3\nadd semver 7.8.5\nadd @guidepup/record 0.3.0\nadd @guidepup/guidepup 0.39.0\nadd @fontsource-variable/oswald 5.3.0\nadd @fontsource-variable/jetbrains-mono 5.3.0\nadd @fontsource-variable/inter 5.3.0\nadd @eslint/plugin-kit 0.7.3\nadd @eslint/object-schema 3.0.5\nadd @eslint/core 1.2.1\nadd @eslint/config-helpers 0.7.0\nadd @eslint/config-array 0.23.5\nadd @eslint-community/regexpp 4.12.2\nadd @eslint-community/eslint-utils 4.10.1\nadd eslint-visitor-keys 3.4.3\nadd @esbuild/linux-x64 0.25.10\nadd @dimforge/rapier3d-compat 0.12.0\nadd @derhuerst/http-basic 8.2.4\nadd @cacheable/utils 2.5.0\nadd @cacheable/memory 2.2.0\nadd @babel/types 7.29.8\nadd @babel/traverse 7.29.8\nadd @babel/template 7.29.7\nadd @babel/runtime 7.29.7\nadd @babel/parser 7.29.8\nadd @babel/helpers 7.29.7\nadd @babel/helper-validator-option 7.29.7\nadd @babel/helper-validator-identifier 7.29.7\nadd @babel/helper-string-parser 7.29.7\nadd @babel/helper-module-transforms 7.29.7\nadd @babel/helper-module-imports 7.29.7\nadd @babel/helper-globals 7.29.7\nadd @babel/helper-compilation-targets 7.29.7\nadd @babel/generator 7.29.8\nadd @babel/core 7.29.7\nadd @babel/compat-data 7.29.7\nadd @babel/code-frame 7.29.7\nadd @alloc/quick-lru 5.3.0\n\nadded 325 packages in 467ms\n",
+        "stderrHead": "",
+        "stderrTail": ""
+      },
+      "actualIgnoreScripts": {
+        "exit": 0,
+        "stdoutTail": "\nadded 325 packages in 12s\n",
+        "stderrHead": "",
+        "stderrTail": ""
+      }
+    },
+    "axiom": {
+      "ref": "85959ef62961147756540c9d1a037d14485e2c35",
+      "files": {
+        "package.json": "65e9d22e11ca99ba0ee23fb4121829f7552aab3a3c457a37238357962df8285f",
+        "package-lock.json": "876fb26cc9e9a9eaa5d518cebf1fca9916459413836598f173a29f8b4219df77",
+        ".npmrc": "85ac7f4813845d58948886bb4153fa7b8b797bc3e66d8d96d75506d581077e8c"
+      },
+      "testCommand": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs && node scripts/run-regression-tests.mjs",
+      "allowScripts": {
+        "ffmpeg-static": false
+      },
+      "direct": {
+        "motion": {
+          "manifest": "14.9.0",
+          "lockRoot": "14.9.1"
+        },
+        "next": {
+          "manifest": "16.4.5",
+          "lockRoot": "16.4.5"
+        },
+        "@next/eslint-plugin-next": {
+          "manifest": "16.4.3",
+          "lockRoot": "16.4.5"
+        },
+        "typescript-eslint": {
+          "manifest": "8.72.2",
+          "lockRoot": "8.72.1"
+        },
+        "esbuild": {
+          "manifest": null,
+          "lockRoot": "0.25.10"
+        }
+      },
+      "dryRun": {
+        "exit": 1,
+        "stdoutTail": "",
+        "stderrHead": "npm error code EUSAGE\nnpm error\nnpm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.\nnpm error\nnpm error Invalid: lock file's @next/eslint-plugin-next@16.4.5 does not satisfy @next/eslint-plugin-next@16.4.3\nnpm error Invalid: lock file's motion@14.9.1 does not satisfy motion@14.9.0\nnpm error Invalid: lock file's typescript-eslint@8.72.1 does not satisfy typescript-eslint@8.72.2\nnpm error Invalid: lock file's framer-motion@14.9.1 does not satisfy framer-motion@14.9.0\nnpm error Invalid: lock file's motion-dom@14.9.1 does not satisfy motion-dom@14.9.0\nnpm error Invalid: lock file's @typescript-eslint/eslint-plugin@8.72.1 does not satisfy @typescript-eslint/eslint-plugin@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/parser@8.72.1 does not satisfy @typescript-eslint/parser@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/typescript-estree@8.72.1 does not satisfy @typescript-eslint/typescript-estree@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/utils@8.72.1 does not satisfy @typescript-eslint/utils@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/scope-manager@8.72.1 does not satisfy @typescript-eslint/scope-manager@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/type-utils@8.72.1 does not satisfy @typescript-eslint/type-utils@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/visitor-keys@8.72.1 does not satisfy @typescript-eslint/visitor-keys@8.72.2\nnpm error Invalid: lock file's ignore@7.0.14 does not satisfy ignore@7.0.17\nnpm error Invalid: lock file's @typescript-eslint/types@8.72.1 does not satisfy @typescript-eslint/types@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/project-service@8.72.1 does not satisfy @typescript-eslint/project-service@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/tsconfig-utils@8.72.1 does not satisfy @typescript-eslint/tsconfig-utils@8.72.2\nnpm error Invalid: lock file's semver@7.8.5 does not satisfy semver@7.8.6\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts]\nnpm error [--allow-directory <all|none|root>] [--allow-file <all|none|root>]\nnpm error [--allow-git <all|none|root>] [--allow-remote <all|none|root>]\nnpm error [--allow-scripts <package-list> [--allow-scripts <package-list> ...]]\nnpm error [--strict-allow-scripts] [--dangerously-allow-all-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error   --install-strategy\nnpm error     Sets the strategy for installing packages in node_modules.\nnpm error\nnpm error   --legacy-bundling\nnpm error     Instead of hoisting package installs in `node_modules`, install packages\nnpm error\nnpm error   --global-style\nnpm error     Only install direct dependencies in the top level `node_modules`,\nnpm error\nnpm error   --omit\nnpm error     Dependency types to omit from the installation tree on disk.\nnpm error\nnpm error   --include\nnpm error     Option that allows for defining which types of dependencies to install.\nnpm error\nnpm error   --strict-peer-deps\nnpm error     If set to `true`, and `--legacy-peer-deps` is not set, then _any_\nnpm error\nnpm error   --foreground-scripts\nnpm error     Run all build scripts (ie, `preinstall`, `install`, and\nnpm error\nnpm error   --ignore-scripts\nnpm error     If true, npm does not run scripts specified in package.json files.\nnpm error\nnpm error   --allow-directory\nnpm error     Limits the ability for npm to install dependencies from directories.\nnpm error\nnpm error   --allow-file\nnpm error     Limits the ability for npm to install dependencies from tarball files.\nnpm error\nnpm error   --allow-git\nnpm error     Limits the ability for npm to fetch dependencies from git references.\nnpm error\nnpm error   --allow-remote\nnpm error     Limits the ability for npm to fetch dependencies from urls.\nnpm error\nnpm error   --allow-scripts\nnpm error     Comma-separated list of packages whose install-time lifecycle scripts\nnpm error\nnpm error   --strict-allow-scripts\nnpm error     If `true`, turn the install-script policy from a warning into a hard\nnpm error\nnpm error   --dangerously-allow-all-scripts\nnpm error     If `true`, bypass the `allowScripts` policy entirely and run every\nnpm error\nnpm error   --audit\nnpm error     When \"true\" submit audit reports alongside the current npm command to the\nnpm error\nnpm error   --bin-links\nnpm error     Tells npm to create symlinks (or `.cmd` shims on Windows) for package\nnpm error\nnpm error   --fund\nnpm error     When \"true\" displays the message at the end of each `npm install`\nnpm error\nnpm error   --dry-run\nnpm error     Indicates that you don't want npm to make any changes and that it should\nnpm error\nnpm error   -w|--workspace\nnpm error     Enable running a command in the context of the configured workspaces of the\nnpm error\nnpm error   --workspaces\nnpm error     Set to true to run the command in the context of **all** configured\nnpm error\nnpm error   --include-workspace-root\nnpm error     Include the workspace root when workspaces are enabled for a command.\nnpm error\nnpm error   --install-links\nnpm error     When set file: protocol dependencies will be packed and installed as\nnpm error\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: /home/user/.npm/_logs/2026-12-08T06_32_55_701Z-debug-0.log\n",
+        "stderrTail": "npm error code EUSAGE\nnpm error\nnpm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.\nnpm error\nnpm error Invalid: lock file's @next/eslint-plugin-next@16.4.5 does not satisfy @next/eslint-plugin-next@16.4.3\nnpm error Invalid: lock file's motion@14.9.1 does not satisfy motion@14.9.0\nnpm error Invalid: lock file's typescript-eslint@8.72.1 does not satisfy typescript-eslint@8.72.2\nnpm error Invalid: lock file's framer-motion@14.9.1 does not satisfy framer-motion@14.9.0\nnpm error Invalid: lock file's motion-dom@14.9.1 does not satisfy motion-dom@14.9.0\nnpm error Invalid: lock file's @typescript-eslint/eslint-plugin@8.72.1 does not satisfy @typescript-eslint/eslint-plugin@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/parser@8.72.1 does not satisfy @typescript-eslint/parser@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/typescript-estree@8.72.1 does not satisfy @typescript-eslint/typescript-estree@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/utils@8.72.1 does not satisfy @typescript-eslint/utils@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/scope-manager@8.72.1 does not satisfy @typescript-eslint/scope-manager@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/type-utils@8.72.1 does not satisfy @typescript-eslint/type-utils@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/visitor-keys@8.72.1 does not satisfy @typescript-eslint/visitor-keys@8.72.2\nnpm error Invalid: lock file's ignore@7.0.14 does not satisfy ignore@7.0.17\nnpm error Invalid: lock file's @typescript-eslint/types@8.72.1 does not satisfy @typescript-eslint/types@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/project-service@8.72.1 does not satisfy @typescript-eslint/project-service@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/tsconfig-utils@8.72.1 does not satisfy @typescript-eslint/tsconfig-utils@8.72.2\nnpm error Invalid: lock file's semver@7.8.5 does not satisfy semver@7.8.6\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts]\nnpm error [--allow-directory <all|none|root>] [--allow-file <all|none|root>]\nnpm error [--allow-git <all|none|root>] [--allow-remote <all|none|root>]\nnpm error [--allow-scripts <package-list> [--allow-scripts <package-list> ...]]\nnpm error [--strict-allow-scripts] [--dangerously-allow-all-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error   --install-strategy\nnpm error     Sets the strategy for installing packages in node_modules.\nnpm error\nnpm error   --legacy-bundling\nnpm error     Instead of hoisting package installs in `node_modules`, install packages\nnpm error\nnpm error   --global-style\nnpm error     Only install direct dependencies in the top level `node_modules`,\nnpm error\nnpm error   --omit\nnpm error     Dependency types to omit from the installation tree on disk.\nnpm error\nnpm error   --include\nnpm error     Option that allows for defining which types of dependencies to install.\nnpm error\nnpm error   --strict-peer-deps\nnpm error     If set to `true`, and `--legacy-peer-deps` is not set, then _any_\nnpm error\nnpm error   --foreground-scripts\nnpm error     Run all build scripts (ie, `preinstall`, `install`, and\nnpm error\nnpm error   --ignore-scripts\nnpm error     If true, npm does not run scripts specified in package.json files.\nnpm error\nnpm error   --allow-directory\nnpm error     Limits the ability for npm to install dependencies from directories.\nnpm error\nnpm error   --allow-file\nnpm error     Limits the ability for npm to install dependencies from tarball files.\nnpm error\nnpm error   --allow-git\nnpm error     Limits the ability for npm to fetch dependencies from git references.\nnpm error\nnpm error   --allow-remote\nnpm error     Limits the ability for npm to fetch dependencies from urls.\nnpm error\nnpm error   --allow-scripts\nnpm error     Comma-separated list of packages whose install-time lifecycle scripts\nnpm error\nnpm error   --strict-allow-scripts\nnpm error     If `true`, turn the install-script policy from a warning into a hard\nnpm error\nnpm error   --dangerously-allow-all-scripts\nnpm error     If `true`, bypass the `allowScripts` policy entirely and run every\nnpm error\nnpm error   --audit\nnpm error     When \"true\" submit audit reports alongside the current npm command to the\nnpm error\nnpm error   --bin-links\nnpm error     Tells npm to create symlinks (or `.cmd` shims on Windows) for package\nnpm error\nnpm error   --fund\nnpm error     When \"true\" displays the message at the end of each `npm install`\nnpm error\nnpm error   --dry-run\nnpm error     Indicates that you don't want npm to make any changes and that it should\nnpm error\nnpm error   -w|--workspace\nnpm error     Enable running a command in the context of the configured workspaces of the\nnpm error\nnpm error   --workspaces\nnpm error     Set to true to run the command in the context of **all** configured\nnpm error\nnpm error   --include-workspace-root\nnpm error     Include the workspace root when workspaces are enabled for a command.\nnpm error\nnpm error   --install-links\nnpm error     When set file: protocol dependencies will be packed and installed as\nnpm error\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: /home/user/.npm/_logs/2026-12-08T06_32_55_701Z-debug-0.log\n"
+      },
+      "actualIgnoreScripts": {
+        "exit": 1,
+        "stdoutTail": "",
+        "stderrHead": "npm error code EUSAGE\nnpm error\nnpm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.\nnpm error\nnpm error Invalid: lock file's @next/eslint-plugin-next@16.4.5 does not satisfy @next/eslint-plugin-next@16.4.3\nnpm error Invalid: lock file's motion@14.9.1 does not satisfy motion@14.9.0\nnpm error Invalid: lock file's typescript-eslint@8.72.1 does not satisfy typescript-eslint@8.72.2\nnpm error Invalid: lock file's framer-motion@14.9.1 does not satisfy framer-motion@14.9.0\nnpm error Invalid: lock file's motion-dom@14.9.1 does not satisfy motion-dom@14.9.0\nnpm error Invalid: lock file's @typescript-eslint/eslint-plugin@8.72.1 does not satisfy @typescript-eslint/eslint-plugin@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/parser@8.72.1 does not satisfy @typescript-eslint/parser@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/typescript-estree@8.72.1 does not satisfy @typescript-eslint/typescript-estree@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/utils@8.72.1 does not satisfy @typescript-eslint/utils@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/scope-manager@8.72.1 does not satisfy @typescript-eslint/scope-manager@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/type-utils@8.72.1 does not satisfy @typescript-eslint/type-utils@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/visitor-keys@8.72.1 does not satisfy @typescript-eslint/visitor-keys@8.72.2\nnpm error Invalid: lock file's ignore@7.0.14 does not satisfy ignore@7.0.17\nnpm error Invalid: lock file's @typescript-eslint/types@8.72.1 does not satisfy @typescript-eslint/types@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/project-service@8.72.1 does not satisfy @typescript-eslint/project-service@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/tsconfig-utils@8.72.1 does not satisfy @typescript-eslint/tsconfig-utils@8.72.2\nnpm error Invalid: lock file's semver@7.8.5 does not satisfy semver@7.8.6\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts]\nnpm error [--allow-directory <all|none|root>] [--allow-file <all|none|root>]\nnpm error [--allow-git <all|none|root>] [--allow-remote <all|none|root>]\nnpm error [--allow-scripts <package-list> [--allow-scripts <package-list> ...]]\nnpm error [--strict-allow-scripts] [--dangerously-allow-all-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error   --install-strategy\nnpm error     Sets the strategy for installing packages in node_modules.\nnpm error\nnpm error   --legacy-bundling\nnpm error     Instead of hoisting package installs in `node_modules`, install packages\nnpm error\nnpm error   --global-style\nnpm error     Only install direct dependencies in the top level `node_modules`,\nnpm error\nnpm error   --omit\nnpm error     Dependency types to omit from the installation tree on disk.\nnpm error\nnpm error   --include\nnpm error     Option that allows for defining which types of dependencies to install.\nnpm error\nnpm error   --strict-peer-deps\nnpm error     If set to `true`, and `--legacy-peer-deps` is not set, then _any_\nnpm error\nnpm error   --foreground-scripts\nnpm error     Run all build scripts (ie, `preinstall`, `install`, and\nnpm error\nnpm error   --ignore-scripts\nnpm error     If true, npm does not run scripts specified in package.json files.\nnpm error\nnpm error   --allow-directory\nnpm error     Limits the ability for npm to install dependencies from directories.\nnpm error\nnpm error   --allow-file\nnpm error     Limits the ability for npm to install dependencies from tarball files.\nnpm error\nnpm error   --allow-git\nnpm error     Limits the ability for npm to fetch dependencies from git references.\nnpm error\nnpm error   --allow-remote\nnpm error     Limits the ability for npm to fetch dependencies from urls.\nnpm error\nnpm error   --allow-scripts\nnpm error     Comma-separated list of packages whose install-time lifecycle scripts\nnpm error\nnpm error   --strict-allow-scripts\nnpm error     If `true`, turn the install-script policy from a warning into a hard\nnpm error\nnpm error   --dangerously-allow-all-scripts\nnpm error     If `true`, bypass the `allowScripts` policy entirely and run every\nnpm error\nnpm error   --audit\nnpm error     When \"true\" submit audit reports alongside the current npm command to the\nnpm error\nnpm error   --bin-links\nnpm error     Tells npm to create symlinks (or `.cmd` shims on Windows) for package\nnpm error\nnpm error   --fund\nnpm error     When \"true\" displays the message at the end of each `npm install`\nnpm error\nnpm error   --dry-run\nnpm error     Indicates that you don't want npm to make any changes and that it should\nnpm error\nnpm error   -w|--workspace\nnpm error     Enable running a command in the context of the configured workspaces of the\nnpm error\nnpm error   --workspaces\nnpm error     Set to true to run the command in the context of **all** configured\nnpm error\nnpm error   --include-workspace-root\nnpm error     Include the workspace root when workspaces are enabled for a command.\nnpm error\nnpm error   --install-links\nnpm error     When set file: protocol dependencies will be packed and installed as\nnpm error\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: /home/user/.npm/_logs/2026-12-08T06_33_11_347Z-debug-0.log\n",
+        "stderrTail": "npm error code EUSAGE\nnpm error\nnpm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.\nnpm error\nnpm error Invalid: lock file's @next/eslint-plugin-next@16.4.5 does not satisfy @next/eslint-plugin-next@16.4.3\nnpm error Invalid: lock file's motion@14.9.1 does not satisfy motion@14.9.0\nnpm error Invalid: lock file's typescript-eslint@8.72.1 does not satisfy typescript-eslint@8.72.2\nnpm error Invalid: lock file's framer-motion@14.9.1 does not satisfy framer-motion@14.9.0\nnpm error Invalid: lock file's motion-dom@14.9.1 does not satisfy motion-dom@14.9.0\nnpm error Invalid: lock file's @typescript-eslint/eslint-plugin@8.72.1 does not satisfy @typescript-eslint/eslint-plugin@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/parser@8.72.1 does not satisfy @typescript-eslint/parser@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/typescript-estree@8.72.1 does not satisfy @typescript-eslint/typescript-estree@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/utils@8.72.1 does not satisfy @typescript-eslint/utils@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/scope-manager@8.72.1 does not satisfy @typescript-eslint/scope-manager@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/type-utils@8.72.1 does not satisfy @typescript-eslint/type-utils@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/visitor-keys@8.72.1 does not satisfy @typescript-eslint/visitor-keys@8.72.2\nnpm error Invalid: lock file's ignore@7.0.14 does not satisfy ignore@7.0.17\nnpm error Invalid: lock file's @typescript-eslint/types@8.72.1 does not satisfy @typescript-eslint/types@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/project-service@8.72.1 does not satisfy @typescript-eslint/project-service@8.72.2\nnpm error Invalid: lock file's @typescript-eslint/tsconfig-utils@8.72.1 does not satisfy @typescript-eslint/tsconfig-utils@8.72.2\nnpm error Invalid: lock file's semver@7.8.5 does not satisfy semver@7.8.6\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts]\nnpm error [--allow-directory <all|none|root>] [--allow-file <all|none|root>]\nnpm error [--allow-git <all|none|root>] [--allow-remote <all|none|root>]\nnpm error [--allow-scripts <package-list> [--allow-scripts <package-list> ...]]\nnpm error [--strict-allow-scripts] [--dangerously-allow-all-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error   --install-strategy\nnpm error     Sets the strategy for installing packages in node_modules.\nnpm error\nnpm error   --legacy-bundling\nnpm error     Instead of hoisting package installs in `node_modules`, install packages\nnpm error\nnpm error   --global-style\nnpm error     Only install direct dependencies in the top level `node_modules`,\nnpm error\nnpm error   --omit\nnpm error     Dependency types to omit from the installation tree on disk.\nnpm error\nnpm error   --include\nnpm error     Option that allows for defining which types of dependencies to install.\nnpm error\nnpm error   --strict-peer-deps\nnpm error     If set to `true`, and `--legacy-peer-deps` is not set, then _any_\nnpm error\nnpm error   --foreground-scripts\nnpm error     Run all build scripts (ie, `preinstall`, `install`, and\nnpm error\nnpm error   --ignore-scripts\nnpm error     If true, npm does not run scripts specified in package.json files.\nnpm error\nnpm error   --allow-directory\nnpm error     Limits the ability for npm to install dependencies from directories.\nnpm error\nnpm error   --allow-file\nnpm error     Limits the ability for npm to install dependencies from tarball files.\nnpm error\nnpm error   --allow-git\nnpm error     Limits the ability for npm to fetch dependencies from git references.\nnpm error\nnpm error   --allow-remote\nnpm error     Limits the ability for npm to fetch dependencies from urls.\nnpm error\nnpm error   --allow-scripts\nnpm error     Comma-separated list of packages whose install-time lifecycle scripts\nnpm error\nnpm error   --strict-allow-scripts\nnpm error     If `true`, turn the install-script policy from a warning into a hard\nnpm error\nnpm error   --dangerously-allow-all-scripts\nnpm error     If `true`, bypass the `allowScripts` policy entirely and run every\nnpm error\nnpm error   --audit\nnpm error     When \"true\" submit audit reports alongside the current npm command to the\nnpm error\nnpm error   --bin-links\nnpm error     Tells npm to create symlinks (or `.cmd` shims on Windows) for package\nnpm error\nnpm error   --fund\nnpm error     When \"true\" displays the message at the end of each `npm install`\nnpm error\nnpm error   --dry-run\nnpm error     Indicates that you don't want npm to make any changes and that it should\nnpm error\nnpm error   -w|--workspace\nnpm error     Enable running a command in the context of the configured workspaces of the\nnpm error\nnpm error   --workspaces\nnpm error     Set to true to run the command in the context of **all** configured\nnpm error\nnpm error   --include-workspace-root\nnpm error     Include the workspace root when workspaces are enabled for a command.\nnpm error\nnpm error   --install-links\nnpm error     When set file: protocol dependencies will be packed and installed as\nnpm error\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: /home/user/.npm/_logs/2026-12-08T06_33_11_347Z-debug-0.log\n"
+      }
+    },
+    "reader": {
+      "ref": "a807c3a4f7bf473a16dcf5711b2c191b82bc3121",
+      "files": {
+        "package.json": "57211fb927090c6cc317cb765a9d68eaa2c6f1e533d4647d77d313931981be15",
+        "package-lock.json": "9e882b165ff74f65b7720bdd1613ca369ed167093b524d68ae94a256c23ce415",
+        ".npmrc": "85ac7f4813845d58948886bb4153fa7b8b797bc3e66d8d96d75506d581077e8c"
+      },
+      "testCommand": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/lock-libc.test.mjs tests/fragment-landing.test.mjs tests/spoiler-leak-matrix.test.mjs tests/ci-ios-budget.test.mjs tests/ios-native-readiness-order.test.mjs tests/native-safari-settle-budget.test.mjs tests/ios-cleanup-does-not-mask.test.mjs tests/native-safari-driver-state.test.mjs tests/premium-audit-duration-regex.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/workflow-security-contract.test.mjs tests/gitleaks-report.test.mjs tests/test-runner-coverage.test.mjs && node scripts/run-regression-tests.mjs",
+      "allowScripts": {
+        "ffmpeg-static": false,
+        "esbuild": false
+      },
+      "direct": {
+        "motion": {
+          "manifest": "14.9.0",
+          "lockRoot": "14.9.0"
+        },
+        "next": {
+          "manifest": "16.4.5",
+          "lockRoot": "16.4.5"
+        },
+        "@next/eslint-plugin-next": {
+          "manifest": "16.4.3",
+          "lockRoot": "16.4.3"
+        },
+        "typescript-eslint": {
+          "manifest": "8.72.2",
+          "lockRoot": "8.72.2"
+        },
+        "esbuild": {
+          "manifest": "0.25.10",
+          "lockRoot": "0.25.10"
+        }
+      },
+      "dryRun": {
+        "exit": 0,
+        "stdoutTail": "ver 7.8.6\nadd @typescript-eslint/types 8.72.2\nadd @typescript-eslint/type-utils 8.72.2\nadd @typescript-eslint/tsconfig-utils 8.72.2\nadd @typescript-eslint/scope-manager 8.72.2\nadd @typescript-eslint/project-service 8.72.2\nadd @typescript-eslint/parser 8.72.2\nadd @typescript-eslint/eslint-plugin 8.72.2\nadd ignore 7.0.17\nadd @types/webxr 0.5.24\nadd @types/three 0.187.0\nadd @types/stats.js 0.17.4\nadd @types/react-reconciler 0.28.9\nadd @types/react-dom 19.3.0\nadd @types/react 19.3.0\nadd @types/offscreencanvas 2019.7.3\nadd @types/node 24.19.2\nadd @types/json-schema 7.0.15\nadd @types/estree 1.0.9\nadd @types/esrecurse 4.3.1\nadd @types/draco3d 1.4.10\nadd @tweenjs/tween.js 23.1.3\nadd @tailwindcss/postcss 4.3.3\nadd @tailwindcss/oxide-linux-x64-gnu 4.3.3\nadd @tailwindcss/oxide 4.3.3\nadd @tailwindcss/node 4.3.3\nadd @swc/helpers 0.5.23\nadd @react-three/fiber 9.8.2\nadd @react-three/drei 10.7.9\nadd @oxlint/binding-linux-x64-gnu 1.90.0\nadd @nodelib/fs.walk 1.2.8\nadd @nodelib/fs.stat 2.0.5\nadd @nodelib/fs.scandir 2.1.5\nadd @next/swc-linux-x64-gnu 16.4.5\nadd @next/eslint-plugin-next 16.4.3\nadd eslint-visitor-keys 3.4.3\nadd @eslint-community/eslint-utils 4.9.1\nadd @next/env 16.4.5\nadd @monogrid/gainmap-js 3.4.0\nadd @mediapipe/tasks-vision 0.10.17\nadd @keyv/serialize 1.1.1\nadd @keyv/bigmap 1.3.1\nadd @jridgewell/trace-mapping 0.3.31\nadd @jridgewell/sourcemap-codec 1.6.0\nadd @jridgewell/resolve-uri 3.1.2\nadd @jridgewell/remapping 2.3.5\nadd @jridgewell/gen-mapping 0.3.13\nadd @isaacs/nonrecursive-glob-match 1.1.0\nadd @img/sharp-linux-x64 0.35.5\nadd @img/sharp-libvips-linux-x64 1.3.4\nadd @img/colour 1.1.0\nadd @humanwhocodes/retry 0.4.3\nadd @humanwhocodes/module-importer 1.0.1\nadd @humanfs/types 0.15.0\nadd @humanfs/node 0.16.8\nadd @humanfs/core 0.19.2\nadd @guidepup/setup 0.29.3\nadd semver 7.8.5\nadd @guidepup/record 0.3.0\nadd @guidepup/guidepup 0.39.0\nadd @fontsource-variable/oswald 5.3.0\nadd @fontsource-variable/jetbrains-mono 5.3.0\nadd @fontsource-variable/inter 5.3.0\nadd @eslint/plugin-kit 0.7.3\nadd @eslint/object-schema 3.0.5\nadd @eslint/core 1.2.1\nadd @eslint/config-helpers 0.7.0\nadd @eslint/config-array 0.23.5\nadd @eslint-community/regexpp 4.12.2\nadd @eslint-community/eslint-utils 4.10.1\nadd eslint-visitor-keys 3.4.3\nadd @esbuild/linux-x64 0.25.10\nadd @dimforge/rapier3d-compat 0.12.0\nadd @derhuerst/http-basic 8.2.4\nadd @cacheable/utils 2.5.0\nadd @cacheable/memory 2.2.0\nadd @babel/types 7.29.8\nadd @babel/traverse 7.29.8\nadd @babel/template 7.29.7\nadd @babel/runtime 7.29.7\nadd @babel/parser 7.29.8\nadd @babel/helpers 7.29.7\nadd @babel/helper-validator-option 7.29.7\nadd @babel/helper-validator-identifier 7.29.7\nadd @babel/helper-string-parser 7.29.7\nadd @babel/helper-module-transforms 7.29.7\nadd @babel/helper-module-imports 7.29.7\nadd @babel/helper-globals 7.29.7\nadd @babel/helper-compilation-targets 7.29.7\nadd @babel/generator 7.29.8\nadd @babel/core 7.29.7\nadd @babel/compat-data 7.29.7\nadd @babel/code-frame 7.29.7\nadd @alloc/quick-lru 5.3.0\n\nadded 325 packages in 438ms\n",
+        "stderrHead": "",
+        "stderrTail": ""
+      }
+    },
+    "automatic-conflicted-tree": {
+      "ref": "8f923b78d7d26aff0c58c02801871f6e9ceded75",
+      "files": {
+        "package.json": "8c67b51bbdaa2b8871891d3861ebece9ebc7ea24a445711492f7f0850c864030",
+        "package-lock.json": "422d70ecf85bb8c0a9c166133923bb5be9d014741eef4e63ca0b20811c7b632c",
+        ".npmrc": "85ac7f4813845d58948886bb4153fa7b8b797bc3e66d8d96d75506d581077e8c"
+      },
+      "testCommand": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs && node scripts/run-regression-tests.mjs",
+      "allowScripts": {
+        "ffmpeg-static": false,
+        "esbuild": false
+      },
+      "direct": {
+        "motion": {
+          "manifest": "14.9.0",
+          "lockRoot": "14.9.0"
+        },
+        "next": {
+          "manifest": "16.4.5",
+          "lockRoot": "16.4.5"
+        },
+        "@next/eslint-plugin-next": {
+          "manifest": "16.4.3",
+          "lockRoot": "16.4.3"
+        },
+        "typescript-eslint": {
+          "manifest": "8.72.2",
+          "lockRoot": "8.72.2"
+        },
+        "esbuild": {
+          "manifest": "0.25.10",
+          "lockRoot": "0.25.10"
+        }
+      },
+      "dryRun": {
+        "exit": 0,
+        "stdoutTail": "ver 7.8.6\nadd @typescript-eslint/types 8.72.2\nadd @typescript-eslint/type-utils 8.72.2\nadd @typescript-eslint/tsconfig-utils 8.72.2\nadd @typescript-eslint/scope-manager 8.72.2\nadd @typescript-eslint/project-service 8.72.2\nadd @typescript-eslint/parser 8.72.2\nadd @typescript-eslint/eslint-plugin 8.72.2\nadd ignore 7.0.17\nadd @types/webxr 0.5.24\nadd @types/three 0.187.0\nadd @types/stats.js 0.17.4\nadd @types/react-reconciler 0.28.9\nadd @types/react-dom 19.3.0\nadd @types/react 19.3.0\nadd @types/offscreencanvas 2019.7.3\nadd @types/node 24.19.2\nadd @types/json-schema 7.0.15\nadd @types/estree 1.0.9\nadd @types/esrecurse 4.3.1\nadd @types/draco3d 1.4.10\nadd @tweenjs/tween.js 23.1.3\nadd @tailwindcss/postcss 4.3.3\nadd @tailwindcss/oxide-linux-x64-gnu 4.3.3\nadd @tailwindcss/oxide 4.3.3\nadd @tailwindcss/node 4.3.3\nadd @swc/helpers 0.5.23\nadd @react-three/fiber 9.8.2\nadd @react-three/drei 10.7.9\nadd @oxlint/binding-linux-x64-gnu 1.90.0\nadd @nodelib/fs.walk 1.2.8\nadd @nodelib/fs.stat 2.0.5\nadd @nodelib/fs.scandir 2.1.5\nadd @next/swc-linux-x64-gnu 16.4.5\nadd @next/eslint-plugin-next 16.4.3\nadd eslint-visitor-keys 3.4.3\nadd @eslint-community/eslint-utils 4.9.1\nadd @next/env 16.4.5\nadd @monogrid/gainmap-js 3.4.0\nadd @mediapipe/tasks-vision 0.10.17\nadd @keyv/serialize 1.1.1\nadd @keyv/bigmap 1.3.1\nadd @jridgewell/trace-mapping 0.3.31\nadd @jridgewell/sourcemap-codec 1.6.0\nadd @jridgewell/resolve-uri 3.1.2\nadd @jridgewell/remapping 2.3.5\nadd @jridgewell/gen-mapping 0.3.13\nadd @isaacs/nonrecursive-glob-match 1.1.0\nadd @img/sharp-linux-x64 0.35.5\nadd @img/sharp-libvips-linux-x64 1.3.4\nadd @img/colour 1.1.0\nadd @humanwhocodes/retry 0.4.3\nadd @humanwhocodes/module-importer 1.0.1\nadd @humanfs/types 0.15.0\nadd @humanfs/node 0.16.8\nadd @humanfs/core 0.19.2\nadd @guidepup/setup 0.29.3\nadd semver 7.8.5\nadd @guidepup/record 0.3.0\nadd @guidepup/guidepup 0.39.0\nadd @fontsource-variable/oswald 5.3.0\nadd @fontsource-variable/jetbrains-mono 5.3.0\nadd @fontsource-variable/inter 5.3.0\nadd @eslint/plugin-kit 0.7.3\nadd @eslint/object-schema 3.0.5\nadd @eslint/core 1.2.1\nadd @eslint/config-helpers 0.7.0\nadd @eslint/config-array 0.23.5\nadd @eslint-community/regexpp 4.12.2\nadd @eslint-community/eslint-utils 4.10.1\nadd eslint-visitor-keys 3.4.3\nadd @esbuild/linux-x64 0.25.10\nadd @dimforge/rapier3d-compat 0.12.0\nadd @derhuerst/http-basic 8.2.4\nadd @cacheable/utils 2.5.0\nadd @cacheable/memory 2.2.0\nadd @babel/types 7.29.8\nadd @babel/traverse 7.29.8\nadd @babel/template 7.29.7\nadd @babel/runtime 7.29.7\nadd @babel/parser 7.29.8\nadd @babel/helpers 7.29.7\nadd @babel/helper-validator-option 7.29.7\nadd @babel/helper-validator-identifier 7.29.7\nadd @babel/helper-string-parser 7.29.7\nadd @babel/helper-module-transforms 7.29.7\nadd @babel/helper-module-imports 7.29.7\nadd @babel/helper-globals 7.29.7\nadd @babel/helper-compilation-targets 7.29.7\nadd @babel/generator 7.29.8\nadd @babel/core 7.29.7\nadd @babel/compat-data 7.29.7\nadd @babel/code-frame 7.29.7\nadd @alloc/quick-lru 5.3.0\n\nadded 325 packages in 458ms\n",
+        "stderrHead": "",
+        "stderrTail": ""
+      }
+    }
+  },
+  "lockGuard": {
+    "healthy": {
+      "exit": 0,
+      "stdoutTail": "✔ every native libc variant in the lock declares the libc it is built for (2.564467ms)\n✔ no entry carries a libc value outside the declared contract (0.294651ms)\n✔ glibc and musl variants are both described, so the choice is not a coin flip (0.529069ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 72.686678\n",
+      "stderrHead": "",
+      "stderrTail": ""
+    },
+    "missingLibc": {
+      "exit": 1,
+      "stdoutTail": "✖ every native libc variant in the lock declares the libc it is built for (2.849565ms)\n✔ no entry carries a libc value outside the declared contract (0.359206ms)\n✔ glibc and musl variants are both described, so the choice is not a coin flip (0.481333ms)\nℹ tests 3\nℹ suites 0\nℹ pass 2\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 70.807054\n\n✖ failing tests:\n\ntest at tests/lock-libc.test.mjs:56:1\n✖ every native libc variant in the lock declares the libc it is built for (2.849565ms)\n  AssertionError [ERR_ASSERTION]: these native bindings lost their `libc` field — regenerate the lock with npm 11, not npm 10\n  + actual - expected\n  \n  + [\n  +   '@next/swc-linux-x64-gnu'\n  + ]\n  - []\n  \n      at TestContext.<anonymous> (file:///tmp/sextant-lock-screen-30gm5b65/guard/tests/lock-libc.test.mjs:61:10)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: [ '@next/swc-linux-x64-gnu' ],\n    expected: [],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n",
+      "stderrHead": "",
+      "stderrTail": ""
+    }
+  },
+  "limitations": "dry-run is manifest/lock test, not final merge, lifecycle, audit, build or product acceptance"
+}
