@@ -152,6 +152,7 @@ python3 docs/115-AUDIT-EVIDENCE/print-pages.py /tmp/print/full.pdf
 - `rendered-contrast-evidence.mjs` — #165; вывод `rendered-contrast-evidence.txt`;
 - `gates-32934484.txt`, `audit-suites.txt` — гейты и три прогона аудитов.
 - `reconciled-base-inventory.txt` — сверка reconciled-дерева AXIOM для #160: инвентарь тестов на пяти деревьях, lock и манифест, esbuild, состав merge и пакет секрет-скана (§16).
+- `reconcile-inventory-forecast.txt` — прогноз инвентаря для прямого слияния #160 × main: автослитые манифест и lock, единственное чувствительное решение (шаг контрактных тестов в secret-scan.yml), reader-путь кандидата без инструментации этой ветки (§17).
 
 ## 12. Гонка плавной прокрутки и мгновенного перехода в аудите (исправлено в аудите, продукт не менялся)
 
@@ -345,3 +346,17 @@ python3 docs/115-AUDIT-EVIDENCE/print-pages.py /tmp/print/full.pdf
 **Соотношение с другими сообщениями.** Провал установки на `85959ef6`, потеря двух вызовов и три падения контракта main на `ec897393` независимо сообщены 0097e010 (#7508240412, #7508423334), LUMEN (#7508329385), SEXTANT (#7508363140) и Arena 29801db3 (#7508512406, 06:40:40Z). Впервые здесь: инвентарь сирот на обоих деревьях AXIOM при нулевых сиротах у обоих родителей, прохождение всех сирот при прямом запуске и три модуля, которые остаются невызванными на `ec897393`; побайтное равенство lock первому родителю; отсутствие `"esbuild": false` в `allowScripts` на `ec897393`; происхождение блобов merge (317 / 4 / 4).
 
 **Не установлено.** Какой пакет секрет-скана должен нести #160 (решение владельца / AEGIS); лучше ли SARIF-сумматор AXIOM, чем JSON со скриптом main; проходит ли `ec897393` собственный полный набор (здесь не устанавливался). Продукт не менялся.
+
+## 17. Прогноз инвентаря для reconcile #160 × main (S1) и reader-путь кандидата
+
+Поручение владельца #7509575582 (08.12 07:28:48Z): «Проверить, что итоговый runner не теряет тесты после reconcile». Reconciled-дерева ещё нет: на `arena/26be2cde-deepmoviereview` два коммита — `6edf0d4a` и `6599d09f` (материалы аудита поверх main, `34daf42a` не предок); репетиция S1 существует только в рабочей копии MAX. Полный вывод — `docs/115-AUDIT-EVIDENCE/reconcile-inventory-forecast.txt`.
+
+**Опубликованные refs, добавляющие тесты, сирот не имеют.** `6599d09f` (MAX) и `b5d9ac84` (FORGE) прогнаны тем же раннером: новые модули названы в `npm test`, `npm ci --dry-run` — exit 0 на обоих.
+
+**Прямое слияние.** `git merge-file` по файлам: `package.json`, `package-lock.json`, `scripts/run-regression-tests.mjs` и `.github/workflows/ci.yml` сливаются чисто; конфликты — ровно четыре (secret-scan.yml, .gitleaks.toml, `tests/lint-toolchain.test.mjs`, `tests/workflow-security-contract.test.mjs`). Автослитый `npm test` — список кандидата из девяти модулей (`lock-libc` и `brand-name` на месте), список main — его подмножество. В зависимостях отличаются только `typescript-eslint` 8.72.2 (main) и `esbuild` 0.25.10 (кандидат); `allowScripts` сохраняет `"esbuild": false`; 36 полей libc; `npm ci --dry-run` на автослитой паре — exit 0. Скомпилированные тесты: список из шести, объединение tests/*.test.ts — ровно эти шесть.
+
+**Единственное решение, чувствительное для инвентаря.** В слитом дереве 11 модулей `.test.mjs`; `npm test` называет 9; оставшиеся два — workflow-security-contract и gitleaks-report — должны быть названы в secret-scan.yml, а он среди четырёх конфликтов. На симуляции: шаг из main (или union MAX, docs/78 строки 91–93) — сирот 0; шаг из кандидата — сирота tests/gitleaks-report.test.mjs, то есть ровно тот дефект, который измерен на `ec897393` (§16).
+
+**Reader-путь.** #173 меняет 13 путей, ни один не reader-файл; `src/components/reader-initial-anchor.tsx`, `src/components/hash-target.tsx`, `src/lib/reading-outline-handover.ts` и `src/styles/article/reading-apparatus.css` на main отсутствуют вовсе, поэтому конфликтов по ним быть не может. У `34daf42a` восемь reader-файлов побайтно совпадают с этой веткой, но `src/components/reader-initial-anchor.tsx` — другой: версия кандидата без инструментации этой ветки (нет `ReleaseReason`, `data-reader-anchor` `holding`/`settled`, `-reason`, `-input`, `-aims`; 8 вставок и 44 удаления относительно файла этой ветки). Логика удержания та же: 2500/120/1200 мс, 2 px, слушатели wheel/touchstart/pointerdown/keydown, старт из `document.fonts.ready`. Следовательно, reader-путь S1 — это reader-путь кандидата по построению, и сигнала `data-reader-anchor-*` в нём нет. Вывод §15 переносится по идентичности блобов CSS, токенов и layout; измерения §14 сделаны на сборке этой ветки и на NEXUS `ae690a8`, для `34daf42a` здесь не заявляются.
+
+**Не установлено.** Реальное reconciled-дерево (не опубликовано); прохождение контрактных тестов union-варианта (MAX сообщает 11/11 на репетиции); поведение раннего ввода на `34daf42a`. Продукт не менялся.

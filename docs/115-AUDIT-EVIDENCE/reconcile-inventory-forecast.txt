@@ -1,0 +1,133 @@
+Reconcile forecast for #160 x main (S1): does the final runner lose tests?
+And what the candidate's reader path does and does not carry.
+
+Branch: arena/9b33a47f-deepmoviereview (VECTOR). Read-only: refs were fetched by explicit
+refspec; nothing outside this branch was written.
+Checked 2026-12-08, 07:35-07:50 UTC. Tooling: Node 24.19.0, npm 11.17.0; no browser.
+Assignment: owner decision 7509575582 (2026-12-08T07:28:48Z), VECTOR: "Проверить, что
+итоговый runner не теряет тесты после reconcile."
+
+The reconciled tree is not published yet. arena/26be2cde-deepmoviereview has two commits,
+6edf0d4a and 6599d09f (audit material on top of main: docs/77, docs/78, the preview runtime
+gate witness); 34daf42a is not an ancestor of it. The S1 rehearsal exists only inside MAX's
+workspace. This file therefore forecasts the reconcile from its three inputs and gives the
+exact check for the final tree.
+
+0. Inputs
+  base       4fc661bfb564318bee37c0df771a5e32c9069dd6  (merge base of main and #160)
+  main       6edf0d4a2052202238e9779010a1452893c24b39  (#173)
+  #160       34daf42a174e0e5bccaf9e90be41262a026207b6  (candidate, HOLD, unchanged)
+  MAX ref    6599d09f58ee980a6410fce2ab297488b97e896b  (main + docs/77, docs/78, witness)
+  FORGE ref  b5d9ac846c52b43f69d5f5c8c3e5ee6810045963  (main + two dependency-contract tests)
+
+1. The two published refs that add tests: no orphans
+  Runner: this branch's tests/test-inventory.test.mjs, copied into each extracted tree as
+  tests/zz-inventory-runner.mjs (the name keeps the copy out of its own inventory).
+  tree      orphan assertion  new test modules                                    npm ci --dry-run
+  6599d09f  pass              tests/preview-runtime-gate-audit.test.mjs          exit 0
+  b5d9ac84  pass              tests/package-lock-root-contract.test.mjs,          exit 0
+                              tests/study-evidence-toolchain-contract.test.mjs
+  Both name their new modules in the npm test command. The compiled-discovery assertion
+  fails on both, as on main and #160: those trees keep the hand-maintained list in
+  scripts/run-regression-tests.mjs. No compiled test is orphaned there - only
+  tests/regression.test.ts exists.
+
+2. What the direct merge does to the manifest and the lock
+  git merge-file -p <candidate> <base> <main>, per file:
+    package.json                                clean
+    package-lock.json                           clean
+    scripts/run-regression-tests.mjs            clean
+    .github/workflows/ci.yml                    clean
+    .github/workflows/secret-scan.yml           2 conflict hunks
+    tests/lint-toolchain.test.mjs               3 conflict hunks
+    tests/workflow-security-contract.test.mjs   1 conflict hunk
+    .gitleaks.toml                              add/add (absent in the base)
+  The four conflicts are the four named in the matrix and in docs/78.
+  Auto-merged package.json:
+    scripts: 17 keys, all of the candidate's; main adds none.
+    npm test: the candidate's nine modules (style-contract, lint-toolchain, lock-libc,
+      bundle-tools, ios-gesture, evidence-transfer, full-codeql, truman-source-link,
+      brand-name) and scripts/run-regression-tests.mjs. Nothing from the candidate's list
+      is dropped; main's list is a subset of it.
+    dependencies: equal to both parents except typescript-eslint 8.72.2 (main's; candidate
+      8.72.1) and esbuild 0.25.10 (candidate's; main has none).
+    allowScripts {"ffmpeg-static": false, "esbuild": false}; overrides minimatch 11.0.10.
+  Auto-merged package-lock.json: 449 packages, 36 libc fields, esbuild 0.25.10,
+  typescript-eslint 8.72.2; no direct pin disagrees with the manifest.
+  npm ci --dry-run --ignore-scripts --no-audit --no-fund on the auto-merged pair: exit 0.
+  The same command on 6599d09f and on b5d9ac84: exit 0.
+  Auto-merged scripts/run-regression-tests.mjs: the candidate's six compiled tests. The union
+  of tests/*.test.ts is exactly those six (main has regression.test.ts only), so no compiled
+  test is orphaned.
+
+3. The only inventory-sensitive resolution: the secret-scan contract step
+  tests/*.test.mjs in the merged tree: 11 (base 8, main adds gitleaks-report, candidate adds
+  brand-name and lock-libc). The auto-merged npm test names 9. The other two,
+  tests/workflow-security-contract.test.mjs and tests/gitleaks-report.test.mjs, must be named
+  by .github/workflows/secret-scan.yml, which is one of the four conflicts.
+  Simulated merged tree (candidate tree + main's two added files + the auto-merged files),
+  same runner:
+    secret-scan.yml from main       -> orphan assertion passes, 0 orphans
+    secret-scan.yml from candidate  -> orphan assertion FAILS: tests/gitleaks-report.test.mjs
+  MAX's recipe (docs/78, lines 91-93) keeps main's step
+    node --test tests/workflow-security-contract.test.mjs tests/gitleaks-report.test.mjs
+  inside the union pipeline. With that step the forecast is 0 orphans. Taking the candidate's
+  step alone reproduces exactly the defect measured on AXIOM's ec897393
+  (reconciled-base-inventory.txt).
+
+4. Check to run on the final reconciled tree
+  cp tests/test-inventory.test.mjs <tree>/tests/zz-inventory-runner.mjs
+  (cd <tree> && node --test tests/zz-inventory-runner.mjs)
+  Expected: "every checked-in Node test module is executed by npm test or by a workflow"
+  passes. The second assertion fails there as long as the tree keeps the hand-maintained
+  compiled list; that is the implementation difference between this branch (PROVENANCE's
+  directory discovery) and main/#160, not a lost test - compare the six names in the list
+  with tests/*.test.ts instead.
+
+5. Reader path of the candidate and of the reconciled tree (blobs, no browser)
+  main's #173 changes 13 paths: .github/workflows/ci.yml, .github/workflows/secret-scan.yml,
+  .gitleaks.toml, package.json, package-lock.json, scripts/summarize-gitleaks-report.mjs,
+  src/app/film-stills/[file]/route.ts, src/app/films/page.tsx, src/data/site-config.ts,
+  tests/gitleaks-report.test.mjs, tests/lint-toolchain.test.mjs, tests/regression.test.ts,
+  tests/workflow-security-contract.test.mjs. None is a reader file, and main does not contain
+  reader-initial-anchor.tsx, hash-target.tsx, reading-outline-handover.ts or
+  reading-apparatus.css at all, so the merge cannot conflict on them.
+  Blob identity, #160 34daf42a against this branch's HEAD:
+    src/components/hash-target.tsx                      d79f2621  same
+    src/components/film-article/reading-outline.tsx     d61abd40  same
+    src/lib/reading-outline-handover.ts                 1abf3b20  same
+    src/styles/article/reading-apparatus.css            fc966045  same
+    src/styles/article/body.css                         27f37950  same
+    src/styles/tokens.css                               8481ea6a  same
+    src/app/layout.tsx                                  07ecfbe7  same
+    src/components/site-header.tsx                      f9a01f42  same
+    src/components/reader-initial-anchor.tsx            a73de6b1  DIFFERENT (this branch 9b2b5a9c)
+  The candidate's reader-initial-anchor.tsx is the anchor without this branch's
+  instrumentation: no ReleaseReason, no root.dataset.readerAnchor "holding"/"settled", no
+  data-reader-anchor-reason, -input or -aims (8 insertions, 44 deletions against this
+  branch's file). The hold logic itself is the same: 2500/120/1200 ms, 2 px, input listeners
+  on wheel/touchstart/pointerdown/keydown, start from document.fonts.ready.
+  Consequence: the S1 tree's reader path is the candidate's by construction, and it publishes
+  no data-reader-anchor-* signal. The reading-measure finding of audit doc section 15 carries
+  over by blob identity of the CSS, tokens and layout. The early-input measurements of
+  section 14 were taken on this branch's build and on NEXUS ae690a8, not on 34daf42a; they
+  are not claimed for the candidate here.
+
+6. Not established here
+  - The real reconciled tree: not published, so nothing was measured on it.
+  - Whether the union secret-scan workflow passes its own contract tests: MAX reports 11/11
+    on its rehearsal; not re-run here.
+  - Whether the candidate's early-input behaviour equals this branch's: see section 5.
+  - Nothing here changes #160 (34daf42a, HOLD), main, or any foreign ref.
+
+7. Reproduction
+  for r in 4fc661bf 6edf0d4a 34daf42a 6599d09f b5d9ac84; do
+    d=/tmp/tree-$r; rm -rf "$d"; mkdir -p "$d"; git archive "$r" | tar -x -C "$d"
+    cp tests/test-inventory.test.mjs "$d/tests/zz-inventory-runner.mjs"
+    (cd "$d" && node --test tests/zz-inventory-runner.mjs; npm ci --dry-run --ignore-scripts --no-audit --no-fund)
+  done
+  git merge-file -p /tmp/tree-34daf42a/package.json /tmp/tree-4fc661bf/package.json /tmp/tree-6edf0d4a/package.json
+  git merge-file -p /tmp/tree-34daf42a/package-lock.json /tmp/tree-4fc661bf/package-lock.json /tmp/tree-6edf0d4a/package-lock.json
+  Ephemeral raw outputs: /tmp/inv-6599d09f.txt, /tmp/inv-b5d9ac84.txt, /tmp/ci-pair.txt,
+  /tmp/ci-tree-6599d09f.txt, /tmp/ci-tree-b5d9ac84.txt, /tmp/s1/sim-main.txt,
+  /tmp/s1/sim-candidate.txt, /tmp/s1/merged-*.
