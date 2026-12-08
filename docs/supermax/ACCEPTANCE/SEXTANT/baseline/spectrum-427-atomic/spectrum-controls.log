@@ -1,0 +1,30 @@
+{"name":"full","status":1,"sampled":48,"defective":4}
+{"name":"clean","status":0,"sampled":1,"defective":0}
+{"name":"single-defect","status":1,"sampled":1,"defective":1}
+{"name":"right-edge","status":1,"sampled":6,"defective":2}
+{"name":"bottom-right","status":1,"sampled":1,"defective":1}
+{"name":"left-half","status":1,"sampled":24,"defective":1}
+{"name":"full-rect","status":1,"sampled":48,"defective":4}
+{"name":"negative","status":2,"reportCreated":false,"stderr":"--rect must be four non-negative integer coordinates: x,y,width,height\n"}
+{"name":"fractional","status":2,"reportCreated":false,"stderr":"--rect must be four non-negative integer coordinates: x,y,width,height\n"}
+{"name":"outside","status":2,"reportCreated":false,"stderr":"--rect 20,1,2,1 lies outside the 8x6 PNG\n"}
+{"name":"partly-outside","status":2,"reportCreated":false,"stderr":"--rect 7,0,2,1 lies outside the 8x6 PNG\n"}
+{"name":"empty","status":2,"reportCreated":false,"stderr":"--rect coordinates must be safe integers with positive width and height\n"}
+{"name":"malformed","status":2,"reportCreated":false,"stderr":"--rect must be four non-negative integer coordinates: x,y,width,height\n"}
+{"name":"too-large","status":2,"reportCreated":false,"stderr":"--rect coordinates must be safe integers with positive width and height\n"}
+{"name":"overflow-sum","status":2,"reportCreated":false,"stderr":"--rect 9007199254740991,0,1,1 lies outside the 8x6 PNG\n"}
+{"name":"trailing","status":2,"reportCreated":false,"stderr":"--rect must be four non-negative integer coordinates: x,y,width,height\n"}
+{"name":"empty-field","status":2,"reportCreated":false,"stderr":"--rect must be four non-negative integer coordinates: x,y,width,height\n"}
+{"name":"negative-zero","status":2,"reportCreated":false,"stderr":"--rect must be four non-negative integer coordinates: x,y,width,height\n"}
+{"name":"missing-rect","status":2,"stderr":"--rect requires a value\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n"}
+{"name":"missing-json","status":2,"stderr":"--json requires a value\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n"}
+{"name":"duplicate-rect","status":2,"stderr":"--rect may be specified only once\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n"}
+{"name":"unknown","status":2,"stderr":"Unknown option: --bogus\nUsage: node scripts/inspect-anomaly-frame.mjs <frame.png> [--rect x,y,width,height] [--json report.json]\n"}
+{"name":"separate-report","status":1}
+{"name":"direct","status":2,"sourceUnchanged":true,"beforeHash":"e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba","afterHash":"e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba","stderr":"Unsafe JSON report path /tmp/sextant83/spectrum-controls/alias-direct/source.png: JSON report path must not overwrite the input PNG\n"}
+{"name":"symlink-output","status":2,"sourceUnchanged":true,"beforeHash":"e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba","afterHash":"e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba","stderr":"Unsafe JSON report path /tmp/sextant83/spectrum-controls/alias-symlink-output/alias.png: JSON report path must not be a symbolic link\n"}
+{"name":"symlink-input","status":2,"sourceUnchanged":true,"beforeHash":"e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba","afterHash":"e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba","stderr":"Unsafe JSON report path /tmp/sextant83/spectrum-controls/alias-symlink-input/source.png: JSON report path must not overwrite the input PNG\n"}
+{"name":"hardlink-output","status":2,"sourceUnchanged":true,"beforeHash":"e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba","afterHash":"e1a20b8e53e2295666ceddbe46657110d66d6b0523c988f25486e95d3545a2ba","stderr":"Unsafe JSON report path /tmp/sextant83/spectrum-controls/alias-hardlink-output/alias.png: JSON report path must not alias the input PNG\n"}
+{"name":"direct-clean","status":2,"sourceUnchanged":true,"beforeHash":"a4f444e0cc54f6a8c2b620b66f781b4e22cb981b7a52af8039f75f5a34c816e4","afterHash":"a4f444e0cc54f6a8c2b620b66f781b4e22cb981b7a52af8039f75f5a34c816e4","stderr":"Unsafe JSON report path /tmp/sextant83/spectrum-controls/alias-direct-clean/source.png: JSON report path must not overwrite the input PNG\n"}
+{"name":"symlink-output-clean","status":2,"sourceUnchanged":true,"beforeHash":"a4f444e0cc54f6a8c2b620b66f781b4e22cb981b7a52af8039f75f5a34c816e4","afterHash":"a4f444e0cc54f6a8c2b620b66f781b4e22cb981b7a52af8039f75f5a34c816e4","stderr":"Unsafe JSON report path /tmp/sextant83/spectrum-controls/alias-symlink-output-clean/alias.png: JSON report path must not be a symbolic link\n"}
+{"name":"hardlink-output-clean","status":2,"sourceUnchanged":true,"beforeHash":"a4f444e0cc54f6a8c2b620b66f781b4e22cb981b7a52af8039f75f5a34c816e4","afterHash":"a4f444e0cc54f6a8c2b620b66f781b4e22cb981b7a52af8039f75f5a34c816e4","stderr":"Unsafe JSON report path /tmp/sextant83/spectrum-controls/alias-hardlink-output-clean/alias.png: JSON report path must not alias the input PNG\n"}

@@ -1,0 +1,72 @@
+{
+  "root": "/tmp/sextant83/spectrum",
+  "node": "v24.23.0",
+  "results": [
+    {
+      "mode": "new",
+      "status": 0,
+      "sourceHash": "598860eb3e8feb9f031f3b22cf038520e0970d53e5daa90f1dec24c14d887c67",
+      "reportText": "{\n  \"schema\": \"dmr-anomaly-frame-profile/v1\",\n  \"file\": \"source.png\",\n  \"dimensions\": {\n    \"width\": 3,\n    \"height\": 2\n  },\n  \"sampleRect\": {\n    \"x\": 0,\n    \"y\": 0,\n    \"width\": 3,\n    \"height\": 2\n  },\n  \"sampled\": 6,\n  \"defective\": 0,\n  \"share\": 0,\n  \"alphaHistogram\": [],\n  \"firstPixels\": [],\n  \"defectBounds\": null,\n  \"hottestRows\": [],\n  \"hottestColumns\": [],\n  \"verdicts\": {\n    \"sampledOpaque\": true,\n    \"strictAlpha255\": \"pass\",\n    \"leakVote\": \"not-assessed-by-this-profiler\"\n  },\n  \"limitation\": \"PNG alpha profile only; this does not establish the sampled contrast box, capture cause, or a WCAG verdict.\"\n}\n",
+      "temporaryFiles": [],
+      "hookReceipt": null,
+      "stderr": ""
+    },
+    {
+      "mode": "existing",
+      "status": 0,
+      "sourceHash": "598860eb3e8feb9f031f3b22cf038520e0970d53e5daa90f1dec24c14d887c67",
+      "reportText": "{\n  \"schema\": \"dmr-anomaly-frame-profile/v1\",\n  \"file\": \"source.png\",\n  \"dimensions\": {\n    \"width\": 3,\n    \"height\": 2\n  },\n  \"sampleRect\": {\n    \"x\": 0,\n    \"y\": 0,\n    \"width\": 3,\n    \"height\": 2\n  },\n  \"sampled\": 6,\n  \"defective\": 0,\n  \"share\": 0,\n  \"alphaHistogram\": [],\n  \"firstPixels\": [],\n  \"defectBounds\": null,\n  \"hottestRows\": [],\n  \"hottestColumns\": [],\n  \"verdicts\": {\n    \"sampledOpaque\": true,\n    \"strictAlpha255\": \"pass\",\n    \"leakVote\": \"not-assessed-by-this-profiler\"\n  },\n  \"limitation\": \"PNG alpha profile only; this does not establish the sampled contrast box, capture cause, or a WCAG verdict.\"\n}\n",
+      "temporaryFiles": [],
+      "hookReceipt": null,
+      "stderr": ""
+    },
+    {
+      "mode": "symlink-swap",
+      "status": 0,
+      "sourceHash": "598860eb3e8feb9f031f3b22cf038520e0970d53e5daa90f1dec24c14d887c67",
+      "reportText": "{\n  \"schema\": \"dmr-anomaly-frame-profile/v1\",\n  \"file\": \"source.png\",\n  \"dimensions\": {\n    \"width\": 3,\n    \"height\": 2\n  },\n  \"sampleRect\": {\n    \"x\": 0,\n    \"y\": 0,\n    \"width\": 3,\n    \"height\": 2\n  },\n  \"sampled\": 6,\n  \"defective\": 0,\n  \"share\": 0,\n  \"alphaHistogram\": [],\n  \"firstPixels\": [],\n  \"defectBounds\": null,\n  \"hottestRows\": [],\n  \"hottestColumns\": [],\n  \"verdicts\": {\n    \"sampledOpaque\": true,\n    \"strictAlpha255\": \"pass\",\n    \"leakVote\": \"not-assessed-by-this-profiler\"\n  },\n  \"limitation\": \"PNG alpha profile only; this does not establish the sampled contrast box, capture cause, or a WCAG verdict.\"\n}\n",
+      "temporaryFiles": [],
+      "hookReceipt": {
+        "from": "/tmp/sextant83/atomic-controls/symlink-swap/.report.json.3e42088d-6a07-4114-bee6-5f2171b50445.tmp",
+        "to": "/tmp/sextant83/atomic-controls/symlink-swap/report.json",
+        "mode": "symlink"
+      },
+      "stderr": ""
+    },
+    {
+      "mode": "hardlink-swap",
+      "status": 0,
+      "sourceHash": "598860eb3e8feb9f031f3b22cf038520e0970d53e5daa90f1dec24c14d887c67",
+      "reportText": "{\n  \"schema\": \"dmr-anomaly-frame-profile/v1\",\n  \"file\": \"source.png\",\n  \"dimensions\": {\n    \"width\": 3,\n    \"height\": 2\n  },\n  \"sampleRect\": {\n    \"x\": 0,\n    \"y\": 0,\n    \"width\": 3,\n    \"height\": 2\n  },\n  \"sampled\": 6,\n  \"defective\": 0,\n  \"share\": 0,\n  \"alphaHistogram\": [],\n  \"firstPixels\": [],\n  \"defectBounds\": null,\n  \"hottestRows\": [],\n  \"hottestColumns\": [],\n  \"verdicts\": {\n    \"sampledOpaque\": true,\n    \"strictAlpha255\": \"pass\",\n    \"leakVote\": \"not-assessed-by-this-profiler\"\n  },\n  \"limitation\": \"PNG alpha profile only; this does not establish the sampled contrast box, capture cause, or a WCAG verdict.\"\n}\n",
+      "temporaryFiles": [],
+      "hookReceipt": {
+        "from": "/tmp/sextant83/atomic-controls/hardlink-swap/.report.json.80d093ea-9cf9-4222-ad85-f201cad4e1b0.tmp",
+        "to": "/tmp/sextant83/atomic-controls/hardlink-swap/report.json",
+        "mode": "hardlink"
+      },
+      "stderr": ""
+    },
+    {
+      "mode": "rename-failure",
+      "status": 2,
+      "sourceHash": "598860eb3e8feb9f031f3b22cf038520e0970d53e5daa90f1dec24c14d887c67",
+      "reportText": "pre-existing report\n",
+      "temporaryFiles": [],
+      "hookReceipt": {
+        "from": "/tmp/sextant83/atomic-controls/rename-failure/.report.json.4fcb5875-ddc6-46f0-818c-cd190be4e576.tmp",
+        "to": "/tmp/sextant83/atomic-controls/rename-failure/report.json",
+        "mode": "failure"
+      },
+      "stderr": "Cannot write JSON report /tmp/sextant83/atomic-controls/rename-failure/report.json: controlled rename failure\n"
+    },
+    {
+      "mode": "symlink-parent",
+      "status": 0,
+      "sourceHash": "598860eb3e8feb9f031f3b22cf038520e0970d53e5daa90f1dec24c14d887c67",
+      "reportText": "{\n  \"schema\": \"dmr-anomaly-frame-profile/v1\",\n  \"file\": \"source.png\",\n  \"dimensions\": {\n    \"width\": 3,\n    \"height\": 2\n  },\n  \"sampleRect\": {\n    \"x\": 0,\n    \"y\": 0,\n    \"width\": 3,\n    \"height\": 2\n  },\n  \"sampled\": 6,\n  \"defective\": 0,\n  \"share\": 0,\n  \"alphaHistogram\": [],\n  \"firstPixels\": [],\n  \"defectBounds\": null,\n  \"hottestRows\": [],\n  \"hottestColumns\": [],\n  \"verdicts\": {\n    \"sampledOpaque\": true,\n    \"strictAlpha255\": \"pass\",\n    \"leakVote\": \"not-assessed-by-this-profiler\"\n  },\n  \"limitation\": \"PNG alpha profile only; this does not establish the sampled contrast box, capture cause, or a WCAG verdict.\"\n}\n",
+      "temporaryFiles": [],
+      "hookReceipt": null,
+      "stderr": ""
+    }
+  ]
+}

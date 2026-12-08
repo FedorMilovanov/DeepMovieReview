@@ -1,0 +1,581 @@
+[
+  {
+    "variant": "old",
+    "scenario": "normal",
+    "before": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 0,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 0
+    },
+    "after": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 0
+    },
+    "settled": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 4,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 0
+    },
+    "rehover": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 0
+    },
+    "postBytes": 45221,
+    "requestEvents": [
+      {
+        "type": "request",
+        "id": "6872.81",
+        "t": 1796698781818
+      },
+      {
+        "type": "finished",
+        "id": "6872.81",
+        "bytes": 46066,
+        "t": 1796698785721
+      }
+    ]
+  },
+  {
+    "variant": "old",
+    "scenario": "normal",
+    "before": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 0,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 0
+    },
+    "after": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 0
+    },
+    "settled": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 4,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 0
+    },
+    "rehover": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 0
+    },
+    "postBytes": 45221,
+    "requestEvents": [
+      {
+        "type": "request",
+        "id": "6894.81",
+        "t": 1796698790883
+      },
+      {
+        "type": "finished",
+        "id": "6894.81",
+        "bytes": 46066,
+        "t": 1796698794683
+      }
+    ]
+  },
+  {
+    "variant": "old",
+    "scenario": "normal",
+    "before": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 0,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 0
+    },
+    "after": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 0
+    },
+    "settled": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 4,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 0
+    },
+    "rehover": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 0
+    },
+    "postBytes": 45221,
+    "requestEvents": [
+      {
+        "type": "request",
+        "id": "6915.79",
+        "t": 1796698799950
+      },
+      {
+        "type": "finished",
+        "id": "6915.79",
+        "bytes": 46066,
+        "t": 1796698803734
+      }
+    ]
+  },
+  {
+    "variant": "old",
+    "scenario": "late-play-rejection",
+    "before": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "false",
+      "playInjections": 1
+    },
+    "after": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 1
+    },
+    "settled": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 1
+    },
+    "rehover": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 2
+    },
+    "postBytes": null,
+    "requestEvents": []
+  },
+  {
+    "variant": "old",
+    "scenario": "late-play-rejection",
+    "before": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "false",
+      "playInjections": 1
+    },
+    "after": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 1
+    },
+    "settled": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 1
+    },
+    "rehover": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 2
+    },
+    "postBytes": null,
+    "requestEvents": []
+  },
+  {
+    "variant": "old",
+    "scenario": "late-play-rejection",
+    "before": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "false",
+      "playInjections": 1
+    },
+    "after": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 1
+    },
+    "settled": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 1
+    },
+    "rehover": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 2
+    },
+    "postBytes": null,
+    "requestEvents": []
+  },
+  {
+    "variant": "revised",
+    "scenario": "normal",
+    "before": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 0,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 0
+    },
+    "after": {
+      "src": null,
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 0
+    },
+    "settled": {
+      "src": null,
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 0
+    },
+    "rehover": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 0
+    },
+    "postBytes": 0,
+    "requestEvents": [
+      {
+        "type": "request",
+        "id": "7052.81",
+        "t": 1796698836141
+      },
+      {
+        "type": "failed",
+        "id": "7052.81",
+        "error": "net::ERR_ABORTED",
+        "canceled": true,
+        "t": 1796698836188
+      }
+    ]
+  },
+  {
+    "variant": "revised",
+    "scenario": "normal",
+    "before": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 0,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 0
+    },
+    "after": {
+      "src": null,
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 0
+    },
+    "settled": {
+      "src": null,
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 0
+    },
+    "rehover": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 0
+    },
+    "postBytes": 0,
+    "requestEvents": [
+      {
+        "type": "request",
+        "id": "7073.81",
+        "t": 1796698845137
+      },
+      {
+        "type": "failed",
+        "id": "7073.81",
+        "error": "net::ERR_ABORTED",
+        "canceled": true,
+        "t": 1796698845191
+      }
+    ]
+  },
+  {
+    "variant": "revised",
+    "scenario": "normal",
+    "before": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 0,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 0
+    },
+    "after": {
+      "src": null,
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 0
+    },
+    "settled": {
+      "src": null,
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 0
+    },
+    "rehover": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 0
+    },
+    "postBytes": 0,
+    "requestEvents": [
+      {
+        "type": "request",
+        "id": "7095.79",
+        "t": 1796698854113
+      },
+      {
+        "type": "failed",
+        "id": "7095.79",
+        "error": "net::ERR_ABORTED",
+        "canceled": true,
+        "t": 1796698854162
+      }
+    ]
+  },
+  {
+    "variant": "revised",
+    "scenario": "late-play-rejection",
+    "before": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "false",
+      "playInjections": 1
+    },
+    "after": {
+      "src": null,
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 1
+    },
+    "settled": {
+      "src": null,
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 1
+    },
+    "rehover": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 2
+    },
+    "postBytes": null,
+    "requestEvents": []
+  },
+  {
+    "variant": "revised",
+    "scenario": "late-play-rejection",
+    "before": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "false",
+      "playInjections": 1
+    },
+    "after": {
+      "src": null,
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 1
+    },
+    "settled": {
+      "src": null,
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 1
+    },
+    "rehover": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 2
+    },
+    "postBytes": null,
+    "requestEvents": []
+  },
+  {
+    "variant": "revised",
+    "scenario": "late-play-rejection",
+    "before": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "false",
+      "playInjections": 1
+    },
+    "after": {
+      "src": null,
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 1
+    },
+    "settled": {
+      "src": null,
+      "paused": true,
+      "readyState": 0,
+      "videoPlaying": null,
+      "svgHidden": null,
+      "saver": "true",
+      "playInjections": 1
+    },
+    "rehover": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4,
+      "videoPlaying": "true",
+      "svgHidden": "true",
+      "saver": "false",
+      "playInjections": 2
+    },
+    "postBytes": null,
+    "requestEvents": []
+  }
+]
