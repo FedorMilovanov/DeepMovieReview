@@ -56,7 +56,7 @@ test("a red scan names its findings instead of dying silently", () => {
 test("the scan reads a config that extends, never replaces, the default rules", () => {
   assert.match(workflow, /--config=\/repo\/\.gitleaks\.toml/);
   assert.match(gitleaksConfig, /\[extend\]\s*\n\s*useDefault = true/);
-  assert.equal((gitleaksConfig.match(/\[\[allowlists\]\]/g) ?? []).length, 1);
+  assert.equal((gitleaksConfig.match(/\[\[allowlists\]\]/g) ?? []).length, 2);
 });
 
 test("Gitleaks extends default rules and scopes its false-positive suppression narrowly", () => {
@@ -66,11 +66,23 @@ test("Gitleaks extends default rules and scopes its false-positive suppression n
   // Suppression is pinned to that single commit and exact path: every other
   // commit, path and rule stays under the full-history scan.
   assert.match(gitleaksConfig, /^\[extend\]\nuseDefault = true$/m);
-  assert.equal((gitleaksConfig.match(/^\[\[allowlists\]\]$/gm) ?? []).length, 1);
+  // Two narrow suppressions, each one commit + one path + one rule. The count is
+  // pinned so a broad allowlist cannot be added casually: CI 48022415341 flagged
+  // a public commit SHA in an archived review note, and the fix had to keep the
+  // same shape rather than suppress the path or the rule.
+  assert.equal((gitleaksConfig.match(/^\[\[allowlists\]\]$/gm) ?? []).length, 2);
   assert.match(gitleaksConfig, /^condition = "AND"$/m);
   assert.ok(gitleaksConfig.includes('commits = ["6b48feafe45628957424826bc30892f76b3abfb3"]'));
   assert.ok(gitleaksConfig.includes("paths = ['''^\\.capture/gm-02/canonical-finding/provenance-checksum/occurrence-audit\\.json$''']"));
   assert.ok(gitleaksConfig.includes('targetRules = ["generic-api-key"]'));
+  assert.ok(gitleaksConfig.includes('commits = ["04320a223ef25da48f48c3c276a0f2d3c4f948d5"]'), "the SHA false positive is pinned to its own commit");
+  for (const block of gitleaksConfig.split("[[allowlists]]").slice(1)) {
+    assert.match(block, /^condition = "AND"$/m, "every suppression must be conjunctive");
+    assert.match(block, /^commits = \[/m, "every suppression must name commits");
+    assert.match(block, /^paths = \[/m, "every suppression must name paths");
+    assert.match(block, /^targetRules = \[/m, "every suppression must name rules");
+    assert.doesNotMatch(block, /^commits = \[\]/m);
+  }
   assert.doesNotMatch(gitleaksConfig, /^\s*(?:regexes|stopwords)\s*=/m);
 });
 
