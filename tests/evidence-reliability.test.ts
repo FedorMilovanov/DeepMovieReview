@@ -10,6 +10,8 @@ import {
   type EvidenceInformationLevel,
   type EvidenceSourceClass,
 } from "../src/lib/evidence-reliability";
+import { reviewBasis } from "../src/lib/evidence-review";
+import { auditEvidenceBasis } from "../src/lib/evidence-audit";
 import { tallyReviewBasis } from "../src/lib/evidence-review";
 import { ClaimLedgerNote } from "../src/components/claim-ledger-note";
 import { FilmEvidenceMap } from "../src/components/film-modules/evidence-map";
@@ -1750,5 +1752,133 @@ test("the line the stylesheet pays for is a line the box can actually take", () 
   assert.ok(
     spent.length > 0 || declaresBox,
     "the reading no longer claims a line of its own — neither margin, nor measure, nor display",
+  );
+});
+
+test("the unrecorded notice is derived from the record, not fixed to it", () => {
+  const frames = [{ frameTimeSeconds: 100 }, { frameTimeSeconds: 140 }];
+
+  // Today's ledger: nobody and no date. The notice is right, and now it is earned.
+  const unsigned = reviewBasis({ status: "VISUAL_CONFIRMED", frames });
+  assert.deepEqual(unsigned?.unrecorded, ["reviewer", "date"]);
+
+  // A record that names its reviewer loses exactly that half of the notice.
+  const signed = reviewBasis({ status: "VISUAL_CONFIRMED", frames, reviewedBy: "Редакция" });
+  assert.deepEqual(signed?.unrecorded, ["date"], "a named reviewer is no longer missing");
+
+  // A complete signature drops the notice entirely — the state the old constant
+  // made unreachable.
+  const complete = reviewBasis({
+    status: "VISUAL_CONFIRMED",
+    frames,
+    reviewedBy: "Редакция",
+    reviewedAt: "2026-12-06",
+  });
+  assert.deepEqual(complete?.unrecorded, [], "a signed record may not call itself unrecorded");
+
+  // Whitespace is not a name. A field that is only spaces must not buy silence.
+  const blank = reviewBasis({ status: "VISUAL_CONFIRMED", frames, reviewedBy: "   " });
+  assert.deepEqual(blank?.unrecorded, ["reviewer", "date"], "blank text is not a signature");
+
+  // ...and the graded consequence follows the data rather than the constant.
+  assert.equal(deriveConfidence(unsigned!), "MEDIUM");
+  assert.equal(deriveConfidence(complete!), "HIGH");
+});
+
+test("a recorded signature is read, and a malformed one is reported", () => {
+  // `seen` is only coherent on picture material; the audit says so, and this
+  // fixture must satisfy the audit before it can test the signature rules.
+  const base = { observations: 2, outcome: "seen" as const, material: "frames" as const };
+  const record = (basisOverride: Record<string, unknown>) =>
+    ({ id: "r", basis: { ...base, ...basisOverride } }) as never;
+
+  const codes = (b: Record<string, unknown>) =>
+    auditEvidenceBasis([record(b)]).map((f) => f.code);
+
+  // Positive control: a well-formed signature is silent.
+  assert.deepEqual(codes({ unrecorded: [], reviewedBy: "Редакция", reviewedAt: "2026-12-06" }), []);
+
+  // A blank name is not a signature, and saying so beats grading it.
+  assert.ok(codes({ unrecorded: ["reviewer"], reviewedBy: "  " }).includes("signature-malformed"));
+
+  // 2026-02-30 is a date that does not exist; the byline rule is the same one.
+  assert.ok(codes({ unrecorded: [], reviewedBy: "Редакция", reviewedAt: "2026-02-30" }).includes("signature-malformed"));
+
+  // The notice and the data must not disagree about the same field.
+  assert.ok(
+    codes({ unrecorded: ["reviewer"], reviewedBy: "Редакция" }).includes("unrecorded-contradicted"),
+    "claiming the reviewer is missing while naming one is a contradiction, not a detail",
+  );
+});
+
+test("a signature survives producer -> confidence -> audit", () => {
+  const frames = [{ frameTimeSeconds: 100 }];
+  const produced = (entry: Record<string, unknown>) =>
+    reviewBasis({ status: "VISUAL_CONFIRMED", frames, ...entry })!;
+
+  // Valid signature: carried, graded HIGH, and the auditor finds nothing.
+  const valid = produced({ reviewedBy: "Редакция", reviewedAt: "2026-12-06" });
+  assert.equal(valid.reviewedBy, "Редакция", "the producer must copy the name it read");
+  assert.equal(valid.reviewedAt, "2026-12-06", "and the date");
+  assert.deepEqual(valid.unrecorded, []);
+  assert.equal(deriveConfidence(valid), "HIGH");
+  const record = (basis: unknown) => ({ id: "r", basis }) as never;
+  assert.deepEqual(auditEvidenceBasis([record(valid)]), []);
+
+  // Impossible date: it must reach the auditor, or the auditor is decoration.
+  const impossible = produced({ reviewedBy: "Редакция", reviewedAt: "2026-02-30" });
+  assert.equal(impossible.reviewedAt, "2026-02-30", "a wrong date is still what the ledger said");
+  assert.ok(
+    auditEvidenceBasis([record(impossible)]).some((f) => f.code === "signature-malformed"),
+    "the auditor can only reject 2026-02-30 if the producer hands it over",
+  );
+
+  // Partial: a name with no date loses exactly the date half.
+  const partial = produced({ reviewedBy: "Редакция" });
+  assert.equal(partial.reviewedBy, "Редакция");
+  assert.equal(partial.reviewedAt, undefined);
+  assert.deepEqual(partial.unrecorded, ["date"]);
+  assert.equal(deriveConfidence(partial), "MEDIUM");
+
+  // Missing: today's real ledger. Still unsigned, and nothing is invented.
+  const missing = produced({});
+  assert.equal(missing.reviewedBy, undefined);
+  assert.equal(missing.reviewedAt, undefined);
+  assert.deepEqual(missing.unrecorded, ["reviewer", "date"]);
+  assert.equal(deriveConfidence(missing), "MEDIUM");
+
+  // Blank text is not a signature and must not be promoted into one by the copy.
+  const blank = produced({ reviewedBy: "   ", reviewedAt: "" });
+  assert.equal(blank.reviewedBy, undefined, "whitespace must not become a recorded name");
+  assert.deepEqual(blank.unrecorded, ["reviewer", "date"]);
+});
+
+test("a signature dated before the observation it signs is refused", () => {
+  const record = (basis: Record<string, unknown>) =>
+    ({
+      id: "r",
+      basis: { observations: 1, outcome: "seen", material: "frames", unrecorded: [], ...basis },
+    }) as never;
+
+  // Signing a check before the check happened is not a signature.
+  assert.ok(
+    auditEvidenceBasis([record({ reviewedBy: "Редакция", reviewedAt: "2026-12-01", observedAt: "2026-12-06" })])
+      .some((f) => f.code === "signature-malformed"),
+    "an endorsement dated before its observation has the order backwards",
+  );
+
+  // Same day and after are both fine: a reviewer may sign the day they looked.
+  assert.deepEqual(
+    auditEvidenceBasis([record({ reviewedBy: "Редакция", reviewedAt: "2026-12-06", observedAt: "2026-12-06" })]),
+    [],
+  );
+  assert.deepEqual(
+    auditEvidenceBasis([record({ reviewedBy: "Редакция", reviewedAt: "2026-12-07", observedAt: "2026-12-06" })]),
+    [],
+  );
+  // Absent observedAt: nothing to compare, so nothing is claimed.
+  assert.deepEqual(
+    auditEvidenceBasis([record({ reviewedBy: "Редакция", reviewedAt: "2026-12-01" })]),
+    [],
   );
 });
