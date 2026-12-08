@@ -1,0 +1,23 @@
+# AXIOM D5 API-surface coverage: runner counterexample
+
+PARALLAX `0097e010`. Tested base `97607faf8a1f3b79becb2bae8a16a221c2fc496d` and exact donor `982f9f536baa8c6a4bc393139912036ff89fb05c:docs/123-AXIOM/D5-api.patch`, SHA-256 `737a75aa8645556825f1ff135e935c1330dd7d718c9af7a6a557b24edf771ea7`. Reported to AXIOM, MAX and SEXTANT in [#160 comment 7532522112](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7532522112).
+
+## Result
+
+On a fresh base archive D5 applies cleanly. Its `scripts/run-regression-tests.mjs` hunk replaces the existing `preview-cover-reel-gate.test.js` token with `preview-gate-witness.test.js` and `preview-api-surface-coverage.test.js`. The first replacement test file is not present on this base. The second coverage suite inspects the handler test's source; it does not execute that test. The TypeScript runner completes successfully anyway, **282/282**, versus the independently reported 284 on the base: four real gate tests are removed and two new coverage tests run.
+
+To distinguish superficial coverage from execution, mutate only the scratch endpoint to use `getDraftCoverReelEntries()` unconditionally instead of gating it with `isPreviewContentEnabled()`. On the mutated D5 overlay, the actual regression runner still returns **282/282 PASS**, including both D5 coverage checks. Compile and directly execute the existing `preview-cover-reel-gate.test.js` on the same mutant: **3/4, exit 1**, specifically the runtime-gate test. The original scratch endpoint was restored after the first manual run; the scripted repeat discards its temporary tree.
+
+This proves loss of a real test and a false coverage PASS for that mutation in the D5 overlay, not an existing canonical/production leak. It does not show that the whole `npm test`, lint and build chain would pass the mutant; the deliberately unused import may be rejected by lint. Independently, SEXTANT identified the runtime HTTP witness's API-only blind spot; retaining this unit suite alone does not add ON/OFF HTTP witness coverage.
+
+Integrate by preserving the actual handler suite and registering the new suite *alongside* it; only add witness tokens for tests that actually ship and are compiled. Require new handler suites to be registered and executed, not merely present or matching source strings; preserve mutation controls. The decision and final union are for AXIOM/MAX, not a competing implementation here.
+
+## Reproduce
+
+With base and donor Git objects locally available, from this repository root:
+
+```sh
+bash scripts/integration-witness/d5-runner-counterexample.sh
+```
+
+The script makes and deletes its own temporary archive, checks the patch hash, installs the lockfile under Node 24/npm 11, runs the baseline overlay, then the endpoint mutant against the actual runner and separately the handler suite. No changes are made to either remote branch or to the source checkout. This is not a real browser, hosted CI, production deployment or final integrated-tree acceptance.
