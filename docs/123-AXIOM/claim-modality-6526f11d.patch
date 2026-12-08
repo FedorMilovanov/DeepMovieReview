@@ -1,0 +1,226 @@
+diff --git a/src/lib/film-article-integrity.ts b/src/lib/film-article-integrity.ts
+index c8cb3be..de8ae83 100644
+--- a/src/lib/film-article-integrity.ts
++++ b/src/lib/film-article-integrity.ts
+@@ -269,7 +269,7 @@ function checkProse(
+   }
+ }
+ 
+-function checkCorrectionRow(
++export function checkCorrectionRow(
+   row: ArticleCorrectionRow,
+   path: string,
+   sectionLevel: SpoilerLevel,
+@@ -281,14 +281,47 @@ function checkCorrectionRow(
+   checkContentLevel(row.contentSpoilerLevel, `${path}/content`, sectionLevel, errors);
+   const refs = [...(row.evidenceId ? [row.evidenceId] : []), ...(row.evidenceIds ?? [])];
+   if (row.evidenceIds && row.evidenceIds.length === 0) errors.push(`${path}: evidenceIds must not be empty.`);
+-  const cited = [refs.length ? "evidence" : null, row.measurement ? "measurement" : null, row.absentFromMaster ? "absent" : null].filter(Boolean);
+-  if (cited.length === 0) {
+-    errors.push(`${path}: a correction must cite evidence, a measurement, or declare absentFromMaster.`);
++  // A declaration that a beat is absent is an assertion, not a citation for
++  // itself. The old code counted `absentFromMaster` as one of the "cited"
++  // grounds, so a row could assert "this is not in the master" and be accepted
++  // on the strength of that same assertion. What backs the assertion has to be
++  // recorded somewhere: the ledger entry that established the master has no
++  // such beat, or a measurement that combed the range.
++  const cited = [refs.length ? "evidence" : null, row.measurement ? "measurement" : null].filter(Boolean);
++  if (row.absentFromMaster) {
++    if (cited.length > 0) {
++      errors.push(`${path}: a correction for an absent beat cannot also cite evidence or a measurement.`);
++    } else if (!row.absenceBasis) {
++      errors.push(
++        `${path}: a correction for an absent beat must record how its absence was established (absenceBasis).`,
++      );
++    } else {
++      // A picture sweep is not evidence about sound. `frame-sweep` watches the
++      // image and never hears the track, so it cannot establish that a line,
++      // a cue or a noise is missing — an off-screen voice leaves every frame
++      // untouched. This was accepted as proof of a silent beat before the
++      // modality was named, which is the same defect as citing an assertion
++      // to support itself, one level down.
++      if (!row.absenceOf) {
++        errors.push(
++          `${path}: an absent beat must say what is missing (absenceOf: "picture" | "sound").`,
++        );
++      }
++      if (row.absenceOf === "sound" && row.absenceBasis === "frame-sweep") {
++        errors.push(
++          `${path}: a frame sweep cannot establish that sound is absent — it never examines the track.`,
++        );
++      }
++      if (row.absenceOf === "picture" && row.absenceBasis === "audio-audit") {
++        errors.push(
++          `${path}: an audio audit cannot establish that a picture is absent.`,
++        );
++      }
++    }
++  } else if (cited.length === 0) {
++    errors.push(`${path}: a correction must cite evidence or a measurement.`);
+     return;
+   }
+-  if (row.absentFromMaster && cited.length > 1) {
+-    errors.push(`${path}: a correction for an absent beat cannot also cite evidence or a measurement.`);
+-  }
+   for (const id of duplicates(refs)) errors.push(`${path}: duplicate evidence reference "${id}".`);
+   for (const id of refs) {
+     const evidence = context.evidenceById.get(id);
+@@ -660,7 +693,14 @@ export function validateFilmArticle(
+     let supported = Boolean(section.support);
+     for (const block of section.blocks) {
+       if ("support" in block && block.support) supported = true;
+-      if (block.kind === "timeline" || block.kind === "corrections") supported = true;
++      // A timeline cites the material it summarises. A corrections block does
++      // not: "the beat is absent" with no recorded basis is the weakest claim in
++      // the article, and it used to make its whole section count as supported.
++      // A correction backed by evidence or a measurement still can.
++      if (block.kind === "timeline") supported = true;
++      if (block.kind === "corrections" && block.rows.some((row) => row.absenceBasis || row.evidenceId || row.evidenceIds?.length || row.measurement)) {
++        supported = true;
++      }
+       checkBlock(block, section.spoilerLevel, `${sectionPath}/${block.id}`, context, errors);
+       if (proseKinds.has(block.kind)) proseLength += blockText(block).length;
+     }
+diff --git a/src/lib/film-package.ts b/src/lib/film-package.ts
+index 62a268c..9a0ee0c 100644
+--- a/src/lib/film-package.ts
++++ b/src/lib/film-package.ts
+@@ -678,8 +678,25 @@ export type ArticleCorrectionRow = {
+   /**
+    * True only for a correction whose point is that the beat does not exist.
+    * Such a row must not cite evidence for something it claims is absent.
++   *
++   * The assertion needs its own record: how the absence was established, and —
++   * necessarily — in which modality:
++   *
++   *   `master-audit`  a recorded account of the master covering the span
++   *   `frame-sweep`   a systematic pass over the *picture*
++   *   `audio-audit`   a systematic pass over the *sound*
++   *   `running-time`  the beat does not fit the measured duration
++   *
++   * The modality is the point. A frame sweep cannot establish that a line of
++   * dialogue is absent: it watches pictures and never hears the track. Music,
++   * a voice-over or an off-screen line leave the frames unchanged, so
++   * `frame-sweep` is not evidence about sound and must not be accepted as it.
++   * `absentFromMaster` therefore also has to say *what* is claimed missing.
+    */
+   absentFromMaster?: boolean;
++  /** What kind of thing the row claims is absent. */
++  absenceOf?: "picture" | "sound";
++  absenceBasis?: "master-audit" | "frame-sweep" | "audio-audit" | "running-time";
+ };
+ 
+ export type ArticleDuelSide = {
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index ca7fc8c..018c96a 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -60,7 +60,7 @@ import {
+   characterPresentationLabels,
+   identificationLabels,
+ } from "../src/lib/presentation-labels";
+-import { validateFilmArticle } from "../src/lib/film-article-integrity";
++import { checkCorrectionRow, validateFilmArticle } from "../src/lib/film-article-integrity";
+ import { reviewBasis, tallyReviewBasis } from "../src/lib/evidence-review";
+ import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "../src/lib/presentation-labels";
+ import {
+@@ -8513,3 +8513,99 @@ test("a session invitation prints the clock of the session it opens, not one typ
+   // not being printed twice by accident.
+   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+ });
++
++test("an absent beat is an assertion that must say how the absence was established", () => {
++  // The defect: `absentFromMaster` was counted among the row's cited grounds, so
++  // "this is not in the master" was accepted on the strength of itself. Nothing
++  // in the data uses the flag today, which means the hole was reachable only by
++  // writing a new row — the worst kind of hole to leave open.
++  const context = { evidenceById: new Map(), realFilm: true } as never;
++  const run = (row: Record<string, unknown>): string[] => {
++    const errors: string[] = [];
++    const base = {
++      id: "absent-row",
++      commonClaim: "общее утверждение",
++      onScreen: "что видно",
++      contentSpoilerLevel: "NONE" as const,
++    };
++    // eslint-disable-next-line @typescript-eslint/no-explicit-any
++    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
++    return errors;
++  };
++
++  assert.ok(
++    run({ absentFromMaster: true }).some((e) => /absenceBasis/.test(e)),
++    "declaring a beat absent without recording how it was established must fail",
++  );
++  assert.deepEqual(
++    run({ absentFromMaster: true, absenceBasis: "frame-sweep", absenceOf: "picture" }),
++    [],
++    "positive control: a recorded basis and modality satisfy the check",
++  );
++  assert.ok(
++    run({ absentFromMaster: true, absenceBasis: "frame-sweep", measurement: { pointer: "x", value: 1 } }).length > 0,
++    "an absent beat still cannot also cite evidence or a measurement",
++  );
++});
++
++test("a frame sweep cannot prove that sound is absent", () => {
++  // Watching pictures is not listening. An off-screen voice, a cue or a
++  // voice-over leaves every frame untouched, so a picture sweep is silent
++  // evidence about sound — the same defect as citing an assertion to support
++  // itself, one level down.
++  const context = { evidenceById: new Map(), realFilm: true } as never;
++  const run = (row: Record<string, unknown>): string[] => {
++    const errors: string[] = [];
++    const base = {
++      id: "a",
++      commonClaim: "c",
++      onScreen: "o",
++      contentSpoilerLevel: "NONE" as const,
++      absentFromMaster: true,
++    };
++    // eslint-disable-next-line @typescript-eslint/no-explicit-any
++    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
++    return errors;
++  };
++
++  assert.ok(
++    run({ absenceOf: "sound", absenceBasis: "frame-sweep" }).some((e) => /never examines the track/.test(e)),
++    "a frame sweep offered as proof of silence must be refused",
++  );
++  assert.ok(
++    run({ absenceBasis: "frame-sweep" }).some((e) => /absenceOf/.test(e)),
++    "an absent beat must say which modality it is about",
++  );
++  // Positive controls, so the rule does not simply reject every absence.
++  assert.deepEqual(run({ absenceOf: "picture", absenceBasis: "frame-sweep" }), [], "a picture sweep proves a picture absence");
++  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "audio-audit" }), [], "an audio audit proves a sound absence");
++  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "master-audit" }), [], "a master audit covers both");
++  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "running-time" }), [], "duration arithmetic is modality-independent");
++});
++
++test("a corrections block of bare absences does not make its section supported", () => {
++  // The third hole: any `corrections` block set `supported = true`, so a section
++  // whose only content was a row saying "this beat is absent" counted as
++  // evidence-supported. Asserting the rule at source level because driving the
++  // whole validator needs a three-section, 2000-character article to reach the
++  // section loop at all — the fixture would be testing the fixture.
++  const source = readFileSync("src/lib/film-article-integrity.ts", "utf8");
++  assert.doesNotMatch(
++    source,
++    /block\.kind === "corrections"\) supported = true;/,
++    "a corrections block must not be support merely by existing",
++  );
++  assert.match(
++    source,
++    /block\.kind === "corrections" && block\.rows\.some\(/,
++    "a corrections block counts only when a row records evidence, a measurement or an absence basis",
++  );
++  // And the row-level rule the section rule depends on.
++  assert.match(
++    source,
++    /a correction for an absent beat must record how its absence was established/,
++    "an absence still needs its own record",
++  );
++  // Positive control: the timeline branch, which is legitimate support, is untouched.
++  assert.match(source, /block\.kind === "timeline"\) supported = true;/, "a timeline still supports its section");
++});

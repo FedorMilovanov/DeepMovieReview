@@ -679,8 +679,8 @@ export type ArticleCorrectionRow = {
    * True only for a correction whose point is that the beat does not exist.
    * Such a row must not cite evidence for something it claims is absent.
    *
-   * The assertion needs its own record: how the absence was established. One of
-   * How the absence was established, and — necessarily — in which modality:
+   * The assertion needs its own record: how the absence was established, and —
+   * necessarily — in which modality:
    *
    *   `master-audit`  a recorded account of the master covering the span
    *   `frame-sweep`   a systematic pass over the *picture*
