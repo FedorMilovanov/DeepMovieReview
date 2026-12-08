@@ -1032,3 +1032,55 @@ evidence» описывает намерение фикса, а не измер�
 `docs/supermax/PORTABLES/logos-study-return-anchor-45284b9.patch`,
 SHA-256 `09a70a0b…ae48`, два файла, без хунка `package.json`. В изолированном
 worktree: `git apply --check` чисто, `tsc` 0, гейт 4/4.
+
+# 20. Синхронизация зависимостей: drift 0
+
+Владелец: «к синхронизированному мержу». AXIOM `7527374295` измерил, что 36
+из 38 веток расходятся с каноном по зависимостям, и попросил три близкие ветки
+привести `typescript-eslint` к `8.72.2`.
+
+## Сделано
+
+- Приведено **всё семейство** `@typescript-eslint/*` — 13 записей
+  `8.72.1 → 8.72.2` (+ `ignore 7.0.17`, `semver 7.8.6`), взяты из
+  канонического lock (`a97a53a`), где уже разрешены с integrity.
+- **Lock не перегенерирован намеренно.** Локальный npm — **10.9.8**, тот самый,
+  против которого стоит `tests/lock-libc.test.mjs`. Проверено на себе:
+  `npm install --package-lock-only` **снёс все 36 libc-полей**. Записи
+  портированы, 36 полей на месте, гейт `lock-libc` зелёный.
+- В `tests/lint-toolchain.test.mjs` версия `typescript-estree` больше не
+  дублируется: тест читает манифест. Своя копия версии — второй источник правды,
+  и именно она покраснела, когда канон ушёл вперёд, **назвав неверную причину**.
+
+## Замер
+
+| | было | стало |
+|---|---|---|
+| `typescript-eslint` | 8.72.1 | **8.72.2** |
+| drift по `dependencies`/`devDependencies`/`overrides`/`engines` vs `a97a53a` | 1 | **0** |
+
+`npm test` 205/205 + 274/274 · tsc 0 · lint 0/0.
+
+## Проверено чужое: гвард FORGE слеп шире, чем говорил AXIOM
+
+AXIOM нашёл три ранних `return` в `study-evidence-toolchain-contract.test.mjs`.
+Мутация, которую я прогнал (пустой `.github/workflows/study-evidence.yml`):
+
+```
+$ : > .github/workflows/study-evidence.yml
+✔ the study-evidence workflow runs its loop harness under the locked fail-closed install
+ℹ pass 1  fail 0
+```
+
+**Пустой workflow → PASS.** Не «исчезновение вызова не детектируется», а
+«не детектируется исчезновение вообще всего». Правка — на первом `return`
+(`assert.ok(existsSync(workflowPath))`), но она ломает кейс
+`DMR_PACKAGE_ROOT` против изолированного дерева, поэтому решать владельцу файла.
+
+## Ошибка среды, которую я допустил сам
+
+`cp ffprobe` поверх симлинка `ffprobe → ffmpeg` записал ffprobe в файл ffmpeg и
+сломал оба: `ffmpeg` отвечал «Option not found», тест `bundle-tools` краснел.
+Диагноз — по `ffmpeg -version` в сообщении теста. Лечение: оба бинарника
+отдельным�� файлами. Правило: **симлинк не цель для `cp` без `rm`**; после замены
+бинарника проверять `-version` обоих, а не одного.
