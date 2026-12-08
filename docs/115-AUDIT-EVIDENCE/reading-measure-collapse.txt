@@ -12,9 +12,11 @@ line (top 193.8–194.3 px, drift 0):
     720px     max-width: 72ch with Inter's zero (10px at 15.68px)        target document offset 17794
     564.48px  the same 72ch resolved to 72 x 15.68px / 2 (7.84px)        target document offset 18704
 
-The second width is 21.6% narrower. It is what the probe's own snapshots produce: a forced style/layout
-read while the harness holds the `.woff2` requests, followed by the release. It is not a landing defect
-and it is not the product's behaviour with slow fonts.
+The second width is 21.6% narrower. It needs a forced style/layout read while the `.woff2` requests are
+pending, followed by their release. It is not a landing defect. It was first seen in the probe's own
+snapshots, and the product also produces it without any probe read when the fonts stay pending for
+seconds (`MODE=pending` and `MODE=blind` below): this file's earlier statement that it is not the
+product's behaviour with slow fonts was wrong and is corrected here.
 
 ## What differs in the layout
 `p#truman-article-method-1` is the first element that differs; everything above it is identical
@@ -75,49 +77,80 @@ The target ended on its line in every run of every row (`|top - 194| > 2`: 0 of 
 Under SEXTANT's own sequence the two outcomes are exactly the two `scrollY` values their archives show:
 28 runs `720px` / `17600`, 12 runs `564.48px` / `18510`, 0 errors.
 
-## The minimal trigger, and the unit that carries it (`reading-measure-trigger.mjs`)
-One probe, 1280x900, 60 rounds per mode, fonts held until the hold has mounted, no observer wrapper
-and no sampling loop. Builds: this branch at `a6e3d37` (preview build `30pc18KJwqJ3UapB-Vfkq`) and the
-NEXUS candidate at `ae690a8` (build `XPjQj8mnAPb4TbmJZBIAw`); both runs use the same probe file.
+## The minimal trigger, the unit that carries it, and the product's own share (`reading-measure-trigger.mjs`)
+One probe, 1280x900, 60 rounds per mode, no observer wrapper and no sampling loop. Builds: this branch
+at `a6e3d37` (preview build `30pc18KJwqJ3UapB-Vfkq`) and the NEXUS candidate at `ae690a8` (build
+`XPjQj8mnAPb4TbmJZBIAw`); both runs use the same probe file. "Held" means the `.woff2` requests are
+held until the probe releases them; "delayed" means each request is continued after the delay.
 
-    mode                             reads while pending   564.48px this branch   on the candidate
-    MODE=none                        no                    0 of 60               0 of 60
-    MODE=snapshot, MEASURE=ch        yes                   13 of 60              10 of 60
-    MODE=snapshot, MEASURE=ch-tag    yes                   9 of 60               14 of 60
-    MODE=snapshot, MEASURE=px        yes                   0 of 60               0 of 60
-    MODE=snapshot, MEASURE=em        yes                   0 of 60               not run
+    mode                                 reads while the fonts are pending     this branch   candidate
+    MODE=none (held, released at mount)  none                                  0 of 60      0 of 60
+    MODE=snapshot (held)                 the probe: two `scrollY`              13 of 60     10 of 60
+    MODE=snapshot, MEASURE=ch-tag        the probe: two `scrollY`              9 of 60      14 of 60
+    MODE=snapshot, MEASURE=px            the probe: two `scrollY`              0 of 60      0 of 60
+    MODE=snapshot, MEASURE=em            the probe: two `scrollY`              0 of 60      not run
+    MODE=pending (held 4 s)              none by the probe                     18 of 60     not run
+    MODE=pending-snapshot (held 4 s)     the probe: two `scrollY`              14 of 60     not run
+    MODE=blind (held 6 s)                none; the probe is not in the page    20 of 60     not run
+    MODE=blind, DELAY=4000               none; the probe is not in the page    2 of 60      not run
+    MODE=blind, MEASURE=em               none; the tag is in an init script    0 of 60      not run
+    MODE=blind, MEASURE=px               none; the tag is in an init script    0 of 60      not run
 
-The target ended on its line in every round of every mode (0 of 60 off the line in each).
+The target ended on its line in every round of every mode (0 of 60 off the line in each), and the
+anchor's reason was `deadline` in every round that recorded it.
 
-`MODE=snapshot` is the whole trigger: two `scrollY` reads 100 ms apart with the sentinel mutation
-between them. The three tags are added after the hold has mounted and before the reads, and exist
-only in the probe — `MEASURE=px` pins the two selectors to `max-width: 720px`, `MEASURE=ch-tag` pins
-them to the same `72ch`, `MEASURE=em` to `calc(72 * 0.6377551em)`. The product CSS is unchanged in
-every mode.
+`MODE=snapshot` is the whole trigger on the probe's side: two `scrollY` reads 100 ms apart with the
+sentinel mutation between them. The tags exist only in the probe — `MEASURE=px` pins the two selectors
+to `max-width: 720px`, `MEASURE=ch-tag` pins them to the same `72ch`, `MEASURE=em` to
+`calc(72 * 0.6377551em)`. The product CSS is unchanged in every mode.
 
 Every collapsed run in every mode has the same values: `bodyMax 564.48px top 193.8 offset 18704
 scrollY 18510`.
 
-The hold and the reads are both necessary, and the unit decides what they can do: with the hold, the
-two reads and the sentinel unchanged, `720px` gave 0 of 60 on both builds and the same tag with `72ch`
-gave 9 of 60 and 14 of 60. The collapse is carried by the `ch` unit, on both builds.
+### The product collapses the measure on its own
+`MODE=pending` holds the fonts for 4 s after the hold has mounted and does nothing else — no read, no
+mutation, no tag: 18 of 60 rounds ended at 564.48px. `MODE=blind` removes the probe from the page
+entirely — after `goto(commit)` it waits 6 s and releases, and six font requests were held in every
+round: 20 of 60. With a delay instead of a hold, every `.woff2` continued after 4 s and the probe
+still absent from the page: 2 of 60. This is the product's behaviour when the fonts are slow; the
+harness's hold only makes the window long.
+
+The anchor is not the reader here: `src/components/reader-initial-anchor.tsx` starts its loop from
+`document.fonts.ready.then(start, start)`, so while the fonts are pending it publishes `holding` and
+forces no layout; its first `land()` and the 2.5 s of frames come after the fonts settle. Which
+component's read resolves `ch` in those rounds is not established.
+
+The earlier result — 0 of 30 and 0 of 60 with the fonts released right after the hold mounted —
+measured the first ~100 ms after mount, not the pending window.
+
+### The unit decides
+With the hold, the two reads and the sentinel unchanged, `720px` gave 0 of 60 on both builds and the
+same tag with `72ch` gave 9 of 60 and 14 of 60. In the pure-product mode the same holds: `72ch`
+collapsed 20 of 60, and with the tag added by an init script before any page script — the page loads
+with that unit from the start — `em` gave 0 of 60 and `px` gave 0 of 60.
+
+Half the font size is what CSS Values and Units prescribes for `ch` when the advance of the "0" glyph
+cannot be determined; that the value is kept after the font has loaded is the browser's part and is
+not explained here.
 
 What the control does not say: `MEASURE=px` pins a fixed 720px at one viewport. It establishes the
 unit, not the replacement value. `72ch` follows the fluid body type (`--type-body` is 15.68px at 1280
 and changes with the viewport); a fixed px or rem width does not. `MEASURE=em` keeps that scaling —
-the ratio is Inter's zero (10px) over the body size (15.68px), both measured in this file — and gave
-0 of 60 on this branch. Changing the product's `72ch` is still the owner's decision and was not made.
+the ratio is Inter's zero (10px) over the body size (15.68px), both measured in this file. Changing
+the product's `72ch` is still the owner's decision and was not made.
 
 ## What this means
 - `final.y` of that probe in no-input mode is not a landing verdict. It reports the width of the reading
-  column, and the width depends on whether the probe forced a layout while it was holding the fonts.
+  column, and the width depends on whether a layout was forced while the fonts were pending.
   A landing verdict needs the target's own position (`top`), which was exact in every run.
-- The collapse needs the harness's hold: fonts in flight for 700 ms plus the same two reads gave 0 of 49,
-  and a held load without reads gave 0 of 30 on both builds. The product's own reads at hold mount did
-  not trigger it in those 30 runs.
-- Not established: which browser object resolves `ch` to half the font size and keeps it; whether any
-  product path can force the same read while the font requests are held. No product code was changed.
-  The unit controls were run on both builds, except `MEASURE=em`, which was run on this branch only.
+- The collapse needs the fonts to stay pending, not the harness as such: fonts in flight for 700 ms
+  plus the same two reads gave 0 of 49, and a held load released at mount gave 0 of 30 and 0 of 60 on
+  both builds. With the fonts pending for 4–6 s the product collapses the measure itself, 18 of 60 and
+  20 of 60, and with a 4 s delay instead of a hold, 2 of 60. The landing is exact in every run; the
+  column is 21.6% narrower and still is 3.5 s after the fonts have loaded.
+- Not established: which browser object resolves `ch` to half the font size and keeps it, and which
+  component's read triggers it. No product code was changed. The unit controls were run on both
+  builds, except `MEASURE=em`, which was run on this branch only.
 
 ## Product rules involved
 `src/styles/article/body.css` — `.articleBody { max-width: 80ch }`, `.articleSectionHead { max-width: 80ch }`.
@@ -143,6 +176,17 @@ mode, exit 0 in each: `snapshot held: 60 rounds; body max-width 720px x47; 564.4
 `snapshot held measure:em: 60 rounds; 720px x60`; target off its line: 0 of 60 in each.
 The first four modes on this branch were run before `MEASURE=em` was added; that revision added the
 `em` tag and a 1px tolerance in the classification, and changed nothing else.
+The modes without probe reads, this branch on the same build, exit code in brackets:
+`pending held: 60 rounds; body max-width 720px x42; 564.48px x18` [1];
+`pending-snapshot held: 60 rounds; 720px x46; 564.48px x14` [0];
+`blind held: 60 rounds; 720px x40; 564.48px x20` [1];
+`blind delay:4000: 60 rounds; 720px x58; 564.48px x2` [1];
+`blind held measure:em: 60 rounds; 720px x60` [0];
+`blind held measure:px: 60 rounds; 720px x60` [0];
+target off its line 0 of 60 in each, anchor reason `deadline x60` in each, font requests held 6-6 in
+each. Each mode was run with the revision of the probe that preceded the next mode; a revision added
+its mode and left the earlier modes' code paths as they were, apart from recording the number of held
+font requests.
 Candidate at `ae690a8` (build `XPjQj8mnAPb4TbmJZBIAw`), same probe, exit 0 in each:
 `none held: 60 rounds; 720px x60`; `snapshot held: 60 rounds; 564.48px x10; 720px x50`;
 `snapshot held measure:px: 60 rounds; 720px x60`;

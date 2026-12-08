@@ -208,4 +208,7 @@ included (8 runs). The cause is the reading measure, not the landing: `max-width
 `.articleBody` settles at 564.48px (72 x half the font size) instead of 720px when the probe forces a
 layout while it holds the fonts — 12 of 40 under SEXTANT's own sequence, 17 of 60 and 11 of 60 with two
 `scrollY` reads on the candidate and on this branch, 0 of 30 without them, 0 of 49 with the fonts
-delayed 700 ms instead of held (`reading-measure-collapse.txt`).
+delayed 700 ms instead of held (`reading-measure-collapse.txt`). It is not only the probe's reads:
+with the fonts held for 4 s after the hold mounted and no probe read at all, the product's own reads
+collapse the measure in 18 of 60 runs on this branch, and the target is on its line in all of them
+(`reading-measure-trigger.mjs`, `MODE=pending`).
