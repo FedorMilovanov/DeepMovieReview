@@ -775,7 +775,11 @@ check("CR", "CR07", "ни один литеральный цвет не дубл
   );
   const duplicates = [];
   for (const path of styleFiles.filter((name) => !name.endsWith("tokens.css"))) {
-    for (const match of read(path).matchAll(HEX)) {
+    // Comments are prose: reading-apparatus.css cites `(9.03:1 on #030303)` to
+    // explain a contrast decision, and the old scan counted that mention as a
+    // duplicated literal. Strip comments before looking for real declarations.
+    const css = read(path).replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const match of css.matchAll(HEX)) {
       const raw = match[0].toLowerCase();
       const expanded =
         raw.length === 4
