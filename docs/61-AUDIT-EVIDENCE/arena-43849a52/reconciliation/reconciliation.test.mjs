@@ -143,3 +143,44 @@ test("merged candidate: alpha-only fails strict, mixed retries (PRISM policy), o
     }
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test("merged candidate: a defective verification capture fails closed with a sidecar (SPECTRUM review fix)", async () => {
+  const { PNG } = await import("pngjs");
+  const lib = await import("./rendered-contrast.merged-candidate.mjs");
+  const root = mkdtempSync(join(tmpdir(), "dmr-reconciliation-verification-"));
+  const snapshot = {
+    scroll: 0, width: 100, height: 50, end: true,
+    boxes: [{ id: 0, version: 0, line: 0,
+      rect: { x: 10, y: 10, width: 10, height: 10, right: 20, bottom: 20 },
+      rowOrigin: 10, occluded: Array(10).fill(false), foreground: [255, 255, 255, 1],
+      color: "rgb(255, 255, 255)", threshold: 4.5, settling: false, backgroundExplainable: false }],
+  };
+  // Grey sample keeps the box below threshold (ratio ~2.1) but above the leak
+  // bar (>= 1.05), so no retry runs and the verification machinery engages.
+  const frame = (fill, alphaDefect = false) => {
+    const image = new PNG({ width: 100, height: 50 });
+    for (let offset = 0; offset < image.data.length; offset += 4) image.data.set([0, 0, 0, 255], offset);
+    if (fill) for (let y = 10; y < 20; y++) for (let x = 10; x < 20; x++) {
+      image.data.set([fill, fill, fill, 255], (y * image.width + x) * 4);
+    }
+    if (alphaDefect) image.data[(11 * image.width + 11) * 4 + 3] = 254;
+    return PNG.sync.write(image);
+  };
+  const directory = join(root, "verification");
+  try {
+    // original, grey background (suspect), defective verification pass 0,
+    // clean verification pass 1. Before the fix the defective frame was
+    // silently measured (alpha-defective pixels skipped) and could exonerate
+    // the box - a wrong local PASS that the fail-closed inspector rejected.
+    const fixture = createRenderedContrastPageFixture(lib, snapshot,
+      [frame(null), frame(180), frame(null, true), frame(null)]);
+    await assert.rejects(lib.renderedContrast(fixture.page, [{ target: ["p"] }], directory, "verification"),
+      /Background PNG must be opaque/);
+    assert.equal(fixture.screenshotCount, 4);
+    const sidecar = join(directory, "verification-0-0-verification-capture.json");
+    const manifest = JSON.parse(readFileSync(sidecar, "utf8"));
+    assert.equal(manifest.status, "background-validation-error");
+    assert.equal(manifest.phase, "verification-0");
+    assert.match(manifest.error.message, /alpha=254/);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});

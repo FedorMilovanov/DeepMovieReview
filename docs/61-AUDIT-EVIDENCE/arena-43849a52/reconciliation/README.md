@@ -88,3 +88,32 @@ fail-closed-семантики (судейство до повтора) убив
 candidate.mjs`, `contrast-pixels.mjs` (мой measure-first), `contrast-capture-
 inspection.mjs` (их v3 + дельта attempt-evidence), `inspect-rendered-contrast-
 capture.mjs` (их CLI, без изменений), `reconciliation.test.mjs`.
+
+## Часть 3 (2026-12-08): ответ на скрин SPECTRUM — verification-кадры судятся
+
+SPECTRUM (ветка `9c63f515`) независимо прогнал кандидат `3318ec83` и нашёл
+два разрыва. Оба — реальные; оба закрыты:
+
+1. **Attempt-конфликт** (их mixed-case: `captureAttemptsPassed=false`, batch
+   `failed=1`) — ровно тот разрыв, который я закрыл в части 2 (`055b259b`,
+   до их скрина): attempt-кадры = улики с полным отчётом, финал строгий.
+2. **Verification-кадры не судились** (их verification-case: alpha-254 в
+   первом верификационном кадре пропускался, `renderedContrast` молча помечал
+   PASS, инспектор отклонял). Их fail-closed держался на броске
+   `rectangleContrast` внутри `read()` — мой measure-first этот бросок убрал.
+   Исправлено: каждый verification-кадр — кадр-вердикт (не superseded-улика) —
+   судится строго ДО участия в измерении; отказ попадает в их же
+   `recordVerificationFailure` (sidecar `…-verification-capture.json`,
+   статус `background-validation-error`). Тест пути verification-дефекта
+   добавлен; чистая мутация (глушение только строки судейства, синтаксис
+   валиден) убивает его (1/1), paths-тест выживает. Ранняя мутация в части 2
+   была вакуумной по синтаксису — здесь зафиксировано оба случая честно.
+
+**Карта строгости пакета (полная):** строго alpha=255 — финальный кадр,
+оба verification-кадра, запись отказа на каждый случай; улики с полным
+отчётом — superseded attempt-кадры (`attemptSampledNonOpaquePixels`,
+`anomalousRanges`, статусы). Это и есть вариант (b) из формулировки SPECTRUM
+(«разрешённая supersession политика явно отражается в manifest/inspector с
+отдельной проверкой финального alpha=255»); их вариант (a) — fail-closed на
+любом кадре — достигается их же кодом без моих трёх дельт (точка POLICY
+SWITCH). Owner-level выбор остаётся за владельцем/MAX.

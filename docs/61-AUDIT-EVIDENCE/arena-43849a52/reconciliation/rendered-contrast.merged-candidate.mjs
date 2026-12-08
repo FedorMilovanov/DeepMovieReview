@@ -711,6 +711,17 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
           const read = bytes => {
             const png = PNG.sync.read(bytes);
             if (png.width !== snapshot.width || png.height !== snapshot.height) throw new Error("Pixel/viewport scale mismatch in a verification capture");
+            // PRISM merge fix (SPECTRUM review finding, 2026-12-08): verification
+            // captures are verdict-bearing frames, not superseded attempts - each
+            // is judged strictly opaque BEFORE its measurement participates.
+            // Their original fail-closed behaviour came from rectangleContrast
+            // throwing inside this read; the measure-first layer removed that
+            // throw, so the assert is restored HERE explicitly. The failure falls
+            // into recordVerificationFailure below and keeps its fail-closed
+            // sidecar. Final-frame strictness is unchanged.
+            for (const box of suspects) {
+              assertOpaqueBackground(rectangleContrast(png, box.sample, box.foreground), `${id}-${tile} verification ${box.id}`);
+            }
             return new Map(suspects.map(box => [box, rectangleContrast(png, box.sample, box.foreground)]));
           };
           const passes = [];
