@@ -617,6 +617,23 @@ test("rendered contrast bounds use every background pixel, not averages or round
   assert.throws(() => rectangleContrast(image, { x: 0, y: 0, width: 2, height: 1 }, [255, 255, 255, 0]));
 });
 
+test("contrast background isolation preserves color/currentColor paint and restores inline style", async () => {
+  const { maskTextPaint, restoreTextPaint } = await import("../scripts/lib/rendered-contrast.mjs");
+  const values = new Map([["color", "rgb(200, 200, 200)"], ["background-color", "currentColor"], ["-webkit-text-fill-color", "rgb(200, 200, 200)"]]);
+  const style = { getPropertyValue: name => values.get(name) ?? "", getPropertyPriority: () => "",
+    setProperty: (name, value) => values.set(name, value), removeProperty: name => values.delete(name) };
+  const state = { records: [{ id: 0, element: { style, namespaceURI: "http://www.w3.org/1999/xhtml" } }], visibleIds: new Set([0]) };
+  const before = [...values];
+  const { runInNewContext } = await import("node:vm");
+  runInNewContext(`(${maskTextPaint.toString()})(state)`, { state, getComputedStyle: () => ({ textDecorationLine: "none" }) });
+  assert.equal(values.get("color"), "rgb(200, 200, 200)");
+  assert.equal(values.get("background-color"), "currentColor");
+  assert.equal(values.get("-webkit-text-fill-color"), "transparent");
+  restoreTextPaint(state);
+  assert.deepEqual([...values], before);
+});
+
+
 test("rendered contrast requires opaque captures unless the non-opaque diagnostic is requested", async () => {
   const { rectangleContrast } = await import("../scripts/lib/contrast-pixels.mjs");
   const rect = { x: 0, y: 0, width: 1, height: 1 };
@@ -778,23 +795,6 @@ test("exact infimum exposes the endpoint and interior-luminance estimators as un
   assert.ok(observed.interiorUnderAt128 > 0);
   assert.ok(observed.interiorOverAt254 > 0);
 });
-
-test("contrast background isolation preserves color/currentColor paint and restores inline style", async () => {
-  const { maskTextPaint, restoreTextPaint } = await import("../scripts/lib/rendered-contrast.mjs");
-  const values = new Map([["color", "rgb(200, 200, 200)"], ["background-color", "currentColor"], ["-webkit-text-fill-color", "rgb(200, 200, 200)"]]);
-  const style = { getPropertyValue: name => values.get(name) ?? "", getPropertyPriority: () => "",
-    setProperty: (name, value) => values.set(name, value), removeProperty: name => values.delete(name) };
-  const state = { records: [{ id: 0, element: { style, namespaceURI: "http://www.w3.org/1999/xhtml" } }], visibleIds: new Set([0]) };
-  const before = [...values];
-  const { runInNewContext } = await import("node:vm");
-  runInNewContext(`(${maskTextPaint.toString()})(state)`, { state, getComputedStyle: () => ({ textDecorationLine: "none" }) });
-  assert.equal(values.get("color"), "rgb(200, 200, 200)");
-  assert.equal(values.get("background-color"), "currentColor");
-  assert.equal(values.get("-webkit-text-fill-color"), "transparent");
-  restoreTextPaint(state);
-  assert.deepEqual([...values], before);
-});
-
 
 test("contrast coverage does not demand a line box that draws nothing", async () => {
   const { missingRangeIds } = await import("../scripts/lib/rendered-contrast.mjs");
