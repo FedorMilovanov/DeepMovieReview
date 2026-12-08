@@ -1,0 +1,14 @@
+{"name":"original","variant":"prism","status":0,"integrity":true,"attemptsPassed":true,"leakedBoxIds":[1],"alpha":1}
+{"name":"original","variant":"spectrum","status":1,"integrity":false,"attemptsPassed":false,"leakedBoxIds":[1],"alpha":1}
+{"name":"empty-leaks","variant":"prism","status":0,"integrity":true,"attemptsPassed":true,"leakedBoxIds":[],"alpha":1}
+{"name":"empty-leaks","variant":"spectrum","status":1,"integrity":false,"attemptsPassed":false,"leakedBoxIds":[],"alpha":1}
+{"name":"defective-box-only","variant":"prism","status":0,"integrity":true,"attemptsPassed":true,"leakedBoxIds":[0],"alpha":1}
+{"name":"defective-box-only","variant":"spectrum","status":1,"integrity":false,"attemptsPassed":false,"leakedBoxIds":[0],"alpha":1}
+{"name":"unknown-box","variant":"prism","status":0,"integrity":true,"attemptsPassed":true,"leakedBoxIds":[999],"alpha":1}
+{"name":"unknown-box","variant":"spectrum","status":1,"integrity":false,"attemptsPassed":false,"leakedBoxIds":[999],"alpha":1}
+{"name":"missing-leaks","variant":"prism","status":1,"integrity":false,"attemptsPassed":false,"leakedBoxIds":null,"alpha":1}
+{"name":"missing-leaks","variant":"spectrum","status":1,"integrity":false,"attemptsPassed":false,"leakedBoxIds":null,"alpha":1}
+{"name":"error-set","variant":"prism","status":1,"integrity":false,"attemptsPassed":false,"leakedBoxIds":[1],"alpha":1}
+{"name":"error-set","variant":"spectrum","status":1,"integrity":false,"attemptsPassed":false,"leakedBoxIds":[1],"alpha":1}
+{"name":"bad-status","variant":"prism","status":1,"integrity":false,"attemptsPassed":false,"leakedBoxIds":[1],"alpha":1}
+{"name":"bad-status","variant":"spectrum","status":1,"integrity":false,"attemptsPassed":false,"leakedBoxIds":[1],"alpha":1}
