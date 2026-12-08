@@ -1,0 +1,51 @@
+diff --git a/scripts/browser-audit.mjs b/scripts/browser-audit.mjs
+index 0dc5197..ee118ac 100644
+--- a/scripts/browser-audit.mjs
++++ b/scripts/browser-audit.mjs
+@@ -733,6 +733,17 @@ try {
+   assertCheck("home save-data: zero .mp4 requests with the reel in view", saveDataRequests.length === 0, saveDataRequests);
+   await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: saveDataScript.identifier });
+ 
++  // Hydrated draft layer (shape-(1) preview fix): the reel's nav edges must be
++  // recomputed when cards arrive after hydration. With two cards on a 1280px
++  // track the reel overflows, so "next" must be enabled without any resize or
++  // scroll event; a disabled arrow over an overflowing track is the regression.
++  const reelEdges = JSON.parse(await evaluate(
++    "JSON.stringify((() => {const t=document.querySelector('.coverReelTrack');const n=document.querySelector('.coverReelNav button[aria-label=\"Следующая обложка\"]');" +
++      "return {cards:t?t.querySelectorAll('li').length:0,clientWidth:t?.clientWidth,scrollWidth:t?.scrollWidth,nextDisabled:n?n.disabled:null};})())"
++  ));
++  const reelOverflows = reelEdges.cards >= 2 && reelEdges.scrollWidth > reelEdges.clientWidth + 4;
++  assertCheck("home cover reel: next arrow is enabled once the hydrated track overflows", !reelOverflows || reelEdges.nextDisabled === false, reelEdges);
++
+   // Positive control: the same homepage without Save-Data still attaches the
+   // hero loop, otherwise the zero above would also hold for a dead feature.
+   ambientMediaScenario = "full-data";
+diff --git a/src/components/home/cover-reel.tsx b/src/components/home/cover-reel.tsx
+index 6fc7d4e..5060f78 100644
+--- a/src/components/home/cover-reel.tsx
++++ b/src/components/home/cover-reel.tsx
+@@ -87,11 +87,22 @@ export function CoverReel({ films, motion }: { films: CoverReelEntry[]; motion:
+       end: track.scrollLeft >= track.scrollWidth - track.clientWidth - 4,
+     });
+   }, []);
++  // The edges depend on the track's content, not only on the viewport: the
++  // draft layer arrives after hydration and widens the track without any
++  // resize/scroll event, which left "Следующая обложка" disabled over an
++  // overflowing reel (SEXTANT, #160). Recompute whenever the card list changes
++  // and whenever the track itself is resized (fonts, images, orientation).
+   useEffect(() => {
+     updateEdges();
+     window.addEventListener("resize", updateEdges);
+-    return () => window.removeEventListener("resize", updateEdges);
+-  }, [updateEdges]);
++    const track = trackRef.current;
++    const observer = typeof ResizeObserver === "function" && track ? new ResizeObserver(updateEdges) : null;
++    observer?.observe(track as HTMLUListElement);
++    return () => {
++      window.removeEventListener("resize", updateEdges);
++      observer?.disconnect();
++    };
++  }, [updateEdges, allFilms.length]);
+   function nudge(direction: -1 | 1) {
+     const track = trackRef.current;
+     if (!track) return;
