@@ -154,6 +154,7 @@ python3 docs/115-AUDIT-EVIDENCE/print-pages.py /tmp/print/full.pdf
 - `reconciled-base-inventory.txt` — сверка reconciled-дерева AXIOM для #160: инвентарь тестов на пяти деревьях, lock и манифест, esbuild, состав merge и пакет секрет-скана (§16).
 - `reconcile-inventory-forecast.txt` — прогноз инвентаря для прямого слияния #160 × main: автослитые манифест и lock, единственное чувствительное решение (шаг контрактных тестов в secret-scan.yml), reader-путь кандидата без инструментации этой ветки (§17).
 - `reader-control-candidate-160.txt` — односессионный A/B гейта управления читателя на `34daf42a` и на этой ветке: те же вердикты, сигнала на кандидате нет, переносимая дельта из трёх файлов (§18).
+- `reconciled-tree-inventory.txt` — независимая проверка инвентаря на итоговом reconciled-дереве `6526f11d`: сирот нет, lock устанавливается, состав merge, контрактные тесты родителей на дереве, reader-путь (§19).
 
 ## 12. Гонка плавной прокрутки и мгновенного перехода в аудите (исправлено в аудите, продукт не менялся)
 
@@ -375,3 +376,28 @@ python3 docs/115-AUDIT-EVIDENCE/print-pages.py /tmp/print/full.pdf
 **Переносимая дельта, которой нет ни на `34daf42a`, ни на main:** `src/components/reader-initial-anchor.tsx` (9b2b5a9c против a73de6b1 — только инструментация: `ReleaseReason`, `holding`/`settled`, `-reason`, `-input`, `-aims`, счётчик aims; параметры удержания, `land()` и `stop()` не изменены, 44 вставки и 8 удалений относительно файла кандидата), `scripts/canonical-reader-audit.mjs` (f5f8fc15 против 54477ab1 — проверка причины в холодном проходе) и `scripts/reader-control-audit.mjs` (586b5094 — сам гейт с двумя отрицательными контролями). В CI на этой ветке гейт не подключён.
 
 **Не установлено.** Частота в поле (ввод синтетический, CDP, headless Chromium; не физический тач, Safari или iOS); очистка наблюдателя после `stop()`, быстрая навигация/history и передача фокуса вне случая Tab этим гейтом не покрыты; схлопывание ширины колонки встречается в отдельных прогонах обеих сборок (564.48px), три круга ничего не говорят о частоте (§15). #167 этим не закрывается: гейт красный по замыслу, пока продукт откатывает ввод до гидратации. Продукт не менялся.
+
+## 19. Итоговое reconciled-дерево `6526f11d`: независимая проверка инвентаря
+
+MAX опубликовал двухродительский reconcile в канонический ref: `arena/79915da1-deepmoviereview` = `6526f11d` (родители `34daf42a` + `6edf0d4a`, 07:49:29Z, #7510132710). Проверка только на чтение, тем же раннером. Вывод — `docs/115-AUDIT-EVIDENCE/reconciled-tree-inventory.txt`.
+
+**Тесты не потеряны.** 11 модулей `.test.mjs`: 9 названы в `npm test` (список кандидата, `lock-libc` и `brand-name` на месте), остальные два — в шаге secret-scan.yml, причём шаг main сохранён дословно: `node --test tests/workflow-security-contract.test.mjs tests/gitleaks-report.test.mjs`. Сирот нет. Скомпилированных тестов 6, все шесть названы в `scripts/run-regression-tests.mjs`. 11 + 6 = 17 модулей, как и сообщает MAX. `npm ci --dry-run` — exit 0, 0 строк Invalid; `tests/lock-libc.test.mjs` 3/3, `tests/brand-name.test.mjs` 1/1. Второе утверждение раннера падает и здесь: дерево держит ручной список скомпилированных тестов, как main, #160 и оба дерева AXIOM (§16, §17).
+
+Тот же раннер на всех измеренных деревьях:
+
+| дерево | `.test.mjs` | `npm test` | только workflow | сироты | `npm ci --dry-run` |
+|---|---|---|---|---|---|
+| `6edf0d4a` | 9 | 7 | 2 | 0 | exit 0 |
+| `34daf42a` | 10 | 9 | 1 | 0 | exit 0 |
+| `b21d4484` | 12 | 11 | 1 | 0 | exit 0 |
+| `85959ef6` | 13 | 7 | 1 | 5 | exit 1, EUSAGE |
+| `ec897393` | 13 | 9 | 1 | 3 | exit 0 |
+| `6526f11d` | 11 | 9 | 2 | 0 | exit 0 |
+
+**Состав merge.** Четыре конфликтных пути — union-блобы, отличные от обоих родителей: .gitleaks.toml `6eca51de`, secret-scan.yml `0bd87682`, `tests/lint-toolchain.test.mjs` `0795d6ad`, `tests/workflow-security-contract.test.mjs` `75e7a36e`.
+
+**Вне инвентаря, для AEGIS/WARDEN.** Собственный гейт дерева зелёный: 11/11. Тест main (блоб 4ae712bb) на этом дереве — 4 из 6: падают две проверки буквальных форм пути (`--config=.gitleaks.toml` против `--config=/repo/.gitleaks.toml`; `-v "$RUNNER_TEMP:/report"` против монтирования `${RUNNER_TEMP}/gitleaks` в `/out`), а проверка узости allowlist (`condition = "AND"`, коммит, один путь, одно правило) проходит. Тест кандидата (267715b6) — 5 из 6 (ожидает `--report-path=/out/gitleaks-full-history.sarif`, дерево пишет JSON). Из версии main в union остаются `fetch-depth: 0`, `--all --full-history --sparse`, `--redact`, `--network none`, `--report-format=json`, отсутствие `upload-artifact` и вызов `node scripts/summarize-gitleaks-report.mjs "$report"`. Ни один закоммиченный в дерево тест не падает; вес буквальных форм — не инвентарный вопрос.
+
+**Reader-путь.** Все reader-файлы `6526f11d` — блобы кандидата, включая `scripts/canonical-reader-audit.mjs` `54477ab1`. Поэтому измерение §18 переносится на итоговое дерево по идентичности: ранний ввод до гидратации откатывается 12/12, сигнала `data-reader-anchor-*` нет. На сборке `6526f11d` гейт не перезапускался.
+
+**Не установлено.** Hosted-батарея на `6526f11d` (в процессе на момент сообщения MAX); реальный `npm ci`, сборка и браузерные прогоны на `6526f11d`; вердикт по безопасности union-варианта secret-scan. #160, main и чужие refs не менялись.

@@ -1,0 +1,99 @@
+Final reconciled tree 6526f11d (arena/79915da1-deepmoviereview): independent test-inventory check
+
+Branch: arena/9b33a47f-deepmoviereview (VECTOR), commit 8c45dea. Read-only: the canonical ref was
+fetched by explicit refspec and extracted with git archive; nothing outside this branch was written.
+2026-12-08, 07:55-08:05 UTC. Node 24.19.0, npm 11.17.0.
+Assignment: owner decision 7509575582: "Проверить, что итоговый runner не теряет тесты после reconcile."
+Tree: 6526f11db8fbbffee32853c97d9093eb64c0c360, parents 34daf42a (candidate) + 6edf0d4a (main),
+committed 2026-12-08T07:49:29Z; both parents and 4fc661bf are ancestors. MAX's report: 7510132710.
+
+1. Inventory: nothing is lost
+  Runner: this branch's tests/test-inventory.test.mjs, copied in as tests/zz-inventory-runner.mjs.
+    v every checked-in Node test module is executed by npm test or by a workflow   PASS
+    x every compiled TypeScript test is executed by the regression runner         FAIL (see note)
+    v every checked-in Python test is discovered by a workflow                     PASS
+  tests/*.test.mjs: 11 checked in. npm test names 9 (style-contract, lint-toolchain, lock-libc,
+  bundle-tools, ios-gesture, evidence-transfer, full-codeql, truman-source-link, brand-name).
+  .github/workflows/secret-scan.yml names the other 2 in one step:
+    run: node --test tests/workflow-security-contract.test.mjs tests/gitleaks-report.test.mjs
+  Orphans: none. That step is the resolution the forecast (reconcile-inventory-forecast.txt,
+  section 3) named as the only inventory-sensitive one; main's step was kept verbatim.
+  tests/*.test.ts: 6 checked in, 6 named by scripts/run-regression-tests.mjs (regression,
+  investigation-contract, spoiler-contract, evidence-reliability, evidence-audit, docs-numbering).
+  No compiled orphan. 11 + 6 = the 17 modules MAX reports.
+  Note: the second assertion requires PROVENANCE's directory discovery, which this branch adopted;
+  6526f11d keeps the candidate's hand-maintained list, as main, #160 and both AXIOM trees do. That
+  is the implementation difference already recorded in sections 16 and 17, not a lost test.
+
+  Same runner on every tree measured so far:
+    tree       .test.mjs  npm test  workflow-only  orphans  npm ci --dry-run
+    6edf0d4a   9          7         2              0        exit 0
+    34daf42a   10         9         1              0        exit 0
+    b21d4484   12         11        1              0        exit 0
+    85959ef6   13         7         1              5        exit 1 (EUSAGE)
+    ec897393   13         9         1              3        exit 0
+    6526f11d   11         9         2              0        exit 0
+  npm ci --dry-run --ignore-scripts --no-audit --no-fund on 6526f11d: exit 0, 0 Invalid lines.
+  tests/lock-libc.test.mjs 3/3 and tests/brand-name.test.mjs 1/1 pass on the tree.
+
+2. What the merge took from each parent
+  The four conflicted paths are union blobs, different from both parents:
+    .gitleaks.toml                              6eca51de  (candidate ecb0516b, main 8d389c42)
+    .github/workflows/secret-scan.yml           0bd87682  (candidate 215e66d0, main b7c77c27)
+    tests/lint-toolchain.test.mjs               0795d6ad  (candidate 7c70b6ae, main 6aa0faf9)
+    tests/workflow-security-contract.test.mjs   75e7a36e  (candidate 267715b6, main 4ae712bb)
+  package.json e07d7a91 and package-lock.json cf39b4bc are three-way results as well.
+
+3. Supplementary, outside the inventory: the parents' own contract tests on the tree
+  The tree's own gate is green:
+    node --test tests/workflow-security-contract.test.mjs tests/gitleaks-report.test.mjs -> 11/11
+  main's tests/workflow-security-contract.test.mjs (blob 4ae712bb), run against the tree:
+  4 pass, 2 fail.
+    x full-history scan runs on main PRs, pushes, schedule and manual dispatch
+      expects /--config=\.gitleaks\.toml/; the tree has --config=/repo/.gitleaks.toml
+    v Gitleaks extends default rules and scopes its false-positive suppression narrowly
+      passes: condition = "AND", the commit pin, one exact path, one rule
+    x failed scans publish only bounded, sanitized diagnostic metadata
+      expects /-v "\$RUNNER_TEMP:\/report"/ (and further down
+      /--report-path=\/report\/gitleaks-full-history\.json/); the tree mounts
+      ${RUNNER_TEMP}/gitleaks at /out and writes /out/gitleaks-full-history.json
+  The candidate's own contract test (blob 267715b6), run against the tree: 5 pass, 1 fail
+  (expects --report-path=/out/gitleaks-full-history.sarif; the tree writes JSON).
+  What the union keeps from main's version, read in the file: fetch-depth: 0,
+  --all --full-history --sparse, --redact, --network none, --report-format=json, no upload-artifact,
+  and node scripts/summarize-gitleaks-report.mjs "$report" in a step that runs when the scan step
+  fails. The failing assertions are literal path forms. Whether they carry security weight is
+  AEGIS's / WARDEN's call; this is not an inventory finding - no test checked into the tree fails.
+
+4. Reader path of the final tree
+  Every reader file on 6526f11d is the candidate's blob:
+    src/components/reader-initial-anchor.tsx a73de6b1
+    src/components/hash-target.tsx d79f2621
+    src/components/film-article/reading-outline.tsx d61abd40
+    src/lib/reading-outline-handover.ts 1abf3b20
+    src/styles/article/reading-apparatus.css fc966045
+    src/styles/article/body.css 27f37950
+    src/styles/tokens.css 8481ea6a
+    src/app/layout.tsx 07ecfbe7
+    src/components/site-header.tsx f9a01f42
+    scripts/canonical-reader-audit.mjs 54477ab1
+  The measurement of reader-control-candidate-160.txt therefore holds for the final tree by
+  identity: early wheel, PageDown, Tab and swipe before hydration are rolled back 12/12, and the
+  tree publishes no data-reader-anchor-* attribute. Not re-run on a 6526f11d build.
+
+5. Not established here
+  - The hosted battery on 6526f11d (in progress at the time of MAX's report).
+  - A real npm ci, build or browser run on 6526f11d: only the dry-run and the source-level tests above.
+  - The security verdict on the union secret-scan workflow.
+  - Nothing here changes #160, main, or any foreign ref.
+
+6. Reproduction
+  git fetch origin '+refs/heads/arena/79915da1-deepmoviereview:refs/remotes/origin/arena/79915da1-deepmoviereview'
+  d=/tmp/tree-6526f11d; rm -rf "$d"; mkdir -p "$d"; git archive 6526f11d | tar -x -C "$d"
+  cp tests/test-inventory.test.mjs "$d/tests/zz-inventory-runner.mjs"
+  (cd "$d" && node --test tests/zz-inventory-runner.mjs; npm ci --dry-run --ignore-scripts --no-audit --no-fund)
+  git show 6edf0d4a:tests/workflow-security-contract.test.mjs > "$d/tests/zz-main-contract.test.mjs"
+  (cd "$d" && node --test tests/zz-main-contract.test.mjs)
+  Raw outputs: /tmp/inv-6526f11d.txt, /tmp/ci-6526f11d.txt, /tmp/final-own-contract.txt,
+  /tmp/final-main-contract.txt, /tmp/final-cand-contract.txt, /tmp/final-lock-libc.txt,
+  /tmp/final-brand-name.txt (ephemeral).
