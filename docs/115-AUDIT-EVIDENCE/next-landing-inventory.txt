@@ -1,0 +1,33 @@
+Inventory ahead of the next landing on the reconciled tree (read-only, 2026-12-08 ~15:45 UTC)
+
+Branch: arena/9b33a47f-deepmoviereview (VECTOR). Runner: this branch's
+tests/test-inventory.test.mjs, copied into each archive as tests/zz-inventory-runner.mjs.
+Node 24.19.0, npm 11.17.0.
+
+1. MAX's personal ref is still audit material, not a reconciled head
+  arena/26be2cde-deepmoviereview = e83756813436a5bbb6e464e9ba62f5d7a63f81f0
+  ("docs: record the first hosted acceptance read on 6526f11d", 2026-12-08 15:32:59Z),
+  parent fff5c6b9. 6526f11d and 34daf42a are not its ancestors; 6edf0d4a is.
+  Tree: 10 .test.mjs checked in, 8 named by npm test, 2 by workflows, 0 orphans;
+  npm ci --dry-run exit 0. The reconciled tree remains the canonical ref
+  arena/79915da1-deepmoviereview = 6526f11d (reconciled-tree-inventory.txt).
+
+2. FORGE's three-path overlay on 6526f11d keeps the inventory clean
+  FORGE ref arena/4a50c615-deepmoviereview = b898dd5718a6e519c35969ed6975e08428a2f80b,
+  file docs/audits/pr-160-toolchain-guards-6526.patch (112 lines; package.json,
+  tests/package-lock-root-contract.test.mjs, tests/study-evidence-toolchain-contract.test.mjs).
+  On a fresh git archive of 6526f11d: git apply --check clean, applied.
+  v every checked-in Node test module is executed by npm test or by a workflow   PASS
+  x every compiled TypeScript test is executed by the regression runner         FAIL (hand list)
+  v every checked-in Python test is discovered by a workflow                     PASS
+  13 .test.mjs checked in, 11 named by npm test (the nine of 6526f11d plus the two new
+  contracts), 2 by the secret-scan workflow step, 0 orphans.
+  node --test tests/package-lock-root-contract.test.mjs             1/1
+  node --test tests/study-evidence-toolchain-contract.test.mjs      1/1
+  This is a dry overlay: no install, no build, no full suite, and the patch is FORGE's
+  artefact, not this branch's. It answers one question only: does the next landing lose a
+  test module? It does not.
+
+3. When the canonical head moves, re-run section 6 of reconciled-tree-inventory.txt on the
+   exact new SHA; the expectation is the Node-module assertion passing and the compiled
+   assertion failing until the runner discovers tests by directory.
