@@ -1,0 +1,142 @@
+{
+  "base-default-home-390": {
+    "side": "base",
+    "mode": "default",
+    "path": "/",
+    "mp4requests": 1,
+    "errors": []
+  },
+  "base-default-home-1440": {
+    "side": "base",
+    "mode": "default",
+    "path": "/",
+    "mp4requests": 1,
+    "errors": []
+  },
+  "base-default-truman-1440": {
+    "side": "base",
+    "mode": "default",
+    "path": "/films/the-truman-show",
+    "mp4requests": 0,
+    "errors": []
+  },
+  "base-savedata-home-390": {
+    "side": "base",
+    "mode": "savedata",
+    "path": "/",
+    "mp4requests": 1,
+    "errors": []
+  },
+  "base-savedata-home-1440": {
+    "side": "base",
+    "mode": "savedata",
+    "path": "/",
+    "mp4requests": 1,
+    "errors": []
+  },
+  "base-savedata-truman-1440": {
+    "side": "base",
+    "mode": "savedata",
+    "path": "/films/the-truman-show",
+    "mp4requests": 0,
+    "errors": []
+  },
+  "base-rm-home-390": {
+    "side": "base",
+    "mode": "rm",
+    "path": "/",
+    "mp4requests": 0,
+    "errors": []
+  },
+  "base-rm-home-1440": {
+    "side": "base",
+    "mode": "rm",
+    "path": "/",
+    "mp4requests": 0,
+    "errors": []
+  },
+  "base-rm-truman-1440": {
+    "side": "base",
+    "mode": "rm",
+    "path": "/films/the-truman-show",
+    "mp4requests": 0,
+    "errors": []
+  },
+  "cand-default-home-390": {
+    "side": "cand",
+    "mode": "default",
+    "path": "/",
+    "mp4requests": 1,
+    "errors": []
+  },
+  "cand-default-home-1440": {
+    "side": "cand",
+    "mode": "default",
+    "path": "/",
+    "mp4requests": 1,
+    "errors": []
+  },
+  "cand-default-truman-1440": {
+    "side": "cand",
+    "mode": "default",
+    "path": "/films/the-truman-show",
+    "mp4requests": 0,
+    "errors": []
+  },
+  "cand-savedata-home-390": {
+    "side": "cand",
+    "mode": "savedata",
+    "path": "/",
+    "mp4requests": 0,
+    "errors": []
+  },
+  "cand-savedata-home-1440": {
+    "side": "cand",
+    "mode": "savedata",
+    "path": "/",
+    "mp4requests": 0,
+    "errors": []
+  },
+  "cand-savedata-truman-1440": {
+    "side": "cand",
+    "mode": "savedata",
+    "path": "/films/the-truman-show",
+    "mp4requests": 0,
+    "errors": []
+  },
+  "cand-rm-home-390": {
+    "side": "cand",
+    "mode": "rm",
+    "path": "/",
+    "mp4requests": 0,
+    "errors": []
+  },
+  "cand-rm-home-1440": {
+    "side": "cand",
+    "mode": "rm",
+    "path": "/",
+    "mp4requests": 0,
+    "errors": []
+  },
+  "cand-rm-truman-1440": {
+    "side": "cand",
+    "mode": "rm",
+    "path": "/films/the-truman-show",
+    "mp4requests": 0,
+    "errors": []
+  },
+  "cand-default2-home-390": {
+    "side": "cand",
+    "mode": "default",
+    "path": "/",
+    "mp4requests": 1,
+    "errors": []
+  },
+  "cand-default2-home-1440": {
+    "side": "cand",
+    "mode": "default",
+    "path": "/",
+    "mp4requests": 1,
+    "errors": []
+  }
+}
