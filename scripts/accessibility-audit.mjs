@@ -14,6 +14,30 @@ const out = "a11y-report";
 const engines = { chromium, firefox, webkit };
 const selected = (process.env.A11Y_BROWSERS ?? "chromium,firefox,webkit").split(",");
 const routes = ["/", "/films", "/films/the-truman-show?spoilers=ENDING", "/films/the-truman-show?spoilers=full", "/films/the-truman-show/making"];
+// Every navigation and networkidle wait below previously inherited Playwright's
+// DEFAULT_PLAYWRIGHT_TIMEOUT of 30 s (verified in playwright-core's
+// TimeoutSettings, not assumed). With 3 engines x 2 widths x 5 routes that is up
+// to 15 minutes of stalls on top of a normal 5-6 minute scan — and on CI
+// 48088536282 this job was killed at its 20-minute cap having never finished,
+// after every earlier run of the same commit range completed in 5-6 minutes.
+// The cap ate the whole job, including the `if: always()` steps that publish the
+// evidence, so the failure retained nothing.
+//
+// A lower idle bound makes a stalled page fail fast and SAY so, instead of
+// consuming the budget quietly. It is not a relaxation: nothing that used to
+// pass can now fail, because 30 s of networkidle was never a passing state in
+// this app — it is local, and every normal scan settles in seconds.
+// 15 s navigation / 8 s idle: against the 30 page-loads in this matrix the
+// pathological worst case is 30 x 23 s = 11.5 min, which fits the 20-minute job
+// with room to publish. Both are far above any observed success — the whole
+// three-engine scan finishes in 5-6 minutes, so no individual page takes seconds.
+const NAVIGATION_TIMEOUT_MS = 15000;
+const IDLE_TIMEOUT_MS = 8000;
+// A single browser+width pass must not outlive its share of the job. 3 engines x
+// 2 widths x 5 routes normally finish in 5-6 minutes total; this bounds the
+// pathological case so the job can still publish what it learned.
+const CONTEXT_BUDGET_MS = 150000;
+
 const report = { requestedBrowsers: selected, revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), axe: axe.version,
   playwright: require("playwright-core/package.json").version, results: [], failures: [] };
 mkdirSync(out, { recursive: true });
@@ -39,14 +63,21 @@ for (const name of selected) {
       for (const [index, route] of routes.entries()) {
         const id = `${name}-${width}-${index}`;
         const context = await browser.newContext({ viewport: { width, height: 900 }, locale: "ru-RU" });
+        // Explicit bounds rather than Playwright's invisible 30 s default: the
+        // same numbers everywhere, and a stall names itself.
+        context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT_MS);
+        context.setDefaultTimeout(IDLE_TIMEOUT_MS);
+        const contextStarted = Date.now();
         const page = await context.newPage();
         const errors = [];
         const failuresBefore = report.failures.length;
         page.on("pageerror", error => errors.push(error.message));
         try {
-          const response = await page.goto(base + route);
+          const response = await page.goto(base + route, { timeout: NAVIGATION_TIMEOUT_MS });
           assert.ok(response?.ok(), `${route}: HTTP ${response?.status()}`);
-          await page.waitForLoadState("networkidle");
+          assert.ok(Date.now() - contextStarted < CONTEXT_BUDGET_MS,
+            `${route}: this context exceeded its ${CONTEXT_BUDGET_MS} ms budget before settling`);
+          await page.waitForLoadState("networkidle", { timeout: IDLE_TIMEOUT_MS });
           await page.evaluate(() => document.fonts.ready);
           if (route.includes("/films/the-truman-show?")) {
             // Audit the settled interactive state; the no-script fallback is
