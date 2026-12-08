@@ -97,3 +97,13 @@ BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs   # ожидани
 `git apply --index` 0001/0002/0003: clean (8 files, +220/−20). `patches/pulse-fonts/0001` `--check`: clean after series.
 `tsc --noEmit`: 0. `scripts/run-regression-tests.mjs`: **271/271**. Browser-audit not re-run on this head
 (FORGE patch touches only `tests/*` and the `npm test` list — no runtime surface; 6526f11d result 569/569 stands).
+
+## Portable handoff for MAX — exact base `bc61ff3d` (wave 4 head)
+
+- `pulse-save-data-bc61ff3.patch` = 0001+0002+0003 combined, exported with `git diff --cached` after `git apply --index`
+  on exact `bc61ff3de81dbe65c07be864d83651c77eccbb9c`. SHA-256 in `.sha256` next to it. 8 paths, +220/−20.
+- Paths: `src/components/ambient-video.tsx`-side owner (0001), browser-audit Save-Data gate (0002), site-header detach on revocation (0003);
+  no package.json/lock, no test-list hunk, no security/report workflows, no Reader/PDF.
+- Verified on exact `bc61ff3d` + patch: `tsc` 0, `eslint --max-warnings=0` 0, regression **271/271**, `npm test` **194/195**
+  (the one FAIL is `bundle-tools` ffmpeg ENOENT — sandbox has no ffmpeg; same on bare head). Fonts `0001` still `--check` clean after it.
+- Browser-audit 569/569 measured on `6526f11d`+series; `12ff898`/`bc61ff3` deltas are tests/evidence-only (no runtime surface).
