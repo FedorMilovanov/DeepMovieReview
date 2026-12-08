@@ -1,8 +1,23 @@
 diff --git a/src/lib/film-article-integrity.ts b/src/lib/film-article-integrity.ts
-index c8cb3be..de8ae83 100644
+index c8cb3be..f19ea88 100644
 --- a/src/lib/film-article-integrity.ts
 +++ b/src/lib/film-article-integrity.ts
-@@ -269,7 +269,7 @@ function checkProse(
+@@ -34,6 +34,14 @@ import { canRevealSpoiler, isSpoilerLevel, type SpoilerLevel } from "./spoilers"
+  *   6. a published article needs a human signature the build cannot supply.
+  */
+ 
++const ABSENCE_BASES = new Set([
++  "master-audit",
++  "frame-sweep",
++  "audio-audit",
++  "running-time",
++]);
++const ABSENCE_MODALITIES = new Set(["picture", "sound"]);
++
+ const PROSE_MAX_LENGTH = 1200;
+ const PROSE_MIN_TOTAL = 2000;
+ const PROSE_MAX_TOTAL = 60000;
+@@ -269,7 +277,7 @@ function checkProse(
    }
  }
  
@@ -11,13 +26,14 @@ index c8cb3be..de8ae83 100644
    row: ArticleCorrectionRow,
    path: string,
    sectionLevel: SpoilerLevel,
-@@ -281,14 +281,47 @@ function checkCorrectionRow(
+@@ -281,13 +289,100 @@ function checkCorrectionRow(
    checkContentLevel(row.contentSpoilerLevel, `${path}/content`, sectionLevel, errors);
    const refs = [...(row.evidenceId ? [row.evidenceId] : []), ...(row.evidenceIds ?? [])];
    if (row.evidenceIds && row.evidenceIds.length === 0) errors.push(`${path}: evidenceIds must not be empty.`);
 -  const cited = [refs.length ? "evidence" : null, row.measurement ? "measurement" : null, row.absentFromMaster ? "absent" : null].filter(Boolean);
 -  if (cited.length === 0) {
 -    errors.push(`${path}: a correction must cite evidence, a measurement, or declare absentFromMaster.`);
+-    return;
 +  // A declaration that a beat is absent is an assertion, not a citation for
 +  // itself. The old code counted `absentFromMaster` as one of the "cited"
 +  // grounds, so a row could assert "this is not in the master" and be accepted
@@ -25,6 +41,25 @@ index c8cb3be..de8ae83 100644
 +  // recorded somewhere: the ledger entry that established the master has no
 +  // such beat, or a measurement that combed the range.
 +  const cited = [refs.length ? "evidence" : null, row.measurement ? "measurement" : null].filter(Boolean);
++
++  // The type narrows these at compile time; this validator also runs on data
++  // that did not come through the type checker — a JSON import, a fixture, a
++  // producer written against an older package. SEXTANT's synthetic boundary
++  // screen showed `absenceBasis: "unicorn"` and `absenceOf: "silence"` passing
++  // every runtime check, so membership is verified here rather than assumed.
++  if (row.absenceBasis !== undefined && !ABSENCE_BASES.has(row.absenceBasis)) {
++    errors.push(
++      `${path}: absenceBasis ${JSON.stringify(row.absenceBasis)} is not a known basis (${[...ABSENCE_BASES].join(", ")}).`,
++    );
+   }
+-  if (row.absentFromMaster && cited.length > 1) {
+-    errors.push(`${path}: a correction for an absent beat cannot also cite evidence or a measurement.`);
++  if (row.absenceOf !== undefined && !ABSENCE_MODALITIES.has(row.absenceOf)) {
++    errors.push(
++      `${path}: absenceOf ${JSON.stringify(row.absenceOf)} is not a known modality ("picture", "sound").`,
++    );
++  }
++
 +  if (row.absentFromMaster) {
 +    if (cited.length > 0) {
 +      errors.push(`${path}: a correction for an absent beat cannot also cite evidence or a measurement.`);
@@ -54,18 +89,51 @@ index c8cb3be..de8ae83 100644
 +          `${path}: an audio audit cannot establish that a picture is absent.`,
 +        );
 +      }
++
++      // `running-time` is the one basis the tree can resolve on its own: the
++      // locked edition carries a measured runtime, so "this beat does not fit
++      // the duration" is checkable against a committed number instead of being
++      // taken on the row's word. A claim that an interval lies beyond the
++      // measured runtime must actually lie beyond it.
++      if (row.absenceBasis === "running-time") {
++        const measured = context.edition?.state === "MASTER_IDENTIFIED"
++          ? context.edition.measuredRuntimeSeconds
++          : undefined;
++        if (measured === undefined) {
++          errors.push(
++            `${path}: running-time absence needs a locked edition with a measured runtime; this package has none.`,
++          );
++        } else if (row.absenceSource?.kind === "measurement") {
++          const metadata = context.resolveMeasurement?.(row.absenceSource.measurement);
++          if (!metadata) {
++            errors.push(`${path}: absenceSource names a measurement that did not resolve.`);
++          } else if (metadata.context.kind === "span" && metadata.context.from < measured) {
++            errors.push(
++              `${path}: a beat inside the measured runtime (${metadata.context.from}s < ${measured}s) cannot be absent for running-time reasons.`,
++            );
++          }
++        }
++      }
++
++      // The other two bases name the records that would back them. When a source
++      // is present it has to resolve; when the basis is resolvable and no source
++      // is given, the row is a declaration and the reader is told so elsewhere.
++      if (row.absenceSource?.kind === "measurement" && row.absenceBasis !== "running-time") {
++        if (!context.resolveMeasurement?.(row.absenceSource.measurement)) {
++          errors.push(`${path}: absenceSource names a measurement that did not resolve.`);
++        }
++      }
++      if (row.absenceSource?.kind === "master-audit-record" && isBlank(row.absenceSource.recordId)) {
++        errors.push(`${path}: a master-audit-record absenceSource needs a record id.`);
++      }
 +    }
 +  } else if (cited.length === 0) {
 +    errors.push(`${path}: a correction must cite evidence or a measurement.`);
-     return;
++    return;
    }
--  if (row.absentFromMaster && cited.length > 1) {
--    errors.push(`${path}: a correction for an absent beat cannot also cite evidence or a measurement.`);
--  }
    for (const id of duplicates(refs)) errors.push(`${path}: duplicate evidence reference "${id}".`);
    for (const id of refs) {
-     const evidence = context.evidenceById.get(id);
-@@ -660,7 +693,14 @@ export function validateFilmArticle(
+@@ -660,7 +755,14 @@ export function validateFilmArticle(
      let supported = Boolean(section.support);
      for (const block of section.blocks) {
        if ("support" in block && block.support) supported = true;
@@ -82,10 +150,33 @@ index c8cb3be..de8ae83 100644
        if (proseKinds.has(block.kind)) proseLength += blockText(block).length;
      }
 diff --git a/src/lib/film-package.ts b/src/lib/film-package.ts
-index 62a268c..9a0ee0c 100644
+index 62a268c..22a560b 100644
 --- a/src/lib/film-package.ts
 +++ b/src/lib/film-package.ts
-@@ -678,8 +678,25 @@ export type ArticleCorrectionRow = {
+@@ -73,10 +73,20 @@ export type EvidenceReviewBasis = {
+    */
+   outcome: "seen" | "subtitle" | "refused" | "pending";
+   /**
+-   * Fields the ledger does not record. Reported, not guessed: an empty list means
+-   * the basis is complete, and a non-empty one is shown to the reader as-is.
++   * Fields the ledger does not record. Derived from the fields below, not
++   * assumed: an absent list means the basis is complete, and whatever is listed
++   * is shown to the reader as-is. The derivation is what lets this notice
++   * disappear when a ledger starts signing its records.
+    */
+   unrecorded?: ("reviewer" | "date")[];
++  /**
++   * Who performed the check, when the ledger records a name. Today's film-001
++   * ledger records nobody, which is why `unrecorded` lists the reviewer — but a
++   * type that cannot express a signature would make that notice permanent.
++   */
++  reviewedBy?: string;
++  /** When the check happened (ISO calendar date), when the ledger records it. */
++  reviewedAt?: string;
+   /**
+    * Research record this one was split from. The check was performed once, on the
+    * compound record. A parent window describes only the observed endpoints, not
+@@ -678,8 +688,40 @@ export type ArticleCorrectionRow = {
    /**
     * True only for a correction whose point is that the beat does not exist.
     * Such a row must not cite evidence for something it claims is absent.
@@ -108,11 +199,26 @@ index 62a268c..9a0ee0c 100644
 +  /** What kind of thing the row claims is absent. */
 +  absenceOf?: "picture" | "sound";
 +  absenceBasis?: "master-audit" | "frame-sweep" | "audio-audit" | "running-time";
++  /**
++   * Where the absence was established, for the two bases that can name a
++   * committed record: `measurement` for a dataset entry that covers the span,
++   * `master-audit-record` for an audit recorded against the locked edition.
++   *
++   * This is deliberately not required for `frame-sweep` and `audio-audit`: the
++   * ledger does not register sweeps as addressable records, and demanding a
++   * reference nobody can produce would either stop the build on honest rows or
++   * teach people to cite the wrong thing. The validator states which bases are
++   * resolvable and which are only declared — it does not let a declaration read
++   * as a proof.
++   */
++  absenceSource?:
++    | { kind: "measurement"; measurement: ArticleMeasurementRef }
++    | { kind: "master-audit-record"; recordId: string };
  };
  
  export type ArticleDuelSide = {
 diff --git a/tests/regression.test.ts b/tests/regression.test.ts
-index ca7fc8c..018c96a 100644
+index ca7fc8c..0aa607f 100644
 --- a/tests/regression.test.ts
 +++ b/tests/regression.test.ts
 @@ -60,7 +60,7 @@ import {
@@ -124,7 +230,7 @@ index ca7fc8c..018c96a 100644
  import { reviewBasis, tallyReviewBasis } from "../src/lib/evidence-review";
  import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "../src/lib/presentation-labels";
  import {
-@@ -8513,3 +8513,99 @@ test("a session invitation prints the clock of the session it opens, not one typ
+@@ -8513,3 +8513,184 @@ test("a session invitation prints the clock of the session it opens, not one typ
    // not being printed twice by accident.
    assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
  });
@@ -168,7 +274,13 @@ index ca7fc8c..018c96a 100644
 +  // voice-over leaves every frame untouched, so a picture sweep is silent
 +  // evidence about sound — the same defect as citing an assertion to support
 +  // itself, one level down.
-+  const context = { evidenceById: new Map(), realFilm: true } as never;
++  // A locked edition with a measured runtime, because a `running-time` claim is
++  // resolvable against it and the validator says so when it is missing.
++  const context = {
++    evidenceById: new Map(),
++    realFilm: true,
++    edition: { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: 6177.792 },
++  } as never;
 +  const run = (row: Record<string, unknown>): string[] => {
 +    const errors: string[] = [];
 +    const base = {
@@ -223,4 +335,83 @@ index ca7fc8c..018c96a 100644
 +  );
 +  // Positive control: the timeline branch, which is legitimate support, is untouched.
 +  assert.match(source, /block\.kind === "timeline"\) supported = true;/, "a timeline still supports its section");
++});
++
++test("the absence vocabulary is checked at runtime, not only by the type", () => {
++  // SEXTANT's synthetic boundary screen: `absenceBasis: "unicorn"` and
++  // `absenceOf: "silence"` passed every runtime check, because the validator
++  // trusted the TypeScript union. A union is a promise about the callers the
++  // compiler saw; a fixture, a JSON import or an older producer makes no such
++  // promise, and this validator is the last place that can notice.
++  const context = {
++    evidenceById: new Map(),
++    realFilm: true,
++    edition: { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: 6177.792 },
++  } as never;
++  const run = (row: Record<string, unknown>): string[] => {
++    const errors: string[] = [];
++    const base = { id: "a", commonClaim: "c", onScreen: "o", contentSpoilerLevel: "NONE" as const, absentFromMaster: true };
++    // eslint-disable-next-line @typescript-eslint/no-explicit-any
++    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
++    return errors;
++  };
++
++  assert.ok(
++    run({ absenceBasis: "unicorn", absenceOf: "picture" }).some((e) => /not a known basis/.test(e)),
++    "an invented basis must be refused even though the type forbids it",
++  );
++  assert.ok(
++    run({ absenceBasis: "frame-sweep", absenceOf: "silence" }).some((e) => /not a known modality/.test(e)),
++    "an invented modality must be refused",
++  );
++  // Positive control: the real vocabulary still passes.
++  assert.deepEqual(run({ absenceBasis: "frame-sweep", absenceOf: "picture" }), []);
++});
++
++test("a running-time absence is resolved against the measured runtime, not taken on its word", () => {
++  // `running-time` is the one basis the tree can check for itself: the locked
++  // edition carries a measured runtime, so "this beat does not fit" is
++  // arithmetic. Two ways for it to be wrong are testable here.
++  const context = (runtime?: number, resolve?: (ref: unknown) => unknown) =>
++    ({
++      evidenceById: new Map(),
++      realFilm: true,
++      edition: runtime === undefined ? undefined : { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: runtime },
++      resolveMeasurement: resolve,
++    }) as never;
++  const run = (ctx: never, row: Record<string, unknown>): string[] => {
++    const errors: string[] = [];
++    const base = { id: "a", commonClaim: "c", onScreen: "o", contentSpoilerLevel: "NONE" as const, absentFromMaster: true, absenceOf: "sound", absenceBasis: "running-time" };
++    // eslint-disable-next-line @typescript-eslint/no-explicit-any
++    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, ctx, errors);
++    return errors;
++  };
++
++  // No measured runtime: the claim cannot be checked at all, and saying so beats
++  // accepting it.
++  assert.ok(
++    run(context(), {}).some((e) => /needs a locked edition with a measured runtime/.test(e)),
++    "an unresolvable running-time claim must not pass as resolved",
++  );
++
++  // A span inside the film cannot be absent for running-time reasons.
++  assert.ok(
++    run(
++      context(6177.792, () => ({ spoilerLevel: "NONE", context: { kind: "span", from: 1200, to: 1260 } })),
++      { absenceSource: { kind: "measurement", measurement: { table: "runtime", id: "x" } } },
++    ).some((e) => /inside the measured runtime/.test(e)),
++    "a beat inside the runtime is not absent from it",
++  );
++
++  // Positive control: a span genuinely beyond the runtime passes, and so does a
++  // plain declaration with a locked edition present.
++  assert.deepEqual(
++    run(
++      context(6177.792, () => ({ spoilerLevel: "NONE", context: { kind: "span", from: 6300, to: 6360 } })),
++      { absenceSource: { kind: "measurement", measurement: { table: "runtime", id: "x" } } },
++    ),
++    [],
++    "a beat beyond the measured runtime is what the basis is for",
++  );
++  assert.deepEqual(run(context(6177.792), {}), [], "with a locked edition the declaration is checkable and passes");
 +});
