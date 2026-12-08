@@ -129,3 +129,16 @@ further evidence commit follows with this entry.
   in NOTE-165 for whoever holds the bundle.
 - Sandbox resets #4/#5 recovered by protocol (696/696 sha-verified each);
   env rebuilt each turn (node24, npm ci, ffmpeg n9.0.2, Chromium 158).
+
+## Block 12 — QUALITY FIRST wave: merged #165 candidate live-smoked (2026-12-08)
+
+New rules read in full (QUALITY FIRST comment 7502613575; AuditRepo PR #683
+operating model + PR #673 ARENA CORE - open PRs, applied as owner directive).
+Reconciliation assembled and verified: `reconciliation/rendered-contrast.
+merged-candidate.mjs` = SPECTRUM `044fe71` record layer + PRISM measure-first/
+judge-after (4 deltas; my -anomaly writer retired in favour of their attempt
+series - no double retention). Live smoke on the swapped file: exit 0,
+31 scans / 23 rendered assessments / 0 failures; calibration ladder preserved
+attempt-0/1 + capture.json (witness kept). Policy switch (mixed path: retry
+vs fail-closed-immediate) documented at one named point; decision stays with
+owner/SPECTRUM. Shipped file restored byte-identical.

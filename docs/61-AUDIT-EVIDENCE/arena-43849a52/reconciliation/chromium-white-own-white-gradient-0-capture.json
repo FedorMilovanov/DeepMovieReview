@@ -1,0 +1,76 @@
+{
+  "schema": "dmr-rendered-contrast-capture/v1",
+  "scan": "chromium-white-own-white-gradient",
+  "browser": "chromium",
+  "browserVersion": "158.0.8127.0",
+  "tile": 0,
+  "phase": "scroll-recompose",
+  "status": "foreground-leak-check-complete",
+  "scroll": 0,
+  "viewport": {
+    "width": 390,
+    "height": 900
+  },
+  "boxes": [
+    {
+      "id": 0,
+      "line": 0,
+      "rect": {
+        "x": 0,
+        "y": 1,
+        "width": 195.25,
+        "height": 19,
+        "top": 1,
+        "right": 195.25,
+        "bottom": 20,
+        "left": 0
+      },
+      "sample": {
+        "x": 0,
+        "y": 1,
+        "width": 195.25,
+        "height": 19
+      },
+      "foreground": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "threshold": 4.5,
+      "issue": null,
+      "backgroundExplainable": false
+    }
+  ],
+  "captureAttempts": [
+    {
+      "file": "chromium-white-own-white-gradient-0-attempt-0.png",
+      "sha256": "eaa3018dd1440ee8546eb8a1861e72bf67221695e77d10638a78ffdeda1d8ee2",
+      "phase": "foreground-mask",
+      "status": "foreground-leak-check-complete",
+      "leakedBoxIds": [
+        0
+      ]
+    },
+    {
+      "file": "chromium-white-own-white-gradient-0-attempt-1.png",
+      "sha256": "eaa3018dd1440ee8546eb8a1861e72bf67221695e77d10638a78ffdeda1d8ee2",
+      "phase": "hard-mask",
+      "status": "foreground-leak-check-complete",
+      "leakedBoxIds": [
+        0
+      ]
+    }
+  ],
+  "leakedBoxIds": [
+    0
+  ],
+  "original": {
+    "file": "chromium-white-own-white-gradient-0-original.png",
+    "sha256": "eaa3018dd1440ee8546eb8a1861e72bf67221695e77d10638a78ffdeda1d8ee2"
+  },
+  "background": {
+    "file": "chromium-white-own-white-gradient-0-background.png",
+    "sha256": "eaa3018dd1440ee8546eb8a1861e72bf67221695e77d10638a78ffdeda1d8ee2"
+  }
+}
