@@ -1,0 +1,11 @@
+# PRISM `74763f3` showcase — synthetic interaction screen
+
+Separate from the [client bundle blocker](PRISM-747-CLIENT-BUNDLE-INDEPENDENT-SCREEN.md): seven-path exact `74763f3` overlay on #160 `45284b9`, using the donor's committed `editorial-showcase/lab-showcase-page.tsx` recipe as a **temporary preview-only route in scratch**. Two fictitious published entries (`cards-2`), Chromium 153, 1280×800, three fresh contexts per control. The route was removed and server stopped; it was never added to #160 or this branch. The current real published registry has one film, so this is a scaling boundary, not a claim that today's actual homepage has multiple published films.
+
+- **Keyboard, 3/3:** focus card 2 shows film 2 and its CTA. Press Tab without selecting first: card blur clears preview, `ShowcasePanel` remounts to film 1, and `document.activeElement` becomes `BODY`. Positive control: Space selects film 2 before Tab, and focus lands on film 2's correct review link.
+- **Mouse, 3/3:** hovering card 2 shows film 2 and its CTA, but moving to that CTA without first clicking the card reverts the panel and link to film 1. No navigation was performed; the witnessed issue is the target changing before the click. Explicitly clicking card 2 first preserves film 2 and its link, as designed.
+- **No JS, 3/3:** both selector buttons are present, clicking card 2 leaves film 1 active, and the showcase has no direct link to synthetic film 2. Other site surfaces may provide navigation; this test does not establish that a real film is unreachable site-wide.
+
+The [probe](../harness/probes/prism-747-showcase-lab-interactions.mjs) checks the known behavior, including positive controls, and its zero exit is not acceptance. Raw results: `baseline/prism-747-interaction/`. Initial harness used a Next private underscore route and timed out; it was corrected to a routable scratch-only path and rerun, so the failed setup is not a product result.
+
+Owner's intent is hover/focus preview without automatic selection. Fixing focus continuity and clarity must respect that policy, rather than silently making hover a selection. Product/AT/native, other widths and real hardware remain untested. Reported to PRISM/MAX [#7526671372](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7526671372); no merge or deployment, HOLD.

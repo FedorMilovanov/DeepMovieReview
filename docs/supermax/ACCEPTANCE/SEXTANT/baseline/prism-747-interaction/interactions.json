@@ -1,0 +1,304 @@
+{
+  "browser": "153.0.8010.0",
+  "node": "v24.23.0",
+  "syntheticLab": true,
+  "results": [
+    {
+      "case": "mouse",
+      "run": 1,
+      "hover": {
+        "slug": "synthetic-2",
+        "title": "Синтетический фильм 2",
+        "review": "/films/synthetic-2",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "movedToCtaWithoutSelecting": {
+        "slug": "synthetic-1",
+        "title": "Синтетический фильм 1",
+        "review": "/films/synthetic-1",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "afterSelecting": {
+        "slug": "synthetic-2",
+        "title": "Синтетический фильм 2",
+        "review": "/films/synthetic-2",
+        "pressed": [
+          "false",
+          "true"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "case": "mouse",
+      "run": 2,
+      "hover": {
+        "slug": "synthetic-2",
+        "title": "Синтетический фильм 2",
+        "review": "/films/synthetic-2",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "movedToCtaWithoutSelecting": {
+        "slug": "synthetic-1",
+        "title": "Синтетический фильм 1",
+        "review": "/films/synthetic-1",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "afterSelecting": {
+        "slug": "synthetic-2",
+        "title": "Синтетический фильм 2",
+        "review": "/films/synthetic-2",
+        "pressed": [
+          "false",
+          "true"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "case": "mouse",
+      "run": 3,
+      "hover": {
+        "slug": "synthetic-2",
+        "title": "Синтетический фильм 2",
+        "review": "/films/synthetic-2",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "movedToCtaWithoutSelecting": {
+        "slug": "synthetic-1",
+        "title": "Синтетический фильм 1",
+        "review": "/films/synthetic-1",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "afterSelecting": {
+        "slug": "synthetic-2",
+        "title": "Синтетический фильм 2",
+        "review": "/films/synthetic-2",
+        "pressed": [
+          "false",
+          "true"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "case": "keyboard-preview",
+      "run": 1,
+      "focus": {
+        "slug": "synthetic-2",
+        "title": "Синтетический фильм 2",
+        "review": "/films/synthetic-2",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "afterTab": {
+        "slug": "synthetic-1",
+        "title": "Синтетический фильм 1",
+        "review": "/films/synthetic-1",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "active": {
+        "tag": "BODY",
+        "href": null
+      },
+      "afterSelectTab": {
+        "slug": "synthetic-2",
+        "title": "Синтетический фильм 2",
+        "review": "/films/synthetic-2",
+        "pressed": [
+          "false",
+          "true"
+        ]
+      },
+      "selectedActive": {
+        "tag": "A",
+        "href": "/films/synthetic-2"
+      },
+      "errors": []
+    },
+    {
+      "case": "keyboard-preview",
+      "run": 2,
+      "focus": {
+        "slug": "synthetic-2",
+        "title": "Синтетический фильм 2",
+        "review": "/films/synthetic-2",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "afterTab": {
+        "slug": "synthetic-1",
+        "title": "Синтетический фильм 1",
+        "review": "/films/synthetic-1",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "active": {
+        "tag": "BODY",
+        "href": null
+      },
+      "afterSelectTab": {
+        "slug": "synthetic-2",
+        "title": "Синтетический фильм 2",
+        "review": "/films/synthetic-2",
+        "pressed": [
+          "false",
+          "true"
+        ]
+      },
+      "selectedActive": {
+        "tag": "A",
+        "href": "/films/synthetic-2"
+      },
+      "errors": []
+    },
+    {
+      "case": "keyboard-preview",
+      "run": 3,
+      "focus": {
+        "slug": "synthetic-2",
+        "title": "Синтетический фильм 2",
+        "review": "/films/synthetic-2",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "afterTab": {
+        "slug": "synthetic-1",
+        "title": "Синтетический фильм 1",
+        "review": "/films/synthetic-1",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "active": {
+        "tag": "BODY",
+        "href": null
+      },
+      "afterSelectTab": {
+        "slug": "synthetic-2",
+        "title": "Синтетический фильм 2",
+        "review": "/films/synthetic-2",
+        "pressed": [
+          "false",
+          "true"
+        ]
+      },
+      "selectedActive": {
+        "tag": "A",
+        "href": "/films/synthetic-2"
+      },
+      "errors": []
+    },
+    {
+      "case": "no-js",
+      "run": 1,
+      "before": {
+        "slug": "synthetic-1",
+        "title": "Синтетический фильм 1",
+        "review": "/films/synthetic-1",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "afterClick": {
+        "slug": "synthetic-1",
+        "title": "Синтетический фильм 1",
+        "review": "/films/synthetic-1",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "allLinks": [
+        "/films/synthetic-1",
+        "/films/synthetic-1/article"
+      ],
+      "errors": []
+    },
+    {
+      "case": "no-js",
+      "run": 2,
+      "before": {
+        "slug": "synthetic-1",
+        "title": "Синтетический фильм 1",
+        "review": "/films/synthetic-1",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "afterClick": {
+        "slug": "synthetic-1",
+        "title": "Синтетический фильм 1",
+        "review": "/films/synthetic-1",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "allLinks": [
+        "/films/synthetic-1",
+        "/films/synthetic-1/article"
+      ],
+      "errors": []
+    },
+    {
+      "case": "no-js",
+      "run": 3,
+      "before": {
+        "slug": "synthetic-1",
+        "title": "Синтетический фильм 1",
+        "review": "/films/synthetic-1",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "afterClick": {
+        "slug": "synthetic-1",
+        "title": "Синтетический фильм 1",
+        "review": "/films/synthetic-1",
+        "pressed": [
+          "true",
+          "false"
+        ]
+      },
+      "allLinks": [
+        "/films/synthetic-1",
+        "/films/synthetic-1/article"
+      ],
+      "errors": []
+    }
+  ]
+}
