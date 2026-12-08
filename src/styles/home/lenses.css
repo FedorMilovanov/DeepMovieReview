@@ -13,7 +13,7 @@
 /* The table grid: 1px gaps over a stroke-coloured ground draw the rules, each
    card sits on the canvas — sharp corners, no rounded gold panels. */
 .sixLensesGrid { list-style:none; margin:.6rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; border:1px solid var(--stroke-default); background:var(--stroke-default); }
-.sixLensCard { position:relative; display:flex; flex-direction:column; gap:.6rem; min-width:0; min-height:150px; padding:1.25rem; background:var(--surface-canvas); transition:background .3s var(--ease-standard); }
+.sixLensCard { position:relative; display:flex; flex-direction:column; gap:.6rem; min-width:0; min-height:150px; padding:1.25rem; background:var(--surface-canvas); transition:background var(--duration-standard) var(--ease-standard); }
 /* РЕД.53 — a passive attention response in the board's own monochrome voice:
    the attended cell lifts a tone and a white hairline draws across its top while
    the index/code brighten. No pointer cursor and no link — the lenses stay
@@ -22,8 +22,8 @@
 .sixLensCard:is(:hover,:focus-within) { background:#0e0e0e; }
 .sixLensCard:is(:hover,:focus-within)::before { transform:scaleX(1); }
 .sixLensCard:is(:hover,:focus-within) :is(.sixLensNumber,.sixLensCode) { color:#f4f0e9; }
-.sixLensNumber { font:500 .62rem var(--font-meta); letter-spacing:.2em; color:#8f969e; transition:color .3s var(--ease-standard); }
-.sixLensCode { position:absolute; inset:1.25rem 1.25rem auto auto; font:500 .56rem var(--font-meta); letter-spacing:.18em; color:#8f969e; transition:color .3s var(--ease-standard); }
+.sixLensNumber { font:500 .62rem var(--font-meta); letter-spacing:.2em; color:#8f969e; transition:color var(--duration-standard) var(--ease-standard); }
+.sixLensCode { position:absolute; inset:1.25rem 1.25rem auto auto; font:500 .56rem var(--font-meta); letter-spacing:.18em; color:#8f969e; transition:color var(--duration-standard) var(--ease-standard); }
 .sixLensTitle { margin:0; font:500 1.18rem/1.2 var(--font-display); letter-spacing:.06em; text-transform:uppercase; color:#f4f0e9; }
 .sixLensQuestion { margin:0; font:400 .92rem/1.5 var(--font-body); color:#e6e1d8; }
 .sixLensSummary { margin:auto 0 0; font:400 .8rem/1.55 var(--font-body); color:#9aa1a9; }
@@ -31,7 +31,7 @@
 .sixLensesLink { display:inline-flex; align-items:center; gap:.4rem; font:600 .72rem var(--font-meta); letter-spacing:.12em; text-transform:uppercase; color:#f4f0e9; text-decoration:none; border-bottom:1px solid rgba(244,240,233,.4); padding-bottom:.15em; transition:border-color .25s ease,color .25s ease; }
 .sixLensesLink:is(:hover,:focus-visible) { color:#fff; border-color:#f4f0e9; }
 .sixLensesLink:focus-visible { outline:2px solid #f4f0e9; outline-offset:3px; }
-.sixLensesLink svg { width:15px; height:15px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; transition:transform .3s var(--ease-standard); }
+.sixLensesLink svg { width:15px; height:15px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; transition:transform var(--duration-standard) var(--ease-standard); }
 .sixLensesLink:is(:hover,:focus-visible) svg { transform:translateX(3px); }
 /* РЕД.54 — the judgment chain: a quiet full-width flow under the board showing
    HOW a verdict is reached (observation → thesis → evidence → counter-evidence →
@@ -49,7 +49,7 @@
 .methodChainLink { margin-left:auto; display:inline-flex; align-items:center; gap:.4rem; font:600 .68rem var(--font-meta); letter-spacing:.12em; text-transform:uppercase; color:#f4f0e9; text-decoration:none; border-bottom:1px solid rgba(244,240,233,.4); padding-bottom:.15em; transition:border-color .25s ease,color .25s ease; }
 .methodChainLink:is(:hover,:focus-visible) { color:#fff; border-color:#f4f0e9; }
 .methodChainLink:focus-visible { outline:2px solid #f4f0e9; outline-offset:3px; }
-.methodChainLink svg { width:15px; height:15px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; transition:transform .3s var(--ease-standard); }
+.methodChainLink svg { width:15px; height:15px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; transition:transform var(--duration-standard) var(--ease-standard); }
 .methodChainLink:is(:hover,:focus-visible) svg { transform:translateX(3px); }
 @media (max-width:1100px) { .sixLensesInner { grid-template-columns:1fr; } }
 @media (max-width:1000px) { .sixLensesGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }

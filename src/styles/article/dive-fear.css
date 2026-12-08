@@ -9,7 +9,7 @@
 .diveRoomRail small { color:#c3c3c3; font-size:.7rem; }
 .fearJourney { padding-block: 0 var(--space-5); }
 .fearProgress { grid-template-columns: repeat(4,minmax(0,1fr)); }
-.fearStage { position:sticky; top:5.2rem; min-width:0; border:1px solid var(--instrument-line); border-radius:10px; overflow:hidden; background:var(--instrument-base); box-shadow:0 20px 70px #06060688; animation:diveRoomArrival 650ms var(--ease-standard) both; }
+.fearStage { position:sticky; top:5.2rem; min-width:0; border:1px solid var(--instrument-line); border-radius:10px; overflow:hidden; background:var(--instrument-base); box-shadow:0 20px 70px #06060688; animation:diveRoomArrival var(--duration-slow) var(--ease-standard) both; }
 .fearWaterField { display:block; width:100%; height:auto; }
 .fearStage > p { font-size:.74rem; line-height:1.5; margin:0; padding:.65rem 1rem; color:#c6c6c6; border-top:1px solid #9f9f9f44; }
 .fearWaterLines { transform-origin:center; animation:fearWaterDrift 9s ease-in-out infinite alternate; }

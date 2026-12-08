@@ -144,7 +144,7 @@
 
 /* Readable jackets rather than a technical register. A missing cover does not
    fabricate film-specific art. Only the registered illustration is displayed. */
-.filmList .filmRow { grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr); gap:.65rem clamp(1rem,3vw,2.2rem); align-items:start; padding:clamp(.85rem,2vw,1.5rem); max-width:76rem; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:background .3s ease,border-color .3s ease,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease; will-change:transform,box-shadow; }
+.filmList .filmRow { grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr); gap:.65rem clamp(1rem,3vw,2.2rem); align-items:start; padding:clamp(.85rem,2vw,1.5rem); max-width:76rem; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:background var(--duration-standard) ease,border-color .3s ease,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease; will-change:transform,box-shadow; }
 .filmList .filmRow:hover,.filmList .filmRow:focus-visible { transform:translate3d(0,-2px,0); box-shadow:0 14px 32px rgba(0,0,0,.4); border-color:rgba(232,203,161,.4); }
 .filmList .filmRow .filmMediaFrameIndex { grid-column:1; grid-row:1 / span 2; aspect-ratio:16 / 9; min-height:0; align-self:center; background:var(--surface-1); }
 .filmList .filmRowTitle { grid-column:2; grid-row:1; gap:.45rem; align-self:end; }

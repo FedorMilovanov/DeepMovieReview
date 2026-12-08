@@ -39,11 +39,11 @@
    composited with the card on the GPU and cannot flicker or round away at
    sub-pixel positions. translate3d + backface-visibility promote the card to
    its own layer so the rounded clip never re-rasterises mid-animation. */
-.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
+.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform var(--duration-standard) cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
 .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
 .coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:var(--ink-1); padding:.3em .55em; border:1px solid rgba(232,203,161,.5); border-radius:5px; background:#03080e; pointer-events:none; }
 .coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }
-.coverReelPoster { position:absolute; inset:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:transform .6s cubic-bezier(.16,1,.3,1); will-change:transform; }
+.coverReelPoster { position:absolute; inset:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:transform var(--duration-slow) cubic-bezier(.16,1,.3,1); will-change:transform; }
 .coverReelPoster img { display:block; width:100%; height:100%; object-fit:cover; }
 .coverReelLink:hover .coverReelPoster { transform:scale3d(1.02,1.02,1); }
 .coverReelVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:opacity .8s ease; pointer-events:none; }
@@ -55,7 +55,7 @@
 .coverReelTitle small { font:400 .62rem var(--font-meta); letter-spacing:.16em; color:#e8cba1; }
 .coverReelTitle .filmRowTeaser { font-size:clamp(.72rem,1.1vw,.82rem); line-height:1.35; color:var(--ink-1); max-width:48ch; }
 .coverReelCta { display:inline-flex; align-items:center; gap:.45rem; flex:none; font:500 .66rem var(--font-meta); letter-spacing:.14em; text-transform:uppercase; color:var(--ink-1); }
-.coverReelCta svg { width:16px; height:16px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:transform .3s var(--ease-standard); }
+.coverReelCta svg { width:16px; height:16px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:transform var(--duration-standard) var(--ease-standard); }
 .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:translateX(3px); }
 .coverReelMeta { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem .7rem; min-width:0; }
 .coverReelAvailability { display:inline-flex; align-items:center; gap:.45em; font:500 .58rem var(--font-meta); letter-spacing:.16em; text-transform:uppercase; }

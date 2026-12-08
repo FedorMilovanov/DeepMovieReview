@@ -315,7 +315,13 @@ check("MO", "MO04", "длительности берутся из токенов
     for (const line of read(path).split("\n")) {
       if (!/(transition|animation):/.test(line)) continue;
       if (/delay/.test(line) || /infinite/.test(line) || /var\(--duration/.test(line)) continue;
-      const match = /\b(\d*\.?\d+)(m?s)\b/.exec(line);
+      // `\b` before a leading-dot duration is wrong: in `.35s` the boundary sits
+      // between "." and "3", so the capture started after the dot and read
+      // .35s as 35 SECONDS — a 100x over-read that flagged deliberate 350ms
+      // fades as "not on tokens". A duration must not be preceded by a dot or a
+      // digit, so the lookbehind binds it to the whole number. The old shape
+      // never fired on main because its six offending values are all `NNNms`.
+      const match = /(?<![\d.])(\d*\.?\d+)(m?s)\b/.exec(line);
       if (!match) continue;
       const ms = match[2] === "s" ? Number(match[1]) * 1000 : Number(match[1]);
       if (ms >= 300) bespoke.push(`${path.split("/").pop()}:${match[0]}`);
