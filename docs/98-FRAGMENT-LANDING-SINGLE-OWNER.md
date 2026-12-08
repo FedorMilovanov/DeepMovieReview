@@ -437,6 +437,36 @@ designed motion to satisfy a linter. MO04 still fails at 15 (7 of them `main`'s
 own optics); LA08 and LA09 are untouched. The score is still 66/69. It is now
 correct.
 
+### The PR was unmergeable, and that is why CI stopped
+
+For several hours no CI ran against this head while this work continued. The cause
+was not the queue. `main` had been force-replaced: `origin/main` was a **single root
+commit** (`6edf0d4`, PR #173) whose content is `4fc661bf` plus thirteen files. The
+base this branch was cut from is not an ancestor of it, so GitHub reported
+`mergeable: false`, and `ci.yml` triggers on `pull_request` — with the PR
+unmergeable there was nothing to trigger.
+
+Content-wise the two trees were almost reconciled: only nine files were changed by
+both sides. Applying PR #173's diff (`4fc661bf..6edf0d4`) as a three-way patch
+resolved all but four, which were settled individually — main's `.gitleaks.toml`,
+`secret-scan.yml` and workflow test (its suppression is scoped to one commit and its
+scanner writes a bounded summary through a tested script), this branch's
+`lint-toolchain.test.mjs` (it derives the pin instead of restating it).
+
+But content identity cannot fix ancestry. With unrelated histories **every**
+differing file is an add/add conflict — 121 of them — however the contents agree. A
+`-s ours` merge of `origin/main` recorded it as an ancestor without altering the
+tree, after which GitHub reports `mergeable: true` and CI runs again.
+
+Two real findings underneath:
+
+- **PR #173 removed every `libc` field from `package-lock.json`** (36 → 0), so
+  `lock-libc.test.mjs` fails on `main` itself. This branch's lock still has all 36;
+  regenerating with npm 11 keeps them, while npm 10 strips them — which is exactly
+  what the test's own failure message says.
+- My own `npm install --force` stripped those fields on the first attempt. The test
+  caught it; nothing else would have.
+
 Not run here, and therefore not claimed: `assistive-audit` (needs native
 assistive technology), `ios-safari-audit` (needs macOS), CodeQL, and the Firefox
 and WebKit legs of the contrast matrix (Chromium only was available on this host).
