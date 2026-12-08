@@ -1,0 +1,83 @@
+Reader control on the integration candidate 34daf42a - same-session A/B with this branch
+
+Branch: arena/9b33a47f-deepmoviereview (VECTOR), commit 29faa97. Read-only: the candidate was
+extracted with git archive into /tmp/wt160 and built there; nothing outside this branch was written.
+2026-12-08, 07:45-08:00 UTC. Chromium 158.0.8127.0 (headless), playwright-core 1.64.1, Node 24.19.0.
+Gate: scripts/reader-control-audit.mjs, 3 rounds per case, reduced motion, 1280x800 and 390x844 touch.
+Servers: this branch on 3212 (production build of 29faa97), candidate on 3214 (production build of
+34daf42a); both answered 200 on /films/the-truman-show.
+
+1. Verdicts - identical on both builds
+  case                          expected  this branch      34daf42a
+  no-input                      kept      kept 3/3        kept 3/3
+  wheel-font-blocked            kept      kept 3/3        kept 3/3
+  navigation-font-blocked       kept      kept 3/3        kept 3/3
+  wheel-during-hold             kept      kept 3/3        kept 3/3
+  swipe-during-hold             kept      kept 3/3        kept 3/3
+  wheel-before-hydration        kept      lost 0/3        lost 0/3
+  pagedown-before-hydration     kept      lost 0/3        lost 0/3
+  tab-before-hydration          kept      lost 0/3        lost 0/3
+  swipe-before-hydration        kept      lost 0/3        lost 0/3
+  control-no-fragment           kept      kept 3/3        kept 3/3
+  control-hostile-rollback      lost      lost 3/3        lost 3/3
+  control-guards-neutralized    lost      lost 3/3        lost 3/3
+  36 runs each, 12 not as expected, 0 harness errors, 0 runs with page errors; exit 1 on both.
+
+2. What the two builds publish
+  This branch, the four lost cases: data-reader-anchor="settled", data-reader-anchor-reason="deadline",
+  aims 1. The hold never saw the input (its listeners are installed in the effect, after hydration),
+  ran out its deadline and made one corrective scrollIntoView(p#truman-article-camera-film).
+    wheel     17612 -> 18212 -> 17612; target -417.7px -> 182.3px (line 182px); 600px away
+    pagedown  17612 -> 18236 -> 17612; 624px away
+    tab       17612 -> 20981 -> 17612; 3369px away; focus moved from summary. to
+              p#truman-article-camera-film.articleParagraph
+    swipe     19539 -> 20098 -> 19539; 559px away at 390x844
+  34daf42a: the same traces (wheel 600px, pagedown 624px, tab 3369px, swipe 558px) and no
+  data-reader-anchor* attribute at all - `git grep readerAnchor 34daf42a -- src` is empty. The gate
+  detects the hold through the inline scroll-behavior the anchor suppresses and reports the release
+  reason as unavailable.
+  Kept cases on this branch carry the reason: wheel-font-blocked and wheel-during-hold end
+  settled/input/wheel; navigation-font-blocked ends settled/hashchange; swipe-during-hold ends
+  settled/input/pointerdown.
+
+3. What this means for the reconcile
+  The S1 tree's reader path is the candidate's by construction (reconcile-inventory-forecast.txt,
+  section 5): main has no reader-initial-anchor.tsx, hash-target.tsx, reading-outline-handover.ts or
+  reading-apparatus.css, and none of main's 13 changed paths is a reader file. The reconciled tree
+  therefore (a) overrides early input 12/12 exactly as measured here and (b) publishes no settled
+  signal from which a gate could tell a deadline release from a reader-released one.
+  The candidate's own scripts/canonical-reader-audit.mjs (blob 54477ab1) has no release-reason
+  assertion; this branch's (f5f8fc15) asserts reason === "deadline" in the cold pass. The S1 tree
+  runs the candidate's version, so its canonical-reader gate does not check the reason.
+
+  Portable delta, none of it on 34daf42a or on main:
+    src/components/reader-initial-anchor.tsx   9b2b5a9c against the candidate's a73de6b1.
+      Instrumentation only: ReleaseReason, root.dataset.readerAnchor holding/settled, -reason,
+      -input, -aims, and an aims counter. Hold parameters (2500/120/1200 ms, 2 px), land() and
+      stop() are unchanged: 44 insertions, 8 deletions against the candidate's file.
+    scripts/canonical-reader-audit.mjs         f5f8fc15 against 54477ab1 - cold-pass reason assertion
+      (23 insertions, 5 deletions).
+    scripts/reader-control-audit.mjs           586b5094 - the gate itself, with two negative controls.
+  The gate is not wired into CI on this branch; it is run by hand and its evidence is in docs.
+
+4. Not established
+  - Field incidence: the input is synthetic (CDP) in headless Chromium; not physical touch, Safari
+    or iOS.
+  - Observer cleanup after stop(), rapid navigation/history and focus handover beyond the Tab case
+    are not covered by this gate.
+  - The reading-measure collapse appears in single runs of both builds (564.48px in font-blocked
+    runs on this branch, in control-guards-neutralized on 34daf42a); three rounds per case say
+    nothing about its rate (audit doc section 15).
+  - #167 is not closed by this. The gate is red by design while the product overrides input that
+    precedes hydration.
+
+5. Reproduction
+  git archive 34daf42a | tar -x -C /tmp/wt160
+  (cd /tmp/wt160 && npm ci && DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true \
+     DMR_SITE_URL=https://deepwaters.example.test npm run build && npm run start -- -p 3214)
+  READER_CONTROL_ROUNDS=3 READER_CONTROL_REPORT=/tmp/rc-c160.json \
+    node scripts/reader-control-audit.mjs http://127.0.0.1:3214
+  READER_CONTROL_ROUNDS=3 READER_CONTROL_REPORT=/tmp/rc-mine-now.json \
+    node scripts/reader-control-audit.mjs http://127.0.0.1:3212
+  Raw outputs: /tmp/rc-c160.txt, /tmp/rc-mine-now.txt, /tmp/rc-c160.json, /tmp/rc-mine-now.json
+  (ephemeral).
