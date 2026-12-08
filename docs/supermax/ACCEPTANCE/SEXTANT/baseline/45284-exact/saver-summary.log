@@ -1,0 +1,245 @@
+[
+  {
+    "variant": "patched",
+    "scenario": "normal",
+    "requests": 4,
+    "motion": "on",
+    "reel": 4,
+    "emblem": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4
+    },
+    "afterMotion": "on",
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "normal",
+    "requests": 4,
+    "motion": "on",
+    "reel": 4,
+    "emblem": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4
+    },
+    "afterMotion": "on",
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "normal",
+    "requests": 4,
+    "motion": "on",
+    "reel": 4,
+    "emblem": {
+      "src": "/art/caustics-hover.mp4",
+      "paused": false,
+      "readyState": 4
+    },
+    "afterMotion": "on",
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "save",
+    "requests": 0,
+    "motion": "off",
+    "reel": 0,
+    "emblem": {
+      "src": null,
+      "paused": true,
+      "readyState": 0
+    },
+    "afterMotion": "off",
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "save",
+    "requests": 0,
+    "motion": "off",
+    "reel": 0,
+    "emblem": {
+      "src": null,
+      "paused": true,
+      "readyState": 0
+    },
+    "afterMotion": "off",
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "save",
+    "requests": 0,
+    "motion": "off",
+    "reel": 0,
+    "emblem": {
+      "src": null,
+      "paused": true,
+      "readyState": 0
+    },
+    "afterMotion": "off",
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "slow",
+    "requests": 0,
+    "motion": "off",
+    "reel": 0,
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "slow",
+    "requests": 0,
+    "motion": "off",
+    "reel": 0,
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "slow",
+    "requests": 0,
+    "motion": "off",
+    "reel": 0,
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "reduced",
+    "requests": 0,
+    "motion": "off",
+    "reel": 0,
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "reduced",
+    "requests": 0,
+    "motion": "off",
+    "reel": 0,
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "reduced",
+    "requests": 0,
+    "motion": "off",
+    "reel": 0,
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "lite",
+    "requests": 0,
+    "motion": "off",
+    "reel": 0,
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "lite",
+    "requests": 0,
+    "motion": "off",
+    "reel": 0,
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "lite",
+    "requests": 0,
+    "motion": "off",
+    "reel": 0,
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "toggle",
+    "requests": 3,
+    "motion": "on",
+    "reel": 4,
+    "emblem": {
+      "src": null,
+      "paused": true,
+      "readyState": 0
+    },
+    "afterMotion": "off",
+    "restoredMotion": "on",
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "toggle",
+    "requests": 3,
+    "motion": "on",
+    "reel": 4,
+    "emblem": {
+      "src": null,
+      "paused": true,
+      "readyState": 0
+    },
+    "afterMotion": "off",
+    "restoredMotion": "on",
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "toggle",
+    "requests": 3,
+    "motion": "on",
+    "reel": 4,
+    "emblem": {
+      "src": null,
+      "paused": true,
+      "readyState": 0
+    },
+    "afterMotion": "off",
+    "restoredMotion": "on",
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "hover-toggle",
+    "requests": 2,
+    "motion": "on",
+    "reel": 0,
+    "emblem": {
+      "src": null,
+      "paused": true,
+      "readyState": 0
+    },
+    "afterMotion": "off",
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "hover-toggle",
+    "requests": 2,
+    "motion": "on",
+    "reel": 0,
+    "emblem": {
+      "src": null,
+      "paused": true,
+      "readyState": 0
+    },
+    "afterMotion": "off",
+    "postToggleEmblemData": 0
+  },
+  {
+    "variant": "patched",
+    "scenario": "hover-toggle",
+    "requests": 2,
+    "motion": "on",
+    "reel": 0,
+    "emblem": {
+      "src": null,
+      "paused": true,
+      "readyState": 0
+    },
+    "afterMotion": "off",
+    "postToggleEmblemData": 0
+  }
+]

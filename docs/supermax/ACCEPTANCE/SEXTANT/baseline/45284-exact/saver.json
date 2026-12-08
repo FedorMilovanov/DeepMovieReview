@@ -1,0 +1,4152 @@
+{
+  "node": "v24.23.0",
+  "browser": "153.0.8010.0",
+  "results": [
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "normal",
+      "requests": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4",
+          "t": 1796751237623
+        },
+        {
+          "url": "/covers/truman-show-motion.mp4",
+          "t": 1796751239815
+        },
+        {
+          "url": "/covers/cinematic-nocturnal-light.mp4",
+          "t": 1796751239817
+        },
+        {
+          "url": "/art/caustics-hover.mp4",
+          "t": 1796751241685
+        }
+      ],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": true
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": "/art/caustics-hover.mp4",
+          "paused": false,
+          "readyState": 4
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "normal",
+      "requests": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4",
+          "t": 1796751242696
+        },
+        {
+          "url": "/covers/truman-show-motion.mp4",
+          "t": 1796751244805
+        },
+        {
+          "url": "/covers/cinematic-nocturnal-light.mp4",
+          "t": 1796751244824
+        },
+        {
+          "url": "/art/caustics-hover.mp4",
+          "t": 1796751246675
+        }
+      ],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": true
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": "/art/caustics-hover.mp4",
+          "paused": false,
+          "readyState": 4
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "normal",
+      "requests": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4",
+          "t": 1796751247778
+        },
+        {
+          "url": "/covers/truman-show-motion.mp4",
+          "t": 1796751249943
+        },
+        {
+          "url": "/covers/cinematic-nocturnal-light.mp4",
+          "t": 1796751249957
+        },
+        {
+          "url": "/art/caustics-hover.mp4",
+          "t": 1796751251779
+        }
+      ],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": true
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": "/art/caustics-hover.mp4",
+          "paused": false,
+          "readyState": 4
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "save",
+      "requests": [],
+      "before": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "save",
+      "requests": [],
+      "before": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "save",
+      "requests": [],
+      "before": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "slow",
+      "requests": [],
+      "before": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": null,
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "slow",
+      "requests": [],
+      "before": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": null,
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "slow",
+      "requests": [],
+      "before": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": null,
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "reduced",
+      "requests": [],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": null,
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "reduced",
+      "requests": [],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": null,
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "reduced",
+      "requests": [],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": null,
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "lite",
+      "requests": [],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": null,
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "lite",
+      "requests": [],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": null,
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "lite",
+      "requests": [],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": null,
+      "afterRestore": null,
+      "toggleAt": null,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "toggle",
+      "requests": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4",
+          "t": 1796751305523
+        },
+        {
+          "url": "/covers/truman-show-motion.mp4",
+          "t": 1796751307652
+        },
+        {
+          "url": "/covers/cinematic-nocturnal-light.mp4",
+          "t": 1796751307663
+        }
+      ],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": true
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": true
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "toggleAt": 1796751309426,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "toggle",
+      "requests": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4",
+          "t": 1796751312170
+        },
+        {
+          "url": "/covers/truman-show-motion.mp4",
+          "t": 1796751314266
+        },
+        {
+          "url": "/covers/cinematic-nocturnal-light.mp4",
+          "t": 1796751314266
+        }
+      ],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": true
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": true
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "toggleAt": 1796751316038,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "toggle",
+      "requests": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4",
+          "t": 1796751318797
+        },
+        {
+          "url": "/covers/truman-show-motion.mp4",
+          "t": 1796751320924
+        },
+        {
+          "url": "/covers/cinematic-nocturnal-light.mp4",
+          "t": 1796751320932
+        }
+      ],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": true
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/truman-show-motion.mp4",
+            "paused": true
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": false
+          },
+          {
+            "src": "/covers/cinematic-nocturnal-light.mp4",
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "toggleAt": 1796751322686,
+      "events": [],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "hover-toggle",
+      "requests": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4",
+          "t": 1796751325434
+        },
+        {
+          "url": "/art/caustics-hover.mp4",
+          "t": 1796751327558
+        }
+      ],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": "/art/caustics-hover.mp4",
+          "paused": false,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": null,
+      "toggleAt": 1796751327585,
+      "events": [
+        {
+          "type": "data",
+          "id": "00E690A2D579409654D3320E8A1287A9",
+          "bytes": 40265,
+          "t": 1796751325095
+        },
+        {
+          "type": "finished",
+          "id": "00E690A2D579409654D3320E8A1287A9",
+          "bytes": 10086,
+          "t": 1796751325104
+        },
+        {
+          "type": "data",
+          "id": "28129.2",
+          "bytes": 13356,
+          "t": 1796751325106
+        },
+        {
+          "type": "data",
+          "id": "28129.2",
+          "bytes": 65536,
+          "t": 1796751325107
+        },
+        {
+          "type": "data",
+          "id": "28129.2",
+          "bytes": 25988,
+          "t": 1796751325107
+        },
+        {
+          "type": "finished",
+          "id": "28129.2",
+          "bytes": 20872,
+          "t": 1796751325113
+        },
+        {
+          "type": "data",
+          "id": "28129.16",
+          "bytes": 3282,
+          "t": 1796751325118
+        },
+        {
+          "type": "data",
+          "id": "28129.15",
+          "bytes": 3300,
+          "t": 1796751325119
+        },
+        {
+          "type": "data",
+          "id": "28129.19",
+          "bytes": 3281,
+          "t": 1796751325120
+        },
+        {
+          "type": "data",
+          "id": "28129.3",
+          "bytes": 65536,
+          "t": 1796751325121
+        },
+        {
+          "type": "data",
+          "id": "28129.3",
+          "bytes": 65536,
+          "t": 1796751325121
+        },
+        {
+          "type": "data",
+          "id": "28129.3",
+          "bytes": 1749,
+          "t": 1796751325121
+        },
+        {
+          "type": "data",
+          "id": "28129.4",
+          "bytes": 16036,
+          "t": 1796751325122
+        },
+        {
+          "type": "finished",
+          "id": "28129.3",
+          "bytes": 23829,
+          "t": 1796751325126
+        },
+        {
+          "type": "data",
+          "id": "28129.4",
+          "bytes": 35080,
+          "t": 1796751325126
+        },
+        {
+          "type": "data",
+          "id": "28129.4",
+          "bytes": 0,
+          "t": 1796751325127
+        },
+        {
+          "type": "finished",
+          "id": "28129.4",
+          "bytes": 9715,
+          "t": 1796751325127
+        },
+        {
+          "type": "data",
+          "id": "28129.16",
+          "bytes": 41638,
+          "t": 1796751325127
+        },
+        {
+          "type": "data",
+          "id": "28129.16",
+          "bytes": 0,
+          "t": 1796751325128
+        },
+        {
+          "type": "finished",
+          "id": "28129.16",
+          "bytes": 45734,
+          "t": 1796751325128
+        },
+        {
+          "type": "data",
+          "id": "28129.15",
+          "bytes": 35244,
+          "t": 1796751325128
+        },
+        {
+          "type": "data",
+          "id": "28129.15",
+          "bytes": 0,
+          "t": 1796751325128
+        },
+        {
+          "type": "finished",
+          "id": "28129.15",
+          "bytes": 39340,
+          "t": 1796751325128
+        },
+        {
+          "type": "data",
+          "id": "28129.19",
+          "bytes": 94161,
+          "t": 1796751325129
+        },
+        {
+          "type": "data",
+          "id": "28129.5",
+          "bytes": 350,
+          "t": 1796751325129
+        },
+        {
+          "type": "data",
+          "id": "28129.5",
+          "bytes": 0,
+          "t": 1796751325129
+        },
+        {
+          "type": "finished",
+          "id": "28129.5",
+          "bytes": 1212,
+          "t": 1796751325129
+        },
+        {
+          "type": "data",
+          "id": "28129.19",
+          "bytes": 0,
+          "t": 1796751325132
+        },
+        {
+          "type": "finished",
+          "id": "28129.19",
+          "bytes": 98257,
+          "t": 1796751325132
+        },
+        {
+          "type": "data",
+          "id": "28129.70",
+          "bytes": 238,
+          "t": 1796751325219
+        },
+        {
+          "type": "finished",
+          "id": "28129.70",
+          "bytes": 0,
+          "t": 1796751325219
+        },
+        {
+          "type": "data",
+          "id": "28129.21",
+          "bytes": 105596,
+          "t": 1796751325220
+        },
+        {
+          "type": "data",
+          "id": "28129.21",
+          "bytes": 0,
+          "t": 1796751325220
+        },
+        {
+          "type": "finished",
+          "id": "28129.21",
+          "bytes": 106412,
+          "t": 1796751325220
+        },
+        {
+          "type": "data",
+          "id": "28129.6",
+          "bytes": 13109,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.6",
+          "bytes": 15436,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.6",
+          "bytes": 0,
+          "t": 1796751325235
+        },
+        {
+          "type": "finished",
+          "id": "28129.6",
+          "bytes": 8481,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.7",
+          "bytes": 8384,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.7",
+          "bytes": 65536,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.7",
+          "bytes": 28618,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.7",
+          "bytes": 49711,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.7",
+          "bytes": 5521,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.7",
+          "bytes": 52496,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.7",
+          "bytes": 19590,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.7",
+          "bytes": 4446,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.7",
+          "bytes": 0,
+          "t": 1796751325235
+        },
+        {
+          "type": "finished",
+          "id": "28129.7",
+          "bytes": 74256,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.9",
+          "bytes": 9974,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.9",
+          "bytes": 0,
+          "t": 1796751325235
+        },
+        {
+          "type": "finished",
+          "id": "28129.9",
+          "bytes": 4816,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.10",
+          "bytes": 13994,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.10",
+          "bytes": 0,
+          "t": 1796751325235
+        },
+        {
+          "type": "finished",
+          "id": "28129.10",
+          "bytes": 4425,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.11",
+          "bytes": 26574,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.11",
+          "bytes": 0,
+          "t": 1796751325235
+        },
+        {
+          "type": "finished",
+          "id": "28129.11",
+          "bytes": 10369,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.12",
+          "bytes": 1109,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.12",
+          "bytes": 0,
+          "t": 1796751325235
+        },
+        {
+          "type": "finished",
+          "id": "28129.12",
+          "bytes": 1512,
+          "t": 1796751325235
+        },
+        {
+          "type": "data",
+          "id": "28129.8",
+          "bytes": 59831,
+          "t": 1796751325236
+        },
+        {
+          "type": "data",
+          "id": "28129.8",
+          "bytes": 25921,
+          "t": 1796751325236
+        },
+        {
+          "type": "data",
+          "id": "28129.8",
+          "bytes": 65536,
+          "t": 1796751325236
+        },
+        {
+          "type": "data",
+          "id": "28129.8",
+          "bytes": 18731,
+          "t": 1796751325236
+        },
+        {
+          "type": "data",
+          "id": "28129.8",
+          "bytes": 0,
+          "t": 1796751325236
+        },
+        {
+          "type": "finished",
+          "id": "28129.8",
+          "bytes": 47454,
+          "t": 1796751325236
+        },
+        {
+          "type": "data",
+          "id": "28129.14",
+          "bytes": 1799,
+          "t": 1796751325236
+        },
+        {
+          "type": "data",
+          "id": "28129.14",
+          "bytes": 0,
+          "t": 1796751325236
+        },
+        {
+          "type": "finished",
+          "id": "28129.14",
+          "bytes": 1885,
+          "t": 1796751325236
+        },
+        {
+          "type": "data",
+          "id": "28129.13",
+          "bytes": 8965,
+          "t": 1796751325236
+        },
+        {
+          "type": "data",
+          "id": "28129.13",
+          "bytes": 252,
+          "t": 1796751325236
+        },
+        {
+          "type": "data",
+          "id": "28129.13",
+          "bytes": 0,
+          "t": 1796751325236
+        },
+        {
+          "type": "finished",
+          "id": "28129.13",
+          "bytes": 4214,
+          "t": 1796751325236
+        },
+        {
+          "type": "data",
+          "id": "28129.63",
+          "bytes": 28488,
+          "t": 1796751325281
+        },
+        {
+          "type": "data",
+          "id": "28129.63",
+          "bytes": 0,
+          "t": 1796751325281
+        },
+        {
+          "type": "finished",
+          "id": "28129.63",
+          "bytes": 29303,
+          "t": 1796751325281
+        },
+        {
+          "type": "data",
+          "id": "28129.58",
+          "bytes": 48256,
+          "t": 1796751325282
+        },
+        {
+          "type": "data",
+          "id": "28129.58",
+          "bytes": 0,
+          "t": 1796751325282
+        },
+        {
+          "type": "finished",
+          "id": "28129.58",
+          "bytes": 49071,
+          "t": 1796751325282
+        },
+        {
+          "type": "data",
+          "id": "28129.69",
+          "bytes": 40404,
+          "t": 1796751325282
+        },
+        {
+          "type": "data",
+          "id": "28129.69",
+          "bytes": 0,
+          "t": 1796751325282
+        },
+        {
+          "type": "finished",
+          "id": "28129.69",
+          "bytes": 41219,
+          "t": 1796751325282
+        },
+        {
+          "type": "data",
+          "id": "28129.53",
+          "bytes": 3281,
+          "t": 1796751325282
+        },
+        {
+          "type": "data",
+          "id": "28129.53",
+          "bytes": 15467,
+          "t": 1796751325282
+        },
+        {
+          "type": "data",
+          "id": "28129.53",
+          "bytes": 0,
+          "t": 1796751325282
+        },
+        {
+          "type": "finished",
+          "id": "28129.53",
+          "bytes": 19563,
+          "t": 1796751325282
+        },
+        {
+          "type": "data",
+          "id": "28129.65",
+          "bytes": 12108,
+          "t": 1796751325282
+        },
+        {
+          "type": "data",
+          "id": "28129.65",
+          "bytes": 0,
+          "t": 1796751325282
+        },
+        {
+          "type": "finished",
+          "id": "28129.65",
+          "bytes": 12923,
+          "t": 1796751325282
+        },
+        {
+          "type": "data",
+          "id": "28129.60",
+          "bytes": 15688,
+          "t": 1796751325283
+        },
+        {
+          "type": "data",
+          "id": "28129.60",
+          "bytes": 0,
+          "t": 1796751325283
+        },
+        {
+          "type": "finished",
+          "id": "28129.60",
+          "bytes": 16503,
+          "t": 1796751325283
+        },
+        {
+          "type": "data",
+          "id": "28129.74",
+          "bytes": 284,
+          "t": 1796751325445
+        },
+        {
+          "type": "data",
+          "id": "28129.75",
+          "bytes": 338,
+          "t": 1796751325445
+        },
+        {
+          "type": "data",
+          "id": "28129.76",
+          "bytes": 310,
+          "t": 1796751325445
+        },
+        {
+          "type": "data",
+          "id": "28129.74",
+          "bytes": 0,
+          "t": 1796751325453
+        },
+        {
+          "type": "finished",
+          "id": "28129.74",
+          "bytes": 1123,
+          "t": 1796751325453
+        },
+        {
+          "type": "finished",
+          "id": "28129.75",
+          "bytes": 1144,
+          "t": 1796751325453
+        },
+        {
+          "type": "data",
+          "id": "28129.77",
+          "bytes": 131072,
+          "t": 1796751325453
+        },
+        {
+          "type": "data",
+          "id": "28129.77",
+          "bytes": 131072,
+          "t": 1796751325490
+        },
+        {
+          "type": "data",
+          "id": "28129.78",
+          "bytes": 16603,
+          "t": 1796751325517
+        },
+        {
+          "type": "data",
+          "id": "28129.78",
+          "bytes": 0,
+          "t": 1796751325522
+        },
+        {
+          "type": "finished",
+          "id": "28129.78",
+          "bytes": 5771,
+          "t": 1796751325522
+        },
+        {
+          "type": "data",
+          "id": "28129.79",
+          "bytes": 22950,
+          "t": 1796751325523
+        },
+        {
+          "type": "data",
+          "id": "28129.80",
+          "bytes": 773,
+          "t": 1796751325524
+        },
+        {
+          "type": "data",
+          "id": "28129.79",
+          "bytes": 0,
+          "t": 1796751325526
+        },
+        {
+          "type": "finished",
+          "id": "28129.79",
+          "bytes": 7226,
+          "t": 1796751325526
+        },
+        {
+          "type": "data",
+          "id": "28129.80",
+          "bytes": 186,
+          "t": 1796751325528
+        },
+        {
+          "type": "data",
+          "id": "28129.80",
+          "bytes": 34,
+          "t": 1796751325531
+        },
+        {
+          "type": "data",
+          "id": "28129.80",
+          "bytes": 3008,
+          "t": 1796751325532
+        },
+        {
+          "type": "data",
+          "id": "28129.77",
+          "bytes": 1048576,
+          "t": 1796751325556
+        },
+        {
+          "type": "data",
+          "id": "28129.77",
+          "bytes": 447127,
+          "t": 1796751325573
+        },
+        {
+          "type": "finished",
+          "id": "28129.77",
+          "bytes": 1758717,
+          "t": 1796751325573
+        },
+        {
+          "type": "emblem-request",
+          "id": "28129.81",
+          "url": "http://127.0.0.1:4198/art/caustics-hover.mp4",
+          "t": 1796751327558
+        }
+      ],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "hover-toggle",
+      "requests": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4",
+          "t": 1796751334295
+        },
+        {
+          "url": "/art/caustics-hover.mp4",
+          "t": 1796751336362
+        }
+      ],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": "/art/caustics-hover.mp4",
+          "paused": false,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": null,
+      "toggleAt": 1796751336405,
+      "events": [
+        {
+          "type": "data",
+          "id": "B50C65528D1AF35A9CCC1BDBDF7CFC29",
+          "bytes": 40265,
+          "t": 1796751333898
+        },
+        {
+          "type": "data",
+          "id": "28146.2",
+          "bytes": 104880,
+          "t": 1796751333902
+        },
+        {
+          "type": "data",
+          "id": "28146.2",
+          "bytes": 0,
+          "t": 1796751333902
+        },
+        {
+          "type": "finished",
+          "id": "28146.2",
+          "bytes": 20872,
+          "t": 1796751333902
+        },
+        {
+          "type": "data",
+          "id": "28146.3",
+          "bytes": 132821,
+          "t": 1796751333910
+        },
+        {
+          "type": "data",
+          "id": "28146.3",
+          "bytes": 0,
+          "t": 1796751333910
+        },
+        {
+          "type": "finished",
+          "id": "28146.3",
+          "bytes": 23829,
+          "t": 1796751333910
+        },
+        {
+          "type": "finished",
+          "id": "B50C65528D1AF35A9CCC1BDBDF7CFC29",
+          "bytes": 10086,
+          "t": 1796751333911
+        },
+        {
+          "type": "data",
+          "id": "28146.4",
+          "bytes": 51116,
+          "t": 1796751333917
+        },
+        {
+          "type": "data",
+          "id": "28146.4",
+          "bytes": 0,
+          "t": 1796751333917
+        },
+        {
+          "type": "finished",
+          "id": "28146.4",
+          "bytes": 9715,
+          "t": 1796751333917
+        },
+        {
+          "type": "data",
+          "id": "28146.16",
+          "bytes": 3282,
+          "t": 1796751333920
+        },
+        {
+          "type": "data",
+          "id": "28146.15",
+          "bytes": 3300,
+          "t": 1796751333922
+        },
+        {
+          "type": "data",
+          "id": "28146.19",
+          "bytes": 3281,
+          "t": 1796751333923
+        },
+        {
+          "type": "data",
+          "id": "28146.70",
+          "bytes": 238,
+          "t": 1796751334017
+        },
+        {
+          "type": "finished",
+          "id": "28146.70",
+          "bytes": 0,
+          "t": 1796751334017
+        },
+        {
+          "type": "data",
+          "id": "28146.16",
+          "bytes": 41638,
+          "t": 1796751334017
+        },
+        {
+          "type": "data",
+          "id": "28146.16",
+          "bytes": 0,
+          "t": 1796751334020
+        },
+        {
+          "type": "finished",
+          "id": "28146.16",
+          "bytes": 45734,
+          "t": 1796751334020
+        },
+        {
+          "type": "data",
+          "id": "28146.15",
+          "bytes": 35244,
+          "t": 1796751334020
+        },
+        {
+          "type": "finished",
+          "id": "28146.15",
+          "bytes": 39340,
+          "t": 1796751334020
+        },
+        {
+          "type": "data",
+          "id": "28146.19",
+          "bytes": 94161,
+          "t": 1796751334020
+        },
+        {
+          "type": "finished",
+          "id": "28146.19",
+          "bytes": 98257,
+          "t": 1796751334020
+        },
+        {
+          "type": "data",
+          "id": "28146.21",
+          "bytes": 105596,
+          "t": 1796751334020
+        },
+        {
+          "type": "data",
+          "id": "28146.21",
+          "bytes": 0,
+          "t": 1796751334020
+        },
+        {
+          "type": "finished",
+          "id": "28146.21",
+          "bytes": 106412,
+          "t": 1796751334020
+        },
+        {
+          "type": "data",
+          "id": "28146.5",
+          "bytes": 350,
+          "t": 1796751334028
+        },
+        {
+          "type": "data",
+          "id": "28146.5",
+          "bytes": 0,
+          "t": 1796751334028
+        },
+        {
+          "type": "finished",
+          "id": "28146.5",
+          "bytes": 1212,
+          "t": 1796751334028
+        },
+        {
+          "type": "data",
+          "id": "28146.6",
+          "bytes": 13109,
+          "t": 1796751334032
+        },
+        {
+          "type": "data",
+          "id": "28146.6",
+          "bytes": 15436,
+          "t": 1796751334032
+        },
+        {
+          "type": "data",
+          "id": "28146.6",
+          "bytes": 0,
+          "t": 1796751334032
+        },
+        {
+          "type": "finished",
+          "id": "28146.6",
+          "bytes": 8481,
+          "t": 1796751334032
+        },
+        {
+          "type": "data",
+          "id": "28146.9",
+          "bytes": 9974,
+          "t": 1796751334032
+        },
+        {
+          "type": "data",
+          "id": "28146.9",
+          "bytes": 0,
+          "t": 1796751334032
+        },
+        {
+          "type": "finished",
+          "id": "28146.9",
+          "bytes": 4816,
+          "t": 1796751334032
+        },
+        {
+          "type": "data",
+          "id": "28146.10",
+          "bytes": 13994,
+          "t": 1796751334032
+        },
+        {
+          "type": "data",
+          "id": "28146.10",
+          "bytes": 0,
+          "t": 1796751334032
+        },
+        {
+          "type": "finished",
+          "id": "28146.10",
+          "bytes": 4425,
+          "t": 1796751334032
+        },
+        {
+          "type": "data",
+          "id": "28146.8",
+          "bytes": 85752,
+          "t": 1796751334032
+        },
+        {
+          "type": "data",
+          "id": "28146.8",
+          "bytes": 65536,
+          "t": 1796751334032
+        },
+        {
+          "type": "data",
+          "id": "28146.8",
+          "bytes": 18731,
+          "t": 1796751334032
+        },
+        {
+          "type": "data",
+          "id": "28146.8",
+          "bytes": 0,
+          "t": 1796751334032
+        },
+        {
+          "type": "finished",
+          "id": "28146.8",
+          "bytes": 47454,
+          "t": 1796751334032
+        },
+        {
+          "type": "data",
+          "id": "28146.11",
+          "bytes": 26574,
+          "t": 1796751334033
+        },
+        {
+          "type": "data",
+          "id": "28146.11",
+          "bytes": 0,
+          "t": 1796751334033
+        },
+        {
+          "type": "finished",
+          "id": "28146.11",
+          "bytes": 10369,
+          "t": 1796751334033
+        },
+        {
+          "type": "data",
+          "id": "28146.12",
+          "bytes": 1109,
+          "t": 1796751334033
+        },
+        {
+          "type": "data",
+          "id": "28146.12",
+          "bytes": 0,
+          "t": 1796751334033
+        },
+        {
+          "type": "finished",
+          "id": "28146.12",
+          "bytes": 1512,
+          "t": 1796751334033
+        },
+        {
+          "type": "data",
+          "id": "28146.7",
+          "bytes": 8384,
+          "t": 1796751334037
+        },
+        {
+          "type": "data",
+          "id": "28146.7",
+          "bytes": 65536,
+          "t": 1796751334037
+        },
+        {
+          "type": "data",
+          "id": "28146.7",
+          "bytes": 160382,
+          "t": 1796751334037
+        },
+        {
+          "type": "data",
+          "id": "28146.7",
+          "bytes": 0,
+          "t": 1796751334037
+        },
+        {
+          "type": "finished",
+          "id": "28146.7",
+          "bytes": 74256,
+          "t": 1796751334037
+        },
+        {
+          "type": "data",
+          "id": "28146.13",
+          "bytes": 9217,
+          "t": 1796751334037
+        },
+        {
+          "type": "data",
+          "id": "28146.13",
+          "bytes": 0,
+          "t": 1796751334037
+        },
+        {
+          "type": "finished",
+          "id": "28146.13",
+          "bytes": 4214,
+          "t": 1796751334037
+        },
+        {
+          "type": "data",
+          "id": "28146.14",
+          "bytes": 1799,
+          "t": 1796751334037
+        },
+        {
+          "type": "data",
+          "id": "28146.14",
+          "bytes": 0,
+          "t": 1796751334037
+        },
+        {
+          "type": "finished",
+          "id": "28146.14",
+          "bytes": 1885,
+          "t": 1796751334037
+        },
+        {
+          "type": "data",
+          "id": "28146.63",
+          "bytes": 28488,
+          "t": 1796751334095
+        },
+        {
+          "type": "data",
+          "id": "28146.63",
+          "bytes": 0,
+          "t": 1796751334095
+        },
+        {
+          "type": "finished",
+          "id": "28146.63",
+          "bytes": 29303,
+          "t": 1796751334095
+        },
+        {
+          "type": "data",
+          "id": "28146.58",
+          "bytes": 48256,
+          "t": 1796751334095
+        },
+        {
+          "type": "data",
+          "id": "28146.58",
+          "bytes": 0,
+          "t": 1796751334095
+        },
+        {
+          "type": "finished",
+          "id": "28146.58",
+          "bytes": 49071,
+          "t": 1796751334095
+        },
+        {
+          "type": "data",
+          "id": "28146.65",
+          "bytes": 3281,
+          "t": 1796751334096
+        },
+        {
+          "type": "data",
+          "id": "28146.65",
+          "bytes": 8827,
+          "t": 1796751334096
+        },
+        {
+          "type": "data",
+          "id": "28146.65",
+          "bytes": 0,
+          "t": 1796751334097
+        },
+        {
+          "type": "finished",
+          "id": "28146.65",
+          "bytes": 12923,
+          "t": 1796751334097
+        },
+        {
+          "type": "data",
+          "id": "28146.53",
+          "bytes": 18748,
+          "t": 1796751334097
+        },
+        {
+          "type": "data",
+          "id": "28146.53",
+          "bytes": 0,
+          "t": 1796751334097
+        },
+        {
+          "type": "finished",
+          "id": "28146.53",
+          "bytes": 19563,
+          "t": 1796751334097
+        },
+        {
+          "type": "data",
+          "id": "28146.60",
+          "bytes": 15688,
+          "t": 1796751334098
+        },
+        {
+          "type": "data",
+          "id": "28146.60",
+          "bytes": 0,
+          "t": 1796751334098
+        },
+        {
+          "type": "finished",
+          "id": "28146.60",
+          "bytes": 16503,
+          "t": 1796751334098
+        },
+        {
+          "type": "data",
+          "id": "28146.69",
+          "bytes": 3281,
+          "t": 1796751334099
+        },
+        {
+          "type": "data",
+          "id": "28146.69",
+          "bytes": 37123,
+          "t": 1796751334099
+        },
+        {
+          "type": "data",
+          "id": "28146.69",
+          "bytes": 0,
+          "t": 1796751334099
+        },
+        {
+          "type": "finished",
+          "id": "28146.69",
+          "bytes": 41219,
+          "t": 1796751334099
+        },
+        {
+          "type": "data",
+          "id": "28146.74",
+          "bytes": 284,
+          "t": 1796751334284
+        },
+        {
+          "type": "finished",
+          "id": "28146.74",
+          "bytes": 1123,
+          "t": 1796751334284
+        },
+        {
+          "type": "data",
+          "id": "28146.75",
+          "bytes": 338,
+          "t": 1796751334292
+        },
+        {
+          "type": "data",
+          "id": "28146.76",
+          "bytes": 310,
+          "t": 1796751334292
+        },
+        {
+          "type": "data",
+          "id": "28146.75",
+          "bytes": 0,
+          "t": 1796751334292
+        },
+        {
+          "type": "finished",
+          "id": "28146.75",
+          "bytes": 1144,
+          "t": 1796751334292
+        },
+        {
+          "type": "data",
+          "id": "28146.77",
+          "bytes": 16603,
+          "t": 1796751334303
+        },
+        {
+          "type": "data",
+          "id": "28146.78",
+          "bytes": 22950,
+          "t": 1796751334304
+        },
+        {
+          "type": "data",
+          "id": "28146.77",
+          "bytes": 0,
+          "t": 1796751334306
+        },
+        {
+          "type": "finished",
+          "id": "28146.77",
+          "bytes": 5771,
+          "t": 1796751334306
+        },
+        {
+          "type": "data",
+          "id": "28146.79",
+          "bytes": 773,
+          "t": 1796751334306
+        },
+        {
+          "type": "data",
+          "id": "28146.80",
+          "bytes": 65536,
+          "t": 1796751334308
+        },
+        {
+          "type": "data",
+          "id": "28146.78",
+          "bytes": 0,
+          "t": 1796751334309
+        },
+        {
+          "type": "finished",
+          "id": "28146.78",
+          "bytes": 7226,
+          "t": 1796751334309
+        },
+        {
+          "type": "data",
+          "id": "28146.80",
+          "bytes": 65536,
+          "t": 1796751334310
+        },
+        {
+          "type": "data",
+          "id": "28146.79",
+          "bytes": 186,
+          "t": 1796751334310
+        },
+        {
+          "type": "data",
+          "id": "28146.80",
+          "bytes": 65536,
+          "t": 1796751334315
+        },
+        {
+          "type": "data",
+          "id": "28146.79",
+          "bytes": 34,
+          "t": 1796751334316
+        },
+        {
+          "type": "data",
+          "id": "28146.79",
+          "bytes": 3008,
+          "t": 1796751334316
+        },
+        {
+          "type": "data",
+          "id": "28146.80",
+          "bytes": 1048576,
+          "t": 1796751334355
+        },
+        {
+          "type": "data",
+          "id": "28146.80",
+          "bytes": 512663,
+          "t": 1796751334355
+        },
+        {
+          "type": "data",
+          "id": "28146.80",
+          "bytes": 0,
+          "t": 1796751334371
+        },
+        {
+          "type": "finished",
+          "id": "28146.80",
+          "bytes": 1758717,
+          "t": 1796751334371
+        },
+        {
+          "type": "emblem-request",
+          "id": "28146.81",
+          "url": "http://127.0.0.1:4198/art/caustics-hover.mp4",
+          "t": 1796751336361
+        }
+      ],
+      "errors": []
+    },
+    {
+      "base": "http://127.0.0.1:4198",
+      "variant": "patched",
+      "scenario": "hover-toggle",
+      "requests": [
+        {
+          "url": "/covers/kling-hypnotic-motion.mp4",
+          "t": 1796751343027
+        },
+        {
+          "url": "/art/caustics-hover.mp4",
+          "t": 1796751345117
+        }
+      ],
+      "before": {
+        "dataSaver": "false",
+        "heroMotion": "on",
+        "hero": [
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": false
+          },
+          {
+            "src": "/covers/kling-hypnotic-motion.mp4?v=b5c33165",
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": "/art/caustics-hover.mp4",
+          "paused": false,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "after": {
+        "dataSaver": "true",
+        "heroMotion": "off",
+        "hero": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "reel": [
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          },
+          {
+            "src": null,
+            "paused": true
+          }
+        ],
+        "emblem": {
+          "src": null,
+          "paused": true,
+          "readyState": 0
+        },
+        "posters": [
+          {
+            "complete": true,
+            "width": 1280
+          },
+          {
+            "complete": true,
+            "width": 1568
+          },
+          {
+            "complete": true,
+            "width": 1470
+          }
+        ]
+      },
+      "afterRestore": null,
+      "toggleAt": 1796751345162,
+      "events": [
+        {
+          "type": "data",
+          "id": "2E66468496580D3CD40FA7C761B2A6CC",
+          "bytes": 40265,
+          "t": 1796751342686
+        },
+        {
+          "type": "data",
+          "id": "28162.2",
+          "bytes": 104880,
+          "t": 1796751342699
+        },
+        {
+          "type": "data",
+          "id": "28162.2",
+          "bytes": 0,
+          "t": 1796751342699
+        },
+        {
+          "type": "finished",
+          "id": "28162.2",
+          "bytes": 20872,
+          "t": 1796751342699
+        },
+        {
+          "type": "data",
+          "id": "28162.4",
+          "bytes": 51116,
+          "t": 1796751342701
+        },
+        {
+          "type": "data",
+          "id": "28162.4",
+          "bytes": 0,
+          "t": 1796751342701
+        },
+        {
+          "type": "finished",
+          "id": "28162.4",
+          "bytes": 9715,
+          "t": 1796751342701
+        },
+        {
+          "type": "data",
+          "id": "28162.16",
+          "bytes": 3282,
+          "t": 1796751342709
+        },
+        {
+          "type": "data",
+          "id": "28162.15",
+          "bytes": 3300,
+          "t": 1796751342710
+        },
+        {
+          "type": "data",
+          "id": "28162.19",
+          "bytes": 3281,
+          "t": 1796751342710
+        },
+        {
+          "type": "data",
+          "id": "28162.3",
+          "bytes": 132821,
+          "t": 1796751342736
+        },
+        {
+          "type": "data",
+          "id": "28162.3",
+          "bytes": 0,
+          "t": 1796751342736
+        },
+        {
+          "type": "finished",
+          "id": "28162.3",
+          "bytes": 23829,
+          "t": 1796751342736
+        },
+        {
+          "type": "finished",
+          "id": "2E66468496580D3CD40FA7C761B2A6CC",
+          "bytes": 10086,
+          "t": 1796751342736
+        },
+        {
+          "type": "data",
+          "id": "28162.71",
+          "bytes": 238,
+          "t": 1796751342795
+        },
+        {
+          "type": "finished",
+          "id": "28162.71",
+          "bytes": 0,
+          "t": 1796751342795
+        },
+        {
+          "type": "data",
+          "id": "28162.16",
+          "bytes": 41638,
+          "t": 1796751342795
+        },
+        {
+          "type": "finished",
+          "id": "28162.16",
+          "bytes": 45734,
+          "t": 1796751342795
+        },
+        {
+          "type": "data",
+          "id": "28162.15",
+          "bytes": 35244,
+          "t": 1796751342795
+        },
+        {
+          "type": "data",
+          "id": "28162.15",
+          "bytes": 0,
+          "t": 1796751342795
+        },
+        {
+          "type": "finished",
+          "id": "28162.15",
+          "bytes": 39340,
+          "t": 1796751342795
+        },
+        {
+          "type": "data",
+          "id": "28162.19",
+          "bytes": 94161,
+          "t": 1796751342795
+        },
+        {
+          "type": "data",
+          "id": "28162.19",
+          "bytes": 0,
+          "t": 1796751342795
+        },
+        {
+          "type": "finished",
+          "id": "28162.19",
+          "bytes": 98257,
+          "t": 1796751342795
+        },
+        {
+          "type": "data",
+          "id": "28162.59",
+          "bytes": 48256,
+          "t": 1796751342839
+        },
+        {
+          "type": "data",
+          "id": "28162.59",
+          "bytes": 0,
+          "t": 1796751342839
+        },
+        {
+          "type": "finished",
+          "id": "28162.59",
+          "bytes": 49071,
+          "t": 1796751342839
+        },
+        {
+          "type": "data",
+          "id": "28162.64",
+          "bytes": 28488,
+          "t": 1796751342840
+        },
+        {
+          "type": "data",
+          "id": "28162.64",
+          "bytes": 0,
+          "t": 1796751342840
+        },
+        {
+          "type": "finished",
+          "id": "28162.64",
+          "bytes": 29303,
+          "t": 1796751342840
+        },
+        {
+          "type": "data",
+          "id": "28162.70",
+          "bytes": 40404,
+          "t": 1796751342840
+        },
+        {
+          "type": "data",
+          "id": "28162.70",
+          "bytes": 0,
+          "t": 1796751342840
+        },
+        {
+          "type": "finished",
+          "id": "28162.70",
+          "bytes": 41219,
+          "t": 1796751342840
+        },
+        {
+          "type": "data",
+          "id": "28162.21",
+          "bytes": 105596,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.21",
+          "bytes": 0,
+          "t": 1796751342848
+        },
+        {
+          "type": "finished",
+          "id": "28162.21",
+          "bytes": 106412,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.5",
+          "bytes": 350,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.5",
+          "bytes": 0,
+          "t": 1796751342848
+        },
+        {
+          "type": "finished",
+          "id": "28162.5",
+          "bytes": 1212,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.6",
+          "bytes": 13109,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.6",
+          "bytes": 15436,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.6",
+          "bytes": 0,
+          "t": 1796751342848
+        },
+        {
+          "type": "finished",
+          "id": "28162.6",
+          "bytes": 8481,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.9",
+          "bytes": 7812,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.9",
+          "bytes": 2162,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.9",
+          "bytes": 0,
+          "t": 1796751342848
+        },
+        {
+          "type": "finished",
+          "id": "28162.9",
+          "bytes": 4816,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.12",
+          "bytes": 1109,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.12",
+          "bytes": 0,
+          "t": 1796751342848
+        },
+        {
+          "type": "finished",
+          "id": "28162.12",
+          "bytes": 1512,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.10",
+          "bytes": 11016,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.10",
+          "bytes": 2978,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.10",
+          "bytes": 0,
+          "t": 1796751342848
+        },
+        {
+          "type": "finished",
+          "id": "28162.10",
+          "bytes": 4425,
+          "t": 1796751342848
+        },
+        {
+          "type": "data",
+          "id": "28162.11",
+          "bytes": 7297,
+          "t": 1796751342851
+        },
+        {
+          "type": "data",
+          "id": "28162.11",
+          "bytes": 19277,
+          "t": 1796751342851
+        },
+        {
+          "type": "data",
+          "id": "28162.11",
+          "bytes": 0,
+          "t": 1796751342851
+        },
+        {
+          "type": "finished",
+          "id": "28162.11",
+          "bytes": 10369,
+          "t": 1796751342851
+        },
+        {
+          "type": "data",
+          "id": "28162.66",
+          "bytes": 12108,
+          "t": 1796751342851
+        },
+        {
+          "type": "data",
+          "id": "28162.66",
+          "bytes": 0,
+          "t": 1796751342851
+        },
+        {
+          "type": "finished",
+          "id": "28162.66",
+          "bytes": 12923,
+          "t": 1796751342851
+        },
+        {
+          "type": "data",
+          "id": "28162.54",
+          "bytes": 18748,
+          "t": 1796751342851
+        },
+        {
+          "type": "data",
+          "id": "28162.54",
+          "bytes": 0,
+          "t": 1796751342851
+        },
+        {
+          "type": "finished",
+          "id": "28162.54",
+          "bytes": 19563,
+          "t": 1796751342851
+        },
+        {
+          "type": "data",
+          "id": "28162.8",
+          "bytes": 8890,
+          "t": 1796751342853
+        },
+        {
+          "type": "data",
+          "id": "28162.8",
+          "bytes": 65536,
+          "t": 1796751342853
+        },
+        {
+          "type": "data",
+          "id": "28162.8",
+          "bytes": 61361,
+          "t": 1796751342853
+        },
+        {
+          "type": "data",
+          "id": "28162.8",
+          "bytes": 34232,
+          "t": 1796751342853
+        },
+        {
+          "type": "data",
+          "id": "28162.8",
+          "bytes": 0,
+          "t": 1796751342853
+        },
+        {
+          "type": "finished",
+          "id": "28162.8",
+          "bytes": 47454,
+          "t": 1796751342853
+        },
+        {
+          "type": "data",
+          "id": "28162.61",
+          "bytes": 15688,
+          "t": 1796751342854
+        },
+        {
+          "type": "data",
+          "id": "28162.61",
+          "bytes": 0,
+          "t": 1796751342854
+        },
+        {
+          "type": "finished",
+          "id": "28162.61",
+          "bytes": 16503,
+          "t": 1796751342854
+        },
+        {
+          "type": "data",
+          "id": "28162.7",
+          "bytes": 8384,
+          "t": 1796751342856
+        },
+        {
+          "type": "data",
+          "id": "28162.7",
+          "bytes": 65536,
+          "t": 1796751342856
+        },
+        {
+          "type": "data",
+          "id": "28162.7",
+          "bytes": 39614,
+          "t": 1796751342856
+        },
+        {
+          "type": "data",
+          "id": "28162.7",
+          "bytes": 65536,
+          "t": 1796751342856
+        },
+        {
+          "type": "data",
+          "id": "28162.7",
+          "bytes": 55232,
+          "t": 1796751342856
+        },
+        {
+          "type": "data",
+          "id": "28162.7",
+          "bytes": 0,
+          "t": 1796751342856
+        },
+        {
+          "type": "finished",
+          "id": "28162.7",
+          "bytes": 74256,
+          "t": 1796751342856
+        },
+        {
+          "type": "data",
+          "id": "28162.14",
+          "bytes": 1799,
+          "t": 1796751342857
+        },
+        {
+          "type": "data",
+          "id": "28162.14",
+          "bytes": 0,
+          "t": 1796751342857
+        },
+        {
+          "type": "finished",
+          "id": "28162.14",
+          "bytes": 1885,
+          "t": 1796751342857
+        },
+        {
+          "type": "data",
+          "id": "28162.13",
+          "bytes": 8965,
+          "t": 1796751342858
+        },
+        {
+          "type": "data",
+          "id": "28162.13",
+          "bytes": 252,
+          "t": 1796751342858
+        },
+        {
+          "type": "data",
+          "id": "28162.13",
+          "bytes": 0,
+          "t": 1796751342858
+        },
+        {
+          "type": "finished",
+          "id": "28162.13",
+          "bytes": 4214,
+          "t": 1796751342858
+        },
+        {
+          "type": "data",
+          "id": "28162.74",
+          "bytes": 284,
+          "t": 1796751343041
+        },
+        {
+          "type": "data",
+          "id": "28162.74",
+          "bytes": 0,
+          "t": 1796751343046
+        },
+        {
+          "type": "finished",
+          "id": "28162.74",
+          "bytes": 1123,
+          "t": 1796751343046
+        },
+        {
+          "type": "data",
+          "id": "28162.77",
+          "bytes": 131072,
+          "t": 1796751343047
+        },
+        {
+          "type": "data",
+          "id": "28162.75",
+          "bytes": 338,
+          "t": 1796751343047
+        },
+        {
+          "type": "data",
+          "id": "28162.75",
+          "bytes": 0,
+          "t": 1796751343048
+        },
+        {
+          "type": "finished",
+          "id": "28162.75",
+          "bytes": 1144,
+          "t": 1796751343048
+        },
+        {
+          "type": "data",
+          "id": "28162.76",
+          "bytes": 310,
+          "t": 1796751343048
+        },
+        {
+          "type": "data",
+          "id": "28162.78",
+          "bytes": 16603,
+          "t": 1796751343074
+        },
+        {
+          "type": "data",
+          "id": "28162.77",
+          "bytes": 262144,
+          "t": 1796751343075
+        },
+        {
+          "type": "data",
+          "id": "28162.79",
+          "bytes": 22950,
+          "t": 1796751343075
+        },
+        {
+          "type": "data",
+          "id": "28162.78",
+          "bytes": 0,
+          "t": 1796751343080
+        },
+        {
+          "type": "finished",
+          "id": "28162.78",
+          "bytes": 5771,
+          "t": 1796751343080
+        },
+        {
+          "type": "data",
+          "id": "28162.79",
+          "bytes": 0,
+          "t": 1796751343083
+        },
+        {
+          "type": "finished",
+          "id": "28162.79",
+          "bytes": 7226,
+          "t": 1796751343083
+        },
+        {
+          "type": "data",
+          "id": "28162.80",
+          "bytes": 773,
+          "t": 1796751343083
+        },
+        {
+          "type": "data",
+          "id": "28162.80",
+          "bytes": 186,
+          "t": 1796751343084
+        },
+        {
+          "type": "data",
+          "id": "28162.80",
+          "bytes": 34,
+          "t": 1796751343085
+        },
+        {
+          "type": "data",
+          "id": "28162.80",
+          "bytes": 3008,
+          "t": 1796751343086
+        },
+        {
+          "type": "data",
+          "id": "28162.77",
+          "bytes": 1048576,
+          "t": 1796751343114
+        },
+        {
+          "type": "data",
+          "id": "28162.77",
+          "bytes": 316055,
+          "t": 1796751343121
+        },
+        {
+          "type": "finished",
+          "id": "28162.77",
+          "bytes": 1758717,
+          "t": 1796751343121
+        },
+        {
+          "type": "emblem-request",
+          "id": "28162.81",
+          "url": "http://127.0.0.1:4198/art/caustics-hover.mp4",
+          "t": 1796751345116
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
