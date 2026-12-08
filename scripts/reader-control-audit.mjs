@@ -40,6 +40,13 @@
  * still pending, the reader then takes over with the wheel, and only then do
  * the fonts resolve and the stale callbacks run.
  *
+ * Two things are measured rather than judged. The page's own scrolls are
+ * separated into geometry it corrected before the reader acted and scrolls
+ * that came after the reader's input or the browser's restoration. And the
+ * structural MutationObserver a hold installs is reported: whether it is
+ * disconnected when the hold settles, and whether it still receives
+ * deliveries. The observer measurement does not gate; its two controls do.
+ *
  * The gate reads two hold vocabularies and judges both by the same rules. A
  * build that publishes `data-reader-anchor` is held to the full contract
  * (reason, input, aims). A build that publishes no dataset and owns the
@@ -153,9 +160,59 @@ const instrument = (targetId) => {
     const data = document.documentElement.dataset;
     log.signal.push({ now: performance.now(), state: holdState(), reason: data.readerAnchorReason ?? null, input: data.readerAnchorInput ?? null, aims: data.readerAnchorAims ?? null });
   };
-  const observe = () => new MutationObserver(record).observe(document.documentElement, { attributes: true, attributeFilter: ["data-reader-anchor", "data-reader-anchor-reason", "data-reader-anchor-input", "data-reader-anchor-aims", "style"] });
+  const observe = () => { log.ownNext = true; return new MutationObserver(record).observe(document.documentElement, { attributes: true, attributeFilter: ["data-reader-anchor", "data-reader-anchor-reason", "data-reader-anchor-input", "data-reader-anchor-aims", "style"] }); };
   if (document.documentElement) observe();
   else new MutationObserver((records, observer) => { if (document.documentElement) { observer.disconnect(); observe(); } }).observe(document, { childList: true });
+  // Observer targets are named apart from scroll targets: `document.body` is where a
+  // hold watches for structure, and a harness observer may watch `document` itself.
+  const describeNode = node => (node === document ? "document"
+    : node === document.body ? "body"
+    : node === document.documentElement ? "html"
+    : node === window ? "window"
+    : node && node.tagName ? `${node.tagName.toLowerCase()}${node.id ? `#${node.id}` : ""}`
+    : String(node));
+  // Every MutationObserver the page creates is recorded: what it observes, whether it
+  // is disconnected, how often its callback runs. The instrument's own observers are
+  // marked `instrument`; the controls' synthetic ones are marked `synthetic`.
+  const NativeMutationObserver = window.MutationObserver;
+  log.observers = [];
+  log.ownNext = false;
+  log.syntheticNext = false;
+  window.MutationObserver = class extends NativeMutationObserver {
+    constructor(callback) {
+      const own = log.ownNext;
+      const synthetic = log.syntheticNext;
+      log.ownNext = false;
+      log.syntheticNext = false;
+      const stack = (new Error().stack ?? "").split("\n").slice(2, 5).map(line => line.trim());
+      const entry = {
+        created: performance.now(), stack, targets: [], options: null, disconnected: false, deliveries: 0, lastDelivery: null,
+        source: own ? "instrument" : synthetic ? "synthetic" : stack.join(" ").includes("InjectedScript") ? "playwright" : "page",
+      };
+      super((records, observer) => { entry.deliveries += 1; entry.lastDelivery = performance.now(); return callback(records, observer); });
+      this.__rc = entry;
+      log.observers.push(entry);
+    }
+    // An observer that is observed again after a disconnect is connected again.
+    observe(target, options) { this.__rc.targets.push(describeNode(target)); this.__rc.options = options ? JSON.stringify(options) : null; this.__rc.disconnected = false; return super.observe(target, options); }
+    disconnect() { this.__rc.disconnected = true; return super.disconnect(); }
+  };
+};
+
+/** Controls for the observer measurement: a structural observer that is disconnected, or one that is not. */
+const syntheticObserver = (disconnectAfterMs) => {
+  const start = () => {
+    window.__rc.syntheticNext = true;
+    const observer = new MutationObserver(() => {});
+    observer.observe(document.body, { childList: true, subtree: true });
+    if (disconnectAfterMs !== null) setTimeout(() => observer.disconnect(), disconnectAfterMs);
+  };
+  if (document.body) start();
+  else {
+    // `body` is a child of `documentElement`, so the wait has to look below `document`.
+    window.__rc.ownNext = true;
+    new MutationObserver((records, self) => { if (document.body) { self.disconnect(); start(); } }).observe(document, { childList: true, subtree: true });
+  }
 };
 
 /** Negative control: the anchor's guards are passive, non-capturing window listeners. Drop them. */
@@ -196,6 +253,11 @@ const cases = [
   { name: "history-back-same-document", phase: "history-same-document", input: null, expect: "kept", navigateTo: "truman-article-method" },
   { name: "control-history-no-anchor", phase: "history", input: null, expect: "kept", url: plainLink, leaveTo: `${base}/films` },
   { name: "control-history-hostile", phase: "history", input: null, expect: "lost", url: plainLink, leaveTo: `${base}/films`, hostile: true },
+  // Observer cleanup after the hold. A measurement, not part of the reader-control
+  // verdict: its two controls are gating, the product's own result is reported.
+  { name: "observer-cleanup", phase: "observer", input: null, expect: "clean", kind: "measurement" },
+  { name: "control-observer-disconnected", phase: "observer", input: null, expect: "clean", url: plainLink, syntheticDisconnectMs: 300 },
+  { name: "control-observer-leaking", phase: "observer", input: null, expect: "leaked", url: plainLink, syntheticDisconnectMs: null },
 ];
 
 const snapshot = (page, id = targetId, other = null) => page.evaluate(([primary, secondary]) => {
@@ -237,6 +299,14 @@ const snapshot = (page, id = targetId, other = null) => page.evaluate(([primary,
     inputs: window.__rc.inputs,
     signalLog: window.__rc.signal,
     wrapped: window.__rc.wrapped,
+    observers: window.__rc.observers,
+    // Which request the signal belongs to, as far as the page names it. The four
+    // attributes of the hold signal (state, reason, input, aims) do not name one.
+    request: {
+      nav: performance.getEntriesByType("navigation")[0]?.type ?? null,
+      fragment: window.location.hash || null,
+      named: Object.keys(document.documentElement.dataset).filter(key => key.startsWith("readerAnchor") && !["readerAnchor", "readerAnchorReason", "readerAnchorInput", "readerAnchorAims"].includes(key)),
+    },
     dropped: window.__dropped ?? [],
   };
 }, [id, other]);
@@ -255,8 +325,10 @@ async function runCase(browser, spec) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", ...(spec.touch ? { hasTouch: true, isMobile: true } : {}) });
   await context.addInitScript(instrument, targetId);
   if (spec.neutralize) await context.addInitScript(neutralizeGuards);
+  if (spec.syntheticDisconnectMs !== undefined) await context.addInitScript(syntheticObserver, spec.syntheticDisconnectMs);
   let releaseJs, releaseFonts;
   let history = null;
+  let observerProbe = null;
   const jsGate = new Promise(resolve => { releaseJs = resolve; });
   const fontGate = new Promise(resolve => { releaseFonts = resolve; });
   let heldJs = 0, heldFonts = 0;
@@ -355,6 +427,22 @@ async function runCase(browser, spec) {
         await page.waitForFunction(() => window.__rc.holdState() === "settled", null, { timeout: 15000 }).catch(() => {});
       }
       await sleep(600);
+    } else if (spec.phase === "observer") {
+      await page.waitForLoadState("load");
+      await page.evaluate(() => document.fonts.ready);
+      if (spec.url) {
+        await sleep(1500);
+      } else {
+        await page.waitForFunction(() => window.__rc.holdState() === "settled", null, { timeout: 15000 });
+        await sleep(600);
+      }
+      // Two structural mutations after everything has settled: an observer that
+      // is still connected receives both.
+      observerProbe = { before: await page.evaluate(() => window.__rc.observers.map(entry => entry.deliveries)), at: await page.evaluate(() => performance.now()) };
+      await page.evaluate(() => { const probe = document.createElement("span"); probe.setAttribute("data-rc-probe", "1"); document.body.appendChild(probe); });
+      await sleep(150);
+      await page.evaluate(() => document.querySelector("[data-rc-probe]")?.remove());
+      await sleep(150);
     }
 
     let lineId = targetId;
@@ -416,7 +504,7 @@ async function runCase(browser, spec) {
       releaseFonts();
       await page.evaluate(() => document.fonts.ready);
     }
-    if (!["plain", "history", "history-same-document"].includes(spec.phase)) {
+    if (!["plain", "history", "history-same-document", "observer"].includes(spec.phase)) {
       await page.waitForFunction(() => window.__rc.holdState() === "settled", null, { timeout: 15000 }).catch(() => {});
       await sleep(600);
     }
@@ -435,7 +523,22 @@ async function runCase(browser, spec) {
 
     const problems = [];
     const notes = [];
-    if (history) {
+    let overriding = 0;
+    if (observerProbe) {
+      const pageObservers = final.observers.filter(entry => entry.source === "page" || entry.source === "synthetic");
+      const connected = pageObservers.filter(entry => !entry.disconnected);
+      const received = connected.filter(entry => entry.deliveries > (observerProbe.before[final.observers.indexOf(entry)] ?? 0));
+      const settledEntry = final.signalLog.filter(entry => entry.state === "settled").at(-1);
+      for (const entry of connected) {
+        problems.push(`${entry.source} observer on ${entry.targets.join(", ") || "nothing"} (${entry.options ?? "no options"}, created ${Math.round(entry.created)}ms) is still connected${settledEntry ? ` after the hold settled at ${Math.round(settledEntry.now)}ms` : " after everything settled"}`);
+      }
+      if (received.length > 0) notes.push(`${received.length} connected observer(s) received the probe mutation after everything had settled`);
+      notes.push(`observers created by the page: ${pageObservers.length}; still connected: ${connected.length}; disconnected: ${pageObservers.length - connected.length}`);
+      for (const entry of pageObservers) {
+        notes.push(`  ${entry.source}: targets ${JSON.stringify(entry.targets)}, options ${entry.options}, created ${Math.round(entry.created)}ms, deliveries ${entry.deliveries}, disconnected ${entry.disconnected}`);
+      }
+      if (pageObservers.length === 0) notes.push("the page created no MutationObserver");
+    } else if (history) {
       const left = history.left;
       const leftDistance = left.top === null ? null : Math.abs(left.top - left.expected);
       const pageshow = spec.phase === "history" ? final.inputs.find(event => event.type === "pageshow") : null;
@@ -461,6 +564,7 @@ async function runCase(browser, spec) {
       const scriptScrolls = spec.phase === "history-same-document"
         ? final.scrolls.filter(entry => backAt !== null && entry.now > backAt)
         : restored ? final.scrolls.filter(entry => entry.now >= restoredAt) : [];
+      overriding = scriptScrolls.length;
       if (restored) {
         notes.push(`the browser restored the reader's position (${left.y}px) after ${history.navigation}`);
         if (scriptScrolls.length > 0) {
@@ -497,6 +601,7 @@ async function runCase(browser, spec) {
       const foreignScrolls = spec.input === "hashchange"
         ? afterInputScrolls.filter(entry => !(entry.api === "scrollIntoView" && entry.target.endsWith(`#${spec.navigateTo}`)))
         : afterInputScrolls;
+      overriding = foreignScrolls.length;
       if (foreignScrolls.length > 0) {
         problems.push(`page script scrolled after the input: ${foreignScrolls.map(entry => `${entry.api}(${entry.target})`).join(", ")}`);
       }
@@ -541,14 +646,28 @@ async function runCase(browser, spec) {
       if (final.signal.vocabulary !== "dataset") notes.push(`${final.signal.vocabulary ?? "no"} vocabulary: root scroll-behavior is "${final.signal.behavior}" after the run`);
       if (spec.neutralize) notes.push(`guards dropped: ${final.dropped.join(", ") || "none"}`);
     }
-    const verdict = problems.length > 0 ? "lost" : "kept";
+    // What the page's own scrolls did, separated: geometry it corrected before the
+    // reader acted, against scrolls that came after the reader's input or after the
+    // browser restored a position.
+    const corrective = final.scrolls.length - overriding;
+    const classification = overriding > 0
+      ? (history ? "restored-position-override" : spec.phase === "pre-hydration" ? "residual-early-input" : "script-scroll-after-input")
+      : corrective > 0 ? "corrected-geometry" : "none";
+    notes.push(`request: navigation ${final.request.nav ?? "same-document"}, fragment ${final.request.fragment ?? "none"}, named by the page: ${final.request.named.length > 0 ? final.request.named.join(", ") : "nothing"}`);
+    const verdict = observerProbe ? (problems.length > 0 ? "leaked" : "clean") : problems.length > 0 ? "lost" : "kept";
     const detail = history ? {
       left: { y: history.left.y, line: history.left.top === null ? null : Math.round((history.left.top - history.left.expected) * 10) / 10, readingMeasure: history.left.readingMeasure },
       samples: history.samples,
       scrolls: final.scrolls.map(entry => ({ now: Math.round(entry.now), api: entry.api, target: entry.target, y: entry.y, line: entry.line })),
       pageshow: final.inputs.find(event => event.type === "pageshow") ?? null,
     } : undefined;
-    return { case: spec.name, phase: spec.phase, input: spec.input, width, height, expect: spec.expect, verdict, passed: verdict === spec.expect, vocabulary: final.signal.vocabulary, problems, notes, pageErrors, heldJs, heldFonts, wrapped: final.wrapped, detail };
+    return {
+      case: spec.name, phase: spec.phase, input: spec.input, width, height, expect: spec.expect, kind: spec.kind ?? "gate",
+      verdict, passed: verdict === spec.expect, vocabulary: final.signal.vocabulary, problems, notes, pageErrors, heldJs, heldFonts,
+      wrapped: final.wrapped, correctiveScrolls: corrective, overridingScrolls: overriding, classification, request: final.request,
+      observers: observerProbe ? final.observers.map(entry => ({ source: entry.source, targets: entry.targets, options: entry.options, created: Math.round(entry.created), deliveries: entry.deliveries, disconnected: entry.disconnected })) : undefined,
+      detail,
+    };
   } finally {
     releaseJs();
     releaseFonts();
@@ -582,15 +701,26 @@ for (const spec of cases) {
   if (rows.length === 0) continue;
   const passed = rows.filter(row => row.passed).length;
   const verdict = rows.every(row => row.verdict === rows[0].verdict) ? rows[0].verdict : "mixed";
-  console.log(`${spec.name.padEnd(28)} ${verdict.padEnd(5)} (expected ${spec.expect.padEnd(4)}) ${passed}/${rows.length} rounds as expected`);
+  console.log(`${spec.name.padEnd(28)} ${verdict.padEnd(6)} (expected ${spec.expect.padEnd(6)}) ${passed}/${rows.length} rounds as expected${spec.kind === "measurement" ? "  [measurement, not gating]" : ""}`);
   for (const row of rows.slice(0, 1)) {
     for (const note of row.notes) console.log(`    ${note}`);
     for (const problem of row.problems) console.log(`    ! ${problem}`);
   }
 }
-const failed = results.filter(row => !row.passed);
+const failed = results.filter(row => !row.passed && row.kind !== "measurement");
+const measurements = results.filter(row => row.kind === "measurement" && !row.passed);
 const pageErrorRows = results.filter(row => row.pageErrors.length > 0);
 if (results.length > 0) console.log(`Scroll APIs logged: ${results[0].wrapped.join(", ")}`);
+const corrective = results.reduce((sum, row) => sum + row.correctiveScrolls, 0);
+const overriding = results.reduce((sum, row) => sum + row.overridingScrolls, 0);
+const count = name => results.filter(row => row.classification === name).length;
+const runs = n => (n === 1 ? "run" : "runs");
+// These are calls to scroll APIs, not measured movements.
+console.log(`Page scrolls: ${corrective} corrective (landing geometry before the reader acted, or a re-aim at the line the reader navigated to), ${overriding} overriding (after the reader's input or the browser's restoration).`);
+console.log(`  residual early input: ${count("residual-early-input")} ${runs(count("residual-early-input"))}; restored position overridden: ${count("restored-position-override")} ${runs(count("restored-position-override"))}; other script scroll after input: ${count("script-scroll-after-input")} ${runs(count("script-scroll-after-input"))}; corrected geometry only: ${count("corrected-geometry")} ${runs(count("corrected-geometry"))}.`);
+const named = results.filter(row => row.request.named.length > 0).length;
+console.log(`Request identity: the page named the request in ${named} of ${results.length} runs; the gate read it from the browser (navigation type, fragment).`);
+for (const row of measurements) console.log(`  measurement ${row.case}: ${row.verdict} (expected ${row.expect})`);
 console.log(`\nReader control: ${results.length} runs, ${failed.length} not as expected, ${errors.length} harness errors, ${pageErrorRows.length} runs with page errors. Report: ${reportPath}`);
 if (errors.length > 0) for (const error of errors) console.log(`  harness ${error.case} round ${error.round}: ${error.error}`);
 if (failed.length > 0 || errors.length > 0 || pageErrorRows.length > 0) process.exitCode = 1;

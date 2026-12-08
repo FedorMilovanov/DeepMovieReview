@@ -66,3 +66,32 @@ Node 24.19.0, npm 11.17.0.
   secret-scan step, 0 orphans; the four new suites pass by hand (3/3, 4/4, 1/1, 1/1).
   The union is a scratch construction made here to measure the inventory. It is not a patch,
   and nothing was written outside this branch.
+
+6. Recheck on the published head 12ff898c and on the corrected PROVENANCE patch
+   (read-only, 2026-12-08 ~16:54-17:06 UTC)
+  The canonical ref moved: arena/79915da1-deepmoviereview =
+  12ff898ca7c15ad51c9a462c443e196c5e3e7f48 ("test(toolchain): intake FORGE portable guards",
+  parent 6526f11d). It differs from 6526f11d in exactly the three paths of FORGE's patch:
+  package.json, tests/package-lock-root-contract.test.mjs,
+  tests/study-evidence-toolchain-contract.test.mjs. Inventory on 12ff898c: 13 .test.mjs
+  checked in, 11 named by npm test, 2 by the secret-scan step, 0 orphans - the overlay of
+  section 2, now published. With the six TypeScript modules the regression runner executes
+  that is the 19 test files MAX reports (comment 7523746660).
+  PROVENANCE arena/19bc778b-deepmoviereview = b4e51041 ("fix(audit): register ledger gate and
+  separate caption acceptance"). Its two corrected patches on a fresh archive of 6526f11d:
+    tooling-plus-ledger-no-captions.patch  sha256 62a23445d4369518433a23f8d5a0f42d568f7d22763ce93b62be4ade670162e1
+      8 paths; git apply --check clean; applied: 13 .test.mjs checked in, 12 named by npm test
+      (the nine, interrupted-reader-diagnostics, workflow-security-contract,
+      ledger-status-contract), 1 by the secret-scan step, 0 orphans.
+    selected-plus-ledger.patch  sha256 0be7b01c4c3638048d057d70941c7fa270ac53311de30538d3e35a081a909ca9
+      11 paths; git apply --check clean; applied: the same 13 / 12 / 1 / 0.
+  The orphan of section 4 is closed in both: the npm test line now names the ledger suite.
+  On 12ff898c both patches fail git apply --check at package.json:8, as in section 5: the
+  line they replace now carries FORGE's two tokens. Union by hand (the eight-path patch
+  without package.json, plus the three tokens): 15 .test.mjs checked in, 14 named by npm test,
+  1 by the secret-scan step, 0 orphans; the five new suites pass by hand
+  (package-lock-root-contract 1/1, study-evidence-toolchain-contract 1/1,
+  interrupted-reader-diagnostics 4/4, workflow-security-contract 8/8, ledger-status-contract
+  3/3). The full npm test was not run on the union here; PROVENANCE reports 192/193 on its
+  own replay, with a shared bundle-timestamp failure under its registry-provided ffmpeg
+  (comment 7523566444). The union is a scratch construction, not a patch.

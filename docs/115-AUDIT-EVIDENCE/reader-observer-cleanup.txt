@@ -1,0 +1,82 @@
+Observer cleanup after the hold, and the split of the page's own scrolls
+(extension of scripts/reader-control-audit.mjs; the #167 assignment 7509598404)
+
+Branch: arena/9b33a47f-deepmoviereview (VECTOR). Product build of this branch: df7056c (the gate
+script itself is the working-tree version measured here). Read-only for every other ref.
+2026-12-08, 16:36-17:04 UTC. Chromium 158.0.8127.0 (headless), playwright-core 1.64.1, Node 24.19.0.
+Gate: 24 cases, 3 rounds per case, reduced motion, 1280x800 and 390x844 touch (the three
+observer cases run at 1280x800).
+Servers: this branch on 3216, the final reconciled tree 6526f11d on 3215 (production builds).
+
+1. Observer verdicts - identical on both builds
+  case                          expected  this branch   6526f11d
+  observer-cleanup              clean     leaked 0/3    leaked 0/3   (measurement, not gating)
+  control-observer-disconnected clean     clean 3/3     clean 3/3
+  control-observer-leaking      leaked    leaked 3/3    leaked 3/3
+
+2. What the page does (observer-cleanup, fragment #truman-article-camera-film)
+  The page creates exactly one MutationObserver, on body, {childList, subtree}, and never
+  disconnects it:
+    this branch: created 985 / 897 / 962 ms; hold settled 3844 / 3740 / 3798 ms;
+                 deliveries 4; disconnected false
+    6526f11d:    created 956 / 917 / 925 ms; hold settled 3900 / 3775 / 3761 ms;
+                 deliveries 4; disconnected false
+  After the hold had settled, the gate inserted and removed one <span data-rc-probe> in body.
+  The page's observer received both mutations (deliveries 2 -> 4) in every run.
+  Source: src/components/reader-initial-anchor.tsx - mutations.observe(document.body, ...) in the
+  mount effect; mutations.disconnect() only in the effect's cleanup, which runs on unmount.
+  Hold vocabulary: dataset on this branch, inline on 6526f11d; the observer is the same on both.
+  Without a fragment the page creates no observer (both controls below).
+
+3. Controls
+  control-observer-disconnected: a synthetic observer on body, {childList, subtree}, disconnected
+    300 ms after it was created. Created 145-221 ms, 5-7 deliveries, disconnected true -> clean.
+  control-observer-leaking: the same observer, never disconnected. 16 deliveries, the probe's
+    two among them, disconnected false -> leaked.
+  Both run on the plain URL, where the page has no observer of its own. The gate's own
+  observers (the signal observer on <html>, Playwright's on document) are recorded and left
+  out of the verdict. An observer that is observed again after a disconnect counts as connected.
+
+4. The page's own scrolls, split by when they were made
+  (these are calls to scroll APIs, not measured movements; the wording of the gate's summary
+  line was corrected after this run, no measurement changed)
+    this branch: 0 corrective, 27 overriding.  6526f11d: 3 corrective, 27 overriding.
+    residual early input          12 runs  wheel / PageDown / Tab / swipe before hydration
+    restored position overridden   9 runs  history-back, reload, control-history-hostile
+    other script scroll after input 6 runs  control-hostile-rollback, control-guards-neutralized
+    corrected geometry only        0 runs (this branch) / 3 runs (6526f11d)
+  Corrective means a call made before the reader acted, or - for a fragment change - the hold
+  re-aiming at the line the reader navigated to. The three corrective calls on 6526f11d were
+  one scrollIntoView(p#truman-article-camera-film) each in wheel-during-hold, tab-during-hold
+  and history-back-same-document (at 1532 ms in that one, the landing aim of the first load).
+  This branch's anchor makes no call when the browser's own fragment landing is already within
+  its 2px tolerance; the 6526f11d anchor calls even when the call does not move the document.
+  In the preceding full run of the same 24 cases the split was 1/27 (this branch) and 2/27
+  (6526f11d); every verdict was the same.
+
+5. Request identity
+  In 0 of 72 runs on either build did the page name the request: the only attributes the hold
+  publishes are data-reader-anchor, -reason, -input and -aims. The gate reads the request from
+  the browser: the navigation type (navigate / back_forward / reload) and the current fragment.
+  Per case the reading is the same on both builds: history-back -> back_forward with the
+  fragment, reload -> reload with the fragment, control-history-no-anchor and
+  control-history-hostile -> back_forward without one, every other case -> navigate.
+
+6. Whole gate
+  72 runs on each build, 18 not as expected - the same six cases as in
+  reader-control-navigation-history.txt (wheel-, pagedown-, tab-, swipe-before-hydration,
+  history-back, reload) - 0 harness errors, 0 runs with page errors; exit 1 on both.
+  All 21 earlier cases keep their verdicts. The measurement rows are reported and do not
+  change the exit code; the two observer controls do.
+  Reading measure 564.48px in 12/72 runs (this branch) and 9/72 (6526f11d); 720px otherwise.
+
+7. Not established
+  - A structural observer that stays connected is not, by itself, a loss of reader control:
+    no case in the gate shows a scroll caused by it after the hold settled. What is established
+    is that the hold does not clean its observer up and that the callback keeps running for the
+    life of the page.
+  - Whether to disconnect it at settle, and what the callback should do afterwards, is a
+    product decision. The product was not changed.
+  - Headless Chromium only; observer cases at 1280x800 only; one probe element; fragment
+    changes are driven by location.hash, not by a trusted click.
+  - #167 is not closed by this.
