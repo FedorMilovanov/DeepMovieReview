@@ -54,6 +54,23 @@ const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? 15 * 60 * 1000);
 // hence 20 s: a normal route finishes in seconds, and a hang is reported as a
 // failure on that route rather than ending the audit.
 const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? 20000);
+// Two jobs run this file and they own different checks.
+//
+//   axe      (a11y job)      — the WCAG scan, all three engines in one run.
+//   contrast (contrast jobs) — the rendered-contrast assessment, one engine per
+//                              job, with A11Y_RENDERED_CONTRAST=true.
+//
+// The contrast jobs used to run the ENTIRE WCAG scan as well, per route and per
+// width, so the same scan of the same build ran four times over and each
+// contrast job spent its budget on work the a11y job already owned. On run
+// 48155176726 every film route in the contrast jobs hit the route budget:
+// `making x4, spoilers=ENDING x4, spoilers=full x4`.
+//
+// The rendered assessment only consumes the color-contrast rule, so that is all
+// the contrast mode scans. Nothing loses coverage: the WCAG sweep still covers
+// all three engines, in the job whose purpose that is.
+const CONTRAST_ONLY = process.env.A11Y_RENDERED_CONTRAST === "true";
+const ownsAxeScan = !CONTRAST_ONLY;
 
 /** Reject if `work` outlives its budget. The work keeps running and is abandoned. */
 function withRouteBudget(label, work, budgetMs) {
@@ -163,28 +180,32 @@ for (const name of selected) {
               return running.length === 0;
             }, scope, { timeout: 5000 }).catch(() => {});
             await page.addScriptTag({ content: axe.source });
-            const result = await page.evaluate(async scope => window.axe.run(scope === "document" ? document : document.querySelector(scope), {
-              runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] },
-              // In axe 4.11 this WCAG 2.5.3 rule is tagged experimental and
-              // omitted by default even when wcag21a is selected. Keep it
-              // enabled explicitly on both old and new axe versions.
-              rules: { "label-content-name-mismatch": { enabled: true } },
-            }), scope);
-            if (scope === "document") {
-              assert.ok([...(result.passes ?? []), ...(result.violations ?? []), ...(result.incomplete ?? []), ...(result.inapplicable ?? [])]
-                .some(rule => rule.id === "label-content-name-mismatch"), "label-in-name rule must actually be selected");
+            const result = await page.evaluate(async ([scope, scanAll]) => window.axe.run(
+              scope === "document" ? document : document.querySelector(scope),
+              scanAll
+                ? { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] },
+                    // In axe 4.11 this WCAG 2.5.3 rule is tagged experimental and
+                    // omitted by default even when wcag21a is selected. Keep it
+                    // enabled explicitly on both old and new axe versions.
+                    rules: { "label-content-name-mismatch": { enabled: true } } }
+                : { runOnly: { type: "rule", values: ["color-contrast"] } },
+            ), [scope, ownsAxeScan]);
+            if (ownsAxeScan) {
+              if (scope === "document") {
+                assert.ok([...(result.passes ?? []), ...(result.violations ?? []), ...(result.incomplete ?? []), ...(result.inapplicable ?? [])]
+                  .some(rule => rule.id === "label-content-name-mismatch"), "label-in-name rule must actually be selected");
+              }
+              writeFileSync(`${out}/${id}-${state}.json`, JSON.stringify(result, null, 2));
+              const review = result.incomplete.map(rule => ({ rule: rule.id, nodes: rule.nodes.length,
+                reasons: [...new Set(rule.nodes.flatMap(node => [...node.any, ...node.all, ...node.none].map(check => check.message)))] }));
+              report.results.push({ browser: name, version: browser.version(), width, route, url: page.url(), state, scope,
+                violations: result.violations.length, review, file: `${id}-${state}.json` });
+              for (const rule of result.violations) failure(`${id}/${state}: ${rule.id}: ${JSON.stringify(rule.nodes.map(node => ({ target: node.target, summary: node.failureSummary })))}`);
             }
-            writeFileSync(`${out}/${id}-${state}.json`, JSON.stringify(result, null, 2));
-            const review = result.incomplete.map(rule => ({ rule: rule.id, nodes: rule.nodes.length,
-              reasons: [...new Set(rule.nodes.flatMap(node => [...node.any, ...node.all, ...node.none].map(check => check.message)))] }));
-            report.results.push({ browser: name, version: browser.version(), width, route, url: page.url(), state, scope,
-              violations: result.violations.length, review, file: `${id}-${state}.json` });
-            for (const rule of result.violations) failure(`${id}/${state}: ${rule.id}: ${JSON.stringify(rule.nodes.map(node => ({ target: node.target, summary: node.failureSummary })))}`);
-            if (process.env.A11Y_RENDERED_CONTRAST === "true") {
+            if (CONTRAST_ONLY) {
               const comparisonOnly = route.endsWith("?spoilers=ENDING") && scope === "document" && state === "appendix-open";
-              // The full film page is axe-scanned above. Its additional rendered
-              // assessment is explicitly limited to the new comparison so a
-              // multi-hour full-page sweep is not misreported as completed.
+              // The comparison is assessed on its own, scoped to that section, so
+              // a multi-hour full-page sweep is never misreported as completed.
               const contrastResult = comparisonOnly ? await page.evaluate(async () => window.axe.run(document.querySelector("#truman-comparison"), {
                 runOnly: { type: "rule", values: ["color-contrast"] },
               })) : result;

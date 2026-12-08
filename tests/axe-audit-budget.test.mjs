@@ -97,3 +97,37 @@ test("the route budget cannot itself overrun the audit budget", () => {
   assert.ok(route * routeCount < audit,
     `${routeCount} routes x ${route} ms exceeds the ${audit} ms audit budget`);
 });
+
+test("the contrast jobs no longer re-run the whole WCAG scan", () => {
+  // Measured: the a11y job and all three contrast jobs run this same file. The
+  // contrast jobs used to execute the full WCAG scan per route per width as well
+  // as the rendered assessment, so the same scan of the same build ran four
+  // times over — and on 48155176726 every film route in those jobs hit the route
+  // budget (making x4, spoilers=ENDING x4, spoilers=full x4).
+  const source = readFileSync(AUDIT, "utf8");
+  assert.match(source, /const CONTRAST_ONLY = process\.env\.A11Y_RENDERED_CONTRAST === "true"/);
+  assert.match(source, /const ownsAxeScan = !CONTRAST_ONLY/);
+  // The full WCAG sweep must be guarded by ownsAxeScan, not run unconditionally.
+  const scanAllGuard = source.indexOf("if (ownsAxeScan) {");
+  assert.ok(scanAllGuard > 0, "the WCAG result handling must be guarded");
+  assert.match(source, /scanAll\s*\n?\s*\?/m, "the tag-based sweep must be conditional");
+  assert.match(source, /runOnly: \{ type: "rule", values: \["color-contrast"\] \}/,
+    "contrast mode must still scan the rule its assessment consumes");
+});
+
+test("the a11y job keeps full WCAG coverage in all three engines", () => {
+  // The split is only safe because another job still owns the full sweep. If the
+  // a11y job stopped setting an empty A11Y_BROWSERS, or the contrast job became
+  // the only axe runner, coverage would silently shrink.
+  const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
+  const a11yAt = workflow.indexOf("name: Accessibility axe (three engines)");
+  assert.ok(a11yAt > 0, "the three-engine axe job must still exist");
+  const jobChunk = workflow.slice(a11yAt, a11yAt + 4000);
+  // It must NOT set A11Y_RENDERED_CONTRAST — that is what makes it own the sweep.
+  assert.doesNotMatch(jobChunk, /A11Y_RENDERED_CONTRAST/,
+    "the a11y job must own the full WCAG sweep");
+  assert.match(jobChunk, /npm run test:a11y/, "the a11y job must still run the audit");
+  // And it must still cover all three engines.
+  assert.doesNotMatch(jobChunk, /A11Y_BROWSERS:\s*(chromium|firefox|webkit)\s*$/m,
+    "the a11y job must not be reduced to one engine");
+});
