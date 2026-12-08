@@ -1,0 +1,126 @@
+Exact head 45284b9: third head of the day, the same reader gate, and the cause of the head audit's
+intermittent cold-anchor failure
+(read-only for every ref except this branch, 2026-12-08 18:11-19:00 UTC)
+
+Branch: arena/9b33a47f-deepmoviereview (VECTOR), head a02fe3c; this file, the two probe scripts beside
+it and section 25 of the audit are what this round adds. Canonical head:
+arena/79915da1-deepmoviereview = 45284b9d2539fff0a3e2b5881707955b6de258e4 ("feat(experience): intake
+PULSE SaveData 0001-0003 (single owner for ambient media, save-data gate, revocation detach)",
+2026-12-08 17:30:40Z), parent 4bbc9d2 (AXIOM claim-modality, 17:30:29Z), parent bc61ff3.
+Node 24.19.0, npm 11.17.0, Chromium 158.0.8127.0 (headless), playwright-core 1.64.1.
+Servers: 45284b9 on 3214, bc61ff3 on 3215 (production builds, preview flags on).
+
+1. What moved since bc61ff3
+  bc61ff3 -> 4bbc9d2: src/lib/film-article-integrity.ts, src/lib/film-package.ts,
+  tests/regression.test.ts.
+  4bbc9d2 -> 45284b9: scripts/browser-audit.mjs,
+  src/components/experience/experience-diagnostics.tsx,
+  src/components/experience/experience-quality-provider.tsx, src/components/home/observatory-hero.tsx,
+  src/components/home/seamless-loop.tsx, src/components/site-header.tsx, src/lib/experience-quality.ts,
+  tests/regression.test.ts.
+  Ten paths in all; package.json is unchanged from bc61ff3.
+  Reader lane: reader-initial-anchor.tsx a73de6b1, hash-target.tsx d79f2621, canonical-reader-audit.mjs
+  54477ab1 - unchanged from bc61ff3. site-header.tsx baed491c (was f9a01f42): the Save-Data decision for
+  the emblem video moves into the provider (ambientMedia) and the source is detached when permission is
+  revoked; the landmarks and ids are the same set (header.siteHeader, nav.siteNav, #reading-outline-slot,
+  #site-menu). The reader gate references no part of the header.
+  scripts/reader-control-audit.mjs is still absent on the head.
+
+2. Inventory and runner on the exact head
+  15 .test.mjs checked in, 14 named by npm test, 1 by the secret-scan step
+  (tests/gitleaks-report.test.mjs), 0 orphans; 6 .test.ts executed by the regression runner; 21 in all.
+  Tree: git archive of 45284b9 with the real commit as HEAD; git status clean, 656 tracked files.
+  npm ci: 325 packages, exit 0.   npm test: 195/195 + 274/274, exit 0.   lint: 0/0 (274 files).
+  Build with the preview flags: exit 0.
+  Portable gate delta (reader-control-gate-bc61ff3.patch, sha256
+  5bd8b0ccba0a2f5605f39870530d6a02275b815ded9bf7af2532a2d24cc94c41): git apply --check exit 0 on a fresh
+  archive of 45284b9; applied in the head tree; lint with the delta 0/0 (275 files).
+
+3. The article document
+  /films/the-truman-show?spoilers=full is 2330726 bytes on 45284b9 and on bc61ff3. The visible text is
+  identical (sha256 of the whitespace-normalised text d0ba0936091d4198 on both). 13 script srcs on each;
+  one chunk name differs (27xblbbuewpl6.js against 3m765-blyam_9.js) and three 1 KB blocks around the
+  build ID.
+
+4. Reader gate on the exact head (port 3214, delta applied)
+  24 cases x 3 rounds: 72 runs, 18 not as expected - the same six cases as on this branch, 6526f11d and
+  bc61ff3 - 0 harness errors, 0 runs with page errors; exit 1.
+  Page scroll calls: 10 corrective (wheel-during-hold 1, tab-during-hold 2, pagedown-during-hold 3,
+  hashchange-during-hold 3, history-back-same-document 1), 27 overriding.
+  residual early input 12, restored position overridden 9, other script scroll after input 6,
+  corrected geometry only 10; 35 runs with no page scroll.
+  Request identity: the page named the request in 0 of 72 runs.
+  observer-cleanup: leaked 3/3 - one page observer on body, {childList, subtree}, created
+  1155 / 1102 / 1123 ms, hold settled 3994 / 3925 / 3960 ms, deliveries 4, never disconnected;
+  control-observer-disconnected clean 3/3; control-observer-leaking leaked 3/3.
+  Reading measure 564.48px in 4 of the 63 runs that measure it; 720px otherwise.
+  (bc61ff3 in the same harness: 2 corrective, 564.48px in 9 of 63. The verdicts are identical; these
+  two counts vary from run to run.)
+
+5. The head's own canonical reader audit (scripts/canonical-reader-audit.mjs, blob 54477ab1)
+  run  port  result
+  1    3214  pass 91/91 (124 s)
+  2    3215  pass 91/91 (124 s)
+  3    3214  pass 91/91 (128 s)
+  4    3215  pass 91/91 (125 s)
+  5    3214  fail 1440x900  top -113.515625 expected 194 (22 s)
+  6    3214  pass 91/91 (114 s)
+  3214: 1 failed / 3 passed of 4.   3215: 0 failed / 2 passed of 2.
+  DMR_COLD_ANCHOR_DEFECT was not set. With the two earlier heads the same script failed 7 times in 13
+  runs (bc61ff3 4 of 7, 6526f11d 3 of 6); every failure is the cold-anchor check at a 300 ms font delay
+  with negative drift.
+
+  Cold landings measured on their own (cold-anchor-10x.mjs and the copy with the delay as an argument;
+  10 per viewport, port 3214):
+    700 ms  768x1024 10/10 (-0.41)   1280x800 10/10 (+0.28)
+    300 ms  768x1024 10/10 (-0.41)   1280x800  8/10 (two runs -180.72)
+
+6. Cause of the intermittent failure: the audit measures 2-14 ms before the hold's first aim
+  The audit's cold pass waits for "top and scrollY unchanged for four samples 80 ms apart" and reads the
+  geometry when that window closes. The page's hold makes its first scrollIntoView only after the
+  document has gone quiet: at a 300 ms font delay the effect starts at about 1.2-1.5 s and the first aim
+  follows 0.40-0.45 s later, 617-876 ms after document.fonts.ready in the runs that failed. When the
+  audit's window closes just before that aim, it reads the browser's own fragment landing instead of the
+  held line.
+
+  a. Replay of the audit's sequence (cold-anchor-audit-replay.mjs: the same seven history journeys, then
+     the same cold landings; after the audit's own measurement the page is left alone for three more
+     seconds):
+     10 rounds x 7 viewports at 300 ms = 70 landings: 5 failed at the audit's measurement, 0 three
+     seconds later, 0 page errors. A further 16 rounds over the first four viewports = 64 landings:
+     1 failed at the measurement, 0 three seconds later.
+     The six failures, with the values the audit itself reported on bc61ff3 and 6526f11d:
+       768x1024   top -423.41 expected 206   measured 2 ms before the first aim    3 s later -0.41
+       1280x800   top   1.28 expected 182   measured 8 ms before the first aim    3 s later +0.28
+       1440x900   top -113.52 expected 194   measured 2 and 14 ms before the aim   3 s later +0.48
+       1920x1080  top -28.05 expected 206   measured 2 and 6 ms before the aim    3 s later -0.05
+     134 landings at 300 ms in all: 6 failed at the measurement, 0 three seconds later.
+     Of the 128 passing landings 118 needed no page scroll at all (the browser's own landing was already
+     on the line) and 10 had the aim before the measurement. No run made more than one scrollIntoView
+     call.
+  b. The same landings without the preceding journeys (cold-anchor-trace.mjs, 40 rounds per viewport):
+     768x1024 4 of 40 and 1280x800 4 of 40 failed at the measurement (drifts -159.41 and -180.72), each
+     1-14 ms before the first aim; three seconds later all 80 were within 0.41 px of the line.
+  c. At 700 ms (replay, 3 rounds over 768/1280/1440/1920): 12 landings, 0 failed; the two runs that made
+     an aim did so 137 and 805 ms after fonts.ready, in both cases before the measurement.
+  d. The later reading is after the hold has ended: the root's inline scroll-behavior is handed back
+     2.5 s after the first aim (4.2-4.4 s) and the second reading is taken at 4.65-4.98 s.
+
+  What this says: the page ends on the line in every traced run (226 cold landings at 300 and 700 ms,
+  0 off the line at the later reading); the audit's 320 ms window is too short to tell "settled" from
+  "not yet corrected" at a 300 ms delay. This branch's copy of the audit (blob f5f8fc15) waits for
+  data-reader-anchor="settled" instead, but that signal is published by this branch's anchor (blob
+  9b2b5a9c), not by the head's (a73de6b1).
+
+  What the reader sees meanwhile: until the first aim the paragraph sits at the browser's native fragment
+  landing - 181 px above the line at 1280, 308 px at 1440, 234 px at 1920, 629 px at 768 in the replay
+  (159 px at 768 without the preceding journeys) - for up to about 0.9 s after fonts.ready, and then the
+  hold moves it to the line. That is a correction before any input, which the gate counts as corrective.
+
+7. Not established
+  - The head's own audit in hosted CI: not run here.
+  - Whether the head's owners change the audit's window: their decision, nothing measured here.
+  - Why the pre-aim geometry differs between runs (the same viewport gives -159.41 or -423.41 depending
+    on what ran before it): not investigated.
+  - The gate's hold-phase inputs race the landing aim; in every run the aim preceded the input.
+  - #167 is not closed by this; a 91/91 run is not a closure.
