@@ -35,6 +35,7 @@ try {
       buildDir + "/tests/evidence-audit.test.js",
       buildDir + "/tests/docs-numbering.test.js",
       buildDir + "/tests/preview-gate-witness.test.js",
+      buildDir + "/tests/preview-api-surface-coverage.test.js",
     ]);
   }
 } finally {
