@@ -1,20 +1,20 @@
 # PR #160 integration counterexperiment
 
-**Evidence snapshot (UTC, 2026-12-08; refreshed after the alternate ref advanced).** Isolated integration audit and regression witnesses only—not integration or release approval.
+**Evidence snapshot (UTC, 2026-12-08; refreshed after MAX's reconcile).** Isolated integration audit and regression witnesses only—not integration or release approval.
 
 ## Exact refs, ownership and release gate
 
 - Current `main`: `6edf0d4a2052202238e9779010a1452893c24b39`, the merge commit for accepted PR #173.
-- PR #160 remains open on base `4fc661bfb564318bee37c0df771a5e32c9069dd6` and exact head `34daf42a174e0e5bccaf9e90be41262a026207b6`; GitHub reports `mergeable=false` / `DIRTY`. The PR head did not move during this audit.
-- Relative to that base, main has one commit and the #160 candidate has 356. Checks observed at the exact #160 head include `app-shell`, Gitleaks, CodeQL, axe, actual AT, Chromium and Firefox contrast as successes; `Native iOS Safari` and `Rendered contrast (webkit)` are failures on run `47696132753`. Historical evidence is not a green exact-head release gate.
-- The alternate integration ref `arena/b6938c4d-deepmoviereview` advanced from `85959ef62961147756540c9d1a037d14485e2c35` to `ec897393c02fbe7a9ce1a42fb2a2de7835130e3f`. The new tip is a child of `85959ef...` and has both main and #160 as ancestors. The #160 PR head itself is still `34daf42...`.
-- The active assigned checkout is `arena/4a50c615-deepmoviereview`, based on `6edf0d4...`; it is not the #160 head or an integration-owner ref. This work did not change main or the #160/alternate refs.
+- PR #160 remains open on base `6edf0d4a2052202238e9779010a1452893c24b39`, exact head `6526f11db8fbbffee32853c97d9093eb64c0c360`, and GitHub reports `mergeable=true`. The canonical `arena/79915da1-deepmoviereview` ref points to this same two-parent reconcile, with parents `34daf42a174e0e5bccaf9e90be41262a026207b6` and `6edf0d4...`; it was written by MAX `26be2cde`, not by this assigned branch.
+- Latest exact-head check readback: the CI run `48014034892` reports `Native iOS Safari` failed while `Rendered contrast (webkit)` and `app-shell` succeeded; the separate `Gitleaks full-history scan` run `48014034807` also failed. The Gitleaks failure has not been classified here; do not treat it as a successful scan or as proof of a secret finding. The prior WebKit failure at `34daf42` is not the current WebKit result.
+- The alternate `arena/b6938c4d-deepmoviereview` tip remains `ec897393c02fbe7a9ce1a42fb2a2de7835130e3f`; it is historical evidence, not the canonical integration target.
+- The active assigned checkout is `arena/4a50c615-deepmoviereview`, based on `6edf0d4...`; it is not the #160 head or an integration-owner ref. This work did not change main or the canonical integration ref.
 
 ## Direct merge versus selective reconciliation
 
 ### Direct three-way merge
 
-`git merge-tree --write-tree origin/main origin/arena/79915da1-deepmoviereview` produced `9fdaf8e05a82b54012c20f7e761be31169ada701` with four unresolved semantic conflicts:
+The historical direct merge of `origin/main` and the prior candidate head `34daf42a174e0e5bccaf9e90be41262a026207b6` (then `origin/arena/79915da1-deepmoviereview`) produced tree `9fdaf8e05a82b54012c20f7e761be31169ada701` with four unresolved semantic conflicts:
 
 1. `.github/workflows/secret-scan.yml`
 2. `.gitleaks.toml`
@@ -41,7 +41,7 @@ With Node `v24.23.0` and npm `10.9.8`, metadata-only `npm ci --dry-run --ignore-
 
 **The `85959ef` mismatch is no longer present at the current alternate tip.** I independently checked `ec897393...`: root manifest/lock declarations match, its test script again invokes both candidate gates, and the lock has 36 libc fields. The new `tests/package-lock-root-contract.test.mjs` passes on `ec897393...` and distinguishes the old mismatch (it fails on an extracted `85959ef` pair). Do not report the old `EUSAGE` as a current defect on `ec897`.
 
-## Study-evidence harness: broken on `ec897393`, repaired and exercised on candidate `34daf42`
+## Study-evidence harness: broken on `ec897393`, repaired on `34daf42`, retained by `6526f11`
 
 The original hypotheses were: (1) `esbuild` remains available transitively after clean install, or (2) the checked-in harness imports an undeclared direct dependency and cannot start. The isolated `ec897393...` experiment confirmed (2): `scripts/loop-src-regression.mjs` imports `build` from `esbuild`, the workflow invokes that entrypoint, and neither the manifest nor lock declares `esbuild`. On a clean `ec897` copy, Node 24.23.0 + npm 10.9.8 `npm ci --ignore-scripts --no-audit --no-fund` installed 325 packages, then the harness failed immediately with `ERR_MODULE_NOT_FOUND: Cannot find package 'esbuild'`.
 
@@ -56,19 +56,27 @@ The `arena/79915da1-deepmoviereview` candidate at `34daf42a174e0e5bccaf9e90be412
 
 `tests/study-evidence-toolchain-contract.test.mjs` now checks the real workflow order and that no install-script bypass appears, alongside exact manifest/lock declarations and lifecycle policy. The candidate is its positive control. `ec897` remains a negative control for missing `esbuild`, and a candidate-shaped mutant without `allowScripts.esbuild=false` remains a negative control. The harness evidence should be retained in integration; deletion is not authorized by this task and must not be used merely to make checks pass. This is a CI/evidence harness/toolchain defect, not a demonstrated user-facing movie-review defect.
 
+## Portable toolchain guards for the reconciled head `6526f11`
+
+The canonical candidate has the required production toolchain already: exact `esbuild` `0.25.10` in the manifest and lock, `allowScripts.esbuild=false`, `strict-allow-scripts=true`, and the Node 24 / ordinary `npm ci` / Chromium / loop-harness workflow sequence. Its `npm test` also retains the candidate `lock-libc` and `brand-name` gates and the positive plus over-budget minimatch controls, with main's `@typescript-eslint/typescript-estree` `8.72.2` pin. However, the exact `6526f11` tree does not contain the two FORGE regression witnesses (`tests/package-lock-root-contract.test.mjs` and `tests/study-evidence-toolchain-contract.test.mjs`) and does not register them in `npm test`.
+
+[`pr-160-toolchain-guards-6526.patch`](pr-160-toolchain-guards-6526.patch) is the portable, three-path delta against exact `6526f11`: add those two tests and register them in the existing `npm test` list. It deliberately changes neither `package-lock.json` nor the reconciled lint/security workflows, and leaves both candidate gate tests in place. `git apply --check` passed on a fresh archive of `6526f11`.
+
+I then verified a clean scratch copy of `6526f11` with that patch overlay: Node `v24.23.0` + npm `12.2.3`, strict policy active, ordinary `npm ci --no-audit --no-fund` added 325 packages; `npm install-scripts ls --json` returned no unreviewed scripts, and both esbuild plus its optional Linux x64 binary imported/resolved. Using temporary FFmpeg 5.1.1 / ffprobe binaries from npm-registry packages outside the repository, the patched scratch ran `npm test` at **174/174** and the chained domain regression runner at **269/269**. A disposable local Git metadata directory was provided because four existing tests call `git`; no canonical ref or tracked dependency was changed. This is a local exact-tree-plus-patch verification, not a hosted CI or release-acceptance claim.
+
 ## Security-contract distinction
 
-At current `ec897`, the candidate-shaped workflow/config test passes 6/6. Applying main's stricter workflow contract to those files fails 3/6; main's own workflow/config/contract passes 6/6. This is a static policy difference, not proof of a live credential or scanner finding. No Gitleaks binary/container scan was run. Keep main's narrower exception unless an independently tested alternative preserves its commit, path, rule and reporting safeguards.
+On the historical `ec897` alternate, the candidate-shaped workflow/config test passed 6/6. Applying main's stricter workflow contract to those files failed 3/6; main's own workflow/config/contract passed 6/6. This is a static policy difference, not proof of a live credential or scanner finding. No Gitleaks binary/container scan was run. Keep main's narrower exception unless an independently tested alternative preserves its commit, path, rule and reporting safeguards.
 
 ## Checks and limits
 
-- On the assigned branch, a clean `npm ci --no-audit --no-fund` under Node `v24.23.0` + npm `11.21.3` (with the repository `.npmrc` active and no ignore-scripts flag) installed 329 packages. The current assigned branch does not contain the branch-bound evidence workflow.
-- Assigned-ref focused lint-toolchain, root-lock, and harness-contract tests passed 11/11 after that clean install. The updated workflow contract passed on candidate `34daf42`; `ec897` failed as expected for missing direct `esbuild`, and the mutant lacking explicit `allowScripts.esbuild=false` failed as expected.
-- On the clean candidate install, the actual loop-source browser harness passed 5/5 using the local npm-registry Chromium override described above. The workflow's remote Playwright browser download itself was not run in this network-restricted sandbox.
-- Selective scratch on the direct package pair: `npm ci --ignore-scripts` passed (327 packages); focused lint, loop-harness, lock-libc, brand, root-lock, workflow-security and Gitleaks-report tests passed 24/24. The retained minimatch positive and over-budget controls and both candidate gate tests remain in scope.
-- The latest full `npm test` attempt on the assigned checkout reached 144/145 tests; the sole failure was `tests/bundle-tools.test.mjs` spawning unavailable `ffmpeg` (`ENOENT`), so the chained domain regression runner was not reached. This is not a full-suite pass.
-- Not demonstrated: full domain regression, full lint/typecheck/build on the final integration head, production smoke, full browser/visual/AT review, a live Gitleaks scan, or current exact-head iOS Safari/WebKit recovery. No product/editorial/spoiler behavior was changed or verified here.
+- Assigned-ref focused lint-toolchain, root-lock, and harness-contract tests passed 11/11; the candidate fixture passed, `ec897` failed for missing direct `esbuild`, and the mutant without `allowScripts.esbuild=false` failed as intended.
+- After using npm-registry FFmpeg 5.1.1 / ffprobe binaries in `PATH` (outside Git and without changing the manifest/lock), the assigned branch passed full `npm test`: **145/145** Node tests plus **173/173** domain regressions. The earlier sandbox `ffmpeg ENOENT` is therefore an environment/tool availability issue, not a current test failure. The canonical CI workflow now explicitly installs FFmpeg/ffprobe via its OS package step.
+- On a clean patched scratch copy of exact `6526f11`, Node `v24.23.0` + npm `12.2.3` policy `npm ci` passed (325 packages), the full suite passed **174/174**, and the chained domain runner passed **269/269**. The exact package patch passes `git apply --check` on an unmodified archive of that head.
+- The earlier isolated candidate workflow run passed the actual loop-source harness 5/5 with the local npm-registry Chromium override. Neither that override nor the scratch test is a hosted/browser-platform gate.
+- Latest hosted exact-head readback at `6526f11`: `Rendered contrast (webkit)` and `app-shell` succeeded; `Native iOS Safari` failed; the separate Gitleaks full-history check failed and remains unclassified. Do not claim current iOS or security acceptance from the local suite.
+- Not independently demonstrated by this lane: production preview/runtime 2×2 acceptance, full browser/visual/AT review, the reason for the current Gitleaks failure, or recovery of Native iOS Safari. No product/editorial/spoiler behavior was changed or verified here.
 
 ## Next owner action
 
-The coordination note names 26be2cde as the sole integrator; keep this assigned toolchain branch as a portable support delta and do not modify the shared/canonical integration ref. Refresh the refs and resolve the four direct-merge conflicts while preserving main's accepted #173 security/reporting contract, the candidate minimatch controls, and both candidate gate tests. Retain the evidence harness with the candidate's exact direct `esbuild` pin, coherent lock, and fail-closed lifecycle policy; deletion requires explicit approval and must not be a shortcut around failing checks. Then run the locked install and all domain, lint, typecheck, build/smoke, and browser/AT gates on the resulting exact head. Supply/restore `ffmpeg` so the domain runner actually runs. Keep the existing iOS Safari and WebKit failures open until current exact-head evidence diagnoses them.
+26be2cde remains the sole integrator. Deliver `docs/audits/pr-160-toolchain-guards-6526.patch` as a reviewed, check-applied delta; do not write to or rebase the canonical ref from this assigned branch. Keep main's accepted #173 security/reporting safeguards, the minimatch positive/over-budget controls, and both candidate gate tests. Preserve the study evidence with its exact `esbuild` pin, coherent lock, and fail-closed lifecycle policy; deletion requires explicit approval and is not a route to green checks. On whichever exact head MAX selects, rerun the package/test inventory and clean policy install, then close the current Native iOS and Gitleaks findings with their proper owners. WebKit is green in the latest readback; retain that exact-head evidence and rerun if the head changes. Do not merge or deploy while the remaining required gates are unresolved.

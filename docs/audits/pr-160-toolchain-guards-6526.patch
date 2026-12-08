@@ -1,0 +1,112 @@
+diff --git a/package.json b/package.json
+index e07d7a9..d94d10e 100644
+--- a/package.json
++++ b/package.json
+@@ -8,7 +8,7 @@
+     "start": "next start",
+     "lint": "eslint . --max-warnings=0 && oxlint --config .oxlintrc.json --deny-warnings .",
+     "typecheck": "tsc --noEmit",
+-    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs && node scripts/run-regression-tests.mjs",
++    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/package-lock-root-contract.test.mjs tests/study-evidence-toolchain-contract.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs && node scripts/run-regression-tests.mjs",
+     "audit:truman-source": "node scripts/verify-truman-paramount.mjs",
+     "audit:styles": "node scripts/style-contract.mjs",
+     "audit:style-parity": "node scripts/style-fingerprint.mjs",
+diff --git a/tests/package-lock-root-contract.test.mjs b/tests/package-lock-root-contract.test.mjs
+new file mode 100644
+index 0000000..46aff68
+--- /dev/null
++++ b/tests/package-lock-root-contract.test.mjs
+@@ -0,0 +1,33 @@
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++import { dirname, join, resolve } from "node:path";
++import { fileURLToPath } from "node:url";
++import test from "node:test";
++
++// DMR_PACKAGE_ROOT lets this guard be exercised against isolated merge trees;
++// the normal npm test path always checks the repository containing this file.
++const root = process.env.DMR_PACKAGE_ROOT
++  ? resolve(process.env.DMR_PACKAGE_ROOT)
++  : dirname(dirname(fileURLToPath(import.meta.url)));
++const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
++const lock = JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8"));
++const lockRoot = lock.packages?.[""];
++
++test("package-lock root identity and dependency declarations match package.json", () => {
++  assert.ok(lockRoot && typeof lockRoot === "object", "package-lock.json must contain packages['']");
++  assert.equal(lock.name, manifest.name, "package-lock.json name must match package.json");
++  assert.equal(lock.version, manifest.version, "package-lock.json version must match package.json");
++  assert.equal(lockRoot.name, manifest.name, "package-lock root name must match package.json");
++  assert.equal(lockRoot.version, manifest.version, "package-lock root version must match package.json");
++
++  for (const field of [
++    "dependencies",
++    "devDependencies",
++    "optionalDependencies",
++    "peerDependencies",
++    "peerDependenciesMeta",
++  ]) {
++    assert.deepEqual(lockRoot[field] ?? {}, manifest[field] ?? {},
++      `package-lock root ${field} must match package.json`);
++  }
++});
+diff --git a/tests/study-evidence-toolchain-contract.test.mjs b/tests/study-evidence-toolchain-contract.test.mjs
+new file mode 100644
+index 0000000..172aab9
+--- /dev/null
++++ b/tests/study-evidence-toolchain-contract.test.mjs
+@@ -0,0 +1,54 @@
++import assert from "node:assert/strict";
++import { existsSync, readFileSync } from "node:fs";
++import { dirname, join, resolve } from "node:path";
++import { fileURLToPath } from "node:url";
++import test from "node:test";
++
++const root = process.env.DMR_PACKAGE_ROOT
++  ? resolve(process.env.DMR_PACKAGE_ROOT)
++  : dirname(dirname(fileURLToPath(import.meta.url)));
++const workflowPath = join(root, ".github/workflows/study-evidence.yml");
++const scriptPath = join(root, "scripts/loop-src-regression.mjs");
++
++test("the study-evidence workflow runs its loop harness under the locked fail-closed install", () => {
++  // This branch-bound pre-integration workflow is absent from normal main.
++  // When it invokes the harness, verify the real install/browser setup order as well as imports.
++  if (!existsSync(workflowPath)) return;
++  const workflow = readFileSync(workflowPath, "utf8");
++  const harnessCommand = /^\s*node scripts\/loop-src-regression\.mjs\b/m.exec(workflow);
++  if (!harnessCommand) return;
++
++  assert.ok(existsSync(scriptPath), "study-evidence invokes a missing loop-source regression script");
++  const node24Setup = /^[ \t]*node-version:[ \t]*24[ \t]*$/m.exec(workflow);
++  assert.ok(node24Setup, "study-evidence lifecycle policy requires the Node 24 toolchain");
++  const installCommand = /^[ \t]*(?:if[ \t]+![ \t]+)?npm[ \t]+ci\b[^\n]*/m.exec(workflow);
++  assert.ok(installCommand, "study-evidence workflow has no executed locked npm ci command");
++  assert.ok(node24Setup.index < installCommand.index, "Node 24 setup must precede npm ci");
++  assert.ok(installCommand.index < harnessCommand.index, "npm ci must precede the loop harness");
++  const installToHarness = workflow.slice(installCommand.index, harnessCommand.index);
++  assert.doesNotMatch(installToHarness, /--ignore-scripts|--dangerously-allow-all-scripts|NPM_CONFIG_IGNORE_SCRIPTS/i,
++    "workflow must not bypass lifecycle policy between install and harness execution");
++  const browserInstall = /^[ \t]*run:[ \t]*npx[ \t]+playwright-core[ \t]+install[ \t]+--with-deps[ \t]+chromium\b[^\n]*/m.exec(workflow);
++  assert.ok(browserInstall, "workflow must provision Chromium before the browser-level harness");
++  assert.ok(browserInstall.index < harnessCommand.index, "Chromium setup must precede the loop harness");
++  const source = readFileSync(scriptPath, "utf8");
++  const importsEsbuild = /\bfrom\s+["']esbuild["']|\bimport\s*\(\s*["']esbuild["']\s*\)|\brequire\(\s*["']esbuild["']\s*\)/.test(source);
++  if (!importsEsbuild) return;
++
++  const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
++  const lock = JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8"));
++  const npmrc = readFileSync(join(root, ".npmrc"), "utf8");
++  const directSpec = manifest.dependencies?.esbuild ?? manifest.devDependencies?.esbuild;
++  assert.ok(directSpec, "loop-source harness imports esbuild but package.json has no direct esbuild dependency");
++  assert.match(directSpec, /^\d+\.\d+\.\d+$/, "esbuild must be pinned to an exact version");
++  assert.equal(manifest.allowScripts?.esbuild, false,
++    "esbuild's install script must stay denied while its optional platform binary is used");
++  assert.match(npmrc, /^strict-allow-scripts=true$/m,
++    "unknown lifecycle scripts must remain fail-closed");
++
++  const lockedSpec = lock.packages?.[""]?.dependencies?.esbuild
++    ?? lock.packages?.[""]?.devDependencies?.esbuild;
++  assert.equal(lockedSpec, directSpec, "package-lock root must carry the direct esbuild pin");
++  assert.equal(lock.packages?.["node_modules/esbuild"]?.version, directSpec,
++    "the direct esbuild package must be present in the lock");
++});
