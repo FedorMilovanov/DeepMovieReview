@@ -249,6 +249,43 @@ test("the indexing switch is read at one evaluation time, not two", () => {
   assert.match(layout, /robots: siteIndexingEnabled\(\)/);
 });
 
+test("the root layout never declares a page indexable, because a 404 inherits it", () => {
+  // Found on a hydrating browser only: the layout emitted robots
+  // { index: true, follow: true } for every route. The 404 boundary emits its own
+  // noindex, so a missing page shipped both tags. In the served HTML noindex came
+  // first, but after hydration the client removed it and re-inserted
+  // "index, follow" in front — a 404 that told crawlers to index it.
+  //
+  // The rule that prevents the recurrence: when indexing is allowed the layout
+  // emits nothing (absence *is* the indexable default), and the restrictive
+  // branch stays explicit. A future edit that restores the positive tag would
+  // silently re-break every 404 page.
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  const robotsAt = layout.indexOf("robots: siteIndexingEnabled()");
+  assert.ok(robotsAt >= 0, "layout lost the shared indexing switch");
+  // Read the value the allow branch returns, tolerant of the comment block that
+  // explains the rule: find "? undefined" before the restrictive branch starts.
+  const afterSwitch = layout.slice(robotsAt);
+  const restrictiveAt = afterSwitch.indexOf("index: false");
+  assert.ok(restrictiveAt > 0, "the restrictive branch must stay explicit");
+  const allowBranch = afterSwitch.slice(0, restrictiveAt);
+  assert.doesNotMatch(
+    allowBranch,
+    /index:\s*true/,
+    "the allow branch must not emit a positive tag; a 404 boundary inherits it",
+  );
+  assert.match(
+    allowBranch,
+    /\?\s*undefined/,
+    "the allow branch must return undefined — absence is the indexable default",
+  );
+  assert.doesNotMatch(
+    readFileSync("src/app/not-found.tsx", "utf8"),
+    /export const metadata/,
+    "not-found must not add a second robots tag; Next emits the 404 directive itself",
+  );
+});
+
 test("a deployment indexes itself without anyone setting a variable", () => {
   // Zero-config: a real host means a public site; a Vercel preview deployment never
   // competes with the production host in an index; and an explicit flag still wins.

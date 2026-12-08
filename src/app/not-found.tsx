@@ -1,13 +1,9 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 
-// A 404 must never be indexed, and the root layout's robots directive is
-// "index, follow" whenever indexing is enabled. Emitting both produced two
-// contradicting robots tags on the same page, in an order that varied between
-// loads; whichever a crawler read first won.
-export const metadata: Metadata = {
-  robots: { index: false, follow: false },
-};
+// No metadata export here on purpose. Next emits `noindex` for the not-found
+// boundary itself; adding our own produced two robots tags on the same page.
+// The root layout no longer forces "index, follow" (see layout.tsx), so a 404
+// is left with exactly the directive Next intends.
 
 export default function NotFound() {
   return (
