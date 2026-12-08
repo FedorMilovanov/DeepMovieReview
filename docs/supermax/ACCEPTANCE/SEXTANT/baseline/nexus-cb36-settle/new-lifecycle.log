@@ -1,0 +1,26 @@
+{
+  "stalled": {
+    "status": 0,
+    "error": null,
+    "signal": null,
+    "elapsedMs": 143,
+    "stdout": "caught:Native target did not settle or remained occluded\n",
+    "stderr": ""
+  },
+  "success": {
+    "status": 0,
+    "error": null,
+    "signal": null,
+    "elapsedMs": 47,
+    "stdout": "settled\n",
+    "stderr": ""
+  },
+  "reject": {
+    "status": 0,
+    "error": null,
+    "signal": null,
+    "elapsedMs": 43,
+    "stdout": "caught:read-failure\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "root": "/tmp/sextant79/patched",
+  "node": "v24.23.0",
+  "tests": {
+    "virtualLateThird": {
+      "pass": true,
+      "value": {
+        "ready": true,
+        "width": 390,
+        "conditions": {
+          "fontsLoaded": true
+        }
+      },
+      "clock": 90,
+      "calls": 3
+    },
+    "blockingLateThird": {
+      "pass": true,
+      "value": {
+        "ready": true,
+        "width": 390,
+        "conditions": {
+          "fontsLoaded": true
+        }
+      },
+      "elapsedMs": 131,
+      "calls": 3
+    },
+    "asyncBlockedLateThird": {
+      "pass": true,
+      "value": {
+        "ready": true,
+        "width": 390,
+        "conditions": {
+          "fontsLoaded": true
+        }
+      },
+      "elapsedMs": 143,
+      "calls": 3
+    },
+    "asyncTimerLateThird": {
+      "pass": false,
+      "message": "Native target did not settle or remained occluded",
+      "diagnostics": {
+        "timeoutMs": 70,
+        "elapsedMs": 71,
+        "observations": 2,
+        "expiredReads": 1,
+        "recent": [
+          {
+            "ready": true,
+            "stableMatches": 0,
+            "conditions": {
+              "fontsLoaded": true
+            },
+            "geometry": {},
+            "readMs": 0,
+            "elapsedMs": 0
+          },
+          {
+            "ready": true,
+            "stableMatches": 1,
+            "conditions": {
+              "fontsLoaded": true
+            },
+            "geometry": {},
+            "readMs": 0,
+            "elapsedMs": 0
+          },
+          {
+            "ready": false,
+            "stableMatches": 0,
+            "expired": true,
+            "readMs": 71,
+            "elapsedMs": 71
+          }
+        ]
+      },
+      "elapsedMs": 71,
+      "calls": 3
+    },
+    "stalledHttp": {
+      "pass": false,
+      "message": "Native target did not settle or remained occluded",
+      "diagnostics": {
+        "timeoutMs": 90,
+        "elapsedMs": 97,
+        "observations": 0,
+        "expiredReads": 1,
+        "recent": [
+          {
+            "ready": false,
+            "stableMatches": 0,
+            "expired": true,
+            "readMs": 97,
+            "elapsedMs": 97
+          }
+        ]
+      },
+      "atReturn": {
+        "elapsedMs": 97,
+        "pending": 1,
+        "complete": 0,
+        "fetchFinished": false
+      },
+      "diagnostic": {
+        "pendingReads": 1
+      },
+      "after": {
+        "pending": 0,
+        "complete": 1,
+        "fetchFinished": true
+      }
+    },
+    "noRefProcess": {
+      "status": 0,
+      "signal": null,
+      "stdout": "CAUGHT: Native target did not settle or remained occluded\n",
+      "stderr": ""
+    },
+    "readRejection": {
+      "pass": false,
+      "message": "synthetic read abort",
+      "diagnostics": {
+        "timeoutMs": 500,
+        "elapsedMs": 0,
+        "observations": 0,
+        "expiredReads": 0,
+        "recent": [],
+        "lastReadError": "synthetic read abort"
+      }
+    }
+  }
+}

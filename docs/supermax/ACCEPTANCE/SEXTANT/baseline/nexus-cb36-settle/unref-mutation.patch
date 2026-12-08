@@ -1,0 +1,12 @@
+diff --git a/tmp/sextant79/new/scripts/lib/native-safari.mjs b/tmp/sextant79/unref/scripts/lib/native-safari.mjs
+index 8dc6a5d..1e33fe9 100644
+--- a/tmp/sextant79/new/scripts/lib/native-safari.mjs
++++ b/tmp/sextant79/unref/scripts/lib/native-safari.mjs
+@@ -53,6 +53,7 @@ export async function waitForStableNativeTarget(read, { timeout = 45000, now = D
+       // survives its own race, so every successful read would keep the process
+       // alive for up to the remaining budget.
+       const budget = new Promise(resolve => { expiredTimer = setTimeout(() => resolve(EXPIRED), Math.max(0, deadline - readStarted)); });
++      expiredTimer.unref(); // scratch mutation: source regex cannot see this
+       const outcome = await Promise.race([readPromise, budget]);
+       if (outcome === EXPIRED) {
+         expiredReads++;

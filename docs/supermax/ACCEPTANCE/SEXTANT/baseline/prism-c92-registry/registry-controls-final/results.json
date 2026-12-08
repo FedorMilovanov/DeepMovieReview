@@ -1,0 +1,63 @@
+{
+  "root": "/tmp/sextant79/registry-patched",
+  "node": "v24.23.0",
+  "imageRestoredSha256": "b6372ffe1910af9d8c72b0bb8dfa46aced7bf2091d8de4158e16aaa9463836d8",
+  "findings": [
+    {
+      "name": "valid",
+      "status": 0
+    },
+    {
+      "name": "stale-byte-size",
+      "status": 1
+    },
+    {
+      "name": "missing-generated",
+      "status": 1
+    },
+    {
+      "name": "size-plus-one",
+      "status": 1
+    },
+    {
+      "name": "same-size-content-corrupt",
+      "status": 0,
+      "originalSha256": "b6372ffe1910af9d8c72b0bb8dfa46aced7bf2091d8de4158e16aaa9463836d8",
+      "corruptedSha256": "36a78955f8902c22166a262eb00c6d54e0e313605575add99706a9d82a597206",
+      "suiteStatus": 0,
+      "suiteSummary": [
+        "ℹ tests 266",
+        "ℹ pass 266",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0"
+      ]
+    },
+    {
+      "name": "directory-matching-stat-size",
+      "status": 0,
+      "directorySize": 60,
+      "suiteStatus": 0,
+      "suiteSummary": [
+        "ℹ tests 266",
+        "ℹ pass 266",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0"
+      ]
+    },
+    {
+      "name": "parent-traversal-no-size",
+      "status": 0,
+      "path": "/../package.json",
+      "suiteStatus": 1,
+      "suiteSummary": [
+        "ℹ tests 266",
+        "ℹ pass 265",
+        "ℹ fail 1",
+        "ℹ cancelled 0",
+        "ℹ skipped 0"
+      ]
+    }
+  ]
+}

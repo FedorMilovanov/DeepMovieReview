@@ -1,0 +1,30 @@
+{
+  "root": "/tmp/sextant79/old",
+  "node": "v24.23.0",
+  "result": {
+    "stalled": {
+      "status": 13,
+      "error": null,
+      "signal": null,
+      "elapsedMs": 41,
+      "stdout": "",
+      "stderr": "Warning: Detected unsettled top-level await at file:///home/user/DeepMovieReview/[eval1]:2\ntry { await wait(() => new Promise(() => {}), { timeout: 100 }); console.log('unexpected'); } catch(e) { console.log('caught:'+e.message); }\n      ^\n\n\n\n"
+    },
+    "success": {
+      "status": 0,
+      "error": null,
+      "signal": null,
+      "elapsedMs": 42,
+      "stdout": "settled\n",
+      "stderr": ""
+    },
+    "reject": {
+      "status": 0,
+      "error": null,
+      "signal": null,
+      "elapsedMs": 40,
+      "stdout": "caught:read-failure\n",
+      "stderr": ""
+    }
+  }
+}

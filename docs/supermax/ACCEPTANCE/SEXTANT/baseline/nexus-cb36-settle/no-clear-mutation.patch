@@ -1,0 +1,13 @@
+diff --git a/tmp/sextant79/new/scripts/lib/native-safari.mjs b/tmp/sextant79/no-clear/scripts/lib/native-safari.mjs
+index 8dc6a5d..5142383 100644
+--- a/tmp/sextant79/new/scripts/lib/native-safari.mjs
++++ b/tmp/sextant79/no-clear/scripts/lib/native-safari.mjs
+@@ -68,7 +68,7 @@ export async function waitForStableNativeTarget(read, { timeout = 45000, now = D
+       error.nativeTargetDiagnostics = { ...diagnostics(), lastReadError: error.message };
+       throw error;
+     } finally {
+-      clearTimeout(expiredTimer);
++      // scratch mutation: skip timer cleanup
+     }
+     const key = target?.ready === true ? JSON.stringify(target) : undefined;
+     stable = key && key === previous ? stable + 1 : 0;

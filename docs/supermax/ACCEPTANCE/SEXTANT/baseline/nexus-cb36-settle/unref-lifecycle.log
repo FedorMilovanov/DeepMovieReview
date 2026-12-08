@@ -1,0 +1,26 @@
+{
+  "stalled": {
+    "status": 13,
+    "error": null,
+    "signal": null,
+    "elapsedMs": 39,
+    "stdout": "",
+    "stderr": "Warning: Detected unsettled top-level await at file:///home/user/DeepMovieReview/[eval1]:2\ntry { await wait(() => new Promise(() => {}), { timeout: 100 }); console.log('unexpected'); } catch(e) { console.log('caught:'+e.message); }\n      ^\n\n\n\n"
+  },
+  "success": {
+    "status": 0,
+    "error": null,
+    "signal": null,
+    "elapsedMs": 39,
+    "stdout": "settled\n",
+    "stderr": ""
+  },
+  "reject": {
+    "status": 0,
+    "error": null,
+    "signal": null,
+    "elapsedMs": 39,
+    "stdout": "caught:read-failure\n",
+    "stderr": ""
+  }
+}
