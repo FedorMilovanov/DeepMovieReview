@@ -15,6 +15,9 @@ directory's `reader-control.txt`, `reader-control-run.txt`, `reader-control-run-
       this branch                              0 page errors — red by design (pre-hydration rollback)
     reader-control-audit.mjs          exit 1   36 runs, 12 not as expected, 0 harness errors,
       NEXUS 7fb74eb (read-only)                 0 page errors — the same pattern
+    reader-control-audit.mjs          exit 0   font-blocked cases x12 rounds, both builds: 36 runs
+      (reading measure recorded)                each, 0 not as expected — verdicts do not depend on
+                                                the reading-measure collapse
     SEXTANT reader-observer-font-stop.mjs
       (unmodified, 3ea3f7f)           exit 0   16 cases, 0 errors, both builds
     font-hold drift probe                      48 runs, target drift 0 px in every run

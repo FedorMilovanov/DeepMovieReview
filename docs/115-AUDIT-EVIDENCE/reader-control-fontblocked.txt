@@ -1,0 +1,99 @@
+# The gate's font-blocked cases under the reading-measure collapse (2026-12-07)
+
+`scripts/reader-control-audit.mjs` forces a layout while it holds the web fonts (its `before` and
+`afterInput` snapshots), so it produces the condition under which `max-width: 72ch` on `.articleBody`
+settles at 564.48px instead of 720px (`reading-measure-collapse.txt`). This file records what that does
+to the gate's own verdicts: 12 rounds of each font-blocked case on both builds, 36 runs each, 0 harness
+errors, 0 page errors.
+
+    build      case                          verdict  expected  rounds   measure 564.48px   measure 720px
+
+    this branch wheel-font-blocked            kept     kept      12/12     10                 2
+    this branch navigation-font-blocked       kept     kept      12/12     6                  6
+    this branch control-guards-neutralized    lost     lost      12/12     5                  7
+    candidate  wheel-font-blocked            kept     kept      12/12     7                  5
+    candidate  navigation-font-blocked       kept     kept      12/12     3                  9
+    candidate  control-guards-neutralized    lost     lost      12/12     8                  4
+
+Verdict in every run: as expected. In a collapsed run the reader's wheel leaves the target 418px above
+the line, and after the fonts are released scroll anchoring moves it to 271px below the line (collapsed)
+or 600px above it (720px measure); neither is the fragment line, so `kept` stays `kept`. In
+`control-guards-neutralized` the hold re-lands the target on its line in both layouts, so `lost` stays
+`lost`. No run ended within 2px of the line by accident: the target ends 89px below the line in a
+collapsed run and 782px above it in a 720px run, and those positions vary by a few pixels between runs
+(270–276px and -600 to -633px).
+
+## Every run
+
+    this branch wheel-font-blocked            r1  kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    this branch wheel-font-blocked            r2  kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    this branch wheel-font-blocked            r3  kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    this branch wheel-font-blocked            r4  kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    this branch wheel-font-blocked            r5  kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    this branch wheel-font-blocked            r6  kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    this branch wheel-font-blocked            r7  kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    this branch wheel-font-blocked            r8  kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    this branch wheel-font-blocked            r9  kept scrollY 17990 -> 18590 -> 18394; target -418.3 -> -599.7 (line 182); measure 720px; problems: -
+    this branch wheel-font-blocked            r10 kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    this branch wheel-font-blocked            r11 kept scrollY 17990 -> 18590 -> 18399; target -418.3 -> -604.7 (line 182); measure 720px; problems: -
+    this branch wheel-font-blocked            r12 kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    this branch navigation-font-blocked       r1  kept scrollY 18205 -> 18805 -> 18643; target -418.2 -> 275.9 (line 182); measure 564.48px; problems: -
+    this branch navigation-font-blocked       r2  kept scrollY 18205 -> 18805 -> 18649; target -418.2 -> 269.9 (line 182); measure 564.48px; problems: -
+    this branch navigation-font-blocked       r3  kept scrollY 18205 -> 18805 -> 18649; target -418.2 -> 269.9 (line 182); measure 564.48px; problems: -
+    this branch navigation-font-blocked       r4  kept scrollY 18205 -> 18805 -> 18609; target -418.2 -> -599.6 (line 182); measure 720px; problems: -
+    this branch navigation-font-blocked       r5  kept scrollY 18205 -> 18805 -> 18609; target -418.2 -> -599.6 (line 182); measure 720px; problems: -
+    this branch navigation-font-blocked       r6  kept scrollY 18205 -> 18805 -> 18649; target -418.2 -> 269.9 (line 182); measure 564.48px; problems: -
+    this branch navigation-font-blocked       r7  kept scrollY 18205 -> 18805 -> 18649; target -418.2 -> 269.9 (line 182); measure 564.48px; problems: -
+    this branch navigation-font-blocked       r8  kept scrollY 18205 -> 18805 -> 18609; target -418.2 -> -599.6 (line 182); measure 720px; problems: -
+    this branch navigation-font-blocked       r9  kept scrollY 18205 -> 18805 -> 18609; target -418.2 -> -599.6 (line 182); measure 720px; problems: -
+    this branch navigation-font-blocked       r10 kept scrollY 18205 -> 18805 -> 18649; target -418.2 -> 269.9 (line 182); measure 564.48px; problems: -
+    this branch navigation-font-blocked       r11 kept scrollY 18205 -> 18805 -> 18609; target -418.2 -> -599.6 (line 182); measure 720px; problems: -
+    this branch navigation-font-blocked       r12 kept scrollY 18205 -> 18805 -> 18642; target -418.2 -> -632.6 (line 182); measure 720px; problems: -
+    this branch control-guards-neutralized    r1  lost scrollY 17990 -> 18590 -> 18522; target -418.3 -> 181.8 (line 182); measure 564.48px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away); the hold ended as deadline, not as reader input; the hold released 3216ms after the input, not with it
+    this branch control-guards-neutralized    r2  lost scrollY 17990 -> 18590 -> 17612; target -418.3 -> 182.3 (line 182); measure 720px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (600px away); the hold ended as deadline, not as reader input; the hold released 3046ms after the input, not with it
+    this branch control-guards-neutralized    r3  lost scrollY 17990 -> 18590 -> 18522; target -418.3 -> 181.8 (line 182); measure 564.48px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away); the hold ended as deadline, not as reader input; the hold released 3231ms after the input, not with it
+    this branch control-guards-neutralized    r4  lost scrollY 17990 -> 18590 -> 18522; target -418.3 -> 181.8 (line 182); measure 564.48px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away); the hold ended as deadline, not as reader input; the hold released 3235ms after the input, not with it
+    this branch control-guards-neutralized    r5  lost scrollY 17990 -> 18590 -> 17612; target -418.3 -> 182.3 (line 182); measure 720px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (600px away); the hold ended as deadline, not as reader input; the hold released 3043ms after the input, not with it
+    this branch control-guards-neutralized    r6  lost scrollY 17990 -> 18590 -> 17612; target -418.3 -> 182.3 (line 182); measure 720px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (600px away); the hold ended as deadline, not as reader input; the hold released 3079ms after the input, not with it
+    this branch control-guards-neutralized    r7  lost scrollY 17990 -> 18590 -> 17612; target -418.3 -> 182.3 (line 182); measure 720px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (600px away); the hold ended as deadline, not as reader input; the hold released 3047ms after the input, not with it
+    this branch control-guards-neutralized    r8  lost scrollY 17990 -> 18590 -> 17612; target -418.3 -> 182.3 (line 182); measure 720px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (600px away); the hold ended as deadline, not as reader input; the hold released 3066ms after the input, not with it
+    this branch control-guards-neutralized    r9  lost scrollY 17990 -> 18590 -> 18522; target -418.3 -> 181.8 (line 182); measure 564.48px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away); the hold ended as deadline, not as reader input; the hold released 3197ms after the input, not with it
+    this branch control-guards-neutralized    r10 lost scrollY 17990 -> 18590 -> 17612; target -418.3 -> 182.3 (line 182); measure 720px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (600px away); the hold ended as deadline, not as reader input; the hold released 3083ms after the input, not with it
+    this branch control-guards-neutralized    r11 lost scrollY 17990 -> 18590 -> 17612; target -418.3 -> 182.3 (line 182); measure 720px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (600px away); the hold ended as deadline, not as reader input; the hold released 3066ms after the input, not with it
+    this branch control-guards-neutralized    r12 lost scrollY 17990 -> 18590 -> 18522; target -418.3 -> 181.8 (line 182); measure 564.48px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away); the hold ended as deadline, not as reader input; the hold released 3258ms after the input, not with it
+    candidate  wheel-font-blocked            r1  kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    candidate  wheel-font-blocked            r2  kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    candidate  wheel-font-blocked            r3  kept scrollY 17990 -> 18590 -> 18394; target -418.3 -> -599.7 (line 182); measure 720px; problems: -
+    candidate  wheel-font-blocked            r4  kept scrollY 17990 -> 18590 -> 18394; target -418.3 -> -599.7 (line 182); measure 720px; problems: -
+    candidate  wheel-font-blocked            r5  kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    candidate  wheel-font-blocked            r6  kept scrollY 17990 -> 18590 -> 18394; target -418.3 -> -599.7 (line 182); measure 720px; problems: -
+    candidate  wheel-font-blocked            r7  kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    candidate  wheel-font-blocked            r8  kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    candidate  wheel-font-blocked            r9  kept scrollY 17990 -> 18590 -> 18394; target -418.3 -> -599.7 (line 182); measure 720px; problems: -
+    candidate  wheel-font-blocked            r10 kept scrollY 17990 -> 18590 -> 18394; target -418.3 -> -599.7 (line 182); measure 720px; problems: -
+    candidate  wheel-font-blocked            r11 kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    candidate  wheel-font-blocked            r12 kept scrollY 17990 -> 18590 -> 18433; target -418.3 -> 270.8 (line 182); measure 564.48px; problems: -
+    candidate  navigation-font-blocked       r1  kept scrollY 18205 -> 18805 -> 18649; target -418.2 -> 269.9 (line 182); measure 564.48px; problems: -
+    candidate  navigation-font-blocked       r2  kept scrollY 18205 -> 18805 -> 18649; target -418.2 -> 269.9 (line 182); measure 564.48px; problems: -
+    candidate  navigation-font-blocked       r3  kept scrollY 18205 -> 18805 -> 18609; target -418.2 -> -599.6 (line 182); measure 720px; problems: -
+    candidate  navigation-font-blocked       r4  kept scrollY 18205 -> 18805 -> 18609; target -418.2 -> -599.6 (line 182); measure 720px; problems: -
+    candidate  navigation-font-blocked       r5  kept scrollY 18205 -> 18805 -> 18649; target -418.2 -> 269.9 (line 182); measure 564.48px; problems: -
+    candidate  navigation-font-blocked       r6  kept scrollY 18205 -> 18805 -> 18615; target -418.2 -> -605.6 (line 182); measure 720px; problems: -
+    candidate  navigation-font-blocked       r7  kept scrollY 18205 -> 18805 -> 18609; target -418.2 -> -599.6 (line 182); measure 720px; problems: -
+    candidate  navigation-font-blocked       r8  kept scrollY 18205 -> 18805 -> 18609; target -418.2 -> -599.6 (line 182); measure 720px; problems: -
+    candidate  navigation-font-blocked       r9  kept scrollY 18205 -> 18805 -> 18609; target -418.2 -> -599.6 (line 182); measure 720px; problems: -
+    candidate  navigation-font-blocked       r10 kept scrollY 18205 -> 18805 -> 18609; target -418.2 -> -599.6 (line 182); measure 720px; problems: -
+    candidate  navigation-font-blocked       r11 kept scrollY 18205 -> 18805 -> 18609; target -418.2 -> -599.6 (line 182); measure 720px; problems: -
+    candidate  navigation-font-blocked       r12 kept scrollY 18205 -> 18805 -> 18609; target -418.2 -> -599.6 (line 182); measure 720px; problems: -
+    candidate  control-guards-neutralized    r1  lost scrollY 17990 -> 18590 -> 17612; target -418.3 -> 182.3 (line 182); measure 720px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (600px away); the hold released 3066ms after the input, not with it
+    candidate  control-guards-neutralized    r2  lost scrollY 17990 -> 18590 -> 18522; target -418.3 -> 181.8 (line 182); measure 564.48px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away); the hold released 3204ms after the input, not with it
+    candidate  control-guards-neutralized    r3  lost scrollY 17990 -> 18590 -> 17612; target -418.3 -> 182.3 (line 182); measure 720px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (600px away); the hold released 3179ms after the input, not with it
+    candidate  control-guards-neutralized    r4  lost scrollY 17990 -> 18590 -> 18522; target -418.3 -> 181.8 (line 182); measure 564.48px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away); the hold released 3255ms after the input, not with it
+    candidate  control-guards-neutralized    r5  lost scrollY 17990 -> 18590 -> 17612; target -418.3 -> 182.3 (line 182); measure 720px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (600px away); the hold released 3066ms after the input, not with it
+    candidate  control-guards-neutralized    r6  lost scrollY 17990 -> 18590 -> 18522; target -418.3 -> 181.8 (line 182); measure 564.48px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away); the hold released 3209ms after the input, not with it
+    candidate  control-guards-neutralized    r7  lost scrollY 17990 -> 18590 -> 18522; target -418.3 -> 181.8 (line 182); measure 564.48px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away); the hold released 3186ms after the input, not with it
+    candidate  control-guards-neutralized    r8  lost scrollY 17990 -> 18590 -> 18522; target -418.3 -> 181.8 (line 182); measure 564.48px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away); the hold released 3216ms after the input, not with it
+    candidate  control-guards-neutralized    r9  lost scrollY 17990 -> 18590 -> 18522; target -418.3 -> 181.8 (line 182); measure 564.48px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away); the hold released 3216ms after the input, not with it
+    candidate  control-guards-neutralized    r10 lost scrollY 17990 -> 18590 -> 18522; target -418.3 -> 181.8 (line 182); measure 564.48px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away); the hold released 3224ms after the input, not with it
+    candidate  control-guards-neutralized    r11 lost scrollY 17990 -> 18590 -> 17612; target -418.3 -> 182.3 (line 182); measure 720px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (182.3px) after the reader left it (600px away); the hold released 3063ms after the input, not with it
+    candidate  control-guards-neutralized    r12 lost scrollY 17990 -> 18590 -> 18522; target -418.3 -> 181.8 (line 182); measure 564.48px; problems: page script scrolled after the input: scrollIntoView(p#truman-article-camera-film); the page ended back on the fragment line of truman-article-camera-film (181.8px) after the reader left it (600px away); the hold released 3211ms after the input, not with it

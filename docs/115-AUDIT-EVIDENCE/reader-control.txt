@@ -48,6 +48,12 @@ guessed. "No landing has been held yet" is a third state and is never read as a 
 same-document navigation (`location.hash` — no in-page link is in view at the landing line), then the
 wheel, then the fonts. It is the scenario behind the HashLanding race hypothesis of section 6.
 
+The gate's own `before` and `afterInput` snapshots force a layout while the fonts are held, which is the
+condition under which the reading measure collapses (`reading-measure-collapse.txt`): 3 to 10 of 12
+rounds of each font-blocked case end with `.articleBody` at 564.48px instead of 720px. Every run
+therefore records `reading measure` next to the scroll positions, and the verdicts do not depend on it:
+36 of 36 as expected on both builds (`reader-control-fontblocked.txt`).
+
 ## 3. Results on this branch (`6a3437d`)
 
     case                          phase / input                         verdict  expected  rounds

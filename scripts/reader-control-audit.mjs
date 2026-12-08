@@ -171,8 +171,15 @@ const snapshot = (page, id = targetId, other = null) => page.evaluate(([primary,
   };
   const active = document.activeElement;
   const data = document.documentElement.dataset;
+  // The reading column is `max-width: 72ch`. When a probe forces a layout while it
+  // holds the web fonts, Chromium can leave that length at 72 x half the font
+  // size (564.48px at 1280) instead of 72 x Inter's zero (720px): the column
+  // narrows and the final scroll position moves with it, the landing does not.
+  // Recording it keeps a final scroll position readable.
+  const readingColumn = document.querySelector(".articleBody");
   return {
     y: Math.round(window.scrollY * 10) / 10,
+    readingMeasure: readingColumn ? getComputedStyle(readingColumn).maxWidth : null,
     ...measure(primary),
     other: secondary ? measure(secondary) : null,
     signal: {
@@ -318,7 +325,7 @@ async function runCase(browser, spec) {
       } else {
         notes.push("this build publishes no release reason: the deadline cannot be read from its signal");
       }
-      notes.push(`landing ${final.top}px vs ${final.expected}px, aims ${final.signal.aims}`);
+      notes.push(`landing ${final.top}px vs ${final.expected}px, aims ${final.signal.aims}; reading measure ${final.readingMeasure}`);
     } else {
       const moved = Math.abs(afterInput.y - before.y);
       if (moved < 50 && spec.input !== "tab") problems.push(`the input moved the document only ${Math.round(moved)}px: the measurement is invalid`);
@@ -355,7 +362,7 @@ async function runCase(browser, spec) {
         if (final.active !== afterInput.active) problems.push(`focus moved from ${afterInput.active} to ${final.active}`);
         else notes.push(`focus stayed on ${final.active} "${afterInput.activeText}"`);
       }
-      notes.push(`scrollY ${before.y} -> ${afterInput.y} -> ${final.y}; target ${afterInput.top}px -> ${final.top}px (line ${final.expected}px)`);
+      notes.push(`scrollY ${before.y} -> ${afterInput.y} -> ${final.y}; target ${afterInput.top}px -> ${final.top}px (line ${final.expected}px); reading measure ${final.readingMeasure}`);
       notes.push(`signal ${final.signal.state}/${final.signal.reason}${final.signal.input ? `/${final.signal.input}` : ""}, aims ${final.signal.aims}`);
       if (final.signal.vocabulary !== "dataset") notes.push(`${final.signal.vocabulary ?? "no"} vocabulary: root scroll-behavior is "${final.signal.behavior}" after the run`);
       if (spec.neutralize) notes.push(`guards dropped: ${final.dropped.join(", ") || "none"}`);
