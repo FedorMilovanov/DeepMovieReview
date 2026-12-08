@@ -11,6 +11,7 @@
 // These cases reproduce that shape against the real helper with no driver.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { waitForStableNativeTarget } from "../scripts/lib/native-safari.mjs";
 
 const TIMEOUT_SYMBOL = "The operation was aborted due to timeout";
@@ -78,4 +79,15 @@ test("a target that settles is still accepted, and readiness is not relaxed", as
     { timeout: 300, pause: () => new Promise((r) => setTimeout(r, 20)) }).then(() => null, (e) => e);
   assert.ok(error, "a target that never reports ready is still a failure");
   assert.ok(notReadyCalls > 1, "the loop really did retry");
+});
+
+test("the budget timer is ref'd, so a stalled read cannot let the process exit early", () => {
+  // Measured while fixing this: with `{ ref: false }` on the race timer, a
+  // process whose only pending work is the budget exited with "unsettled
+  // top-level await" (exit 13) and recorded no failure at all. The timer is the
+  // only thing bounding a read that never answers, so it must keep the process
+  // alive. Asserted on the source because the failure mode is process exit, not
+  // an exception any in-process assertion can observe.
+  const source = readFileSync(new URL("../scripts/lib/native-safari.mjs", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /ref:\s*false/, "the settle budget timer must not be unref'd");
 });

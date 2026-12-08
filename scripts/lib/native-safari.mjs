@@ -45,7 +45,11 @@ export async function waitForStableNativeTarget(read, { timeout = 45000, now = D
       // The race loser may settle later; never let that become an unhandled
       // rejection (the aborting fetch rejects after this loop has moved on).
       readPromise.catch(() => {});
-      const outcome = await Promise.race([readPromise, delay(Math.max(0, deadline - readStarted), EXPIRED, { ref: false })]);
+      // The timer must be ref'd: it is the only thing bounding a read that never
+      // answers, so an unref'd timer lets a process whose sole pending work is
+      // this budget exit before the budget can expire (measured: exit 13,
+      // "unsettled top-level await", with no failure recorded at all).
+      const outcome = await Promise.race([readPromise, delay(Math.max(0, deadline - readStarted), EXPIRED)]);
       if (outcome === EXPIRED) {
         expiredReads++;
         recent.push({ ready: false, stableMatches: 0, expired: true,
