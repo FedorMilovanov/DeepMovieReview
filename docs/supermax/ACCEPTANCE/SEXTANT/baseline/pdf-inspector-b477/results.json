@@ -1,0 +1,1400 @@
+{
+  "pymupdf": "PyMuPDF 1.26.7: Python bindings for the MuPDF 1.26.12 library (rebased implementation).\nPython 3.11 running on linux (64-bit).\n",
+  "scripts": {
+    "exact": "9ad131ec05643db5ed118b0f67987bc946fd58b5e9f32164234912135ced98cc",
+    "prototype": "64bbc7402b6e8ba4689918d63f8c62b528dca8d0ca10d6bd06ddf56538fd518c"
+  },
+  "results": [
+    {
+      "case": "positive",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "positive",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "duplicate-none-missing-full-nojs",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "inventory"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "duplicate-none-missing-full-nojs",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "inventory"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 104, in main\n    raise RuntimeError(f\"Duplicate PDF filenames in the manifest: {duplicates}\")\nRuntimeError: Duplicate PDF filenames in the manifest: ['level-none-js.pdf']\n"
+    },
+    {
+      "case": "duplicate-minor-js-missing-nojs",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "inventory"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "duplicate-minor-js-missing-nojs",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "inventory"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 104, in main\n    raise RuntimeError(f\"Duplicate PDF filenames in the manifest: {duplicates}\")\nRuntimeError: Duplicate PDF filenames in the manifest: ['level-minor-js.pdf']\n"
+    },
+    {
+      "case": "all-nine-declared-none-js-and-none-pdfs",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "FULL-marker:level-full-nojs.pdf",
+        "level-witness:level-ending-js.pdf",
+        "level-witness:level-ending-nojs.pdf",
+        "level-witness:level-full-nojs.pdf",
+        "level-witness:level-major-js.pdf",
+        "level-witness:level-major-nojs.pdf",
+        "level-witness:level-minor-js.pdf",
+        "level-witness:level-minor-nojs.pdf",
+        "metadata:level-ending-js.pdf",
+        "metadata:level-ending-nojs.pdf",
+        "metadata:level-full-nojs.pdf",
+        "metadata:level-major-js.pdf",
+        "metadata:level-major-nojs.pdf",
+        "metadata:level-minor-js.pdf",
+        "metadata:level-minor-nojs.pdf",
+        "metadata:level-none-nojs.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "all-nine-declared-none-js-and-none-pdfs",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "FULL-marker:level-full-nojs.pdf",
+        "level-witness:level-ending-js.pdf",
+        "level-witness:level-ending-nojs.pdf",
+        "level-witness:level-full-nojs.pdf",
+        "level-witness:level-major-js.pdf",
+        "level-witness:level-major-nojs.pdf",
+        "level-witness:level-minor-js.pdf",
+        "level-witness:level-minor-nojs.pdf",
+        "metadata:level-ending-js.pdf",
+        "metadata:level-ending-nojs.pdf",
+        "metadata:level-full-nojs.pdf",
+        "metadata:level-major-js.pdf",
+        "metadata:level-major-nojs.pdf",
+        "metadata:level-minor-js.pdf",
+        "metadata:level-minor-nojs.pdf",
+        "metadata:level-none-nojs.pdf"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 119, in main\n    raise RuntimeError(f\"{file}: filename says javascript={want_javascript}, manifest records {javascript}\")\nRuntimeError: level-none-nojs.pdf: filename says javascript=False, manifest records True\n"
+    },
+    {
+      "case": "full-nojs-declared-none-and-none-pdf",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "FULL-marker:level-full-nojs.pdf",
+        "level-witness:level-full-nojs.pdf",
+        "metadata:level-full-nojs.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "full-nojs-declared-none-and-none-pdf",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "FULL-marker:level-full-nojs.pdf",
+        "level-witness:level-full-nojs.pdf",
+        "metadata:level-full-nojs.pdf"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 117, in main\n    raise RuntimeError(f\"{file}: filename says level {want_level}, manifest records {level}\")\nRuntimeError: level-full-nojs.pdf: filename says level FULL, manifest records NONE\n"
+    },
+    {
+      "case": "full-nojs-declared-none-full-pdf",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "metadata:level-full-nojs.pdf"
+      ],
+      "reportErrors": [
+        {
+          "file": "level-full-nojs.pdf",
+          "error": "level-full-nojs.pdf: filtered section leaked: full-only"
+        }
+      ],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": "FAIL level-full-nojs.pdf: level-full-nojs.pdf: filtered section leaked: full-only\n[\n  {\n    \"file\": \"level-full-nojs.pdf\",\n    \"error\": \"level-full-nojs.pdf: filtered section leaked: full-only\"\n  }\n]\n"
+    },
+    {
+      "case": "full-nojs-declared-none-full-pdf",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "metadata:level-full-nojs.pdf"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 117, in main\n    raise RuntimeError(f\"{file}: filename says level {want_level}, manifest records {level}\")\nRuntimeError: level-full-nojs.pdf: filename says level FULL, manifest records NONE\n"
+    },
+    {
+      "case": "swap-full-nojs-none-js-records-and-pdfs",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "FULL-marker:level-full-nojs.pdf",
+        "FULL-marker:level-none-js.pdf",
+        "level-witness:level-full-nojs.pdf",
+        "level-witness:level-none-js.pdf",
+        "metadata:level-full-nojs.pdf",
+        "metadata:level-none-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "swap-full-nojs-none-js-records-and-pdfs",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "FULL-marker:level-full-nojs.pdf",
+        "FULL-marker:level-none-js.pdf",
+        "level-witness:level-full-nojs.pdf",
+        "level-witness:level-none-js.pdf",
+        "metadata:level-full-nojs.pdf",
+        "metadata:level-none-js.pdf"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 117, in main\n    raise RuntimeError(f\"{file}: filename says level {want_level}, manifest records {level}\")\nRuntimeError: level-none-js.pdf: filename says level NONE, manifest records FULL\n"
+    },
+    {
+      "case": "swap-js-nojs-metadata",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf",
+        "metadata:level-minor-nojs.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "swap-js-nojs-metadata",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf",
+        "metadata:level-minor-nojs.pdf"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 119, in main\n    raise RuntimeError(f\"{file}: filename says javascript={want_javascript}, manifest records {javascript}\")\nRuntimeError: level-minor-js.pdf: filename says javascript=True, manifest records False\n"
+    },
+    {
+      "case": "matrix-full-declared-none",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "FULL-marker:light-backgrounds-open.pdf",
+        "level-witness:light-backgrounds-open.pdf",
+        "matrix-text",
+        "metadata:light-backgrounds-open.pdf"
+      ],
+      "reportErrors": [
+        {
+          "file": "matrix",
+          "error": "Open/closed and theme/background PDFs differ in normalized text"
+        }
+      ],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": "[\n  {\n    \"file\": \"matrix\",\n    \"error\": \"Open/closed and theme/background PDFs differ in normalized text\"\n  }\n]\n"
+    },
+    {
+      "case": "matrix-full-declared-none",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "FULL-marker:light-backgrounds-open.pdf",
+        "level-witness:light-backgrounds-open.pdf",
+        "matrix-text",
+        "metadata:light-backgrounds-open.pdf"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 132, in main\n    raise RuntimeError(f\"{file}: the 8-variant matrix is FULL with JavaScript, manifest records {level}/{javascript}\")\nRuntimeError: light-backgrounds-open.pdf: the 8-variant matrix is FULL with JavaScript, manifest records NONE/True\n"
+    },
+    {
+      "case": "js-integer-not-boolean",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "js-integer-not-boolean",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "level-wrong-theme",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "level-wrong-theme",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "level-wrong-background",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "level-wrong-background",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "level-wrong-opened",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "level-wrong-opened",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "matrix-wrong-theme",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:light-backgrounds-open.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "matrix-wrong-theme",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "metadata:light-backgrounds-open.pdf"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 126, in main\n    raise RuntimeError(f\"{file}: filename says theme {theme}, manifest records {entry.get('theme')!r}\")\nRuntimeError: light-backgrounds-open.pdf: filename says theme light, manifest records 'dark'\n"
+    },
+    {
+      "case": "matrix-wrong-background",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:light-backgrounds-open.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "matrix-wrong-background",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "metadata:light-backgrounds-open.pdf"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 128, in main\n    raise RuntimeError(f\"{file}: filename says background={want_background}, manifest records {entry.get('background')!r}\")\nRuntimeError: light-backgrounds-open.pdf: filename says background=True, manifest records False\n"
+    },
+    {
+      "case": "matrix-wrong-opened",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:light-backgrounds-open.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "matrix-wrong-opened",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "metadata:light-backgrounds-open.pdf"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 130, in main\n    raise RuntimeError(f\"{file}: filename says opened={want_opened}, manifest records {entry.get('opened')!r}\")\nRuntimeError: light-backgrounds-open.pdf: filename says opened=True, manifest records False\n"
+    },
+    {
+      "case": "unknown-name-instead-of-full-nojs",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "inventory"
+      ],
+      "reportErrors": [
+        {
+          "file": "matrix",
+          "error": "Open/closed and theme/background PDFs differ in normalized text"
+        }
+      ],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "unknown.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": "[\n  {\n    \"file\": \"matrix\",\n    \"error\": \"Open/closed and theme/background PDFs differ in normalized text\"\n  }\n]\n"
+    },
+    {
+      "case": "unknown-name-instead-of-full-nojs",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "inventory"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 108, in main\n    raise RuntimeError(f\"The manifest is not the exact 17-name matrix: missing={missing} unexpected={unexpected}\")\nRuntimeError: The manifest is not the exact 17-name matrix: missing=['level-full-nojs.pdf'] unexpected=['unknown.pdf']\n"
+    },
+    {
+      "case": "missing-file-entry",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "inventory"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-original.py\", line 186, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-original.py\", line 88, in main\n    raise RuntimeError(\"Expected the completed Chromium 8-variant matrix plus 9 spoiler/no-JS PDFs\")\nRuntimeError: Expected the completed Chromium 8-variant matrix plus 9 spoiler/no-JS PDFs\n"
+    },
+    {
+      "case": "missing-file-entry",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "inventory"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": null,
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 88, in main\n    raise RuntimeError(\"Expected the completed Chromium 8-variant matrix plus 9 spoiler/no-JS PDFs\")\nRuntimeError: Expected the completed Chromium 8-variant matrix plus 9 spoiler/no-JS PDFs\n"
+    },
+    {
+      "case": "full-pdf-replaced-with-none-only",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "FULL-marker:level-full-nojs.pdf",
+        "level-witness:level-full-nojs.pdf"
+      ],
+      "reportErrors": [
+        {
+          "file": "level-full-nojs.pdf",
+          "error": "level-full-nojs.pdf: missing section heading full-only"
+        }
+      ],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": "FAIL level-full-nojs.pdf: level-full-nojs.pdf: missing section heading full-only\n[\n  {\n    \"file\": \"level-full-nojs.pdf\",\n    \"error\": \"level-full-nojs.pdf: missing section heading full-only\"\n  }\n]\n"
+    },
+    {
+      "case": "full-pdf-replaced-with-none-only",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "FULL-marker:level-full-nojs.pdf",
+        "level-witness:level-full-nojs.pdf"
+      ],
+      "reportErrors": [
+        {
+          "file": "level-full-nojs.pdf",
+          "error": "level-full-nojs.pdf: missing section heading full-only"
+        }
+      ],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": "FAIL level-full-nojs.pdf: level-full-nojs.pdf: missing section heading full-only\n[\n  {\n    \"file\": \"level-full-nojs.pdf\",\n    \"error\": \"level-full-nojs.pdf: missing section heading full-only\"\n  }\n]\n"
+    },
+    {
+      "case": "none-pdf-replaced-with-full-only",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "FULL-marker:level-none-js.pdf",
+        "level-witness:level-none-js.pdf"
+      ],
+      "reportErrors": [
+        {
+          "file": "level-none-js.pdf",
+          "error": "level-none-js.pdf: filtered section leaked: full-only"
+        }
+      ],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": "FAIL level-none-js.pdf: level-none-js.pdf: filtered section leaked: full-only\n[\n  {\n    \"file\": \"level-none-js.pdf\",\n    \"error\": \"level-none-js.pdf: filtered section leaked: full-only\"\n  }\n]\n"
+    },
+    {
+      "case": "none-pdf-replaced-with-full-only",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "FULL-marker:level-none-js.pdf",
+        "level-witness:level-none-js.pdf"
+      ],
+      "reportErrors": [
+        {
+          "file": "level-none-js.pdf",
+          "error": "level-none-js.pdf: filtered section leaked: full-only"
+        }
+      ],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": "FAIL level-none-js.pdf: level-none-js.pdf: filtered section leaked: full-only\n[\n  {\n    \"file\": \"level-none-js.pdf\",\n    \"error\": \"level-none-js.pdf: filtered section leaked: full-only\"\n  }\n]\n"
+    },
+    {
+      "case": "one-matrix-text-differs",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "matrix-text"
+      ],
+      "reportErrors": [
+        {
+          "file": "matrix",
+          "error": "Open/closed and theme/background PDFs differ in normalized text"
+        }
+      ],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "d0894914ef0544066bcd759196c2508ba5f45fd89960681380df8d86f64da2e1"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": "[\n  {\n    \"file\": \"matrix\",\n    \"error\": \"Open/closed and theme/background PDFs differ in normalized text\"\n  }\n]\n"
+    },
+    {
+      "case": "one-matrix-text-differs",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 1,
+      "oracleProblems": [
+        "matrix-text"
+      ],
+      "reportErrors": [
+        {
+          "file": "matrix",
+          "error": "Open/closed and theme/background PDFs differ in normalized text"
+        }
+      ],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "d0894914ef0544066bcd759196c2508ba5f45fd89960681380df8d86f64da2e1"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": "[\n  {\n    \"file\": \"matrix\",\n    \"error\": \"Open/closed and theme/background PDFs differ in normalized text\"\n  }\n]\n"
+    },
+    {
+      "case": "none-minor-pdfs-swapped-only",
+      "inspector": "exact",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "level-witness:level-minor-js.pdf",
+        "level-witness:level-none-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "none-minor-pdfs-swapped-only",
+      "inspector": "prototype",
+      "prune": false,
+      "exit": 0,
+      "oracleProblems": [
+        "level-witness:level-minor-js.pdf",
+        "level-witness:level-none-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": null,
+      "stderrTail": ""
+    },
+    {
+      "case": "positive",
+      "inspector": "exact",
+      "prune": true,
+      "exit": 0,
+      "oracleProblems": [],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": [
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": ""
+    },
+    {
+      "case": "positive",
+      "inspector": "prototype",
+      "prune": true,
+      "exit": 0,
+      "oracleProblems": [],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": [
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": ""
+    },
+    {
+      "case": "all-nine-declared-none-js-and-none-pdfs",
+      "inspector": "exact",
+      "prune": true,
+      "exit": 0,
+      "oracleProblems": [
+        "FULL-marker:level-full-nojs.pdf",
+        "level-witness:level-ending-js.pdf",
+        "level-witness:level-ending-nojs.pdf",
+        "level-witness:level-full-nojs.pdf",
+        "level-witness:level-major-js.pdf",
+        "level-witness:level-major-nojs.pdf",
+        "level-witness:level-minor-js.pdf",
+        "level-witness:level-minor-nojs.pdf",
+        "metadata:level-ending-js.pdf",
+        "metadata:level-ending-nojs.pdf",
+        "metadata:level-full-nojs.pdf",
+        "metadata:level-major-js.pdf",
+        "metadata:level-major-nojs.pdf",
+        "metadata:level-minor-js.pdf",
+        "metadata:level-minor-nojs.pdf",
+        "metadata:level-none-nojs.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": [
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": ""
+    },
+    {
+      "case": "all-nine-declared-none-js-and-none-pdfs",
+      "inspector": "prototype",
+      "prune": true,
+      "exit": 1,
+      "oracleProblems": [
+        "FULL-marker:level-full-nojs.pdf",
+        "level-witness:level-ending-js.pdf",
+        "level-witness:level-ending-nojs.pdf",
+        "level-witness:level-full-nojs.pdf",
+        "level-witness:level-major-js.pdf",
+        "level-witness:level-major-nojs.pdf",
+        "level-witness:level-minor-js.pdf",
+        "level-witness:level-minor-nojs.pdf",
+        "metadata:level-ending-js.pdf",
+        "metadata:level-ending-nojs.pdf",
+        "metadata:level-full-nojs.pdf",
+        "metadata:level-major-js.pdf",
+        "metadata:level-major-nojs.pdf",
+        "metadata:level-minor-js.pdf",
+        "metadata:level-minor-nojs.pdf",
+        "metadata:level-none-nojs.pdf"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": [
+        "dark-backgrounds-closed.pdf",
+        "dark-backgrounds-open.pdf",
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf",
+        "level-ending-js.pdf",
+        "level-ending-nojs.pdf",
+        "level-full-nojs.pdf",
+        "level-major-js.pdf",
+        "level-major-nojs.pdf",
+        "level-minor-js.pdf",
+        "level-minor-nojs.pdf",
+        "level-none-js.pdf",
+        "level-none-nojs.pdf",
+        "light-backgrounds-closed.pdf",
+        "light-backgrounds-open.pdf",
+        "light-no-backgrounds-closed.pdf",
+        "light-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 119, in main\n    raise RuntimeError(f\"{file}: filename says javascript={want_javascript}, manifest records {javascript}\")\nRuntimeError: level-none-nojs.pdf: filename says javascript=False, manifest records True\n"
+    },
+    {
+      "case": "full-nojs-declared-none-and-none-pdf",
+      "inspector": "exact",
+      "prune": true,
+      "exit": 0,
+      "oracleProblems": [
+        "FULL-marker:level-full-nojs.pdf",
+        "level-witness:level-full-nojs.pdf",
+        "metadata:level-full-nojs.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": [
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": ""
+    },
+    {
+      "case": "full-nojs-declared-none-and-none-pdf",
+      "inspector": "prototype",
+      "prune": true,
+      "exit": 1,
+      "oracleProblems": [
+        "FULL-marker:level-full-nojs.pdf",
+        "level-witness:level-full-nojs.pdf",
+        "metadata:level-full-nojs.pdf"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": [
+        "dark-backgrounds-closed.pdf",
+        "dark-backgrounds-open.pdf",
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf",
+        "level-ending-js.pdf",
+        "level-ending-nojs.pdf",
+        "level-full-nojs.pdf",
+        "level-major-js.pdf",
+        "level-major-nojs.pdf",
+        "level-minor-js.pdf",
+        "level-minor-nojs.pdf",
+        "level-none-js.pdf",
+        "level-none-nojs.pdf",
+        "light-backgrounds-closed.pdf",
+        "light-backgrounds-open.pdf",
+        "light-no-backgrounds-closed.pdf",
+        "light-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 117, in main\n    raise RuntimeError(f\"{file}: filename says level {want_level}, manifest records {level}\")\nRuntimeError: level-full-nojs.pdf: filename says level FULL, manifest records NONE\n"
+    },
+    {
+      "case": "swap-js-nojs-metadata",
+      "inspector": "exact",
+      "prune": true,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf",
+        "metadata:level-minor-nojs.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": [
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": ""
+    },
+    {
+      "case": "swap-js-nojs-metadata",
+      "inspector": "prototype",
+      "prune": true,
+      "exit": 1,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf",
+        "metadata:level-minor-nojs.pdf"
+      ],
+      "reportErrors": null,
+      "matrixTextHashes": null,
+      "pdfsRemaining": [
+        "dark-backgrounds-closed.pdf",
+        "dark-backgrounds-open.pdf",
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf",
+        "level-ending-js.pdf",
+        "level-ending-nojs.pdf",
+        "level-full-nojs.pdf",
+        "level-major-js.pdf",
+        "level-major-nojs.pdf",
+        "level-minor-js.pdf",
+        "level-minor-nojs.pdf",
+        "level-none-js.pdf",
+        "level-none-nojs.pdf",
+        "light-backgrounds-closed.pdf",
+        "light-backgrounds-open.pdf",
+        "light-no-backgrounds-closed.pdf",
+        "light-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": "Traceback (most recent call last):\n  File \"/tmp/sextant87/pdf-owner.py\", line 230, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/sextant87/pdf-owner.py\", line 119, in main\n    raise RuntimeError(f\"{file}: filename says javascript={want_javascript}, manifest records {javascript}\")\nRuntimeError: level-minor-js.pdf: filename says javascript=True, manifest records False\n"
+    },
+    {
+      "case": "js-integer-not-boolean",
+      "inspector": "exact",
+      "prune": true,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": [
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": ""
+    },
+    {
+      "case": "js-integer-not-boolean",
+      "inspector": "prototype",
+      "prune": true,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": [
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": ""
+    },
+    {
+      "case": "level-wrong-theme",
+      "inspector": "exact",
+      "prune": true,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": [
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": ""
+    },
+    {
+      "case": "level-wrong-theme",
+      "inspector": "prototype",
+      "prune": true,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": [
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": ""
+    },
+    {
+      "case": "level-wrong-background",
+      "inspector": "exact",
+      "prune": true,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": [
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": ""
+    },
+    {
+      "case": "level-wrong-background",
+      "inspector": "prototype",
+      "prune": true,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": [
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": ""
+    },
+    {
+      "case": "level-wrong-opened",
+      "inspector": "exact",
+      "prune": true,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": [
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": ""
+    },
+    {
+      "case": "level-wrong-opened",
+      "inspector": "prototype",
+      "prune": true,
+      "exit": 0,
+      "oracleProblems": [
+        "metadata:level-minor-js.pdf"
+      ],
+      "reportErrors": [],
+      "matrixTextHashes": {
+        "dark-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "dark-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-no-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-closed.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb",
+        "light-backgrounds-open.pdf": "12b945790b3f32fbfac6c094ca76d8b8bd4b847cff3a9ced31806d1b011241bb"
+      },
+      "pdfsRemaining": [
+        "dark-no-backgrounds-closed.pdf",
+        "dark-no-backgrounds-open.pdf"
+      ],
+      "stderrTail": ""
+    }
+  ]
+}
