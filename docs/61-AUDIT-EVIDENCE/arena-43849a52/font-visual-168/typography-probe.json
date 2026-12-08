@@ -1,0 +1,252 @@
+{
+  "base": {
+    "home": {
+      "mobile": {
+        "bodyFontFamily": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1FontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontsStatus": "loaded",
+        "fontFaces": 18,
+        "loadedFaces": [
+          "Inter Variable/100 900",
+          "Inter Variable/100 900",
+          "Oswald Variable/200 700",
+          "Oswald Variable/200 700",
+          "JetBrains Mono Variable/100 800",
+          "JetBrains Mono Variable/100 800"
+        ],
+        "preloadFontLinks": []
+      },
+      "desktop": {
+        "bodyFontFamily": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1FontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontsStatus": "loaded",
+        "fontFaces": 18,
+        "loadedFaces": [
+          "Inter Variable/100 900",
+          "Inter Variable/100 900",
+          "Oswald Variable/200 700",
+          "Oswald Variable/200 700",
+          "JetBrains Mono Variable/100 800",
+          "JetBrains Mono Variable/100 800"
+        ],
+        "preloadFontLinks": []
+      }
+    },
+    "truman": {
+      "mobile": {
+        "bodyFontFamily": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1FontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontsStatus": "loaded",
+        "fontFaces": 18,
+        "loadedFaces": [
+          "Inter Variable/100 900",
+          "Inter Variable/100 900",
+          "Oswald Variable/200 700",
+          "Oswald Variable/200 700",
+          "JetBrains Mono Variable/100 800",
+          "JetBrains Mono Variable/100 800"
+        ],
+        "preloadFontLinks": []
+      },
+      "desktop": {
+        "bodyFontFamily": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1FontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontsStatus": "loaded",
+        "fontFaces": 18,
+        "loadedFaces": [
+          "Inter Variable/100 900",
+          "Inter Variable/100 900",
+          "Oswald Variable/200 700",
+          "Oswald Variable/200 700",
+          "JetBrains Mono Variable/100 800",
+          "JetBrains Mono Variable/100 800"
+        ],
+        "preloadFontLinks": []
+      }
+    },
+    "article": {
+      "mobile": {
+        "bodyFontFamily": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1FontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontsStatus": "loaded",
+        "fontFaces": 18,
+        "loadedFaces": [
+          "Inter Variable/100 900",
+          "Inter Variable/100 900",
+          "Oswald Variable/200 700",
+          "Oswald Variable/200 700",
+          "JetBrains Mono Variable/100 800",
+          "JetBrains Mono Variable/100 800"
+        ],
+        "preloadFontLinks": []
+      },
+      "desktop": {
+        "bodyFontFamily": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1FontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontsStatus": "loaded",
+        "fontFaces": 18,
+        "loadedFaces": [
+          "Inter Variable/100 900",
+          "Inter Variable/100 900",
+          "Oswald Variable/200 700",
+          "Oswald Variable/200 700",
+          "JetBrains Mono Variable/100 800",
+          "JetBrains Mono Variable/100 800"
+        ],
+        "preloadFontLinks": []
+      }
+    }
+  },
+  "cand": {
+    "home": {
+      "mobile": {
+        "bodyFontFamily": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1FontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontsStatus": "loaded",
+        "fontFaces": 12,
+        "loadedFaces": [
+          "Inter Variable/100 900",
+          "Inter Variable/100 900",
+          "Oswald Variable/200 700",
+          "Oswald Variable/200 700",
+          "JetBrains Mono Variable/100 800",
+          "JetBrains Mono Variable/100 800"
+        ],
+        "preloadFontLinks": [
+          "/fonts/inter-latin.woff2",
+          "/fonts/inter-cyrillic.woff2",
+          "/fonts/oswald-latin.woff2",
+          "/fonts/oswald-cyrillic.woff2",
+          "/fonts/jetbrains-mono-latin.woff2",
+          "/fonts/jetbrains-mono-cyrillic.woff2",
+          "/fonts/inter-latin.woff2",
+          "/fonts/inter-cyrillic.woff2",
+          "/fonts/oswald-latin.woff2",
+          "/fonts/oswald-cyrillic.woff2",
+          "/fonts/jetbrains-mono-latin.woff2",
+          "/fonts/jetbrains-mono-cyrillic.woff2"
+        ]
+      },
+      "desktop": {
+        "bodyFontFamily": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1FontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontsStatus": "loaded",
+        "fontFaces": 12,
+        "loadedFaces": [
+          "Inter Variable/100 900",
+          "Inter Variable/100 900",
+          "Oswald Variable/200 700",
+          "Oswald Variable/200 700",
+          "JetBrains Mono Variable/100 800",
+          "JetBrains Mono Variable/100 800"
+        ],
+        "preloadFontLinks": [
+          "/fonts/inter-latin.woff2",
+          "/fonts/inter-cyrillic.woff2",
+          "/fonts/oswald-latin.woff2",
+          "/fonts/oswald-cyrillic.woff2",
+          "/fonts/jetbrains-mono-latin.woff2",
+          "/fonts/jetbrains-mono-cyrillic.woff2",
+          "/fonts/inter-latin.woff2",
+          "/fonts/inter-cyrillic.woff2",
+          "/fonts/oswald-latin.woff2",
+          "/fonts/oswald-cyrillic.woff2",
+          "/fonts/jetbrains-mono-latin.woff2",
+          "/fonts/jetbrains-mono-cyrillic.woff2"
+        ]
+      }
+    },
+    "truman": {
+      "mobile": {
+        "bodyFontFamily": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1FontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontsStatus": "loaded",
+        "fontFaces": 12,
+        "loadedFaces": [
+          "Inter Variable/100 900",
+          "Inter Variable/100 900",
+          "Oswald Variable/200 700",
+          "Oswald Variable/200 700",
+          "JetBrains Mono Variable/100 800",
+          "JetBrains Mono Variable/100 800"
+        ],
+        "preloadFontLinks": [
+          "/fonts/inter-latin.woff2",
+          "/fonts/inter-cyrillic.woff2",
+          "/fonts/oswald-latin.woff2",
+          "/fonts/oswald-cyrillic.woff2",
+          "/fonts/jetbrains-mono-latin.woff2",
+          "/fonts/jetbrains-mono-cyrillic.woff2"
+        ]
+      },
+      "desktop": {
+        "bodyFontFamily": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1FontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontsStatus": "loaded",
+        "fontFaces": 12,
+        "loadedFaces": [
+          "Inter Variable/100 900",
+          "Inter Variable/100 900",
+          "Oswald Variable/200 700",
+          "Oswald Variable/200 700",
+          "JetBrains Mono Variable/100 800",
+          "JetBrains Mono Variable/100 800"
+        ],
+        "preloadFontLinks": [
+          "/fonts/inter-latin.woff2",
+          "/fonts/inter-cyrillic.woff2",
+          "/fonts/oswald-latin.woff2",
+          "/fonts/oswald-cyrillic.woff2",
+          "/fonts/jetbrains-mono-latin.woff2",
+          "/fonts/jetbrains-mono-cyrillic.woff2"
+        ]
+      }
+    },
+    "article": {
+      "mobile": {
+        "bodyFontFamily": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1FontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontsStatus": "loaded",
+        "fontFaces": 12,
+        "loadedFaces": [
+          "Inter Variable/100 900",
+          "Inter Variable/100 900",
+          "Oswald Variable/200 700",
+          "Oswald Variable/200 700",
+          "JetBrains Mono Variable/100 800",
+          "JetBrains Mono Variable/100 800"
+        ],
+        "preloadFontLinks": [
+          "/fonts/inter-latin.woff2",
+          "/fonts/inter-cyrillic.woff2",
+          "/fonts/oswald-latin.woff2",
+          "/fonts/oswald-cyrillic.woff2",
+          "/fonts/jetbrains-mono-latin.woff2",
+          "/fonts/jetbrains-mono-cyrillic.woff2"
+        ]
+      },
+      "desktop": {
+        "bodyFontFamily": "\"Inter Variable\", Inter, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1FontFamily": "Georgia, \"Times New Roman\", serif",
+        "fontsStatus": "loaded",
+        "fontFaces": 12,
+        "loadedFaces": [
+          "Inter Variable/100 900",
+          "Inter Variable/100 900",
+          "Oswald Variable/200 700",
+          "Oswald Variable/200 700",
+          "JetBrains Mono Variable/100 800",
+          "JetBrains Mono Variable/100 800"
+        ],
+        "preloadFontLinks": [
+          "/fonts/inter-latin.woff2",
+          "/fonts/inter-cyrillic.woff2",
+          "/fonts/oswald-latin.woff2",
+          "/fonts/oswald-cyrillic.woff2",
+          "/fonts/jetbrains-mono-latin.woff2",
+          "/fonts/jetbrains-mono-cyrillic.woff2"
+        ]
+      }
+    }
+  }
+}
