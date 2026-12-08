@@ -1,0 +1,35 @@
+{
+  "node": "v24.23.0",
+  "source": "synthetic valid checkpoint JSON",
+  "hostedDeliveryMeasured": false,
+  "result": [
+    {
+      "name": "ascii",
+      "characters": 3473,
+      "utf8Bytes": 3477,
+      "startsAsAnnotation": true,
+      "hasHeadAndTail": true
+    },
+    {
+      "name": "percent",
+      "characters": 9943,
+      "utf8Bytes": 9947,
+      "startsAsAnnotation": true,
+      "hasHeadAndTail": true
+    },
+    {
+      "name": "cyrillic",
+      "characters": 3473,
+      "utf8Bytes": 6712,
+      "startsAsAnnotation": true,
+      "hasHeadAndTail": true
+    },
+    {
+      "name": "escaped-newlines",
+      "characters": 3473,
+      "utf8Bytes": 3477,
+      "startsAsAnnotation": true,
+      "hasHeadAndTail": true
+    }
+  ]
+}
