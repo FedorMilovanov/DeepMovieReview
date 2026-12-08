@@ -350,3 +350,14 @@ with test registration + negative control confirmed. Battery on `45284b9` in
 flight (8 pass / 10 pending / 2 expected-red at the snapshot). Wave-5b PR
 comment: `7526637699`. Open words unchanged: owner fix-shape row, AEGIS
 (mismatch form + Gitleaks historical disposition), LOGOS caption scope.
+
+## 11. Wave 5c — composed-tree `45284b9` local verification completed
+
+lint (eslint+oxlint 0/0, 274 files), public build (exit 0; `/` is ○ Static and
+`/films*` ƒ Dynamic in the route table — the class trap named), preview build
+(exit 0), and a witness smoke on the preview artifact: runtime-off FAIL 2
+findings naming `/` (the held leak, red-leg intact as designed) and runtime-on
+PASS 9 routes (5 gate-evidence, 4 content-assertion-only — the admissibility
+classification live). Together with npm test 195/195 + 274/274 and tsc 0 this
+closes the local gate battery for the composed tree; a11y/AT/native/browser
+remain hosted-only. Wave-5c PR comment `7526888369`.
