@@ -664,6 +664,31 @@ test("rendered contrast requires opaque captures unless the non-opaque diagnosti
   assert.ok(diagnostic.worstBackground.substrate.every(value => value >= -1e-9 && value <= 255 + 1e-9));
 });
 
+test("non-opaque diagnostic aggregates a mixed rectangle pixel by pixel", async () => {
+  const { rectangleContrast, contrast, nonOpaqueContrastInfimum } = await import("../scripts/lib/contrast-pixels.mjs");
+  const foreground = [245, 245, 245, 1];
+  const rect = { x: 0, y: 0, width: 2, height: 1 };
+  const mixed = { width: 2, height: 1, data: Buffer.from([12, 12, 12, 255, 228, 27, 215, 254]) };
+  // One non-opaque pixel anywhere in the sampled rectangle still fails production.
+  assert.throws(() => rectangleContrast(mixed, rect, foreground), /254 !== 255/);
+  const opaqueRatio = contrast(foreground, [12, 12, 12]);
+  const translucent = nonOpaqueContrastInfimum(foreground, [228, 27, 215], 254);
+  const result = rectangleContrast(mixed, rect, foreground, { allowNonOpaque: true });
+  assert.equal(result.pixels, 2);
+  assert.equal(result.nonOpaquePixels, 1);
+  assert.equal(result.exact, translucent.exact);
+  // Pixels are independent, so the rectangle infimum is the minimum of the
+  // per-pixel infima and the worst pixel keeps its own attainable witness.
+  assert.ok(translucent.bound < opaqueRatio);
+  assert.ok(Math.abs(result.minimum - translucent.bound) < 1e-12);
+  assert.equal(result.worstBackground.x, 1);
+  assert.ok(Math.abs(result.worstBackground.ratio - translucent.ratio) < 1e-12);
+  assert.deepEqual(result.worstBackground.substrate, translucent.substrate);
+  // A fully transparent pixel stays rejected even in the diagnostic.
+  const withTransparent = { width: 3, height: 1, data: Buffer.from([12, 12, 12, 255, 228, 27, 215, 254, 0, 0, 0, 0]) };
+  assert.throws(() => rectangleContrast(withTransparent, { ...rect, width: 3 }, foreground, { allowNonOpaque: true }), /transparent/);
+});
+
 test("non-opaque contrast infimum is exact for interior substrates and general foreground alpha", async () => {
   const { nonOpaqueContrastInfimum, contrast } = await import("../scripts/lib/contrast-pixels.mjs");
   const within = (value, lo, hi) => value >= lo - 1e-9 && value <= hi + 1e-9;
