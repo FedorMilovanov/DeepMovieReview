@@ -12,7 +12,7 @@
 //   - opaque-leak-recovered: identical expectations (shared semantics).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -182,5 +182,55 @@ test("merged candidate: a defective verification capture fails closed with a sid
     assert.equal(manifest.status, "background-validation-error");
     assert.equal(manifest.phase, "verification-0");
     assert.match(manifest.error.message, /alpha=254/);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("bundled inspector rejects tampered attempt leak-lists (SPECTRUM finding 7507104368)", async () => {
+  const { PNG } = await import("pngjs");
+  const lib = await import("./rendered-contrast.merged-candidate.mjs");
+  const { inspectContrastCapture } = await import("./contrast-capture-inspection.mjs");
+  const root = mkdtempSync(join(tmpdir(), "dmr-reconciliation-tamper-"));
+  const makeSnapshot = count => ({
+    scroll: 0, width: 100, height: 50, end: true,
+    boxes: Array.from({ length: count }, (_, id) => {
+      const x = id ? 30 : 10;
+      return { id, version: 0, line: 0,
+        rect: { x, y: 10, width: 10, height: 10, right: x + 10, bottom: 20 },
+        rowOrigin: 10, occluded: Array(10).fill(false), foreground: [255, 255, 255, 1],
+        color: "rgb(255, 255, 255)", threshold: 4.5, settling: false, backgroundExplainable: false };
+    }),
+  });
+  const frame = (alphaDefect = false, opaqueLeak = false) => {
+    const image = new PNG({ width: 100, height: 50 });
+    for (let offset = 0; offset < image.data.length; offset += 4) image.data.set([0, 0, 0, 255], offset);
+    if (alphaDefect) image.data[(11 * image.width + 11) * 4 + 3] = 254;
+    if (opaqueLeak) for (let y = 10; y < 20; y++) for (let x = 30; x < 40; x++) {
+      image.data.set([255, 255, 255, 255], (y * image.width + x) * 4);
+    }
+    return PNG.sync.write(image);
+  };
+  const directory = join(root, "tamper");
+  try {
+    // Produce a legitimate mixed run: attempt-0 leaks box 1 (white sample).
+    const fixture = createRenderedContrastPageFixture(lib, makeSnapshot(2), [frame(), frame(true, true), frame()]);
+    await lib.renderedContrast(fixture.page, [{ target: ["p"] }], directory, "tamper");
+    const manifestPath = join(directory, "tamper-0-capture.json");
+    const pristine = inspectContrastCapture(manifestPath);
+    assert.equal(pristine.captureIntegrityPassed, true, "the untampered manifest passes");
+    assert.equal(pristine.captureAttempts[0].supersededJustified, true);
+    assert.deepEqual(pristine.captureAttempts[0].leakedBoxIds, [1]);
+    // SPECTRUM's three demonstrated mutations, each must now fail integrity.
+    for (const [label, list, expectation] of [
+      ["empty justification", [], "supersededJustified"],
+      ["unknown id", [999], "unknownLeakedBoxIds"],
+      ["unsupported attribution", [0], "unsupportedLeakedBoxIds"],
+    ]) {
+      const tampered = JSON.parse(readFileSync(manifestPath, "utf8"));
+      tampered.captureAttempts[0].leakedBoxIds = list;
+      writeFileSync(manifestPath, JSON.stringify(tampered));
+      const inspected = inspectContrastCapture(manifestPath);
+      assert.equal(inspected.captureIntegrityPassed, false, `${label} must fail capture integrity`);
+      assert.equal(inspected.captureAttempts[0].supersededJustified, false, `${label}: ${expectation}`);
+    }
   } finally { rmSync(root, { recursive: true, force: true }); }
 });

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { lstatSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { PNG } from "pngjs";
+import { rectangleContrast } from "./contrast-pixels.mjs";
 
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 
@@ -96,6 +97,22 @@ function inspectCaptureAttempt(directory, attempt, index, viewport, boxes) {
   const sampling = summarizeSampling(sampledRanges);
   const leakedBoxIds = Array.isArray(attempt.leakedBoxIds) ? attempt.leakedBoxIds : null;
   const captureError = attempt.error ?? null;
+  // Reconciliation delta (SPECTRUM review finding 7507104368): validate the
+  // retry justification/attribution of a superseded attempt, not just the
+  // presence of a list. Three tampering controls: the list must be non-empty
+  // (every captureAttempts entry was replaced BECAUSE it leaked), every id
+  // must be a known box, and every listed box must show leak-level evidence
+  // (sample ratio < 1.05) in THIS attempt's own frame. Without these, a
+  // tampered manifest ([] / [0] / [999]) passed inspection.
+  const knownBoxIds = new Set(boxes.map(box => box.id));
+  const unknownLeakedBoxIds = leakedBoxIds === null ? [] : leakedBoxIds.filter(idValue => !knownBoxIds.has(idValue));
+  const unsupportedLeakedBoxIds = leakedBoxIds === null ? [] : leakedBoxIds.filter(idValue => {
+    const box = boxes.find(candidate => candidate.id === idValue);
+    if (!box || box.issue || box.backgroundExplainable) return true;
+    return rectangleContrast(frame.image, box.sample, box.foreground).minimum >= 1.05;
+  });
+  const supersededJustified = leakedBoxIds !== null && leakedBoxIds.length > 0 &&
+    unknownLeakedBoxIds.length === 0 && unsupportedLeakedBoxIds.length === 0;
   // Reconciliation delta (PRISM policy branch): a superseded attempt frame is
   // EVIDENCE - its non-opaque pixels stay fully reported (sampledNonOpaquePixels,
   // anomalousRanges, the aggregate attemptSampledNonOpaquePixels) but do not
@@ -103,7 +120,7 @@ function inspectCaptureAttempt(directory, attempt, index, viewport, boxes) {
   // Under SPECTRUM's fail-closed-immediate policy no defective attempt frame
   // can exist, so the strict clause is unreachable there; restoring it is part
   // of the named POLICY SWITCH.
-  const integrityValidated = attempt.status === "foreground-leak-check-complete" && leakedBoxIds !== null && captureError === null;
+  const integrityValidated = attempt.status === "foreground-leak-check-complete" && leakedBoxIds !== null && captureError === null && supersededJustified;
   return {
     file: frame.file,
     sha256: frame.sha256,
@@ -119,6 +136,9 @@ function inspectCaptureAttempt(directory, attempt, index, viewport, boxes) {
     samplingStatus: sampling.samplingStatus,
     samplingIssues: sampling.samplingIssues,
     anomalousRanges: sampledRanges.filter(range => range.samplingIssue || range.nonOpaquePixels > 0),
+    unknownLeakedBoxIds,
+    unsupportedLeakedBoxIds,
+    supersededJustified,
     integrityValidated,
   };
 }
