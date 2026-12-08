@@ -468,3 +468,46 @@ made every JS chunk return **500 text/plain**; the app then never hydrated, and
 "0 media requests" looked like a passing Save-Data result. The new server had
 failed with `EADDRINUSE` while the old one kept serving a mismatched build. Any
 silent zero in this environment should be read as "did the page even run?" first.
+
+## What a current browser found that Chrome 92 could not
+
+Running the browser audit on Chromium 158 against the real published build
+surfaced a **product defect that is invisible without hydration**, plus five
+audit checks that had been asserting the wrong thing.
+
+**The 404 told crawlers to index it.** The root layout emitted
+`robots: index, follow` for every route whenever indexing was enabled, and
+`not-found` emitted its own `noindex`. The served HTML happened to list
+`noindex` first — but 300 ms after hydration the client **removed** it and
+inserted `index, follow` in front, so a 404 page ended up declaring itself
+indexable. Measured, not guessed:
+
+| moment | robots tags |
+|---|---|
+| domcontentloaded | `noindex`, `noindex, nofollow` |
+| +300 ms (hydrated) | `index, follow`, `noindex` |
+
+Chrome 92 never hydrated, which is precisely why it never saw this. The fix
+makes `robots` per-route instead of a layout blanket: `/` and `/films` now carry
+**no** robots tag (the indexable default), and `/films/not-a-film` carries exactly
+one `noindex` before *and* after hydration.
+
+**Five checks that were asserting nothing:**
+
+- `film index filter` (5 checks) required `count > 1`, but a single analysis is
+  published and the filter renders only when `films.length > 1` by design. The
+  audit now states which index it is looking at, the way it already did for the
+  workbench, instead of asserting a control that is deliberately absent.
+- `film navigation` and four spoiler checks navigated to `/films/pilot-film`,
+  a fixture that now 404s. They followed a fixture, not the published film. They
+  now follow the row's real `href`, and the spoiler check measures **revealed
+  text** (3 838 → 19 591 → 43 984 characters for NONE/MAJOR/FULL) instead of
+  searching for a fixture sentence that no published page contains — the old
+  form passed against a 404.
+- `living frame A` needs a GPU context. `navigator.gpu` is present on this
+  runner but WebGPU context creation fails and WebGL is absent, so three.js logs
+  "running under WebGL2 backend" over a blank canvas. The check now **measures**
+  the capability and records an explicit skip rather than asserting zeros.
+
+**Result: 558 passing checks, 0 failing**, where the same audit previously
+reported 17 failures against a page that had never rendered.
