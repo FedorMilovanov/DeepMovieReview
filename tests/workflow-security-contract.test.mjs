@@ -6,6 +6,7 @@ import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const workflow = readFileSync(resolve(root, ".github/workflows/secret-scan.yml"), "utf8");
+const gitleaksConfig = readFileSync(resolve(root, ".gitleaks.toml"), "utf8");
 
 test("secret scanning is explicitly read-only", () => {
   const match = workflow.match(/^permissions:\n((?:  [^\n]*\n)+)/m);
@@ -33,16 +34,19 @@ test("full-history scan runs on main PRs, pushes, schedule and manual dispatch",
   assert.match(workflow, /^  workflow_dispatch:/m);
   assert.match(workflow, /fetch-depth: 0/);
   assert.match(workflow, /--all --full-history --sparse/);
+  assert.match(workflow, /--config=\/repo\/\.gitleaks\.toml/);
   assert.match(workflow, /--redact/);
   assert.match(workflow, /--network none/);
 });
 
 test("a red scan names its findings instead of dying silently", () => {
   // 662d287..f75b2f7: five consecutive runs failed with exit code 2 and no
-  // finding was visible, because the SARIF went to the container's own /tmp.
+  // finding was visible, because the report went to the container's own /tmp.
+  // The report must be host-mounted and a failing scan must publish named
+  // findings through a diagnostics step that still runs after the red step.
   assert.match(workflow, /id: gitleaks/);
   assert.match(workflow, /-v "\$\{RUNNER_TEMP\}\/gitleaks:\/out"/);
-  assert.match(workflow, /--report-path=\/out\/gitleaks-full-history\.sarif/);
+  assert.match(workflow, /--report-path=\/out\/gitleaks-full-history\.json/);
   assert.doesNotMatch(workflow, /--report-path=\/tmp\//);
   assert.match(workflow, /if: always\(\) && steps\.gitleaks\.outcome == 'failure'/);
   assert.match(workflow, /::error title=Gitleaks/);
@@ -50,13 +54,28 @@ test("a red scan names its findings instead of dying silently", () => {
 });
 
 test("the scan reads a config that extends, never replaces, the default rules", () => {
+  assert.match(workflow, /--config=\/repo\/\.gitleaks\.toml/);
+  assert.match(gitleaksConfig, /\[extend\]\s*\n\s*useDefault = true/);
+  assert.equal((gitleaksConfig.match(/\[\[allowlists\]\]/g) ?? []).length, 1);
+});
+
+test("Gitleaks extends default rules and scopes its false-positive suppression narrowly", () => {
   // One measured false positive is documented instead of the ruleset being
   // weakened: .capture/gm-02 provenance digests are SHA-256 hashes of the film
   // assets, stored under a field literally named "token" (commit 6b48fea).
-  assert.match(workflow, /--config=\/repo\/\.gitleaks\.toml/);
-  const config = readFileSync(resolve(root, ".gitleaks.toml"), "utf8");
-  assert.match(config, /\[extend\]\s*\n\s*useDefault = true/);
-  assert.match(config, /targetRules = \["generic-api-key"\]/);
-  assert.match(config, /occurrence-audit\\.json\$/);
-  assert.equal((config.match(/\[\[allowlists\]\]/g) ?? []).length, 1);
+  // Suppression is pinned to that single commit and exact path: every other
+  // commit, path and rule stays under the full-history scan.
+  assert.match(gitleaksConfig, /^\[extend\]\nuseDefault = true$/m);
+  assert.equal((gitleaksConfig.match(/^\[\[allowlists\]\]$/gm) ?? []).length, 1);
+  assert.match(gitleaksConfig, /^condition = "AND"$/m);
+  assert.ok(gitleaksConfig.includes('commits = ["6b48feafe45628957424826bc30892f76b3abfb3"]'));
+  assert.ok(gitleaksConfig.includes("paths = ['''^\\.capture/gm-02/canonical-finding/provenance-checksum/occurrence-audit\\.json$''']"));
+  assert.ok(gitleaksConfig.includes('targetRules = ["generic-api-key"]'));
+  assert.doesNotMatch(gitleaksConfig, /^\s*(?:regexes|stopwords)\s*=/m);
+});
+
+test("failed scans publish only bounded, sanitized diagnostic metadata", () => {
+  assert.match(workflow, /--report-format=json/);
+  assert.match(workflow, /node scripts\/summarize-gitleaks-report\.mjs "\$report"/);
+  assert.doesNotMatch(workflow, /upload-artifact/);
 });

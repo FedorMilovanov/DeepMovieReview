@@ -3,17 +3,26 @@
 # The default rule set stays fully in force (`useDefault = true`): this file
 # does not weaken the scan, it records one measured false positive and the
 # evidence for calling it that.
+#
+# The archived capture at commit 6b48fea (lines 8 / 25 / 122 / 139) stores
+# SHA-256 provenance digests of the film assets under a field literally named
+# "token", so the generic-api-key rule fires on a 64-character hex checksum,
+# e.g. "E8543F612DA5…B3B575;" whose sibling "anchor" field publishes exactly
+# what was hashed ("ip.mkv;Matroska;13,099,008,485bytes;SHA-256"). A digest of
+# published bytes is not a credential.
+#
+# Scope suppression to only that historical file, commit, and detector rule;
+# all other commits, paths, and rules remain subject to the full-history scan.
+# (Measured inventory 2026-12-08: across every remote ref the path
+# .capture/gm-02/canonical-finding/provenance-checksum/occurrence-audit.json
+# is introduced by exactly one commit, 6b48feaf, so the commit-pinned entry
+# covers the whole measured false-positive surface and nothing more.)
 [extend]
 useDefault = true
 
-# `.capture/gm-02/canonical-finding/provenance-checksum/occurrence-audit.json`
-# (commit 6b48fea, lines 8 / 25 / 122 / 139) stores SHA-256 provenance digests
-# of the film assets. The digest field is literally named "token", so the
-# generic-api-key rule fires on a 64-character hex checksum, e.g.
-# "E8543F612DA5…B3B575;" whose sibling "anchor" field publishes exactly what
-# was hashed ("ip.mkv;Matroska;13,099,008,485bytes;SHA-256"). A digest of
-# published bytes is not a credential.
 [[allowlists]]
 description = "SHA-256 provenance digest stored under a field named token, not a credential"
+condition = "AND"
+commits = ["6b48feafe45628957424826bc30892f76b3abfb3"]
+paths = ['''^\.capture/gm-02/canonical-finding/provenance-checksum/occurrence-audit\.json$''']
 targetRules = ["generic-api-key"]
-paths = ['''\.capture/gm-02/.*/occurrence-audit\.json$''']
