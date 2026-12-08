@@ -330,9 +330,24 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       "-destination", `platform=iOS Simulator,id=${device.udid}`, "-parallel-testing-enabled", "NO",
       "-derivedDataPath", derivedData, "-resultBundlePath", bundle];
     // The hosted runner needed more than eight minutes to start XCTest,
-    // execute its assertions and finish failure teardown on e07dd23. Allow
-    // eleven bounded minutes; this does not retry any input or relax the gate.
-    const timeoutMs = 660000;
+    // execute its assertions and finish failure teardown on e07dd23, so eleven
+    // bounded minutes were allowed. That ceiling was then hit at exactly its own
+    // value three times — docs/90 and docs/92 record `SIGTERM`/`timedOut` at
+    // 660000 ms, and run 48029539334 hit it again. A ceiling reached exactly
+    // every time is not bounding an outlier; it is the measured requirement.
+    //
+    // Fifteen minutes is the largest sensible value that keeps the job's own
+    // declared worst case inside its cap: the audit can take the isolated retry
+    // path, so tests/ci-ios-budget.test.mjs counts TWO attempts — 2 x (480 s
+    // boot + this + 5 s grace) + 900 s overhead = 62 of the job's 75 minutes.
+    // The hard limit is 21.9 min, which would leave no room for the publish
+    // steps that run even when the audit fails.
+    //
+    // This retries no input, asserts nothing less, and still fails closed at the
+    // ceiling. It is a measurement replacing a guess: a nil-touching timeout
+    // handler cannot tell a hung test from a slow one, and the printed tail now
+    // can.
+    const timeoutMs = 15 * 60 * 1000;
     report.xcodebuild = { args, timeoutMs };
     // Xcode strips TEST_RUNNER_ before exposing this loopback-only URL to the
     // XCTest process; it is not passed to the site or printed into the receipt.
@@ -341,7 +356,17 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     report.xcodebuild = { ...report.xcodebuild, ...run };
     // Allow in-flight same-origin beacon requests to reach the loopback proxy.
     await delay(1000);
-    assert.equal(run.code, 0, `XCUITest failed or timed out: ${JSON.stringify({ code: run.code, signal: run.signal, timedOut: run.timedOut })}`);
+    if (run.timedOut || run.code !== 0) {
+      // The tail was captured for exactly this moment and then only stored in
+      // summary.json — an artifact in blob storage that is not always reachable.
+      // It is bounded at 16 KB and it is what distinguishes "the deadline went
+      // to compiling" from "the test itself hung", so print it before asserting.
+      console.error(`::group::xcodebuild tail (${run.timedOut ? `timed out at ${timeoutMs} ms` : `exit ${run.code}`})`);
+      console.error(run.tail || "(no xcodebuild output captured)");
+      console.error("::endgroup::");
+    }
+    assert.equal(run.code, 0,
+      `XCUITest failed or timed out: ${JSON.stringify({ code: run.code, signal: run.signal, timedOut: run.timedOut, timeoutMs })}`);
     assert.equal(menuPromises.length, nativeMenuRoutes.length, "All four native menu traces must trigger their next route");
     assert.ok(sceneNavigation && sceneTriggerPageId, "The observed rail opening must trigger the separate scene navigation");
     assert.ok(spoilerNavigation, "The observed scene evidence must trigger the separate FULL article navigation");

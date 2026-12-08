@@ -26,7 +26,12 @@ function worstCaseSeconds() {
   assert.equal(primaryBoot, retryBoot, "both cold boots use one declared bound; update this test with them");
 
   // The XCUITest deadline plus the SIGKILL grace the runner grants it.
-  const xcodebuild = msToSeconds(/const timeoutMs = (\d+);/.exec(xctest)[1]);
+  // Declared in whole minutes now, so the bound reads as a duration instead of a
+  // number you have to divide in your head — and so it cannot silently fail to
+  // parse when the form changes.
+  const minutes = /const timeoutMs = (\d+) \* 60 \* 1000;/.exec(xctest);
+  assert.ok(minutes, "the XCUITest ceiling must be declared in whole minutes");
+  const xcodebuild = Number(minutes[1]) * 60;
   const killGrace = msToSeconds(/deadlineMs \+ (\d+)/.exec(xctest)[1]);
 
   // Everything else the script bounds: driver startup, four native routes,
