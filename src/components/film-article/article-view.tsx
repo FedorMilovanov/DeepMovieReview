@@ -428,19 +428,24 @@ function readingBlocks(section: ArticleSection): ArticleBlock[] {
   });
 }
 
-function ArticleReadingBlock(props: Parameters<typeof ArticleBlockView>[0]) {
+// Block ids are local to one film package: "truman-article-method-3" names a
+// paragraph inside The Truman Show's article, not a global slot. Decorating on
+// the id alone meant any other package that reused the name would inherit
+// Truman's authored diagram, dive entry and session invitations. The slug is
+// part of the identity, so it is checked with the id, not elsewhere.
+function TrumanArticleBlock(props: Parameters<typeof ArticleBlockView>[0]) {
   return (
     <>
       <ArticleBlockView {...props} />
-      {props.block.id === "truman-article-method-3" ? <OpeningKnowledgeDiagram /> : null}
-      {props.block.id === "truman-article-method-4" && props.evidenceById?.has("truman-ev-light") && props.evidenceById.has("truman-ev-light-explanation") ? (
+      {props.block.id === "truman-article-method-3" && props.filmSlug === "the-truman-show" ? <OpeningKnowledgeDiagram /> : null}
+      {props.block.id === "truman-article-method-4" && props.filmSlug === "the-truman-show" && props.evidenceById?.has("truman-ev-light") && props.evidenceById.has("truman-ev-light-explanation") ? (
         <DiveEntry observation={props.evidenceById.get("truman-ev-light")!.observation}
           report={props.evidenceById.get("truman-ev-light-explanation")!.observation} />
       ) : null}
-      {props.block.id === "truman-article-bonds-anchors" && props.bondsInvite ? (
+      {props.block.id === "truman-article-bonds-anchors" && props.filmSlug === "the-truman-show" && props.bondsInvite ? (
         <SessionInvitation invite={props.bondsInvite} />
       ) : null}
-      {props.block.id === "truman-article-machine-5" && props.sessionInvite ? (
+      {props.block.id === "truman-article-machine-5" && props.filmSlug === "the-truman-show" && props.sessionInvite ? (
         <SessionInvitation invite={props.sessionInvite} />
       ) : null}
     </>
@@ -530,7 +535,7 @@ export function ArticleView({
                 compact position key avoids serializing long editorial IDs twice. */}
             {readingBlocks(section).map((block) => (
               <Fragment key={block.id}>
-                <ArticleReadingBlock block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel}
+                <TrumanArticleBlock block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel}
                   sessionInvite={sessionInvite} bondsInvite={bondsInvite}
                   describeMeasurement={describeMeasurement} evidenceById={evidenceById}
                   contextSourcesById={contextSourcesById} formatTimecode={formatTimecode} />
