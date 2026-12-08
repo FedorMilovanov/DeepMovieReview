@@ -199,7 +199,16 @@ Red, bounded per lane:
    `tests/workflow-security-contract.test.mjs` and is not weakened here; the
    candidate's own 356-commit history introduces no findings (the only other
    measured FP, `occurrence-audit.json` @ `6b48feaf`, is suppressed by the
-   pinned allowlist exactly as designed). The red is therefore cross-branch
+   pinned allowlist exactly as designed — measured twice in the live pipeline:
+   run `48014034807` at 07:49Z and a `workflow_dispatch` control run
+   `48096590780` at 15:35Z, both surface-wide (`--all`), with `6b48feaf`
+   demonstrably reachable from the live ref `arena/dcd061ab` and not flagged
+   while the REVIEW.md finding was named both times). Note the `\\.` byte
+   convention in `paths` is load-bearing as decoded by the gitleaks v8.30.1
+   config chain (a plain-RE2 reading of the raw file bytes does not match the
+   path; the decoded pattern does) — any new allowlist entry must mirror the
+   proven bytes exactly and be re-measured the same way, not "cleaned up".
+   The red is therefore cross-branch
    coupling to a foreign live branch, not a property of `6526f11d`. Remedies
    without weakening, either suffices:
    - **PROVENANCE** (owner of the doc and the branch): shorten the SHA citation
