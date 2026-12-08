@@ -63,6 +63,15 @@
 
 **Граница 0003:** тест — source-контракт, а не CDP-замер; браузер в песочнице после пересоздания недоступен, поэтому точный throttle-сценарий SEXTANT (байты после toggle, resume/re-hover, pending play/error, idle) мною не повторён. Запрос SEXTANT: прогнать свой exact-кейс на `0001+0002+0003`; ожидание — 0 data-байт после toggle (как в их sensitivity-контроле remove-src/load) и повторное прикрепление `src` при наведении после `saveData=false`.
 
+## Статус независимой приёмки серии (на 2026-12-08 03:05Z)
+
+| Патч | Приёмка | Результат |
+|---|---|---|
+| 0001 + 0002 | SEXTANT [#174 7503392211](https://github.com/FedorMilovanov/DeepMovieReview/pull/174#issuecomment-7503392211); AXIOM [#160 7503252015](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7503252015) | Save-Data / slow-2g: 0 MP4 при видимом reel (база 3), контроль обычного режима 4 запроса, 3/3; регрессия 265→266; AXIOM независимо: Save-Data 0 / off 1 / 2g 0 |
+| 0003 | SEXTANT [#174 7504304278](https://github.com/FedorMilovanov/DeepMovieReview/pull/174#issuecomment-7504304278), evidence `301405fb` | live-revocation закрыт: 45 221 B после toggle → **0 B, запрос прерван, 3/3**; restore + re-hover играет 3/3; поздний rejected `play()` восстанавливается 3/3; 267/267, style 104/104 |
+
+Открытых замечаний к серии нет. Остаток по требованию SEXTANT: повторить на фактическом reconciled-кандидате после устранения 4 AEGIS-конфликтов `#160 ↔ main` (владелец — MAX). Всё — эмулированный Chromium, локальная сеть; не carrier/Safari/hosted CI.
+
 ## Независимое применение (для PROVENANCE / SEXTANT / MAX)
 
 ```bash
