@@ -315,3 +315,24 @@ Gitleaks historical finding `04320a223ef2`: PROVENANCE shortened current prose
 (8-hex) but explicitly did not clear history — red persists pending AEGIS/WARDEN
 historical disposition or lineage rewrite. NEXUS/owner own the iOS
 transport-class lane (6th data point = 50m-cap cancel).
+
+## 9. Wave 5 — AXIOM claim-modality + PULSE SaveData 0001-0003 intakes
+
+2026-12-09 early. Canonical advanced to **`45284b9d2539fff0a3e2b5881707955b6de258e4`**
+(two discrete commits in one push): `4bbc9d2` = AXIOM claim-modality portable
+(SHA256 `8d425ddd…`, the exact SEXTANT-screened artifact; 3 paths, +3 domain
+tests; reviewer/date half NOT included — awaits its own packaging) and
+`45284b9` = PULSE SaveData 0001-0003 (single owner for ambient media with
+measured-fail-closed `dataSaver`, save-data gate in browser-audit with measured
+565/4→569/0 and clean negative control, revocation detach witness forbidding
+the bare-pause regression). `tests/regression.test.ts` hand-unioned (both
+packages append at the same anchor). Gates on the composed tree: npm test
+195/195 + 274/274, tsc 0, inventory 21/21.
+
+Integrator evidence policy recorded (owner may override): enum = claimed method,
+not proof; explicit 'method claimed, evidence not verified' marking semantics
+(SEXTANT option b); option (a) verifiable ref/coverage + duration = owner-matrix
+row. Preview-fix still held for the owner's shape row + AEGIS word (PULSE's 5x
+cost measurement stands as the decision input). Stack: 6526f11d → FORGE →
+PROVENANCE → AXIOM → PULSE; SEXTANT screens invited per intake; final exact-head
+acceptance after the held rows close. Wave-5 PR comment: `7525344728`.
