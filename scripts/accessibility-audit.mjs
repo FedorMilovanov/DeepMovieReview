@@ -49,14 +49,16 @@ const CONTEXT_BUDGET_MS = 150000;
 // FINISHES with evidence: it writes whatever it has, names the route it was on,
 // and exits non-zero. Exiting is not passing — the job stays red — but the next
 // run will say which engine, width and route was in flight.
-const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? 45 * 60 * 1000);
-// A route may not exceed this. Calibrated on hosted measurements after the
-// first bounded runs (48164999538): the heavy projections (/films/the-truman-show
-// ?spoilers=full, .../making) take 21-30 s per scan there, so 20 s redlined
-// healthy routes. 60 s keeps ~2x headroom over the measured heavy case; a hang
-// is still named as a failure on its route within a minute instead of ending
-// the audit. 30 routes x 60 s stays under the audit budget.
-const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? 60000);
+const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? 120 * 60 * 1000);
+// A route may not exceed this. Recalibrated twice against hosted reality
+// (48164999538 redlined at 20 s; 48175895286 still redlined the two heavy
+// projections at 60 s in rendered-contrast mode, where scans screenshot and
+// measure pixels on top of the axe pass): healthy heavy scans average up to
+// ~80 s per scan in this repo's own history (16-min sweeps / ~12 scans), so a
+// hang detector must sit above the healthy tail. 180 s names a genuine hang
+// within three minutes instead of ending the audit. 30 routes x 180 s stays
+// under the audit budget (the axe-audit-budget test pins that arithmetic).
+const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? 180000);
 
 /** Reject if `work` outlives its budget. The work keeps running and is abandoned. */
 function withRouteBudget(label, work, budgetMs) {
