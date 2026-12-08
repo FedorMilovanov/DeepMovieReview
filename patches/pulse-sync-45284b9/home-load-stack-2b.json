@@ -1,0 +1,1 @@
+{"label":"stack-2b","cold_ms":66.9,"status":200,"bytes":41016,"cache":"private, no-cache, no-store, max-age=0, must-revalidate","warm_seq_median_ms":7.94,"warm_seq_p95_ms":18.36,"load":{"conc":20,"seconds":10,"requests":1692,"rps":169.2,"errors":0,"p50_ms":114.6,"p95_ms":160.9,"p99_ms":185.3}}
