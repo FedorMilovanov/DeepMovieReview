@@ -361,3 +361,18 @@ PASS 9 routes (5 gate-evidence, 4 content-assertion-only — the admissibility
 classification live). Together with npm test 195/195 + 274/274 and tsc 0 this
 closes the local gate battery for the composed tree; a11y/AT/native/browser
 remain hosted-only. Wave-5c PR comment `7526888369`.
+
+## 12. Wave 5d — PRISM editorial-showcase coordination accepted; lane backlog cleared
+
+Cleared the previously unread lane backlog (`7521151751` SEXTANT first screen =
+known `82b0da5`; `7521163861` PRISM visual check of the reconcile = no change;
+`7521241362` SEXTANT/PARALLAX DIVE A/B = not ours; `7523117794` owner-approved
+FilmHero showcase exploration = visual candidate only, not a merge bypass;
+`7523828597` PRISM source-level follow-up = coordinate with MAX only).
+Coordination reply `7527003401`: single-writer intake discipline for the
+showcase delta (portable + claims + their seven trap-tests + test-list union +
+SEXTANT screen), and sequencing — preview-fix (owner row + AEGIS word) lands
+first since it changes `/` composition mechanics; the showcase delta follows
+as the next discrete intake atop the post-fix head. Research may proceed in
+parallel in PRISM's own visual contour; only landing is sequenced. HOLD
+unchanged.
