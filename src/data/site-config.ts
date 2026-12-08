@@ -11,13 +11,15 @@ export const homepageFeaturedFilmSlug = "the-truman-show";
  * viewing master was later independently SHA-256 checked and selected frames
  * visually compared, but this does not confer reproduction permissions.
  * The global off switch wins over preview content:
- * set DMR_FILM_STILLS_ENABLED=false for both the build and its running server.
+ * set DMR_FILM_STILLS_ENABLED=false (case-insensitive; surrounding whitespace is ignored)
+ * for both the build and its running server.
  * This does not make historical files in the public Git repository private.
  */
 export const publishedFilmStillsEnabled = true;
 
 export function filmStillsServable(): boolean {
-  return publishedFilmStillsEnabled && process.env.DMR_FILM_STILLS_ENABLED !== "false";
+  const override = process.env.DMR_FILM_STILLS_ENABLED?.trim().toLowerCase();
+  return publishedFilmStillsEnabled && override !== "false";
 }
 
 /**

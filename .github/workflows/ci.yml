@@ -328,6 +328,46 @@ jobs:
             exit 1
           fi
 
+      - name: Preview-built film index honors runtime opt-out
+        env:
+          # The job built with preview enabled above; serving with it disabled
+          # proves that /films does not freeze draft rows into static HTML/RSC.
+          DMR_PREVIEW_CONTENT_ENABLED: "false"
+        shell: bash
+        run: |
+          set -euo pipefail
+          server_log="/tmp/deep-movie-review-runtime-preview-next.log"
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3213 > "$server_log" 2>&1 &
+          server_pid=$!
+          cleanup() {
+            kill "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          ready=false
+          for _ in $(seq 1 30); do
+            if curl --fail --silent --show-error http://127.0.0.1:3213/films > /tmp/runtime-public-films.html; then
+              ready=true
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [[ "$ready" != "true" ]]; then
+            echo "Preview-built app did not start with runtime preview access disabled."
+            cat "$server_log"
+            exit 1
+          fi
+
+          grep -Fq 'Шоу Трумана' /tmp/runtime-public-films.html
+          for preview_marker in 'Форсаж' 'The Fast and the Furious' 'the-fast-and-the-furious' 'Доминик Торетто'; do
+            if grep -Fq "$preview_marker" /tmp/runtime-public-films.html; then
+              echo "Runtime preview opt-out leaked draft marker from HTML/RSC: $preview_marker"
+              exit 1
+            fi
+          done
+
       - name: Install portable accessibility browsers
         run: npx playwright-core install --with-deps chromium firefox webkit
 

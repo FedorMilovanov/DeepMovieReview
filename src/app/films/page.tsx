@@ -4,6 +4,11 @@ import { FilmIndexFilter } from "@/components/film-index-filter";
 import { filmPackages } from "@/data/film-registry";
 import { isPreviewContentEnabled } from "@/data/site-config";
 
+// The preview gate may differ between build and runtime environments. Do not
+// prerender this index: a preview build could otherwise freeze draft rows into
+// both the visible HTML and the serialized Next.js payload served publicly.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Фильмы",
   // The catalogue is the only indexable way in, and its description used to be
