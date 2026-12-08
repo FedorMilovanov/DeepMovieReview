@@ -302,7 +302,7 @@ try {
       const conditions={documentComplete:document.readyState==='complete',fontsLoaded:document.fonts.status==='loaded',
         elementPresent:!!el,visibleRect:!!r&&r.width>0&&r.height>0&&r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,
         hitContained:!!hit&&!!el&&el.contains(hit)};
-      return {ready:Object.values(conditions).every(Boolean),conditions,
+      return {ready:Object.values(conditions).every(Boolean),state:document.readyState,conditions,
         width:innerWidth,height:innerHeight,scroll:document.documentElement.scrollWidth,lang:document.documentElement.lang,
         h1:document.querySelectorAll('main h1').length,expanded:el?.getAttribute('aria-expanded'),inert:nav?.inert,
         visible:nav?getComputedStyle(nav).display!=='none':null,
@@ -358,7 +358,7 @@ try {
     const conditions = { documentComplete: document.readyState === 'complete', fontsLoaded: document.fonts.status === 'loaded',
       elementPresent: !!el && !!wrap, visibleRect: !!r && r.top >= 60 && r.bottom <= innerHeight,
       hitContained: !!hit && !!el && el.contains(hit) };
-    return { ready: Object.values(conditions).every(Boolean), conditions,
+    return { ready: Object.values(conditions).every(Boolean), state: document.readyState, conditions,
       rect: r?.toJSON() ?? null, wrap: w?.toJSON() ?? null, scrollLeft: wrap?.scrollLeft ?? null, innerWidth, innerHeight,
       hitContained: conditions.hitContained };`));
   assert.ok(supportGeometry.rect.left >= supportGeometry.wrap.left && supportGeometry.rect.right <= supportGeometry.wrap.right + 1 &&

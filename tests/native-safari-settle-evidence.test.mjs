@@ -77,3 +77,38 @@ test("the audit prints the settle diagnostics it already collects", () => {
   assert.match(source, /workflowError\([^)]*failedNativeTargetReadiness|JSON\.stringify\([^)]*failedNativeTargetReadiness/,
     "the collected settle diagnostics must be printed, not only written to a file");
 });
+
+test("the blocked condition and its readyState survive an aborting read", async () => {
+  // Measured on CI 48011104224 (job 147289001351): five conditions true except
+  // documentComplete, twice, and then the third read aborted at its 60 s
+  // allowance. The two good samples were in the diagnostics, but nothing said
+  // WHICH readyState was blocking — "loading" and "interactive" mean different
+  // things and only one of them is a stalled subresource.
+  const aborting = (() => {
+    let calls = 0;
+    return () => {
+      calls++;
+      if (calls <= 2) return Promise.resolve({ ready: false, state: "interactive",
+        conditions: { documentComplete: false, fontsLoaded: true, elementPresent: true, visibleRect: true, hitContained: true } });
+      return Promise.reject(new Error("execute/sync aborted at its 60 s allowance"));
+    };
+  })();
+  const error = await waitForStableNativeTarget(aborting, { timeout: 5000 }).then(() => null, (e) => e);
+  assert.ok(error, "an aborting read still fails closed");
+  assert.match(error.message, /execute\/sync aborted/);
+  const samples = error.nativeTargetDiagnostics.recent;
+  assert.ok(samples.length >= 2, "the samples collected before the abort must survive it");
+  assert.equal(samples.at(-1).readinessState, "interactive");
+  assert.equal(error.nativeTargetDiagnostics.lastReadError, "execute/sync aborted at its 60 s allowance");
+});
+
+test("only the three standard readyState values can enter the receipt", async () => {
+  // The receipt is uploaded and published; it must stay bounded and must not
+  // become a channel for page-controlled text.
+  const error = await waitForStableNativeTarget(
+    () => Promise.resolve({ ready: false, state: "untrustedPageText", conditions: { documentComplete: false } }),
+    { timeout: 150, pause: () => new Promise((r) => setTimeout(r, 10)) }).then(() => null, (e) => e);
+  assert.ok(error);
+  assert.equal(error.nativeTargetDiagnostics.recent.at(-1).readinessState, undefined);
+  assert.ok(!JSON.stringify(error.nativeTargetDiagnostics).includes("untrustedPageText"));
+});

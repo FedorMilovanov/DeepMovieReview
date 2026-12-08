@@ -73,7 +73,10 @@ export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_
       target = outcome;
     } catch (error) {
       // A read that fails on its own is a real failure: keep failing closed, but
-      // keep the evidence that explains it.
+      // keep the evidence that explains it. `diagnostics()` includes the samples
+      // collected BEFORE this read aborted — measured on 48011104224, where two
+      // fast reads had already shown documentComplete=false and the abort then
+      // discarded them, so the receipt could not name the blocked condition.
       error.nativeTargetDiagnostics = { ...diagnostics(), lastReadError: error.message };
       throw error;
     } finally {
@@ -101,7 +104,14 @@ export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_
     for (const name of ["documentComplete", "fontsLoaded", "elementPresent", "visibleRect", "hitContained"]) {
       if (typeof target?.conditions?.[name] === "boolean") conditions[name] = target.conditions[name];
     }
-    recent.push({ ready: target?.ready === true, stableMatches: stable, conditions, geometry,
+    // document.readyState, whitelisted to its three standard values. Measured on
+    // 48011104224: five conditions true except documentComplete, twice, and then
+    // the transport wedged. "interactive" says the load event is still pending;
+    // "loading" says subresources are. Without this the receipt cannot tell a
+    // stuck page from a slow one, and the sandbox cannot download the artifact
+    // that holds the rest.
+    const readinessState = ["loading", "interactive", "complete"].includes(target?.state) ? target.state : undefined;
+    recent.push({ ready: target?.ready === true, ...(readinessState ? { readinessState } : {}), stableMatches: stable, conditions, geometry,
       readMs: Math.max(0, now() - readStarted), elapsedMs: Math.max(0, now() - started) });
     if (recent.length > 3) recent.shift();
     if (stable >= 2) return target;
