@@ -1,0 +1,65 @@
+✖ an absence row renders the notice, a cited row does not (9.226005ms)
+✖ the notice sits inside the absence cell, not somewhere in the page (0.608089ms)
+✖ the notice is visible text with its class, not an attribute alone (0.798244ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.758578
+
+✖ failing tests:
+
+test at .test-build/tests/absence-notice-render.test.js:52:25
+✖ an absence row renders the notice, a cited row does not (9.226005ms)
+  AssertionError [ERR_ASSERTION]: a row claiming the beat is absent must tell the reader the claim is unverified
+      at TestContext.<anonymous> (<composed-fixture>/.test-build/tests/absence-notice-render.test.js:55:22)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at .test-build/tests/absence-notice-render.test.js:58:25
+✖ the notice sits inside the absence cell, not somewhere in the page (0.608089ms)
+  AssertionError [ERR_ASSERTION]: the notice must be inside the absence row
+      at TestContext.<anonymous> (<composed-fixture>/.test-build/tests/absence-notice-render.test.js:66:22)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at .test-build/tests/absence-notice-render.test.js:69:25
+✖ the notice is visible text with its class, not an attribute alone (0.798244ms)
+  AssertionError [ERR_ASSERTION]: the marker must be rendered text carrying the styling hook
+      at TestContext.<anonymous> (<composed-fixture>/.test-build/tests/absence-notice-render.test.js:71:22)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<figure class="articleTableFigure articleCorrections"><figcaption id="article-table-corrections-absent-caption">Поправки после сверки</figcaption><p class="articleTableScrollHint" id="article-table-corrections-absent-hint">Если не видны все столбцы, проведите таблицу влево или выделите её и нажмите стрелку вправо. Название строки — в первом столбце; при сильном увеличении вернитесь к нему прокруткой.</p><div class="articleTableViewport" role="region" aria-labelledby="article-table-corrections-absent-caption" aria-describedby="article-table-corrections-absent-hint" tabindex="0"><table class="articleTable" aria-labelledby="article-table-corrections-absent-caption"><thead><tr><th scope="col">Ходовое утверждение</th><th scope="col">Что удалось проверить</th></tr></thead><tbody><tr id="row-absent"><th scope="row">Ходовое утверждение</th><td><span>Что видно на экране</span></td></tr></tbody></table></div></figure>',
+    expected: /<small class="articleTableAbsence" data-absence-claim="true">\s*Заявлено, но не проверено/,
+    operator: 'match',
+    diff: 'simple'
+  }

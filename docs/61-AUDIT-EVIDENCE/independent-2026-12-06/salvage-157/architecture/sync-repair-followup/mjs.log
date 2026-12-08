@@ -1,0 +1,32 @@
+✔ canonical checkpoint preserves errors, identity and recent rows (46.048971ms)
+✔ investigation array reports do not collapse to empty objects (78.626329ms)
+✔ explicit failures take precedence over auxiliary errors (38.091887ms)
+✔ incomplete JSON remains bounded and command-escaped (39.987295ms)
+✔ escaped UTF-8 annotation budget includes prefix for percent (40.185291ms)
+✔ escaped UTF-8 annotation budget includes prefix for CRLF (42.874348ms)
+✔ escaped UTF-8 annotation budget includes prefix for unicode (40.592345ms)
+✔ escaped UTF-8 annotation budget includes prefix for mixed (41.827888ms)
+✔ short escaped Unicode diagnostic is preserved without truncation (33.355169ms)
+✔ malformed raw log stays within escaped byte budget: "%" (37.876258ms)
+✔ malformed raw log stays within escaped byte budget: "\r\n" (38.922744ms)
+✔ malformed raw log stays within escaped byte budget: "Кадр🎬" (41.339919ms)
+✔ malformed raw log stays within escaped byte budget: "%\r\nКадр🎬" (45.752978ms)
+(node:3131) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<composed-fixture>/src/lib/evidence-review.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <composed-fixture>/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unknown and inherited ledger statuses reject before observation derivation (1.441158ms)
+✔ all four recorded ledger statuses preserve distinct material and outcome (0.345177ms)
+✔ valid ledger basis retains unsigned metadata rather than inventing a signature (0.765186ms)
+✔ a static page that reaches the preview flag is a violation (2.808279ms)
+✔ the reach is transitive — the shape the real leak had (1.21656ms)
+✔ force-dynamic, revalidate = 0 and dynamic segments are not violations (1.255537ms)
+✔ the real tree passes the assertion it ships with (44.708461ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 859.517121

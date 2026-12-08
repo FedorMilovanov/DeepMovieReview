@@ -1,0 +1,53 @@
+{
+  "base": "45284b9d2539fff0a3e2b5881707955b6de258e4",
+  "axiomRef": "6bdad326",
+  "logosRef": "9a2d8070c681fdac9f030563474b12811af438e0",
+  "donorPatchSHA256": {
+    "D1-claim-v2.patch": "5ff384d98947544a3c155b412de01eb1d078aacb28ad5ad6bf682a2acb0d86da",
+    "D2-signature.patch": "37884b1a73ba71c103ab07bdb29386f72007bc82ef9f4e18997b02312b44c238",
+    "D3-preview.patch": "b45c4ce9ca5ead36f21a0e7e6fdbfd93541d4c07a8c67e7cfcf706fde959c860"
+  },
+  "composition": [
+    "D1 all paths",
+    "D2 except src/lib/film-package.ts: diff proven identical to D1",
+    "D3 all paths",
+    "existing PROVENANCE byte-budget two-file patch",
+    "LOGOS exact correction component + source test + SSR test (no donor package or TS runner replacement)"
+  ],
+  "canonicalMjsSuiteTokensPreserved": [
+    "tests/style-contract.test.mjs",
+    "tests/lint-toolchain.test.mjs",
+    "tests/package-lock-root-contract.test.mjs",
+    "tests/study-evidence-toolchain-contract.test.mjs",
+    "tests/lock-libc.test.mjs",
+    "tests/bundle-tools.test.mjs",
+    "tests/ios-gesture.test.mjs",
+    "tests/evidence-transfer.test.mjs",
+    "tests/full-codeql.test.mjs",
+    "tests/truman-source-link.test.mjs",
+    "tests/brand-name.test.mjs",
+    "tests/interrupted-reader-diagnostics.test.mjs",
+    "tests/workflow-security-contract.test.mjs",
+    "tests/ledger-status-contract.test.mjs"
+  ],
+  "packageLockUnchanged": true,
+  "dependencyMode": "symlink to owned policy-installed node_modules; no fresh install in scratch; lockfile byte-equal canonical",
+  "runnerLimit": "SSR explicitly executed from compiler output; canonical runner not edited in scratch to register it. Final MAX union still required.",
+  "mutantRestored": true,
+  "tsTests": {
+    "pass": 283,
+    "fail": 0
+  },
+  "focusedMjs": {
+    "pass": 20,
+    "fail": 0
+  },
+  "logosSourceTests": {
+    "pass": 4,
+    "fail": 0
+  },
+  "invertedSSR": {
+    "pass": 0,
+    "fail": 3
+  }
+}
