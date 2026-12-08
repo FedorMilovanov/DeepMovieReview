@@ -1,0 +1,37 @@
+{
+  "scope": "synthetic component SSR; not published content, AT or full package acceptance",
+  "rows": [
+    {
+      "name": "valid",
+      "findings": [],
+      "html": "<p class=\"claimLedger\" data-derived=\"HIGH\">проверки это подтверждают</p>"
+    },
+    {
+      "name": "invalid-review-date",
+      "findings": [
+        {
+          "recordId": "synth",
+          "code": "signature-malformed",
+          "detail": "reviewedAt = \"2026-02-30\""
+        }
+      ],
+      "html": "<p class=\"claimLedger\" data-derived=\"HIGH\">проверки это подтверждают</p>"
+    },
+    {
+      "name": "review-before",
+      "findings": [
+        {
+          "recordId": "synth",
+          "code": "signature-malformed",
+          "detail": "reviewedAt 2026-03-01 precedes observedAt 2026-03-02"
+        }
+      ],
+      "html": "<p class=\"claimLedger\" data-derived=\"HIGH\">проверки это подтверждают</p>"
+    },
+    {
+      "name": "invalid-observation-date",
+      "findings": [],
+      "html": "<p class=\"claimLedger\" data-derived=\"HIGH\">проверки это подтверждают</p>"
+    }
+  ]
+}
