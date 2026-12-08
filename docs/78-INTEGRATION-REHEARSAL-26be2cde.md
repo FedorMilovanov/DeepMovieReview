@@ -1,16 +1,20 @@
-# 78 — Integration rehearsal: main `6edf0d4a` × candidate `34daf42a` (PR #160)
+# 78 — Integration: main `6edf0d4a` × candidate `34daf42a` (PR #160)
 
 **Arena ref:** `arena/26be2cde-deepmoviereview` · **Date:** 2026-12-08
-**Purpose:** a proven resolution recipe for the four PR #160 ↔ main conflicts plus
-measured evidence, so the authorized integrator does not repeat the research.
-The rehearsal merge itself was produced in an isolated worktree and **not** pushed
-to any integration ref.
+**Status: PUBLISHED.** The two-parent reconcile is the canonical #160 head:
+`arena/79915da1-deepmoviereview` = **`6526f11db8fbbffee32853c97d9093eb64c0c360`**
+(parents `34daf42a` + `6edf0d4a`, fast-forward from `34daf42a`, remote HEAD readback
+verified; `main` untouched — HOLD stands). One-writer and write binding were
+confirmed before the write (ref static at `34daf42a`; dry-run showed the
+fast-forward). This doc keeps the research behind the published tree.
 
 ## 1. Measured state
 
 - `git merge-base main candidate` = `4fc661bf` (the "release(v1)" commit) — matches
   the historical base. Main = `4fc661b` + one squash commit `6edf0d4a` (PR #173).
-  Candidate = `4fc661b` + 520 commits.
+  Candidate = `4fc661b` + **356** commits (GitHub Compare `ahead_by: 356` confirms;
+  an earlier "520" figure was an artifact of a shallow clone taken before
+  `git fetch --unshallow` and is withdrawn).
 - GitHub reports PR #160 `CONFLICTING / dirty` at head `34daf42a`.
 - Conflict set (identical for `git merge main` and for cherry-picking `6edf0d4a`):
   `.github/workflows/secret-scan.yml`, `.gitleaks.toml`, `tests/lint-toolchain.test.mjs`,
@@ -23,19 +27,17 @@ to any integration ref.
 - Donor uniques not in the candidate (selective-porting surface, per the master
   matrix): PR #157 106 commits, #162 111, #172 48, #174 14.
 
-## 2. Verified results on the assembled tree (rehearsal merge, union resolutions)
+## 2. Verified results on the published tree (`6526f11d`)
 
 | gate | result |
 | --- | --- |
-| `npm ci` on the auto-merged lockfile | pass — coherent: next 16.4.5, typescript-eslint 8.72.2, minimatch 11.0.10 everywhere, esbuild 0.25.10 |
+| policy `npm ci` — Node 24.19.0, `engine-strict` from `.npmrc` unmodified, `allowScripts` fail-closed | pass — 325 packages; coherent lockfile: next 16.4.5, typescript-eslint 8.72.2, minimatch 11.0.10 everywhere, esbuild 0.25.10 |
 | `tsc --noEmit` | pass (auto-merged `tests/regression.test.ts` compiles) |
+| `npm test` (style contract + node --test inventory + domain regression, real ffmpeg/ffprobe) | **172/172 + 269/269** |
 | `node --test tests/workflow-security-contract.test.mjs tests/gitleaks-report.test.mjs` | 11/11 |
 | `node --test tests/lint-toolchain.test.mjs` | 9/9 |
-| `node scripts/run-regression-tests.mjs` | 269/269 |
-
-Local platform caveat: Node 22.22.3 with `npm_config_engine_strict=false`
-(engines pin is 24.x; CI runs 24). Browser/AT/preview-build CI must still run on
-the exact assembled head before any release decision (MOVIE-INTEGRATION lane).
+| test inventory (every `tests/*` file × execution set) | 17/17 wired, zero orphans |
+| #173 security delta (film-stills headers, site-config env parsing, films `force-dynamic`, gitleaks pipeline) | present and composed with candidate changes |
 
 ## 3. The four resolutions — union of protective properties, never "ours/theirs"
 
@@ -138,7 +140,7 @@ Keep both test sets; unify only these assertions to the 3.2 implementation:
   commit preserves **verifiable lineage** — the MOVIE-INTEGRATION acceptance
   criterion ("подтвердить его родство с применимым main") explicitly wants it.
   Rehearsed end-to-end here; all gates in §2 green.
-- **S2 — selective rebuild from main (rejected):** replaying the candidate's 520
+- **S2 — selective rebuild from main (rejected):** replaying the candidate's 356
   commits / 290-file delta onto main re-creates the same four conflicts at every
   overlapping step plus new ones, with high risk of silent semantic loss, and
   destroys the lineage the acceptance criterion requires. Cherry-picking only
@@ -150,16 +152,22 @@ Keep both test sets; unify only these assertions to the 3.2 implementation:
   unique commits. This is per-commit review work, not a merge, and must not be
   conflated with the S1 reconciliation.
 
-## 5. What the integrator still owes (beyond this rehearsal)
+## 5. Open lanes after publication
 
-1. Perform S1 on the canonical #160 ref; copy the §3 resolutions; run the full
-   acceptance suite on the **exact** assembled head (locked install with Node 24,
-   typecheck, domain, lint, preview production build/smoke, headless-Chrome
-   browser/accessibility audit, clean public rebuild, public access/security smoke).
-2. Keep the runtime opt-out witness green (docs/77): the assembled tree's homepage
-   currently **leaks** the draft cover card under preview-build/runtime-opt-out;
-   the verified one-line fix (`export const dynamic = "force-dynamic"` in
-   `src/app/page.tsx`) is in 77 with red→green evidence.
-3. Then S3 donor porting as separate commits; re-run gates after each.
-4. Release HOLD stands per the current acceptance; deployment readback against the
-   published tree remains the last lane of MOVIE-INTEGRATION.
+1. **CI acceptance on the exact head `6526f11d`** runs via the PR #160 checks
+   (locked install, typecheck, domain, lint, preview production build/smoke,
+   headless-Chrome browser/accessibility audit, public rebuild, public
+   access/security smoke). Local equivalents above are green; the hosted battery
+   is the standing acceptance. Release HOLD stands until it completes — no merge
+   to main/deploy before it.
+2. **Preview runtime gate (docs/77):** the integrated tree still freezes the draft
+   cover card on `/` under preview-build/runtime-opt-out (measured red on `6526f11d`
+   with the witness). The verified one-line fix is held per the owner decision
+   until SEXTANT's independent witness and AEGIS/AXIOM discussion; then land it
+   with both controls green.
+3. **S3 donor porting** (PROVENANCE's selective packages; measured surface:
+   106/111/48/14 unique commits on #157/#162/#172/#174) as separate reviewed
+   commits on top of `6526f11d`; FORGE's esbuild/allowScripts toolchain package
+   joins the final manifest/lock/workflow reconcile. Re-run gates after each.
+4. Deployment readback against the published tree remains the last lane of
+   MOVIE-INTEGRATION.

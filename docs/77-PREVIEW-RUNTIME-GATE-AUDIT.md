@@ -87,23 +87,36 @@ the correctness side of the trade is what #173 already accepted for `/films`.
 
 ## Regression witness shipped with this doc
 
-- `scripts/preview-runtime-gate-audit.mjs` — inventory-driven audit against any
-  running server: `--expect=off` (no preview marker on any 200 response, published
-  anchor still present) and `--expect=on` (visibility positive control: the audit
-  must be able to see draft content).
-- `tests/preview-runtime-gate-audit.test.mjs` — self-test of the witness (red on a
-  leaky frozen card, green on clean, empty-index cannot pass, blind audit fails
-  `--expect=on`).
-- `.github/workflows/ci.yml` — the #173 "Preview-built film index honors runtime
-  opt-out" step now runs `--expect=off` over the full inventory (not only `/films`),
-  and the preview smoke step runs `--expect=on` as the visibility control.
+- `scripts/preview-runtime-gate-audit.mjs` (v2) — inventory-driven audit against
+  any running server with **explicit per-route expectations**: 3xx/5xx always FAIL;
+  "content" routes require 200 + identity anchor; "absent" routes require the
+  semantic not-found (HTTP 404, or the streamed Next.js 200 carrying the canonical
+  `404 / Не найдено` boundary) — a bare 200 without the boundary FAILs; absent
+  bodies may echo the requested slug (router state) but carry no fixture/draft
+  title marker. `--expect=on` is the visibility positive control over every
+  fixture/draft route. (v1 skipped non-200 responses entirely — a 500 or redirect
+  could pass silently; that defect was owner-caught and fixed before landing.)
+- `tests/preview-runtime-gate-audit.test.mjs` — 8 self-test cases including the
+  named failure modes (500 → FAIL, redirect → FAIL, soft-404 accepted as absent,
+  bare-200 rejected, blind audit fails `--expect=on`).
+- `.github/workflows/ci.yml` (in `arena/26be2cde`) — the #173 runtime opt-out step
+  runs `--expect=off` over the full inventory; the preview smoke step runs
+  `--expect=on`. Real-server validation: on/main PASS, on/merged PASS, off/main
+  PASS (healthy), off/merged FAIL naming `/` with both markers.
 
 ## Boundary and residual risk
 
-- Measured in a Linux sandbox on Node 22.22.3 with `npm_config_engine_strict=false`
-  (repo `engines` pin is Node 24.x, which CI runs); no browser screenshots were
-  taken — the leak is established in first-order HTML/RSC bytes, which is the
-  surface the contract names. iOS/WebKit-specific behavior not tested here.
+- Measured in a Linux sandbox on Node 22/24 with the runtime-flag mismatch created
+  **locally** (build flags vs serve flags). No deployment-level conclusion is drawn
+  from this lab mismatch — how any host aliases or serves artifacts is outside this
+  evidence; what is established is the artifact's own behavior when the flag differs.
+  No browser screenshots were taken — the leak is established in first-order
+  HTML/RSC bytes, which is the surface the contract names. iOS/WebKit-specific
+  behavior not tested here.
+- **Landing status (owner decision 2026-12-08):** the runtime fix stays out of the
+  shared tree until an independent witness (SEXTANT) and AEGIS/AXIOM discussion;
+  the witness tool itself was corrected first (see below) and lives in
+  `arena/26be2cde-deepmoviereview`.
 - The reverse-mismatch incoherence (public build + runtime opt-in: `/` frozen off,
   `…/making` frozen 404 while `/films` and draft film routes honor the flag) is
   measured but not fixed; the same principle applies: every preview-gated surface
