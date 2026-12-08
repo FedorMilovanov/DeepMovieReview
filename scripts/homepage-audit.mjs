@@ -558,7 +558,25 @@ if (base) {
   check("DATA", "D03", "обложка не показывает защищённый анализ", () =>
     [...packages.values()].every(pkg => !pkg.article?.title || !body.includes(pkg.article.title)));
 } else {
-  results.push({ group: "—", id: "HTML", title: "проверки разметки пропущены: запустите с --base URL", passed: true, detail: "" });
+  // A skipped check is not a passed check. This branch used to push
+  // passed:true, so `npm run audit:homepage` (which passes no --base) reported
+  // 42/42 while never fetching the page: the 31 SSR/VIS/DATA checks that need
+  // the rendered HTML did not run at all. With a server the same script runs
+  // 73/73. Reporting a green run for a page nobody looked at is the exact
+  // failure mode this audit exists to catch, so the skip is now counted as a
+  // skip and the report says so instead of claiming success.
+  results.push({
+    group: "—",
+    id: "HTML",
+    title: "проверки разметки НЕ ЗАПУСКАЛИСЬ: нужен --base URL с живым сервером",
+    passed: false,
+    skipped: true,
+    detail: "без --base страница не запрашивалась",
+  });
+  // Push bypasses check(), so the counter has to be bumped by hand — otherwise
+  // the run still exits 0 and the skip stays invisible to any caller that only
+  // reads the exit code.
+  failures += 1;
 }
 
 /* ── Report ──────────────────────────────────────────────────────────── */
@@ -582,7 +600,18 @@ for (const result of results) {
   console.log(`${mark}${result.id}  ${result.title}${result.detail ? `  ← ${result.detail}` : ""}`);
 }
 
+const skipped = results.filter((result) => result.skipped);
+// The skip marker is not a check, so it must not inflate the denominator — but
+// it must not be invisible either. A run without a server measured only the
+// source tree; saying "42/42" for it reads as "the page is fine", which is what
+// this branch used to imply.
 const total = results.filter((result) => result.id !== "HTML").length;
 console.log(`\n${total - failures}/${total} проверок пройдено`);
+if (skipped.length > 0) {
+  console.log(
+    `ВНИМАНИЕ: страница не проверялась. Запустите с --base URL, чтобы выполнить ` +
+      `проверки разметки (без сервера их 31).`,
+  );
+}
 
 process.exitCode = failures === 0 ? 0 : 1;

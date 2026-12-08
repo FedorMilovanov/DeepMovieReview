@@ -46,17 +46,29 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # The homepage audit needs the rendered page: without --base it skips the
+      # 31 SSR/VIS/DATA checks and used to report 42/42 regardless (it now fails
+      # loudly instead). Build and serve first, then run it against that server.
+      - name: Build
+        run: npm run build
+
+      - name: Serve the built site for the audit
+        run: |
+          npm run start -- -p 3400 &
+          npx --yes wait-on http://127.0.0.1:3400 -t 120000
+        env:
+          DMR_PREVIEW_CONTENT_ENABLED: "true"
+          DMR_SITE_INDEXING_ENABLED: "false"
+          DMR_SITE_URL: "https://deepwaters.example.test"
+
       - name: Style contract, film and homepage audits
         run: |
           npm run audit:styles
           npm run audit:film001
-          npm run audit:homepage
+          node scripts/homepage-audit.mjs --base http://127.0.0.1:3400
 
       - name: Domain regression tests
         run: node scripts/run-regression-tests.mjs
-
-      - name: Build
-        run: npm run build
 
       - name: Install chromium for the session walk
         run: npx playwright-core install --with-deps chromium
