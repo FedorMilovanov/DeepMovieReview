@@ -155,13 +155,16 @@ export function rectangleContrast(image, rectangle, foreground, options = {}) {
     const alpha = image.data[offset + 3];
     const rgb = [image.data[offset], image.data[offset + 1], image.data[offset + 2]];
     let ratio, entry;
-    if (alpha === 255) {
+    if (alpha === 255 || !allowNonOpaque) {
+      // Production invariant, byte-for-byte the candidate's assertion: strict
+      // equal keeps the actual alpha in the evidence ("Background PNG must be
+      // opaque\n\n254 !== 255"), which the capture manifest and its inspector read.
+      assert.equal(alpha, 255, "Background PNG must be opaque");
       const key = rgb[0] * 65536 + rgb[1] * 256 + rgb[2];
       ratio = colors.get(key);
       if (ratio === undefined) { ratio = contrast(foreground, rgb); colors.set(key, ratio); }
       entry = { rgb };
     } else {
-      assert.ok(allowNonOpaque, "Background PNG must be opaque");
       assert.ok(alpha > 0, "Background PNG must not be transparent");
       const key = (rgb[0] * 65536 + rgb[1] * 256 + rgb[2]) * 256 + alpha;
       let found = translucent.get(key);

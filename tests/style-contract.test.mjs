@@ -627,6 +627,10 @@ test("rendered contrast requires opaque captures unless the non-opaque diagnosti
   // Production invariant: a background capture must be opaque in every pixel.
   assert.throws(() => rectangleContrast(nearOpaque, rect, foreground), /opaque/);
   assert.throws(() => rectangleContrast(transparent, rect, foreground), /opaque/);
+  // Evidence contract of the candidate: strict equality keeps the actual alpha
+  // in the message, which the capture manifest and its inspector record.
+  assert.throws(() => rectangleContrast(nearOpaque, rect, foreground), /254 !== 255/);
+  assert.throws(() => rectangleContrast(transparent, rect, foreground), /0 !== 255/);
   assert.throws(() => rectangleContrast(transparent, rect, foreground, { allowNonOpaque: true }), /transparent/);
   const opaqueResult = rectangleContrast(opaque, rect, foreground);
   assert.equal(opaqueResult.nonOpaquePixels, 0);
