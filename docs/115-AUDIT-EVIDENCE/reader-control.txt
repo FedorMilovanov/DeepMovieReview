@@ -49,10 +49,11 @@ same-document navigation (`location.hash` — no in-page link is in view at the 
 wheel, then the fonts. It is the scenario behind the HashLanding race hypothesis of section 6.
 
 The gate's own `before` and `afterInput` snapshots force a layout while the fonts are held, which is the
-condition under which the reading measure collapses (`reading-measure-collapse.txt`): 3 to 10 of 12
-rounds of each font-blocked case end with `.articleBody` at 564.48px instead of 720px. Every run
-therefore records `reading measure` next to the scroll positions, and the verdicts do not depend on it:
-36 of 36 as expected on both builds (`reader-control-fontblocked.txt`).
+condition under which the reading measure collapses (`reading-measure-collapse.txt`; the minimal
+trigger is two `scrollY` reads, `reading-measure-trigger.mjs`): 3 to 10 of 12 rounds of each
+font-blocked case end with `.articleBody` at 564.48px instead of 720px. Every run therefore records
+`reading measure` next to the scroll positions, and the verdicts do not depend on it: 36 of 36 as
+expected on both builds (`reader-control-fontblocked.txt`).
 
 ## 3. Results on this branch (`6a3437d`)
 
@@ -189,11 +190,14 @@ candidate: 16 cases, 0 errors. Raw output: `reader-observer-font-stop.json`.
     candidate    no-input  0                                       1       3 / 3
 
 Before the fonts resolve neither build has disconnected the observer, in wheel mode after the wheel.
-After they resolve the candidate has disconnected it in 8 of 8 and the second sentinel is not
-delivered; this branch never disconnects (8 of 8) and the second sentinel is delivered. In wheel mode
-both builds keep the reader's offset once the fonts resolve — 286–293 px of the 450 px wheel at 768
-and 254–293 px at 1280, the difference being the font swap's scroll anchoring — and neither returns to
-the fragment line.
+After they resolve the candidate has disconnected it in 8 of 8 and this branch never does (8 of 8).
+This is read from the probe's own delivery records, which name the sentinels, not inferred from the
+counts: in the final snapshot `sextant-after-font-release` is in the body observer's deliveries in 8
+of 8 cases on this branch and in 0 of 8 on the candidate, while `sextant-before-font-release` is in
+8 of 8 on both. The probe file is byte-identical from `3ea3f7f` to the branch's current head
+`d9cf90d`. In wheel mode both builds keep the reader's offset once the fonts resolve — 286–293 px of
+the 450 px wheel at 768 and 254–293 px at 1280, the difference being the font swap's scroll anchoring
+— and neither returns to the fragment line.
 
 **The probe's final `scrollY` in no-input mode is not a landing verdict.** It varies between identical
 loads on both builds (target document offset 17794 or 18704 at 1280x900; 16653 or 17282 at 768x900),

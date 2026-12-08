@@ -75,6 +75,30 @@ The target ended on its line in every run of every row (`|top - 194| > 2`: 0 of 
 Under SEXTANT's own sequence the two outcomes are exactly the two `scrollY` values their archives show:
 28 runs `720px` / `17600`, 12 runs `564.48px` / `18510`, 0 errors.
 
+## The minimal trigger, and the unit that carries it (`reading-measure-trigger.mjs`)
+One probe, one build — this branch at `a6e3d37`, preview build `30pc18KJwqJ3UapB-Vfkq` — 1280x900,
+60 rounds per mode, fonts held until the hold has mounted, no observer wrapper and no sampling loop:
+
+    mode                             reads while pending   runs   564.48px   target off its line
+    MODE=none                        no                    60     0          0
+    MODE=snapshot, MEASURE=ch        yes                   60     13         0
+    MODE=snapshot, MEASURE=ch-tag    yes                   60     9          0
+    MODE=snapshot, MEASURE=px        yes                   60     0          0
+
+`MODE=snapshot` is the whole trigger: two `scrollY` reads 100 ms apart with the sentinel mutation
+between them. The two tags are added after the hold has mounted and before the reads, and exist only
+in the probe — `MEASURE=px` pins the two selectors to `max-width: 720px`, `MEASURE=ch-tag` pins them to
+the same `72ch`. The product CSS is unchanged in every mode.
+
+Every collapsed run in every mode has the same values: `bodyMax 564.48px top 193.8 offset 18704
+scrollY 18510`.
+
+The hold and the reads are both necessary, and the unit decides what they can do: with the hold, the
+two reads and the sentinel unchanged, `720px` gave 0 of 60 and the same tag with `72ch` gave 9 of 60.
+The collapse is therefore carried by the `ch` unit. A px or rem `max-width` on those two selectors is
+the candidate fix; it is a product CSS change and was not made — that is the owner's decision. This
+run says only that the collapse did not occur in 60 rounds when the unit was not `ch`.
+
 ## What this means
 - `final.y` of that probe in no-input mode is not a landing verdict. It reports the width of the reading
   column, and the width depends on whether the probe forced a layout while it was holding the fonts.
@@ -84,6 +108,7 @@ Under SEXTANT's own sequence the two outcomes are exactly the two `scrollY` valu
   not trigger it in those 30 runs.
 - Not established: which browser object resolves `ch` to half the font size and keeps it; whether any
   product path can force the same read while the font requests are held. No product code was changed.
+  The unit control above was run on this branch only.
 
 ## Product rules involved
 `src/styles/article/body.css` — `.articleBody { max-width: 80ch }`, `.articleSectionHead { max-width: 80ch }`.
@@ -101,6 +126,11 @@ variant round 7 — `1015@17978, 1696@17815, 1799@18510`, no aim; `1208ms 648px 
 Minimal trigger, candidate: `snapshot gate: 60 rounds; 564.48px x17; 720px x43`; every collapsed run
 `bodyMax 564.48px top 193.8 offset 18704 scrollY 18510`. Baseline: `564.48px x11; 720px x49`, same values.
 Delayed fonts: `snapshot delay:700: 49 rounds; 720px x49`; `none delay:700: 27 rounds; 720px x27`.
+
+This branch at `a6e3d37` (build `30pc18KJwqJ3UapB-Vfkq`), `reading-measure-trigger.mjs`, 60 rounds per
+mode, exit 0 in each: `snapshot held: 60 rounds; body max-width 720px x47; 564.48px x13`;
+`none held: 60 rounds; 720px x60`; `snapshot held measure:px: 60 rounds; 720px x60`;
+`snapshot held measure:ch-tag: 60 rounds; 720px x51; 564.48px x9`; target off its line: 0 of 60 in each.
 
 SEXTANT's probe with the loop narrowed to candidate / 1280 / no-input / 40 rounds (the sequence is
 unchanged; one read of the measure is appended after the final snapshot):
