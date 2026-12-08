@@ -201,6 +201,10 @@ jobs:
           grep -Fq 'Брайан и Дом: доверие под прикрытием' /tmp/fast-full.html
           grep -Fq 'Арестовать или отдать ключи' /tmp/fast-full.html
 
+          # Visibility positive control for the runtime-gate audit: while the
+          # preview flag is on, the audit must be able to see draft content.
+          node scripts/preview-runtime-gate-audit.mjs http://127.0.0.1:3210 --expect=on
+
           # Film 001 ships a LOCKED edition, so its route must not carry the
           # research-draft banner any more; Film 002 is still a research draft.
           grep -Fq 'Исследовательский черновик · вторичные источники · мастер не заблокирован' /tmp/fast-draft.html
@@ -325,6 +329,12 @@ jobs:
               exit 1
             fi
           done
+
+          # Full-inventory regression witness: the runtime opt-out must hold on
+          # every preview-gated surface, not only on /films — a statically
+          # prerendered route can otherwise freeze the build-time flag into the
+          # served HTML/RSC payload (measured: the homepage cover reel card).
+          node scripts/preview-runtime-gate-audit.mjs http://127.0.0.1:3213 --expect=off
 
       - name: Install portable accessibility browsers
         run: npx playwright-core install --with-deps chromium firefox webkit
