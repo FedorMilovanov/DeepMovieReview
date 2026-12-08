@@ -92,7 +92,9 @@ held until the probe releases them; "delayed" means each request is continued af
     MODE=pending (held 4 s)              none by the probe                     18 of 60     not run
     MODE=pending-snapshot (held 4 s)     the probe: two `scrollY`              14 of 60     not run
     MODE=blind (held 6 s)                none; the probe is not in the page    20 of 60     not run
+    MODE=blind, DELAY=2000               none; the probe is not in the page    1 of 60      not run
     MODE=blind, DELAY=4000               none; the probe is not in the page    2 of 60      not run
+    MODE=blind, DELAY=8000               none; the probe is not in the page    0 of 60      not run
     MODE=blind, MEASURE=em               none; the tag is in an init script    0 of 60      not run
     MODE=blind, MEASURE=px               none; the tag is in an init script    0 of 60      not run
 
@@ -114,6 +116,13 @@ entirely — after `goto(commit)` it waits 6 s and releases, and six font reques
 round: 20 of 60. With a delay instead of a hold, every `.woff2` continued after 4 s and the probe
 still absent from the page: 2 of 60. This is the product's behaviour when the fonts are slow; the
 harness's hold only makes the window long.
+
+With a delay instead of a hold the rate is low and does not grow with the delay: 2 s 1 of 60, 4 s
+2 of 60, 8 s 0 of 60, and the earlier 700 ms runs 0 of 106 — 3 of 180 for delays of 2 s and more,
+against 18–20 of 60 under the hold. What differs between a held and a delayed request is not
+established: the hold releases six requests at once, a delay continues each one when its own timer
+expires. A reader on a slow connection is in the delayed case, so that is the rate that matters for
+the product: 3 of 180 here.
 
 The anchor is not the reader here: `src/components/reader-initial-anchor.tsx` starts its loop from
 `document.fonts.ready.then(start, start)`, so while the fonts are pending it publishes `holding` and
@@ -180,13 +189,17 @@ The modes without probe reads, this branch on the same build, exit code in brack
 `pending held: 60 rounds; body max-width 720px x42; 564.48px x18` [1];
 `pending-snapshot held: 60 rounds; 720px x46; 564.48px x14` [0];
 `blind held: 60 rounds; 720px x40; 564.48px x20` [1];
+`blind delay:2000: 60 rounds; 720px x59; 564.48px x1` [1];
 `blind delay:4000: 60 rounds; 720px x58; 564.48px x2` [1];
+`blind delay:8000: 60 rounds; 720px x60` [0];
 `blind held measure:em: 60 rounds; 720px x60` [0];
 `blind held measure:px: 60 rounds; 720px x60` [0];
 target off its line 0 of 60 in each, anchor reason `deadline x60` in each, font requests held 6-6 in
 each. Each mode was run with the revision of the probe that preceded the next mode; a revision added
 its mode and left the earlier modes' code paths as they were, apart from recording the number of held
-font requests.
+font requests. The two new delay modes were run with a later revision that also printed the other
+`ch` widths of the article; that readout was faulty and is not part of this evidence, the collapse
+counts come from the same code path as the committed probe.
 Candidate at `ae690a8` (build `XPjQj8mnAPb4TbmJZBIAw`), same probe, exit 0 in each:
 `none held: 60 rounds; 720px x60`; `snapshot held: 60 rounds; 564.48px x10; 720px x50`;
 `snapshot held measure:px: 60 rounds; 720px x60`;
