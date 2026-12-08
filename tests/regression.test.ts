@@ -5788,8 +5788,16 @@ test("Every registered illustration is placed, and a vignette stays a vignette",
 
   const insets = placed.filter((block) => block.kind === "illustration" && block.layout === "inset");
   assert.ok(insets.length >= 5, `caricatures sit inside the text: ${insets.length}`);
-  for (const block of insets) {
-    assert.ok(block.caption.includes("не кадр"), `${block.id} says it is not a frame`);
+  // Every illustrated picture, not only the vignettes. A wide drawing is the
+  // one most likely to be mistaken for a frame: it fills the column. The
+  // validator already refuses a caption without the sentence, but it does so at
+  // package level; this keeps the reader-facing promise visible to the article
+  // tests as well, so the check cannot disappear with the validator rule.
+  for (const block of placed) {
+    assert.ok(
+      block.kind === "illustration" && block.caption.includes("не кадр"),
+      `${block.id} says it is not a frame`,
+    );
   }
 });
 
