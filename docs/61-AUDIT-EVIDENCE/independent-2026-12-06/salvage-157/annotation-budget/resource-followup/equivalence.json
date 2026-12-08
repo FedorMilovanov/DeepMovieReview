@@ -1,0 +1,5 @@
+{
+  "comparisons": 200,
+  "exactOutputEqual": true,
+  "scope": "deterministic bounded mixed ASCII/escape/Cyrillic/emoji strings vs prior formatter; not a large-file resource measurement"
+}

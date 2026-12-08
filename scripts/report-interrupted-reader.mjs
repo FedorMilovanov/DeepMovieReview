@@ -8,27 +8,39 @@ import { workflowError } from "./lib/audit-report.mjs";
 // Count UTF-8 bytes and retain complete code points/escape tokens at both ends.
 function boundedWorkflowError(message) {
   const maximum = 4096;
-  const encoded = workflowError(message);
-  if (Buffer.byteLength(encoded, "utf8") <= maximum) return encoded;
+  // Only encode a bounded candidate. Encoding or Array.from on the whole log
+  // can exhaust the diagnostic process before it emits its bounded output.
+  if (message.length <= maximum) {
+    const encoded = workflowError(message);
+    if (Buffer.byteLength(encoded, "utf8") <= maximum) return encoded;
+  }
   const prefix = workflowError("");
   const encode = value => workflowError(value).slice(prefix.length);
   const marker = encode("\n… diagnostic truncated …\n");
   const available = maximum - Buffer.byteLength(prefix + marker, "utf8");
-  const points = Array.from(message);
   let head = "", tail = "", headBytes = 0, tailBytes = 0, left = 0;
-  for (; left < points.length; left++) {
-    const token = encode(points[left]);
+  for (; left < message.length;) {
+    const point = String.fromCodePoint(message.codePointAt(left));
+    const token = encode(point);
     const bytes = Buffer.byteLength(token, "utf8");
     if (headBytes + bytes > Math.floor(available / 2)) break;
     head += token;
     headBytes += bytes;
+    left += point.length;
   }
-  for (let right = points.length - 1; right >= left; right--) {
-    const token = encode(points[right]);
+  for (let right = message.length; right > left;) {
+    let start = right - 1;
+    const last = message.charCodeAt(start);
+    if (last >= 0xdc00 && last <= 0xdfff && start > left) {
+      const previous = message.charCodeAt(start - 1);
+      if (previous >= 0xd800 && previous <= 0xdbff) start--;
+    }
+    const token = encode(message.slice(start, right));
     const bytes = Buffer.byteLength(token, "utf8");
     if (tailBytes + bytes > available - headBytes) break;
     tail = token + tail;
     tailBytes += bytes;
+    right = start;
   }
   return prefix + head + marker + tail;
 }

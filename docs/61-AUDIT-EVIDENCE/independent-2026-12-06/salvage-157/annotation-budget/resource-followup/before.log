@@ -1,0 +1,65 @@
+✔ canonical checkpoint preserves errors, identity and recent rows (38.02457ms)
+✔ investigation array reports do not collapse to empty objects (66.097733ms)
+✔ explicit failures take precedence over auxiliary errors (28.679207ms)
+✔ incomplete JSON remains bounded and command-escaped (27.043991ms)
+✔ escaped UTF-8 annotation budget includes prefix for percent (27.501242ms)
+✔ escaped UTF-8 annotation budget includes prefix for CRLF (33.799286ms)
+✔ escaped UTF-8 annotation budget includes prefix for unicode (32.700303ms)
+✔ escaped UTF-8 annotation budget includes prefix for mixed (36.51733ms)
+✔ short escaped Unicode diagnostic is preserved without truncation (32.920157ms)
+✔ malformed raw log stays within escaped byte budget: "%" (33.554111ms)
+✔ malformed raw log stays within escaped byte budget: "\r\n" (32.347635ms)
+✔ malformed raw log stays within escaped byte budget: "Кадр🎬" (34.189176ms)
+✔ malformed raw log stays within escaped byte budget: "%\r\nКадр🎬" (37.688066ms)
+✖ large malformed diagnostic retains endpoints under a limited heap (553.982685ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1076.849651
+
+✖ failing tests:
+
+test at tests/interrupted-reader-diagnostics.test.mjs:88:1
+✖ large malformed diagnostic retains endpoints under a limited heap (553.982685ms)
+  Error: Command failed: /home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node --max-old-space-size=128 /tmp/dmr-resource-before/scripts/report-interrupted-reader.mjs
+
+  <--- Last few GCs --->
+
+  [2182:0xd92a000]      366 ms: Mark-Compact 173.8 (206.4) -> 125.2 (253.8) MB, pooled: 0 MB, 36.37 / 0.00 ms  (average mu = 0.602, current mu = 0.508) allocation failure; scavenge might not succeed
+  [2182:0xd92a000]      486 ms: Mark-Compact 226.6 (291.2) -> 136.8 (266.3) MB, pooled: 0 MB, 52.44 / 0.00 ms  (average mu = 0.577, current mu = 0.563) allocation failure; scavenge might not succeed
+
+  FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+  ----- Native stack trace -----
+
+   1: 0x9389d0  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]
+   2: 0x75c676 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]
+   3: 0xc96bb0  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]
+   4: 0xc96c9f  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]
+   5: 0xf3aeb5  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]
+   6: 0xf4c00c  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]
+   7: 0xf21d93  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]
+   8: 0xef78a0  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]
+   9: 0x13efa38  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]
+  10: 0x1b049b6  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]
+
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at checkExecSyncError (node:child_process:1010:11)
+      at execFileSync (node:child_process:1046:15)
+      at run (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:17:20)
+      at TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:91:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19) {
+    status: null,
+    signal: 'SIGABRT',
+    output: [ null, '', '\n<--- Last few GCs --->\n\n[2182:0xd92a000]      366 ms: Mark-Compact 173.8 (206.4) -> 125.2 (253.8) MB, pooled: 0 MB, 36.37 / 0.00 ms  (average mu = 0.602, current mu = 0.508) allocation failure; scavenge might not succeed\n[2182:0xd92a000]      486 ms: Mark-Compact 226.6 (291.2) -> 136.8 (266.3) MB, pooled: 0 MB, 52.44 / 0.00 ms  (average mu = 0.577, current mu = 0.563) allocation failure; scavenge might not succeed\n\nFATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory\n----- Native stack trace -----\n\n 1: 0x9389d0  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 2: 0x75c676 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 3: 0xc96bb0  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 4: 0xc96c9f  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 5: 0xf3aeb5  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 6: 0xf4c00c  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 7: 0xf21d93  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 8: 0xef78a0  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 9: 0x13efa38  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n10: 0x1b049b6  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n' ],
+    pid: 2182,
+    stdout: '',
+    stderr: '\n<--- Last few GCs --->\n\n[2182:0xd92a000]      366 ms: Mark-Compact 173.8 (206.4) -> 125.2 (253.8) MB, pooled: 0 MB, 36.37 / 0.00 ms  (average mu = 0.602, current mu = 0.508) allocation failure; scavenge might not succeed\n[2182:0xd92a000]      486 ms: Mark-Compact 226.6 (291.2) -> 136.8 (266.3) MB, pooled: 0 MB, 52.44 / 0.00 ms  (average mu = 0.577, current mu = 0.563) allocation failure; scavenge might not succeed\n\nFATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory\n----- Native stack trace -----\n\n 1: 0x9389d0  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 2: 0x75c676 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 3: 0xc96bb0  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 4: 0xc96c9f  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 5: 0xf3aeb5  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 6: 0xf4c00c  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 7: 0xf21d93  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 8: 0xef78a0  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n 9: 0x13efa38  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n10: 0x1b049b6  [/home/user/.npm/_npx/387698761821791d/node_modules/node/bin/node]\n'
+  }

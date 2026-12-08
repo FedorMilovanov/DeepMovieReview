@@ -1,0 +1,131 @@
+--- a/scripts/report-interrupted-reader.mjs
++++ b/scripts/report-interrupted-reader.mjs
+@@ -3,6 +3,47 @@
+ // never changes or substitutes for the failing audit.
+ import { existsSync, readFileSync } from "node:fs";
+ import { workflowError } from "./lib/audit-report.mjs";
++
++// Bound the emitted workflow command, not the unescaped JavaScript string.
++// Count UTF-8 bytes and retain complete code points/escape tokens at both ends.
++function boundedWorkflowError(message) {
++  const maximum = 4096;
++  // Only encode a bounded candidate. Encoding or Array.from on the whole log
++  // can exhaust the diagnostic process before it emits its bounded output.
++  if (message.length <= maximum) {
++    const encoded = workflowError(message);
++    if (Buffer.byteLength(encoded, "utf8") <= maximum) return encoded;
++  }
++  const prefix = workflowError("");
++  const encode = value => workflowError(value).slice(prefix.length);
++  const marker = encode("\n… diagnostic truncated …\n");
++  const available = maximum - Buffer.byteLength(prefix + marker, "utf8");
++  let head = "", tail = "", headBytes = 0, tailBytes = 0, left = 0;
++  for (; left < message.length;) {
++    const point = String.fromCodePoint(message.codePointAt(left));
++    const token = encode(point);
++    const bytes = Buffer.byteLength(token, "utf8");
++    if (headBytes + bytes > Math.floor(available / 2)) break;
++    head += token;
++    headBytes += bytes;
++    left += point.length;
++  }
++  for (let right = message.length; right > left;) {
++    let start = right - 1;
++    const last = message.charCodeAt(start);
++    if (last >= 0xdc00 && last <= 0xdfff && start > left) {
++      const previous = message.charCodeAt(start - 1);
++      if (previous >= 0xd800 && previous <= 0xdbff) start--;
++    }
++    const token = encode(message.slice(start, right));
++    const bytes = Buffer.byteLength(token, "utf8");
++    if (tailBytes + bytes > available - headBytes) break;
++    tail = token + tail;
++    tailBytes += bytes;
++    right = start;
++  }
++  return prefix + head + marker + tail;
++}
+ 
+ const engines = ["chromium", "firefox", "webkit"];
+ const paths = [
+@@ -43,9 +84,6 @@
+         checks: report.results?.length, recent: report.results?.slice(-3), failures: report.failures ?? report.errors }, null, 2);
+     } catch { /* keep the incomplete bytes as diagnostic evidence */ }
+   }
+-  // GitHub truncates an individual annotation around 4096 characters. Leave
+-  // room for its prefix so both identity/first failure and the tail survive.
+-  const excerpt = body.length <= 3400 ? body : `${body.slice(0, 1650)}\n… diagnostic truncated …\n${body.slice(-1650)}`;
+-  console.log(workflowError(`Interrupted audit diagnostic: ${path} (bounded to 3400 characters)\n${excerpt}`));
++  console.log(boundedWorkflowError(`Interrupted audit diagnostic: ${path} (bounded to 4096 escaped UTF-8 bytes)\n${body}`));
+ }
+-if (!found) console.log(workflowError("Browser audit failed before any audit or server log was available."));
++if (!found) console.log(boundedWorkflowError("Browser audit failed before any audit or server log was available."));
+--- a/tests/interrupted-reader-diagnostics.test.mjs
++++ b/tests/interrupted-reader-diagnostics.test.mjs
+@@ -8,13 +8,13 @@
+ 
+ // Override only for A/B against immutable archived scripts; never affects product.
+ const script = process.env.DMR_DIAGNOSTIC_SCRIPT ?? resolve(dirname(fileURLToPath(import.meta.url)), "../scripts/report-interrupted-reader.mjs");
+-function run(path, body) {
++function run(path, body, nodeArgs = []) {
+   const cwd = mkdtempSync(join(tmpdir(), "dmr-diagnostic-test-"));
+   try {
+     const file = join(cwd, path);
+     mkdirSync(dirname(file), { recursive: true });
+     writeFileSync(file, body);
+-    const stdout = execFileSync(process.execPath, [script], { cwd, encoding: "utf8", timeout: 10000 });
++    const stdout = execFileSync(process.execPath, [...nodeArgs, script], { cwd, encoding: "utf8", timeout: 10000, stdio: ["ignore", "pipe", "pipe"] });
+     const line = stdout.split("\n").find(line => line.includes(`diagnostic: ${path} `));
+     assert.ok(line, `Missing diagnostic for ${path}`);
+     assert.ok(line.startsWith("::error title=Browser audit::"));
+@@ -49,6 +49,49 @@
+   assert.ok(line.includes("100%25%0D%0A::warning::injected"));
+   assert.ok(line.endsWith("TAIL"));
+   assert.ok(line.includes("diagnostic truncated"));
+-  assert.ok(line.length < 3900);
++  assert.ok(Buffer.byteLength(line, "utf8") <= 4096);
+   assert.ok(!line.includes("\r"));
+ });
++
++for (const [label, value] of [["percent", "%"], ["CRLF", "\r\n"], ["unicode", "Кадр🎬"], ["mixed", "%\r\nКадр🎬"]]) {
++  test(`escaped UTF-8 annotation budget includes prefix for ${label}`, () => {
++    const line = run("browser-audit/canonical-reader/report.json", JSON.stringify({ errors: ["BEGIN" + value.repeat(6000) + "END"] }));
++    assert.ok(Buffer.byteLength(line, "utf8") <= 4096, `encoded bytes: ${Buffer.byteLength(line, "utf8")}`);
++    assert.ok(line.includes("BEGIN"));
++    assert.ok(line.includes("END"));
++    assert.ok(line.includes("diagnostic truncated"));
++    assert.ok(!line.includes("\ufffd"));
++    assert.ok(!line.includes("\r"));
++    assert.ok(!line.includes("\n"));
++  });
++}
++
++test("short escaped Unicode diagnostic is preserved without truncation", () => {
++  const line = run("browser-audit/canonical-reader/report.json", JSON.stringify({ errors: ["Кадр 🎬 100%"] }));
++  assert.ok(line.includes("Кадр 🎬 100%25"));
++  assert.ok(!line.includes("diagnostic truncated"));
++});
++
++for (const value of ["%", "\r\n", "Кадр🎬", "%\r\nКадр🎬"]) {
++  test(`malformed raw log stays within escaped byte budget: ${JSON.stringify(value)}`, () => {
++    const line = run("browser-audit/canonical-reader/report.json", "BEGIN" + value.repeat(6000) + "END");
++    assert.ok(Buffer.byteLength(line, "utf8") <= 4096);
++    assert.ok(line.includes("BEGIN"));
++    assert.ok(line.endsWith("END"));
++    assert.ok(!line.includes("\ufffd"));
++    assert.ok(!line.includes("\r"));
++    assert.ok(!line.includes("\n"));
++  });
++}
++
++
++test("large malformed diagnostic retains endpoints under a limited heap", () => {
++  // A real CLI subprocess: the old Array.from formatter exhausts this heap.
++  // This bounds formatter overhead, not readFileSync/JSON.parse input memory.
++  const line = run("browser-audit/canonical-reader/report.json",
++    "BEGIN" + "x".repeat(32 * 1024 * 1024) + "END", ["--max-old-space-size=128"]);
++  assert.ok(Buffer.byteLength(line, "utf8") <= 4096);
++  assert.ok(line.includes("BEGIN"));
++  assert.ok(line.endsWith("END"));
++  assert.ok(!line.includes("\ufffd"));
++});

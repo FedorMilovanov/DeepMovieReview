@@ -8,13 +8,13 @@ import { fileURLToPath } from "node:url";
 
 // Override only for A/B against immutable archived scripts; never affects product.
 const script = process.env.DMR_DIAGNOSTIC_SCRIPT ?? resolve(dirname(fileURLToPath(import.meta.url)), "../scripts/report-interrupted-reader.mjs");
-function run(path, body) {
+function run(path, body, nodeArgs = []) {
   const cwd = mkdtempSync(join(tmpdir(), "dmr-diagnostic-test-"));
   try {
     const file = join(cwd, path);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, body);
-    const stdout = execFileSync(process.execPath, [script], { cwd, encoding: "utf8", timeout: 10000 });
+    const stdout = execFileSync(process.execPath, [...nodeArgs, script], { cwd, encoding: "utf8", timeout: 10000, stdio: ["ignore", "pipe", "pipe"] });
     const line = stdout.split("\n").find(line => line.includes(`diagnostic: ${path} `));
     assert.ok(line, `Missing diagnostic for ${path}`);
     assert.ok(line.startsWith("::error title=Browser audit::"));
@@ -83,3 +83,15 @@ for (const value of ["%", "\r\n", "Кадр🎬", "%\r\nКадр🎬"]) {
     assert.ok(!line.includes("\n"));
   });
 }
+
+
+test("large malformed diagnostic retains endpoints under a limited heap", () => {
+  // A real CLI subprocess: the old Array.from formatter exhausts this heap.
+  // This bounds formatter overhead, not readFileSync/JSON.parse input memory.
+  const line = run("browser-audit/canonical-reader/report.json",
+    "BEGIN" + "x".repeat(32 * 1024 * 1024) + "END", ["--max-old-space-size=128"]);
+  assert.ok(Buffer.byteLength(line, "utf8") <= 4096);
+  assert.ok(line.includes("BEGIN"));
+  assert.ok(line.endsWith("END"));
+  assert.ok(!line.includes("\ufffd"));
+});

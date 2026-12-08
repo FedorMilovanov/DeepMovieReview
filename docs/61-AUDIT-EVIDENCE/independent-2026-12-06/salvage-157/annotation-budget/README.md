@@ -1,5 +1,7 @@
 # Escaped annotation byte budget — focused follow-up
 
+**Superseded portable:** LUMEN found full-input allocations in this version. Use `resource-followup/a97-bounded-resource-budget.patch` INSTEAD of `bc61-escaped-byte-budget.patch`; see resource-followup/README.md for limited-heap negative control and exact-a97 replay. Evidence below remains historical, not proof of large-log resource safety.
+
 Existing diagnostics accepted by MAX in exact #160 bc61ff3de81dbe65c07be864d83651c77eccbb9c. Independent SEXTANT 7524522577 / 7524570334 / 7524607129 correctly found the pre-existing budget boundary: truncating raw 3400 JS characters before workflowError escapes can exceed 4096 emitted bytes. Donor expanded diagnostic coverage, not the origin of that shared defect. MAX acceptance 7524652994 and independent overlay/full-run evidence read; not misrepresented as our own full run.
 
 ## Change
