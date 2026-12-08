@@ -1,0 +1,297 @@
+From 9eb71f89c73025e1e72fe773c10e4e6343035708 Mon Sep 17 00:00:00 2001
+From: LOGOS <logos@dmr>
+Date: Tue, 8 Dec 2026 21:51:24 +0000
+Subject: [PATCH] LOGOS gates for the MAX candidate
+
+---
+ tests/absence-claim-marking.test.mjs | 65 ++++++++++++++++++++
+ tests/absence-notice-render.test.ts  | 91 ++++++++++++++++++++++++++++
+ tests/spoiler-ladder.test.mjs        | 45 ++++++++++++++
+ tests/study-return-anchor.test.mjs   | 53 ++++++++++++++++
+ 4 files changed, 254 insertions(+)
+ create mode 100644 tests/absence-claim-marking.test.mjs
+ create mode 100644 tests/absence-notice-render.test.ts
+ create mode 100644 tests/spoiler-ladder.test.mjs
+ create mode 100644 tests/study-return-anchor.test.mjs
+
+diff --git a/tests/absence-claim-marking.test.mjs b/tests/absence-claim-marking.test.mjs
+new file mode 100644
+index 0000000..27a36e7
+--- /dev/null
++++ b/tests/absence-claim-marking.test.mjs
+@@ -0,0 +1,65 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++
++// SEXTANT 7525514231, addressed to LOGOS: an ArticleCorrectionTable row with
++// absentFromMaster=true renders under the column «Что удалось проверить» and
++// looks exactly like a verified correction. The component never reads
++// absentFromMaster, so the reader is told that a beat is absent as though the
++// material had been checked and the absence found.
++//
++// A claim of absence is the weakest kind of claim: no scan of the master proves
++// that something is not there. It must say so on screen — «заявлено, не
++// проверено» — instead of borrowing the authority of the column above it.
++
++const table = readFileSync("src/components/film-article/article-correction-table.tsx", "utf8");
++
++test("an absence row is marked as a claim, not a checked result", () => {
++  assert.ok(
++    /absentFromMaster/.test(table),
++    "the correction table must read absentFromMaster; today it prints the row as verified",
++  );
++
++  // The marker must be visible text, not only an attribute or aria label.
++  const marker = table.match(/<small className="articleTableAbsence"[^>]*>\s*([^<]+)</);
++  assert.ok(marker, "a visible absence marker must exist as rendered text");
++  assert.match(
++    marker[1],
++    /заявлен[оа]?,?\s*но не проверен/i,
++    `the marker must say the claim is not verified, got: ${marker[1]}`,
++  );
++});
++
++test("the absence marker is emitted only for absence rows", () => {
++  // SEXTANT cd53a366: matching `{row.absentFromMaster ?` and `: null}` separately
++  // also matched the INVERTED component
++  //     {row.absentFromMaster ? null : (<small …>)}
++  // which prints the notice on cited rows and on no absence row. The operator
++  // and its branches must be read together, in one expression.
++  assert.match(
++    table,
++    /\{row\.absentFromMaster\s*\?\s*\(?\s*<small className="articleTableAbsence"/,
++    "the marker must be the ABSENT branch of absentFromMaster, not its negation",
++  );
++  assert.doesNotMatch(
++    table,
++    /\{row\.absentFromMaster\s*\?\s*null\s*:/,
++    "the inverted form prints the notice on cited corrections",
++  );
++});
++
++test("the column header does not claim the absence was verified", () => {
++  // «Что удалось проверить» promises a check. An absence row has none, so the
++  // visible marker has to contradict that promise explicitly.
++  const header = table.match(/<th scope="col">([^<]+)<\/th>/g) ?? [];
++  assert.ok(header.length >= 2, "both columns must exist");
++  assert.ok(
++    /заявлено, но не проверено/i.test(table),
++    "the table must contain the disclaimer text somewhere for absence rows",
++  );
++});
++
++test("the check is not vacuous: the old component would be caught", () => {
++  const old = '<span>{row.onScreen}</span>';
++  assert.equal(/absentFromMaster/.test(old), false, "a row printed without reading the flag must be reported");
++});
+diff --git a/tests/absence-notice-render.test.ts b/tests/absence-notice-render.test.ts
+new file mode 100644
+index 0000000..534ae9b
+--- /dev/null
++++ b/tests/absence-notice-render.test.ts
+@@ -0,0 +1,91 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { createElement } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++import { ArticleCorrectionTable } from "../src/components/film-article/article-correction-table";
++import type { ArticleBlock } from "../src/lib/film-package";
++
++// SEXTANT `cd53a366`, addressed to LOGOS: the first version of
++// tests/absence-claim-marking.test.mjs read source text with regular
++// expressions, so the inverted component
++//
++//   row.absentFromMaster ? null : (<small className="articleTableAbsence">…)
++//
++// kept that suite at 4/4 PASS while printing the notice on every *cited* row
++// and on no absence row — the exact opposite of the contract. A regex cannot
++// see which branch executes.
++//
++// This suite renders the real component and asserts on the markup that reaches
++// the reader: a claim of absence carries the notice, a cited correction does
++// not. The inversion above fails here on both halves at once.
++
++const NOTICE = "Заявлено, но не проверено";
++
++function correctionsBlock(absent: boolean): Extract<ArticleBlock, { kind: "corrections" }> {
++  return {
++    id: absent ? "corrections-absent" : "corrections-cited",
++    kind: "corrections",
++    caption: "Поправки после сверки",
++    contentSpoilerLevel: "NONE",
++    rows: [
++      {
++        id: absent ? "row-absent" : "row-cited",
++        commonClaim: "Ходовое утверждение",
++        onScreen: "Что видно на экране",
++        contentSpoilerLevel: "NONE",
++        ...(absent
++          ? { absentFromMaster: true, absenceOf: "sound" as const, absenceBasis: "audio-audit" as const }
++          : { evidenceIds: ["ev-cited"] }),
++      },
++    ],
++  };
++}
++
++function render(absent: boolean): string {
++  return renderToStaticMarkup(
++    createElement(ArticleCorrectionTable, {
++      block: correctionsBlock(absent),
++      filmSlug: "the-truman-show",
++      spoilerLevel: "NONE",
++      describeMeasurement: () => undefined,
++    }),
++  );
++}
++
++test("an absence row renders the notice, a cited row does not", () => {
++  const absentHtml = render(true);
++  const citedHtml = render(false);
++
++  assert.ok(
++    absentHtml.includes(NOTICE),
++    "a row claiming the beat is absent must tell the reader the claim is unverified",
++  );
++  assert.ok(
++    !citedHtml.includes(NOTICE),
++    "a cited correction was checked; the absence notice there would be a false disclaimer",
++  );
++});
++
++test("the notice sits inside the absence cell, not somewhere in the page", () => {
++  // Presence alone would also pass if the notice leaked into a caption or a
++  // legend. Anchor it to the row it explains.
++  const absentHtml = render(true);
++  const rowStart = absentHtml.indexOf('id="row-absent"');
++  assert.ok(rowStart > 0, "the absence row must be rendered with its own id");
++  const rowHtml = absentHtml.slice(rowStart);
++  const noticeAt = rowHtml.indexOf(NOTICE);
++  assert.ok(noticeAt > 0, "the notice must be inside the absence row");
++  assert.ok(
++    noticeAt < rowHtml.indexOf("</tr>"),
++    "the notice must be printed before the row closes, when the reader is looking at it",
++  );
++});
++
++test("the notice is visible text with its class, not an attribute alone", () => {
++  const absentHtml = render(true);
++  assert.match(
++    absentHtml,
++    /<small class="articleTableAbsence" data-absence-claim="true">\s*Заявлено, но не проверено/,
++    "the marker must be rendered text carrying the styling hook",
++  );
++});
+diff --git a/tests/spoiler-ladder.test.mjs b/tests/spoiler-ladder.test.mjs
+new file mode 100644
+index 0000000..c8d359b
+--- /dev/null
++++ b/tests/spoiler-ladder.test.mjs
+@@ -0,0 +1,45 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++
++// LOGOS lane: spoiler navigation.
++//
++// The article ends each visible level with one promise: «Открыть следующую
++// часть», linking to ?spoilers=<next>#<next section>. The anchor lives on the
++// TARGET level, not the current one — measured on a production build, all four
++// raises land on an existing section there and never skip a level:
++//   NONE -> minor#machine   MINOR -> major#cast
++//   MAJOR -> ending#props   ENDING -> full#verdict
++//
++// The risk this pins: a raise that jumps a level would show MORE than the
++// reader agreed to, and a raise pointing at an id that does not exist on the
++// target level is a dead door. Both are silent in HTML and invisible to a
++// screenshot check.
++
++const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
++
++test("the reveal link raises by exactly one level and keeps the anchor", () => {
++  const link = view.match(/href=\{withSpoilerQuery\(`\$\{pathname\}#\$\{nextSection\.id\}`, nextHiddenLevel\)\}/);
++  assert.ok(link, "the reveal link must carry the next level AND the next section id");
++
++  // The target id must be the section that becomes visible, not an arbitrary one.
++  assert.ok(
++    /const nextSection = article\.sections\[visibleSections\.length\]/.test(view),
++    "the reveal target must be the first hidden section",
++  );
++});
++
++test("the reveal is offered only when something is actually hidden", () => {
++  assert.ok(
++    /\{nextHiddenLevel && nextSection \? \(/.test(view),
++    "a complete article must not offer a next part",
++  );
++});
++
++test("the check is not vacuous: a jump or a bare link would be caught", () => {
++  const skipLevel = 'href={withSpoilerQuery(`${pathname}#${nextSection.id}`, "FULL")}';
++  assert.equal(/nextHiddenLevel\)\}/.test(skipLevel), false, "a fixed level must be reported");
++
++  const deadDoor = 'href={withSpoilerQuery(pathname, nextHiddenLevel)}';
++  assert.equal(/#\$\{nextSection\.id\}/.test(deadDoor), false, "a link without the anchor must be reported");
++});
+diff --git a/tests/study-return-anchor.test.mjs b/tests/study-return-anchor.test.mjs
+new file mode 100644
+index 0000000..5f6340b
+--- /dev/null
++++ b/tests/study-return-anchor.test.mjs
+@@ -0,0 +1,53 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++
++// LOGOS lane: reader -> study -> article round trip.
++//
++// The reading layer offers a study after a specific paragraph
++// (config.articleAnchorBlockId, validated against the same article at
++// projection time). The way BACK has to land on that paragraph. Before this
++// fix the header link "Читать главу в статье" returned to the top of the
++// article, so a reader who came from a paragraph lost their place — the one
++// thing the round trip exists to preserve.
++//
++// Measured on a production build before the fix:
++//   «Читать главу в статье →» -> /films/the-truman-show?spoilers=full
++// after:
++//   ... -> /films/the-truman-show?spoilers=full#truman-article-duel-kitchen
++
++const projection = readFileSync("src/lib/scene-study.ts", "utf8");
++const view = readFileSync("src/components/film-study/scene-study.tsx", "utf8");
++
++test("the projection carries the article anchor", () => {
++  assert.ok(
++    /articleAnchorBlockId\?:\s*string;/.test(projection),
++    "the projected study must expose the anchor block",
++  );
++  assert.ok(
++    /articleAnchorBlockId:\s*config\.articleAnchorBlockId/.test(projection),
++    "the projection must pass the configured anchor through",
++  );
++});
++
++test("the return link lands on the anchor, not the top of the article", () => {
++  const header = view.match(/<Link href=\{articleBase\}>Читать главу в статье/);
++  assert.ok(header, "the header return link must exist");
++  assert.ok(
++    /study\.articleAnchorBlockId \? `#\$\{study\.articleAnchorBlockId\}` : ""/.test(view),
++    "the return target must append the anchor when one is configured",
++  );
++});
++
++test("the anchor is still validated before it can be used", () => {
++  // A dead fragment would be worse than landing at the top.
++  assert.ok(
++    /if \(config\.articleAnchorBlockId && !articleAnchorIds\.has\(config\.articleAnchorBlockId\)\) return \{ state: "missing" \}/.test(projection),
++    "an anchor missing from this film's article must fail closed",
++  );
++});
++
++test("the check is not vacuous: a bare article link would be caught", () => {
++  const old = 'const articleBase = withSpoilerQuery(study.articleHref, study.readerLevel);';
++  assert.equal(/articleAnchorBlockId/.test(old), false, "a link without the anchor must be reported");
++});
+-- 
+2.39.5
+
