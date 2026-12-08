@@ -1,5 +1,4 @@
 import { getFilmPackageBySlug } from "@/data/film-registry";
-import { isPreviewContentEnabled } from "@/data/site-config";
 
 /** One animated cover on the first-screen reel. Media are the owner's own
  * generated loops (Seedance / MiniMax); the registry stays the only source of
@@ -34,30 +33,45 @@ const reelMedia = [
   },
 ] as const;
 
+/** Build the reel entries for one media row against the film registry. */
+function reelEntry(media: (typeof reelMedia)[number], published: boolean): CoverReelEntry {
+  const filmPackage = getFilmPackageBySlug(media.slug);
+  if (!filmPackage) throw new Error(`reel media names an unknown film: ${media.slug}`);
+  return {
+    slug: media.slug,
+    title: filmPackage.film.title,
+    year: filmPackage.film.year,
+    teaser: published ? filmPackage.film.catalogTeaser : undefined,
+    href: published ? `/films/${media.slug}` : undefined,
+    statusLabel: published ? "Опубликовано" : "В разработке",
+    poster: media.poster,
+    video: media.video,
+    width: media.width,
+    height: media.height,
+  };
+}
+
+/** The static published projection of the reel.
+ *
+ * Shape-(1) preview fix (docs/77): this function must stay free of the preview
+ * flag. A static route renders once, at build time, so a flag read here freezes
+ * the build value into the served bytes — the whole `/`-leak class. Draft cards
+ * never travel through this projection; they arrive per request through
+ * `getDraftCoverReelEntries()` behind the runtime gate
+ * (`src/app/api/preview-cover-reel/route.ts`). */
 export function getCoverReel(): CoverReelEntry[] {
-  const previewContentEnabled = isPreviewContentEnabled();
-  return reelMedia.flatMap((media) => {
-    const filmPackage = getFilmPackageBySlug(media.slug);
-    if (!filmPackage) return [];
-    // A film that is not published is a draft on every other surface: its routes
-    // `notFound()`, the sitemap and the film index leave it out, unless preview
-    // content is enabled. The reel was the only surface that printed a draft
-    // title into the public build, and ci.yml's public smoke forbids that marker
-    // on `/`. Preview/authoring builds keep both cards, so the signed visual is
-    // unchanged; the public build shows the published card only.
-    if (filmPackage.film.status !== "published" && !previewContentEnabled) return [];
-    const published = filmPackage.film.status === "published";
-    return [{
-      slug: media.slug,
-      title: filmPackage.film.title,
-      year: filmPackage.film.year,
-      teaser: published ? filmPackage.film.catalogTeaser : undefined,
-      href: published ? `/films/${media.slug}` : undefined,
-      statusLabel: published ? "Опубликовано" : "В разработке",
-      poster: media.poster,
-      video: media.video,
-      width: media.width,
-      height: media.height,
-    }];
-  });
+  return reelMedia
+    .filter((media) => getFilmPackageBySlug(media.slug)?.film.status === "published")
+    .map((media) => reelEntry(media, true));
+}
+
+/** The draft half of the reel, for request-time delivery only.
+ *
+ * Deliberately does not read the flag either: the gate is read at request time
+ * by the route handler, so the same module cannot freeze a build value even if
+ * imported from the wrong place. */
+export function getDraftCoverReelEntries(): CoverReelEntry[] {
+  return reelMedia
+    .filter((media) => getFilmPackageBySlug(media.slug)?.film.status !== "published")
+    .map((media) => reelEntry(media, false));
 }

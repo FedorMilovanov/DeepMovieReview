@@ -43,6 +43,9 @@
     "src/data/films/the-truman-show-article.ts",
     "src/data/films/the-truman-show-stills.ts",
     "src/data/film-registry.ts",
+    "src/data/cover-reel.ts",
+    "src/data/site-config.ts",
+    "src/app/api/preview-cover-reel/route.ts",
     "src/data/film-illustrations.ts",
     "src/data/films/the-truman-show-master-windows.ts"
   ]
