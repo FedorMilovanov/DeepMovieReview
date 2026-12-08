@@ -329,6 +329,19 @@ longer a defect in the product or in the audit. Its history on this PR, in order
      only while a read is outstanding, and a child-process test proves the
      process can exit on its own.
 
+5. **Run 6** (47960168987) is where the settle fix proved itself: the audit no
+   longer failed in the settle loop at all. It failed *earlier*, on
+   `POST /session/…/url: fetch failed` — the driver's socket died rather than
+   the budget expiring, inside a 90 s allowance, with no timeout reported. That
+   is a different defect and it is **not** diagnosed here. What it did expose is
+   a masking bug: on the way to the independent XCUITest, the audit called
+   `automation.restore()` unguarded, and a cold Simulator's `xcrun simctl spawn …
+   defaults read` can hang for the full 120 s budget — so run 5's annotation
+   named `spawnSync xcrun ETIMEDOUT` inside `restore()` instead of the
+   SafariDriver failure, and the fallback never ran. Cleanup is now attempted
+   under `try/catch`, recorded when it fails, and never stands in for the failure
+   it follows.
+
    The job also demonstrated its own fallback honestly: after the driver failure
    it attempted the independent XCUITest, which reported `spawnSync xcrun
    ETIMEDOUT`, and the annotation states plainly that no cause or current pass is
