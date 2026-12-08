@@ -32,7 +32,7 @@ Generated as a path-scoped diff from common base `4fc661b` to `044fe71`. `git ap
 4. CI inspects saved captures after audit failure;
 5. nested capture CLI fails on invalid manifests.
 
-Tests ran under Node 24 with the existing local `node_modules` linked into the disposable copy; no `npm ci`, full test/lint/build suite, or full suite on the assembled candidate was performed. This does not mean the patch is present in PR #160 or that any WebKit job ran with it: `6526f11`, `12ff898`, and current `bc61ff3` lack this inspector delta, and `bc61ff3`'s CI is queued. It proves scoped applicability and these focused controls only, not integration acceptance or a WebKit cause.
+After those focused controls passed, the complete `tests/style-contract.test.mjs` suite also passed **109/109** on the same patched disposable `bc61ff3` tree under Node 24. Both runs used the existing local `node_modules` linked into the disposable copy; no `npm ci`, repository-wide test/lint/build suite, or full suite on the assembled candidate was performed. This does not mean the patch is present in PR #160 or that any WebKit job ran with it: `6526f11`, `12ff898`, and current `bc61ff3` lack this inspector delta, and `bc61ff3`'s CI is queued. It proves scoped applicability and these focused controls only, not integration acceptance or a WebKit cause.
 
 ## WebKit evidence blocker
 
