@@ -1,0 +1,99 @@
+From 9f62690b216c709a176790c29db2af4d8e4f16d0 Mon Sep 17 00:00:00 2001
+From: PULSE <pulse@arena.local>
+Date: Tue, 8 Dec 2026 02:41:03 +0000
+Subject: [PATCH] fix(site-header): revoking ambient media detaches the emblem
+ source, not only pauses it
+
+SEXTANT live-revocation case: header hovered, caustics-hover.mp4 in flight,
+then Save-Data toggled on. pause() keeps the request open and the browser
+goes on buffering (45 kB observed after the toggle). Detach the source and
+re-run the load algorithm on every permission revocation (Save-Data, Lite,
+reduced motion, hidden tab) without marking failure, so the next permitted
+hover re-attaches the clip. Source-contract regression test added.
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ src/components/site-header.tsx | 29 +++++++++++++++++++++--------
+ tests/regression.test.ts       | 18 ++++++++++++++++++
+ 2 files changed, 39 insertions(+), 8 deletions(-)
+
+diff --git a/src/components/site-header.tsx b/src/components/site-header.tsx
+index bb24b9f..baed491 100644
+--- a/src/components/site-header.tsx
++++ b/src/components/site-header.tsx
+@@ -28,6 +28,26 @@ export function SiteHeader() {
+   // reduced motion, forced colors, Lite and visibility.
+   const emblemAllowed = hydrated && ambientMedia;
+ 
++  function endEmblemHover() {
++    emblemSession.current.generation++;
++    emblemVideoRef.current?.pause();
++  }
++
++  const [emblemPlaying, setEmblemPlaying] = useState(false);
++
++  // Revoking permission (Save-Data toggled, Lite, reduced motion, tab hidden)
++  // must stop the bytes, not only the picture: a paused <video> keeps its
++  // in-flight request alive and the browser goes on buffering the clip. Only
++  // detaching the source aborts that request. The next permitted hover
++  // re-attaches it, so this is not the failure path (`emblemFailed` stays).
++  function detachEmblemSource(video: HTMLVideoElement) {
++    video.pause();
++    if (!video.getAttribute("src")) return;
++    video.removeAttribute("src");
++    video.load();
++    setEmblemPlaying(false);
++  }
++
+   // One persistent video surface: poster = decoded first frame. Pausing
+   // leaves the actual decoded frame on screen, with no image substitution.
+   useEffect(() => {
+@@ -35,18 +55,11 @@ export function SiteHeader() {
+     const session = emblemSession.current;
+     if (!emblemAllowed) {
+       emblemSession.current.generation++;
+-      video?.pause();
++      if (video) detachEmblemSource(video);
+     }
+     return () => { session.generation++; video?.pause(); };
+   }, [emblemAllowed, pathname]);
+ 
+-  function endEmblemHover() {
+-    emblemSession.current.generation++;
+-    emblemVideoRef.current?.pause();
+-  }
+-
+-  const [emblemPlaying, setEmblemPlaying] = useState(false);
+-
+   function restoreEmblemPoster(video: HTMLVideoElement) {
+     emblemFailed.current = true;
+     emblemSession.current.generation++;
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index ccfe9d8..e5849ae 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -8436,3 +8436,21 @@ test("ambient media has one owner: Save-Data and constrained links keep every op
+   assert.equal(readDataSaver({ effectiveType: "slow-2g" }), true);
+   assert.equal(readDataSaver({ saveData: true, effectiveType: "4g" }), true, "an explicit Save-Data request on a fast link still wins");
+ });
++
++test("revoking ambient media detaches the emblem source: a paused video still downloads", () => {
++  // SEXTANT live-revocation case: the header is hovered, `caustics-hover.mp4`
++  // is in flight, then Save-Data is toggled on. `pause()` alone keeps the
++  // request open and the bytes keep arriving; only removing the source and
++  // re-running the load algorithm aborts it. The failure path (`restoreEmblemPoster`)
++  // already did this; the permission path must too, without marking failure,
++  // so a later permitted hover re-attaches the clip.
++  const header = readFileSync("src/components/site-header.tsx", "utf8");
++  const detach = /function detachEmblemSource\(video: HTMLVideoElement\) \{([\s\S]*?)\n  \}/.exec(header)?.[1] ?? "";
++  assert.ok(detach, "the header owns a detach routine for revoked permission");
++  assert.match(detach, /video\.removeAttribute\("src"\)/, "revocation removes the source");
++  assert.match(detach, /video\.load\(\)/, "revocation re-runs the load algorithm so the in-flight request is aborted");
++  assert.ok(!/emblemFailed\.current = true/.test(detach), "revocation is not a failure: the next permitted hover may re-attach");
++  const revoke = /if \(!emblemAllowed\) \{([\s\S]*?)\n    \}/.exec(header)?.[1] ?? "";
++  assert.match(revoke, /detachEmblemSource\(video\)/, "the permission effect detaches instead of only pausing");
++  assert.ok(!/^\s*video\?\.pause\(\);\s*$/m.test(revoke), "a bare pause() is exactly the regression: bytes keep flowing");
++});
+-- 
+2.39.5
+

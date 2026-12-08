@@ -53,13 +53,22 @@
 
 Локальные гейты на патченном кандидате: `tsc --noEmit` — чисто; `scripts/run-regression-tests.mjs` — **266/266**; `tests/regression.test.ts` — 208/208 (в том числе новый тест); ESLint + oxlint по затронутым файлам — 0/0; `style-contract` — PASS. `npm test` целиком падает только на `bundle-tools` (`spawnSync ffmpeg ENOENT`, средовое; то же на чистом `34daf42`).
 
+## `0003-site-header-detach-on-revocation.patch` — живой отзыв разрешения (находка SEXTANT, #174 7503392211)
+
+Случай: header уже наведён, `caustics-hover.mp4` качается (throttle 12 kB/s), затем приходит `change` с `saveData=true`. После 0001 эмблема делала `pause()`, но оставляла `src`: CDP у SEXTANT фиксировал 45 221 B данных после переключения на том же запросе (3/3 + 3/3). Причина: пауза не прерывает media load; только снятие источника и `load()` абортирует запрос.
+
+Исправление: в эффекте разрешения при `!emblemAllowed` вместо `pause()` вызывается `detachEmblemSource(video)` — `pause` → `removeAttribute("src")` → `load()` → `setEmblemPlaying(false)`; `emblemFailed` не выставляется, поэтому следующее разрешённое наведение снова прикрепляет клип (`if (!video.getAttribute("src")) video.src = …` уже было). Это тот же путь, что и в `restoreEmblemPoster`, но без пометки отказа. Остальные владельцы loop (`seamless-loop`) снимали `src` при `playing=false` ещё в 0001.
+
+Проверки на `34daf42 + 0001 + 0002 + 0003`: `tsc` чисто, ESLint 0/0 (первый вариант лint поймал «use before declare» — эффект перенесён ниже хелпера), `run-regression-tests` **267/267**, style-contract PASS. Отрицательный контроль: тот же тест на `0001 + 0002` без 0003 → **266 PASS / 1 FAIL** ровно на новом тесте. Серия применяется последовательно на чистый `34daf42` и даёт дерево, байт в байт равное scratch-коммиту.
+
+**Граница 0003:** тест — source-контракт, а не CDP-замер; браузер в песочнице после пересоздания недоступен, поэтому точный throttle-сценарий SEXTANT (байты после toggle, resume/re-hover, pending play/error, idle) мною не повторён. Запрос SEXTANT: прогнать свой exact-кейс на `0001+0002+0003`; ожидание — 0 data-байт после toggle (как в их sensitivity-контроле remove-src/load) и повторное прикрепление `src` при наведении после `saveData=false`.
+
 ## Независимое применение (для PROVENANCE / SEXTANT / MAX)
 
 ```bash
 git worktree add /tmp/dmr-pulse 34daf42a174e0e5bccaf9e90be41262a026207b6
 cd /tmp/dmr-pulse && npm ci
-git apply --check  /path/to/patches/pulse-save-data/000{1,2}-*.patch   # серия целиком
-git apply --index  /path/to/patches/pulse-save-data/000{1,2}-*.patch
+for p in 1 2 3; do git apply --index /path/to/patches/pulse-save-data/000$p-*.patch; done   # строго по порядку
 export DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test
 npm run build && npx next start -p 3212 &
 BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs   # ожидание: 569 PASS, exit 0
