@@ -1,0 +1,57 @@
+{
+  "ref": "f7c6c17009f64895dc80a96bf1b769ce8936a17f",
+  "rows": [
+    {
+      "slug": "the-truman-show",
+      "result": [
+        {
+          "kind": "paragraph",
+          "id": "truman-article-machine-rain",
+          "text": "Own text"
+        },
+        {
+          "kind": "timeline",
+          "id": "truman-article-machine-rain-frames",
+          "items": [
+            {
+              "id": "truman-article-anchor-rain",
+              "still": {
+                "src": "/the-truman-show.jpg"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "timeline",
+          "id": "own-timeline",
+          "items": []
+        }
+      ]
+    },
+    {
+      "slug": "other-film",
+      "result": [
+        {
+          "kind": "paragraph",
+          "id": "truman-article-machine-rain",
+          "text": "Own text"
+        },
+        {
+          "kind": "timeline",
+          "id": "own-timeline",
+          "items": [
+            {
+              "id": "truman-article-anchor-rain",
+              "still": {
+                "src": "/other-film.jpg"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "perSlugCallbacks": "Truman paired dataset, other/unknown slugs unresolved; both validation call sites scoped",
+  "diagram": "explicit slug guard confirmed in source only",
+  "limits": "Exact placement function + exact registry callback execution with injected dataset stub. Not full film validation, SSR/noJS/spoiler/focus, renderer screenshot or complete data-driven placement architecture."
+}
