@@ -1,0 +1,12 @@
+import { chromium } from '/home/user/pw/node_modules/playwright-core/index.mjs';
+const dir = '/home/user/DeepMovieReview/docs/61-AUDIT-EVIDENCE/arena-43849a52/product-w08-pr184-art-review';
+const browser = await chromium.launch({ executablePath: '/tmp/chromium', args: ['--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 2 });
+await page.goto('http://127.0.0.1:3228/films/the-truman-show', { waitUntil: 'load' });
+await page.waitForTimeout(600);
+await page.evaluate(() => document.querySelector('.articleByline').scrollIntoView({ block: 'center' }));
+await page.waitForTimeout(300);
+const r = await page.evaluate(() => { const b = document.querySelector('.articleByline').getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; });
+await page.screenshot({ path: `${dir}/pr184-byline-390.png`, clip: { x: 0, y: Math.max(0, r.y - 60), width: 390, height: 150 } });
+console.log('SHOT byline OK');
+await browser.close();
