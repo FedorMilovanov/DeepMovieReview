@@ -234,3 +234,48 @@ without the audit file rather than passing silently.
 
 Fix belongs to MAX/LUMEN — lower the budgets or raise the cap, but the three
 numbers move together and this test is where that is noticed.
+
+
+
+## Post-merge state: `main` = `c54249a5d` (2026-12-09 01:35Z)
+
+#160 is merged. Audited what the merged commit actually contains:
+
+| item | on `main` |
+|---|---|
+| `AUDIT_BUDGET_MS` | 330 min, against a 20-min `accessibility-axe` cap |
+| `ROUTE_BUDGET_MS` | 10 min |
+| `tests/static-indexing-routes.test.mjs` | **absent** |
+| `scripts/assert-static-indexing-routes.mjs` | **absent** |
+| `tests/audit-budget-fits-job.test.mjs` | **absent** |
+| `src/app/{robots,sitemap,page,methodology}` force-dynamic | **absent** |
+
+The budget finding is SCANNER's lane now (they published `guard-reachability.mjs`
+and `verify-budget-fix.mjs` reaching the same conclusion); LUMEN has the margin
+argument. No duplication from me.
+
+The indexing guard was mine and did not land. On a clean `c54249a5d`:
+`/methodology` and `/` are prerendered, both are in the sitemap, both inherit the
+layout's build-time verdict — guard exits 1.
+
+**D6-v2 applies clean to `main`** (`git apply --check` on a clean archive) and is
+measured there after rebuild:
+
+| | OPEN | CLOSED |
+|---|---|---|
+| `/robots.txt` | `Allow: /` | `Disallow: /` |
+| `/sitemap.xml` | 5 URLs | 0 URLs |
+| `/` | unmarked | `noindex` |
+| `/films` | unmarked | `noindex` |
+| `/methodology` | `index, follow` | `noindex, nofollow` |
+
+Nothing indexable remains prerendered. Guard PASS, 13/13.
+
+Scope of the remaining gap, stated narrowly: built and run with the CI env, `main`
+is correct. The gap is one-way — a deployment cannot be closed after a build that
+opened it — and it is nobody's blocker today. It is unguarded, which is the part
+that will bite a later edit.
+
+**Environment:** this sandbox dropped to Node 22.22.3; deps reinstalled with
+`--engine-strict=false`. The `main` build, both served modes and the guard tests
+above are Node-22 results.
