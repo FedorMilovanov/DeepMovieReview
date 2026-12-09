@@ -207,7 +207,7 @@ for (const width of [390, 320]) {
     await page.goto(BASE + "/films/the-truman-show", { waitUntil: "networkidle" });
     await page.waitForSelector(".siteHeader .brand", { timeout: 10000 });
     const name = await page.evaluate(() => {
-      const el = document.querySelector(".siteHeader .brandText");
+      const el = document.querySelector(".siteHeader .movieWordmark");
       const box = el?.getBoundingClientRect();
       const style = el ? getComputedStyle(el) : null;
       return {
@@ -217,7 +217,7 @@ for (const width of [390, 320]) {
       };
     });
     record(`publication name stays visible at ${width}px`,
-      name.display !== "none" && name.visibility !== "hidden" && name.w > 10 && name.h > 5 && /CAUSTICS/i.test(name.text),
+      name.display !== "none" && name.visibility !== "hidden" && name.w > 10 && name.h > 5 && /MOVIE/i.test(name.text) && /КИНО · ЧЕЛОВЕК · ИСТИНА/.test(name.text),
       `text="${name.text}" ${name.w}x${name.h} display=${name.display}`);
   } catch (e) {
     record(`publication name stays visible at ${width}px`, false, String(e).split("\n")[0]);
@@ -250,34 +250,49 @@ for (const width of [1440, 390]) {
   await ctx.close();
 }
 
-// Browser assert: a hover video that fails must leave a readable mark. The
-// media load algorithm drops the queued `pause` event, so a handler that trusts
-// `onPause` keeps the playing state set: the video has no source and the vector
-// idle face stays hidden, and the header shows an empty circle.
-{
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+// The replacement vector mark must stay visible, never request the retired
+// emblem video, preserve its geometry, and move only when policy permits.
+for (const reducedMotion of ["no-preference", "reduce"]) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion });
   const page = await ctx.newPage();
+  const oldRequests = [];
+  page.on("request", request => { if (request.url().includes("caustics-hover.mp4")) oldRequests.push(request.url()); });
   try {
-    await page.route("**/caustics-hover.mp4", route => route.abort());
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
-    await page.waitForSelector(".siteHeader .brand", { timeout: 10000 });
-    await page.locator(".siteHeader .brand").hover();
-    await page.waitForTimeout(1200);
-    const state = await page.evaluate(() => {
-      const video = document.querySelector(".brandEmblemVideo");
-      const idle = document.querySelector(".brandEmblem");
-      return {
-        src: video?.getAttribute("src") ?? null,
-        playing: video?.hasAttribute("data-playing") ?? false,
-        idleHidden: idle?.hasAttribute("data-hidden") ?? true,
-        idleBox: idle ? Math.round(idle.getBoundingClientRect().width) : 0,
-      };
+    const brand = page.locator(".siteHeader .movieBrand");
+    const mark = brand.locator(".movieBrandMark");
+    await brand.waitFor();
+    const before = await brand.boundingBox();
+    const allowed = await mark.getAttribute("data-motion-allowed") !== null;
+    const angle = () => mark.locator(".movieReel").first().getAttribute("transform");
+    const angleBefore = await angle();
+    await brand.hover();
+    await page.waitForTimeout(650);
+    const during = await angle();
+    const after = await brand.boundingBox();
+    const visible = await page.evaluate(() => {
+      const word = document.querySelector(".movieWordmark");
+      const letters = word?.querySelector(".movieLetters");
+      const tag = word?.querySelector(".movieTag");
+      if (!word || !letters || !tag) return false;
+      const a = letters.getBBox(), b = tag.getBBox();
+      const label = word.closest("a")?.getAttribute("aria-label") ?? "";
+      return word.getBoundingClientRect().width > 0 && b.x >= a.x && b.x + b.width <= a.x + a.width
+        && label.includes("MOVIE КИНО · ЧЕЛОВЕК · ИСТИНА");
     });
-    record("a failed emblem video leaves the idle face visible",
-      !state.src && !state.playing && !state.idleHidden && state.idleBox > 0,
-      `src=${state.src} playing=${state.playing} idleHidden=${state.idleHidden} idleWidth=${state.idleBox}`);
+    const active = await mark.getAttribute("data-active") !== null;
+    await page.mouse.move(900, 600);
+    await page.waitForTimeout(1800);
+    const settled = await angle();
+    await page.waitForTimeout(250);
+    const stopped = await angle() === settled;
+    record(`MOVIE vector mark: visible, bounded, policy-aware and settled (${reducedMotion})`,
+      visible && oldRequests.length === 0 && !!before && !!after && before.width === after.width && before.height === after.height
+        && (allowed ? active && during !== angleBefore : !active && during === angleBefore)
+        && (reducedMotion !== "reduce" || !allowed) && stopped,
+      `visible=${visible} allowed=${allowed} active=${active} stopped=${stopped} oldRequests=${oldRequests.length}`);
   } catch (e) {
-    record("a failed emblem video leaves the idle face visible", false, String(e).split("\n")[0]);
+    record(`MOVIE vector mark (${reducedMotion})`, false, String(e).split("\n")[0]);
   }
   await ctx.close();
 }

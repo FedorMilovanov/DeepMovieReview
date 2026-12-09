@@ -153,64 +153,74 @@
   }
 }
 
-/* Brand and navigation share the observatory identity on every route. */
-.siteHeader .brand { gap:.6rem; min-width:44px; min-height:44px; justify-content:center; flex-shrink:0; }
-.siteHeader .brandMark { display:flex; flex:none; inline-size:40px; block-size:40px; position:relative; isolation:isolate; padding:0; border:0; border-radius:50%; overflow:hidden; }
-/* A single circular viewport for poster and every decoded video frame.
-   The loop transition is encoded in the media, not layered in CSS. The video
-   is the base layer; the vector emblem sits above it and cross-fades out while
-   the owner's hover film plays, then returns when it pauses. */
-.siteHeader .brandEmblemVideo { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; border-radius:50%; opacity:0; transition:opacity .35s ease; }
-.siteHeader .brandEmblemVideo[data-playing] { opacity:1; }
-.siteHeader .brandEmblem { position:absolute; inset:0; width:100%; height:100%; color:#d9c193; pointer-events:none; transition:opacity .35s ease; }
-.siteHeader .brandEmblem[data-hidden] { opacity:0; }
-.siteHeader .brandEmblemGlint { color:#f5dfb3; opacity:0; transform-box:fill-box; transform-origin:center; }
-.siteHeader .brandEmblem[data-animated] .brandEmblemGlint { opacity:.9; animation:brandEmblemGlint 14s linear infinite; }
-/* Variant 1, the owner's pick: paired caustic arcs (40s) against two faint
-   outer whispers (60s reverse). The whispers breathe within their own faint
-   range so the drawing stays exactly the chosen one. */
-.siteHeader .brandEmblemSwirlA,.siteHeader .brandEmblemSwirlB { transform-box:view-box; transform-origin:50% 50%; }
-.siteHeader .brandEmblem[data-animated] .brandEmblemSwirlA { animation:brandVortexA 40s linear infinite; }
-.siteHeader .brandEmblem[data-animated] .brandEmblemSwirlB { animation:brandVortexB 60s linear infinite reverse; }
-.siteHeader .brandEmblem[data-animated] .brandEmblemEcho { animation:brandEmblemEcho 5s ease-in-out infinite alternate; }
-@keyframes brandEmblemGlint { to { transform:rotate(360deg); } }
-@keyframes brandEmblemEcho { from { opacity:.3; } to { opacity:.5; } }
-@keyframes brandVortexA { to { transform:rotate(360deg); } }
-@keyframes brandVortexB { to { transform:rotate(360deg); } }
-@media (prefers-reduced-motion:reduce) { .siteHeader .brandEmblemGlint,.siteHeader .brandEmblemEcho,.siteHeader .brandEmblemSwirlA,.siteHeader .brandEmblemSwirlB { animation:none; } }
-@media (forced-colors:active) { .siteHeader .brandEmblem { color:CanvasText; } .siteHeader .brandEmblemGlint { opacity:0; } }
-@media (forced-colors:active) { .siteHeader .brandMark { outline:1px solid CanvasText; outline-offset:1px; } }
-.siteHeader .brandText { display:grid; gap:.3rem; justify-items:center; }
-.siteHeader .brandText strong { font:500 1.06rem/1 var(--font-display); letter-spacing:.22em; text-indent:.22em; text-transform:uppercase; white-space:nowrap; color:var(--ink-1); }
-.siteHeader .brandText small { display:flex; align-items:center; gap:.5em; font:400 .5rem/1 var(--font-meta); letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); white-space:nowrap; }
-.siteHeader .brandText small::before,.siteHeader .brandText small::after { content:""; width:1.1em; height:1px; flex:none; background:currentColor; opacity:.55; }
+/* MOVIE V7 — stable header geometry, no old hover-video surface. */
+.siteHeader .brand.movieBrand { min-width:44px; min-height:44px; justify-content:center; flex-shrink:0; }
+.movieBrandMark { display:flex; align-items:center; gap:9px; flex:none; }
+.movieCamera { display:block; width:48px; height:auto; flex:none; color:#d2ba8c; overflow:visible; pointer-events:none; }
+.movieWordmark { display:block; width:170px; height:auto; flex:none; overflow:visible; pointer-events:none; }
+.movieTag { font-family:var(--font-body), Arial, sans-serif; font-weight:600; fill:#91b9d1; transition:fill .55s ease; }
+.movieBrandMark[data-active] .movieTag { fill:#b1d1e4; transition-delay:.30s; }
+.movieReel { transform-origin:0 0; transform-box:view-box; }
+.movieRecord,.movieLens,.movieBeam,.movieLensHalo { opacity:0; transition:opacity .42s ease; }
+.movieBrandMark[data-active] :is(.movieRecord,.movieLens,.movieBeam,.movieLensHalo) { opacity:1; transition-delay:.09s; }
+.movieGlass { opacity:.86; transition:opacity .42s ease; }
+.movieLensReflection { transition:opacity .45s ease; }
+.movieBrandMark[data-active] :is(.movieGlass,.movieLensReflection) { opacity:1; }
+.movieLetterDepth { opacity:.42; transition:opacity .5s ease; }
+.movieLetterRim { opacity:.38; transition:opacity .45s ease; }
+.movieLetterWarm { opacity:0; transition:opacity .65s ease; }
+.movieBrandMark[data-active] .movieLetterDepth { opacity:.7; }
+.movieBrandMark[data-active] .movieLetterRim { opacity:.64; }
+.movieBrandMark[data-active] .movieLetterWarm { opacity:.20; transition-delay:.22s; }
+.movieExposure { opacity:0; pointer-events:none; }
+.movieBrandMark[data-active] .movieLetter { animation:movieLetterArrival .56s cubic-bezier(.22,.7,.25,1) var(--movie-delay) both; }
+.movieBrandMark[data-active] .movieExposure { animation:movieExposurePass 1.38s linear .22s both; }
+.movieLetter:nth-child(1) { --movie-delay:.30s; }
+.movieLetter:nth-child(2) { --movie-delay:.55s; }
+.movieLetter:nth-child(3) { --movie-delay:.79s; }
+.movieLetter:nth-child(4) { --movie-delay:.95s; }
+.movieLetter:nth-child(5) { --movie-delay:1.08s; }
+@keyframes movieLetterArrival { 0%,100% { transform:translateY(0); } 35% { transform:translateY(-1px); } 72% { transform:translateY(-.22px); } }
+@keyframes movieExposurePass { 0% { transform:translateX(0); opacity:0; } 9% { opacity:.94; } 84% { opacity:.91; } 100% { transform:translateX(348px); opacity:0; } }
+.siteHeader .movieBrand:focus-visible { outline:2px solid var(--focus-color); outline-offset:3px; border-radius:4px; }
+@media (min-width:721px) and (max-width:1020px) {
+  .siteHeader:not([data-observatory]) .movieWordmark { width:144px; }
+  .siteHeader:not([data-observatory]) .movieCamera { width:40px; }
+}
+@media (max-width:720px) {
+  .movieBrandMark { gap:7px; }
+  .movieCamera { width:37px; }
+  .movieWordmark { width:144px; }
+}
+@media (max-width:360px) {
+  .movieBrandMark { gap:5px; }
+  .movieCamera { width:32px; }
+  .movieWordmark { width:126px; }
+}
+@media (prefers-reduced-motion:reduce),(forced-colors:active) {
+  .movieBrandMark * { animation:none!important; transition:none!important; }
+  .movieBrandMark :is(.movieExposure,.movieBeam,.movieLensHalo,.movieRecord,.movieLens,.movieLetterWarm) { opacity:0!important; }
+  .movieLetter { transform:none!important; }
+}
+@media (forced-colors:active) {
+  .movieCamera { color:CanvasText; }
+  .movieCamera [stroke]:not([stroke="none"]) { stroke:CanvasText; }
+  .movieCamera :is(path,circle)[fill]:not([fill="none"]) { fill:Canvas; }
+  .movieCamera .movieReel circle { fill:CanvasText; }
+  .movieLetterFace,.movieTag { fill:CanvasText!important; }
+  .movieLetterDepth,.movieLetterRim { display:none; }
+}
 .menuButton,.siteMenuFallback summary { border-radius:5px; background:var(--instrument-base); border-color:var(--instrument-line-strong); color:var(--instrument-text); }
 .menuButton svg { width:18px; height:18px; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; flex:none; }
 .menuButton[aria-expanded="true"] { border-color:var(--instrument-gold); background:var(--instrument-selected); color:var(--ink-1); }
 .siteMenu a[aria-current="page"],.siteMenuFallback a[aria-current="page"] { color:var(--instrument-gold); box-shadow:inset 2px 0 var(--instrument-gold); }
 .siteMenu a:hover,.siteMenuFallback a:hover { background:var(--instrument-raised); }
-@media (min-width:721px) and (max-width:1020px) {
- /* The publication name is never hidden: on a narrow shell it shrinks instead. */
- .siteHeader:not([data-observatory]) .brandText strong { font-size:.92rem; letter-spacing:.2em; text-indent:.2em; }
- .siteHeader:not([data-observatory]) .brandText small { font-size:.46rem; letter-spacing:.15em; }
-}
 @media (max-width:720px) {
- /* Explicit display beats the shared `.brandText { display:none }` primitive:
-    the name stays on screen at phone widths, only the type gets smaller. */
- .siteHeader .brandText { display:grid; gap:.24rem; justify-items:center; }
- .siteHeader .brandText strong { font-size:.86rem; letter-spacing:.2em; text-indent:.2em; }
- .siteHeader .brandText small { font-size:.44rem; letter-spacing:.15em; gap:.4em; }
- .siteHeader .brandText small::before,.siteHeader .brandText small::after { width:.8em; }
- .siteHeader .brandMark { inline-size:34px; block-size:34px; }
  .siteHeader .menuButton { display:inline-flex; align-items:center; gap:.4rem; padding:.55rem .65rem; }
  .siteHeader .readingOutlineSlot:not(:empty) { min-width:0; }
  .siteMenuFallback nav { background:var(--instrument-base); }
 }
 @media (max-width:360px) {
- .siteHeader .brandMark { inline-size:30px; block-size:30px; }
- .siteHeader .brandEmblemEcho { display:none; }
- .siteHeader .brandText strong { font-size:.78rem; letter-spacing:.18em; text-indent:.18em; }
- .siteHeader .brandText small { font-size:.4rem; letter-spacing:.14em; }
  .siteHeader .menuButton { font-size:.66rem; padding:.5rem; gap:.25rem; }
  .siteHeader .menuButton svg { width:14px; }
 }

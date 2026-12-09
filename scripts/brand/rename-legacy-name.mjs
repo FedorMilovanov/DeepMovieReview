@@ -34,15 +34,15 @@ const paths = roots.length > 0 ? roots : ["src", "public"];
 /** Ordered: the specific phrase first, the bare name last. */
 const RULES = [
   { find: /"deepwaters-method-v1"/g, replace: '"editorial-method-v1"', why: "версия методологии не должна зваться старым именем" },
-  { find: /Редакция\s+["«]Глубоких вод["»]/g, replace: "Редакция Caustics", why: "подпись автора" },
-  { find: /Редакция\s+Глубоких вод/g, replace: "Редакция Caustics", why: "подпись автора без кавычек" },
-  { find: /["«]Глубоких вод["»]/g, replace: "Caustics", why: "родительный падеж старого имени в прозе" },
-  { find: /["«]Глубоким водам["»]/g, replace: "Caustics", why: "дательный падеж старого имени в прозе" },
-  { find: /["«]Глубокие воды["»]/g, replace: "Caustics", why: "старое имя в прозе" },
-  { find: /Глубоких вод/g, replace: "Caustics", why: "родительный падеж старого имени без кавычек" },
-  { find: /Глубоким водам/g, replace: "Caustics", why: "дательный падеж старого имени без кавычек" },
-  { find: /Глубокие воды/g, replace: "Caustics", why: "старое имя в прозе без кавычек" },
-  { find: /\bDeep Waters\b/g, replace: "Caustics", why: "старое имя в строке" },
+  { find: /Редакция\s+["«]Глубоких вод["»]/g, replace: "Редакция MOVIE", why: "подпись автора" },
+  { find: /Редакция\s+Глубоких вод/g, replace: "Редакция MOVIE", why: "подпись автора без кавычек" },
+  { find: /["«]Глубоких вод["»]/g, replace: "MOVIE", why: "родительный падеж старого имени в прозе" },
+  { find: /["«]Глубоким водам["»]/g, replace: "MOVIE", why: "дательный падеж старого имени в прозе" },
+  { find: /["«]Глубокие воды["»]/g, replace: "MOVIE", why: "старое имя в прозе" },
+  { find: /Глубоких вод/g, replace: "MOVIE", why: "родительный падеж старого имени без кавычек" },
+  { find: /Глубоким водам/g, replace: "MOVIE", why: "дательный падеж старого имени без кавычек" },
+  { find: /Глубокие воды/g, replace: "MOVIE", why: "старое имя в прозе без кавычек" },
+  { find: /\bDeep Waters\b/g, replace: "MOVIE", why: "старое имя в строке" },
   { find: /deep[-_ ]waters/gi, replace: "caustics", why: "слаги и имена файлов-ссылок" },
 ];
 
