@@ -9,6 +9,16 @@ post-mortem: the failure is still open.
 Numbers below are from CI run `48205202712`, job `147968685879`, commit `94a0aa6`,
 unless marked otherwise.
 
+> **Correction, later runs.** Jobs `148008331743` and `147991444749` (other
+> branches, same gate) report `obs=28, ready=true, stable=1` with all five
+> readiness conditions **true**. Those runs end normally at the deadline with a
+> ready target; the run analysed below ended in a *rejected read* instead. They are
+> two different failures, and much of this document investigates the second one.
+> Stability requires three identical consecutive samples, so "ready but never
+> stable" means the returned sample keeps changing — `6a06ea6` now records which
+> key differs (`differingKeys`). Read the transport findings below as the history
+> of one run's read, not as the explanation of the gate.
+
 ## The receipt that started it
 
 ```json
@@ -113,12 +123,13 @@ samples in a row identical. The failure is the read that came after it.
 
 ## Open
 
+- **Which field moves between two ready samples** in the `obs=28, ready=true,
+  stable=1` runs. `differingKeys` answers it on the next occurrence; until then the
+  candidates are any geometry value in the returned object.
 - **What blocked the event loop** for long enough to delay a 60 s abort timer past
   110 s (item 5), or whether the receipt's read boundary is not where the timer
-  starts. These are now separable questions about the process, where before they
-  were one question about the transport. The blocking candidates in that process
-  are `execFileSync` calls for `simctl`, `xcrun` and `screencapture`; nothing in
-  this lane measures their duration yet.
+  starts. That belongs to the run analysed above, which is a *different* failure
+  from the ready-but-unstable one.
 - Whether `documentComplete` currently passes on a warm device at all. The next
   run reports `readMs` for every sample, which answers it directly.
 
