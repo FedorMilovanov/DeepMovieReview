@@ -112,3 +112,7 @@ if (typeof measured !== "number" || !Number.isFinite(measured)) {
 ## 8. Других правил того же класса в валидаторе статьи нет
 
 На `main` состояние издания читается в `src/lib/film-article-integrity.ts` ещё только в двух местах: `:490` (`context.edition?.state !== "LOCKED"` для frames — согласовано с требованием статьи) и `:631` (само требование `LOCKED`). В `src/lib/film-package-integrity.ts` проверки состояния согласованы между собой (`TARGET_ONLY` против остальных, `LOCKED` для публикации). D1 — единственное правило, где пересечение состояний пустое.
+
+## 9. Достижимость проверки «внутри runtime» с реальным резолвером
+
+`resolveMeasurement` в производстве — это `options.resolveArticleMeasurement` (`src/lib/film-package-integrity.ts:978`), а в реестре он задан как `trumanMeasurementMetadata` (`src/data/film-registry.ts:20`). Для `totals` функция возвращает `context: { kind: "aggregate" }`, для записей `window`/`hold`/`silence` — `context: { kind: "span", from, to }` (`src/data/films/the-truman-show-master-windows.ts:209–222`). Значит, после починки ветка `:365` достижима в производстве: строка `running-time` с источником-измерением из `window`/`hold`/`silence` и `from < measured` будет отклонена. Все реальные spans лежат внутри фильма, поэтому любая такая строка с реальным измерением будет отклонена — это и есть смысл правила («интервал за пределами runtime должен действительно лежать за пределами»); строка без источника (`absenceSource` отсутствует) остаётся декларацией.
