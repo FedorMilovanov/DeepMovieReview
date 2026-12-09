@@ -48,6 +48,7 @@ samples in a row identical. The failure is the read that came after it.
    |---|---|---|
    | sends headers and byte 0, then stalls forever | `TimeoutError` | 154 ms for a 150 ms signal |
    | accepts the socket, never sends headers | `TimeoutError` | 155 ms for a 150 ms signal |
+   | sends a partial body, then destroys the socket | `TypeError: terminated` | 66 ms |
 
    So "the abort signal was ignored" is not supported as a general property of the
    client. Whatever made the read long is specific to that run.
