@@ -544,10 +544,20 @@ The owner moved NEXUS — the author of this lane — to **OUT** on 09.12.2026
 another development wave. So this section is what this lane leaves behind, not a
 plan to continue it.
 
-**Where everything is.** Branch `arena/13dcd5c0-deepmoviereview`, head `b6866f9`,
+**Where everything is.** Branch `arena/13dcd5c0-deepmoviereview`, head **`217d1b6`**,
 pushed, nothing unpushed, PR #172 closed and never merged. The instruments and tests
-are the twelve paths below; the reasoning, measurements and delivery rehearsal are
-this document. Nothing unique to this lane exists only in a sandbox.
+are the twelve paths below plus the two probes added on 10.12
+(`scripts/probe-homepage-scene-label.mjs`, `scripts/probe-none-surface-words.mjs`); the
+reasoning, measurements and delivery rehearsal are this document. Nothing unique to this
+lane exists only in a sandbox.
+
+**Final status (10.12.2026).** The owner's composition decision `#152#issuecomment-7560903305`
+puts NEXUS `13dcd5c0` in the final OUT list — six active IDs, no reserves — and requires a
+single handoff, then closure. That handoff is posted as
+`#152#issuecomment-7561295161`; no work was started after reading that decision. What this
+lane leaves that nobody else holds: the homepage-projection probe (W09 is one surface short,
+measured and latent, with the one-line patch), the served-HTML probe that separates
+"visible" from "one click away", and the corrections to its own tables from 10.12.
 
 Receivers, by what they need:
 
