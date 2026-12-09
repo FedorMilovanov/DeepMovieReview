@@ -145,12 +145,12 @@ function ArticleDuel({
   return (
     <section id={block.id} className="articleDuel" aria-label={block.label}>
       <p className="articleDuelLabel">{block.label}</p>
-      <p className="articlePerspectiveHint">Откройте разные перспективы и сравните, что меняется в прочтении сцены.</p>
+      <p className="articlePerspectiveHint">Два взгляда на одну сцену — оба видны сразу.</p>
       <h3 className="articleDuelQuestion">{block.question}</h3>
       <div className="articleDuelSides">
         {block.sides.map((side) => (
-          <details className="articleDuelSide" key={side.id} id={side.id}>
-            <summary>{side.label}</summary>
+          <section className="articleDuelSide" key={side.id} id={side.id}>
+            <h4>{side.label}</h4>
             <p>{side.reading}</p>
             <ul className="articleDuelEvidence" aria-label="Опора этой стороны">
               {side.evidenceIds.map((id) => {
@@ -168,7 +168,7 @@ function ArticleDuel({
                 );
               })}
             </ul>
-          </details>
+          </section>
         ))}
       </div>
       <p className="articleDuelOpen">
