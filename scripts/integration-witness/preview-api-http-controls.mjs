@@ -42,6 +42,40 @@ const on = await inspect(onBase, 'on');
 const off = await inspect(offBase, 'off');
 console.log('PASS: real ON/OFF HTTP endpoint, status/schema/identity/no-store');
 
+// Probe other ordinary HTTP paths against the actual local servers, not the
+// synthetic stubs. These are observations on the pinned Next build, not a
+// general statement about CDNs or every future deployment.
+for (const [mode, base, expected] of [['on', onBase, on], ['off', offBase, off]]) {
+  const url = new URL(route, base);
+  const head = await fetch(url, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(10000) });
+  assert.equal(head.status, 200, `${mode}: HEAD status`);
+  assert.match(head.headers.get('cache-control') ?? '', /(?:^|,)\s*no-store\s*(?:,|$)/i, `${mode}: HEAD no-store`);
+  assert.equal(await head.text(), '', `${mode}: HEAD body must be empty`);
+  const conditional = await fetch(url, { headers: { 'If-None-Match': '*' }, redirect: 'manual', signal: AbortSignal.timeout(10000) });
+  assert.equal(conditional.status, 200, `${mode}: conditional response status`);
+  assert.match(conditional.headers.get('cache-control') ?? '', /(?:^|,)\s*no-store\s*(?:,|$)/i);
+  assert.deepEqual(await conditional.json(), expected, `${mode}: conditional request changes gate result`);
+  const options = await fetch(url, { method: 'OPTIONS', redirect: 'manual', signal: AbortSignal.timeout(10000) });
+  assert.equal(options.status, 204, `${mode}: OPTIONS status`);
+  assert.match(options.headers.get('allow') ?? '', /\bGET\b/);
+  assert.match(options.headers.get('allow') ?? '', /\bHEAD\b/);
+  const post = await fetch(url, { method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(10000) });
+  assert.equal(post.status, 405, `${mode}: POST status`);
+  const postBody = await post.text();
+  assert.ok(!postBody.includes('the-fast-and-the-furious') && !postBody.includes('Форсаж'), `${mode}: POST unexpectedly exposes draft markers`);
+  const rsc = await fetch(url, { headers: { RSC: '1' }, redirect: 'manual', signal: AbortSignal.timeout(10000) });
+  assert.equal(rsc.status, 307, `${mode}: observed RSC normalization status`);
+  const redirect = new URL(rsc.headers.get('location') ?? '', url);
+  assert.equal(redirect.origin, url.origin, `${mode}: RSC redirect origin`);
+  assert.equal(redirect.pathname, route, `${mode}: RSC redirect path`);
+  assert.ok(redirect.searchParams.has('_rsc'), `${mode}: RSC redirect query`);
+  const normalized = await fetch(redirect, { headers: { RSC: '1' }, redirect: 'manual', signal: AbortSignal.timeout(10000) });
+  assert.equal(normalized.status, 200, `${mode}: normalized RSC request status`);
+  assert.match(normalized.headers.get('cache-control') ?? '', /(?:^|,)\s*no-store\s*(?:,|$)/i);
+  assert.deepEqual(await normalized.json(), expected, `${mode}: RSC normalized response changes gate result`);
+}
+console.log('PASS: real ON/OFF HEAD, conditional GET, OPTIONS, POST and normalized RSC controls');
+
 // Route-only HTTP stubs: controls the measurement, not the canonical code.
 async function mutant(name, mode, status, headers, body) {
   const server = createServer((request, response) => {

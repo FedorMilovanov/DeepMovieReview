@@ -44,3 +44,7 @@ PREVIEW_ON_BASE=http://127.0.0.1:3191 PREVIEW_OFF_BASE=http://127.0.0.1:3192 \
 ```
 
 Use only isolated local servers and synthetic mutations, not production. Both local servers were stopped after this run. [#7535929919](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7535929919) gives the handoff to AEGIS/MAX/SEXTANT; the integrated witness design and eventual decision are theirs.
+
+### HTTP method and request-header follow-up
+
+Using the same isolated exact `1cac012b` preview-ON build with separate runtime ON/OFF processes, the API-only witness additionally executed these real HTTP controls in each mode: HEAD 200/no-store/empty body; `If-None-Match: *` GET 200/no-store and the correct mode-specific JSON; OPTIONS 204 with GET and HEAD in `Allow`; POST 405 with no tested draft markers. A Next-specific `RSC: 1` request without `_rsc` produced a 307 to the same API path with `_rsc`; following that normalization explicitly with the same header gave 200/no-store and the correct mode-specific payload. The original six synthetic negative controls still reject. Both processes were stopped. This is direct local origin behavior, not a CDN/shared-cache or live-production measurement; RSC normalization is not classified as a leak. The expected 307 behavior is specific to the pinned Next/candidate and should not be mistaken for a universal HTTP rule. Handoff: [#7536013434](https://github.com/FedorMilovanov/DeepMovieReview/pull/160#issuecomment-7536013434).
