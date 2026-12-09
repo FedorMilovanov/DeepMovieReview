@@ -1,0 +1,149 @@
+Scroll-behavior injection on the exact main tree (c54249a5): the untouched audit
+script with html { scroll-behavior: auto !important } injected into every page
+======================================================================================
+
+Tree and scripts
+----------------
+main = c54249a5d365587992cf62007021a0d0a901b52e, /tmp/wt-main, preview on 3215
+(the same tree as in main-reading-outline-audit-runs.txt and
+main-two-change-audit-runs.txt).
+audit    scripts/accessibility-audit.mjs (untouched, blob ec9c5759):
+         :306 outline.focus(), :334 summary focus, :340 final scrollIntoView
+         ({ block: 'start', behavior: 'instant' }), :341 final outline wait,
+         :447 click on the first spoiler option, :448 wait for the .articleSection
+         count to drop.
+preload  docs/115-AUDIT-EVIDENCE/main-style-preload.mjs (Node --import): adds
+         <style>html { scroll-behavior: auto !important; }</style> to the head of
+         every page of every context through page.addInitScript; with TRACE=1 it
+         records a Chromium trace and the scroll state at the audit's final
+         outline wait, as main-trace-preload.mjs does. STYLING=0 leaves the style
+         out. Nothing else in the page or in the audit is changed.
+loops    main-style-runs.sh -> main-style-loop.sh (partial runs, stopped after the
+         chromium-1440-3 verdict) and main-style-full.sh (full run).
+probe    docs/115-AUDIT-EVIDENCE/main-spoiler-click-probe.mjs (the lost click).
+
+What the product ships
+----------------------
+src/styles/shell/base.css: html { scroll-behavior: smooth }
+src/styles/experience.css: scroll-behavior: auto for html[data-reduced-motion="true"]
+  and for @media (prefers-reduced-motion: reduce)
+src/components/reader-initial-anchor.tsx: root.style.scrollBehavior = "auto" while
+  an initial anchor jump is held, then the previous value
+The injection is the first of those switches and nothing else: the 34 px section
+reveal, scroll-margin and scroll-padding stay as shipped.
+
+Injection check
+---------------
+After every navigation the preload reads
+getComputedStyle(document.documentElement).scrollBehavior. All 10 pages of the
+full run (5 routes x 1440 and 390): computed "auto", style element present, no
+inline scrollBehavior, data-reduced-motion absent. The same for the 4-5 pages of
+every partial run. Control (STYLING=0, one page): computed "smooth", style element
+absent.
+
+Runs
+----
+All runs: A11Y_BROWSERS=chromium A11Y_RENDERED_CONTRAST=true,
+BASE_URL=http://127.0.0.1:3215, Chromium 158.0.8127.0 headless.
+"Partial" = stopped right after the chromium-1440-3 verdict; the state is the
+scroll position when the audit's final outline wait (:341) settled.
+
+| tag            | mode            | time (UTC)        | verdict                     | scrollY | last section top | trace bytes |
+|----------------|-----------------|-------------------|-----------------------------|---------|------------------|-------------|
+| style-1        | partial         | 10:25:40-10:30:02 | PASS                        | 46577   | 193.578125       | -           |
+| style-2        | partial         | 10:30:02-10:34:49 | FAIL at :448 (not at :341)  | 46577   | 193.578125       | -           |
+| style-3        | partial         | 10:34:49-10:39:10 | PASS                        | 46577   | 193.578125       | -           |
+| style-4        | partial         | 10:39:10-10:43:29 | PASS                        | 46577   | 193.578125       | -           |
+| traced-style-1 | partial, traced | 10:43:29-10:47:50 | PASS                        | 46577   | 193.578125       | 4,669,799   |
+| traced-style-2 | partial, traced | 10:47:50-10:52:09 | PASS                        | 46577   | 193.578125       | 4,769,360   |
+| style-1        | full            | 10:52:09-11:02:16 | exit 0, 10/10               | 46577   | 193.578125       | -           |
+
+In all six partial runs and in the full run the final outline wait resolved with
+the same state: scrollY 46577, max 47282, lastId article-verdict, lastTop
+193.578125, current #article-verdict. Without the injection the same step failed
+in 3 of 9 runs at 46498 (main-reading-outline-audit-runs.txt).
+
+Full run: "31 scans; 23 separate rendered assessments; 0 failures".
+
+style-2
+-------
+The verdict is FAIL, but not at the outline: the final outline wait had already
+resolved (state above) when the audit timed out 30 s later at
+accessibility-audit.mjs:448, the wait for the .articleSection count to drop after
+the click on the first spoiler option (:447):
+  chromium-1440-3 /films/the-truman-show?spoilers=full: page.waitForFunction: Timeout 30000ms exceeded.
+      at /tmp/wt-main/scripts/accessibility-audit.mjs:448:24
+The partial-run log then shows "Target page, context or browser has been closed"
+for chromium-1440-4 and a non-zero failure count: the loop killed the audit after
+the verdict.
+
+Traces (trace-scroll-extract.py; ms from the start of the landscape step)
+------------------------------------------------------------------------
+traced-style-1 (24,119 events, span 1257.0 ms) and traced-style-2 (24,583 events,
+span 1140.6 ms): ScrollableArea::SetScrollOffset 18, ScrollTree::OnScrollOffsetAnimated 0,
+CollectScrollDeltas 0, NotifyDidScroll 0, ScrollAnchor::FindAnchor 7 / 8,
+Page.captureScreenshot 0.
+  traced-style-1: 572.45 instant scroll 43893.3 (last section); 654.81 24470.8
+    (middle); 699.10 1007.41 (first); 749.12 outline.focus() 838.5, compositor 839
+    at 749.14; 1080.59 summary focus 46969.9, compositor 46970 at 1123.00;
+    1217.88 final scrollIntoView 46576.6, compositor 46577 at 1217.91 - nothing
+    after.
+  traced-style-2: 452.39 43893.3; 505.82 24470.8; 565.04 1007.41; 610.35 838.5,
+    compositor 839 at 610.37; 911.36 46969.9, compositor 46970 at 965.78;
+    1101.32 46576.6, compositor 46577 at 1130.00 - nothing after.
+Both focus scrolls are still there, but instant: every scroll has exactly one
+compositor update with the final value (838.5 within 0.02 ms of the main thread,
+46969.9 after 42-54 ms), no scroll animation and no late delta. The final scroll
+lands on 46576.6 because the section's reveal has already settled (the 34 px of
+main-two-change-audit-runs.txt).
+
+The lost click (main-spoiler-click-probe.mjs)
+---------------------------------------------
+The probe repeats the audit's steps around the appendix (accessibility-audit.mjs
+:385-447: open the contents panel, first outline link, measurements disclosure,
+table overflow, appendix summary focus, click on the first .spoilerOption) with
+the same preload and records the mouse events.
+
+| styling          | round 1 | round 2 | total |
+|------------------|---------|---------|-------|
+| auto (injected)  | 11/12   | 23/24   | 34/36 |
+| smooth (product) | 12/12   | 24/24   | 36/36 |
+
+Both lost clicks are identical. State before the click: scrollY 47925, option top
+4301.77 (the instant focus scroll of the summary has finished; the option is far
+below the viewport). Playwright's own scrollIntoView({ block: 'center',
+behavior: 'instant' }) then jumps to scrollY 51756 and the option is drawn at top
+470.77 / bottom 514.77:
+  pointerdown, mousedown  target span < a.spoilerOption   optionTop 470.765625
+  pointerup, mouseup      target a.spoilerOption          optionTop 436.765625
+  click                   target div.spoilerOptions       optionTop 436.765625
+The option moves up by exactly 34 px between mousedown and mouseup - the
+scroll-linked reveal of its section (src/styles/optics/entrance.css, the same
+34 px as in main-two-change-audit-runs.txt) catching up after the instant scroll.
+The mouseup point (y 492) is then below the option's bottom (480.77), so the click
+event goes to the parent and the link does not activate: the URL stays
+/films/the-truman-show?spoilers=full#truman-article-method and the count stays
+11/11. With smooth scrolling the probe's "before" state is still mid-animation
+(scrollY 1117-1719, option top about 50500-51100); Playwright waits until the box
+is stable, the reveal has finished, and the click navigates 36 times out of 36.
+
+Probe note: the first version timed out at the outline-link step because it
+focused the link with the contents panel closed (a hidden element cannot take
+focus). The audit reaches this step with the panel open, so the probe opens it
+first.
+
+Counts
+------
+Step :448 with the injection: 1 failure in 7 audit runs (6 partial + 1 full).
+Step :448 without the injection: 0 failures in 35 earlier audit runs on this
+route (21 on main c54249a5: 6 passing original partial runs, 1 original full,
+8 one-line partial, 1 one-line full, 4 two-change partial, 1 two-change full;
+14 on 1cac012b) and 0 in 36 probe iterations.
+The sample is small; what ties the failure to the injection is the reproduced
+mechanism above, not the frequency. style-2 itself has neither a trace nor an
+event log of its click (the run was untraced and the failure screenshot was
+overwritten by the next run).
+
+Not checked
+-----------
+WebKit and Firefox; the hosted runners. Sandbox results are not CI results.
