@@ -1,0 +1,23 @@
+{
+  "ref": "c54249a5d365587992cf62007021a0d0a901b52e",
+  "originalMainSuites": {
+    "pass": 29,
+    "fail": 0
+  },
+  "expandedDiagnosticsAgainstMainOriginal": {
+    "pass": 7,
+    "fail": 7,
+    "expectedExit": 1
+  },
+  "scratchExistingReplacementSuites": {
+    "pass": 39,
+    "fail": 0
+  },
+  "patchedFilesByteEqualOwnedImplementation": [
+    "scripts/report-interrupted-reader.mjs",
+    "tests/interrupted-reader-diagnostics.test.mjs"
+  ],
+  "gitContext": "partial canonical archive; isolated .git metadata with detached HEAD at main, object alternates to existing owned object store; no extra branch created",
+  "cwd": "fixture directory, necessary because transport tests launch scripts relative to process.cwd()",
+  "limits": "Local Node24 suites; fake Checks API and synthetic logs as defined by tests. No real GitHub publish, new product patch, full npm test, build/browser/native/hosted/deploy validation."
+}

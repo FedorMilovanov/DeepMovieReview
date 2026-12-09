@@ -1,0 +1,162 @@
+✔ canonical checkpoint preserves errors, identity and recent rows (44.642672ms)
+✔ investigation array reports do not collapse to empty objects (69.098207ms)
+✔ explicit failures take precedence over auxiliary errors (34.988457ms)
+✔ incomplete JSON remains bounded and command-escaped (35.643747ms)
+✖ escaped UTF-8 annotation budget includes prefix for percent (38.131718ms)
+✔ escaped UTF-8 annotation budget includes prefix for CRLF (35.753873ms)
+✖ escaped UTF-8 annotation budget includes prefix for unicode (40.595498ms)
+✖ escaped UTF-8 annotation budget includes prefix for mixed (41.538546ms)
+✔ short escaped Unicode diagnostic is preserved without truncation (33.581111ms)
+✖ malformed raw log stays within escaped byte budget: "%" (38.130325ms)
+✖ malformed raw log stays within escaped byte budget: "\r\n" (38.007112ms)
+✖ malformed raw log stays within escaped byte budget: "Кадр🎬" (38.728945ms)
+✖ malformed raw log stays within escaped byte budget: "%\r\nКадр🎬" (41.663794ms)
+✔ large malformed diagnostic retains endpoints under a limited heap (150.154439ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 7
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 758.415819
+
+✖ failing tests:
+
+test at tests/interrupted-reader-diagnostics.test.mjs:57:3
+✖ escaped UTF-8 annotation budget includes prefix for percent (38.131718ms)
+  AssertionError [ERR_ASSERTION]: encoded bytes: 9999
+      at TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:59:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/interrupted-reader-diagnostics.test.mjs:57:3
+✖ escaped UTF-8 annotation budget includes prefix for unicode (40.595498ms)
+  AssertionError [ERR_ASSERTION]: encoded bytes: 6737
+      at TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:59:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/interrupted-reader-diagnostics.test.mjs:57:3
+✖ escaped UTF-8 annotation budget includes prefix for mixed (41.538546ms)
+  AssertionError [ERR_ASSERTION]: encoded bytes: 5847
+      at TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:59:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/interrupted-reader-diagnostics.test.mjs:76:3
+✖ malformed raw log stays within escaped byte budget: "%" (38.130325ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(Buffer.byteLength(line, "utf8") <= 4096)
+
+      at TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:78:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/interrupted-reader-diagnostics.test.mjs:76:3
+✖ malformed raw log stays within escaped byte budget: "\r\n" (38.007112ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(Buffer.byteLength(line, "utf8") <= 4096)
+
+      at TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:78:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/interrupted-reader-diagnostics.test.mjs:76:3
+✖ malformed raw log stays within escaped byte budget: "Кадр🎬" (38.728945ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(Buffer.byteLength(line, "utf8") <= 4096)
+
+      at TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:78:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/interrupted-reader-diagnostics.test.mjs:76:3
+✖ malformed raw log stays within escaped byte budget: "%\r\nКадр🎬" (41.663794ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(Buffer.byteLength(line, "utf8") <= 4096)
+
+      at TestContext.<anonymous> (file:///home/user/DeepMovieReview/tests/interrupted-reader-diagnostics.test.mjs:78:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
