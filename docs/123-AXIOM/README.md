@@ -539,3 +539,26 @@ unrelated integration content from my arena branch. Caught by reading the diff s
 before pushing; rebuilt from `c54249a5` + exactly my twelve files. Every earlier PR head
 was built that way; this one briefly was not. A 134-file "one commit" is exactly what
 gets rubber-stamped, so it is recorded rather than quietly fixed.
+
+## Eighth hole — a segment layout spoke for its whole subtree unchecked
+
+Previous block asked "what does the guard not look at" (robots.ts/sitemap.ts). This one
+asked the sibling: **what else can declare robots?** Answer: `layout.tsx`.
+
+```
+src/app/labs/layout.tsx:  robots: { index: false }  ->  { index: true }
+guard -> PASS
+```
+
+One hardcoded positive claim covering all six `/labs/*` pages, no site switch behind it.
+They all override it today, so nothing is broken — and that is the problem: the safety
+rests on six pages remembering, and if someone deleted the "redundant" per-page blocks
+the subtree would become indexable on an indexed build with the guard green.
+
+`findUnswitchedLayouts` applies the page rule to every layout; a permanent `index: false`
+is still accepted because it cannot contradict robots.txt. Mutant exits 1 naming `/labs`,
+real tree PASS, **27/27**.
+
+Eight holes: five weak rules, three that could not fire at all (route groups, protocol
+routes, layouts). The recurring error is checking *what is written near the page* when the
+property is *who speaks for this URL and when that answer is computed*.
