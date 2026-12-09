@@ -4,7 +4,7 @@ Found while sweeping the remaining routes with `scripts/pulse-cls-sources.mjs` (
 
 | route | 390 | 1440 | source |
 |---|---|---|---|
-| `/study/kitchen` (+`?spoilers=major`) | 0.0018 | 0.0008 | H1 font swap |
+| ~~`/study/kitchen` (+`?spoilers=major`)~~ | — | — | **404** — wrong path; real route measured in `pulse-spoiler-ladder-cost/` (0.0013 / 0.0033) |
 | `/films/the-truman-show/making` | 0.0025 | 0.0001 | standfirst swap |
 | `/methodology` | 0 | 0 | — |
 | `/films/the-truman-show/article?spoilers=full` | 0.0172 | 0.0302 | same as film page (entry plate; see `pulse-display-fallback`) |

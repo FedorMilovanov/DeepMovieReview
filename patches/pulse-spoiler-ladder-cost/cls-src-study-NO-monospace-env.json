@@ -1,0 +1,270 @@
+[
+ {
+  "label": "main-study",
+  "route": "/films/the-truman-show/study/kitchen",
+  "width": 390,
+  "run": 0,
+  "cls": 0.1188,
+  "shifts": [
+   {
+    "t": 192,
+    "v": 0.1188,
+    "src": [
+     "P.sectionIntro|400→377|h156→156",
+     "FOOTER.siteFooter|772→744|h129→156",
+     "DIV.studyGateActions|593→570|h98→94",
+     "H1|256→231|h115→115"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-study",
+  "route": "/films/the-truman-show/study/kitchen",
+  "width": 390,
+  "run": 1,
+  "cls": 0.1188,
+  "shifts": [
+   {
+    "t": 168,
+    "v": 0.1188,
+    "src": [
+     "P.sectionIntro|400→377|h156→156",
+     "FOOTER.siteFooter|772→744|h129→156",
+     "DIV.studyGateActions|593→570|h98→94",
+     "H1|256→231|h115→115"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-study",
+  "route": "/films/the-truman-show/study/kitchen",
+  "width": 390,
+  "run": 2,
+  "cls": 0.1188,
+  "shifts": [
+   {
+    "t": 171,
+    "v": 0.1188,
+    "src": [
+     "P.sectionIntro|400→377|h156→156",
+     "FOOTER.siteFooter|772→744|h129→156",
+     "DIV.studyGateActions|593→570|h98→94",
+     "H1|256→231|h115→115"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-study",
+  "route": "/films/the-truman-show/study/kitchen",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0009,
+  "shifts": [
+   {
+    "t": 253,
+    "v": 0.0009,
+    "src": [
+     "H1|269→263|h213→213",
+     "STRONG|845→842|h22→22",
+     "P|870→869|h29→29",
+     "A.studySecondary|695→693|h24→24"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-study",
+  "route": "/films/the-truman-show/study/kitchen",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0009,
+  "shifts": [
+   {
+    "t": 184,
+    "v": 0.0009,
+    "src": [
+     "H1|269→263|h213→213",
+     "STRONG|845→842|h22→22",
+     "P|870→869|h29→29",
+     "A.studySecondary|695→693|h24→24"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-study",
+  "route": "/films/the-truman-show/study/kitchen",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0009,
+  "shifts": [
+   {
+    "t": 193,
+    "v": 0.0009,
+    "src": [
+     "H1|269→263|h213→213",
+     "STRONG|845→842|h22→22",
+     "P|870→869|h29→29",
+     "A.studySecondary|695→693|h24→24"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-study",
+  "route": "/films/the-truman-show/study/kitchen?spoilers=major",
+  "width": 390,
+  "run": 0,
+  "cls": 0.1711,
+  "shifts": [
+   {
+    "t": 162,
+    "v": 0.0256,
+    "src": [
+     "DIV.studyEyebrow|401→417|h14→14",
+     "A.spoilerOption|144→144|h44→44",
+     "DIV.studyEyebrow|401→402|h14→14",
+     "SPAN|729→730|h14→14"
+    ]
+   },
+   {
+    "t": 256,
+    "v": 0.1455,
+    "src": [
+     "SECTION.studyShell|373→350|h527→550",
+     "DIV.studyPorthole|701→675|h199→225",
+     "NAV.spoilerControl|144→121|h145→145",
+     "LI|114→92|h15→14"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-study",
+  "route": "/films/the-truman-show/study/kitchen?spoilers=major",
+  "width": 390,
+  "run": 1,
+  "cls": 0.2311,
+  "shifts": [
+   {
+    "t": 295,
+    "v": 0.2311,
+    "src": [
+     "SECTION.studyShell|373→350|h527→550",
+     "DIV.studyPorthole|701→675|h199→225",
+     "NAV.spoilerControl|144→121|h145→145",
+     "LI|114→92|h15→14"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-study",
+  "route": "/films/the-truman-show/study/kitchen?spoilers=major",
+  "width": 390,
+  "run": 2,
+  "cls": 0.1658,
+  "shifts": [
+   {
+    "t": 160,
+    "v": 0.0203,
+    "src": [
+     "DIV.studyEyebrow|401→417|h14→14",
+     "DIV.studyEyebrow|401→402|h14→14",
+     "SPAN|729→730|h14→14",
+     "SPAN|114→114|h15→15"
+    ]
+   },
+   {
+    "t": 259,
+    "v": 0.1455,
+    "src": [
+     "SECTION.studyShell|373→350|h527→550",
+     "DIV.studyPorthole|701→675|h199→225",
+     "NAV.spoilerControl|144→121|h145→145",
+     "LI|114→92|h15→14"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-study",
+  "route": "/films/the-truman-show/study/kitchen?spoilers=major",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0039,
+  "shifts": [
+   {
+    "t": 179,
+    "v": 0.0039,
+    "src": [
+     "H1|340→336|h148→148",
+     "H2.studyBeatLabel|736→733|h46→46",
+     "DIV.studyEyebrow|320→320|h14→14",
+     "P.studyReadingPosition|808→810|h14→14"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-study",
+  "route": "/films/the-truman-show/study/kitchen?spoilers=major",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0071,
+  "shifts": [
+   {
+    "t": 202,
+    "v": 0.0062,
+    "src": [
+     "H1|340→337|h148→148",
+     "P.studyReadingText|866→869|h34→31",
+     "H2.studyBeatLabel|736→734|h46→46",
+     "DIV.studyEyebrow|320→321|h14→14"
+    ]
+   },
+   {
+    "t": 390,
+    "v": 0.0008,
+    "src": [
+     "NAV.spoilerControl|106→106|h44→44",
+     "DIV.studyEyebrow|321→320|h14→14",
+     "P.studyReadingPosition|811→810|h14→14",
+     "A|646→645|h24→24"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-study",
+  "route": "/films/the-truman-show/study/kitchen?spoilers=major",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0035,
+  "shifts": [
+   {
+    "t": 170,
+    "v": 0.0016,
+    "src": [
+     "H1|340→337|h148→148",
+     "P.studyReadingText|866→869|h34→31",
+     "SPAN.studyStatus|753→755|h23→23",
+     "STRONG|20→19|h25→25"
+    ]
+   },
+   {
+    "t": 368,
+    "v": 0.0019,
+    "src": [
+     "NAV.spoilerControl|106→106|h44→44",
+     "H2.studyBeatLabel|734→733|h46→46",
+     "DIV.studyEyebrow|320→320|h14→14",
+     "P.studyReadingPosition|810→810|h14→14"
+    ]
+   }
+  ]
+ }
+]

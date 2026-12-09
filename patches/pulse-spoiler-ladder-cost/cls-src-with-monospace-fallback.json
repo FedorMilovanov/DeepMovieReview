@@ -1,0 +1,468 @@
+[
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "run": 0,
+  "cls": 0.0131,
+  "shifts": [
+   {
+    "t": 273,
+    "v": 0.0131,
+    "src": [
+     "HEADER.sectionShell.articleHeader|441→417|h459→483",
+     "STRONG|16→15|h20→20"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "run": 1,
+  "cls": 0.0131,
+  "shifts": [
+   {
+    "t": 301,
+    "v": 0.0131,
+    "src": [
+     "HEADER.sectionShell.articleHeader|441→417|h459→483",
+     "STRONG|16→15|h20→20"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "run": 2,
+  "cls": 0.0393,
+  "shifts": [
+   {
+    "t": 291,
+    "v": 0.0135,
+    "src": [
+     "HEADER.sectionShell.articleHeader|441→466|h459→434",
+     "STRONG|16→15|h20→20"
+    ]
+   },
+   {
+    "t": 360,
+    "v": 0.0259,
+    "src": [
+     "HEADER.sectionShell.articleHeader|466→417|h434→483"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.03,
+  "shifts": [
+   {
+    "t": 383,
+    "v": 0.0292,
+    "src": [
+     "NULLNODE|[44,203,1352,494]→[44,285,1352,412]"
+    ]
+   },
+   {
+    "t": 515,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.03,
+  "shifts": [
+   {
+    "t": 351,
+    "v": 0.0292,
+    "src": [
+     "NULLNODE|[44,203,1352,494]→[44,285,1352,412]"
+    ]
+   },
+   {
+    "t": 445,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.03,
+  "shifts": [
+   {
+    "t": 335,
+    "v": 0.0292,
+    "src": [
+     "NULLNODE|[44,203,1352,494]→[44,285,1352,412]"
+    ]
+   },
+   {
+    "t": 429,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films",
+  "width": 390,
+  "run": 0,
+  "cls": 0.0427,
+  "shifts": [
+   {
+    "t": 176,
+    "v": 0.007,
+    "src": [
+     "DIV.filmList|660→663|h240→237",
+     "P.sectionIntro|249→252|h150→150",
+     "A.filmRow|660→663|h124→124",
+     "A.filmRow|794→797|h106→103"
+    ]
+   },
+   {
+    "t": 214,
+    "v": 0.0357,
+    "src": [
+     "DIV.filmList|663→571|h237→329",
+     "P.filmFilterCount|618→526|h20→20"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films",
+  "width": 390,
+  "run": 1,
+  "cls": 0.0427,
+  "shifts": [
+   {
+    "t": 185,
+    "v": 0.007,
+    "src": [
+     "DIV.filmList|660→663|h240→237",
+     "P.sectionIntro|249→252|h150→150",
+     "A.filmRow|660→663|h124→124",
+     "A.filmRow|794→797|h106→103"
+    ]
+   },
+   {
+    "t": 228,
+    "v": 0.0357,
+    "src": [
+     "DIV.filmList|663→571|h237→329",
+     "P.filmFilterCount|618→526|h20→20"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films",
+  "width": 390,
+  "run": 2,
+  "cls": 0.0427,
+  "shifts": [
+   {
+    "t": 187,
+    "v": 0.007,
+    "src": [
+     "DIV.filmList|660→663|h240→237",
+     "P.sectionIntro|249→252|h150→150",
+     "A.filmRow|660→663|h124→124",
+     "A.filmRow|794→797|h106→103"
+    ]
+   },
+   {
+    "t": 228,
+    "v": 0.0357,
+    "src": [
+     "DIV.filmList|663→571|h237→329",
+     "P.filmFilterCount|618→526|h20→20"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0151,
+  "shifts": [
+   {
+    "t": 169,
+    "v": 0.0022,
+    "src": [
+     "DIV.filmList|711→714|h189→186",
+     "A.filmRow|711→714|h165→165",
+     "P.filmFilterCount|666→669|h20→20",
+     "DIV.filmFilterField|536→539|h48→48"
+    ]
+   },
+   {
+    "t": 210,
+    "v": 0.013,
+    "src": [
+     "DIV.filmList|714→648|h186→252",
+     "P.filmFilterCount|669→603|h20→20"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0151,
+  "shifts": [
+   {
+    "t": 221,
+    "v": 0.0022,
+    "src": [
+     "DIV.filmList|711→714|h189→186",
+     "A.filmRow|711→714|h165→165",
+     "P.filmFilterCount|666→669|h20→20",
+     "DIV.filmFilterField|536→539|h48→48"
+    ]
+   },
+   {
+    "t": 274,
+    "v": 0.013,
+    "src": [
+     "DIV.filmList|714→648|h186→252",
+     "P.filmFilterCount|669→603|h20→20"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0151,
+  "shifts": [
+   {
+    "t": 162,
+    "v": 0.0022,
+    "src": [
+     "DIV.filmList|711→714|h189→186",
+     "A.filmRow|711→714|h165→165",
+     "P.filmFilterCount|666→669|h20→20",
+     "DIV.filmFilterField|536→539|h48→48"
+    ]
+   },
+   {
+    "t": 212,
+    "v": 0.013,
+    "src": [
+     "DIV.filmList|714→648|h186→252",
+     "P.filmFilterCount|669→603|h20→20"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show/session",
+  "width": 390,
+  "run": 0,
+  "cls": 0.0014,
+  "shifts": [
+   {
+    "t": 179,
+    "v": 0.0014,
+    "src": [
+     "DIV.aPnXNa_gateActions|655→652|h103→105",
+     "P.aPnXNa_gateNotice|388→390|h89→89",
+     "STRONG|16→15|h20→20",
+     "DT|596→593|h12→14"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show/session",
+  "width": 390,
+  "run": 1,
+  "cls": 0.0014,
+  "shifts": [
+   {
+    "t": 149,
+    "v": 0.0014,
+    "src": [
+     "DIV.aPnXNa_gateActions|655→652|h103→105",
+     "P.aPnXNa_gateNotice|388→390|h89→89",
+     "STRONG|16→15|h20→20",
+     "DT|596→593|h12→14"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show/session",
+  "width": 390,
+  "run": 2,
+  "cls": 0.0014,
+  "shifts": [
+   {
+    "t": 192,
+    "v": 0.0014,
+    "src": [
+     "DIV.aPnXNa_gateActions|655→652|h103→105",
+     "P.aPnXNa_gateNotice|388→390|h89→89",
+     "STRONG|16→15|h20→20",
+     "DT|596→593|h12→14"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show/session",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0003,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show/session",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0003,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show/session",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0003,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show/dive",
+  "width": 390,
+  "run": 0,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show/dive",
+  "width": 390,
+  "run": 1,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show/dive",
+  "width": 390,
+  "run": 2,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show/dive",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0001,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show/dive",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0001,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/films/the-truman-show/dive",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0001,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/",
+  "width": 390,
+  "run": 0,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/",
+  "width": 390,
+  "run": 1,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/",
+  "width": 390,
+  "run": 2,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/",
+  "width": 1440,
+  "run": 0,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/",
+  "width": 1440,
+  "run": 1,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "main-with-mono",
+  "route": "/",
+  "width": 1440,
+  "run": 2,
+  "cls": 0,
+  "shifts": []
+ }
+]

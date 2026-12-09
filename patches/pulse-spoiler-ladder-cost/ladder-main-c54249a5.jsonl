@@ -1,0 +1,14 @@
+{"route":"/films/the-truman-show","status":200,"kb":236,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":34.8,"rps":47,"p50_ms":421.6,"p95_ms":661.4,"errs":0}
+{"route":"/films/the-truman-show?spoilers=none","status":200,"kb":236,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":21.1,"rps":50,"p50_ms":397.9,"p95_ms":432.3,"errs":0}
+{"route":"/films/the-truman-show?spoilers=minor","status":200,"kb":539,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":46.9,"rps":29,"p50_ms":784.7,"p95_ms":915.2,"errs":0}
+{"route":"/films/the-truman-show?spoilers=major","status":200,"kb":1177,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":84.2,"rps":14,"p50_ms":1538.3,"p95_ms":2432.2,"errs":0}
+{"route":"/films/the-truman-show?spoilers=full","status":200,"kb":2276,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":161,"rps":10,"p50_ms":2952.3,"p95_ms":3025,"errs":0}
+{"route":"/films/the-truman-show/article?spoilers=full","status":200,"kb":2276,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":180,"rps":8,"p50_ms":3415.8,"p95_ms":4918.2,"errs":0}
+{"route":"/films/the-truman-show/session?spoilers=minor","status":200,"kb":69,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":11.2,"rps":124,"p50_ms":158.9,"p95_ms":221,"errs":0}
+{"route":"/study/kitchen?spoilers=major","status":404,"kb":20,"cache":"HIT","cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":2.5,"rps":735,"p50_ms":25.5,"p95_ms":44.6,"errs":2941}
+{"route":"/films","status":200,"kb":25,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":6.3,"rps":201,"p50_ms":96.9,"p95_ms":131.1,"errs":0}
+{"route":"/films/the-truman-show/study/kitchen","status":200,"kb":23,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":14.2,"rps":103,"p50_ms":182.3,"p95_ms":286.6,"errs":0}
+{"route":"/films/the-truman-show/study/kitchen?spoilers=major","status":200,"kb":79,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":9.8,"rps":99,"p50_ms":200.8,"p95_ms":253.7,"errs":0}
+{"route":"/films/the-truman-show/making","status":200,"kb":782,"cache":"HIT","cc":"s-maxage=31536000","warm_med_ms":28.1,"rps":53,"p50_ms":386.9,"p95_ms":503.9,"errs":0}
+{"route":"/","status":200,"kb":38,"cache":"HIT","cc":"s-maxage=31536000","warm_med_ms":2.7,"rps":564,"p50_ms":32.3,"p95_ms":61.5,"errs":0}
+{"route":"/methodology","status":200,"kb":45,"cache":"HIT","cc":"s-maxage=31536000","warm_med_ms":2.3,"rps":539,"p50_ms":35.3,"p95_ms":58.8,"errs":0}
