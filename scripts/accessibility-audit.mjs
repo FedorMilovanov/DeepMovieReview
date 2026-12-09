@@ -69,14 +69,22 @@ const CONTEXT_BUDGET_MS = 150000;
 //   20-minute job cap - 3-minute publish/upload reserve = 17 minutes.
 // The workflow may override it, but the default can no longer be unreachable.
 //
-// The two jobs this file runs in have different budgets and different work:
-//   axe job      (cap 20): A11Y_RENDERED_CONTRAST unset, 3 engines,
+// This default has to track the workflow caps, and it did NOT: #182 raised both
+// jobs from 20/30 to 40 minutes, and this file kept deriving a watchdog from
+// 17/27. Measured consequence - none yet, but the failure mode is silent: the
+// audit would exit non-zero at 17 minutes in a 40-minute job, i.e. "the audit
+// hung" for a run that had 23 minutes left and was healthy.
+//
+// The coupling is now a test that reads ci.yml (tests/axe-audit-budget.test.mjs),
+// so the next cap change without this one fails the suite instead of shrinking
+// the watchdog quietly.
+//
+//   axe job      (cap 40): A11Y_RENDERED_CONTRAST unset, 3 engines,
 //                          30 visits, a light axe pass each
-//   contrast job (cap 30): A11Y_RENDERED_CONTRAST=true, one engine per matrix
+//   contrast job (cap 40): A11Y_RENDERED_CONTRAST=true, one engine per matrix
 //                          leg, 10 visits, a pixel-level sweep each
-// Using one cap for both is how the previous numbers drifted apart.
 const RENDERED = process.env.A11Y_RENDERED_CONTRAST === "true";
-const JOB_CAP_MINUTES = Number(process.env.A11Y_JOB_CAP_MINUTES ?? (RENDERED ? 30 : 20));
+const JOB_CAP_MINUTES = Number(process.env.A11Y_JOB_CAP_MINUTES ?? (RENDERED ? 40 : 40));
 const PUBLISH_RESERVE_MINUTES = 3;
 const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? (JOB_CAP_MINUTES - PUBLISH_RESERVE_MINUTES) * 60 * 1000);
 assert.ok(AUDIT_BUDGET_MS > 0, "the audit budget must be positive");

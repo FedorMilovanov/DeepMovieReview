@@ -50,6 +50,41 @@ test("Playwright's own default is what the old code inherited", () => {
   assert.equal(Number(match[1]), 30000);
 });
 
+test("the audit's assumed cap matches the workflow's declared cap", () => {
+  // #182 raised both jobs from 20/30 to 40 minutes and this file kept deriving a
+  // watchdog from 17/27. Nothing failed, because no assertion crossed that
+  // boundary: the nearest one only checked that the reserve was positive. The
+  // consequence would have been silent - the audit exiting non-zero at 17
+  // minutes inside a 40-minute job, i.e. "the audit hung" for a healthy run with
+  // 23 minutes left.
+  //
+  // This reads the cap from ci.yml for each job that runs this file and compares
+  // it with the assumption compiled into the script, so the next cap change
+  // without the matching change fails here instead of shrinking the watchdog.
+  const source = readFileSync(AUDIT, "utf8");
+  const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
+  const declared = jobName => {
+    const index = workflow.indexOf(`  ${jobName}:`);
+    assert.ok(index !== -1, `job ${jobName} must exist in ci.yml`);
+    const block = workflow.slice(index, index + 2000);
+    const match = /^ {4}timeout-minutes:\s*(\d+)/m.exec(block);
+    assert.ok(match, `job ${jobName} must declare timeout-minutes`);
+    return Number(match[1]);
+  };
+  const assumed = /const JOB_CAP_MINUTES = Number\(process\.env\.A11Y_JOB_CAP_MINUTES \?\? \(RENDERED \? (\d+) : (\d+)\)\)/.exec(source);
+  assert.ok(assumed, "the script must state its assumed caps in one place");
+  const contrastAssumed = Number(assumed[1]);
+  const axeAssumed = Number(assumed[2]);
+  assert.equal(axeAssumed, declared("accessibility-axe"),
+    `the axe job declares a ${declared("accessibility-axe")} min cap but the audit assumes ${axeAssumed}`);
+  assert.equal(contrastAssumed, declared("rendered-contrast"),
+    `the contrast job declares a ${declared("rendered-contrast")} min cap but the audit assumes ${contrastAssumed}`);
+  // And the reserve must leave the watchdog strictly inside the cap.
+  const reserve = Number(/const PUBLISH_RESERVE_MINUTES = (\d+);/.exec(source)[1]);
+  assert.ok(axeAssumed - reserve > 0, "the axe watchdog must fire before the job cap");
+  assert.ok(contrastAssumed - reserve > 0, "the contrast watchdog must fire before the job cap");
+});
+
 test("a hung audit still writes evidence and exits non-zero", () => {
   // CI 48088536282 and 48098158248 both hit the job's 20-minute cap, which killed
   // the `if: always()` publish and upload steps — the audit retained nothing.
