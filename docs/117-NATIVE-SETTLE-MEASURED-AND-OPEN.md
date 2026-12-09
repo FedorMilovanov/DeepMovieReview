@@ -290,6 +290,16 @@ Receivers, by what they need:
 | `tests/simulator-screenshot-diagnostics.test.mjs` | screenshot diagnostics |
 | `tests/xctest-failure-excerpt.test.mjs` | excerpt selection |
 
+**How the gates were run here, because a handoff that cannot be reproduced is worth
+little.** This sandbox has Node 22 while `package.json` requires 24 under
+`engine-strict`, so `npm ci` refuses outright; I installed Node 24 and used it rather
+than passing `--engine-strict=false`. On `cb979ba`: `npm ci` 0 vulnerabilities,
+`tsc` 0, `run-regression-tests.mjs` 274/274, `docs-numbering` pass, `npm test` 284/285
+— the one failure is `tests/bundle-tools.test.mjs`, `spawnSync ffmpeg ENOENT`, and
+`ffmpeg` is genuinely absent from this image (`command -v ffmpeg` finds nothing), so
+that test cannot pass here regardless of code. It is an environment gap, not a defect
+of this lane, and it is the only reason the suite is not 285/285.
+
 **The open question does not need this lane to be answered.** Which field moves on a
 failing run of this branch is still unknown, and the honest statement is that the
 instruments were built to answer it on the next real native run — not that they have.
