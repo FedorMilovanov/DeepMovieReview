@@ -1,0 +1,458 @@
+{
+  "base": "http://127.0.0.1:3217",
+  "mode": "full",
+  "results": [
+    {
+      "route": "session",
+      "path": "/films/the-truman-show/session",
+      "width": 320,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Сеанс 01 · сеанс наблюдения · CAUSTICS",
+      "h1": {
+        "text": "Сеанс 01",
+        "fontSize": "33.6px",
+        "lineHeight": "34.944px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.4032px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Сеанс 01 · Глава 02 · История",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "2.0672px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1326
+    },
+    {
+      "route": "session",
+      "path": "/films/the-truman-show/session",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Сеанс 01 · сеанс наблюдения · CAUSTICS",
+      "h1": {
+        "text": "Сеанс 01",
+        "fontSize": "33.6px",
+        "lineHeight": "34.944px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.4032px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Сеанс 01 · Глава 02 · История",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "2.0672px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1299
+    },
+    {
+      "route": "session",
+      "path": "/films/the-truman-show/session",
+      "width": 768,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Сеанс 01 · сеанс наблюдения · CAUSTICS",
+      "h1": {
+        "text": "Сеанс 01",
+        "fontSize": "38.4px",
+        "lineHeight": "39.936px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.4608px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Сеанс 01 · Глава 02 · История",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "2.0672px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1288
+    },
+    {
+      "route": "session",
+      "path": "/films/the-truman-show/session",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Сеанс 01 · сеанс наблюдения · CAUSTICS",
+      "h1": {
+        "text": "Сеанс 01",
+        "fontSize": "57.6px",
+        "lineHeight": "59.904px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.6912px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Сеанс 01 · Глава 02 · История",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "2.0672px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1059
+    },
+    {
+      "route": "session-kitchen",
+      "path": "/films/the-truman-show/session/truman-session-02",
+      "width": 320,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Сеанс 02 · сеанс наблюдения · CAUSTICS",
+      "h1": {
+        "text": "Сеанс 02",
+        "fontSize": "33.6px",
+        "lineHeight": "34.944px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.4032px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Сеанс 02 · Глава 04 · Отношения",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "2.0672px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1326
+    },
+    {
+      "route": "session-kitchen",
+      "path": "/films/the-truman-show/session/truman-session-02",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Сеанс 02 · сеанс наблюдения · CAUSTICS",
+      "h1": {
+        "text": "Сеанс 02",
+        "fontSize": "33.6px",
+        "lineHeight": "34.944px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.4032px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Сеанс 02 · Глава 04 · Отношения",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "2.0672px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1299
+    },
+    {
+      "route": "session-kitchen",
+      "path": "/films/the-truman-show/session/truman-session-02",
+      "width": 768,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Сеанс 02 · сеанс наблюдения · CAUSTICS",
+      "h1": {
+        "text": "Сеанс 02",
+        "fontSize": "38.4px",
+        "lineHeight": "39.936px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.4608px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Сеанс 02 · Глава 04 · Отношения",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "2.0672px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1288
+    },
+    {
+      "route": "session-kitchen",
+      "path": "/films/the-truman-show/session/truman-session-02",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Сеанс 02 · сеанс наблюдения · CAUSTICS",
+      "h1": {
+        "text": "Сеанс 02",
+        "fontSize": "57.6px",
+        "lineHeight": "59.904px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.6912px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Сеанс 02 · Глава 04 · Отношения",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "2.0672px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1059
+    },
+    {
+      "route": "dive",
+      "path": "/films/the-truman-show/dive",
+      "width": 320,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Погружение: Шоу Трумана · CAUSTICS",
+      "h1": {
+        "text": "Шоу Трумана",
+        "fontSize": "30.4px",
+        "lineHeight": "35.872px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.304px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Улика на утренней улице",
+        "fontSize": "25.6px",
+        "lineHeight": "30.208px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.256px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "CAUSTICS / ИССЛЕДОВАТЕЛЬСКАЯ ОБСЕРВАТОРИ",
+        "fontSize": "10.88px",
+        "lineHeight": "18.496px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.3056px",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 11209
+    },
+    {
+      "route": "dive",
+      "path": "/films/the-truman-show/dive",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Погружение: Шоу Трумана · CAUSTICS",
+      "h1": {
+        "text": "Шоу Трумана",
+        "fontSize": "30.4px",
+        "lineHeight": "35.872px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.304px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Улика на утренней улице",
+        "fontSize": "25.6px",
+        "lineHeight": "30.208px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.256px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "CAUSTICS / ИССЛЕДОВАТЕЛЬСКАЯ ОБСЕРВАТОРИ",
+        "fontSize": "10.88px",
+        "lineHeight": "18.496px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.3056px",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 9801
+    },
+    {
+      "route": "dive",
+      "path": "/films/the-truman-show/dive",
+      "width": 768,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Погружение: Шоу Трумана · CAUSTICS",
+      "h1": {
+        "text": "Шоу Трумана",
+        "fontSize": "30.4px",
+        "lineHeight": "35.872px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.304px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Улика на утренней улице",
+        "fontSize": "25.6px",
+        "lineHeight": "30.208px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.256px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "CAUSTICS / ИССЛЕДОВАТЕЛЬСКАЯ ОБСЕРВАТОРИ",
+        "fontSize": "10.88px",
+        "lineHeight": "18.496px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.3056px",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 6882
+    },
+    {
+      "route": "dive",
+      "path": "/films/the-truman-show/dive",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Погружение: Шоу Трумана · CAUSTICS",
+      "h1": {
+        "text": "Шоу Трумана",
+        "fontSize": "50.4px",
+        "lineHeight": "59.472px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.504px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Улика на утренней улице",
+        "fontSize": "41.6px",
+        "lineHeight": "49.088px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "0.416px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "CAUSTICS / ИССЛЕДОВАТЕЛЬСКАЯ ОБСЕРВАТОРИ",
+        "fontSize": "10.88px",
+        "lineHeight": "18.496px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.3056px",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 6939
+    },
+    {
+      "route": "focus-walk",
+      "width": 390,
+      "focusTrail": [
+        {
+          "tag": "A",
+          "label": "Перейти к содержимому"
+        },
+        {
+          "tag": "A",
+          "label": "CAUSTICS Beyond the frame — на"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Меню"
+        },
+        {
+          "tag": "A",
+          "label": "Выбрать фильмEXPLORE THE JOURN"
+        },
+        {
+          "tag": "A",
+          "label": "О журнале"
+        }
+      ]
+    },
+    {
+      "route": "focus-walk",
+      "width": 1440,
+      "focusTrail": [
+        {
+          "tag": "A",
+          "label": "Перейти к содержимому"
+        },
+        {
+          "tag": "A",
+          "label": "CAUSTICS Beyond the frame — на"
+        },
+        {
+          "tag": "A",
+          "label": "Фильмы"
+        },
+        {
+          "tag": "A",
+          "label": "О журнале"
+        },
+        {
+          "tag": "A",
+          "label": "Выбрать фильмEXPLORE THE JOURN"
+        }
+      ]
+    }
+  ]
+}
