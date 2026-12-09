@@ -227,23 +227,40 @@ for (const file of ["src/data/films/the-truman-show-session.ts", "src/data/films
   }
 }
 
-// 8) what the collapsed appendix shows once it is opened (pre-existing behaviour, measured on both heads)
+// 8) the appendix before and after it is opened, and the scene-index words in the served HTML
 for (const level of ["none", "minor"]) {
-  const { page } = await open(level === "none" ? ROUTE : `${ROUTE}?spoilers=minor`, 390, 844);
+  const url = level === "none" ? ROUTE : `${ROUTE}?spoilers=minor`;
+  const html = await (await fetch(BASE + url, { headers: { "accept-encoding": "identity" } })).text();
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n");
+  const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  const count = (s, w) => s.split(w).length - 1;
+  const words = ["дожд", "Марлон", "шторм", "лодк", "Харбор", "паром", "пиво", "Фиджи", "отц"];
+  const { page } = await open(url, 390, 844);
   const r = await page.evaluate(async () => {
     const app = document.getElementById("film-evidence-appendix");
     if (!app) return { found: false };
     const summary = app.tagName === "DETAILS" ? app.querySelector(":scope > summary") : null;
+    const table = document.querySelector("section.filmSceneTable");
+    const openBefore = app.tagName === "DETAILS" ? app.open : null;
+    const rowsBefore = [...document.querySelectorAll("tr[id^='scene-']")].map(tr => { const n = tr.querySelector("span.filmSceneName"); return `${n.textContent.trim()}${n.checkVisibility() ? "" : " (not visible)"}`; });
+    const renderedBefore = ["паром", "пиво", "Фиджи", "отц"].map(w => `${w} ${document.querySelector("main").innerText.split(w).length - 1}`).join(", ");
     if (summary) summary.click();
     await new Promise(res => setTimeout(res, 500));
     const shown = el => { const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
     return {
-      found: true, tag: app.tagName.toLowerCase(), open: app.tagName === "DETAILS" ? app.open : null, summary: summary ? summary.textContent.replace(/\s+/g, " ").trim() : null,
+      found: true, tag: app.tagName.toLowerCase(), openBefore, summary: summary ? summary.textContent.replace(/\s+/g, " ").trim() : null,
+      tableInsideAppendix: !!(table && app.contains(table)), tableHeading: table?.querySelector("h2")?.textContent ?? null,
+      rowsBefore, renderedBefore,
       sceneNames: [...app.querySelectorAll("span.filmSceneName")].filter(shown).map(el => el.textContent.trim()),
       cards: [...app.querySelectorAll('[id^="evidence-"]')].filter(shown).map(el => `${el.id.slice("evidence-".length)} «${(el.querySelector("h3,h4,strong")?.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 48)}»`),
     };
   });
-  console.log(`\n[appendix] ${level}: ${r.found ? `${r.tag}${r.open === null ? "" : ` open=${r.open}`} «${r.summary}»; scene names shown: ${JSON.stringify(r.sceneNames)}; cards shown: ${JSON.stringify(r.cards)}` : "not found"}`);
+  console.log(`\n[appendix] ${level}: ${html.length} characters; word counts body/RSC: ${words.map(w => `${w} ${count(body, w)}/${count(scripts, w)}`).join("; ")}`);
+  console.log(`  ${r.found ? `${r.tag}, open before=${r.openBefore}, «${r.summary}»; scene table inside the appendix: ${r.tableInsideAppendix} («${r.tableHeading}»)` : "not found"}`);
+  if (r.found) {
+    console.log(`  before opening: rows ${JSON.stringify(r.rowsBefore)}; in the rendered text of <main>: ${r.renderedBefore}`);
+    console.log(`  after opening: scene names shown: ${JSON.stringify(r.sceneNames)}; cards shown: ${JSON.stringify(r.cards)}`);
+  }
   await page.close();
 }
 
@@ -253,7 +270,7 @@ for (const [level, phrases] of [
   ["minor", ["Мечта, страх и люди, которым веришь", "Дверь, море и поклон", "Кто виноват и в чём", "Вопрос остаётся"]],
 ]) {
   const html = await (await fetch(BASE + (level === "none" ? ROUTE : `${ROUTE}?spoilers=${level}`))).text();
-  console.log(`\n[html] ${level}: ${html.length} bytes; ` + phrases.map(p => `«${short(p, 34)}» ×${html.split(p).length - 1}`).join("; "));
+  console.log(`\n[html] ${level}: ${html.length} characters (JavaScript string length; UTF-8 bytes are more, Cyrillic is two bytes per character); ` + phrases.map(p => `«${short(p, 34)}» ×${html.split(p).length - 1}`).join("; "));
 }
 
 await browser.close();
