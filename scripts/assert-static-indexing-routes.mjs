@@ -277,10 +277,37 @@ export function findFrozenRobots(pages, root = process.cwd(), advertised = new S
     // green, because `/export const dynamic =/` matches both. `force-static` is
     // the exact failure this guard exists for — a route that opts OUT of request
     // rendering — so accepting it was the guard blessing its own defect.
-    const dynamicValue = /export\s+const\s+dynamic\s*=\s*["']([^"']+)["']/.exec(source)?.[1];
+    // A `dynamic` export on a SEGMENT LAYOUT applies to every route beneath it, and
+    // reading only the page file missed that: `force-dynamic` in
+    // methodology/layout.tsx was reported as `frozen-answer`. The guard's own error
+    // message already told people to fix the route "or its segment layout", so it
+    // was rejecting the remedy it recommends — eleventh hole, opposite sign.
+    const dynamicValue =
+      /export\s+const\s+dynamic\s*=\s*["']([^"']+)["']/.exec(source)?.[1] ??
+      (() => {
+        for (let dir = dirname(page); dir.startsWith(appDir); dir = dirname(dir)) {
+          const layout = join(dir, "layout.tsx");
+          if (!existsSync(layout)) {
+            if (dir === appDir) break;
+            continue;
+          }
+          const declared = /export\s+const\s+dynamic\s*=\s*["']([^"']+)["']/.exec(
+            stripComments(readFileSync(layout, "utf8")),
+          )?.[1];
+          if (declared) return declared;
+          if (dir === appDir) break;
+        }
+        return undefined;
+      })();
     const optedOut = dynamicValue === "force-static" || dynamicValue === "error";
     const requestRendered = dynamicValue === "force-dynamic";
     const noCache = /export\s+const\s+revalidate\s*=\s*0\b/.test(source);
+    // Bounded ISR is not the same property as a frozen build. A page re-rendering
+    // every N seconds has an answer that becomes correct within N; the defect this
+    // guard exists for is an answer that never changes without a rebuild. Lumping
+    // them flagged legitimate ISR as 'frozen-answer' — a guard inventing work, which
+    // is the failure mode I keep having to fix from the other side.
+    const boundedIsr = /export\s+const\s+revalidate\s*=\s*([1-9]\d*)\b/.exec(source)?.[1];
     // A route that declares robots AND is request-rendered answers for itself at
     // request time. A route that declares a *static* robots literal still freezes
     // the build's answer, which is the defect — so `robots:` alone is not enough.
@@ -313,6 +340,11 @@ export function findFrozenRobots(pages, root = process.cwd(), advertised = new S
       continue;
     }
     if (requestRendered || noCache) continue;
+    if (boundedIsr) {
+      // Reported so nobody assumes it is live, and not fatal because it is not frozen.
+      unproven.push({ route, page, why: `stale up to ${boundedIsr}s (revalidate), not frozen` });
+      continue;
+    }
     if (answersAtRequestTime) continue;
     violations.push({
       route,

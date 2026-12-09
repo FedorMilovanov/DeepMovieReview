@@ -619,3 +619,73 @@ export default function F() { return null; }
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("bounded ISR is not 'frozen' and must not be failed as one", () => {
+  // Tenth hole, and the first of the opposite sign: a rule I added was too broad.
+  // `revalidate = 60` re-renders, so the answer becomes correct within a minute. The
+  // defect this guard exists for is an answer that never changes without a rebuild.
+  // Lumping ISR in with `frozen-answer` would be the guard inventing work.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/forever/page.tsx": `import { siteIndexingEnabled } from "@/lib/site-indexing";
+export function generateMetadata() { return { robots: siteIndexingEnabled() ? { index: true } : { index: false } }; }
+export default function P() { return null; }
+`,
+      "src/app/isr/page.tsx": `import { siteIndexingEnabled } from "@/lib/site-indexing";
+export const revalidate = 60;
+export function generateMetadata() { return { robots: siteIndexingEnabled() ? { index: true } : { index: false } }; }
+export default function P() { return null; }
+`,
+    });
+    const warnings = [];
+    const orig = console.warn;
+    console.warn = (m) => warnings.push(String(m));
+    let violations;
+    try {
+      violations = findFrozenRobots(
+        ["src/app/forever/page.tsx", "src/app/isr/page.tsx"],
+        root,
+        new Set(["/forever", "/isr"]),
+      );
+    } finally {
+      console.warn = orig;
+    }
+    assert.deepEqual(violations.map((v) => v.route), ["/forever"],
+      "only the never-changing route is a violation");
+    assert.ok(warnings.some((w) => /\/isr.*stale up to 60s/.test(w)),
+      "the ISR route is reported as bounded-stale, not silently accepted");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a `dynamic` export on a segment layout is inherited by its pages", () => {
+  // Eleventh hole, and embarrassing: the guard's own error text tells people to fix a
+  // route "or its segment layout", while the check read only the page file. So it
+  // rejected the remedy it recommends. Both directions must inherit.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    const page = `import { siteIndexingEnabled } from "@/lib/site-indexing";
+export function generateMetadata() { return { robots: siteIndexingEnabled() ? { index: true } : { index: false } }; }
+export default function P() { return null; }
+`;
+    writeTree(root, {
+      "src/app/live/layout.tsx": `export const dynamic = "force-dynamic";\nexport default function L({ children }) { return children; }\n`,
+      "src/app/live/page.tsx": page,
+      "src/app/frozen/layout.tsx": `export const dynamic = "force-static";\nexport default function L({ children }) { return children; }\n`,
+      "src/app/frozen/page.tsx": page,
+    });
+    const violations = findFrozenRobots(
+      ["src/app/live/page.tsx", "src/app/frozen/page.tsx"],
+      root,
+      new Set(["/live", "/frozen"]),
+    );
+    assert.deepEqual(violations.map((v) => v.route), ["/frozen"],
+      "the layout's force-dynamic must count for /live; its force-static must count against /frozen");
+    assert.equal(violations[0].reason, "force-static");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
