@@ -212,6 +212,10 @@
 
 /* Scene actions live in the row header, so they are never a hidden last column. */
 .filmSceneName { display: block; color: var(--ink-1); }
+/* A withheld name is a real row, not a gap: keep the neutral stand-in legible
+   and say next to it when the name arrives. */
+.filmSceneName[data-withheld="true"] { color: var(--ink-2); font-style: italic; }
+.filmSceneWithheldNote { display: block; margin-top: 0.25rem; color: var(--ink-3); font-size: 0.8rem; }
 .filmSceneMobileMeta { display: none; }
 .filmSceneSupports { margin-top: 0.45rem; text-align: left; white-space: normal; }
 .filmSceneSupports summary { display: list-item; width: fit-content; min-height: 2.75rem; padding: 0.6rem 0; color: var(--ink-1); text-decoration: underline; text-underline-offset: 0.2em; }

@@ -40,6 +40,20 @@ export type TrumanCanonicalScene = {
   /** Embedded master chapter(s) the scene is anchored to. */
   chapterIds: string[];
   verificationState: TrumanSceneVerification;
+  /**
+   * The level at which `shortLabel` itself may be printed. Absent means the
+   * label says no more than the scene does and follows the scene level.
+   *
+   * Why a separate field: the scene level says *where* in the film the unit
+   * lies, and that is derived from the measured timestamps. The label says
+   * *what happens* there, and «Память об отце» or «Водобоязнь и паром» name a
+   * fact the article only states in a later chapter. A timestamp below the
+   * threshold does not make the fact early, so the reader at level NONE was
+   * shown the synopsis in the scene index while the article withheld it.
+   * Fail closed: a label that reveals more than its scene carries its own
+   * level, and the index prints a neutral line until the reader reaches it.
+   */
+  labelSpoilerLevel?: "MINOR" | "MAJOR" | "ENDING" | "FULL";
   note: string;
 };
 
@@ -77,6 +91,7 @@ export const trumanCanonicalScenes: TrumanCanonicalScene[] = [
     startTimestampSeconds: 409.283,
     endTimestampSeconds: 546.712,
     chapterIds: ["truman-ch-03"],
+    labelSpoilerLevel: "MINOR",
     verificationState: "VERIFIED",
     note: "Fear is dramatized as a physical refusal at the ramp, not as dialogue about fear.",
   },
@@ -88,6 +103,7 @@ export const trumanCanonicalScenes: TrumanCanonicalScene[] = [
     startTimestampSeconds: 546.712,
     endTimestampSeconds: 583.457,
     chapterIds: ["truman-ch-04"],
+    labelSpoilerLevel: "MINOR",
     verificationState: "VERIFIED",
     note: "Two product placements inside one domestic beat; the can is turned label-out on cue.",
   },
@@ -99,6 +115,7 @@ export const trumanCanonicalScenes: TrumanCanonicalScene[] = [
     startTimestampSeconds: 583.457,
     endTimestampSeconds: 691.357,
     chapterIds: ["truman-ch-05"],
+    labelSpoilerLevel: "MAJOR",
     verificationState: "VERIFIED",
     note: "The escape wish is spoken before any evidence of the construction reaches Truman.",
   },
@@ -110,6 +127,7 @@ export const trumanCanonicalScenes: TrumanCanonicalScene[] = [
     startTimestampSeconds: 691.357,
     endTimestampSeconds: 1034.7,
     chapterIds: ["truman-ch-06"],
+    labelSpoilerLevel: "MAJOR",
     verificationState: "VERIFIED",
     note:
       "Longest research-era chapter; the supplied rain still shows a narrow stream on Truman, not its subsequent movement or coverage.",

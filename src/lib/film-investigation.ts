@@ -30,6 +30,7 @@ import type {
   ProductionDossier,
   ProductionSourceTier,
 } from "@/lib/production-dossier";
+import { readableSceneLabel, withheldSceneLabel } from "@/lib/scene-label";
 import {
   canRevealSpoiler,
   SPOILER_LEVELS,
@@ -404,7 +405,14 @@ export type ProjectedEvidenceCard = {
 export type ProjectedInvestigationScene = {
   id: string;
   sequenceIndex: number;
+  /**
+   * Already resolved for the reader's level: the record's own name when its
+   * label level allows it, a neutral «Сцена 05» otherwise. Consumers print it
+   * as-is and must not fall back to the raw label.
+   */
   shortLabel: string;
+  /** The name is still withheld; `shortLabel` is the neutral stand-in. */
+  labelWithheld?: boolean;
   summary?: string;
   startTimestampSeconds: number;
   endTimestampSeconds?: number;
@@ -1078,12 +1086,17 @@ export function projectFilmInvestigation(
     const projectedScenes: ProjectedInvestigationScene[] = act.sceneIds.flatMap((sceneId) => {
       const scene = visibleScenesById.get(sceneId);
       if (!scene) return [];
+      const label = readableSceneLabel(scene, spoilerLevel);
       return [
         {
           id: scene.id,
           sequenceIndex: scene.sequenceIndex,
-          shortLabel: scene.shortLabel,
-          summary: scene.summary,
+          shortLabel: label ?? withheldSceneLabel(scene),
+          labelWithheld: label === undefined || undefined,
+          // The summary answers the same question the name does — «what happens
+          // here» — and «Флешбэк гибели отца» is not a note about staging. It is
+          // withheld together with the name, never printed under a neutral one.
+          summary: label === undefined ? undefined : scene.summary,
           startTimestampSeconds: scene.startTimestampSeconds,
           endTimestampSeconds: scene.endTimestampSeconds,
           timecodeRange: formatSceneRange(scene),

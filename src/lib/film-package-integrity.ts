@@ -274,6 +274,17 @@ export function validateFilmPackage(
     } else if (scene.verificationState === "VERIFIED") {
       errors.push(`scene/${scene.id}: VERIFIED scene requires endTimestampSeconds.`);
     }
+    // The name may outlive the scene's timestamp, never undercut it: a label
+    // level below the scene level would print a later fact earlier than the
+    // scene that owns it, which is the exact inversion this field exists for.
+    if (scene.labelSpoilerLevel && !canRevealSpoiler(scene.labelSpoilerLevel, scene.spoilerLevel)) {
+      errors.push(
+        `scene/${scene.id}: labelSpoilerLevel "${scene.labelSpoilerLevel}" cannot be lower than the scene level "${scene.spoilerLevel}".`,
+      );
+    }
+    if (scene.labelSpoilerLevel && isBlank(scene.shortLabel)) {
+      errors.push(`scene/${scene.id}: a gated label still needs shortLabel as its published name.`);
+    }
     for (const lens of duplicateIds((scene.lensReadings ?? []).map((reading) => reading.lens))) {
       errors.push(`scene/${scene.id}: duplicate lens reading "${lens}".`);
     }

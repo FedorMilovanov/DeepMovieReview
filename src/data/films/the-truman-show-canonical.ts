@@ -277,6 +277,13 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
           : scene.endTimestampSeconds >= 1769.225
             ? ("MINOR" as const)
             : ("NONE" as const),
+    // The scene level above answers «where in the film», and a timestamp is the
+    // right source for that. It is the wrong source for the name: the index is
+    // rendered outside the article's own projection, so a label that reveals
+    // more than its timestamp does reaches the reader directly. The inventory
+    // carries that separate answer; it is passed through unchanged, and the
+    // render layer withholds the name until the reader reaches its level.
+    labelSpoilerLevel: scene.labelSpoilerLevel,
   })),
   evidence: trumanEvidenceWithHistory,
   /**

@@ -7,6 +7,7 @@ import type {
 } from "@/lib/film-package";
 import { EvidenceBasisLine } from "@/components/evidence-basis";
 import { tallyReviewBasis } from "@/lib/evidence-review";
+import { readableSceneLabel, withheldSceneLabel } from "@/lib/scene-label";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import { pluralRu } from "@/lib/plural-ru";
 import {
@@ -33,6 +34,15 @@ type FilmEvidenceMapProps = {
   /** The reader's level. The register lists only records this level may see. */
   spoilerLevel: SpoilerLevel;
 };
+
+/**
+ * A scene name is gated by its own level, not only by the scene's level: the
+ * register is rendered outside the article's projection, so the name would
+ * otherwise reach a reader the article still withholds it from.
+ */
+function sceneName(scene: FilmSceneRecord, spoilerLevel: SpoilerLevel): string {
+  return readableSceneLabel(scene, spoilerLevel) ?? withheldSceneLabel(scene);
+}
 
 function addSupport(entries: SupportEntry[], id: string, label: string, support: ClaimSupport | undefined) {
   if (!support) return;
@@ -125,6 +135,7 @@ function EvidenceCard({
   sourcesById,
   counter,
   researchDraft,
+  spoilerLevel,
 }: {
   evidenceId: string;
   evidenceById: Map<string, EvidenceRecord>;
@@ -132,6 +143,7 @@ function EvidenceCard({
   sourcesById: Map<string, SourcesMethodModule["sources"][number]>;
   counter: boolean;
   researchDraft: boolean;
+  spoilerLevel: SpoilerLevel;
 }) {
   const record = evidenceById.get(evidenceId);
   if (!record) return null;
@@ -156,7 +168,7 @@ function EvidenceCard({
       <p>{record.observation}</p>
       <EvidenceBasisLine basis={record.basis} />
       <dl className="evidenceMapMeta">
-        {scene ? <div><dt>Сцена</dt><dd>{scene.shortLabel}</dd></div> : null}
+        {scene ? <div><dt>Сцена</dt><dd>{sceneName(scene, spoilerLevel)}</dd></div> : null}
         <div>
           <dt>{researchDraft ? "Предварительный таймкод" : "Таймкод"}</dt>
           <dd>{formatTime(record.timestampSeconds)}</dd>
@@ -271,6 +283,7 @@ export function FilmEvidenceMap({
                   researchDraft={researchDraft}
                   scenesById={scenesById}
                   sourcesById={sourcesById}
+                  spoilerLevel={spoilerLevel}
                 />
               ))}
               {(entry.support.counterevidenceIds ?? []).map((evidenceId) => (
@@ -282,6 +295,7 @@ export function FilmEvidenceMap({
                   researchDraft={researchDraft}
                   scenesById={scenesById}
                   sourcesById={sourcesById}
+                  spoilerLevel={spoilerLevel}
                 />
               ))}
             </div>
@@ -292,6 +306,7 @@ export function FilmEvidenceMap({
         evidence={registerRecords}
         researchDraft={researchDraft}
         scenesById={scenesById}
+        spoilerLevel={spoilerLevel}
       />
     </section>
   );
@@ -308,10 +323,12 @@ export function FilmEvidenceMap({
 function EvidenceRegister({
   evidence,
   scenesById,
+  spoilerLevel,
 }: {
   evidence: EvidenceRecord[];
   scenesById: Map<string, FilmSceneRecord>;
   researchDraft: boolean;
+  spoilerLevel: SpoilerLevel;
 }) {
   if (evidence.length === 0) return null;
 
@@ -361,7 +378,7 @@ function EvidenceRegister({
                     <p className="evidenceRegisterObservation">{record.observation}</p>
                     <div className="evidenceRegisterMobileMeta">
                       <span>Таймкод: {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>
-                      <span>Сцена: {scene ? <a href={`#scene-${scene.id}`}>{scene.shortLabel}</a> : "—"}</span>
+                      <span>Сцена: {scene ? <a href={`#scene-${scene.id}`}>{sceneName(scene, spoilerLevel)}</a> : "—"}</span>
                       {record.basis ? (
                         <details className="evidenceRegisterBasis">
                           <summary>Основа: {evidenceBasisMaterialLabels[record.basis.material]}</summary>
@@ -374,7 +391,7 @@ function EvidenceRegister({
                   <td className="evidenceRegisterTime evidenceRegisterExtra">
                     {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}
                   </td>
-                  <td className="evidenceRegisterExtra">{scene ? <a href={`#scene-${scene.id}`}>{scene.shortLabel}</a> : "—"}</td>
+                  <td className="evidenceRegisterExtra">{scene ? <a href={`#scene-${scene.id}`}>{sceneName(scene, spoilerLevel)}</a> : "—"}</td>
                   <td className="evidenceRegisterExtra">
                     {record.basis ? (
                       <details className="evidenceRegisterBasis">

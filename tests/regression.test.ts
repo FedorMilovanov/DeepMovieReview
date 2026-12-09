@@ -6311,6 +6311,66 @@ test("a level-NONE reader is not told how the film ends", () => {
   }
 });
 
+test("a scene name that reveals more than its timestamp waits for its own level", () => {
+  const filmPackage = theTrumanShowCanonicalPackage;
+  const render = (spoilerLevel: "NONE" | "MINOR" | "MAJOR" | "FULL") =>
+    renderToStaticMarkup(
+      createElement(FilmSceneTable, {
+        evidence: filmPackage.evidence ?? [],
+        researchDraft: false,
+        scenes: filmPackage.scenes ?? [],
+        spoilerLevel,
+      }),
+    );
+  // Only the scene-name cells: evidence labels are gated by their own level and
+  // are not what this test is about.
+  const names = (html: string) =>
+    [...html.matchAll(/class="filmSceneName"[^>]*>([^<]*)<\/span>/g)].map((match) => match[1]!).join(" | ");
+
+  // Measured on d3a1a5e as served bytes: level NONE printed «Водобоязнь и
+  // паром», ««Chef's Pal» и пиво», «Мечта о Фиджи» and «Память об отце» in the
+  // appendix while the article around them withheld the same facts. The scene
+  // level came from the end timestamp; the labels state facts the article only
+  // reaches in chapters 3 and 4. Two questions, two gates.
+  const none = render("NONE");
+  assert.doesNotMatch(names(none), /паром|Chef|Фиджи|отц/i, `level NONE printed a late label: ${names(none)}`);
+  assert.match(names(none), /Сцена 03/);
+  assert.match(names(none), /Сцена 04/);
+  assert.match(none, /Название откроется на уровне «ранние повороты»/);
+  assert.match(none, /Название откроется на уровне «середина фильма»/);
+
+  // Consent respected is not a ban on the index: names that belong to the level
+  // are printed, and the four gated ones arrive exactly where the article does.
+  const minor = render("MINOR");
+  assert.match(names(minor), /Водобоязнь и паром/);
+  assert.match(names(minor), /Chef&#x27;s Pal/);
+  assert.doesNotMatch(names(minor), /Фиджи|отц/i, `MINOR printed a MAJOR label: ${names(minor)}`);
+  const major = names(render("MAJOR"));
+  assert.match(major, /Мечта о Фиджи/);
+  assert.match(major, /Память об отце/);
+
+  // The label level may lift a name, never lower it: a label gated below its own
+  // scene would print a later fact earlier than the scene that owns it.
+  const inverted = structuredClone(filmPackage);
+  const scene = inverted.scenes!.find((item) => item.id === "truman-sc-memories-of-dad")!;
+  scene.labelSpoilerLevel = "MINOR";
+  scene.spoilerLevel = "MAJOR";
+  assert.match(
+    validateFilmPackage(inverted).join("\n"),
+    /labelSpoilerLevel "MINOR" cannot be lower than the scene level "MAJOR"/,
+  );
+
+  // The neutral stand-in itself must not become a synopsis.
+  const bare = structuredClone(filmPackage);
+  for (const item of bare.scenes ?? []) item.labelSpoilerLevel = "FULL";
+  assert.doesNotMatch(
+    names(renderToStaticMarkup(createElement(FilmSceneTable, {
+      evidence: bare.evidence ?? [], researchDraft: false, scenes: bare.scenes ?? [], spoilerLevel: "NONE" as const,
+    }))),
+    /паром|Chef|Фиджи|отц/i,
+  );
+});
+
 test("Film 001 spoilers=NONE renders no scene from the last act", () => {
   const filmPackage = theTrumanShowCanonicalPackage;
   const render = (spoilerLevel: "NONE" | "FULL") =>

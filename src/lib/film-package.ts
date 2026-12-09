@@ -125,6 +125,17 @@ export type FilmSceneRecord = {
   endTimestampSeconds?: number;
   shortLabel: string;
   spoilerLevel: SpoilerLevel;
+  /**
+   * The level at which `shortLabel` may be shown. Absent means the label is no
+   * more revealing than the scene and follows `spoilerLevel`.
+   *
+   * The scene level answers «where is this in the film»; the label answers
+   * «what happens here». Those are different questions, and a level derived
+   * from a timestamp only answers the first one. A label like «Память об отце»
+   * names a fact the article states later, so it cannot ride on a timecode
+   * that happens to fall before the threshold. Never lower than the scene.
+   */
+  labelSpoilerLevel?: SpoilerLevel;
   summary?: string;
   verificationState: FilmSceneVerificationState;
   /** Optional interpretations of this scene; never substitute for its evidence. */

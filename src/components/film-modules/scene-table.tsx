@@ -1,6 +1,7 @@
 import type { EvidenceRecord, FilmSceneRecord } from "@/lib/film-package";
 import { LENS_LABELS } from "@/lib/content";
-import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
+import { readableSceneLabel, withheldSceneLabel } from "@/lib/scene-label";
+import { canRevealSpoiler, spoilerLevelName, type SpoilerLevel } from "@/lib/spoilers";
 import { formatTimecode } from "@/lib/timecode";
 
 type FilmSceneTableProps = {
@@ -28,6 +29,12 @@ export function FilmSceneTable({
   const visibleScenes = scenes.filter((scene) => canRevealSpoiler(spoilerLevel, scene.spoilerLevel));
   if (visibleScenes.length === 0) return null;
   const hiddenScenes = scenes.length - visibleScenes.length;
+  // A visible row is not a visible synopsis. «Память об отце» names a fact the
+  // article reaches chapters later; the row may appear at NONE because the scene
+  // itself is early, but its name waits for its own level (see scene-label.ts).
+  const withheldLabelCount = visibleScenes.filter(
+    (scene) => readableSceneLabel(scene, spoilerLevel) === undefined,
+  ).length;
 
   const evidencePerScene = new Map<string, EvidenceRecord[]>();
   for (const item of evidence) {
@@ -57,6 +64,9 @@ export function FilmSceneTable({
         {hiddenScenes > 0
           ? ` Ещё ${hiddenScenes} сцен скрыто до выбранного уровня спойлеров.`
           : ""}
+        {withheldLabelCount > 0
+          ? ` У ${withheldLabelCount} ${withheldLabelCount === 1 ? "сцены название" : "сцен названия"} откроется позже: имя называло бы то, о чём текст ещё молчит.`
+          : ""}
       </p>
       <p className="microLabel">Название, время и опоры каждой сцены доступны и на узком экране.</p>
       <div className="filmSceneTableWrap" role="region" aria-label="Таблица сцен" tabIndex={0}>
@@ -75,19 +85,26 @@ export function FilmSceneTable({
           <tbody>
             {ordered.map((scene) => {
               const supports = evidencePerScene.get(scene.id) ?? [];
+              const label = readableSceneLabel(scene, spoilerLevel);
+              const sceneName = label ?? withheldSceneLabel(scene);
               return (
                 <tr key={scene.id} id={`scene-${scene.id}`} tabIndex={-1}>
                   <th scope="row">
-                    <span className="filmSceneName">{scene.shortLabel}</span>
+                    <span className="filmSceneName" data-withheld={label ? undefined : "true"}>{sceneName}</span>
+                    {label ? null : (
+                      <span className="filmSceneWithheldNote">
+                        Название откроется на уровне «{spoilerLevelName(scene.labelSpoilerLevel ?? scene.spoilerLevel)}»
+                      </span>
+                    )}
                     <span className="filmSceneMobileMeta">
                       Сцена {String(scene.sequenceIndex).padStart(2, "0")} · {formatTimecode(scene.startTimestampSeconds)} · {scene.verificationState === "VERIFIED" ? "проверена" : "черновая"}
                     </span>
                     {supports.length ? (
                       <details className="filmSceneSupports">
-                        <summary aria-label={`Опоры · ${supports.length} — сцена «${scene.shortLabel}»`}>Опоры · {supports.length}</summary>
+                        <summary aria-label={`Опоры · ${supports.length} — ${label ? `сцена «${sceneName}»` : sceneName}`}>Опоры · {supports.length}</summary>
                         <ul>
                           {supports.map((record) => (
-                            <li key={record.id}><a href={`#evidence-${record.id}`} aria-label={`${record.label} — опора сцены «${scene.shortLabel}»`}>{record.label} →</a></li>
+                            <li key={record.id}><a href={`#evidence-${record.id}`} aria-label={`${record.label} — опора: ${label ? `сцена «${sceneName}»` : sceneName}`}>{record.label} →</a></li>
                           ))}
                         </ul>
                       </details>
@@ -114,7 +131,7 @@ export function FilmSceneTable({
       </div>
       {sceneReadings.map(({ scene, readings }) => (
         <details className="sceneLensDetails" id={`scene-lenses-${scene.id}`} key={scene.id} tabIndex={-1} open>
-          <summary>{readings.length === 6 ? "Шесть прочтений одной сцены" : `${readings.length} прочтений одной сцены`}: {scene.shortLabel}</summary>
+          <summary>{readings.length === 6 ? "Шесть прочтений одной сцены" : `${readings.length} прочтений одной сцены`}: {readableSceneLabel(scene, spoilerLevel) ?? withheldSceneLabel(scene)}</summary>
           <p>Это разные взгляды на один эпизод, а не отдельные полные разборы фильма. Наблюдения и интерпретации ссылаются на записи этой сцены; пределы проверки указаны у каждой опоры.</p>
           <ul>
             {readings.map((reading) => (
