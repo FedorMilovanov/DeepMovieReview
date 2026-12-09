@@ -446,3 +446,13 @@ Fresh pass on still-open PR #153 exact head `06c699adcee45154031607ea92bf3fc8322
 - Downloaded codeload `06c699a`; Next 16.4.5. Node 24.23.0 clean install. `DMR_PREVIEW_CONTENT_ENABLED=true` production build PASS. Route table shows `/films` static.
 - Inspected prerendered static files: `.next/server/app/films.html` contains `Форсаж` 2x, `Second Fixture` 2x, `the-fast-and-the-furious` 2x, `second-fixture` 2x, `В разработке` 0x. `.next/server/app/index.html` (root) contains 0 of all five markers.
 - This freshly confirms that on #153 the static `/films` output embeds draft markers while static root does not. Runtime-off HTTP replay was not performed in this pass and is not claimed. Temporary checkout removed. No project sources, PR, or `main` modified.
+
+## WARDEN: fresh source check of #172 new head `94a0aa6` (2026-12-09 ~03:20 UTC)
+
+Fresh source inspection (via Contents API) of PR #172 current head `94a0aa68502aad765a47cf2a3d3bf70da2abd053` (observed as CLOSED, not merged). Only facts observed in this pass:
+
+- `scripts/accessibility-audit.mjs` lines 95-98: `function writeEvidence() { clearTimeout(watchdog); writeEvidence(); }` — the body clears the watchdog and calls itself; it contains no `writeFileSync`.
+- `writeEvidence` call sites: line 97 (the recursive self-call) and line 105 (inside the watchdog `setTimeout`, wrapped in `try { ... } catch {}`). No other call sites.
+- The normal path writes the summary directly at line 479: `writeFileSync(`${out}/summary.json`, ...)`, not via `writeEvidence`.
+- File-wide counts observed: `writeFileSync` 5 (import + lines 198, 212, 218, 479), `writeEvidence` 3, `clearTimeout(watchdog)` 1.
+- Source-level consequence observed: the watchdog-path call to `writeEvidence()` cannot write evidence (no write in the function; the recursion throws and is caught at line 105 before `process.exit(1)`). The normal path is unaffected (line 479). No browser execution was performed in this pass. No project sources, PR, or `main` modified.
