@@ -764,10 +764,8 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
     for (const capture of nonOpaque) {
       const defects = capture.boxes.find(box => box.alphaDefects)?.alphaDefects;
       if (!defects) continue;
-      assert.equal(defects.pixels, 0,
-        `tile ${capture.tile}: background PNG must be opaque; ${defects.pixels}/${defects.sampled} ` +
-        `sampled pixels (${(defects.share * 100).toFixed(4)}%) were translucent, minimum alpha ` +
-        `${defects.minimum}; recovery (hard mask, 1px nudge, second capture) did not clear it`);
+      assertOpaqueBackground({ alphaDefects: defects },
+        `tile ${capture.tile} (recovery: hard mask, 1px nudge, second capture)`);
     }
     const failed = ranges.filter(range => !range.pass);
     return { restrictedToTargetBounds: Boolean(extent), method: "finite conservative full text-rectangle background pixel bounds; original foreground; paired original/masked frames; below-threshold bounds re-measured with the measured glyphs hidden", maskEscalations, verifications, coverageRounds, revisits: [...revisitAttempts], horizontalRevisits, verticalRevisits, uncovered, owners: owners.length, targets: owners, ranges, frames, deferred, textChanges,

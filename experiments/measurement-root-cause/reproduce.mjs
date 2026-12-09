@@ -7,7 +7,7 @@
 // else is local. Exits non-zero if any claim fails.
 //
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+
 import assert from "node:assert/strict";
 
 const here = new URL(".", import.meta.url);
