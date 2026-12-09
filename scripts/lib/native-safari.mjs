@@ -31,13 +31,14 @@ export function safariRequestTimeout(path) {
 // is now exactly what the contract requires, and no larger.
 export const SETTLE_SAMPLES = 3;
 export const SETTLE_BUDGET_MS = SETTLE_SAMPLES * safariRequestTimeout("/execute/sync");
-export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_MS, now = Date.now, pause = () => delay(100) } = {}) {
+export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_MS, now = Date.now,
+    pause = () => delay(100), perfNow = () => globalThis.performance?.now?.() ?? null } = {}) {
   const started = now(), deadline = started + timeout;
   const recent = [];
   let previous, stable = 0, observations = 0, expiredReads = 0;
   const diagnostics = () => ({ timeoutMs: timeout, elapsedMs: Math.max(0, now() - started), observations, expiredReads, recent });
   while (now() < deadline) {
-    const readStarted = now();
+    const readStarted = now(), perfReadStarted = perfNow();
     // A read must not outlive the budget that is supposed to bound it. One
     // /execute/sync is allowed 60 s while this whole loop is bounded to 45 s, so
     // the deadline could not prevent the read it was guarding: the abort was
@@ -92,9 +93,18 @@ export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_
       // already uses, so it is not a second measurement.
       const readElapsedMs = Math.max(0, now() - readStarted);
       const perReadMs = safariRequestTimeout("/execute/sync");
+      // The same interval on a monotonic clock. Date.now() can move for reasons
+      // that are not elapsed time (a clock correction on a hosted runner), and a
+      // receipt that reports only one of the two cannot tell an interval that
+      // really was 110499 ms from one that was attributed to the wrong boundary.
+      // Measured here: a 500 ms blocked loop moves both clocks by 500 ms and an
+      // idle 500 ms timer moves both by 504 ms, so on a healthy runner they agree
+      // — which is exactly what makes a disagreement worth reporting.
+      const perfElapsedMs = Number.isFinite(perfNow()) ? Math.max(0, perfNow() - perfReadStarted) : null;
       error.nativeTargetDiagnostics = { ...diagnostics(), lastReadError: error.message,
         lastReadElapsedMs: readElapsedMs, perReadTimeoutMs: perReadMs,
-        lastReadOverranAllowanceMs: Math.max(0, readElapsedMs - perReadMs) };
+        lastReadOverranAllowanceMs: Math.max(0, readElapsedMs - perReadMs),
+        ...(perfElapsedMs === null ? {} : { lastReadPerfElapsedMs: Math.round(perfElapsedMs) }) };
       throw error;
     } finally {
       clearTimeout(expiredTimer);

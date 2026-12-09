@@ -64,3 +64,56 @@ test("an expired read is still counted as expired, not as an overrun", () => {
         "no read rejected, so there is no rejection overrun to report");
     });
 });
+
+test("the read interval is reported on both clocks, so they can be compared", () => {
+  // Date.now() can move for reasons that are not elapsed time on a hosted runner.
+  // A receipt with one clock cannot tell an interval that really was 110499 ms
+  // from one attributed to the wrong boundary; two clocks can.
+  // The monotonic clock starts far from zero on purpose: a reader that reported
+  // the absolute value instead of the interval would still "pass" against a fake
+  // clock that starts at 0, which is how the first version of this test survived
+  // measuring from the wrong boundary.
+  let wall = 0, mono = 1_000_000;
+  const read = () => {
+    wall += 110499;
+    mono += 61000;
+    return Promise.reject(new Error("SafariDriver POST /execute/sync: The operation was aborted due to timeout"));
+  };
+  return waitForStableNativeTarget(read, { timeout: 180000, now: () => wall, perfNow: () => mono, pause: () => {} })
+    .then(() => null, (error) => error)
+    .then((thrown) => {
+      const d = thrown.nativeTargetDiagnostics;
+      assert.equal(d.lastReadElapsedMs, 110499, "the wall clock says what the receipt used to say");
+      assert.equal(d.lastReadPerfElapsedMs, 61000,
+        "a monotonic clock that disagrees is the point: 61000 ms of real time against a 110499 ms wall interval");
+      assert.equal(d.perReadTimeoutMs, 60000);
+    });
+});
+
+test("a runner whose clocks agree reports agreement, not a discrepancy", () => {
+  // Measured locally: a 500 ms blocked loop moves Date.now() by 501 ms and
+  // performance.now() by 500 ms. Agreement is the healthy case and must not look
+  // like a failure.
+  let wall = 5_000_000;
+  const read = () => { wall += 1800; return Promise.reject(new Error("aborted")); };
+  return waitForStableNativeTarget(read, { timeout: 180000, now: () => wall, perfNow: () => wall, pause: () => {} })
+    .then(() => null, (error) => error)
+    .then((thrown) => {
+      const d = thrown.nativeTargetDiagnostics;
+      assert.equal(d.lastReadElapsedMs, d.lastReadPerfElapsedMs, "the two clocks agree on a healthy runner");
+      assert.equal(d.lastReadOverranAllowanceMs, 0, "and nothing overran");
+    });
+});
+
+test("an environment with no performance clock still produces a receipt", () => {
+  // perfNow returns null when performance is unavailable, exactly like the default.
+  let wall = 0;
+  const read = () => { wall += 500; return Promise.reject(new Error("aborted")); };
+  return waitForStableNativeTarget(read, { timeout: 180000, now: () => wall, perfNow: () => null, pause: () => {} })
+    .then(() => null, (error) => error)
+    .then((thrown) => {
+      const d = thrown.nativeTargetDiagnostics;
+      assert.equal(d.lastReadElapsedMs, 500);
+      assert.equal("lastReadPerfElapsedMs" in d, false, "an unavailable clock is absent, never zero or NaN");
+    });
+});

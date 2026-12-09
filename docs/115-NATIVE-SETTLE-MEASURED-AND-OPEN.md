@@ -131,6 +131,7 @@ samples in a row identical. The failure is the read that came after it.
 | `pending`, `pendingCount` | which subresources hold `load`, path only, ≤5 |
 | `expiredReads` | whether the loop's bound or a rejection ended the loop |
 | `lastReadElapsedMs`, `perReadTimeoutMs`, `lastReadOverranAllowanceMs` | item 2, stated instead of inferred |
+| `lastReadPerfElapsedMs` | the same interval on a monotonic clock; if it disagrees with `lastReadElapsedMs`, the wall-clock interval is not elapsed time |
 | `perAttempt[].overranAllowanceMs` | whether a display capture outlived its allowance |
 | phase + route in the fatal line | which of the four native routes stopped the run |
 | XCTest failure excerpt annotation | the failing test and assertion, when the job log is unreachable |
