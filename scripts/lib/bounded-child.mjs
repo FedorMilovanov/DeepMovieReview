@@ -17,7 +17,7 @@
 // it aborted at 134028 ms, 110499 ms after the previous sample completed — but
 // `AbortSignal.timeout` does bound connect, headers and body (tested locally), so
 // that reading is an unexplained stall in one run and not "the signal was
-// ignored". See docs/115 for what is measured and what is still open. The defect
+// ignored". See docs/117 for what is measured and what is still open. The defect
 // here is the separate one reproduced above: a child that outlives its deadline.
 //
 // This bounds the CHILD, not the allowance: timeout stays exactly as it was, a

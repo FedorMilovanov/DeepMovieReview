@@ -242,9 +242,11 @@ One path is still checked only at source level: the audit's
 `console.error(workflowError("iOS Safari settle diagnostics: …"))` is asserted by
 reading the file, because it only executes on a hosted Simulator. That proves the
 call exists, not that the payload reaches stderr. Extracting it into a pure function
-would fix that, and is deliberately not done here: `ios-safari-audit.mjs` is one of
-the four files that must be resolved by hand during delivery, and adding a refactor
-to it now makes that resolution harder.
+would fix that, and is deliberately not done here: `ios-safari-audit.mjs` carried a
+hand resolution at the last measurement, and adding a refactor to it would have made
+that harder. It now applies cleanly to `main` at `8abd563`, so extracting the call
+would no longer cost a conflict — it is deferred as optional work, on its own, not
+because delivery forbids it.
 
 ## Delivery
 
@@ -254,25 +256,49 @@ The instrumentation in this document is on
 `xctestFailureExcerpt` and `pendingCount` all have **zero** occurrences there.
 
 Measured with a read-only detached worktree of `main` and `git apply --check`, the
-17 session commits (`fd1f7b6..a1bc85f`) touch 18 files (+1113/−17):
+whole lane (`fd1f7b6..HEAD`, 27 commits) touches 19 files (+1319/−17). Measured
+against `main` at `8abd563`:
 
-- **14 apply cleanly** to `c54249a`, and their tests pass against `main`'s code as
-  copied;
-- **4 conflict** — `package.json`, `scripts/ios-safari-audit.mjs`,
-  `scripts/lib/native-safari.mjs` (`18+/4−`), `tests/regression.test.ts` — each
-  mechanically.
+- **15 apply cleanly** — including `scripts/ios-safari-audit.mjs`, which conflicted
+  at `c54249a` and no longer does;
+- **3 conflict** — `package.json` (one `test` script; union, because `main`'s list
+  has gained names this branch never had), `scripts/lib/native-safari.mjs` (three
+  hunks: the signature line, the per-read bound, and `main`'s budget value) and
+  `tests/regression.test.ts` (one hunk, mechanical);
+- **1 needs ordering, not resolution** — `tests/native-safari-settle-budget.test.mjs`
+  is a *modification* hunk in this range and the file is created earlier in the lane
+  (`5bd0911`), so it does not apply on its own. Patch the lane from its own base, or
+  take the file whole; the latter is what the resolution table below already
+  prescribes for its neighbours.
 
-So delivering this needs one patch and four small resolutions, not a re-litigation
-of the branch. It has not been applied: committing to `main`'s history is a
-decision for the owner of that history.
+**The document number is taken on `main`.** `main` ships
+`main:docs/115-PREVIEW-RUNTIME-GATE-AUDIT.md`, and this lane's document was
+115-NATIVE-SETTLE-MEASURED-AND-OPEN.md. Neither tree is wrong on its own —
+the lane branched before that audit existed — and no gate catches it: on this branch
+`docs-numbering` passes because the collision is not in *this* tree, and on `main` it
+passes because the lane is not there. Applied to `main` with the filename intact, the
+first check after delivery fails:
 
-### Resolution rule for the four conflicts
+```
+115: 115-NATIVE-SETTLE-MEASURED-AND-OPEN.md + 115-PREVIEW-RUNTIME-GATE-AUDIT.md
+```
+
+The document is therefore docs/117 here, 117 being free on both sides; the two
+in-code references (`scripts/lib/bounded-child.mjs`, `scripts/lib/native-safari.mjs`)
+follow. Renumbering before delivery is what the registry asks for — it "fires at the
+merge that collides them — the moment someone can still renumber cheaply".
+
+So delivering this needs one patch, three small resolutions and one renumber, not a
+re-litigation of the branch. It has not been applied: committing to `main`'s history
+is a decision for the owner of that history.
+
+### Resolution rule for the three conflicts
 
 Diffed against `main`, this branch's versions are supersets:
 
 | file | `main` | this branch | resolve |
 |---|---|---|---|
-| `scripts/lib/native-safari.mjs` | `const target = await read()` — no bound, `timeout = 45000` | `Promise.race` per-read bound, `expiredReads`, `SETTLE_BUDGET_MS = 3 × 60 s` | **take this branch whole**; `main`'s 45000 would reintroduce the budget that three CI runs showed cannot fit three 60 s reads |
+| `scripts/lib/native-safari.mjs` | `const target = await read()` — no bound, `timeout = 45000` | `Promise.race` per-read bound, `expiredReads`, `SETTLE_BUDGET_MS = 3 × 60 s` | **take the branch's loop**, hunk by hunk: the signature, the clamp, and the budget. A whole-file copy is the simplest form of that, and it is also how `tests/native-safari-settle-budget.test.mjs` has to be delivered |
 | `scripts/ios-safari-audit.mjs` | no phase/route in the fatal line, no screenshot try/catch | adds both, and the timing fields | **take this branch whole** |
 | `package.json` | shorter test list | only grows | union |
 | `tests/regression.test.ts` | both sides add tests | | genuine merge, mechanical |

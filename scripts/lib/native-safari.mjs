@@ -89,7 +89,7 @@ export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_
       // previous sample had completed 110499 ms earlier, so a 60 s allowance was
       // exceeded by 1.84x and the loop's own per-read bound never fired.
       //
-      // What that does NOT establish (docs/115): AbortSignal.timeout was shown
+      // What that does NOT establish (docs/117): AbortSignal.timeout was shown
       // locally to bound connect, headers and body, and replaying the run's
       // samples with a 20 s allowance fails on the same read 90 s sooner — so
       // neither 'the signal is ignored' nor 'the allowance is too large' explains
