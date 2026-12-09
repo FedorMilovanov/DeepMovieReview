@@ -1,0 +1,77 @@
+Navigation remedy: server-HTML proxy experiment
+
+Target: c54249a5 production build on 3215; src identical to 8abd5639.
+Chromium 158, 1280x800. Product files unchanged.
+Proxy 3216 buffers HTML and replaces <html lang="ru"> with the same tag plus
+data-scroll-behavior="smooth". Cache/encoding headers are adjusted.
+This is an experiment, not an exact-head product build or hosted CI.
+
+DIVE return check (3 fresh contexts per arm):
+
+remedy-proxy-check.out
+run 1: status 200, html tag has attribute: true; loaded smooth/smooth y 0; dive smooth y 0/6026; back smooth y 0/46665; home smooth y 0/1640; problems: warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. | warning: No available adapters. | warning: THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.
+run 2: status 200, html tag has attribute: true; loaded smooth/smooth y 0; dive smooth y 0/6026; back smooth y 0/46665; home smooth y 0/1640; problems: warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. | warning: No available adapters. | warning: THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.
+run 3: status 200, html tag has attribute: true; loaded smooth/smooth y 0; dive smooth y 0/6026; back smooth y 0/46665; home smooth y 0/1640; problems: warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. | warning: No available adapters. | warning: THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.
+
+remedy-proxy-check-base.out
+run 1: status 200, html tag has attribute: false; loaded null/smooth y 0; dive null y 0/6026; back null y 46665/46665; home null y 0/1640; problems: warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. | warning: No available adapters. | warning: THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend. | warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+run 2: status 200, html tag has attribute: false; loaded null/smooth y 0; dive null y 0/6026; back null y 46665/46665; home null y 0/1640; problems: warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. | warning: No available adapters. | warning: THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend. | warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+run 3: status 200, html tag has attribute: false; loaded null/smooth y 0; dive null y 0/6026; back null y 46665/46665; home null y 0/1640; problems: warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. | warning: No available adapters. | warning: THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend. | warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+Canonical reader (main script blob 54477ab1523b6bfc98dc805e12036472aaba42fa):
+Baseline: 91 journeys, completed=true, errors=0, knownDefects=0.
+Proxy: two runs, each exit 0, 91 journeys, errors=0, knownDefects=0.
+Second proxy run: requests=2426, HTML=189, rewritten=119, missed=70, errors=0.
+All 70 misses: HTTP 308 /films/the-truman-show/article redirects, whose HTML
+uses <html id="__next_error__">. These are not loaded final reader documents.
+
+Reader-control script blob e229c43d1ec03c8bfc318e2cc783715023313954:
+reader-control-main-8abd563: sha256 fa0c1fc991c4638f32acffe998facfbc9c9901ab3cc9e801f8cfe22a470ec6cf
+  rounds=3, runs=72, gating failures=18, harness errors=0
+  overriding=27, corrective=3
+reader-control-remedy: sha256 08a64ce53358eeac7a3b7f81229c88b34a6644a6aa50322343a1beab8db855a4
+  rounds=3, runs=72, gating failures=18, harness errors=0
+  overriding=27, corrective=4
+
+Per-case verdicts (baseline -> proxy; 3 rounds per case):
+  no-input: kept,kept,kept -> kept,kept,kept
+  wheel-font-blocked: kept,kept,kept -> kept,kept,kept
+  navigation-font-blocked: kept,kept,kept -> kept,kept,kept
+  wheel-during-hold: kept,kept,kept -> kept,kept,kept
+  swipe-during-hold: kept,kept,kept -> kept,kept,kept
+  tab-during-hold: kept,kept,kept -> kept,kept,kept
+  pagedown-during-hold: kept,kept,kept -> kept,kept,kept
+  hashchange-during-hold: kept,kept,kept -> kept,kept,kept
+  wheel-before-hydration: lost,lost,lost -> lost,lost,lost
+  hashchange-before-hydration: kept,kept,kept -> kept,kept,kept
+  pagedown-before-hydration: lost,lost,lost -> lost,lost,lost
+  tab-before-hydration: lost,lost,lost -> lost,lost,lost
+  swipe-before-hydration: lost,lost,lost -> lost,lost,lost
+  control-no-fragment: kept,kept,kept -> kept,kept,kept
+  control-hostile-rollback: lost,lost,lost -> lost,lost,lost
+  control-guards-neutralized: lost,lost,lost -> lost,lost,lost
+  history-back: lost,lost,lost -> lost,lost,lost
+  reload: lost,lost,lost -> lost,lost,lost
+  history-back-same-document: kept,kept,kept -> kept,kept,kept
+  control-history-no-anchor: kept,kept,kept -> kept,kept,kept
+  control-history-hostile: lost,lost,lost -> lost,lost,lost
+  observer-cleanup: leaked,leaked,leaked -> leaked,leaked,leaked
+  control-observer-disconnected: clean,clean,clean -> clean,clean,clean
+  control-observer-leaking: leaked,leaked,leaked -> leaked,leaked,leaked
+
+All 72 verdicts unchanged. Both arms: 18 gating failures plus 3 failed
+observer-cleanup measurements (non-gating); do not report this as 21 gating failures.
+Proxy gate: requests=3633, HTML=93, rewritten=93, missed=0, errors=0.
+Corrective-call counts differ (3 baseline, 4 proxy); timings and geometry also vary.
+The earlier baseline is not a simultaneous randomized control.
+The proxy changes response buffering and runs at a different origin; this does not
+establish that the attribute alone has no effect on every reader timing or geometry.
+
+Reproduce from a checkout with playwright-core installed:
+  node docs/115-AUDIT-EVIDENCE/nav-landing-remedy-proxy.mjs 3216 3215
+  node docs/115-AUDIT-EVIDENCE/nav-landing-remedy-check.mjs http://127.0.0.1:3216
+Use main canonical-reader script (blob above), not the older script on this branch.
+Set CHROME_BIN to the installed Chromium. Stop the proxy after testing.
+
+Not checked: Firefox, WebKit, native Safari, hosted CI, exact-head rebuilt remedy.
+The attribute lands at article top; it does not restore the prior reading position.
