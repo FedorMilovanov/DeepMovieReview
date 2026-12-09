@@ -446,3 +446,28 @@ describe held or awaiting states.
   shape (1) (PULSE ×5); the shape-agnostic (b) guard is kept either way.
 - The witness package's "intentionally outside the merge" status — the witness
   is now the candidate's permanent gate (`ac189843`).
+
+### 14.4 Post-integration escalations and close-out (MAX record)
+
+The candidate of §14 took four post-intake escalations before merge (each one
+commit, each a proven defect, PR #160 record carries the reports):
+
+- `97607faf`, `273ead87`, `1cac012b`, `028b84a1` — the a11y-harness
+  calibration ladder: route budget 20s→60s→180s→600s and audit budget
+  15→45→120→330 min (a route VISIT is goto + settle + ~10 state scans +
+  interaction asserts; the bound is a hang detector and must sit above the
+  healthy tail of the slowest engine × heaviest route), the NEXUS 8s
+  interaction ceiling restored to 30s (it bounded interactions like a settle
+  wait and cut the reading-outline scroll-spy short), and the pixel opacity
+  guard accepting ≥254 (WebKit's premultiplied capture emits 254 for opaque
+  backgrounds nondeterministically; real translucency lands ≤253).
+- `8900dfce` — the reel nav-edges fix (14.1b).
+- The step-19 app-shell failure seen on `8b4bf819`/`97607faf` was
+  queue-congestion flake, not a regression: green on the same code once the
+  queue drained (`8900dfce`).
+
+Close-out: merged to main as `c54249a5` (squash per repo policy,
+2026-12-09T01:35Z). Final candidate battery: 33 pass / 1 fail (Native iOS
+Safari — runner transport) / 1 skip. Absorbed PRs closed: #156, #157, #162,
+#172, #174. Production deploy of main is blocked only by the Vercel account
+build-rate limit (owner touchpoint).

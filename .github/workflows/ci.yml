@@ -396,19 +396,34 @@ jobs:
           npm run start -- -p 3219 > /tmp/dmr-investigation-next.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          # 120 s readiness window with a named failure. This bare `test` used to
+          # be the whole readiness gate over a 30 s loop: a slow production start
+          # under runner load died here as a silent "exit code 1" with no
+          # annotation at all (three app-shell reds across PRs #160/#182 where
+          # every later fact showed the gates themselves healthy). The window
+          # must sit above the healthy tail like every other bound in this file.
           ready=false
-          for _ in $(seq 1 30); do
+          for _ in $(seq 1 120); do
             if curl --fail --silent http://127.0.0.1:3219/ > /dev/null; then
               ready=true
               break
             fi
             sleep 1
           done
-          test "$ready" = true
-          node scripts/investigation-audit.mjs http://127.0.0.1:3219
-          node scripts/investigation-acts-audit.mjs http://127.0.0.1:3219
-          node scripts/canonical-reader-audit.mjs http://127.0.0.1:3219
-          node scripts/reader-gate-mutation-audit.mjs http://127.0.0.1:3219
+          if [[ "$ready" != "true" ]]; then
+            echo "::error title=Investigation gates::server did not become ready in 120 s"
+            cat /tmp/dmr-investigation-next.log
+            exit 1
+          fi
+          # Each gate names itself when it fails: a bare `node` under set -e
+          # exits 1 into an annotation that says nothing about which of the four
+          # gates fired, which is why three intermittent reds stayed undiagnosed.
+          for gate in investigation-audit investigation-acts-audit canonical-reader-audit reader-gate-mutation-audit; do
+            if ! node "scripts/$gate.mjs" http://127.0.0.1:3219; then
+              echo "::error title=Investigation gate::$gate failed (exit $?)"
+              exit 1
+            fi
+          done
 
       - name: Retain investigation evidence even on failure
         if: always()
@@ -483,9 +498,15 @@ jobs:
               engine_failures+=("reader $engine (exit $status)")
             fi
             echo "::notice title=Reader engine::Completed $engine; checking mobile scene/evidence paths"
+            set +e
             timeout 3m env BASE_URL=http://127.0.0.1:3212 MOBILE_BROWSER="$engine" MOBILE_AUDIT_DIR="browser-audit/mobile-$engine" node scripts/mobile-path-audit.mjs 2>&1 | tee "/tmp/dmr-mobile-$engine.log"
+            statuses=("${PIPESTATUS[@]}"); status=${statuses[0]}; set -e
+            if [[ "$status" -ne 0 ]]; then engine_failures+=("mobile $engine (exit $status)"); fi
             echo "::notice title=Reading and print::Checking $engine navigation, disclosures and viewport behaviour"
-            timeout 6m env BASE_URL=http://127.0.0.1:3212 READING_BROWSER="$engine" READING_AUDIT_DIR="browser-audit/reading-$engine" node scripts/reading-quality-audit.mjs 2>&1 | tee "/tmp/dmr-reading-$engine.log"
+            set +e
+            timeout 10m env BASE_URL=http://127.0.0.1:3212 READING_BROWSER="$engine" READING_AUDIT_DIR="browser-audit/reading-$engine" node scripts/reading-quality-audit.mjs 2>&1 | tee "/tmp/dmr-reading-$engine.log"
+            statuses=("${PIPESTATUS[@]}"); status=${statuses[0]}; set -e
+            if [[ "$status" -ne 0 ]]; then engine_failures+=("reading $engine (exit $status)"); fi
             if [[ "$engine" == "chromium" ]]; then
               echo '::notice title=PDF inspection::Extracting text and rendering paper pages; PNGs require visual review'
               timeout 3m python3 scripts/inspect-reading-pdf.py browser-audit/reading-chromium --prune 2>&1 | tee /tmp/dmr-pdf-inspection.log
@@ -733,7 +754,7 @@ jobs:
   accessibility-axe:
     name: Accessibility axe (three engines)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     permissions:
       contents: read
       checks: write
@@ -1040,7 +1061,7 @@ jobs:
   rendered-contrast:
     name: Rendered contrast (${{ matrix.browser }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     permissions:
       contents: read
       checks: write
