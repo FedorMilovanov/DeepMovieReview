@@ -59,7 +59,7 @@ export const theTrumanShowArticle: FilmArticle = {
           kind: "paragraph",
           id: "truman-article-method-1",
           text:
-            "Труман Бёрбанк живёт в маленьком городе у моря. Каждое утро одно и то же: соседи, собака, приветствия — в одном и том же порядке, будто мир движется по заранее расставленным точкам. И одну и ту же фразу он говорит соседям: «А если не увидимся — добрый день, добрый вечер и доброй ночи». Фраза уютная и немного нелепая, как привычка, которую человек перенял у кого-то и уже не помнит у кого.",
+            "Труман Бёрбанк живёт в маленьком городе. Каждое утро одно и то же: соседи, собака, приветствия — в одном и том же порядке, будто мир движется по заранее расставленным точкам. И одну и ту же фразу он говорит соседям: «А если не увидимся — добрый день, добрый вечер и доброй ночи». Фраза уютная и немного нелепая, как привычка, которую человек перенял у кого-то и уже не помнит у кого.",
           support: { evidenceIds: ["truman-ev-routine", "truman-ev-greeting"] },
         },
         {
@@ -366,7 +366,7 @@ export const theTrumanShowArticle: FilmArticle = {
     {
       id: "truman-article-cast",
       number: 4,
-      eyebrow: "03 / Персонажи",
+      eyebrow: "04 / Персонажи",
       heading: "Мечта, страх и люди, которым веришь",
       standfirst:
         "Вместо поиска одного злодея рассмотрим ответственность людей вокруг Трумана: какие решения они принимают, что знают и какую цену платят за свои роли.",
@@ -468,7 +468,7 @@ export const theTrumanShowArticle: FilmArticle = {
     {
       id: "truman-article-bonds",
       number: 5,
-      eyebrow: "04 / Связи",
+      eyebrow: "05 / Связи",
       heading: "Любовь и дружба, в которых нельзя сказать правду",
       standfirst:
         "У брака есть спонсор, у дружбы — рабочая смена, у возвращения отца — место в эфирной сетке. Это не отменяет возможных чувств, но делает условия близости неравными.",
@@ -703,7 +703,7 @@ export const theTrumanShowArticle: FilmArticle = {
     {
       id: "truman-article-props",
       number: 6,
-      eyebrow: "05 / Реквизит",
+      eyebrow: "06 / Реквизит",
       heading: "Мир как реквизит: три предмета, которые всё объясняют",
       standfirst:
         "Кнопка, инструменты и лестница. Ни один из них не пришёл в кадр как символ: каждый пришёл как товар или как декорация — и уже потом стал доказательством.",
@@ -811,7 +811,7 @@ export const theTrumanShowArticle: FilmArticle = {
     {
       id: "truman-article-craft",
       number: 7,
-      eyebrow: "06 / Ремесло",
+      eyebrow: "07 / Ремесло",
       heading: "Как кино заставляет нас смотреть иначе",
       standfirst:
         "Скрытые камеры, виньетки, эффект подглядывания: об этом фильме легко говорить готовыми формулами. Сравним конкретные эпизоды и проверим, чего автоматический подсчёт переходов и записей субтитров не может доказать.",
@@ -921,7 +921,7 @@ export const theTrumanShowArticle: FilmArticle = {
     {
       id: "truman-article-decision",
       number: 8,
-      eyebrow: "07 / Решение",
+      eyebrow: "08 / Решение",
       heading: "Дверь, море и поклон",
       standfirst:
         "Фильм ставит героя перед выбором, который нельзя выиграть: с одной стороны ложь с гарантиями, с другой — правда без обещаний. Разобрать этот выбор — значит посмотреть, что он знает, чем на него давят и что он теряет.",
@@ -1028,7 +1028,7 @@ export const theTrumanShowArticle: FilmArticle = {
     {
       id: "truman-article-morality",
       number: 9,
-      eyebrow: "08 / Нравственный счёт",
+      eyebrow: "09 / Нравственный счёт",
       heading: "Кто виноват и в чём",
       spoilerLevel: "ENDING",
       moduleIds: ["truman-mod-moral"],
@@ -1293,7 +1293,7 @@ export const theTrumanShowArticle: FilmArticle = {
     {
       id: "truman-article-biblical",
       number: 10,
-      eyebrow: "09 / Библейская оптика",
+      eyebrow: "10 / Библейская оптика",
       heading: "Подмена, а не аллегория",
       spoilerLevel: "ENDING",
       moduleIds: ["truman-mod-biblical"],
@@ -1397,7 +1397,7 @@ export const theTrumanShowArticle: FilmArticle = {
     {
       id: "truman-article-verdict",
       number: 11,
-      eyebrow: "10 / Вердикт",
+      eyebrow: "11 / Вердикт",
       heading: "Вопрос остаётся",
       spoilerLevel: "FULL",
       moduleIds: ["truman-mod-final"],
