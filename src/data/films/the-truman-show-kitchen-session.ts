@@ -206,7 +206,7 @@ export const trumanKitchenSession: FilmSessionDefinition = {
         uncertainty:
           "Кому принадлежит рекламный текст и знает ли Мэрил о камере, источник не устанавливает.",
         articleAnchor: "truman-article-props",
-        articleAnchorLabel: "Глава 06 · Мир как реквизит: три предмета, которые всё объясняют",
+        articleAnchorLabel: "Глава 06 · Мир как реквизит: три предмета, которые не объясняют ничего",
         evidenceIds: ["truman-ev-mococoa", "truman-ev-knife"],
       },
       {
