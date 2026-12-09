@@ -1,0 +1,62 @@
+diff --git a/scripts/browser-audit.mjs b/scripts/browser-audit.mjs
+index ee118ac..387f047 100644
+--- a/scripts/browser-audit.mjs
++++ b/scripts/browser-audit.mjs
+@@ -737,12 +737,57 @@ try {
+   // recomputed when cards arrive after hydration. With two cards on a 1280px
+   // track the reel overflows, so "next" must be enabled without any resize or
+   // scroll event; a disabled arrow over an overflowing track is the regression.
++  //
++  // The implication alone is blind when the draft layer never arrives (SEXTANT
++  // 7534194885: an empty API answer leaves one card and the check passes
++  // vacuously). So the draft layer is a measured precondition, keyed on the
++  // runtime flag this process was started with: with the gate open the API
++  // must answer a non-empty list and the second card must be in the DOM; with
++  // it closed the API must answer an empty list and exactly one card may exist.
++  const previewGateOpen = process.env.DMR_PREVIEW_CONTENT_ENABLED === "true";
++  const reelApi = JSON.parse(await evaluate(
++    "fetch('/api/preview-cover-reel',{cache:'no-store'}).then(async (r) => {const body = await r.json(); const list = Array.isArray(body.entries) ? body.entries : [];" +
++      "return JSON.stringify({status:r.status,cacheControl:r.headers.get('cache-control'),entries:list.length,drafts:list.map((e) => ({title:String(e.title ?? ''),poster:String(e.poster ?? '')}))});}).catch((e) => JSON.stringify({error:String(e)}))",
++  ));
++  assertCheck("home cover reel: the draft API answers per request with no-store", reelApi.status === 200 && /no-store/.test(reelApi.cacheControl ?? ""), reelApi);
++  assertCheck(
++    previewGateOpen ? "home cover reel: the draft API lists the draft layer while the gate is open" : "home cover reel: the draft API is empty while the gate is closed",
++    previewGateOpen ? reelApi.entries > 0 : reelApi.entries === 0,
++    { previewGateOpen, ...reelApi },
++  );
++  if (previewGateOpen) {
++    await waitForExpression("document.querySelectorAll('.coverReelTrack li').length >= 2", 60).catch(() => false);
++  }
+   const reelEdges = JSON.parse(await evaluate(
+     "JSON.stringify((() => {const t=document.querySelector('.coverReelTrack');const n=document.querySelector('.coverReelNav button[aria-label=\"Следующая обложка\"]');" +
+       "return {cards:t?t.querySelectorAll('li').length:0,clientWidth:t?.clientWidth,scrollWidth:t?.scrollWidth,nextDisabled:n?n.disabled:null};})())"
+   ));
+   const reelOverflows = reelEdges.cards >= 2 && reelEdges.scrollWidth > reelEdges.clientWidth + 4;
++  assertCheck(
++    previewGateOpen ? "home cover reel: the hydrated draft card is in the DOM and the track overflows" : "home cover reel: only the published card is in the DOM while the gate is closed",
++    previewGateOpen ? reelOverflows : reelEdges.cards === 1,
++    { previewGateOpen, ...reelEdges },
++  );
+   assertCheck("home cover reel: next arrow is enabled once the hydrated track overflows", !reelOverflows || reelEdges.nextDisabled === false, reelEdges);
++  if (previewGateOpen) {
++    // Identity, not just count (SEXTANT 7535520547): the cards appended after
++    // hydration must be the entries the gate handed out — same title and same
++    // poster, in order — so a wrong-film payload cannot pass as "the draft layer".
++    const appendedCards = JSON.parse(await evaluate(
++      "JSON.stringify([...document.querySelectorAll('.coverReelTrack li')].map((li) => ({title:li.querySelector('.coverReelTitle strong')?.textContent?.trim() ?? '',poster:(li.querySelector('.coverReelPoster img')?.getAttribute('src') ?? '').replace(/^https?:\\/\\/[^/]+/, ''),upcoming:Boolean(li.querySelector('[data-upcoming=\"true\"]'))})).filter((card) => card.upcoming))"
++    ));
++    const drafts = Array.isArray(reelApi.drafts) ? reelApi.drafts : [];
++    const identityMatches = appendedCards.length === drafts.length && appendedCards.every((card, index) =>
++      card.title === drafts[index].title && decodeURIComponent(card.poster.split("?")[0]).endsWith(drafts[index].poster));
++    assertCheck("home cover reel: the hydrated cards are exactly the entries the gate handed out", identityMatches, { appendedCards, drafts });
++    // And the entries themselves must be the registry's drafts, not any
++    // well-formed payload: /films is request-rendered from the same registry
++    // under the same gate, so every draft title the API hands out must be a
++    // film the index lists. The DOM/API pair above cannot see this on its own.
++    const filmIndexHtml = await evaluate("fetch('/films',{cache:'no-store'}).then((r) => r.text())");
++    const unknownDrafts = drafts.filter((draft) => !draft.title || !filmIndexHtml.includes(draft.title));
++    assertCheck("home cover reel: every draft the gate hands out is a film the index lists", drafts.length > 0 && unknownDrafts.length === 0, { unknownDrafts, drafts: drafts.map((draft) => draft.title) });
++  }
+ 
+   // Positive control: the same homepage without Save-Data still attaches the
+   // hero loop, otherwise the zero above would also hold for a dead feature.

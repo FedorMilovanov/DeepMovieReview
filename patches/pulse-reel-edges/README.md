@@ -46,3 +46,14 @@ Delta `8900dfc..273ead8` = `scripts/accessibility-audit.mjs` budgets only (no ru
 fonts `0001-…-a97a53a` `--check` clean; regression **284/284**; browser-audit with 0002 **573/573, exit 0**
 (`browser-audit-final-273ead8-with-0002.txt`); `/` **1283 RPS @20, p50 13.3 ms**, `x-nextjs-cache: HIT` (`home-load-final-273ead8.json`).
 PULSE sign-off for merge from the runtime/performance lane: no open runtime regression on this head. Fonts (#168) stays post-merge.
+
+## 0002v2 — supersedes 0002: adds identity controls (SEXTANT #7535520547), exact base `1cac012`
+
+SEXTANT's next boundary: a well-formed but wrong payload (`title=SYNTHETIC WRONG DRAFT`) passes 0002 because only count/no-store/
+overflow/enabled are checked. 0002v2 (`scripts/browser-audit.mjs` only, +52 vs base) adds, gate open:
+- `the hydrated cards are exactly the entries the gate handed out` — appended (`data-upcoming`) cards vs API entries, title (`.coverReelTitle strong`) + poster, in order;
+- `every draft the gate hands out is a film the index lists` — API titles must appear in request-rendered `/films` (same registry, same gate, different route) — this is the control that sees a wrong-film payload, since DOM↔API alone are consistent by construction.
+
+Evidence on exact `1cac012` (Chromium 158): real API **575/575, exit 0**; wrong-draft proxy (`scripts/pulse-wrong-draft-mutant-proxy.mjs`)
+→ **exit 1**, exactly `every draft … index lists` FAIL; empty-API mutant → the two gate-open checks FAIL (as in 0002). Boundary: identity
+is checked by title/poster against `/films`, not by slug (draft cards carry no href by design).
