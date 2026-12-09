@@ -716,3 +716,46 @@ true. One was a promise in a comment that cannot be implemented. One was a rule 
 did not test what I claimed. **Two came from another agent's controls** (force-static,
 root canonical), the rest from my own file — and it took fourteen attempts to write one
 assertion that asks about evaluation time rather than source shape.
+
+## What making `/` request-rendered broke, and how far the fix reaches
+
+`/` had to render per request: its preview card and its indexing verdict were frozen at
+build time (the defect #182 measured). That change has a cost I did not look for, and it is
+in the one piece of behaviour this PR did not touch — the header's own links.
+
+**Measured** (headless Chromium, one production build per tree, same script):
+
+| | static `/` (`8abd5639`) | request-rendered `/` |
+|---|---|---|
+| open `/#films`, focus `.siteNav a[href="/#films"]`, Enter | `#films` | **`#films#films`** |
+| same, by mouse click, 10 runs | `#films` 10/10 | doubled in 5/10 |
+
+The doubled fragment comes from the router committing
+`createHrefFromUrl(new URL(window.location.href))`, which already carries the fragment the
+browser set, so the route's own fragment is appended again. On a static route the value
+differs from the committed one, so a real `pushState` runs; on a request-rendered one it
+matches, the commit degrades to `replaceState`, and the address keeps the doubled hash.
+
+**Not the CI failure.** The app-shell red on `7e280d28` names
+`reading-quality-audit.mjs:955` — `document.activeElement.id === "films"` — in **webkit**. I
+tried to reproduce it: the unfixed tree passes that exact assertion **10/10** here, and one
+full audit run against it passed both named checks. WebKit could not be installed in this
+sandbox (download blocked), so the engine that failed was not run. **The red is still
+unexplained and is not attributed to this finding.**
+
+**The fix** is one condition in `closeMenuAfterNavigation`: re-selecting the address the
+reader is already on is a scroll, not a navigation — keep the router out of it, and the
+anchor effect that already exists re-scrolls and focuses. Verified on a rebuilt tree:
+repeat-press leaves `#films` and focuses the section; `/films` → `/#films` (cross-route),
+`/#films` → `/methodology` (different path) and the CTA still behave as before.
+
+**What it does not cure**, stated because it was measured in the same run: a reader who is
+already holding a doubled address (`/#films#films`) and presses the header link stays
+broken — the same-address guard cannot fire on a fragment that differs. The route before
+that state is the one fixed. Treating the repeat as a scroll unconditionally is the
+complete cure and is **left to the owner of the header**, because it changes behaviour for
+every same-page anchor on the site, not only this one.
+
+`docs/123-AXIOM/home-route-repeat-hash.test.mjs` pins the decision in source; two of its
+three tests fail if the condition is removed. 245 tests: 240 pass, 1 fails — the
+pre-existing ffmpeg-absent case, unrelated.
