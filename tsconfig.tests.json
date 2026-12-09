@@ -32,6 +32,7 @@
     "src/lib/plural-ru.ts",
     "src/lib/film-index.ts",
     "src/lib/scene-study.ts",
+    "src/components/film-study/study-entry.tsx",
     "src/lib/timecode.ts",
     "src/data/films/the-truman-show-scene-studies.ts",
     "src/lib/page-metadata.ts",
