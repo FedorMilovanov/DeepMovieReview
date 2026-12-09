@@ -36,7 +36,21 @@ let capturedSimulatorScreenshots = 0;
 function captureNativeSimulatorScreenshot() {
   assert.match(report.device?.udid ?? "", /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i);
   const file = `${directory}/native-simulator-screen-${String(++capturedSimulatorScreenshots).padStart(2, "0")}.png`;
-  const capture = captureSimulatorScreenshot({ run: execFileSync, read: readFileSync, udid: report.device.udid, file, timeout: 45000 });
+  let capture;
+  try {
+    capture = captureSimulatorScreenshot({ run: execFileSync, read: readFileSync, udid: report.device.udid, file, timeout: 45000 });
+  } catch (error) {
+    // Measured on 48193475661: the SafariDriver phase passed completely and the
+    // job then died with a bare `spawnSync xcrun ETIMEDOUT` from this call. The
+    // helper now knows whether a file appeared, how big it was and whether it
+    // carried a PNG header; print it, because summary.json is an artifact that a
+    // restricted sandbox cannot always read.
+    if (error?.captureDiagnostics) {
+      report.failedScreenshotTransport = { route: report.phase, file, ...error.captureDiagnostics };
+      console.error(workflowError(`iOS Simulator screenshot diagnostics: ${JSON.stringify(report.failedScreenshotTransport)}`));
+    }
+    throw error;
+  }
   report.nativeScreenshotTransport = { command: "simctl io screenshot", count: capturedSimulatorScreenshots,
     attempts: capture.attempts, recoveredFromTimeout: capture.recoveredFromTimeout };
   return capture.bytes.toString("base64");

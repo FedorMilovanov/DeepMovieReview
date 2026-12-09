@@ -20,8 +20,15 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
   // must still report that the first attempt timed out — the recovery is a fact
   // about the capture, not about the attempt that happened to return bytes.
   let timedOut = false;
+  // Measured on 48193475661: the whole SafariDriver phase passed, then the job
+  // died with a bare `spawnSync xcrun ETIMEDOUT` here. Everything that would
+  // tell a stalled framebuffer from a wrong device from a corrupt write — did a
+  // file appear, how big, did it carry a PNG header, which attempt — was known
+  // at this point and then discarded by rethrowing the raw command error.
+  const perAttempt = [];
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     let commandError;
+    const startedAt = Date.now();
     try {
       run("xcrun", ["simctl", "io", udid, "screenshot", file], { timeout });
     } catch (error) {
@@ -36,6 +43,20 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
       if (error?.code !== "ENOENT") throw error;
     }
 
+    const isPng = Boolean(bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length &&
+      bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER));
+    perAttempt.push({
+      attempt,
+      outcome: commandError
+        ? `timeout, ${bytes ? "file present" : "no file"}`
+        : bytes ? "ok" : "no file",
+      commandError: commandError?.code ?? null,
+      producedFile: Boolean(bytes),
+      bytes: Buffer.isBuffer(bytes) ? bytes.length : 0,
+      pngHeader: isPng,
+      elapsedMs: Date.now() - startedAt,
+    });
+
     if (commandError && commandError.code !== "ETIMEDOUT") throw commandError;
     if (commandError) timedOut = true;
     if (bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length &&
@@ -44,12 +65,44 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
     }
 
     if (!commandError) {
-      assert.ok(bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length,
-        "Native simulator display capture must be a real PNG");
-      assert.ok(bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER),
-        "Native simulator display capture must be a real PNG");
+      // A file that exists but is not a PNG is the most informative failure this
+      // helper has: the device answered, the write happened, and the content is
+      // wrong. Assert as before, but attach the same state so the annotation can
+      // say "producedFile: true, bytes: 20, pngHeader: false".
+      try {
+        assert.ok(bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length,
+          "Native simulator display capture must be a real PNG");
+        assert.ok(bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER),
+          "Native simulator display capture must be a real PNG");
+      } catch (assertion) {
+        assertion.captureDiagnostics = {
+          command: "simctl io screenshot",
+          timeoutMs: timeout,
+          attempts: perAttempt.length,
+          producedFile: perAttempt.some((entry) => entry.producedFile),
+          bytes: perAttempt.at(-1).bytes,
+          pngHeader: perAttempt.at(-1).pngHeader,
+          perAttempt,
+        };
+        throw assertion;
+      }
     }
-    if (attempt === 2) throw commandError ?? new Error("Native simulator display capture failed without a valid PNG");
+    if (attempt === 2) {
+      // Keep the original error as the message and the cause — callers and tests
+      // match on it — and attach the state that explains it.
+      const closed = commandError ?? new Error("Native simulator display capture failed without a valid PNG");
+      const last = perAttempt.at(-1);
+      closed.captureDiagnostics = {
+        command: "simctl io screenshot",
+        timeoutMs: timeout,
+        attempts: perAttempt.length,
+        producedFile: perAttempt.some((entry) => entry.producedFile),
+        bytes: last.bytes,
+        pngHeader: last.pngHeader,
+        perAttempt,
+      };
+      throw closed;
+    }
   }
   throw lastError ?? new Error("Native simulator display capture failed without a valid PNG");
 }

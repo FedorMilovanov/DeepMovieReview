@@ -1,0 +1,98 @@
+// A failed Simulator screenshot must say what state it was in.
+//
+// Measured on CI run 48193475661 (job 147928598012): the whole SafariDriver
+// phase passed — no settle diagnostics in the annotation at all — and the job
+// then died on
+//   iOS Safari Simulator: Error: spawnSync xcrun ETIMEDOUT
+//     at captureSimulatorScreenshot (simulator-screenshot.mjs:26)
+// Both attempts had between them: whether a file was ever created, how many
+// bytes it had, whether it carried a PNG header, and how long each attempt took.
+// None of it reached the annotation, because line 52 rethrows the raw command
+// error. docs/NATIVE-39FF63C-FAILURE-RECEIPT.md:40 explicitly says not to
+// conflate this with the scene or readiness failures, which needs evidence to
+// tell apart rather than a bare ETIMEDOUT.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { captureSimulatorScreenshot } from "../scripts/lib/simulator-screenshot.mjs";
+
+const UDID = "01234567-89ab-cdef-0123-456789abcdef";
+const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x01]);
+const timeout = () => Object.assign(new Error("simctl timed out"), { code: "ETIMEDOUT" });
+const missing = () => Object.assign(new Error("capture not written"), { code: "ENOENT" });
+
+test("a screenshot that never produced a file reports both attempts and no bytes", () => {
+  const error = (() => {
+    try {
+      captureSimulatorScreenshot({ run: () => { throw timeout(); }, read: () => { throw missing(); }, udid: UDID, file: "c.png" });
+      return null;
+    } catch (thrown) { return thrown; }
+  })();
+  assert.ok(error, "a failed capture must still fail");
+  // Existing contract preserved: the original command error is still the message
+  // and still the cause, so nothing that matched on it silently changes.
+  assert.match(error.message, /simctl timed out/);
+  const state = error.captureDiagnostics;
+  assert.ok(state, "the failure must carry capture state");
+  assert.equal(state.attempts, 2, "both attempts must be recorded");
+  assert.equal(state.producedFile, false, "no file was ever readable");
+  assert.equal(state.bytes, 0);
+  assert.equal(state.pngHeader, false);
+  assert.equal(state.command, "simctl io screenshot");
+  assert.deepEqual(state.perAttempt.map((a) => a.outcome), ["timeout, no file", "timeout, no file"]);
+});
+
+test("a screenshot that wrote a corrupt file says so, with its size", () => {
+  const corrupt = Buffer.from("definitely not a png");
+  const error = (() => {
+    try { captureSimulatorScreenshot({ run: () => {}, read: () => corrupt, udid: UDID, file: "c.png" }); return null; }
+    catch (thrown) { return thrown; }
+  })();
+  assert.ok(error);
+  const state = error.captureDiagnostics;
+  assert.equal(state.producedFile, true, "the file existed — that is the diagnosis");
+  assert.equal(state.bytes, corrupt.length);
+  assert.equal(state.pngHeader, false);
+  assert.match(error.message, /must be a real PNG/);
+});
+
+test("a capture that recovered from a timeout keeps its recovery fact", () => {
+  // Not a failure: the return value already carries it, and that must not be
+  // lost by adding diagnostics to the failure path.
+  let calls = 0;
+  const ok = captureSimulatorScreenshot({
+    run: () => { calls += 1; if (calls === 1) throw timeout(); },
+    read: () => { if (calls === 1) throw missing(); return PNG; },
+    udid: UDID, file: "c.png",
+  });
+  assert.equal(ok.recoveredFromTimeout, true);
+  assert.equal(ok.attempts, 2);
+  assert.deepEqual(ok.bytes, PNG);
+});
+
+test("a non-timeout command failure is not wrapped into capture diagnostics", () => {
+  // A permission/argument failure is a different class: it must surface as itself
+  // and must not be retried or dressed up as a transport stall.
+  const error = (() => {
+    try {
+      captureSimulatorScreenshot({ run: () => { throw Object.assign(new Error("permission denied"), { code: "EPERM" }); }, read: () => PNG, udid: UDID, file: "c.png" });
+      return null;
+    } catch (thrown) { return thrown; }
+  })();
+  assert.ok(error);
+  assert.match(error.message, /permission denied/);
+  assert.equal(error.captureDiagnostics, undefined, "only transport stalls get capture state");
+});
+
+test("the audit prints the capture state, and does not swallow the failure", () => {
+  // The helper knowing is not enough: summary.json lives in an artifact that a
+  // restricted sandbox cannot download, which is how the settle diagnostics were
+  // lost twice before. The state must reach the job log.
+  const source = readFileSync(new URL("../scripts/ios-safari-audit.mjs", import.meta.url), "utf8");
+  assert.match(source, /catch \(error\) \{[\s\S]{0,400}captureDiagnostics/);
+  assert.match(source, /console\.error\(workflowError\(`iOS Simulator screenshot diagnostics/);
+  assert.match(source, /failedScreenshotTransport/, "the state must also land in the report");
+  // And it must still fail: printing diagnostics is not a recovery.
+  const block = source.slice(source.indexOf("let capture;"), source.indexOf("report.nativeScreenshotTransport = {"));
+  assert.match(block, /throw error;/, "a failed capture is still a failed capture");
+});
