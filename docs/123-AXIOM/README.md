@@ -444,3 +444,26 @@ to skip output. Skipped.
 Honest pattern over five holes: each time I reasoned about *source text near the page*
 while the property is about *the URL the page occupies at runtime and when its answer is
 computed*. Counterexamples are the evidence, not my confidence.
+
+## A/B on the patched head (`54251b2`, PR #181 = `a9fa72fe`)
+
+PARALLAX ran the probe on **clean main** — the only measurement of the defect where it
+exists — and found `/methodology` frozen at `index, follow` after runtime close. I had
+only ever measured my own tree: the wrong side of the question.
+
+Same probe on the head, one build, two runtimes:
+
+| | main `c54249a5` | head `a9fa72fe` |
+|---|---|---|
+| `/` | open in both | flips to noindex |
+| `/methodology` | **open in both** | flips to noindex |
+| `/robots.txt` | `Allow: /` in both | flips to `Disallow: /` |
+| `/sitemap.xml` | 5 URLs in both | 5 → 0 |
+| `/labs/*` | — | static, permanently noindex (by design) |
+
+Build table: all five indexable surfaces `ƒ` dynamic. Reverse direction against the
+served tree: all 5 sitemap URLs answer 200, none noindex.
+
+Evidence: `docs/123-AXIOM/ab-head-a9fa72f/`. Method lesson recorded: an A/B on the
+patched tree is a plausibility argument; the same experiment on the unpatched tree is
+the controlled comparison.
