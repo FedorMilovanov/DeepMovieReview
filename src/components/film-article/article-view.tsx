@@ -497,7 +497,7 @@ export function ArticleView({
         </div>
       </header>
 
-      <ReadingOutline sections={readingSections} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
+      <ReadingOutline sections={readingSections} total={article.sections.length + (complete && synthesis ? 1 : 0)} place={{ filmSlug, level: spoilerLevel, pathname }} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
 
       {visibleSections.map((section) => (
         <section

@@ -1,13 +1,52 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { useHydrated } from "@/lib/use-hydrated";
+import { browserReaderPlaceStore, placeForChapter, readReaderPlace, resumeOffer, writeReaderPlace, type ReaderResumeOffer } from "@/lib/reader-place";
+import type { SpoilerLevel } from "@/lib/spoilers";
+import { pluralRu } from "@/lib/plural-ru";
 
 type ReadingSection = { id: string; number: number; heading: string };
 
-/** One spoiler-projected contents list: mouse preview, click pin and keyboard access. */
-export function ReadingOutline({ sections, fullHref }: { sections: ReadingSection[]; fullHref?: string }) {
+/**
+ * One frozen answer per view. `useSyncExternalStore` requires a snapshot that
+ * does not change identity between reads without a notification, and the
+ * reader's own writes must not make the visible command flicker; so the first
+ * read wins and the entry is dropped when the outline unmounts.
+ */
+const resumeCache = new Map<string, ReaderResumeOffer | null>();
+
+function subscribeResume(onChange: () => void) {
+  if (typeof window === "undefined") return () => undefined;
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
+}
+
+function resumeSnapshot(key: string, compute: () => ReaderResumeOffer | null): ReaderResumeOffer | null {
+  if (!key) return null;
+  if (!resumeCache.has(key)) resumeCache.set(key, compute());
+  return resumeCache.get(key) ?? null;
+}
+
+
+export type ReadingPlaceProps = {
+  filmSlug: string;
+  level: SpoilerLevel;
+  pathname: string;
+};
+
+/**
+ * One spoiler-projected contents list: mouse preview, click pin and keyboard
+ * access — and the reader's own memory of where they stopped.
+ *
+ * `total` is how many chapters the article has, while `sections` is only what
+ * this spoiler level may show. Printing the real total tells a first-time
+ * reader that the piece continues past the gate; printing the visible count
+ * (its old behaviour) told them the review was one short section long, which is
+ * the opposite of what it is.
+ */
+export function ReadingOutline({ sections, fullHref, total, place }: { sections: ReadingSection[]; fullHref?: string; total?: number; place?: ReadingPlaceProps }) {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -15,6 +54,12 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const pendingLanding = useRef<(() => void) | null>(null);
+  const placeRef = useRef(place);
+  const writtenChapter = useRef("");
+  useEffect(() => { placeRef.current = place; }, [place]);
+  const filmSlug = place?.filmSlug;
+  const level = place?.level;
+  const pathname = place?.pathname;
 
   useEffect(() => {
     // Read the section boundaries, not just the most recent observer batch.
@@ -35,6 +80,15 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
         if (section && section.getBoundingClientRect().top <= line) current = id;
       }
       setActive(current);
+      // Remember the chapter the reader actually reached, at the level they
+      // actually chose. Written once per chapter change, never per frame, and
+      // never applied automatically on return (see `resumeOffer`).
+      const memory = placeRef.current;
+      if (memory && current && current !== writtenChapter.current) {
+        writtenChapter.current = current;
+        const place = placeForChapter(sections, current, memory.level);
+        if (place) writeReaderPlace(browserReaderPlaceStore(), memory.filmSlug, place);
+      }
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -52,6 +106,21 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
       window.removeEventListener("resize", schedule);
     };
   }, [sections]);
+
+  // The stored place is an external store, not React state: it lives in the
+  // browser, never in the server-rendered markup, and `getServerSnapshot`
+  // keeps hydration deterministic. The offer is frozen per view — a place that
+  // changed under the reader's own scroll must not rewrite the command they
+  // are about to press.
+  const resumeKey = filmSlug && level && pathname ? `${filmSlug}|${level}|${pathname}|${sections.length}` : "";
+  const resume = useSyncExternalStore(
+    subscribeResume,
+    () => resumeSnapshot(resumeKey, () => (filmSlug && level && pathname
+      ? resumeOffer(readReaderPlace(browserReaderPlaceStore(), filmSlug), { level, sections }, pathname)
+      : null)),
+    () => null as ReaderResumeOffer | null,
+  );
+  useEffect(() => () => { if (resumeKey) resumeCache.delete(resumeKey); }, [resumeKey]);
 
   useEffect(() => {
     if (!open) return;
@@ -172,7 +241,7 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
         <span className="readingOutlinePosition" aria-hidden="true">{position}</span>
       </button>
       <nav id="reading-outline-panel" className="articleOutline readingOutlinePanel" hidden={!open} aria-label="Разделы статьи">
-        <div className="readingOutlineHeading">В этом разборе <span>{activeIndex + 1} / {sections.length}</span></div>
+        <div className="readingOutlineHeading">В этом разборе <span>{activeIndex + 1} / {total && total > sections.length ? total : sections.length}</span></div>
         {sections.map(({ id, number, heading }) => (
           <a
             key={id}
@@ -196,6 +265,10 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
             <span>{String(number).padStart(2, "0")}</span><strong>{heading}</strong>
           </a>
         ))}
+        {total && total > sections.length ? (
+          <p className="readingOutlineMore">Дальше ещё {total - sections.length} {pluralRu(total - sections.length, "глава", "главы", "глав")} — по ходу чтения откроются.</p>
+        ) : null}
+        {resume ? <a className="readingOutlineResume" href={resume.href}>{resume.label}</a> : null}
         {fullHref ? <a className="readingOutlineFull" href={fullHref} onClick={fullRead}>Читать всё, включая финал</a> : null}
       </nav>
     </div>

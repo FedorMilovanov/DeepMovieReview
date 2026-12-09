@@ -29,18 +29,18 @@ the source revision, or neither?
    compared to itself; a *rebuilt* artifact cannot be compared to it by bytes.
 3. **A stale `dist` is indistinguishable from a fresh one by the current
    guard.** Built a scratch repo from `git archive HEAD` with one extra page
-   (`src/app/stale-probe/page.tsx`, marker `STALEPROBE-MARKER-9f3c`), a clean
+   (a scratch-only `stale-probe/page.tsx`, marker `STALEPROBE-MARKER-9f3c`), a clean
    synthetic baseline commit `7dcc9709…`, then that page as an untracked
    overlay. `next build` baked the overlay page into the output
    (`.next/server/app/stale-probe.rsc` contains the marker) — the second run
    added it after the first build. `git status` reported only
-   `?? src/app/stale-probe/`, while `git rev-parse HEAD` still reported the
+   `?? stale-probe/`, while `git rev-parse HEAD` still reported the
    clean baseline. So an audit run against that build would label
    unreviewed, uncommitted code with a clean revision, and the BUILD_ID in it
    would be genuine. This is *not* evidence of intent; it is exactly the
    accidental mis-attribution class.
 4. **Source edits after the build do not reach the served output.** Editing
-   `src/app/stale-probe/page.tsx` after the build left the running server
+   that scratch page after the build left the running server
    serving the old marker and the on-disk artifact unchanged. The inverse is the
    risk: the source tree can no longer be tied to the artifact by inspection.
 5. **The served page can be pinned to the built file.** For prerendered routes,
