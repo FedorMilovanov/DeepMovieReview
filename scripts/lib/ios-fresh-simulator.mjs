@@ -68,7 +68,21 @@ export async function withFreshGestureSimulator({ original, simulatorApp, ci, di
       diagnostic({ phase: "deleted", udid });
     } catch (error) { cleanupError = error; }
   }
-  if (primaryError && cleanupError) throw new AggregateError([primaryError, cleanupError], "Fresh Simulator test and cleanup both failed");
+  if (primaryError && cleanupError) {
+    // An AggregateError's own stack does not include its member errors, so an
+    // annotation that prints `error.stack` shows only the wrapper. Measured on
+    // 48193475661: the whole receipt was `AggregateError: Fresh Simulator test
+    // and cleanup both failed`, which names neither what the independent
+    // XCUITest failed on nor which simctl command could not clean up — while both
+    // messages were in hand here. Put them in the message; the members, their
+    // codes and the wrapper's identity all stay intact.
+    const label = (error) => String(error?.message ?? error ?? "unknown error");
+    const aggregate = new AggregateError([primaryError, cleanupError],
+      `Fresh Simulator test and cleanup both failed (test: ${label(primaryError)}; cleanup: ${label(cleanupError)})`);
+    aggregate.primaryError = primaryError;
+    aggregate.cleanupError = cleanupError;
+    throw aggregate;
+  }
   if (primaryError) throw primaryError;
   if (cleanupError) throw cleanupError;
   return result;

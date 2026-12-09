@@ -531,6 +531,37 @@ test("fresh CI Simulator runs the complete callback once, uses another UDID and 
   assert.ok(!fake.calls.some(call => call[2] === "delete"), "never delete the original device");
 });
 
+test("a fresh Simulator whose test and cleanup both fail names both causes", async () => {
+  // Measured on 48193475661: the annotation read, in full,
+  //   AggregateError: Fresh Simulator test and cleanup both failed
+  // and nothing else, because an AggregateError's stack does not include its
+  // members. That hid the independent XCUITest failure completely — the one piece
+  // of evidence the fallback exists to produce after a driver failure.
+  const original = { udid: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE", physicalDevice: false,
+    deviceTypeIdentifier: "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro", runtime: "com.apple.CoreSimulator.SimRuntime.iOS-26-5" };
+  const created = "BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF";
+  const config = { original, simulatorApp: "/Applications/Xcode.app/Contents/Developer/Applications/Simulator.app", ci: true, diagnostic: () => {} };
+  const calls = [];
+  // `run` is destructured from the options object by the production code, so it is
+  // called with an undefined receiver — the recorder must not rely on `this`.
+  const fake = { calls, run(command, args) {
+    calls.push([command, ...args]);
+    if (args[1] === "create") return created;
+    if (args[1] === "delete") throw Object.assign(new Error("simctl delete timed out"), { code: "ETIMEDOUT" });
+    return "";
+  } };
+  const error = await withFreshGestureSimulator(config, async () => {
+    throw new Error("XCUITest could not find the trusted touch target");
+  }, fake).then(() => null, (thrown) => thrown);
+  assert.ok(error instanceof AggregateError, "both failures must still be preserved as an aggregate");
+  assert.equal(error.errors.length, 2);
+  // The annotation prints error.stack, so the causes must be in the message.
+  assert.match(error.message, /^Fresh Simulator test and cleanup both failed \(test: XCUITest could not find the trusted touch target; cleanup: simctl delete timed out\)$/);
+  assert.equal(error.primaryError, error.errors[0]);
+  assert.equal(error.cleanupError, error.errors[1]);
+  assert.ok(calls.some(call => call[2] === "delete" && call[3] === created), "cleanup is still attempted");
+});
+
 test("OS touch diagnostics are bounded, retain cancellation provenance and never infer a cause", () => {
   const start = { kind: "touchstart", trusted: true, timestamp: 100000, pageId: "one", seq: 3 };
   const cancel = { kind: "touchcancel", trusted: true, timestamp: 100120, pageId: "one", seq: 4 };
