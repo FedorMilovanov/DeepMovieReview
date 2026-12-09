@@ -262,9 +262,10 @@ against `main` at `8abd563`:
 - **15 apply cleanly** — including `scripts/ios-safari-audit.mjs`, which conflicted
   at `c54249a` and no longer does;
 - **3 conflict** — `package.json` (one `test` script; union, because `main`'s list
-  has gained names this branch never had), `scripts/lib/native-safari.mjs` (three
-  hunks: the signature line, the per-read bound, and `main`'s budget value) and
-  `tests/regression.test.ts` (one hunk, mechanical);
+  has gained six names this branch never had), `scripts/lib/native-safari.mjs`
+  (three hunks: the signature line, the per-read bound, and `main`'s budget value)
+  and `tests/regression.test.ts` (one hunk, **not** mechanical — see the rehearsal
+  below);
 - **1 needs ordering, not resolution** — `tests/native-safari-settle-budget.test.mjs`
   is a *modification* hunk in this range and the file is created earlier in the lane
   (`5bd0911`), so it does not apply on its own. Patch the lane from its own base, or
@@ -288,9 +289,53 @@ in-code references (`scripts/lib/bounded-child.mjs`, `scripts/lib/native-safari.
 follow. Renumbering before delivery is what the registry asks for — it "fires at the
 merge that collides them — the moment someone can still renumber cheaply".
 
-So delivering this needs one patch, three small resolutions and one renumber, not a
-re-litigation of the branch. It has not been applied: committing to `main`'s history
-is a decision for the owner of that history.
+### The delivery was rehearsed, and one resolution is not mechanical
+
+The patch was applied to a detached worktree of `main`@`8abd563`, the four
+outstanding files resolved by hand, and the gates run there. Result: `tsc` 0,
+`npm test` 272 of 273, the only failure being `spawnSync ffmpeg ENOENT` in
+`tests/bundle-tools.test.mjs` — the same environmental failure this branch has, whose
+cause is a missing binary in this sandbox, not code — and `run-regression-tests.mjs`
+285 of 285.
+
+What each resolution was:
+
+- `package.json` — union of the two test lists, as noted.
+- `scripts/lib/native-safari.mjs`, `tests/native-safari-settle-budget.test.mjs` — the
+  branch's version, whole.
+- `tests/regression.test.ts` — **not a union**. `main` appended seven tests at the
+  end; this branch appends one, the cold-anchor test from #167. `git merge-file`
+  conflicts on them because both sides write at the same end of the file, and the
+  conflict boundary falls *inside* one of `main`'s tests, so "keep both sides" is not
+  what is needed — `main`'s block has to be taken intact and the lane's test appended
+  after it. A union produced a file that does not parse; `tsc` reported
+  `tests/regression.test.ts(8780,1): error TS1005: '}' expected`.
+
+**The cold-anchor test cannot be carried as written.** It reads
+`src/components/hash-landing.tsx` as its fixture, and `main` does not have that file:
+the landing moved to `main:src/components/reader-initial-anchor.tsx`. Applied as written
+and run on `main`, it fails with `ENOENT: no such file or directory, open
+'src/components/hash-landing.tsx'` — measured, in the rehearsal, not inferred. The
+component that replaced it was written by a different lane and the property survived
+the move: that component waits on `document.fonts.ready` and enters
+through a named `start` that schedules `requestAnimationFrame` rather than landing in
+the fonts task. So the test is **retargeted, not dropped** — in the rehearsal it now
+reads `start`'s body and asserts that it schedules a frame, does not call
+`scrollIntoView`, and that the handoff is the fonts continuation
+(`document.fonts.ready.then(start, start)`). With that, `main`'s own test of the same
+component ("the initial anchor landing is held until the layout settles, and reader
+input ends it") still passes, and so does the retargeted one.
+
+Two smaller consequences worth knowing before delivering: `main` deleted nothing
+this lane needs — the eleven paths absent from `main` are all files the lane
+*creates* — and six of `main`'s test names exist only on `main`, so a `package.json`
+resolution that takes this branch's list instead of the union silently drops six
+gates.
+
+So delivering this needs one patch, three resolutions — one of them a real edit and
+one retargeted test — and one renumber, not a re-litigation of the branch. It has not
+been applied: committing to `main`'s history is a decision for the owner of that
+history.
 
 ### Resolution rule for the three conflicts
 
