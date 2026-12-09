@@ -1,0 +1,30 @@
+{
+  "main": "8abd5639faca8289bf1d18cb00c1a136688fd5a9",
+  "pr178": "d41a7e4d16b14f5840422d6b02c7e0cc7fd5b1e0",
+  "combinedTree": "badfe017c4bfd02a23c3e649f55e4222464441a3",
+  "overlays": [
+    "NEXUS62827fb selected launcher/publisher-CLI/test delta",
+    "existing resource replacement, no new variant"
+  ],
+  "resourcePatchSha256": "106dc664cb18eec71f9ffad07aaccaa7af31b421ec7094496894b56b60236365",
+  "checks": {
+    "bothApplyCheckAndActualApply": true,
+    "mainPublisherLibraryBytePreserved": true,
+    "mainExistingTestTailBytePreserved": true
+  },
+  "node24SelectedSuites": {
+    "pass": 58,
+    "fail": 0,
+    "suiteCount": 7
+  },
+  "revisionContext": "Fixture sources are combined Git tree+overlays; detached metadata HEAD points at178d41 only for CLI fixtures. Not a merged commit or revision-proven deployed artifact.",
+  "dependencies": "Only exact registry playwright-core1.64.1 tarball for default-source test, not npm ci",
+  "status": "Own diagnostic/transport compatibility delivery ready for explicit MAX adopt/defer. Not whole-PR merge readiness.",
+  "unverified": [
+    "Full npm/build/browser/native/hosted/live publication",
+    "Audit-module startup and actual route cancellation/cleanup",
+    "LUMEN budget delta overlay, not part of this run",
+    "SEO PR181 overlay, not part of this run"
+  ],
+  "policy": "No product changes/new PR/foreign writes/main merge/CI retries/gate waivers. Existing alpha/cancellation/completeness/native findings stay with existing owners."
+}
