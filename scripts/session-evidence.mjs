@@ -11,8 +11,12 @@
  * red run can still be inspected.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
+import { brandNamePattern, readSiteName } from "./lib/brand-name.mjs";
 import { chromium } from "playwright-core";
 
+// Built from the declaration, not typed by hand: after a rename the new name
+// must be forbidden on these surfaces too, and the old ones must stay forbidden.
+const FORBIDDEN_NAME = brandNamePattern(readSiteName());
 const BASE = process.env.BASE_URL ?? "http://127.0.0.1:3210";
 const OUT = process.env.EVIDENCE_DIR ?? "session-evidence";
 const EXEC = process.env.CHROMIUM_PATH;
@@ -357,7 +361,7 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
   }
   result.identity = surfaces;
   await context.close();
-  check("identity: the session surface carries no publication name", surfaces.every((text) => text.length > 0 && !/DEEP WATERS|Глубокие воды|CAUSTICS/i.test(text)), surfaces.join(" || "));
+  check("identity: the session surface carries no publication name", surfaces.every((text) => text.length > 0 && !FORBIDDEN_NAME.test(text)), surfaces.join(" || "));
 }
 
 // 0b. The shape a screen reader walks first: headings without a skip, every

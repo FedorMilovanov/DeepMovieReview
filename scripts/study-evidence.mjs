@@ -5,7 +5,9 @@
 import { chromium } from "playwright-core";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { readSiteName } from "./lib/brand-name.mjs";
 
+const SITE_NAME = readSiteName();
 const BASE = process.env.BASE_URL || "http://127.0.0.1:3000";
 const OUT = process.env.EVIDENCE_DIR || "study-evidence";
 mkdirSync(OUT, { recursive: true });
@@ -216,9 +218,12 @@ for (const width of [390, 320]) {
         display: style?.display, visibility: style?.visibility,
       };
     });
+    // The name is read from the declaration the product reads, not from a
+    // literal: a correct rename must not turn this assert red.
     record(`publication name stays visible at ${width}px`,
-      name.display !== "none" && name.visibility !== "hidden" && name.w > 10 && name.h > 5 && /CAUSTICS/i.test(name.text),
-      `text="${name.text}" ${name.w}x${name.h} display=${name.display}`);
+      name.display !== "none" && name.visibility !== "hidden" && name.w > 10 && name.h > 5
+        && name.text.toLocaleLowerCase().includes(SITE_NAME.toLocaleLowerCase()),
+      `text="${name.text}" ${name.w}x${name.h} display=${name.display} expected="${SITE_NAME}"`);
   } catch (e) {
     record(`publication name stays visible at ${width}px`, false, String(e).split("\n")[0]);
   }

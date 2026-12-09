@@ -5922,7 +5922,11 @@ test("the page survives paper, anchors and the sticky header", () => {
   // renames the publication, and a guard that hard-codes the old bilingual shape
   // reports a false failure on a correct rename. What must survive any name is
   // the contract — the visible phrase sits contiguously in the accessible name.
-  const wordmark = /className="brandText">([\s\S]*?)<\/span>/.exec(header)?.[1] ?? "";
+  // Bounded by the next `</Link>`, not by the first `</span>`: the approved mark
+  // is a camera glyph plus lettering plus a subtitle, i.e. nested spans, and a
+  // non-greedy match reads the glyph wrapper as the whole wordmark and then
+  // reports "no visible wordmark" on a correct mark.
+  const wordmark = /className="brandText">([\s\S]*?)<\/span>\s*<\/Link>/.exec(header)?.[1] ?? "";
   const visible = wordmark
     .replace(/\{" "\}/g, " ")
     .replace(/<[^>]+>/g, " ")

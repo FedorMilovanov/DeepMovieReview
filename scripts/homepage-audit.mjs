@@ -1,3 +1,4 @@
+import { accessibleNameContains, brandVisibleText, brandWordmarkMarkup } from "./lib/brand-name.mjs";
 import { hasUnprefixedDeclaration } from "./lib/style-compat.mjs";
 import { readStylesheet, listStyles } from "./lib/style-sources.mjs";
 /**
@@ -371,10 +372,14 @@ check("SSR", "R21", "якоря не прячутся под липкой шап
 check("VIS", "V07", "имя ссылки-логотипа содержит её видимый текст", () => {
   const header = read("src/components/site-header.tsx");
   const label = /className="brand"[^>]*aria-label="([^"]+)"/.exec(header)?.[1] ?? "";
-  const visible = /className="brandText"><strong[^>]*>([^<]+)<\/strong>\{" "\}<small[^>]*>([^<]+)<\/small>/.exec(header)?.slice(1).join(" ") ?? "";
+  // The wordmark is read as text, not as a fixed pair of nodes: the approved
+  // mark is a camera plus lettering plus a subtitle, and a rule written for
+  // `<strong>`+`<small>` would go on passing whatever those three become.
+  const wordmark = brandWordmarkMarkup(header);
+  const visible = brandVisibleText(wordmark);
   if (!label || !visible) return "не найдены имя или видимый текст бренда";
-  // WCAG 2.5.3: the accessible name must contain the visible label, verbatim.
-  return label.includes(visible) || `«${label}» не содержит «${visible}»`;
+  // WCAG 2.5.3, the same rule as tests/regression.test.ts: one implementation.
+  return accessibleNameContains(label, visible) || `«${label}» не содержит «${visible}»`;
 });
 
 function summarise(html) {
