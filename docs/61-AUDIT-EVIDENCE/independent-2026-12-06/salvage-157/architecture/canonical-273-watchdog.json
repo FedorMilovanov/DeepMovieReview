@@ -1,0 +1,26 @@
+{
+  "ref": "273ead8734f367f7de4ea1370c3a3bd679632f4b",
+  "results": [
+    {
+      "mode": "clean",
+      "status": 0,
+      "summaryWritten": true,
+      "failures": 0
+    },
+    {
+      "mode": "hang",
+      "status": 1,
+      "summaryWritten": true,
+      "failures": 1
+    }
+  ],
+  "closed": "Prior recursion/uncleared-clean-watchdog defects fixed for exact extracted declarations and clean-tail call",
+  "residual": {
+    "watchdogMinutes": 120,
+    "hostedJobCapMinutes": 20,
+    "contrastJobCapMinutes": 30,
+    "workflowBudgetOverride": false,
+    "verdict": "global watchdog cannot fire before hosted cap; setup/build consume additional cap time"
+  },
+  "limits": "Real subprocess controls on exact writer+timer excerpt with injected small duration and synthetic report; no whole browser audit, no hosted reproduction. Cap comparison is source/config evidence."
+}

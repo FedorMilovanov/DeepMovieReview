@@ -1,0 +1,22 @@
+[
+  {
+    "path": "src/lib/evidence-review.ts",
+    "unchangedFromAcceptedA97": true
+  },
+  {
+    "path": "src/lib/evidence-audit.ts",
+    "unchangedFromAcceptedA97": true
+  },
+  {
+    "path": "src/lib/evidence-reliability.ts",
+    "unchangedFromAcceptedA97": true
+  },
+  {
+    "path": "src/lib/film-package.ts",
+    "unchangedFromAcceptedA97": true
+  },
+  {
+    "path": "src/lib/film-article-integrity.ts",
+    "unchangedFromAcceptedA97": true
+  }
+]

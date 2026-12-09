@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const ref = '97607faf8a1f3b79becb2bae8a16a221c2fc496d';
+const ref = process.argv[2] ?? '97607faf8a1f3b79becb2bae8a16a221c2fc496d';
 const read = path => execFileSync('git', ['show', `${ref}:${path}`], { encoding: 'utf8' });
 const source = read('scripts/accessibility-audit.mjs');
 const start = source.indexOf('function writeEvidence() {');
@@ -48,9 +48,13 @@ const capMinutes = Number(/timeout-minutes:\s*(\d+)/.exec(job)[1]);
 const watchdogMinutes = Number(/A11Y_BUDGET_MS \?\? (\d+) \* 60 \* 1000/.exec(source)[1]);
 assert.doesNotMatch(job, /A11Y_BUDGET_MS/);
 assert.equal(capMinutes, 20);
-assert.equal(watchdogMinutes, 45);
+const contrastJob = workflow.slice(workflow.indexOf('\n  rendered-contrast:'));
+const contrastCapMinutes = Number(/timeout-minutes:\s*(\d+)/.exec(contrastJob)[1]);
+assert.doesNotMatch(contrastJob, /A11Y_BUDGET_MS/);
+assert.ok(watchdogMinutes > capMinutes);
+assert.ok(watchdogMinutes > contrastCapMinutes);
 console.log(JSON.stringify({ ref, results,
   closed: 'Prior recursion/uncleared-clean-watchdog defects fixed for exact extracted declarations and clean-tail call',
-  residual: { watchdogMinutes, hostedJobCapMinutes: capMinutes, workflowBudgetOverride: false,
+  residual: { watchdogMinutes, hostedJobCapMinutes: capMinutes, contrastJobCapMinutes: contrastCapMinutes, workflowBudgetOverride: false,
     verdict: 'global watchdog cannot fire before hosted cap; setup/build consume additional cap time' },
   limits: 'Real subprocess controls on exact writer+timer excerpt with injected small duration and synthetic report; no whole browser audit, no hosted reproduction. Cap comparison is source/config evidence.' }, null, 2));

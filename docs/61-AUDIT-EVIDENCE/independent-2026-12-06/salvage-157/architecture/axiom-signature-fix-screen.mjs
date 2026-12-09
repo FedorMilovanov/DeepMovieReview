@@ -31,6 +31,6 @@ for (const [name, signature, expectedGrade, malformed] of [
   if (!malformed) assert.equal(findings.length, 0);
   cases.push({ name, basis, confidence: confidence(basis), findings });
 }
-console.log(JSON.stringify({ donor: 'eb76b7f73f157cb48c3f082929e28e45592187ab', cases,
+console.log(JSON.stringify({ donor: process.argv[3] ?? 'eb76b7f73f157cb48c3f082929e28e45592187ab', cases,
   decision: 'Prior positive-signature loss reproduced at 44cc is fixed for these cases; invalid dates now reach auditor. HIGH alone remains non-acceptance: audit must run.',
   limits: 'Exact pure-function composition via TS stripping/export removal, synthetic entries, no full ledger/registry/UI/build/hosted acceptance.' }, null, 2));
