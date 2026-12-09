@@ -2,7 +2,7 @@
 # Exact PR #181 source: real-tree mutation plus isolated positive/negative fixtures.
 set -euo pipefail
 repo=$(git rev-parse --show-toplevel)
-head=29ed6356025b05c4d1b4af9c38c650b21b136e90
+head=${PR181_HEAD:-29ed6356025b05c4d1b4af9c38c650b21b136e90}
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 git -C "$repo" archive "$head" | tar -x -C "$work"
