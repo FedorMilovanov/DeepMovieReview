@@ -5,7 +5,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { gzipSync } from "node:zlib";
+import { gzipSync, gunzipSync } from "node:zlib";
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { decodeEvidence, evidenceManifest } from "../scripts/lib/evidence-transfer.mjs";
@@ -13,6 +13,43 @@ import { planEvidence, publishEvidence } from "../scripts/lib/evidence-publisher
 import { appShellFailureExcerpt, iosTransportErrorExcerpt } from "../scripts/lib/ios-transport-history.mjs";
 
 const revision = "a".repeat(40), head = "b".repeat(40);
+
+// Exercise the real publisher output, not a duplicate of its selection predicate.
+test("publisher preserves original mobile full-article screenshot on canonical and legacy routes", () => {
+  const dir = mkdtempSync(join(tmpdir(), "dmr-publisher-route-"));
+  try {
+    const scanFile = "chromium-390-3-page.json";
+    const imageFile = "chromium-390-3.png";
+    const image = Buffer.from("synthetic screenshot bytes");
+    writeFileSync(join(dir, scanFile), JSON.stringify({ violations: [], incomplete: [] }));
+    writeFileSync(join(dir, imageFile), image);
+    const scenarios = [
+      ["/films/the-truman-show?spoilers=full", 390, 1],
+      ["/films/the-truman-show/article?spoilers=full", 390, 1],
+      ["/films/the-truman-show?spoilers=ending", 390, 0],
+      ["/films/the-truman-show?spoilers=full", 1440, 0],
+    ];
+    for (const [route, width, count] of scenarios) {
+      writeFileSync(join(dir, "summary.json"), JSON.stringify({
+        revision, failures: [], results: [{ browser: "chromium", width, route, state: "page", file: scanFile }],
+      }));
+      const output = JSON.parse(execFileSync(process.execPath, ["scripts/publish-a11y-evidence.mjs", dir, "contrast-chromium"], {
+        encoding: "utf8", env: { ...process.env, GITHUB_ACTIONS: "false" },
+      }));
+      const payload = JSON.parse(gunzipSync(Buffer.from(output.chunks.join(""), "base64")));
+      assert.equal(payload.screenshots.length, count, `${route} width ${width}`);
+      if (count) assert.deepEqual(Buffer.from(payload.screenshots[0].data, "base64"), image);
+    }
+    rmSync(join(dir, imageFile));
+    writeFileSync(join(dir, "summary.json"), JSON.stringify({
+      revision, failures: [], results: [{ browser: "chromium", width: 390,
+        route: "/films/the-truman-show?spoilers=full", state: "page", file: scanFile }],
+    }));
+    assert.throws(() => execFileSync(process.execPath, ["scripts/publish-a11y-evidence.mjs", dir, "contrast-chromium"], {
+      encoding: "utf8", env: { ...process.env, GITHUB_ACTIONS: "false" }, stdio: "pipe",
+    }), /Command failed/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
 
 // Real processes and TCP sockets; fake Next/audit make the race deterministic.
 test("contrast launcher uses its own ready process, not a pre-existing server", { timeout: 30000 }, async () => {

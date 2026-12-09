@@ -21,7 +21,8 @@ async function main() {
       ...(result.actions ? { assistiveEvidence: result } : {}) };
   });
   // Include original mobile article PNGs, not regenerated images or a text-only substitute.
-  const screenshots = summary.results.filter(scan => scan.state === "page" && scan.width === 390 && scan.route.includes("/article?")).map(scan => {
+  const screenshots = summary.results.filter(scan => scan.state === "page" && scan.width === 390 &&
+    (scan.route === "/films/the-truman-show?spoilers=full" || scan.route.includes("/article?"))).map(scan => {
     const file = scan.file.replace(/-page\.json$/, ".png");
     const image = readFileSync(`${directory}/${file}`);
     return { browser: scan.browser, file, sha256: createHash("sha256").update(image).digest("hex"), data: image.toString("base64") };
