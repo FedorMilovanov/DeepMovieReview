@@ -104,8 +104,21 @@ assert.ok(AUDIT_BUDGET_MS <= JOB_CAP_MINUTES * 60 * 1000,
 //                          leg, 10 visits, a pixel-level sweep each
 // Using one cap for both is how the previous numbers drifted apart.
 const ROUTE_VISITS = selected.length * 2 * routes.length;
-const MIN_HEALTHY_ROUTE_MS = 45000; // above the measured 12 s/visit x margin for load
-const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? Math.floor(AUDIT_BUDGET_MS * 0.4 / ROUTE_VISITS));
+// Measured healthy cost per visit: the axe job completes all 30 visits in 4.5-6.4
+// minutes (runs 48194277376, 48190382927), i.e. ~10-13 s each; the contrast job
+// takes 42 s per light route and more than 65 s on the three heavy ones (run
+// 48208527211). 20 s is therefore above the axe tail and intentionally below the
+// contrast tail, which is why the per-job split matters.
+const MIN_HEALTHY_ROUTE_MS = 20000;
+// DERIVED, with no arbitrary fraction. The invariant is the worst case: every
+// visit burns its entire budget and that still fits inside the watchdog, so the
+// audit always gets to write its evidence instead of dying at the job cap.
+// An earlier version multiplied by 0.4 "to leave room", which produced 64 800 ms
+// on this job and immediately failed three heavy routes that legitimately need
+// more (measured on run 48208527211: 7 of 10 routes averaged 42 s, three needed
+// more than 65 s). A bound is only safe if a healthy route cannot reach it, and
+// the arithmetic that guarantees that is division by the number of visits.
+const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? Math.floor(AUDIT_BUDGET_MS / ROUTE_VISITS));
 assert.ok(ROUTE_BUDGET_MS * ROUTE_VISITS <= AUDIT_BUDGET_MS,
   `${ROUTE_VISITS} routes x ${ROUTE_BUDGET_MS} ms exceeds the ${AUDIT_BUDGET_MS} ms watchdog; ` +
   "a hung route could never be reported before the job ends");
