@@ -1,0 +1,1762 @@
+[
+  {
+    "w": 320,
+    "states": [
+      {
+        "pct": 0,
+        "scrollY": 0,
+        "scrollMax": 3298,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782,
+          "natural": "1280x720"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 18,
+          "w": 284,
+          "h": 291
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 18,
+          "w": 303,
+          "h": 215,
+          "scrollW": 303,
+          "clientW": 303,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 18,
+            "w": 272,
+            "h": 187
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 233,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 281,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 25,
+        "scrollY": 825,
+        "scrollMax": 3298,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782,
+          "natural": "1280x720"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 18,
+          "w": 284,
+          "h": 291
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 18,
+          "w": 303,
+          "h": 215,
+          "scrollW": 303,
+          "clientW": 303,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 18,
+            "w": 272,
+            "h": 187
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 233,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 281,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 50,
+        "scrollY": 1649,
+        "scrollMax": 3298,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782,
+          "natural": "n/a"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 18,
+          "w": 284,
+          "h": 291
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 18,
+          "w": 303,
+          "h": 215,
+          "scrollW": 303,
+          "clientW": 303,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 18,
+            "w": 272,
+            "h": 187
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 233,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 281,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 75,
+        "scrollY": 2474,
+        "scrollMax": 3298,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782,
+          "natural": "n/a"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 18,
+          "w": 284,
+          "h": 291
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 18,
+          "w": 303,
+          "h": 215,
+          "scrollW": 303,
+          "clientW": 303,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 18,
+            "w": 272,
+            "h": 187
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 233,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 281,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 100,
+        "scrollY": 3298,
+        "scrollMax": 3298,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 320,
+          "h": 782,
+          "natural": "n/a"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 18,
+          "w": 284,
+          "h": 291
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 18,
+          "w": 303,
+          "h": 215,
+          "scrollW": 303,
+          "clientW": 303,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 18,
+            "w": 272,
+            "h": 187
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 233,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 281,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "w": 340,
+    "states": [
+      {
+        "pct": 0,
+        "scrollY": 0,
+        "scrollMax": 3232,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782,
+          "natural": "1280x720"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 19,
+          "w": 302,
+          "h": 291
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 19,
+          "w": 303,
+          "h": 215,
+          "scrollW": 303,
+          "clientW": 303,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 19,
+            "w": 272,
+            "h": 187
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 234,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 282,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 25,
+        "scrollY": 808,
+        "scrollMax": 3232,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782,
+          "natural": "1280x720"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 19,
+          "w": 302,
+          "h": 291
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 19,
+          "w": 303,
+          "h": 215,
+          "scrollW": 303,
+          "clientW": 303,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 19,
+            "w": 272,
+            "h": 187
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 234,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 282,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 50,
+        "scrollY": 1616,
+        "scrollMax": 3232,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782,
+          "natural": "n/a"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 19,
+          "w": 302,
+          "h": 291
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 19,
+          "w": 303,
+          "h": 215,
+          "scrollW": 303,
+          "clientW": 303,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 19,
+            "w": 272,
+            "h": 187
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 234,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 282,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 75,
+        "scrollY": 2424,
+        "scrollMax": 3232,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782,
+          "natural": "n/a"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 19,
+          "w": 302,
+          "h": 291
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 19,
+          "w": 303,
+          "h": 215,
+          "scrollW": 303,
+          "clientW": 303,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 19,
+            "w": 272,
+            "h": 187
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 234,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 282,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 100,
+        "scrollY": 3232,
+        "scrollMax": 3232,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 340,
+          "h": 782,
+          "natural": "n/a"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 19,
+          "w": 302,
+          "h": 291
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 19,
+          "w": 303,
+          "h": 215,
+          "scrollW": 303,
+          "clientW": 303,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 19,
+            "w": 272,
+            "h": 187
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 234,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 282,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "w": 360,
+    "states": [
+      {
+        "pct": 0,
+        "scrollY": 0,
+        "scrollMax": 3179,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782,
+          "natural": "1280x720"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 20,
+          "w": 320,
+          "h": 301
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 20,
+          "w": 320,
+          "h": 226,
+          "scrollW": 320,
+          "clientW": 320,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 20,
+            "w": 288,
+            "h": 198
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 252,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 300,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 25,
+        "scrollY": 795,
+        "scrollMax": 3179,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782,
+          "natural": "1280x720"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 20,
+          "w": 320,
+          "h": 301
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 20,
+          "w": 320,
+          "h": 226,
+          "scrollW": 320,
+          "clientW": 320,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 20,
+            "w": 288,
+            "h": 198
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 252,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 300,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 50,
+        "scrollY": 1590,
+        "scrollMax": 3179,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782,
+          "natural": "n/a"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 20,
+          "w": 320,
+          "h": 301
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 20,
+          "w": 320,
+          "h": 226,
+          "scrollW": 320,
+          "clientW": 320,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 20,
+            "w": 288,
+            "h": 198
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 252,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 300,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 75,
+        "scrollY": 2384,
+        "scrollMax": 3179,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782,
+          "natural": "n/a"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 20,
+          "w": 320,
+          "h": 301
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 20,
+          "w": 320,
+          "h": 226,
+          "scrollW": 320,
+          "clientW": 320,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 20,
+            "w": 288,
+            "h": 198
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 252,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 300,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 100,
+        "scrollY": 3179,
+        "scrollMax": 3179,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 360,
+          "h": 782,
+          "natural": "n/a"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 20,
+          "w": 320,
+          "h": 301
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 20,
+          "w": 320,
+          "h": 226,
+          "scrollW": 320,
+          "clientW": 320,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 20,
+            "w": 288,
+            "h": 198
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 252,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 300,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "w": 390,
+    "states": [
+      {
+        "pct": 0,
+        "scrollY": 0,
+        "scrollMax": 3127,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782,
+          "natural": "1280x720"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 22,
+          "w": 346,
+          "h": 317
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 22,
+          "w": 346,
+          "h": 242,
+          "scrollW": 346,
+          "clientW": 346,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 22,
+            "w": 312,
+            "h": 214
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 280,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 328,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 25,
+        "scrollY": 782,
+        "scrollMax": 3127,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782,
+          "natural": "1280x720"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 22,
+          "w": 346,
+          "h": 317
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 22,
+          "w": 346,
+          "h": 242,
+          "scrollW": 346,
+          "clientW": 346,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 22,
+            "w": 312,
+            "h": 214
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 280,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 328,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 50,
+        "scrollY": 1564,
+        "scrollMax": 3127,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782,
+          "natural": "n/a"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 22,
+          "w": 346,
+          "h": 317
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 22,
+          "w": 346,
+          "h": 242,
+          "scrollW": 346,
+          "clientW": 346,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 22,
+            "w": 312,
+            "h": 214
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 280,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 328,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 75,
+        "scrollY": 2345,
+        "scrollMax": 3127,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782,
+          "natural": "n/a"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 22,
+          "w": 346,
+          "h": 317
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 22,
+          "w": 346,
+          "h": 242,
+          "scrollW": 346,
+          "clientW": 346,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 22,
+            "w": 312,
+            "h": 214
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 280,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 328,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      },
+      {
+        "pct": 100,
+        "scrollY": 3127,
+        "scrollMax": 3127,
+        "docOverflowX": 0,
+        "hero": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroScene": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroPicture": {
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782
+        },
+        "heroMedia": {
+          "tag": "video",
+          "top": 62,
+          "left": 0,
+          "w": 390,
+          "h": 782,
+          "natural": "n/a"
+        },
+        "mediaCoversPicture": false,
+        "reel": {
+          "top": 886,
+          "left": 22,
+          "w": 346,
+          "h": 317
+        },
+        "reelTrack": {
+          "top": 961,
+          "left": 22,
+          "w": 346,
+          "h": 242,
+          "scrollW": 346,
+          "clientW": 346,
+          "transform": "none"
+        },
+        "cards": [
+          {
+            "top": 973,
+            "left": 22,
+            "w": 312,
+            "h": 214
+          }
+        ],
+        "navBtns": [
+          {
+            "text": "Предыдущая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 280,
+            "top": 903
+          },
+          {
+            "text": "Следующая обложка",
+            "w": 40,
+            "h": 40,
+            "left": 328,
+            "top": 903
+          }
+        ],
+        "trunc": [],
+        "overflowLeaves": [
+          {
+            "tag": "div",
+            "cls": "QhjdFG_dot",
+            "left": -3,
+            "right": 3
+          },
+          {
+            "tag": "div",
+            "cls": "QhjdFG_ring",
+            "left": -18,
+            "right": 18
+          }
+        ]
+      }
+    ]
+  }
+]
