@@ -791,3 +791,34 @@ setup = старт задачи → старт шага аудита; teardown =
 ### 20.4 Артефакты
 
 Комментарий на #178 — #7548529163.
+
+## 21. Native iOS на `eeeb9eba`: проверка #7549229751 по исходнику и сборке
+
+### 21.1 Граница
+
+Лог задачи 148197281444 и артефакт 16274005773 (160 МБ) из песочницы не читаются (редирект на `productionresultssa1.blob.core.windows.net`, HTTP 000). Тайминги MAX (XCTest старт 10:39:13, ассерт 10:41:50, 168.997 с) независимо не проверены. Ниже — только проверенное на исходнике и сборке.
+
+### 21.2 Исходник (блобы идентичны main `c54249a5` и `eeeb9eba`)
+
+- `NativeGestureTests.swift:56–59`: предикат `label MATCHES "Разделы [0-9]{2,} — оглавление статьи"`; `:58` — `XCTAssertTrue(articleRail.waitForExistence(timeout: 90), "The FULL article did not arrive for its menu test")`; `:59` — `waitForBarrier("menu-article")`. Rail должен появиться в AX-дереве до барьера.
+- `ios-xctest-gesture.mjs:304–323`: `timeoutMs = 15 * 60 * 1000` накрывает весь вызов `xcodebuild test` (сборка, запуск, тест, teardown). Таймер ставится при spawn (`:171–179`), на дедлайне SIGTERM, через 5 с SIGKILL. При таймауте или ненулевом коде печатается `::group::xcodebuild tail` (последние 16 КБ), а в сообщении ассерта — только `{code, signal, timedOut, timeoutMs}`. Единственная failure-аннотация шага (`.github:1463`) — таймаут обёртки; внутренний ассерт виден только в логе.
+- Следствие из таймингов MAX и этого исходника: тест упал около 10:42:02 (10:39:13 + 168.997 с), шаг закончился в 10:43:44, значит дедлайн (spawn + 900 с) лежит в (10:42:02, 10:43:44], xcodebuild запущен в (10:27:02, 10:28:44] и потратил 10.5–12.2 мин из 15 до старта XCTest; затем 169 с теста; дедлайн сработал на teardown упавшего теста. Согласуется с комментарием в коде («more than eight minutes to start XCTest, execute its assertions and finish failure teardown»).
+
+### 21.3 Продуктовая сторона гипотезы «FULL пришёл, но AX-контрола нет»
+
+На сборке `eeeb9eba` маршрут `/films/the-truman-show?spoilers=full` отдаёт в SSR один `<button class="readingOutlineTrigger" aria-label="Разделы 01 — оглавление статьи" aria-expanded="false" aria-controls="reading-outline-panel">`. Метка совпадает с регулярным выражением Swift; `position = String(activeIndex + 1).padStart(2, "0")` при 11 разделах остаётся двузначным (01…11). Несовпадение формата метки продуктом не поддерживается. Остаются «навигация не дошла» и «контрол не выставлен в AX-дерево Mobile Safari» (триггер порталится в sticky header после гидратации — `reading-outline.tsx:31–32`). Различить их можно только по артефакту: `menuNavigations[1]` (scheduled/started/finished/command), ошибки наблюдателя, AX-скриншоты. На `/making` триггера нет — тест его там и не ищет.
+
+### 21.4 Поправка к комментарию о бюджете XCTest
+
+`ios-xctest-gesture.mjs:293–298` (блоб идентичен на main и на голове): «tests/ci-ios-budget.test.mjs counts TWO attempts — 2 x (480 s boot + this + 5 s grace) + 900 s overhead = 62 of the job's 75 minutes. The hard limit is 21.9 min.»
+
+- `tests/ci-ios-budget.test.mjs` не существует ни на голове, ни на main `c54249a5`, ни на ветке LUMEN; ни один коммит в загруженных ref'ах этот путь не трогал.
+- Кап задачи `native-ios` — `timeout-minutes: 50` (`ci.yml:975`), а не 75.
+- Работающий тест бюджета — `tests/native-xctest-timeout-evidence.test.mjs`: `(1520 − 660)/60 + 2 × 15 + 90/60 = 45.83 ≤ 50`, проходит (входит в `npm test`, 240/240 на голове).
+- По формуле самого комментария с настоящим капом: `2 × (480 + 900 + 5) + 900 = 3670 с = 61.2 мин > 50`; «21.9 мин» соответствует капу 75, при капе 50 вышло бы 9.4 мин.
+
+Комментарий завышает запас; проверяемая модель — модель теста. Устаревшая документация, не изменение #178.
+
+### 21.5 Прочее
+
+Контроль ownership из #7547862447 воспроизводится на `eeeb9eba` и санитизацией не затронут. Комментарий на #178 — #7549480533.
