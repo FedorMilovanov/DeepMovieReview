@@ -1,0 +1,205 @@
+[
+ {
+  "route": "/",
+  "saveData": false,
+  "status": 200,
+  "dataSaver": "false",
+  "video": {
+   "count": 7,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 2,
+  "mediaBytes": 1757847,
+  "errors": []
+ },
+ {
+  "route": "/films",
+  "saveData": false,
+  "status": 200,
+  "dataSaver": "false",
+  "video": {
+   "count": 1,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 0,
+  "mediaBytes": 0,
+  "errors": []
+ },
+ {
+  "route": "/films/the-truman-show",
+  "saveData": false,
+  "status": 200,
+  "dataSaver": "false",
+  "video": {
+   "count": 1,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 0,
+  "mediaBytes": 0,
+  "errors": []
+ },
+ {
+  "route": "/films/the-truman-show/making",
+  "saveData": false,
+  "status": 200,
+  "dataSaver": "false",
+  "video": {
+   "count": 1,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 0,
+  "mediaBytes": 0,
+  "errors": []
+ },
+ {
+  "route": "/films/the-truman-show/article",
+  "saveData": false,
+  "status": 200,
+  "dataSaver": "false",
+  "video": {
+   "count": 1,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 0,
+  "mediaBytes": 0,
+  "errors": []
+ },
+ {
+  "route": "/films/the-truman-show/dive",
+  "saveData": false,
+  "status": 200,
+  "dataSaver": "false",
+  "video": {
+   "count": 1,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 0,
+  "mediaBytes": 0,
+  "errors": []
+ },
+ {
+  "route": "/methodology",
+  "saveData": false,
+  "status": 200,
+  "dataSaver": "false",
+  "video": {
+   "count": 1,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 0,
+  "mediaBytes": 0,
+  "errors": []
+ },
+ {
+  "route": "/",
+  "saveData": true,
+  "status": 200,
+  "dataSaver": "true",
+  "video": {
+   "count": 7,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 0,
+  "mediaBytes": 0,
+  "errors": []
+ },
+ {
+  "route": "/films",
+  "saveData": true,
+  "status": 200,
+  "dataSaver": "true",
+  "video": {
+   "count": 1,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 0,
+  "mediaBytes": 0,
+  "errors": []
+ },
+ {
+  "route": "/films/the-truman-show",
+  "saveData": true,
+  "status": 200,
+  "dataSaver": "true",
+  "video": {
+   "count": 1,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 0,
+  "mediaBytes": 0,
+  "errors": []
+ },
+ {
+  "route": "/films/the-truman-show/making",
+  "saveData": true,
+  "status": 200,
+  "dataSaver": "true",
+  "video": {
+   "count": 1,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 0,
+  "mediaBytes": 0,
+  "errors": []
+ },
+ {
+  "route": "/films/the-truman-show/article",
+  "saveData": true,
+  "status": 200,
+  "dataSaver": "true",
+  "video": {
+   "count": 1,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 0,
+  "mediaBytes": 0,
+  "errors": []
+ },
+ {
+  "route": "/films/the-truman-show/dive",
+  "saveData": true,
+  "status": 200,
+  "dataSaver": "true",
+  "video": {
+   "count": 1,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 0,
+  "mediaBytes": 0,
+  "errors": []
+ },
+ {
+  "route": "/methodology",
+  "saveData": true,
+  "status": 200,
+  "dataSaver": "true",
+  "video": {
+   "count": 1,
+   "withSrc": 0,
+   "playing": 0
+  },
+  "mediaRequests": 0,
+  "mediaBytes": 0,
+  "errors": []
+ },
+ {
+  "probe": "revocation",
+  "videosWithSrcBefore": 2,
+  "videosWithSrcAfter": 0,
+  "mp4RequestsAfterFlip": 0,
+  "dataSaver": "true"
+ }
+]
