@@ -505,6 +505,8 @@ Axe впервые проходит на этой ветке с клипом в�
 
 Аннотация check-run: `chromium-1440-3 /films/the-truman-show?spoilers=full: page.waitForFunction: Timeout 30000ms exceeded.` (`scripts/accessibility-audit.mjs:488:24`, вызов с `:289:11`). Сторож 27 мин и маршрутный бюджет 600 с не сработали; publish (8 с) и preserve (7 с) прошли. Строка 488 — ожидание scroll-spy (`.readingOutlinePanel a:last-child` → `aria-current="location"` после `scrollIntoView` последней `.articleSection`); внутренний `INTERACTION_TIMEOUT_MS = 30000` (`:38`, `context.setDefaultTimeout` `:266`) сделал это именованным failure. На `b28d69c4` та же нога прошла за 8.72 мин — случай не детерминированный. Без `routeTimings` длительность визита и `failed` не записаны.
 
+Поправка к комментариям в коде и тесте (исходники playwright-core 1.64.1): `Frame.waitForFunction` (`coreBundle.js:62147`) передаёт `this._timeout(options)`, то есть уважает `context.setDefaultTimeout`; `JSHandle.evaluate` (`coreBundle.js:60355`) идёт с `kNoTimeout`. Утверждение «page.evaluate and waitForFunction ignore setDefaultTimeout» (`accessibility-audit.mjs:285–286` и комментарий теста «a single hung route is bounded…») верно только для `page.evaluate`. `waitForFunction` по умолчанию поллит по rAF; scroll-spy продукта обновляется по `scroll` → `requestAnimationFrame` (`reading-outline.tsx:39–41`). Комментарий на #178 — #7542104003.
+
 ### 16.3 Native iOS: те же причины, что на `b28d69c4`
 
 `Native target did not settle or remained occluded (obs=23, ready=true, stable=0, …)` (`native-safari.mjs:62`) и `XCUITest failed or timed out: {"code":null,"signal":"SIGTERM","timedOut":true,"timeoutMs":900000}` (`ios-xctest-gesture.mjs:322`).
