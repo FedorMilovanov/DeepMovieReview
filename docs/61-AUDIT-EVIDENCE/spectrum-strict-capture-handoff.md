@@ -1,6 +1,6 @@
 # SPECTRUM → MAX: portable strict capture-preservation package
 
-> **Exact-head recheck:** the later #160 head `028b84a1e767afef3801af060cf0a6187a0fbeba` relaxed its helper to `alpha >= 254`. The older v1 package was applicable but failed two strict-alpha tests on that exact composition; its inspector also accepted alpha 254 outside a sampled text rectangle. Do not rely on the historical v1 acceptance statements below for the new head. The corrective, head-scoped v2 package and 110/110 focused validation are recorded in [this recheck](./spectrum-028b84a-strict-alpha-recheck.md); v2 remains a donor artifact, not MAX integration.
+> **Exact-head recheck:** #160 head `028b84a1e767afef3801af060cf0a6187a0fbeba` relaxed its helper to `alpha >= 254` and was later merged to `main` as `c54249a5d365587992cf62007021a0d0a901b52e` with an identical tree. The current main tree still accepts alpha 254 and lacks the SPECTRUM inspector. The older v1 package was applicable but failed two strict-alpha tests on that composition; its inspector also accepted alpha 254 outside a sampled text rectangle. Do not rely on the historical v1 acceptance statements below for current main. The corrective, head-scoped v2 package and its 110/110 recheck on both PR head and merge tree are recorded in [this recheck](./spectrum-028b84a-strict-alpha-recheck.md); v2 remains a donor artifact, not MAX integration.
 
 ## Identity and boundaries
 
