@@ -1,0 +1,35 @@
+{
+  "scope": "synthetic pages, actual Playwright-core and Chromium; exact old/new constants and outline predicate; not hosted or product UI",
+  "browser": "153.0.8010.0",
+  "playwright": "1.64.1",
+  "rows": [
+    {
+      "label": "old default, state at 9.5s",
+      "delay": 9500,
+      "pass": false,
+      "elapsedMs": 8004
+    },
+    {
+      "label": "new default, state at 9.5s",
+      "delay": 9500,
+      "pass": true,
+      "elapsedMs": 9498
+    },
+    {
+      "label": "new default, state never arrives",
+      "delay": null,
+      "pass": false,
+      "elapsedMs": 30004
+    },
+    {
+      "label": "new default, explicit initial idle 8s",
+      "pass": false,
+      "elapsedMs": 8003
+    },
+    {
+      "label": "new default, implicit later idle",
+      "pass": false,
+      "elapsedMs": 30002
+    }
+  ]
+}
