@@ -256,7 +256,7 @@ The instrumentation in this document is on
 `xctestFailureExcerpt` and `pendingCount` all have **zero** occurrences there.
 
 Measured with a read-only detached worktree of `main` and `git apply --check`, the
-whole lane (`fd1f7b6..HEAD`, 27 commits) touches 19 files (+1319/−17). Measured
+whole lane (`fd1f7b6..HEAD`, 29 commits) touches 19 files (+1390/−17). Measured
 against `main` at `8abd563`:
 
 - **15 apply cleanly** — including `scripts/ios-safari-audit.mjs`, which conflicted
