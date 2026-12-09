@@ -459,30 +459,38 @@ Both heads built the same way, production server, `identity` encoding, so the si
 bytes off the wire. The scene table is server-rendered on both — it is not client-only
 content hiding in a payload.
 
-**W09 holds.** Counting the four named scenes' full labels as exact strings in the served
-NONE response:
+**W09 holds.** Counting the four scene labels as exact strings, split by where the
+string sits in the response (rendered markup / client-payload `<script>`; the payload
+repeats every markup string once, so equal pairs mean one visible occurrence):
 
-| level | W08 `d3a1a5e` | W09 `4e10800` |
+| level | W08 `d3a1a5e` (Водобоязнь / Pal / Фиджи / отец) | W09 `4e10800` |
 |---|---|---|
-| NONE | 4 · 2 · 4 · 4 | **0 · 0 · 0 · 0** |
-| MINOR | 36 · 2 · 20 · 60 | 36 · 2 · **0 · 0** |
-| MAJOR | 36 · 2 · 36 · 68 | unchanged |
-| FULL | 36 · 2 · 36 · 76 | unchanged |
+| NONE | 2/2 · 1/1 · 2/2 · 2/2 | **0/0 · 0/0 · 0/0 · 0/0** |
+| MINOR | 18/18 · 1/1 · 10/10 · 30/30 | 18/18 · 1/1 · **0/0 · 0/0** |
+| MAJOR | 18/18 · 1/1 · 18/18 · 34/34 | unchanged |
+| FULL | 18/18 · 1/1 · 18/18 · 38/38 | unchanged |
 
-(«Водобоязнь и паром», ««Chef's Pal» и пиво», «Мечта о Фиджи», «Память об отце».) At NONE
-the index now prints «Сцена 03» … «Сцена 06» instead. **I was too categorical about the
-article chapters**: at MINOR the article itself gives back «Мечта о Фиджи» and «Память об
-отце» (the W08 counts 20 and 60 are the article, not the index), so the right statement is
-that NONE is the level the leak was on, and MINOR is the article's own call, not the
-index's.
+At NONE the index now prints «Сцена 03» … «Сцена 06» instead.
+
+**Two corrections to my first pass at this table, both mine.** (1) The counts above were
+first computed by searching each label twice, once literally and once with the apostrophe
+escaped, which doubled every label that contains no apostrophe. The real W08 NONE figures
+are 2/2, 1/1, 2/2, 2/2 — not 4/2/4/4. (2) I then wrote that at MINOR "the article gives
+back «Мечта о Фиджи» and «Память об отце»". That is false, and checkable in one line:
+`projectArticleSections(theTrumanShowArticle, <level>)` contains neither string at **any**
+level, FULL included — they are index labels, not article prose. What the article does
+contain by MINOR is `паром` ×1 and `пиво` ×2, and only by MAJOR does `Фиджи` appear ×3.
+So W09 withholding those two names at MINOR is *stricter* than the article, not looser,
+and the article's own MINOR threshold is about the water and the beer, not about Fiji or
+the father.
 
 **Retroactive scope.** W09's commit message reads as a served-bytes finding: "Measured on
 `d3a1a5e` as served bytes: level NONE printed four scene names". Those four names were
-inside a closed `<details id="film-evidence-appendix">` on `d3a1a5e` as well — the W08
-response contains them once in that closed appendix and once in the client payload, and
-the table was server-rendered there too. W09 is therefore a real and correct fix to a
-real over-exposure (one click on the visible «Сцены и источники ↓»), but it was not
-something a reader saw without acting. WARDEN reached the same split in `7560108386`.
+inside a closed `<details id="film-evidence-appendix">` on `d3a1a5e` as well: the W08 NONE
+response carries each once in the scene table, which sits inside that closed appendix, and
+once in the client payload. W09 is therefore a real and correct fix to a real
+over-exposure — one click on the visible «Сцены и источники ↓» — but it was not something
+a reader saw without acting. WARDEN reached the same split in `7560108386`.
 
 **This is the instrument for that class of claim:**
 
@@ -493,8 +501,8 @@ node scripts/probe-none-surface-words.mjs <file-or-url> [words…]
 It parses served HTML, so it can tell a `<details>` body from its summary and ignores
 strings inside `<script>` — the two things a raw `grep` gets wrong (the Next.js payload
 repeats every string, and `декораци` counts 8 that way where the rendered markup holds 4).
-On the W09 NONE response: 4 hits, **all four inside the closed appendix**, 0 visible with
-nothing opened.
+On the W08 NONE response it reports all four labels once, each inside the closed appendix,
+0 visible. On the W09 NONE response, 0.
 
 ### The surviving exposure after W09: the dossier's premise
 
