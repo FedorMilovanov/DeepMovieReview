@@ -66,6 +66,27 @@ samples in a row identical. The failure is the read that came after it.
    Every configuration fails on the same read. The allowance decides how long the
    loop spends failing, not whether it fails.
 
+5. **`AbortSignal.timeout` is a timer, and a blocked event loop delays it.**
+   The audit calls `execFileSync` in the same process that owns the WebDriver
+   `fetch`, so a multi-second synchronous block is a real shape:
+
+   | signal | synchronous block | reported | wall clock |
+   |---|---|---|---|
+   | 150 ms | none | `TimeoutError` | 153 ms |
+   | 150 ms | 3000 ms | `TimeoutError` | **3005 ms** |
+
+   The abort fires 5 ms after the loop is released, not at 150 ms. `request()` in
+   `native-safari.mjs` has no bound other than that signal, so a blocked loop
+   produces exactly the shape in item 2: the error carries the timeout message,
+   `expiredReads` stays 0, and the elapsed time is whatever the block consumed
+   plus the allowance.
+
+   This does not yet name what blocked the loop in job `147968685879`, and the
+   arithmetic is not clean (the gap is 110499 ms against a 60000 ms allowance, so
+   a block alone accounts for it only with a ~50 s stall, or an allowance whose
+   timer started later than the receipt's read boundary). It does move the open
+   question from the transport to the process.
+
 5. **A declared child timeout was not an upper bound either.** Reproduced locally:
 
    ```js
@@ -92,10 +113,12 @@ samples in a row identical. The failure is the read that came after it.
 
 ## Open
 
-- Why one `/execute/sync` spanned 110499 ms while its own signal was 60000 ms, in
-  one run and not in the runs whose reads stayed under 1 s. The remaining
-  possibilities are all about that one transfer, and none of them is testable
-  without the device.
+- **What blocked the event loop** for long enough to delay a 60 s abort timer past
+  110 s (item 5), or whether the receipt's read boundary is not where the timer
+  starts. These are now separable questions about the process, where before they
+  were one question about the transport. The blocking candidates in that process
+  are `execFileSync` calls for `simctl`, `xcrun` and `screencapture`; nothing in
+  this lane measures their duration yet.
 - Whether `documentComplete` currently passes on a warm device at all. The next
   run reports `readMs` for every sample, which answers it directly.
 
