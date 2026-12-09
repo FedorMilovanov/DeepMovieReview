@@ -442,6 +442,22 @@ than passing `--engine-strict=false`. On `cb979ba`: `npm ci` 0 vulnerabilities,
 that test cannot pass here regardless of code. It is an environment gap, not a defect
 of this lane, and it is the only reason the suite is not 285/285.
 
+**One doubt in this lane, closed by measurement rather than left standing.** I had
+recorded, unchecked, that `tests/native-safari-unstable-sample.test.mjs:30` asserts
+`stableMatches === 0` for a fixture that might secretly repeat and therefore settle. The
+fixture is `width: 78.43 + reads++ * 0.4`: it cannot repeat, and a replay confirms the
+run makes 100 reads, never settles, and reports `stableMatches: 0` on every sample. The
+assertion was correct and the doubt was mine.
+
+Measuring it turned up something the suite did not pin: `recent` is capped at three
+samples (`if (recent.length > 3) recent.shift()`), so on a long run the receipt describes
+the **tail**, not the run. Measured at budgets 200/300/500/1000/2000 ms: 2/3/5/10/19
+reads, and 2/3/3/3/3 recorded samples. Two readings follow, both now tested: a receipt
+showing three samples does not mean three reads were made (only a short run has that
+shape), and `stableMatches: 0` on the last sample cannot be generalised to "never stable
+earlier" — those samples are gone. Mutation confirms the test bites: removing the cap
+fails it, and reporting the window length as `observations` fails five tests.
+
 **The open question does not need this lane to be answered.** Which field moves on a
 failing run of this branch is still unknown, and the honest statement is that the
 instruments were built to answer it on the next real native run — not that they have.

@@ -119,3 +119,33 @@ test("a ready target that never repeats reports stableMatches 0, not 1", () => {
       }
     });
 });
+
+test("the receipt keeps the last three samples, so a long run cannot be reconstructed", () => {
+  // I recorded this as an open doubt and then measured it. Two claims, both checked
+  // against a replay rather than against a literal:
+  //
+  // 1. `recent` is capped at 3 (`if (recent.length > 3) recent.shift()`), so on a run
+  //    of many reads the receipt describes the TAIL, not the run. A reader who sees
+  //    three samples must not infer that three reads were made — `observations` says
+  //    otherwise.
+  // 2. Which means `stableMatches: 0` on the last sample cannot be generalised to
+  //    "it was never stable earlier": the earlier samples are gone. This is the
+  //    reading the earlier test could be mistaken for supporting.
+  let reads = 0, clock = 0;
+  const read = () => { clock += 100; reads += 1; return Promise.resolve({ ready: true, v: reads }); };
+  // A budget long enough for the cap to matter: at 200 ms only two reads happen and
+  // the window and the run are the same size, which would pass without testing it.
+  return waitForStableNativeTarget(read, { timeout: 1000, now: () => clock, pause: () => { clock += 10; } })
+    .then(() => null, (error) => error)
+    .then((error) => {
+      assert.ok(error, "a target that never repeats must fail closed");
+      const diagnostics = error.nativeTargetDiagnostics;
+      // Not "exactly three": the window is capped at three but a short run simply has
+      // fewer samples, and a budget of 200 ms gets two reads. Measured at 200/300/500/
+      // 1000/2000 ms: 2/3/3/3/3 samples for 2/3/5/10/19 reads.
+      assert.ok(diagnostics.recent.length <= 3, "the window never exceeds three samples");
+      assert.equal(diagnostics.observations, reads, "every read is counted, window or not");
+      assert.ok(diagnostics.observations > diagnostics.recent.length,
+        "a long run is longer than its receipt: observations exceeds the window");
+    });
+});
