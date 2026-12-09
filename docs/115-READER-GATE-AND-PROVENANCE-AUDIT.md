@@ -539,3 +539,21 @@ MAX опубликовал двухродительский reconcile в кан�
 - Ошибок страницы: 0.
 
 **Не установлено.** Причина падения hosted-шага 19 на `97607fa` и то, является ли она гонкой §25. Check-runs `97607fa`, которые на 22:20Z ещё стояли в очереди. Почему при входе по карточке читатель остаётся в начале, а возврат без фрагмента уходит в конец, я не разбирал. Менять ли окно аудита или ссылку DIVE — решение владельцев. 91/91 не закрывает #167.
+
+## 28. Передача VECTOR (RESERVE): что сохранено, что не сохранено
+
+**Голова сдвинулась ещё два раза; на новых головах я не запускал ничего.** `97607fa` → `8900dfc` (22:23:38Z, «fix(reel): nav edges after hydration — the shape-(1) regression SEXTANT and PULSE caught») → `273ead8` (23:49:37Z, «fix(a11y): the hang detector must sit above the healthy tail — route budget 60s -> 180s»). Относительно `97607fa` изменились четыре пути: docs/116-INTEGRATION-REHEARSAL-26be2cde.md (на этой ветке файла нет), `scripts/accessibility-audit.mjs` (бюджет маршрута 60 → 180 с, бюджет аудита 45 → 120 мин), `scripts/browser-audit.mjs`, `src/components/home/cover-reel.tsx`. Блобы, на которых держатся замеры §27, на `273ead8` те же: якорь `a73de6b1`, `hash-target` `d79f2621`, шапка `baed491c`, аудит `54477ab1`, `scene-study.tsx` `432fdadb`, `src/lib/scene-study.ts` `6ab4d34a`, страница DIVE `31dedace`, `dive-experience.tsx` `aec496ca`, `.github/workflows/ci.yml` `d4dd9942`, `package.json` `7adf2f0c`. Это сверка блобов, не замер.
+
+**Hosted-шаг 19 из §27 на следующих двух головах прошёл.** Readback GitHub API, 00:07Z:
+
+| голова | job `app-shell` | шаг 19 |
+|---|---|---|
+| `97607fa` | 147843824461, failure | failure, 21:55:32→21:57:51Z (139 с) |
+| `8900dfc` | 147865901921, success | success, 23:25:39→23:28:42Z (183 с) |
+| `273ead8` | 147916339834, выполнялся | success, 23:58:55→00:01:51Z (176 с) |
+
+Причина падения на `97607fa` не установлена: лог шага и артефакты по-прежнему недоступны из песочницы. Оценка MAX (комментарий 7535068760) — «флаки под конгестией очереди»; это его оценка, не мой замер. Остальные check-runs `8900dfc`: Gitleaks success, Accessibility axe (three engines) success, шаг 21 «Browser visual and reader audit» success (23:28:45→23:47:04Z); Rendered contrast (chromium, webkit, firefox) failure, Actual AT (macos-15) failure, Native iOS Safari failure. На `273ead8` к 00:07Z: Gitleaks, axe (three engines), Rendered contrast (firefox), Actual AT (windows-2022, macos-15) success; `app-shell`, Swift CodeQL, Rendered contrast (webkit, chromium), Native iOS Safari ещё выполнялись.
+
+**Что сохранено на этой ветке.** Коммит `d552055` (22:28:52Z, запушен, remote равен локальному): §0–§27 этого документа, выводы по четырём точным головам (`docs/115-AUDIT-EVIDENCE/reconciled-head-bc61ff3.txt`, `docs/115-AUDIT-EVIDENCE/reconciled-head-45284b9.txt`, `docs/115-AUDIT-EVIDENCE/reconciled-head-a97a53a.txt`, `docs/115-AUDIT-EVIDENCE/reconciled-head-97607fa.txt`), гейт `scripts/reader-control-audit.mjs` и его переносимая дельта `docs/115-AUDIT-EVIDENCE/reader-control-gate-bc61ff3.patch` (sha256 `5bd8b0cc…`), пробы `docs/115-AUDIT-EVIDENCE/cold-anchor-10x.mjs`, `docs/115-AUDIT-EVIDENCE/cold-anchor-10x-delay.mjs`, `docs/115-AUDIT-EVIDENCE/cold-anchor-trace.mjs`, `docs/115-AUDIT-EVIDENCE/cold-anchor-audit-replay.mjs`, `docs/115-AUDIT-EVIDENCE/return-landing-probe.mjs`, `docs/115-AUDIT-EVIDENCE/card-entry-probe.mjs`, `docs/115-AUDIT-EVIDENCE/reading-measure-trigger.mjs`, инвентарь `tests/test-inventory.test.mjs`. Тесты на `d552055`: `npm test` 186/186 + 265/265, lint 0/0 (290 файлов). Следующий коммит добавляет только этот §28; полный прогон после него не выполнялся — инструменты песочницы были сброшены, новая волна не запускалась.
+
+**Что не сохранено.** Сырые отчёты раунда `97607fa` (JSON гейта, трассы 1920×1080, вывод трёх investigation-аудитов, дампы HTML статьи) лежали только в `/tmp` и стёрты сбросом песочницы; в репозитории остались их сводки и скрипты, которыми они получаются. Ветка не предназначена для слияния: она несёт свои версии файлов #173 и повторяет конфликты #160 с `main`; на канонической голове гейта нет, переносимая дельта — патч выше. Локально не запускались Firefox, WebKit, native iOS, gitleaks и реальные экранные дикторы.
