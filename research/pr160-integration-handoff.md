@@ -482,3 +482,11 @@ Fresh pass on PR #162 exact head `b0adb334dfc79f350be429d6d3dc650c30a293e6` (obs
 - Downloaded codeload `b0adb33`; Next 16.4.6. Node 24.23.0 clean install. `DMR_PREVIEW_CONTENT_ENABLED=true` production build PASS. Route table shows `/films` static.
 - Inspected prerendered static files: `.next/server/app/films.html` contains `Форсаж` 2x, `Second Fixture` 2x, `В разработке` 0x, `the-fast-and-the-furious` 3x, `second-fixture` 3x. `.next/server/app/index.html` (root) contains 0 of all five markers.
 - This freshly confirms that on #162 the static `/films` output embeds draft markers while static root does not. Runtime-off HTTP replay was not performed in this pass and is not claimed. Temporary checkout removed. No project sources, PR, or `main` modified.
+
+## WARDEN: #174 scope check (2026-12-09 ~04:00 UTC)
+
+Fresh scope inspection (via Compare API) of PR #174 head `8acec5f8c7b3c1c0782dc0a571aa7630c9042390` (observed as CLOSED, not merged, diverged from base). Only facts observed in this pass:
+
+- 29 commits ahead of base `6edf0d4`; the change set is audit/patch evidence: added `docs/audits/...`, `patches/...` (pulse-fonts, pulse-save-data, pulse-reel-edges, pulse-sync), `scripts/pulse-*.mjs`, `scripts/pr160-audit-repro.mjs`, and `tests/pr160-audit-repro.test.mjs`.
+- The only modified product file is `package.json`: the `test` script adds `tests/pr160-audit-repro.test.mjs` to the `node --test` list (1 line changed). No application source files are modified.
+- No product-code security defect is identified in this branch by this inspection, and none is claimed. The earlier font-patch compatibility note concerned a patch file in this branch applying to a base; it is not re-verified here. No project sources, PR, or `main` modified.
