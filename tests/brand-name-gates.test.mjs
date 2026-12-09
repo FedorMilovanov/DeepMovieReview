@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -114,5 +115,32 @@ test("a name is retired in both places, or the gate says so", () => {
   const rename = readFileSync("scripts/brand/rename-legacy-name.mjs", "utf8");
   for (const name of RETIRED_SITE_NAMES) {
     assert.ok(rename.includes(name), `rename-legacy-name.mjs must still rewrite «${name}»`);
+  }
+});
+
+test("the rename script rewrites every retired name to the current one", () => {
+  // A rewriter that turns one retired name into another is not a gate: it reports
+  // success and ships the middle name. This runs the real script on a fixture
+  // holding every retired spelling and reads what comes out.
+  const dir = mkdtempSync(join(tmpdir(), "brand-rename-"));
+  try {
+    const sample = join(dir, "sample.ts");
+    writeFileSync(sample, RETIRED_SITE_NAMES.map((name) => `const value = "${name}";`).join("\n") + "\n");
+    const run = spawnSync(process.execPath, ["scripts/brand/rename-legacy-name.mjs", dir, "--write"], { encoding: "utf8" });
+    const after = readFileSync(sample, "utf8");
+    assert.equal(run.status, 0, `rename left occurrences behind:\n${run.stdout}\n${run.stderr}`);
+    assert.equal(
+      RETIRED_SITE_NAMES.some((name) => after.toLocaleLowerCase().includes(name.toLocaleLowerCase())),
+      false,
+      `a retired name survived the rewrite: ${after}`,
+    );
+    for (const line of after.trim().split("\n")) {
+      assert.ok(
+        line.toLocaleLowerCase().includes(readSiteName().toLocaleLowerCase()),
+        `the rewrite must land on the current name, not on another retired one: ${line}`,
+      );
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });
