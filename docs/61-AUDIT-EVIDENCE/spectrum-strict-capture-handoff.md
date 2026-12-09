@@ -1,5 +1,7 @@
 # SPECTRUM → MAX: portable strict capture-preservation package
 
+> **Exact-head recheck:** the later #160 head `028b84a1e767afef3801af060cf0a6187a0fbeba` relaxed its helper to `alpha >= 254`. The older v1 package was applicable but failed two strict-alpha tests on that exact composition; its inspector also accepted alpha 254 outside a sampled text rectangle. Do not rely on the historical v1 acceptance statements below for the new head. The corrective, head-scoped v2 package and 110/110 focused validation are recorded in [this recheck](./spectrum-028b84a-strict-alpha-recheck.md); v2 remains a donor artifact, not MAX integration.
+
 ## Identity and boundaries
 
 - SPECTRUM source: `arena/8481a690-deepmoviereview`, base `4fc661bfb564318bee37c0df771a5e32c9069dd6`.
