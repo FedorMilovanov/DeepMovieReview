@@ -12,13 +12,13 @@
 // ETIMEDOUT — indistinguishable from a prompt timeout. The same holds on macOS,
 // where xcrun simctl is killed.
 //
-// Measured on CI 48205202712 (job 147968685879): the settle loop declared 60 s
-// for one /execute/sync read, logged 0 expired reads, and then reported the
-// following read as aborted at 134028 ms after the previous sample had completed
-// at 23529 ms — 110499 ms for one read, 1.84x its allowance. The budget
-// (3 x 60 s) was still 46 s from expiring, so nothing else in the loop could have
-// ended it. Either the transport outlived the abort signal or the clock is not
-// what the receipt assumes; both need a hard bound rather than a polite one.
+// This is not offered as the explanation for the settle failure it was found
+// alongside. CI 48205202712 declared 60 s for one /execute/sync read and reported
+// it aborted at 134028 ms, 110499 ms after the previous sample completed — but
+// `AbortSignal.timeout` does bound connect, headers and body (tested locally), so
+// that reading is an unexplained stall in one run and not "the signal was
+// ignored". See docs/115 for what is measured and what is still open. The defect
+// here is the separate one reproduced above: a child that outlives its deadline.
 //
 // This bounds the CHILD, not the allowance: timeout stays exactly as it was, a
 // well-behaved process never sees the difference, and a process that ignores

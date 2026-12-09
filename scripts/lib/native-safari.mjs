@@ -77,15 +77,19 @@ export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_
       // collected BEFORE this read aborted — measured on 48011104224, where two
       // fast reads had already shown documentComplete=false and the abort then
       // discarded them, so the receipt could not name the blocked condition.
-      // A read that rejected is a real failure, but HOW it rejected is what makes
-      // the next occurrence diagnosable. Measured on 48205202712: the receipt
-      // reported 0 expired reads while the previous sample had completed 110499 ms
-      // earlier, so a 60 s allowance was exceeded by 1.84x and the loop's own
-      // per-read bound never fired. Two different defects produce that shape — a
-      // transport that outlives its abort signal, and a client allowance that is
-      // not the bound the receipt implies — and this field is what tells them
-      // apart on the next run. The elapsed value comes from the same clock the
-      // loop already uses, so it is not a second measurement.
+      // A read that rejects is a real failure, but HOW long it ran against the
+      // allowance it was given is what makes the next occurrence diagnosable.
+      // Measured on 48205202712: the receipt reported 0 expired reads while the
+      // previous sample had completed 110499 ms earlier, so a 60 s allowance was
+      // exceeded by 1.84x and the loop's own per-read bound never fired.
+      //
+      // What that does NOT establish (docs/115): AbortSignal.timeout was shown
+      // locally to bound connect, headers and body, and replaying the run's
+      // samples with a 20 s allowance fails on the same read 90 s sooner — so
+      // neither 'the signal is ignored' nor 'the allowance is too large' explains
+      // the stall. Record the pair so the next run can, rather than assert a
+      // mechanism here. The elapsed value comes from the same clock the loop
+      // already uses, so it is not a second measurement.
       const readElapsedMs = Math.max(0, now() - readStarted);
       const perReadMs = safariRequestTimeout("/execute/sync");
       error.nativeTargetDiagnostics = { ...diagnostics(), lastReadError: error.message,
