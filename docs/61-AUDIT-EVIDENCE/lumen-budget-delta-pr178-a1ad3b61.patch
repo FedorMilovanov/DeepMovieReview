@@ -1,0 +1,156 @@
+diff --git a/scripts/accessibility-audit.mjs b/scripts/accessibility-audit.mjs
+index e5d0409..7a8de91 100644
+--- a/scripts/accessibility-audit.mjs
++++ b/scripts/accessibility-audit.mjs
+@@ -1,6 +1,6 @@
+ import assert from "node:assert/strict";
+ import { execFileSync } from "node:child_process";
+-import { mkdirSync, writeFileSync } from "node:fs";
++import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+ import { createRequire } from "node:module";
+ import { chromium, firefox, webkit } from "playwright-core";
+ import axe from "axe-core";
+@@ -68,8 +68,22 @@ const CONTEXT_BUDGET_MS = 150000;
+ //                          leg, 10 visits, a pixel-level sweep each
+ // Using one cap for both is how the previous numbers drifted apart.
+ const RENDERED = process.env.A11Y_RENDERED_CONTRAST === "true";
+-const JOB_CAP_MINUTES = Number(process.env.A11Y_JOB_CAP_MINUTES ?? (RENDERED ? 30 : 20));
+-const PUBLISH_RESERVE_MINUTES = 3;
++// The cap is the workflow's own number: a cap raised or lowered in ci.yml must
++// move the watchdog with it, or the watchdog either never fires (cap lowered)
++// or never uses the room it was given (cap raised). The literal 30/20 stays
++// only as the fallback for a tree without the workflow file.
++function workflowJobCapMinutes(job) {
++  const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
++  const start = workflow.indexOf(`\n  ${job}:`);
++  const match = start < 0 ? null : /timeout-minutes:\s*(\d+)/.exec(workflow.slice(start, start + 600));
++  return match ? Number(match[1]) : undefined;
++}
++const JOB_CAP_MINUTES = Number(process.env.A11Y_JOB_CAP_MINUTES ?? workflowJobCapMinutes(RENDERED ? "rendered-contrast" : "accessibility-axe") ?? (RENDERED ? 30 : 20));
++// Measured on 24 audit jobs of 6 runs: setup (job start -> audit step) 0.85-1.82
++// min, teardown (audit step end -> job end) 0.13-0.27 min, total 1.03-2.00 min.
++// The watchdog counts from the start of the audit, so the reserve covers both;
++// at 3 min the slack over the worst observed total was 1.0 min, at 5 min it is 3.0.
++const PUBLISH_RESERVE_MINUTES = 5;
+ const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? (JOB_CAP_MINUTES - PUBLISH_RESERVE_MINUTES) * 60 * 1000);
+ assert.ok(AUDIT_BUDGET_MS > 0, "the audit budget must be positive");
+ assert.ok(AUDIT_BUDGET_MS <= JOB_CAP_MINUTES * 60 * 1000,
+@@ -207,7 +221,7 @@ const auditStarted = Date.now();
+ let currentEngine = null, currentTarget = null;
+ 
+ const report = { requestedBrowsers: selected, revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), axe: axe.version,
+-  playwright: require("playwright-core/package.json").version, routeBudget: ROUTE_BUDGET_FACTS, results: [], failures: [] };
++  playwright: require("playwright-core/package.json").version, routeBudget: ROUTE_BUDGET_FACTS, results: [], failures: [], routeTimings: [] };
+ mkdirSync(out, { recursive: true });
+ 
+ function failure(message) {
+@@ -285,6 +299,7 @@ for (const name of selected) {
+         // setDefaultTimeout, so without this a single route can consume the whole
+         // budget. Timing out here turns a silent hang into a named failure and the
+         // audit continues to the remaining routes.
++        const routeStarted = Date.now();
+         try {
+           await withRouteBudget(`${id} ${route}`, async () => {
+           const response = await page.goto(base + route, { timeout: NAVIGATION_TIMEOUT_MS });
+@@ -649,6 +664,10 @@ for (const name of selected) {
+           failure(`${id} ${route}: ${error.stack ?? error}`);
+           await page.screenshot({ path: `${out}/${id}-failure.png` }).catch(() => {});
+         } finally {
++          // Every visit records how long it actually took, so the healthy tail is
++          // measured instead of guessed. The route budget and the hang budget are
++          // both set from this number; without it they are opinions.
++          report.routeTimings.push({ id, route, width, durationMs: Date.now() - routeStarted, failed: report.failures.length > failuresBefore });
+           await context.close();
+         }
+       }
+diff --git a/tests/axe-audit-budget.test.mjs b/tests/axe-audit-budget.test.mjs
+index f38b073..275517c 100644
+--- a/tests/axe-audit-budget.test.mjs
++++ b/tests/axe-audit-budget.test.mjs
+@@ -12,7 +12,11 @@
+ // page-loads; 30 x 30 s = 15 minutes of possible stalls on top of the normal run.
+ import test from "node:test";
+ import assert from "node:assert/strict";
+-import { readFileSync } from "node:fs";
++import { spawnSync } from "node:child_process";
++import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { fileURLToPath } from "node:url";
+ 
+ const AUDIT = new URL("../scripts/accessibility-audit.mjs", import.meta.url);
+ 
+@@ -126,3 +130,73 @@ test("the route budget cannot itself overrun the audit budget", () => {
+   assert.doesNotMatch(source, /A11Y_ROUTE_BUDGET_MS \?\? 600000/,
+     "the route budget must not be a typed-in constant again");
+ });
++
++test("the watchdog is derived from the workflow's own cap and leaves room for setup and publish", () => {
++  const source = readFileSync(AUDIT, "utf8");
++  const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
++  // A literal cap in the script and a cap in ci.yml drift apart silently: raise
++  // the workflow cap and the watchdog never uses the room; lower it and the
++  // watchdog can no longer fire.
++  assert.match(source,
++    /const JOB_CAP_MINUTES = Number\(process\.env\.A11Y_JOB_CAP_MINUTES \?\? workflowJobCapMinutes\(RENDERED \? "rendered-contrast" : "accessibility-axe"\)/,
++    "the job cap must be read from the workflow, not typed into the script");
++  const reserve = Number(/const PUBLISH_RESERVE_MINUTES = (\d+);/.exec(source)[1]);
++  // Measured on 24 audit jobs of 6 runs: setup + teardown 1.03-2.00 min. The
++  // watchdog counts from the start of the audit, so the reserve covers both.
++  assert.ok(reserve >= 5, `reserve ${reserve} min leaves under 3 min of slack over the worst observed 2.00 min of setup and teardown`);
++  for (const job of ["accessibility-axe", "rendered-contrast"]) {
++    const start = workflow.indexOf(`\n  ${job}:`);
++    assert.ok(start >= 0, `${job} must exist in the workflow`);
++    const cap = Number(/timeout-minutes:\s*(\d+)/.exec(workflow.slice(start, start + 600))[1]);
++    assert.ok(cap - reserve > 0, `${job}: a ${cap}-minute cap leaves nothing after a ${reserve}-minute reserve`);
++  }
++});
++
++test("every route visit records its own duration in the report", () => {
++  const source = readFileSync(AUDIT, "utf8");
++  // The route budget and the hang budget are both set from the healthy tail.
++  // It is only measurable if each visit writes down how long it took.
++  assert.match(source, /routeTimings: \[\]/, "the report must carry a routeTimings array");
++  assert.match(source,
++    /report\.routeTimings\.push\(\{ id, route, width, durationMs: Date\.now\(\) - routeStarted, failed: report\.failures\.length > failuresBefore \}\);/,
++    "each visit must record id, route, width, duration and whether it failed");
++});
++
++test("the audit loads and writes evidence when its watchdog fires", () => {
++  // Every other assertion in this file reads the source. This one runs it.
++  // A module-scope ReferenceError (30453b70: `ROUTE_VISITS is not defined`) is
++  // invisible to text matching, to eslint, to oxlint and to `node --check`, and
++  // it took a hosted run to notice. A 1 ms budget is the smallest the audit's
++  // own `AUDIT_BUDGET_MS > 0` assertion accepts, and it fires before a browser
++  // launch or a route can complete (50/50 runs without browsers installed, the
++  // fastest possible launch failure), so the watchdog path is the one under
++  // test whether or not Playwright browsers exist, and no app server is needed.
++  // The child runs in a temp directory so it cannot touch a developer's
++  // a11y-report/; GIT_DIR is what lets `git rev-parse HEAD` work from there.
++  const root = fileURLToPath(new URL("..", import.meta.url));
++  const cwd = mkdtempSync(join(tmpdir(), "axe-audit-smoke-"));
++  try {
++    const result = spawnSync(process.execPath, [fileURLToPath(AUDIT)], {
++      cwd,
++      encoding: "utf8",
++      timeout: 120000,
++      env: {
++        ...process.env,
++        GIT_DIR: join(root, ".git"),
++        A11Y_BUDGET_MS: "1",
++        A11Y_ROUTE_BUDGET_MS: "1",
++        A11Y_BROWSERS: "chromium",
++        A11Y_RENDERED_CONTRAST: "",
++        BASE_URL: "http://127.0.0.1:1",
++      },
++    });
++    assert.equal(result.status, 1, `a failed audit must exit non-zero; stderr: ${result.stderr}`);
++    const summaryPath = join(cwd, "a11y-report", "summary.json");
++    assert.ok(existsSync(summaryPath), `the audit must write a11y-report/summary.json even when it fails; stderr: ${result.stderr}`);
++    const summary = JSON.parse(readFileSync(summaryPath, "utf8"));
++    assert.ok(Array.isArray(summary.failures), "summary.json must carry a failures array");
++    assert.match(summary.failures.join("\n"), /exceeded its 1 ms budget/, "the watchdog must be what failed the audit");
++  } finally {
++    rmSync(cwd, { recursive: true, force: true });
++  }
++});

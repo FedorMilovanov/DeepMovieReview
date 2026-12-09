@@ -534,3 +534,86 @@ Axe впервые проходит на этой ветке с клипом в�
 
 - Комментарий на #178 — #7542066007.
 - Логи и артефакты задач из песочницы недоступны (redirect на `productionresultssa7.blob.core.windows.net`, HTTP 000); причины падений взяты из аннотаций check-run.
+
+## 17. Голова `a1ad3b61`: четыре ноги аудита зелёные, Full CodeQL (javascript) красный; дельта-патч перенацелен
+
+### 17.1 Среда
+
+- Песочница была откачена к базовому коммиту `4fc661b`; рабочее дерево побайтно совпадало с `ee31660` (два изменённых файла и 16 неотслеживаемых документов — все идентичны удалённому кончику), ветка восстановлена `git reset --hard ee31660`, потерь нет.
+- `node_modules` отсутствовал; установлен `npm ci --engine-strict=false` (в `.npmrc` `engine-strict=true`, `engines.node = 24.x`, в песочнице Node 22.22.3). Все прогоны этого раздела — на Node 22.22.3.
+
+### 17.2 Коммиты `f4796739..a1ad3b61` (5 файлов, +207/−2)
+
+- `d745399` — судить scroll-spy по геометрии reading line. Сломал firefox, webkit и axe: прокрутка документа в конец перед проверкой «opening contents must not noticeably move the article» (run `48249939487`; числа подтверждены аннотациями: `firefox-390-3 53992.05 → 54080.05`, `webkit-390-3 14187 → 54969`, `webkit-1440-3 933 → 47522`).
+- `24ba0e8` — прокрутка вернулась к `scrollIntoView({ block: 'start' })`, изменилось только суждение; новый тест `tests/reading-outline-spy-contract.test.mjs` (3 теста).
+- `a1ad3b6` — `waitForHostServer("http://127.0.0.1:3213/films")` перед первым fetch в `scripts/ios-safari-audit.mjs`; новый тест `tests/native-server-readiness.test.mjs` (2 теста).
+
+### 17.3 Исполнение на `a1ad3b61`
+
+| Что | Результат |
+|---|---|
+| axe-режим | модуль загружается, `jobCap 20`, сторож 17 мин, `routeBudgetMs 180000`, evidence записан |
+| contrast-режим | `jobCap 30`, сторож 27 мин, `600000` |
+| гейты (budget 7 + property 3 + audit-module-evaluates 2 + outline 3 + readiness 2 + style 104 + workflow-security 8) | 129/129 |
+| smoke-тест сторожа | зелёный |
+| три логические находки | без изменений |
+| мутант: старый селектор `a:last-child` возвращён | 2 из 3 тестов outline красные |
+| мутант: `window.scrollTo(0, scrollHeight)` вместо `scrollIntoView` | тест 3 outline красный |
+| мутант: `await` убран из `waitForHostServer` | оба теста readiness красные |
+
+### 17.4 Прогоны
+
+| Прогон | Голова | Итог |
+|---|---|---|
+| `48249939487` | `d7453997` | chromium success; axe, firefox, webkit failure («opening contents must not noticeably move the article»); Native iOS failure |
+| `48256521856` | `24ba0e81` | 11 success / 1 failure; четыре ноги: axe 5:17, chromium 10:08, firefox 9:18, webkit 14:07 (подтверждено по метаданным); Native iOS — `Native HTML baseline failed: http://127.0.0.1:3213/films` (`ios-xctest-gesture.mjs:35`) |
+| `48264674268` | `a1ad3b61` | axe, chromium, firefox, webkit success; **Full CodeQL (javascript) failure**; app-shell и Native iOS ещё шли на 09:12Z |
+
+Межветвевая интермитентность подтверждена: run `48233025868` (`arena/bbad4e61`, `bb17112`) — chromium contrast failure, `page.waitForFunction: Timeout 30000ms exceeded` at `accessibility-audit.mjs:342:24`.
+
+### 17.5 Full CodeQL (javascript): `js/http-to-file-access`
+
+Job 148166951276, шаг «Require complete clean analysis» — failure. SARIF прочитан через Checks-мост (check 148167760361, 69 аннотаций, sha256 совпал): один результат `js/http-to-file-access`, `scripts/ios-safari-audit.mjs:472:46–77`, «Write to file system depends on [Untrusted data]». Code flow:
+
+```
+:47   fetch(url, …) → response
+:49   last = `HTTP ${response.status}`
+:53   new Error(`The preview server never served ${url} … (last: ${last})`)
+:314  await waitForHostServer("http://127.0.0.1:3213/films")   [PromiseError]
+:398  error → :401 error.message / :439 inspect(error) → report.failures
+:472  writeFileSync(`${directory}/summary.json`, JSON.stringify(report, …))
+```
+
+На `24ba0e81`, `d7453997` и `f4796739` результата не было. Lоги и артефакты задач из песочницы недоступны, поэтому finding получен через Checks-мост, а не через скачивание SARIF.
+
+### 17.6 Поправка к #7545593577
+
+«webkit contrast … inside its 20 min watchdog» — у contrast-ноги сторож 27 мин (`JOB_CAP_MINUTES = 30` при `A11Y_RENDERED_CONTRAST=true`, резерв 3); 20 мин — это axe.
+
+### 17.7 Накладные расходы: восемь новых измерений
+
+| Прогон | axe | webkit | firefox | chromium |
+|---|---|---|---|---|
+| `48256521856` | 1.25 | 1.15 | 0.98 | 1.38 |
+| `48264674268` | 1.80 | 1.60 | 1.37 | 1.85 |
+
+Всего 36 измерений, диапазон 0.98–2.00 мин; худшее по-прежнему 2.00, вывод про резерв не меняется.
+
+### 17.8 Дельта-патч на `a1ad3b61`
+
+`lumen-budget-delta-pr178-a1ad3b61.patch` — SHA-256 `a9273a18a3e6b30e4da5d5d80198dc1e320aaeb7f634bbaca185978e55a40515`, 156 строк, 2 файла, +98/−5. Заменяет версии под `30453b70` и `f4796739`.
+
+| Проверка | Результат |
+|---|---|
+| gates (budget 10 + property 3 + audit-module-evaluates 2 + outline 3 + readiness 2 + style 104 + workflow-security 8) | 132/132 |
+| весь список unit-тестов `npm test` (25 файлов) | 242 теста, 240 pass; падения — `spawnSync ffmpeg ENOENT` и сообщение minimatch в песочнице |
+| мутанты: резерв 3 / литеральные капы / `routeTimings` / сторож без evidence / сторож без failure | 131/132 каждый |
+| мутант: сторож выходит 0 | 130/132 |
+| мутант: `ROUTE_VISITS` без числа движков | 132/132 |
+| свежий worktree `a1ad3b61` | `git apply --check` чисто, diff идентичен, 132/132 |
+| `npm run lint`, `node scripts/style-contract.mjs` | чисто |
+
+### 17.9 Прочее
+
+- Комментарий на #178 — #7546151881.
+- Ownership-граница `waitForHostServer` (чужой сервер на порту отвечает раньше, чем child успел сделать bind) показана NEXUS (#7545976464), PROVENANCE (#7545955525) и PARALLAX (#7545986435); текстовые guard'ы её не проверяют.
