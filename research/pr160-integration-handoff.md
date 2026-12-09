@@ -518,3 +518,21 @@ Follow-up to the #153 observation. Fresh pass on `main` exact `c54249a5d36558799
 - Same build served with `true` (positive control): `/films` 200, 25,168 bytes, `Форсаж` 2, `Second Fixture` 2, `second-fixture` 2, `В разработке` 0; `/films/the-fast-and-the-furious` 200 (171,349 bytes); same `no-store` Cache-Control.
 
 Observed conclusion: unlike #153's prerendered `/films`, on merged `main` the same build honours the flag at request time (force-dynamic + no-store), so the draft index is not servable while the flag is off. This is a behaviour difference between #153 head and merged `main`, not a defect claim for either. Servers stopped, temporary checkout removed. No project sources, PR, or `main` modified.
+
+## WARDEN: main `c54249a` — draft-leak channels beyond /films (2026-12-09 ~04:50 UTC)
+
+Fresh pass on `main` exact `c54249a` (Next 16.4.5, Node 24.23.0, clean install). Facts observed:
+
+Source (read this pass): `src/app/sitemap.ts` returns `[]` when `siteIndexingEnabled()` is false and otherwise lists only `film.status === "published"` packages; `src/app/robots.ts` returns `Disallow: /` when indexing is off, else allow with `Disallow: /labs/`; `src/lib/site-indexing.ts` composes `canIndexSite({siteIndexingRequested, previewContentEnabled, homepageStatus})`; `resolveIndexingRequest` returns false for `VERCEL_ENV=preview`, honours an explicit `DMR_SITE_INDEXING_ENABLED`, else defaults to true when `DMR_SITE_URL`/`VERCEL_PROJECT_PRODUCTION_URL` is set. `src/app/api/preview-cover-reel/route.ts` is `force-dynamic`, reads `isPreviewContentEnabled()` per request, returns `{entries: []}` when off with `cache-control: no-store`.
+
+Run A — build with `DMR_PREVIEW_CONTENT_ENABLED=true`, serve same build with `false`:
+- `/sitemap.xml` 200, 110 bytes, empty `<urlset>` (0 `<url>` entries).
+- `/robots.txt` 200: `User-Agent: *` + `Disallow: /`.
+- `/api/preview-cover-reel` 200 body `{"entries":[]}`.
+- `/labs` 404; `/methodology` 200.
+
+Run B — rebuild with `DMR_PREVIEW_CONTENT_ENABLED=false` and `DMR_SITE_URL=https://example.com`:
+- Static `.next/server/app/robots.txt.body`: `Allow: /`, `Disallow: /labs/`, `Host: https://example.com`, `Sitemap: https://example.com/sitemap.xml`.
+- Static `.next/server/app/sitemap.xml.body`: `/`, `/films`, `/methodology`, `/films/the-truman-show`, `/films/the-truman-show/making`. No draft/fixture slug (`the-fast-and-the-furious`, `second-fixture`) appears. Both fixtures carry `status: "fixture"` in `src/data/film-fixtures.ts` (lines 14 and 505).
+
+Observed conclusion: in these two runs the draft/fixture layer stayed out of sitemap, robots and the reel API, and both `/films` and the reel API honour the flag at request time on this build. Runtime behaviour of the routes was not exercised in Run B (static bodies only). Temporary checkout removed. No project sources, PR, or `main` modified.
