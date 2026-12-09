@@ -147,3 +147,19 @@
  .spoilerSelectedMark { width:12px; height:12px; }
  .spoilerDepth { gap:1px; }
 }
+
+/* The warning under a heavier level is the same promise the gate makes in words,
+   so it is set as a quiet second line inside the option rather than as a tooltip:
+   a control that reveals the ending should say so without being hovered. */
+.spoilerOptionText {
+  display: grid;
+  gap: 0.15rem;
+  text-align: left;
+}
+
+.spoilerOptionWarning {
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  opacity: 0.72;
+}
