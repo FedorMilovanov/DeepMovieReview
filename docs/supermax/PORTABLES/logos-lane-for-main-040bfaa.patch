@@ -1,3 +1,30 @@
+diff --git a/src/app/films/[slug]/study/[studyId]/page.tsx b/src/app/films/[slug]/study/[studyId]/page.tsx
+index b468e83..d50707c 100644
+--- a/src/app/films/[slug]/study/[studyId]/page.tsx
++++ b/src/app/films/[slug]/study/[studyId]/page.tsx
+@@ -11,7 +11,7 @@ import {
+   resolveStudyIllustration,
+ } from "@/data/scene-studies";
+ import { projectSceneStudy, EPISTEMIC_LABELS } from "@/lib/scene-study";
+-import { parseSpoilerLevel, withSpoilerQuery } from "@/lib/spoilers";
++import { parseSpoilerLevel, spoilerLevelName, withSpoilerQuery } from "@/lib/spoilers";
+ import { siteIndexingEnabled } from "@/lib/site-indexing";
+ import { SceneStudy } from "@/components/film-study/scene-study";
+ import { SpoilerLevelControl } from "@/components/spoiler-level-control";
+@@ -75,10 +75,11 @@ export default async function FilmStudyPage({ params, searchParams }: StudyPageP
+         <h1 id="study-gate-title">{projection.title}</h1>
+         <p className="sectionIntro">
+           Это исследование разбирает сцену, которая раскрывает существенный сюжетный поворот «{pkg.film.title}».
+-          Откройте его, если готовы к значительным спойлерам, или начните с чтения статьи без спойлеров.
++          Оно откроется на уровне «{spoilerLevelName(projection.requiredLevel)}» — на вашем сейчас закрыто.
++          Поднимите уровень осознанно или начните с чтения статьи без спойлеров.
+         </p>
+         <div className="studyGateActions">
+-          <Link className="buttonPrimary" href={withSpoilerQuery(pathname, projection.requiredLevel)}>Открыть исследование · значительные спойлеры →</Link>
++          <Link className="buttonPrimary" href={withSpoilerQuery(pathname, projection.requiredLevel)}>Открыть исследование · «{spoilerLevelName(projection.requiredLevel)}» →</Link>
+           <Link className="studySecondary" href={withSpoilerQuery(`/films/${slug}`, "NONE")}>Читать статью без спойлеров →</Link>
+         </div>
+       </section>
 diff --git a/src/components/film-article/article-correction-table.tsx b/src/components/film-article/article-correction-table.tsx
 index 8731ca8..c30a041 100644
 --- a/src/components/film-article/article-correction-table.tsx
@@ -799,7 +826,7 @@ diff --git a/tests/study-door-price.test.ts b/tests/study-door-price.test.ts
 new file mode 100644
 --- /dev/null
 +++ b/tests/study-door-price.test.ts
-@@ -0,0 +1,108 @@
+@@ -0,0 +1,143 @@
 +import test from "node:test";
 +import assert from "node:assert/strict";
 +import { createElement } from "react";
@@ -907,6 +934,41 @@ new file mode 100644
 +  const endingGate = entry("финал", "финал");
 +  assert.ok(endingGate.includes("финал"), "a differently gated study must name its own level");
 +  assert.ok(!endingGate.includes("значительные спойлеры"), "the hardcoded phrase must be gone");
++});
++
++// §31-bis. Measured on main `c54249a`, public build, Chromium 153, at
++// ?spoilers=none: the study's own threshold page printed
++//   «Откройте его, если готовы к значительным спойлерам…»
++//   «Открыть исследование · значительные спойлеры →»
++// while the link beside that sentence carried `?spoilers=major`, i.e. the level
++// is data (`projection.requiredLevel`). Same defect class as the entry copy: a
++// hardcoded phrase next to data that can change. The next two tests read the
++// real route file, so the phrase cannot come back.
++
++import { readFileSync } from "node:fs";
++
++// Same convention as regression.test.ts:182 — read from the repo root.
++const studyRouteSource = () => readFileSync("src/app/films/[slug]/study/[studyId]/page.tsx", "utf8");
++
++test("the study threshold page states its price from data, not a hardcoded level", () => {
++  const source = studyRouteSource();
++  assert.ok(
++    !source.includes("значительные спойлеры"),
++    "the gated page may not hardcode a level name next to projection.requiredLevel — measure, don't assume MAJOR",
++  );
++  assert.ok(
++    source.includes("spoilerLevelName(projection.requiredLevel)"),
++    "the price must be derived from the projection's requiredLevel",
++  );
++});
++
++test("the study threshold page describes the gate as a level, matching how the session threshold speaks", () => {
++  // The product already states this correctly in session-threshold.tsx:
++  // «Ссылка поднимает его до «{levelNames[required]}» — это видимый выбор».
++  // The threshold page must name the level, not promise an amorphous "significant spoilers".
++  const source = studyRouteSource();
++  assert.ok(source.includes("откроется на уровне"), "the threshold page must say which level opens the study");
++  assert.ok(source.includes("на вашем сейчас закрыто"), "and that it is closed at the reader's own level");
 +});
 diff --git a/tests/absence-notice-render.test.ts b/tests/absence-notice-render.test.ts
 new file mode 100644
