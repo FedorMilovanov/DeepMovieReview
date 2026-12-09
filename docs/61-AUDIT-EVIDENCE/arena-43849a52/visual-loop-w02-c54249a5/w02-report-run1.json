@@ -1,0 +1,189 @@
+{
+  "base": "http://127.0.0.1:3214",
+  "hover": [
+    {
+      "name": "home-cta",
+      "w": 390,
+      "error": "Error: page.evaluate: SyntaxError: Failed to execute 'querySelector' on 'Document': 'a:has-text(\"Выбрать фильм\")' is not"
+    },
+    {
+      "name": "home-about",
+      "w": 390,
+      "error": "Error: page.evaluate: SyntaxError: Failed to execute 'querySelector' on 'Document': 'a:has-text(\"О журнале\")' is not a v"
+    },
+    {
+      "name": "home-nav",
+      "w": 390,
+      "error": "Error: page.evaluate: SyntaxError: Failed to execute 'querySelector' on 'Document': 'header a:has-text(\"ФИЛЬМЫ\")' is not"
+    },
+    {
+      "name": "home-reel-next",
+      "w": 390,
+      "before": {
+        "borderColor": "rgba(232, 203, 161, 0.35)",
+        "backgroundColor": "rgba(6, 16, 24, 0.55)",
+        "opacity": "0.32",
+        "color": "rgb(232, 203, 161)",
+        "transform": "none",
+        "boxShadow": "none"
+      },
+      "hover": {
+        "borderColor": "rgb(232, 203, 161)",
+        "backgroundColor": "rgba(232, 203, 161, 0.14)",
+        "opacity": "0.32",
+        "color": "rgb(232, 203, 161)",
+        "transform": "none",
+        "boxShadow": "none"
+      },
+      "focusStyle": null,
+      "keyboardFocused": false
+    },
+    {
+      "name": "reader-sections",
+      "w": 390,
+      "error": "Error: page.evaluate: SyntaxError: Failed to execute 'querySelector' on 'Document': 'button:has-text(\"Разделы\")' is not "
+    },
+    {
+      "name": "home-cta",
+      "w": 1440,
+      "error": "Error: page.evaluate: SyntaxError: Failed to execute 'querySelector' on 'Document': 'a:has-text(\"Выбрать фильм\")' is not"
+    },
+    {
+      "name": "home-about",
+      "w": 1440,
+      "error": "Error: page.evaluate: SyntaxError: Failed to execute 'querySelector' on 'Document': 'a:has-text(\"О журнале\")' is not a v"
+    },
+    {
+      "name": "home-nav",
+      "w": 1440,
+      "error": "Error: page.evaluate: SyntaxError: Failed to execute 'querySelector' on 'Document': 'header a:has-text(\"ФИЛЬМЫ\")' is not"
+    },
+    {
+      "name": "home-reel-next",
+      "w": 1440,
+      "before": {
+        "borderColor": "rgba(232, 203, 161, 0.35)",
+        "backgroundColor": "rgba(6, 16, 24, 0.55)",
+        "opacity": "0.32",
+        "color": "rgb(232, 203, 161)",
+        "transform": "none",
+        "boxShadow": "none"
+      },
+      "hover": {
+        "borderColor": "rgb(232, 203, 161)",
+        "backgroundColor": "rgba(232, 203, 161, 0.14)",
+        "opacity": "0.32",
+        "color": "rgb(232, 203, 161)",
+        "transform": "none",
+        "boxShadow": "none"
+      },
+      "focusStyle": null,
+      "keyboardFocused": false
+    },
+    {
+      "name": "reader-sections",
+      "w": 1440,
+      "error": "Error: page.evaluate: SyntaxError: Failed to execute 'querySelector' on 'Document': 'button:has-text(\"Разделы\")' is not "
+    }
+  ],
+  "fonts": {
+    "study-door": [
+      {
+        "sel": "h1",
+        "text": "Кухня: одна сцена — два фильма",
+        "family": "\"Oswald Variable\", \"Arial Narrow\", \"Aptos Narrow\", \"Helvetica Neue\", Arial, sans-serif",
+        "weight": "500",
+        "transform": "uppercase",
+        "tracking": "0.576px"
+      }
+    ],
+    "article": [
+      {
+        "sel": "h1",
+        "text": "Шоу Трумана: человек, который за",
+        "family": "Georgia, \"Times New Roman\", serif",
+        "weight": "400",
+        "transform": "none",
+        "tracking": "-2.16576px"
+      },
+      {
+        "sel": "h2",
+        "text": "Звезда на тротуаре",
+        "family": "Georgia, \"Times New Roman\", serif",
+        "weight": "400",
+        "transform": "none",
+        "tracking": "-0.912px"
+      }
+    ],
+    "home": [
+      {
+        "sel": "h1",
+        "text": "Look beyondthe frame",
+        "family": "Georgia, \"Times New Roman\", serif",
+        "weight": "400",
+        "transform": "none",
+        "tracking": "-4.6728px"
+      },
+      {
+        "sel": "h2",
+        "text": "ВЫБОР ФИЛЬМА",
+        "family": "Georgia, \"Times New Roman\", serif",
+        "weight": "400",
+        "transform": "none",
+        "tracking": "-1.728px"
+      }
+    ],
+    "films": [
+      {
+        "sel": "h1",
+        "text": "Фильмы",
+        "family": "Georgia, \"Times New Roman\", serif",
+        "weight": "400",
+        "transform": "none",
+        "tracking": "-2.4192px"
+      }
+    ]
+  },
+  "spoilers": [
+    {
+      "route": "article",
+      "w": 390,
+      "level": "none",
+      "scrollHeight": 5665,
+      "overflowX": 0,
+      "h2count": 12,
+      "h3count": 15,
+      "hiddenMarkers": 2
+    },
+    {
+      "route": "article",
+      "w": 390,
+      "level": "full",
+      "scrollHeight": 56037,
+      "overflowX": 0,
+      "h2count": 33,
+      "h3count": 257,
+      "hiddenMarkers": 2
+    },
+    {
+      "route": "article",
+      "w": 1440,
+      "level": "none",
+      "scrollHeight": 5471,
+      "overflowX": 0,
+      "h2count": 12,
+      "h3count": 15,
+      "hiddenMarkers": 2
+    },
+    {
+      "route": "article",
+      "w": 1440,
+      "level": "full",
+      "scrollHeight": 48259,
+      "overflowX": 0,
+      "h2count": 33,
+      "h3count": 257,
+      "hiddenMarkers": 2
+    }
+  ]
+}
