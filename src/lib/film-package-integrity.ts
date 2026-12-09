@@ -622,8 +622,14 @@ export function validateFilmPackage(
             realFilm,
           );
 
-          const hasInterpretiveFields = [item.believes, item.selfDeception, item.arcSummary, item.roleInArgument, item.counterpoint]
-            .some((value) => !isBlank(value));
+          // `unchanged` and `arcCredibility` belong to the same interpreted block
+          // as the fields above: both live behind interpretiveSpoilerLevel and
+          // both are read as a reading of the character, not as a scene. Leaving
+          // them out let a profile carry an unsupported interpretation.
+          const hasInterpretiveFields = Boolean(
+            [item.believes, item.selfDeception, item.arcSummary, item.unchanged, item.roleInArgument, item.counterpoint].some((value) => !isBlank(value))
+            || item.arcCredibility,
+          );
           checkScopedSupport(
             item.interpretiveSupport,
             `${filmModule.id}/${item.id}/interpretation`,
