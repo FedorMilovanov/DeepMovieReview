@@ -6,6 +6,18 @@ on:
   push:
     # Exact integration candidate; do not borrow checks from the older PR HEAD.
     branches: [main, arena/b698036e-deepmoviereview]
+  # Re-check a commit that is already pushed. Measured on 2026-12-09: the head
+  # `e17d7b7` got 4 CodeQL checks and NO CI run at all, because a pull_request
+  # sync is not emitted for every push when the previous one is still queued or
+  # running. Without this trigger the only way to test an unchanged commit is to
+  # push a commit that changes nothing - which cancels the very run it wants.
+  # secret-scan.yml, session-evidence.yml and study-evidence.yml already declare
+  # workflow_dispatch; the main gate was the one that could not be re-run.
+  #
+  # Every `github.event.pull_request.*` use in this file is written as
+  # `... || github.sha` or guarded by `github.event_name`, so a manual run
+  # behaves like a push run: PR-only steps are skipped, not failed.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,7 +26,13 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
   # Preserve measured native evidence on the integration branch. A new candidate
   # queues behind the running one; PR/main keep normal supersession behavior.
-  cancel-in-progress: ${{ github.ref != 'refs/heads/arena/b698036e-deepmoviereview' }}
+  #
+  # A manual dispatch never cancels work in flight. It exists to re-check a commit
+  # that is already pushed, and cancelling a live run to do that loses exactly the
+  # evidence the re-run is meant to produce. Measured cost of getting this wrong
+  # on 2026-12-09: seven CI runs cancelled by their successor, and the one run
+  # that reached iOS only did so because the branch was left alone for 33 minutes.
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' && github.ref != 'refs/heads/arena/b698036e-deepmoviereview' }}
 
 jobs:
   app-shell:
