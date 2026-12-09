@@ -139,6 +139,14 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
 
   if (!sections.length) return null;
   const activeIndex = Math.max(0, sections.findIndex(section => section.id === active));
+  // The counter reads the data's own section numbers, not the array length.
+  // They diverge on purpose: the projection hides a whole suffix of chapters,
+  // so at ENDING the outline lists ten sections but the article still has
+  // eleven, and `sections.length` printed "1 / 10" — an article that says it
+  // has ten chapters while sitting in the tenth of eleven. The synthesis
+  // section (article-view) is numbered `length + 1`, so the maximum is the
+  // right total at every level, and it keeps counting up rather than back.
+  const lastNumber = sections.reduce((max, section) => Math.max(max, section.number), 0);
   function fullRead(event: MouseEvent<HTMLAnchorElement>) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const line = window.innerHeight * 0.28;
@@ -191,7 +199,7 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
         <span className="readingOutlinePosition" aria-hidden="true">{position}</span>
       </button>
       <nav id="reading-outline-panel" className="articleOutline readingOutlinePanel" hidden={!open} aria-label="Разделы статьи">
-        <div className="readingOutlineHeading">В этом разборе <span>{activeIndex + 1} / {sections.length}</span></div>
+        <div className="readingOutlineHeading">В этом разборе <span>{sections[activeIndex]?.number ?? activeIndex + 1} / {lastNumber}</span></div>
         {sections.map(({ id, number, heading }) => (
           <a
             key={id}

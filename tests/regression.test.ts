@@ -6434,6 +6434,30 @@ test("visible control labels remain in contextual accessible names", () => {
   assert.match(outline, /class="readingOutlineWord">Разделы<\/span>/);
   assert.match(outline, /<\/span> <span class="readingOutlinePosition" aria-hidden="true">01<\/span>/);
 
+  // The counter counted array entries, not the sections' own numbers. Those
+  // differ whenever the projection hides a suffix: at ENDING the outline lists
+  // ten sections of an eleven-chapter article and printed "1 / 10". The real
+  // page said so; nothing tested the label, so it lived through four waves.
+  const gapped = renderToStaticMarkup(createElement(ReadingOutline, {
+    sections: [
+      { id: "first", number: 1, heading: "Первый раздел" },
+      { id: "tenth", number: 10, heading: "Десятый раздел" },
+    ],
+  }));
+  assert.match(gapped, /В этом разборе <span>1 \/ 10<\/span>/);
+  assert.doesNotMatch(gapped, /<span>1 \/ 2<\/span>/, "the total is the last chapter's number, not the number of visible links");
+
+  // The synthesis chapter is numbered `sections.length + 1`; the total must
+  // follow it, or a FULL reader is told the article has ten chapters.
+  const withSynthesis = renderToStaticMarkup(createElement(ReadingOutline, {
+    sections: [
+      { id: "first", number: 1, heading: "Первый раздел" },
+      { id: "second", number: 2, heading: "Второй раздел" },
+      { id: "article-verdict", number: 3, heading: "Вопрос остаётся" },
+    ],
+  }));
+  assert.match(withSynthesis, /<span>1 \/ 3<\/span>/);
+
   const film = theTrumanShowCanonicalPackage;
   for (const spoilerLevel of ["NONE", "FULL"] as const) {
     const table = renderToStaticMarkup(createElement(FilmSceneTable, {
