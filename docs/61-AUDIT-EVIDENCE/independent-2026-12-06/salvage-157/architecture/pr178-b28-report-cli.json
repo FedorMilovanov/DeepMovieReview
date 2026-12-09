@@ -1,0 +1,24 @@
+{
+  "ref": "b28d69c454d29fc669264a1b27ab5dd1b45e5d14",
+  "results": [
+    {
+      "name": "malformed-json",
+      "status": 0,
+      "stdout": "::notice title=Gitleaks diagnostics::Report could not be parsed; raw data was not emitted.\n",
+      "observation": "Private Match/Secret/Message values not printed"
+    },
+    {
+      "name": "valid-allowlisted-metadata",
+      "status": 0,
+      "stdout": "::notice title=Gitleaks diagnostics::1 finding(s); secret values omitted.\n::warning title=Gitleaks finding::rule=synthetic-rule file=src/synthetic.ts line=7 commit=aaaaaaaaaaaa\n",
+      "observation": "Private Match/Secret/Message values not printed"
+    },
+    {
+      "name": "command-injection-metadata",
+      "status": 0,
+      "stdout": "::notice title=Gitleaks diagnostics::1 finding(s); secret values omitted.\n::warning title=Gitleaks finding::rule=unknown-rule file=src/file.ts___error_title_injected__SYNTHETIC_PRIVATE_PAYLOAD_DO_NOT_ECHO line=unknown commit=unknown\n",
+      "observation": "Untrusted File metadata is sanitized but preserved as a bounded path string, including its synthetic payload suffix"
+    }
+  ],
+  "limits": "Three real diagnostic CLI subprocesses with synthetic reports, not actual scanner/credential material or full workflow security acceptance"
+}

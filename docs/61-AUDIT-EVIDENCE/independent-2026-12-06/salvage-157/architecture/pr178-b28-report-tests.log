@@ -1,0 +1,14 @@
+✔ Gitleaks diagnostics expose location metadata but never report content (1.346079ms)
+✔ untrusted metadata cannot inject workflow commands or raw line breaks (0.345263ms)
+✔ diagnostics are bounded if the scan reports many findings (1.284691ms)
+✔ every test file in the tree is named by the npm test script (1.472617ms)
+✔ every test file named by the npm test script exists (0.444267ms)
+✔ the unrun-gate guard itself is exercised by npm test (0.132517ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.419832

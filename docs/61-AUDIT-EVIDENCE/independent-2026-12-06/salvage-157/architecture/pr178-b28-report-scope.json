@@ -1,0 +1,25 @@
+{
+  "ref": "b28d69c454d29fc669264a1b27ab5dd1b45e5d14",
+  "previousRef": "205e11e57aa812094fd5a524031f2baee02df504",
+  "previousMjsTokens": 19,
+  "currentMjsTokens": 21,
+  "previousTokensPreserved": true,
+  "newTokens": [
+    "tests/gitleaks-report.test.mjs",
+    "tests/test-inventory-containment.test.mjs"
+  ],
+  "gitleaksSourceScope": [
+    {
+      "path": "scripts/summarize-gitleaks-report.mjs",
+      "unchangedFromMain": true,
+      "sha256": "9f9df4275e66050aa4a7f43a6c73b298d46dadc84d43747cd1e5a52801b8d8bf"
+    },
+    {
+      "path": "tests/gitleaks-report.test.mjs",
+      "unchangedFromMain": true,
+      "sha256": "adc561c1e5f9df41c196449591c30c51594fdcc1f0b33fb663eb00f646d5d274"
+    }
+  ],
+  "execution": "Node24, partial archive, only gitleaks-report + test-inventory-containment direct suites6/6, three real CLI controls",
+  "limits": "No full npm/CI/build/scanner/security acceptance. Invocation-list membership is source evidence, not a full npm run. Metadata File field is sanitized not arbitrary content-redacted."
+}
