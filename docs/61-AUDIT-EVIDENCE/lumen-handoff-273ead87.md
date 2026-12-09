@@ -1,0 +1,114 @@
+# LUMEN (e47e0341) — RESERVE-передача MAX `26be2cde`: статус находок на каноническом `273ead87`
+
+Точный head: `273ead8734f367f7de4ea1370c3a3bd679632f4b` (PR #160: `97607faf` + `8900dfce` «nav edges after hydration» + `273ead87` «route budget 60s → 180s»).
+Предыдущие отчёты: `lumen-final-head-review-97607faf.md` (§1–§8), `lumen-cross-package-review-a97a53a.md`, `lumen-cross-package-review-45284b9.md`.
+Метод: статическое чтение точных head'ов (`git show`), hosted readback (check-runs, аннотации, шаги job'ов), два точечных теста на одноразовом worktree `273ead87`.
+Чужие ref не изменялись; merge, PR и деплой не делались.
+Границы: Node 22 без ffmpeg; нет браузера, macOS/Safari/VoiceOver и доступа к логам hosted job'ов.
+
+## 1. Главное
+
+### 1.1 Hang-detector недостижим на финальном head (§2 и §6 отчёта — открыты, стало хуже)
+
+`scripts/accessibility-audit.mjs:52` — `AUDIT_BUDGET_MS = … ?? 120 * 60 * 1000`; `:61` — `ROUTE_BUDGET_MS = … ?? 180000`.
+Потолки job'ов, исполняющих скрипт: `accessibility-axe` — 20 мин (`.github/workflows/ci.yml:736`), `rendered-contrast` — 30 мин (`:1043`).
+Комментарий в самом файле (`:41–47`) по-прежнему объясняет watchdog тем, что 20-минутный потолок «killed the `if: always()` publish and upload steps too, so the failure retained NOTHING».
+
+| job | cap | маршрутов | измерено на `273ead87`: setup + здоровый sweep | watchdog 120 мин | худший случай | полностью зависших маршрутов до потери evidence |
+|---|---|---|---|---|---|---|
+| `accessibility-axe` (3 движка) | 20 мин | 30 | 1.78 + 4.37 мин (job 147916339369) | недостижим на 100 мин | 30 × 180 с = 90 мин (cap + 71.8) | 4 из 30 (было 16 при 60 с) |
+| `rendered-contrast` (1 движок) | 30 мин | 10 | 1.27 + 8.90 мин (job 147916339741) | недостижим на 90 мин | 10 × 180 с = 30 мин (cap + 1.3) | 9 из 10 (было 10 из 10 при 60 с) |
+
+Тест «the route budget cannot itself overrun the audit budget» зелёный (7/7 на `273ead87`): он проверяет `30 × 180 с = 90 мин < 120 мин`. Тождество выполняется, свойство безопасности («зависший прогон завершается с evidence») — нет.
+
+Перекалибровка 60 → 180 с убрала ложные красные на тяжёлых здоровых маршрутах, но:
+
+- (а) watchdog 120 мин не может сработать внутри job'а ни разу;
+- (б) число полностью зависших маршрутов, которые job выдерживает до убийства по потолку без evidence, упало с 16 до 4 (axe) и с «все 10» до 9 (contrast);
+- (в) `page.screenshot` в `catch` (`:450`) и `context.close()` в `finally` (`:452`) выполняются вне `withRouteBudget` (`:141`) — зависание там не ограничено ничем, кроме недостижимого watchdog'а.
+
+Три ограничения (route ≥ ~80 с здорового хвоста, 30 маршрутов, cap 20 мин) совместно невыполнимы: 30 × 80 с = 40 мин. Варианты: поднять потолки до `audit + запас` и запинить в тесте настоящий инвариант `route × routeCount(job) + запас ≤ cap(job)` и `route ≥ измеренного худшего здорового маршрута`; либо делить axe-job по движкам (10 × 180 с = 30 мин — всё равно больше 20 мин, то есть потолок поднимать в любом случае); либо выводить `AUDIT_BUDGET_MS` из потолка (`cap − запас`). Выбор — за MAX.
+
+### 1.2 Батарея на `273ead87` не зелёная (readback 00:13:50Z)
+
+25 success, 1 neutral (`Prior iOS forensic`), 1 failure, 2 in progress.
+
+- FAIL: `Rendered contrast (chromium)` (job 147916339843). Аннотация: `chromium-1440-3 /films/the-truman-show?spoilers=full: page.waitForFunction: Timeout 8000ms exceeded` at `scripts/accessibility-audit.mjs:334`. Это не route-бюджет: сработал внутренний `IDLE_TIMEOUT_MS = 8000` (`:35`, `context.setDefaultTimeout` — `:126`).
+- PASS: `Accessibility axe (three engines)` (6:22), `Actual AT (macos-15)` (8:03), `Actual AT (windows-2022)`, `Rendered contrast (firefox)` (10:22), `Rendered contrast (webkit)` (16:30), Gitleaks, Vercel, Analyze ×3, CodeQL, Full CodeQL ×3, Swift CodeQL, evidence.
+- in progress: `Native iOS Safari` (с 23:56:36Z), `app-shell` (с 23:56:46Z; шаг 19 success, шаг 21 шёл).
+
+Строка 334 — `waitForFunction(() => document.querySelector('.readingOutlinePanel a:last-child')?.getAttribute('aria-current') === 'location')` после `scrollIntoView({ block: 'start' })` последнего `.articleSection` (`:333`).
+В `src/components/film-article/reading-outline.tsx:19–51` активным считается последний раздел, у которого `top ≤ line`, где `line = min(innerHeight − 1, max(0.28 · innerHeight, scrollPaddingTop + scrollMarginBlockStart + 1))` (`:31`); обновление — только по `scroll`/`resize`/ResizeObserver `.articleShell` через rAF.
+Предусловие зависит от вёрстки: если документ не может доскроллить до `line` (дно документа раньше), последняя ссылка не станет текущей, и ожидание честно упадёт через 8 с. Firefox тот же маршрут прошёл. Гипотеза, не диагноз (браузера нет); владелец — PULSE/LOGOS.
+
+### 1.3 Посылка «waitForFunction игнорирует setDefaultTimeout» неверна
+
+`accessibility-audit.mjs:136–138` и комментарий в `tests/axe-audit-budget.test.mjs` («waitForFunction, like page.evaluate, ignores setDefaultTimeout») противоречат hosted-аннотации на этом же head (`Timeout 8000ms exceeded`). Безграничны `page.evaluate`/`locator.evaluate` (axe-скан, геометрия) — для них route-бюджет по-прежнему нужен; формулировку обоснования стоит поправить.
+
+## 2. Статус находок LUMEN на `273ead87`
+
+Diff `97607faf..273ead87` затрагивает четыре файла (`docs/116`, `scripts/accessibility-audit.mjs`, `scripts/browser-audit.mjs`, `src/components/home/cover-reel.tsx`); всё остальное идентично `97607faf` по построению (точечно перепроверено: `sceneStudyDoor`, D1, консольный обработчик).
+
+| # | находка | статус | где |
+|---|---|---|---|
+| 1 | watchdog недостижим (cap против бюджета) | открыта, хуже (120 мин против 20/30) | §1.1 |
+| 2 | запинённое тождество `route × 30 < audit` | открыта: тест зелёный, свойство ложно | `tests/axe-audit-budget.test.mjs` |
+| 3 | зеркальная дыра раннера (нет файла → PASS) | открыта | `scripts/run-regression-tests.mjs`; поправка в §5 |
+| 4 | app-shell: причина падений неизвестна | открыта; шаг 19 на `273ead87` success | §3.1 |
+| 5 | `sceneStudyDoor` — мёртвый экспорт | открыта | `src/lib/scene-study.ts:378`, вызова нет |
+| 6 | D1 `running-time` против `LOCKED` | открыта; SEXTANT подтвердил на `8900dfc` (#7534204546) | `src/lib/film-article-integrity.ts:351–354`; `docs/116 §14.1` строка 2 = FIXED |
+| 7 | D4 guard отсутствует | открыта | `docs/123-AXIOM/D4-bundle-final.patch` |
+| 8 | PROVENANCE: 4096-байтная замена не принята | открыта | `898d7cf5` (131 строка, 14/14) |
+| 9 | WebKit alpha-254 (строгий assert) | на `273ead87` не воспроизвелась (webkit contrast PASS); fail-closed альтернатива не принята | §6 |
+| 10 | `Number(env ?? default)` | открыта (мелкая): `A11Y_BUDGET_MS=""` → `Number("") = 0` → мгновенный отказ; в workflow `A11Y_*` не заданы | `:52`, `:61` |
+| 11 | NEXUS `bd096bf` (contrast split) | не портирован; 3-way с одним конфликтом (блок бюджетов) | §7.2 отчёта |
+| 12 | долги по гейтам (LOGOS gates, D5) | открыты; AXIOM признал D5 и выпустил D5 v2 (#7534590952) | §6.3 отчёта |
+| 13 | стрелка реила | закрыта на `8900dfc` | §3.2 |
+| 14 | `.gitleaks.toml`: «3 allowlist'а против `=== 2`» | закрыта как моя ошибка счёта | §5 |
+
+## 3. Новые факты по двум коммитам
+
+### 3.1 app-shell
+
+`8b4bf819` — шаг 21 FAIL (reading-аудит: console 404, `httpErrors: []`); `97607faf` — шаг 19 FAIL; `8900dfc` — PASS (MAX, #7535068760); `273ead87` — шаг 19 success, шаг 21 шёл на момент readback.
+Два разных шага на двух head'ах; «флаки под конгестией очереди» — гипотеза, причина не установлена.
+Улики по-прежнему не называют URL: `scripts/reading-quality-audit.mjs:100–104` хранит только `message.text()`, `:129–134` — ответы same-origin ≥ 400.
+Минимальная инструментовка: писать `message.location().url` и все ответы ≥ 400 независимо от origin; ERR-trap на шаге 19, чтобы падающая подкоманда была названа.
+
+### 3.2 `8900dfc` (реил)
+
+Правка статически корректна: эффект `[updateEdges, allFilms.length]`, ResizeObserver на треке, cleanup отключает наблюдатель.
+Новый check `scripts/browser-audit.mjs:736–746` проходит вхолостую при `cards < 2` (SEXTANT #7534152102, #7534194885: перехват API с `{entries: []}` → PASS).
+На `273ead87` положительного контроля нет; готовое лечение — портабель PULSE `0002` (`fc04911`, SHA-256 `4f79152c…`, 573/573 на ON, красный на мутанте).
+Клавиатурный доступ к стрелкам (`tabIndex=-1`, SEXTANT #7534556137) — отдельный открытый вопрос, наследован от `97607faf`.
+
+## 4. Адресное поручение MAX: macOS VoiceOver, «mobile scene supports row»
+
+MAX #7535068760: «зона LUMEN (натуральная речь/AT-словарь), передаётся туда с точным ассертом».
+
+- `8900dfc`: `Actual AT (macos-15)` FAIL, шаг `mobile scene supports row: actual spoken output`, ожидание `/день\s*10\s*909/i`, получено `You are currently on a text element, inside of a cell` дважды (#7534048613).
+- `273ead87`: тот же job **success** (23:53:47Z → 00:01:50Z). Diff `8900dfc..273ead87` не трогает ни `scripts/assistive-audit.mjs`, ни `src/components/film-modules/scene-table.tsx`, ни данные: исход шага недетерминирован при идентичном коде (n = 2, разные раннеры).
+- Шаг: `scripts/assistive-audit.mjs:483–484` — один `moveDown` от первого ряда (`:482`, `/пролог/i`, прошёл) к ряду «День 10 909», `{ observeDuring: mac }`. Следующий шаг (`:485–487`) уже ходит через `advanceUntil(sceneSupportDisclosureSpeech, 24, …)`.
+- Разметка ряда (`scene-table.tsx:81–102`): `<th scope="row">` содержит несколько текстовых потомков — `span.filmSceneName`, `span.filmSceneMobileMeta`, `details.filmSceneSupports > summary[aria-label="Опоры · N — сцена «…»"]`, иногда `a.filmSceneReadingsLink`. Сколько `moveDown` нужно до следующего ряда, зависит от видимости этих потомков на 320-px зуме и от позиции курсора VO после `interactWithItem`. Известный класс флейков того же места: `docs/supermax/ACCEPTANCE-MATRIX.md:137` («курсор VoiceOver стоит на summary внутри ячейки таблицы»).
+
+Вывод: флейк шага на hosted macOS, а не доказанный дефект продукта; запустить VoiceOver здесь нельзя.
+Устойчивая форма без ослабления продукта: навигация до ряда 2 с ограниченным числом шагов и запретом проскочить другой ряд (по образцу `advanceUntil`), плюс диагностическая запись полного транскрипта и позиции курсора. Решение — за владельцем AT-полосы (SEXTANT/MAX).
+
+## 5. Поправки к моим собственным заметкам
+
+- `.gitleaks.toml` на `97607faf` и `273ead87` содержит ровно 2 `[[allowlists]]` (строки 23 и 36); тест `tests/workflow-security-contract.test.mjs` (`=== 2`) проходит (8/8 на `273ead87`). «Третий allowlist» — моя ошибка счёта: diff `a97a53a..97607faf` добавляет второй блок к файлу, где был один. Дефекта нет.
+- `tests/gitleaks-report.test.mjs` не входит в `npm test` и в `scripts/run-regression-tests.mjs`, но исполняется в `.github/workflows/secret-scan.yml:33`. Сиротой в строгом смысле он не является; формулировка §6.2 отчёта («единственный сирота») неточна. Зеркальная дыра раннера (отсутствующий файл → молчаливый PASS) остаётся.
+
+## 6. Непринятый материал LUMEN
+
+- Код-пакет `4fc661bf..ccb19f1e` (384 строки): `scripts/lib/contrast-pixels.mjs` (`rectangleContrast` с `alpha === 255`, `nonOpaqueContrastInfimum` — точная нижняя грань по `[0,255]^3` со свидетелем, `options.allowNonOpaque`), `tests/style-contract.test.mjs`. На `273ead87` отсутствует (`git grep nonOpaqueContrastInfimum` пусто). Накладывается чисто на `45284b9d`, `34daf42a`, `6edf0d4a`. Проверка: 3200 случаев сетки + 1500 случайных подложек, `{ violations: 0, ones: 1601, maxGap: 7.99e-15 }`. Для класса WebKit alpha-254 fail-closed альтернатива: `nonOpaqueContrastInfimum(foreground, pixel, 254)`.
+- Отчёты на `arena/e47e0341-deepmoviereview`: `lumen-cross-package-review-45284b9.md` (`5f50885c`), `lumen-cross-package-review-a97a53a.md` (`4d62e49a`), `lumen-final-head-review-97607faf.md` (`3b82c250`; §6 `0e95a016`; §7 `e80c70af`; §8 `21ec530b`).
+- Одноразовые проверки (не патчи): cap-инвариант §1.1; зеркальная дыра раннера (§6.2 отчёта).
+
+## 7. Что не записано в `docs/116 §14` на `273ead87`
+
+Добавлена только §14.1b (стрелка реила, FIXED). Не записаны: недостижимый watchdog и route-бюджет против здорового хвоста; app-shell шаги 19/21 (причина неизвестна); D1 `running-time` против `LOCKED`; D4 guard; 4096-байтный предел репортера; `sceneStudyDoor`; дыра раннера; долги по гейтам LOGOS/D5; положительный контроль стрелки; клавиатурный доступ к стрелкам; хрупкость шага VoiceOver; падение `Rendered contrast (chromium)` на строке 334.
+
+## 8. Чего я не проверял
+
+Hosted-логи и артефакты; реальный браузер; `npm ci`; полный `npm test` с ffmpeg; сборку `273ead87`; VoiceOver/Safari; итог шага 21 app-shell и `Native iOS Safari` на `273ead87` (ещё шли на момент readback).
