@@ -1,0 +1,51 @@
+{
+  "exactHead": "3e11835a9bcaf29911aef7ce033340ee082685fc",
+  "base": "c54249a5d365587992cf62007021a0d0a901b52e",
+  "results": {
+    "tests": 45,
+    "pass": 45,
+    "fail": 0,
+    "components": "16 static indexing guard + 29 owned publisher/diagnostic/status"
+  },
+  "guardCLI": {
+    "status": 0,
+    "stdout": "static indexing assertion: PASS \u2014 every prerendered route decides its own indexing"
+  },
+  "acceptedPaths": [
+    {
+      "path": "scripts/lib/native-safari.mjs",
+      "byteEqualMain": true
+    },
+    {
+      "path": "scripts/lib/evidence-publisher.mjs",
+      "byteEqualMain": true
+    },
+    {
+      "path": "tests/evidence-transfer.test.mjs",
+      "byteEqualMain": true
+    },
+    {
+      "path": "package.json",
+      "byteEqualMain": false
+    },
+    {
+      "path": "scripts/report-interrupted-reader.mjs",
+      "byteEqualMain": true
+    },
+    {
+      "path": "tests/interrupted-reader-diagnostics.test.mjs",
+      "byteEqualMain": true
+    },
+    {
+      "path": "src/lib/evidence-review.ts",
+      "byteEqualMain": true
+    },
+    {
+      "path": "tests/ledger-status-contract.test.mjs",
+      "byteEqualMain": true
+    }
+  ],
+  "packageChange": "package.json intentionally differs (new guard build hook and test registration); previous test command tokens retained",
+  "context": "Full exact archive; Node24, fixture cwd, detached Git metadata exact head with existing object alternates; no dependency install",
+  "limits": "Not Next build/runtime crawl/indexing validation, SEO/performance signoff, full npm/CI/browser/real publisher"
+}
