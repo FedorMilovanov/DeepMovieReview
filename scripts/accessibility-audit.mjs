@@ -302,7 +302,14 @@ for (const name of selected) {
         // budget. Timing out here turns a silent hang into a named failure and the
         // audit continues to the remaining routes.
         try {
-          await withRouteBudget(`${id} ${route}`, async () => {
+          await withRouteBudget(`${id} ${route}`, async budgetSignal => {
+          // The budget aborts this signal, but aborting a signal nobody reads
+          // only changes the message the caller sees: the raced work would keep
+          // running and keep writing evidence into a report already told this
+          // route timed out. Checked between phases, and handed to every wait
+          // below, so the abort actually ends the work.
+          const checkBudget = () => { if (budgetSignal.aborted) throw budgetSignal.reason; };
+          checkBudget();
           const response = await page.goto(base + route, { timeout: NAVIGATION_TIMEOUT_MS });
           assert.ok(response?.ok(), `${route}: HTTP ${response?.status()}`);
           // This is the context's own statement about itself, including the
