@@ -33,6 +33,7 @@ const routes = ["/", "/films", "/films/the-truman-show?spoilers=ENDING", "/films
 // three-engine scan finishes in 5-6 minutes, so no individual page takes seconds.
 const NAVIGATION_TIMEOUT_MS = 15000;
 const IDLE_TIMEOUT_MS = 8000;
+const INTERACTION_TIMEOUT_MS = 30000;
 // A single browser+width pass must not outlive its share of the job. 3 engines x
 // 2 widths x 5 routes normally finish in 5-6 minutes total; this bounds the
 // pathological case so the job can still publish what it learned.
@@ -120,10 +121,15 @@ for (const name of selected) {
         const id = `${name}-${width}-${index}`;
         currentTarget = `${width}px ${route}`;
         const context = await browser.newContext({ viewport: { width, height: 900 }, locale: "ru-RU" });
-        // Explicit bounds rather than Playwright's invisible 30 s default: the
-        // same numbers everywhere, and a stall names itself.
+        // Explicit bounds rather than Playwright's invisible defaults: the same
+        // numbers everywhere, and a stall names itself. Navigation and the
+        // networkidle settle keep their tight bounds; INTERACTION waits keep the
+        // 30 s default the audit historically passed with — bounding them at the
+        // settle-timeout (8 s) cut real interactions short (run 48190382927:
+        // the reading-outline scroll-spy on ?spoilers=full needs longer than a
+        // settle wait under load). The outer hang detector is the route budget.
         context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT_MS);
-        context.setDefaultTimeout(IDLE_TIMEOUT_MS);
+        context.setDefaultTimeout(INTERACTION_TIMEOUT_MS);
         const contextStarted = Date.now();
         const page = await context.newPage();
         const errors = [];
