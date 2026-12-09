@@ -111,6 +111,45 @@ assert.equal(otherDay.runsSeen, 0);
 console.log("offline arithmetic: PASS (never-started, cancelled-after-start and the day window are distinguished)");
 
 // ---------------------------------------------------------------------------
+// Starvation: runs that are live while nothing at all is executing.
+//
+// The earlier measurement explains waste after the fact (cancelled minutes,
+// never-started minutes). It cannot describe what someone staring at "queued
+// for 26 minutes" actually faces: whether their run is slow, or the pool is
+// delivering nothing. Those are different problems with opposite responses -
+// one says "wait", the other says "stop queueing".
+//
+// Measured at 19:52 UTC: 8 runs live, 0 in_progress, the oldest queued 143
+// minutes, and the queue grew over the observation window rather than draining.
+export function livePool(runs, now = Date.now()) {
+  const live = runs.filter(run => run.status === "queued" || run.status === "in_progress");
+  const running = live.filter(run => run.status === "in_progress");
+  const ages = live.map(run => (now - Date.parse(run.created_at)) / 60000);
+  return {
+    live: live.length,
+    running: running.length,
+    // A pool that hands out nothing while runs wait is starved, not slow.
+    starved: live.length > 0 && running.length === 0,
+    oldestMinutes: ages.length ? Math.max(...ages) : 0,
+  };
+}
+
+const pool = livePool([
+  { status: "queued", created_at: `${DAY}T18:00:00Z` },
+  { status: "in_progress", created_at: `${DAY}T18:10:00Z` },
+], Date.parse(`${DAY}T18:30:00Z`));
+assert.deepEqual({ live: pool.live, running: pool.running, starved: pool.starved, oldest: pool.oldestMinutes },
+  { live: 2, running: 1, starved: false, oldest: 30 });
+// Nothing running while runs are queued is the case that must be named.
+const stalled = livePool([{ status: "queued", created_at: `${DAY}T16:00:00Z` }], Date.parse(`${DAY}T18:30:00Z`));
+assert.equal(stalled.starved, true);
+assert.equal(stalled.oldestMinutes, 150);
+// An empty pool is not starving: nobody is waiting, so nothing is being withheld.
+assert.equal(livePool([], Date.parse(`${DAY}T18:30:00Z`)).starved, false);
+console.log("offline arithmetic: PASS (a starved pool is distinguished from a slow run and from an empty queue)");
+
+
+// ---------------------------------------------------------------------------
 // Live measurement. Fails closed: an unreadable API is an error, not an empty
 // result, because "no data" must never render as "no waste".
 const acc = empty();
@@ -141,4 +180,10 @@ assert.ok(acc.runsSeen > 0, "the window must contain runs, or this measurement s
 assert.ok(acc.neverStartedMinutes <= acc.totalMinutes, "never-started time is a subset of total job time");
 assert.ok(acc.cancelledMinutes <= acc.totalMinutes, "cancelled time is a subset of total job time");
 assert.ok(acc.neverStarted + acc.ranMinutes > 0 || acc.neverStarted === 0, "every job lands in exactly one class");
+const nowPool = livePool(runs);
+console.log(`\n  pool right now: ${nowPool.live} live, ${nowPool.running} in_progress` +
+  (nowPool.starved ? `  <- STARVED: nothing runs while ${nowPool.live} wait, oldest ${nowPool.oldestMinutes.toFixed(0)} min` : ""));
+assert.ok(nowPool.running <= nowPool.live, "in_progress runs are a subset of live runs");
+if (nowPool.starved) assert.ok(nowPool.oldestMinutes > 0, "a starved pool has a real wait to report");
+
 console.log("\nMEASURED INVARIANTS HOLD - a step-less job is queue time, not a cap overrun.");
