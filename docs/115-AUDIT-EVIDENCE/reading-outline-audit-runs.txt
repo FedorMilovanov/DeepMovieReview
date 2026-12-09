@@ -1,0 +1,74 @@
+Reading outline, head 1cac012b: runs of the accessibility audit in this sandbox
+(tree /tmp/wt-1cac = 1cac012b6bd7633626d1e788dd6318a3a4cc57f5, preview build on
+http://127.0.0.1:3214, Chromium 158.0.8127.0 headless shell, playwright-core 1.64.1;
+A11Y_BROWSERS=chromium A11Y_RENDERED_CONTRAST=true; 2026-12-09)
+
+A. Unmodified audit, verdict of the 1440 px ?spoilers=full state (chromium-1440-3)
+| # | UTC | verdict | final scrollY | evidence |
+|---|---|---|---|---|
+| 1 | 00:42-00:46 | FAIL | about 46458 (estimate from the failure screenshot: last section top about 312 px) | full run, log: "axe: 28 scans; 21 separate rendered assessments; 1 failures" |
+| 2 | 01:20-01:26 | PASS | - | full run, log: "31 scans; 23 separate rendered assessments; 0 failures" |
+| 3 | 01:26-01:32 | FAIL | unknown | traced run, stopped before the failure screenshot, trace lost |
+| 4 | 01:36-01:40 | PASS | - | traced run |
+| 5 | 01:40-01:44 | PASS | - | traced run |
+| 6 | 01:44-01:48 | PASS | - | traced run |
+| 7 | 01:50-01:55 | FAIL | 46498 | trace -> reading-outline-real-audit-trace.txt |
+| 8 | 01:59-02:04 | FAIL | 46498 | trace /tmp/audit-final-orig-1.json |
+| 9 | 02:04-02:09 | PASS | 46611 | trace /tmp/audit-final-orig-2.json, state file |
+| 10 | 02:09-02:43 | FAIL | 46498 | trace /tmp/audit-final-orig-3.json (the sandbox was paused in the middle) |
+5 failures / 10 runs. Every failure is "page.waitForFunction: Timeout 30000ms exceeded" at
+scripts/accessibility-audit.mjs:340:24. No axe violations in any run.
+
+B. Diagnostic copy with one changed line, run until the chromium-1440-3 verdict
+The copy is /tmp/wt-1cac/scripts/accessibility-audit.prevent-scroll.diagnostic.mjs; the head's own
+file is untouched (`git status` in the tree lists only the two untracked copies). The change:
+-              await outline.focus(); await page.keyboard.press('Enter');
++              await outline.evaluate(el => el.focus({ preventScroll: true })); await page.keyboard.press('Enter');
+| # | UTC | verdict | final scrollY | last section top |
+|---|---|---|---|---|
+| 1 | 02:43-02:47 | PASS | 46611 | 159.58 |
+| 2 | 02:47-02:51 | PASS | 46649 | 121.58 |
+| 3 | 02:51-02:56 | PASS | 46611 | 159.58 |
+| 4 | 02:56-03:00 | PASS | 46920 | -149.42 |
+| 5 | 03:00-03:05 | PASS | 46611 | 159.58 |
+| 6 | 03:05-03:09 | PASS | 46611 | 159.58 |
+0 failures / 6 runs.
+
+C. Full runs (all 10 states, no preload)
+| tag | script | UTC | exit | chromium-1440-3 | axe summary |
+|---|---|---|---|---|---|
+| one-1 | one-line copy | 03:13-03:22 | 0 | PASS | 31 scans; 23 separate rendered assessments; 0 failures |
+| one-2 | one-line copy | 03:22-03:33 | 0 | PASS | 31 scans; 23 separate rendered assessments; 0 failures |
+| two-1 | two-change copy | 03:33-03:43 | 0 | PASS | 31 scans; 23 separate rendered assessments; 0 failures |
+The two-change copy is /tmp/wt-1cac/scripts/accessibility-audit.no-focus-scroll.diagnostic.mjs: the
+line above plus, for the qualifications summary (line 332),
+-              await context.locator('summary').focus();
++              await context.locator('summary').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
++              await context.locator('summary').evaluate(el => el.focus({ preventScroll: true }));
+
+D. What each trace shows (python3 trace-scroll-extract.py <trace>)
+| tag | verdict | trigger focus scroll to 838.5 | last main-thread scroll | last NotifyDidScroll | state when the wait at :340 resolved |
+|---|---|---|---|---|---|
+| orig-1 | FAIL | yes | [0 46498] | cur_y 46611 delta -113 | - |
+| orig-2 | PASS | yes | [0 46610.6] | cur_y 952 delta -113 (before the final scroll) | 46611, top 159.58 |
+| orig-3 | FAIL | yes | [0 46498] | cur_y 46611 delta -113 | - |
+| fix-1 | PASS | no | [0 46610.6] | none | 46611, top 159.58 |
+| fix-2 | PASS | no | [0 46649] | cur_y 46611 delta +38 | 46649, top 121.58 |
+| fix-3 | PASS | no | [0 46610.6] | none | 46611, top 159.58 |
+| fix-4 | PASS | no | [0 46920] | cur_y 46611 delta +309 | 46920, top -149.42 |
+| fix-5 | PASS | no | [0 46610.6] | none | 46611, top 159.58 |
+| fix-6 | PASS | no | [0 46610.6] | none | 46611, top 159.58 |
+In the passing original run the pending -113 reaches the main thread 11.8 ms before the final
+scroll (NotifyDidScroll at 1083.05 ms, final scroll at 1094.82 ms). In the two failing runs it is
+collected after the final scroll (1162.06 ms against 1158.99 ms).
+In fix-2 and fix-4 the pending delta is the positive remainder of the qualifications focus
+animation: fix-2, compositor 1057.42 against the main thread's 1019 -> +38; fix-4, compositor
+1531.99 against the main thread's 1223 -> +309, collected after the main thread moved to 46611.
+It moves the page down, where the last section still covers the scroll-spy line.
+
+E. Method
+Runs 7-10 and B used a preload (audit-trace-preload.mjs / audit-trace-preload-final.mjs, started
+with NODE_OPTIONS=--import=...). It starts a Chromium trace when the audit enters its landscape
+step and stops it at the failure screenshot or when the final outline wait resolves; it changes no
+timing and no page state. The traces (85-88 MB for failing runs, 4-5 MB for passing runs) were kept
+in /tmp only. Run 7's extraction is in reading-outline-real-audit-trace.txt.

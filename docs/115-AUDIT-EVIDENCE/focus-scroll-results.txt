@@ -1,0 +1,50 @@
+Focus on a link in the sticky header scrolls the article
+(head 1cac012b6bd7633626d1e788dd6318a3a4cc57f5, preview build on http://127.0.0.1:3214,
+Chromium 158.0.8127.0 headless shell, playwright-core 1.64.1; measured 2026-12-09 01:36-01:39Z)
+
+1. Real Tab presses to the reading-outline trigger (focus-scroll-tab-probe.mjs; the saved probe
+   prints `start=` where the measured run printed `y0=`). The article is at ?spoilers=full.
+1440x900 y0=1007: Tab x5 -> trigger; scrollY 1007 -> 553 (delta -454)
+1440x900 y0=5000: Tab x5 -> trigger; scrollY 5000 -> 4546 (delta -454)
+1440x900 y0=24471: Tab x5 -> trigger; scrollY 24471 -> 24017 (delta -454)
+900x320 y0=1007: Tab x5 -> trigger; scrollY 1007 -> 839 (delta -168)
+900x320 y0=5000: Tab x5 -> trigger; scrollY 5000 -> 4832 (delta -168)
+900x320 y0=24471: Tab x5 -> trigger; scrollY 24471 -> 24303 (delta -168)
+390x844 y0=1007: Tab x3 -> trigger; scrollY 1007 -> 581 (delta -426)
+390x844 y0=5000: Tab x3 -> trigger; scrollY 5000 -> 4574 (delta -426)
+390x844 y0=24471: Tab x3 -> trigger; scrollY 24471 -> 24045 (delta -426)
+
+Every Tab stop inside the header scrolls again (1440x900, start 5000; scratch run, not saved):
+Tab 1: A.skipLink "Перейти к содержимому" (position: fixed)  scrollY 5000
+Tab 2: A.brand "CAUSTICS Beyond the frame"                  scrollY 4546  (top 17)
+Tab 3: A "Фильмы"                                           scrollY 4092  (top 26)
+Tab 4: A "О журнале"                                        scrollY 3638  (top 26)
+Tab 5: BUTTON.readingOutlineTrigger "Разделы 01"            scrollY 3184  (top 17)
+Tab 6: A "Фильмы" (first link after the header)             scrollY 359   (top 419)
+
+2. Programmatic focus on the trigger (scratch runs /tmp/focus-target.mjs, /tmp/focus-target2.mjs,
+   not saved): -168 px at 900x320 and -454 px at 1440x900 from scrollY 1007, 5000 and 24471 with
+   scroll-behavior:auto; 0 px at scrollY 0.
+
+3. Minimal page, one Tab press from scrollY 5000 at 1440x900 (focus-scroll-minimal-probe.mjs)
+without scroll-padding-top (first scratch variant):
+minimal - sticky header in a wrapper: Tab -> a; scrollY 5000 -> 5000 (delta 0)
+minimal - fixed header: Tab -> a; scrollY 5000 -> 5000 (delta 0)
+minimal - sticky header, smooth: Tab -> a; scrollY 5000 -> 5000 (delta 0)
+with html{scroll-padding-top:86px} (second scratch variant):
+minimal - wrapper overflow:clip, sticky header: Tab -> a; scrollY 5000 -> 4518 (delta -482)
+minimal - wrapper overflow:hidden, sticky header: Tab -> a; scrollY 5000 -> 0 (delta -5000)
+minimal - wrapper overflow:visible, sticky header: Tab -> a; scrollY 5000 -> 4518 (delta -482)
+
+4. Product page, two Tab presses from scrollY 5000 at 1440x900, one injected rule at a time
+   (focus-scroll-product-probe.mjs)
+product - as shipped: Tab x2 -> brand; scrollY 5000 -> 4546 (delta -454)
+product - html scroll-padding-top:0: Tab x2 -> brand; scrollY 5000 -> 5000 (delta 0)
+product - header position:fixed: Tab x2 -> brand; scrollY 5000 -> 5000 (delta 0)
+
+Reading: the page has html{scroll-padding-top:86px} (72px at <=720px) and .siteHeader{position:sticky;top:0}
+inside .appShell (src/styles/shell/header.css:16-26, src/styles/primitives.css:210-217, 272-278). Blink
+scrolls a focused element of the sticky header so that its centre sits in the middle of the scrollport
+below the scroll padding: delta = (innerHeight + scroll-padding-top) / 2 - centre of the element.
+1440x900: (900+86)/2 - 38.5 = 454.5; 900x320: (320+86)/2 - 38.5 = 164.5 (measured 168); 390x844:
+(844+72)/2 - 32 = 426. Without scroll-padding-top, or with a fixed header, the delta is 0.

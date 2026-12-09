@@ -1,0 +1,151 @@
+Reading outline, head 1cac012b: trace of a failing run of the unmodified accessibility audit
+(tree /tmp/wt-1cac = 1cac012b6bd7633626d1e788dd6318a3a4cc57f5, preview build on http://127.0.0.1:3214,
+Chromium 158.0.8127.0 headless shell, playwright-core 1.64.1)
+
+Run: 2026-12-09 01:51-01:55Z
+  A11Y_BROWSERS=chromium A11Y_RENDERED_CONTRAST=true BASE_URL=http://127.0.0.1:3214 \
+  NODE_OPTIONS=--import=/tmp/audit-trace-preload.mjs node scripts/accessibility-audit.mjs
+  The audit file is the head's own (blob 294fd4e9...). The preload only calls browser.startTracing()
+  when the audit enters its landscape step (setViewportSize 900x320) and browser.stopTracing() at
+  the failure screenshot. It changes no timing and no page state.
+Verdict: chromium-1440-3 /films/the-truman-show?spoilers=full: page.waitForFunction: Timeout 30000ms
+  exceeded. at /tmp/wt-1cac/scripts/accessibility-audit.mjs:340:24 (called from :147:11)
+Trace: /tmp/audit-real-trace.json, 86,390,124 bytes, 476,861 events, 31,185 ms.
+Extraction: python3 trace-scroll-extract.py /tmp/audit-real-trace.json  (times in ms from the first
+  traced event; X = begin, I = instant; ScrollableArea::SetScrollOffset = Blink main thread,
+  ScrollTree::*, CollectScrollDeltas, NotifyDidScroll = compositor)
+
+What the extraction shows
+  449.85  resize to 900x320 (the audit's landscape step)
+  605.13  instant scroll to 43893.3 (last section), 649.86 to 24470.8 (middle), 683.12 to 1007.41 (first)
+  736.08  outline.focus() at accessibility-audit.mjs:304: main thread 1007.41 -> 838.5. The compositor
+          is NOT synced; it animates: 766.88 1004.33, 783.62 991.75, 800.64 951.81
+  767.21 / 783.85 / 801.12  NotifyDidScroll -3, -12, -40: the main thread follows to 952
+  805.44  Escape; 879.92 resize back to 1440x900
+  1009.39 the animation reaches 838.5. The main thread is not told: it stays at 952, the compositor
+          holds 838.5, the pending delta is 838.5 - 951.81 = -113.31
+  1101.83 focus on the qualifications summary: main thread -> 46969.9 (also animated, never started)
+  1158.99 the audit's final instant scrollIntoView of the last section: main thread -> 46610.6
+  1162.06 CollectScrollDeltas -113; 1164.31 NotifyDidScroll cur_y 46611 delta -113 -> 46498
+  then no scroll event until the trace ends (the 30 s wait times out)
+
+Direct measurement of the same page at 1440x900 (scratch run /tmp/measure-final-positions.mjs)
+  scrollY 46611 -> last section top 159.58, aria-current "#article-verdict"
+  scrollY 46623 -> last section top 147.58, aria-current "#article-verdict"
+  scrollY 46498 -> last section top 272.58, aria-current "#truman-article-verdict"   <- the failing run
+  scrollY 46446 -> last section top 324.58, aria-current "#truman-article-verdict"
+  scrollY 46443 -> last section top 327.58, aria-current "#truman-article-verdict"
+  scrollY 47282 -> last section top -511.42, aria-current "#article-verdict"  (page bottom)
+  qualifications summary: docTop 47405.13, height 47.59; .articleAnalysis count 0; scroll-padding-top 86px
+  The scroll-spy line at 1440x900 is 252 px (src/components/film-article/reading-outline.tsx:
+  min(innerHeight - 1, max(innerHeight * 0.28, padding + margin + 1))).
+
+----- extraction -----
+events 476861; origin ts 5516679324; span 31185.3 ms
+      20 ScrollableArea::SetScrollOffset
+       8 ScrollTree::OnScrollOffsetAnimated
+       4 CollectScrollDeltas
+       4 NotifyDidScroll
+      11 ScrollAnchor::FindAnchor
+       0 Page.captureScreenshot
+     202 EventDispatch
+    449.85 X event resize                                 {}
+    573.74 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 0}
+    573.75 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 1381}
+    605.13 X ScrollableArea::SetScrollOffset              {"offset": "[0 43893.3]"}
+    605.13 X ScrollableArea::SetScrollOffset              {"offset": "[0 43893.3]"}
+    605.14 X PaintLayerScrollableArea::UpdateScrollOffset {"x": 0, "y": 43893}
+    605.15 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 43893}
+    617.60 X event scroll                                 {}
+    617.76 X event scrollend                              {}
+    621.31 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 0}
+    621.31 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 43893}
+    649.86 X ScrollableArea::SetScrollOffset              {"offset": "[0 24470.8]"}
+    649.86 X ScrollableArea::SetScrollOffset              {"offset": "[0 24470.8]"}
+    649.87 X PaintLayerScrollableArea::UpdateScrollOffset {"x": 0, "y": 24471}
+    649.88 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 24471}
+    650.61 X event scroll                                 {}
+    650.77 X event scrollend                              {}
+    653.38 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 0}
+    653.39 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 24471}
+    683.12 X ScrollableArea::SetScrollOffset              {"offset": "[0 1007.41]"}
+    683.13 X ScrollableArea::SetScrollOffset              {"offset": "[0 1007.41]"}
+    683.13 X PaintLayerScrollableArea::UpdateScrollOffset {"x": 0, "y": 1007}
+    683.14 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 1007}
+    683.98 X event scroll                                 {}
+    684.13 X event scrollend                              {}
+    687.43 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 0}
+    687.44 I ScrollTree::SetScrollOffset                  {"x": 0, "y": 1007}
+    736.08 X ScrollableArea::SetScrollOffset              {"offset": "[0 838.5]"}
+    738.08 X event keydown                                {}
+    743.61 X event keyup                                  {}
+    754.30 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 0}
+    754.30 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 1007}
+    754.31 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 0}
+    766.88 X ScrollTree::OnScrollOffsetAnimated           {"x": 0, "y": 1004.330078125}
+    766.89 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 1004.330078125}
+    766.99 I CollectScrollDeltas                          {"x": 0, "y": -3}
+    767.21 I NotifyDidScroll                              {"cur_y": 1007, "delta": -3}
+    767.21 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 1004}
+    767.23 X ScrollableArea::SetScrollOffset              {"offset": "[0 1004]"}
+    767.23 X PaintLayerScrollableArea::UpdateScrollOffset {"x": 0, "y": 1004}
+    767.33 X event scroll                                 {}
+    769.46 X ScrollTree::OnScrollOffsetAnimated           {"x": 0, "y": 1004.330078125}
+    769.46 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 1004.330078125}
+    783.62 X ScrollTree::OnScrollOffsetAnimated           {"x": 0, "y": 991.7537231445312}
+    783.63 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 991.7537231445312}
+    783.77 I CollectScrollDeltas                          {"x": 0, "y": -12}
+    783.85 I NotifyDidScroll                              {"cur_y": 1004, "delta": -12}
+    783.85 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 992}
+    783.87 X ScrollableArea::SetScrollOffset              {"offset": "[0 992]"}
+    783.87 X PaintLayerScrollableArea::UpdateScrollOffset {"x": 0, "y": 992}
+    786.21 X event scroll                                 {}
+    787.75 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 0}
+    787.76 I ScrollTree::SetScrollOffset                  {"x": 0, "y": 992}
+    787.76 I ScrollTree::SetScrollOffset                  {"x": 0, "y": 992}
+    787.76 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 0}
+    788.60 X ScrollTree::OnScrollOffsetAnimated           {"x": 0, "y": 991.7537231445312}
+    788.60 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 991.7537231445312}
+    800.64 X ScrollTree::OnScrollOffsetAnimated           {"x": 0, "y": 951.8134765625}
+    800.65 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 951.8134765625}
+    800.86 I CollectScrollDeltas                          {"x": 0, "y": -40}
+    801.12 I NotifyDidScroll                              {"cur_y": 992, "delta": -40}
+    801.12 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 952}
+    801.14 X ScrollableArea::SetScrollOffset              {"offset": "[0 952]"}
+    801.14 X PaintLayerScrollableArea::UpdateScrollOffset {"x": 0, "y": 952}
+    803.45 X event scroll                                 {}
+    804.67 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 0}
+    804.68 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 952}
+    804.74 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 0}
+    805.44 X event keydown                                {}
+    805.57 X ScrollTree::OnScrollOffsetAnimated           {"x": 0, "y": 951.8134765625}
+    805.58 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 951.8134765625}
+    808.26 X event keyup                                  {}
+    879.92 X event resize                                 {}
+   1005.92 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 0}
+   1005.92 I ScrollTree::SetScrollOffset                  {"x": 0, "y": 952}
+   1009.39 X ScrollTree::OnScrollOffsetAnimated           {"x": 0, "y": 838.5}
+   1009.40 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 838.5}
+   1019.35 X ScrollTree::OnScrollOffsetAnimated           {"x": 0, "y": 838.5}
+   1101.83 X ScrollableArea::SetScrollOffset              {"offset": "[0 46969.9]"}
+   1102.91 X event keydown                                {}
+   1114.18 X event keyup                                  {}
+   1134.01 X event keydown                                {}
+   1141.01 X event keyup                                  {}
+   1158.99 X ScrollableArea::SetScrollOffset              {"offset": "[0 46610.6]"}
+   1158.99 X ScrollableArea::SetScrollOffset              {"offset": "[0 46610.6]"}
+   1159.00 X PaintLayerScrollableArea::UpdateScrollOffset {"x": 0, "y": 46611}
+   1162.06 I CollectScrollDeltas                          {"x": 0, "y": -113}
+   1163.29 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 46611}
+   1164.31 I NotifyDidScroll                              {"cur_y": 46611, "delta": -113}
+   1164.33 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 46498}
+   1164.34 X ScrollableArea::SetScrollOffset              {"offset": "[0 46498]"}
+   1164.34 X PaintLayerScrollableArea::UpdateScrollOffset {"x": 0, "y": 46498}
+   1165.21 X event scroll                                 {}
+   1165.56 X event scrollend                              {}
+   1175.13 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 0}
+   1175.16 I ScrollTree::SetScrollOffset                  {"x": 0, "y": 46498}
+   1175.16 I ScrollTree::SetScrollOffset                  {"x": 0, "y": 46498}
+   1185.46 X event toggle                                 {}
+   1214.36 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 0}
+   1214.36 X ScrollTree::SetScrollOffset                  {"x": 0, "y": 46498}
