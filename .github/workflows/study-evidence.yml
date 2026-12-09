@@ -1,0 +1,141 @@
+name: Study evidence (GM-02)
+
+# PRE-INTEGRATION EVIDENCE ONLY — REMOVE AT MERGE TO main.
+# Publishes auditor-accessible scene-study evidence (screenshots + browser
+# asserts + the full W01 patch against the wave base) as GitHub Actions
+# artifacts, so delivery does not depend on ephemeral sandbox URLs.
+#
+# This workflow is bound to the GM-02 Arena branch: its push trigger names a
+# branch that will not exist in main, so after integration it would be a silent
+# dead file. Per MAX AGENT 2 audit №3 (§4.3/§6.4) it must be deleted at merge.
+# The job guard below makes it provably inert on main even if it survives the
+# merge by accident, so it can never produce a confusing green/red there.
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/dcd061ab-deepmoviereview]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: study-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  study-evidence:
+    # Inert on main: this is branch-bound pre-integration evidence (see header).
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DMR_PREVIEW_CONTENT_ENABLED: "true"
+      DMR_SITE_INDEXING_ENABLED: "false"
+      DMR_SITE_URL: "https://deepwaters.example.test"
+    steps:
+      - name: Checkout (full history for the wave-base patch)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install locked dependencies
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! npm ci --no-audit --no-fund 2>&1 | tee /tmp/npm-ci.log; then
+            echo "::error title=npm-ci::npm ci failed (tail below)"
+            tail -n 40 /tmp/npm-ci.log | while IFS= read -r line; do echo "::error title=npm-ci::$line"; done
+            exit 1
+          fi
+
+      # Code-correctness gates BEFORE the build: a green Next build does not
+      # prove strict TypeScript compiles or that the domain contract holds
+      # (MAX AGENT 2 audit №4 §3; AGENTS.md "Quality gates"). Mirrors the
+      # GM-04 session-evidence gate. If typecheck is red, fix it — never skip.
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Style contract
+        run: node scripts/style-contract.mjs
+
+      - name: Domain regression tests
+        run: node scripts/run-regression-tests.mjs
+
+      - name: Build
+        run: npm run build
+
+      - name: Install chromium for evidence capture
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Capture study evidence and run browser asserts
+        shell: bash
+        run: |
+          set -euo pipefail
+          PORT=3210 npm run start -- -p 3210 > /tmp/study-evidence-next.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for _ in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3210/ > /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          if [[ "$ready" != "true" ]]; then echo "server not ready"; cat /tmp/study-evidence-next.log; exit 1; fi
+          BASE_URL=http://127.0.0.1:3210 EVIDENCE_DIR=study-evidence node scripts/study-evidence.mjs
+
+      # ENG #154 negative control: the mounted SeamlessLoop must re-point both
+      # copies when the src prop changes (stale-src bug), fetch the new URL,
+      # and survive a mid-dissolve swap plus a quality off/on cycle.
+      - name: Loop source-replacement regression
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p study-evidence
+          node scripts/loop-src-regression.mjs 2>&1 | tee study-evidence/loop-src-regression.log
+
+      - name: Generate the W01 patch against the wave base
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p study-evidence
+          # The full slice is everything this branch adds on top of the ENGINEERING
+          # integration branch it is rebased onto — not just the tip commit. Resolve
+          # that base from the public wave ref so the artifact is self-contained.
+          git fetch --no-tags --depth=50 origin arena/b698036e-deepmoviereview
+          base=$(git merge-base HEAD FETCH_HEAD)
+          # --binary keeps the artifact self-contained when the slice adds,
+          # renames or deletes binary assets (e.g. the retired hero MP4s); a
+          # plain diff emits "Binary files differ" lines git apply cannot use.
+          git diff --binary "$base" HEAD > study-evidence/gm-02-w01.patch
+          {
+            echo "base: $base"
+            echo "head: $(git rev-parse HEAD)"
+            echo "files: $(grep -c '^diff --git' study-evidence/gm-02-w01.patch)"
+            echo "bytes: $(wc -c < study-evidence/gm-02-w01.patch)"
+          } | tee study-evidence/patch-manifest.txt
+          # The artifact patch must apply cleanly on the base it claims. Tracked
+          # files are untouched in CI; study-evidence/ is untracked and survives
+          # the checkout, so the patch file stays available for the check.
+          git checkout --quiet "$base"
+          git apply --check study-evidence/gm-02-w01.patch
+          git checkout --quiet -
+          echo "patch applies cleanly on wave base $base"
+
+      - name: Upload study evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gm02-study-evidence-${{ github.sha }}
+          path: study-evidence/
+          if-no-files-found: warn
+          retention-days: 14

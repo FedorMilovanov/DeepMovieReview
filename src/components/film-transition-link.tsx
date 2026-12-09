@@ -49,7 +49,7 @@ function shouldUseNativeLink(event: MouseEvent<HTMLAnchorElement>): boolean {
   );
 }
 
-function NavigationStatus({ manualPending }: { manualPending: boolean }) {
+export function NavigationStatus({ manualPending }: { manualPending: boolean }) {
   const { pending } = useLinkStatus();
   return <span className="filmLinkPending" role="status" aria-live="polite">{pending || manualPending ? "Открываем разбор…" : ""}</span>;
 }

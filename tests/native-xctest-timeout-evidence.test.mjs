@@ -1,0 +1,73 @@
+// A timed-out xcodebuild must say what it was doing when it was killed.
+//
+// Measured on CI run 48029539334 (`Native iOS Safari`, 0c53767): the audit
+// reported
+//   XCUITest failed or timed out: {"code":null,"signal":"SIGTERM","timedOut":true}
+// and nothing else. runXcodebuild had already captured the last 16 KB of stdout
+// and stderr into `run.tail` and stored it at report.xcodebuild.tail — then never
+// printed it. The artifact holding summary.json is in blob storage this sandbox
+// cannot reach, so the one piece of evidence that says whether the deadline went
+// to compiling, booting, or the test itself was captured and unreachable.
+//
+// This is the third instance of the same bug in this audit: the settle
+// diagnostics (20b18bc) and the settle abort path were the first two.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const GESTURE = new URL("../scripts/lib/ios-xctest-gesture.mjs", import.meta.url);
+
+test("the captured xcodebuild tail is printed, not only stored", () => {
+  const source = readFileSync(GESTURE, "utf8");
+  assert.match(source, /tail\s*=\s*\(tail\s*\+\s*chunk\.toString\(\)\)\.slice\(-16000\)/,
+    "runXcodebuild must still capture a bounded tail");
+  assert.match(source, /report\.xcodebuild\s*=\s*\{\s*\.\.\.report\.xcodebuild,\s*\.\.\.run\s*\}/,
+    "the run result must still be stored in the report");
+  // The tail is 16 KB of build output and would swamp a workflow annotation, so
+  // printing it is separate from the assertion message. It must reach the job
+  // log somewhere, or the capture is decoration.
+  assert.match(source, /console\.(error|log)\([^)]*tail/,
+    "the captured xcodebuild tail must reach the job log");
+});
+
+test("a timeout names the deadline it exhausted", () => {
+  const source = readFileSync(GESTURE, "utf8");
+  // The bare JSON {code,signal,timedOut} does not say which of four phases ran
+  // out, nor against what ceiling.
+  assert.match(source, /timedOut[^\n]*timeoutMs|timeoutMs[^\n]*timedOut/,
+    "a timeout must be reported together with its deadline");
+});
+
+test("the XCTest ceiling fits inside the job budget with room to report", () => {
+  // The ceiling was a guess (11 min) that CI hit at exactly that value three
+  // times, twice recorded in docs/90 and docs/92 and once on run 48029539334.
+  // Pin the relationship instead of the number: it must fit the job's own cap
+  // and leave time for the evidence-publishing steps that run after it, which
+  // took 73 s + 3 s + 2 s + 11 s on that run.
+  const source = readFileSync(GESTURE, "utf8");
+  const ceilingMinutes = Number(source.match(/const timeoutMs = (\d+) \* 60 \* 1000;/)?.[1]);
+  assert.ok(Number.isFinite(ceilingMinutes), "the XCTest ceiling must be readable as whole minutes");
+
+  const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
+  // Find the job block that runs the audit, then that block's own cap. Scanning
+  // forward from the script name finds the NEXT job's timeout instead.
+  const lines = workflow.split("\n");
+  const auditAt = lines.findIndex((line) => line.includes("node scripts/ios-safari-audit.mjs"));
+  assert.ok(auditAt > 0, "the audit invocation must be in the workflow");
+  let cap = null;
+  for (let i = auditAt; i >= 0; i -= 1) {
+    const match = lines[i].match(/^ {4}timeout-minutes: (\d+)$/);
+    if (match) { cap = Number(match[1]); break; }
+  }
+  assert.ok(Number.isFinite(cap), "the job cap must be readable");
+
+  // Measured on 48029539334: the audit step itself used 1520 s of the job, of
+  // which 660 s was the XCTest ceiling. Everything else that has to happen —
+  // the retry attempt, and ~90 s of publishing that runs even on failure — must
+  // still fit.
+  const everythingElse = (1520 - 660) / 60;
+  const publishingAfter = 90 / 60;
+  // The audit can take the isolated retry path, so count the ceiling twice.
+  assert.ok(everythingElse + 2 * ceilingMinutes + publishingAfter <= cap,
+    `${ceilingMinutes} min ceiling counted twice does not fit the ${cap} min job cap`);
+});

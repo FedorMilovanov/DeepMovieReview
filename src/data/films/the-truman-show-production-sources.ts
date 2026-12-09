@@ -1206,7 +1206,7 @@ export const trumanProductionClaims: ProductionClaim[] = [
     status: "CONFIRMED",
   },
   {
-    id: "claim-hopper-two-days",
+    id: "claim-hopper-one-day",
     text: "Сам Хоппер рассказывал в интервью 1999 года об одном съёмочном дне и утверждал, что продюсер Скотт Рудин принял решение об увольнении после первого материала; эта трактовка остаётся мнением участника.",
     sourceIds: ["src-index-hopper-1999","src-latimes-hopper-1997"],
     status: "CONFIRMED",
@@ -1609,7 +1609,7 @@ export const trumanProductionClaims: ProductionClaim[] = [
   },
   {
     id: "claim-hopper-was-fired-or-left",
-    text: "Официальная формулировка — «творческие разногласия»; версия самого Хоппера — увольнение через два дня по договорённости Уира и Рудина; версии не согласуются в том, кто принял решение.",
+    text: "Официальная формулировка — «творческие разногласия». Сам Хоппер в интервью 1999 года говорил об одном съёмочном дне и о решении Рудина; пересказы в третичных источниках называют два дня. Расходятся и число дней, и то, кто принял решение.",
     sourceIds: ["src-wikipedia-truman", "src-simple-wiki", "src-unspooled-weir"],
     status: "DISPUTED",
   },

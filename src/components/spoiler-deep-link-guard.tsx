@@ -20,20 +20,38 @@ function currentHashId(): string | null {
  */
 export function SpoilerDeepLinkGuard({ spoilerLevel }: { spoilerLevel: SpoilerLevel }) {
   useEffect(() => {
-    function clearStaleHash() {
+    function syncHashTarget() {
       const targetId = currentHashId();
-      if (!targetId || document.getElementById(targetId)) return;
-
-      window.history.replaceState(
-        window.history.state,
-        "",
-        `${window.location.pathname}${window.location.search}`,
-      );
+      if (!targetId) return;
+      const target = document.getElementById(targetId);
+      if (!target) {
+        // A hash can survive a spoiler-level navigation even when its target is
+        // projected out of the DOM. Drop the fragment rather than advertise a
+        // hidden section the current spoiler contract forbids rendering.
+        window.history.replaceState(
+          window.history.state,
+          "",
+          `${window.location.pathname}${window.location.search}`,
+        );
+        return;
+      }
+      let revealed = false;
+      for (let node: HTMLElement | null = target; node; node = node.parentElement) {
+        if (node instanceof HTMLDetailsElement && !node.open) {
+          node.open = true;
+          revealed = true;
+        }
+      }
+      if (revealed) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
     }
 
-    clearStaleHash();
-    window.addEventListener("hashchange", clearStaleHash);
-    return () => window.removeEventListener("hashchange", clearStaleHash);
+    syncHashTarget();
+    window.addEventListener("hashchange", syncHashTarget);
+    window.addEventListener("popstate", syncHashTarget);
+    return () => {
+      window.removeEventListener("hashchange", syncHashTarget);
+      window.removeEventListener("popstate", syncHashTarget);
+    };
   }, [spoilerLevel]);
 
   return null;
