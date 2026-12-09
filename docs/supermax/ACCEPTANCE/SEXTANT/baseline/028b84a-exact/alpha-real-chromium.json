@@ -1,0 +1,27 @@
+{
+  "scope": "real Chromium synthetic translucent fixture; transparent PNG simulated audit input, black composite ground truth; NOT observed product or WebKit capture",
+  "browser": "153.0.8010.0",
+  "transparentPixel": [
+    128,
+    128,
+    128,
+    254
+  ],
+  "blackCompositePixel": [
+    127,
+    127,
+    127,
+    255
+  ],
+  "foreground": [
+    23,
+    23,
+    23,
+    1
+  ],
+  "newAccepts254AndReports": 4.5393376910781065,
+  "actualOpaqueCompositeContrast": 4.477362979380586,
+  "oldRejects254": true,
+  "newRejects253": true,
+  "opaque255Control": 4.5393376910781065
+}

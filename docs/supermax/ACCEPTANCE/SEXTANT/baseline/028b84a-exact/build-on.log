@@ -1,0 +1,51 @@
+
+> deep-movie-review@0.1.0 build
+> node scripts/assert-static-preview-routes.mjs && next build
+
+static preview-flag assertion: PASS — no static route reads the preview flag
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 64ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 35.3s
+  Running TypeScript ...
+  Finished TypeScript in 18.6s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/26) ...
+  Generating static pages using 1 worker (6/26) 
+  Generating static pages using 1 worker (12/26) 
+  Generating static pages using 1 worker (19/26) 
+✓ Generating static pages using 1 worker (26/26) in 951ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/preview-cover-reel
+├ ○ /apple-icon.png
+├ ƒ /film-stills/[file]
+├ ƒ /films
+├ ƒ /films/[slug]
+├ ƒ /films/[slug]/article
+├ ƒ /films/[slug]/dive
+├   /films/[slug]/making
+│ └ ● /films/the-truman-show/making
+├ ƒ /films/[slug]/session
+├ ƒ /films/[slug]/session/[sessionId]
+├ ƒ /films/[slug]/study/[studyId]
+├ ○ /icon.svg
+├ ○ /labs/living-frame
+├ ○ /labs/moral-lens
+├ ○ /labs/narrative-permission
+├ ○ /labs/relationship-observatory
+├ ○ /labs/scene-autopsy
+├ ○ /labs/six-lenses
+├ ○ /methodology
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

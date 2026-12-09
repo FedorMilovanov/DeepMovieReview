@@ -1,0 +1,980 @@
+{
+  "browser": "153.0.8010.0",
+  "scope": "extracted assertions only; exact 028 plus PULSE 0002v2 in scratch; synthetic API/DOM mutants, no full audit or AT/native",
+  "rows": [
+    {
+      "width": 390,
+      "scenario": "on-actual",
+      "titles": [
+        "Шоу Трумана",
+        "Форсаж"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated cards are exactly the entries the gate handed out",
+          "passed": true,
+          "details": {
+            "appendedCards": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp",
+                "upcoming": true
+              }
+            ],
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: every draft the gate hands out is a film the index lists",
+          "passed": true,
+          "details": {
+            "unknownDrafts": [],
+            "drafts": [
+              "Форсаж"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scenario": "on-empty",
+      "titles": [
+        "Шоу Трумана"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0,
+            "drafts": []
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": false,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0,
+            "drafts": []
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": false,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 1,
+            "clientWidth": 346,
+            "scrollWidth": 346,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 1,
+            "clientWidth": 346,
+            "scrollWidth": 346,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated cards are exactly the entries the gate handed out",
+          "passed": true,
+          "details": {
+            "appendedCards": [],
+            "drafts": []
+          }
+        },
+        {
+          "name": "home cover reel: every draft the gate hands out is a film the index lists",
+          "passed": false,
+          "details": {
+            "unknownDrafts": [],
+            "drafts": []
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scenario": "on-wrong-title",
+      "titles": [
+        "Шоу Трумана",
+        "SYNTHETIC WRONG DRAFT"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "SYNTHETIC WRONG DRAFT",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "SYNTHETIC WRONG DRAFT",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated cards are exactly the entries the gate handed out",
+          "passed": true,
+          "details": {
+            "appendedCards": [
+              {
+                "title": "SYNTHETIC WRONG DRAFT",
+                "poster": "/covers/cinematic-nocturnal-poster.webp",
+                "upcoming": true
+              }
+            ],
+            "drafts": [
+              {
+                "title": "SYNTHETIC WRONG DRAFT",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: every draft the gate hands out is a film the index lists",
+          "passed": false,
+          "details": {
+            "unknownDrafts": [
+              {
+                "title": "SYNTHETIC WRONG DRAFT",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ],
+            "drafts": [
+              "SYNTHETIC WRONG DRAFT"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scenario": "on-slug-only",
+      "titles": [
+        "Шоу Трумана",
+        "Форсаж"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated cards are exactly the entries the gate handed out",
+          "passed": true,
+          "details": {
+            "appendedCards": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp",
+                "upcoming": true
+              }
+            ],
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: every draft the gate hands out is a film the index lists",
+          "passed": true,
+          "details": {
+            "unknownDrafts": [],
+            "drafts": [
+              "Форсаж"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scenario": "on-disabled-arrow",
+      "titles": [
+        "Шоу Трумана",
+        "Форсаж"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": false,
+          "details": {
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated cards are exactly the entries the gate handed out",
+          "passed": true,
+          "details": {
+            "appendedCards": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp",
+                "upcoming": true
+              }
+            ],
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: every draft the gate hands out is a film the index lists",
+          "passed": true,
+          "details": {
+            "unknownDrafts": [],
+            "drafts": [
+              "Форсаж"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scenario": "off-actual",
+      "titles": [
+        "Шоу Трумана"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0,
+            "drafts": []
+          }
+        },
+        {
+          "name": "home cover reel: the draft API is empty while the gate is closed",
+          "passed": true,
+          "details": {
+            "previewGateOpen": false,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0,
+            "drafts": []
+          }
+        },
+        {
+          "name": "home cover reel: only the published card is in the DOM while the gate is closed",
+          "passed": true,
+          "details": {
+            "previewGateOpen": false,
+            "cards": 1,
+            "clientWidth": 346,
+            "scrollWidth": 346,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 1,
+            "clientWidth": 346,
+            "scrollWidth": 346,
+            "nextDisabled": true
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scenario": "on-actual",
+      "titles": [
+        "Шоу Трумана",
+        "Форсаж"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated cards are exactly the entries the gate handed out",
+          "passed": true,
+          "details": {
+            "appendedCards": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp",
+                "upcoming": true
+              }
+            ],
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: every draft the gate hands out is a film the index lists",
+          "passed": true,
+          "details": {
+            "unknownDrafts": [],
+            "drafts": [
+              "Форсаж"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scenario": "on-empty",
+      "titles": [
+        "Шоу Трумана"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0,
+            "drafts": []
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": false,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0,
+            "drafts": []
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": false,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 1,
+            "clientWidth": 1279,
+            "scrollWidth": 1279,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 1,
+            "clientWidth": 1279,
+            "scrollWidth": 1279,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated cards are exactly the entries the gate handed out",
+          "passed": true,
+          "details": {
+            "appendedCards": [],
+            "drafts": []
+          }
+        },
+        {
+          "name": "home cover reel: every draft the gate hands out is a film the index lists",
+          "passed": false,
+          "details": {
+            "unknownDrafts": [],
+            "drafts": []
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scenario": "on-wrong-title",
+      "titles": [
+        "Шоу Трумана",
+        "SYNTHETIC WRONG DRAFT"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "SYNTHETIC WRONG DRAFT",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "SYNTHETIC WRONG DRAFT",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated cards are exactly the entries the gate handed out",
+          "passed": true,
+          "details": {
+            "appendedCards": [
+              {
+                "title": "SYNTHETIC WRONG DRAFT",
+                "poster": "/covers/cinematic-nocturnal-poster.webp",
+                "upcoming": true
+              }
+            ],
+            "drafts": [
+              {
+                "title": "SYNTHETIC WRONG DRAFT",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: every draft the gate hands out is a film the index lists",
+          "passed": false,
+          "details": {
+            "unknownDrafts": [
+              {
+                "title": "SYNTHETIC WRONG DRAFT",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ],
+            "drafts": [
+              "SYNTHETIC WRONG DRAFT"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scenario": "on-slug-only",
+      "titles": [
+        "Шоу Трумана",
+        "Форсаж"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated cards are exactly the entries the gate handed out",
+          "passed": true,
+          "details": {
+            "appendedCards": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp",
+                "upcoming": true
+              }
+            ],
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: every draft the gate hands out is a film the index lists",
+          "passed": true,
+          "details": {
+            "unknownDrafts": [],
+            "drafts": [
+              "Форсаж"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scenario": "on-disabled-arrow",
+      "titles": [
+        "Шоу Трумана",
+        "Форсаж"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1,
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": false,
+          "details": {
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated cards are exactly the entries the gate handed out",
+          "passed": true,
+          "details": {
+            "appendedCards": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp",
+                "upcoming": true
+              }
+            ],
+            "drafts": [
+              {
+                "title": "Форсаж",
+                "poster": "/covers/cinematic-nocturnal-poster.webp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "home cover reel: every draft the gate hands out is a film the index lists",
+          "passed": true,
+          "details": {
+            "unknownDrafts": [],
+            "drafts": [
+              "Форсаж"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scenario": "off-actual",
+      "titles": [
+        "Шоу Трумана"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0,
+            "drafts": []
+          }
+        },
+        {
+          "name": "home cover reel: the draft API is empty while the gate is closed",
+          "passed": true,
+          "details": {
+            "previewGateOpen": false,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0,
+            "drafts": []
+          }
+        },
+        {
+          "name": "home cover reel: only the published card is in the DOM while the gate is closed",
+          "passed": true,
+          "details": {
+            "previewGateOpen": false,
+            "cards": 1,
+            "clientWidth": 1279,
+            "scrollWidth": 1279,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 1,
+            "clientWidth": 1279,
+            "scrollWidth": 1279,
+            "nextDisabled": true
+          }
+        }
+      ]
+    }
+  ]
+}
