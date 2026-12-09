@@ -108,6 +108,8 @@ assert.ok(AUDIT_BUDGET_MS <= JOB_CAP_MINUTES * 60 * 1000,
 //                          visit with a ~300-400 s heaviest healthy visit; 600 s
 //                          is the constant this job has always needed and sits
 //                          above that envelope.
+// 2 widths x 5 routes per engine: the matrix size, used only to report facts.
+const ROUTE_VISITS = selected.length * 2 * routes.length;
 const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? (RENDERED ? 600000 : 180000));
 // A single route must not be able to claim the entire pool: the clip below
 // already prevents it from exceeding the pool, and this states the intent.
