@@ -203,3 +203,21 @@ Measured with a read-only detached worktree of `main` and `git apply --check`, t
 So delivering this needs one patch and four small resolutions, not a re-litigation
 of the branch. It has not been applied: committing to `main`'s history is a
 decision for the owner of that history.
+
+### Resolution rule for the four conflicts
+
+Diffed against `main`, this branch's versions are supersets:
+
+| file | `main` | this branch | resolve |
+|---|---|---|---|
+| `scripts/lib/native-safari.mjs` | `const target = await read()` — no bound, `timeout = 45000` | `Promise.race` per-read bound, `expiredReads`, `SETTLE_BUDGET_MS = 3 × 60 s` | **take this branch whole**; `main`'s 45000 would reintroduce the budget that three CI runs showed cannot fit three 60 s reads |
+| `scripts/ios-safari-audit.mjs` | no phase/route in the fatal line, no screenshot try/catch | adds both, and the timing fields | **take this branch whole** |
+| `package.json` | shorter test list | only grows | union |
+| `tests/regression.test.ts` | both sides add tests | | genuine merge, mechanical |
+
+### The stability key is `main`'s, not this lane's
+
+`main:scripts/lib/native-safari.mjs:32` is the same
+`JSON.stringify(target)` comparison. The sensitivity to a sub-pixel float change
+described above is a pre-existing property of the shipped gate, and `differingKeys`
+is an instrument aimed at a defect that predates this branch.
