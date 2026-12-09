@@ -536,3 +536,20 @@ Run B — rebuild with `DMR_PREVIEW_CONTENT_ENABLED=false` and `DMR_SITE_URL=htt
 - Static `.next/server/app/sitemap.xml.body`: `/`, `/films`, `/methodology`, `/films/the-truman-show`, `/films/the-truman-show/making`. No draft/fixture slug (`the-fast-and-the-furious`, `second-fixture`) appears. Both fixtures carry `status: "fixture"` in `src/data/film-fixtures.ts` (lines 14 and 505).
 
 Observed conclusion: in these two runs the draft/fixture layer stayed out of sitemap, robots and the reel API, and both `/films` and the reel API honour the flag at request time on this build. Runtime behaviour of the routes was not exercised in Run B (static bodies only). Temporary checkout removed. No project sources, PR, or `main` modified.
+
+## WARDEN: main `c54249a` — static-preview guard and its residual holes (2026-12-09 ~05:05 UTC)
+
+Fresh pass on `main` exact `c54249a` (Next 16.4.5, Node 24.23.0). Facts observed:
+
+Guard exists on main: `scripts/assert-static-preview-routes.mjs`, wired into `package.json` `build` as `node scripts/assert-static-preview-routes.mjs && next build`. On the unmodified main tree it prints `PASS — no static route reads the preview flag` and exits 0. It treats a page as static when it has neither `export const dynamic` nor `export const revalidate = 0`, and skips any route containing a dynamic segment `[...]`; import resolution only follows double-quoted `from "..."` specifiers (lines 91, 114, 115).
+
+Synthetic probe of the guard's own logic (guard copied unmodified, fake `src/app` tree with one import hop to a fake `site-config`), four pages:
+- `/control` — direct `isPreviewContentEnabled()` import, no dynamic export → VIOLATION reported (positive control works).
+- `/films/[slug]` with `generateStaticParams` and direct flag read → NOT reported (skipped by the dynamic-segment rule).
+- `/forced` with `export const dynamic = "force-static"` and direct flag read → NOT reported.
+- `/quoted` — `import { getReel } from '@/lib/reel'` where `reel.ts` does `import { isPreviewContentEnabled } from '@/data/site-config'` (single quotes) → NOT reported.
+Total reported: 1 of 4.
+
+Relevance observed on main itself: `src/app/films/[slug]/page.tsx` (line 15 import, lines 38/47/70 flag reads), `.../article/page.tsx` (line 3, 15, 27) and `.../making/page.tsx` (line 7, 29, 40, 68 — including `generateStaticParams` at line 29) all read the flag inside dynamic-segment routes, which the guard skips by design. `making` for `the-truman-show` is the one prerendered film subpage observed in the prerender manifest.
+
+Runtime control (same build, `DMR_PREVIEW_CONTENT_ENABLED=true` at build, served with `false`): `/methodology` 200 46,409 bytes, `/labs/six-lenses` 200 23,774 bytes, `/films/the-truman-show/making` 200 800,448 bytes; `Форсаж` 0, `Second Fixture` 0, `В разработке` 0 in all three (the `making` page legitimately mentions `the-truman-show` 86 times). So no leak was demonstrated in this pass — the holes are in the guard's coverage, not a shown leak. Temporary checkout and probe tree removed. No project sources, PR, or `main` modified.
