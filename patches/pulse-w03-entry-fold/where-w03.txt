@@ -1,0 +1,78 @@
+
+== 390×844
+{
+ "h2": [
+  "1472 Утро, которое повторяется",
+  "6672 Продолжить чтение?",
+  "7396 ",
+  "9244 ",
+  "9949 ",
+  "10673 ",
+  "11091 ",
+  "14158 ",
+  "18449 ",
+  "19272 ",
+  "20818 ",
+  "22081 "
+ ],
+ "firstChapterTop": 1472,
+ "ps": [
+  "1569: «Шоу Трумана» начинается не с загадки, а с человека, которому можно по",
+  "1733: Труман Бёрбанк продаёт страховки в маленьком городе у моря. У него ест"
+ ],
+ "headerStuff": [
+  "0 script. h=0",
+  "0 script. h=0",
+  "64 article.articleShell h=6851",
+  "92 figure.filmEntryPlate h=325",
+  "417 header.sectionShell h=883",
+  "1335 section.sectionShell h=5252",
+  "6587 section.sectionShell h=362",
+  "6955 details.sectionShell h=67",
+  "14789 div.evidenceMapTopline h=13",
+  "14825 h3. h=25",
+  "14866 p. h=78",
+  "14959 p.evidenceBasis h=96",
+  "15079 dl.evidenceMapMeta h=124",
+  "15227 ul.evidenceMapSources h=84"
+ ]
+}
+
+== 1440×900
+{
+ "h2": [
+  "1841 Утро, которое повторяется",
+  "6435 Продолжить чтение?",
+  "7660 ",
+  "9151 ",
+  "9681 ",
+  "10320 ",
+  "10885 ",
+  "13223 ",
+  "15731 ",
+  "16529 ",
+  "17828 ",
+  "19154 "
+ ],
+ "firstChapterTop": 1841,
+ "ps": [
+  "1930: «Шоу Трумана» начинается не с загадки, а с человека, которому можно по",
+  "2096: Труман Бёрбанк продаёт страховки в маленьком городе у моря. У него ест"
+ ],
+ "headerStuff": [
+  "0 script. h=0",
+  "0 script. h=0",
+  "78 article.articleShell h=6657",
+  "106 figure.filmEntryPlate h=592",
+  "698 header.sectionShell h=901",
+  "1634 section.sectionShell h=4671",
+  "6304 section.sectionShell h=465",
+  "6775 details.sectionShell h=50",
+  "13838 div.evidenceMapTopline h=13",
+  "13873 h3. h=40",
+  "13929 p. h=26",
+  "13971 p.evidenceBasis h=78",
+  "14073 dl.evidenceMapMeta h=62",
+  "14158 ul.evidenceMapSources h=47"
+ ]
+}

@@ -1,0 +1,25 @@
+
+== 390×844: first article paragraph top=124px, visible buttons/controls=2, visible h2=[], scrollH=7515
+   0px header.siteHeader: CAUSTICS BEYOND THE FRAME Разделы 01 МЕНЮ
+   10px button.readingOutlineTrigger: Разделы 01
+   10px button.menuButton: МЕНЮ
+   92px figure.filmEntryPlate: РАЗБОР · 1998 · ПИТЕР УИР Что дороже: безопасная клетка, где всё устроено, — или истина, з
+   124px p.filmEntryPlateKicker: РАЗБОР · 1998 · ПИТЕР УИР
+   183px p.filmEntryPlateQuestion: Что дороже: безопасная клетка, где всё устроено, — или истина, за которую придётся заплати
+   321px p.filmEntryPlateMeta: 102 мин 58 с издания Редакционная иллюстрация · не кадр фильма
+   417px header.sectionShell: ФИЛЬМЫ ШОУ ТРУМАНА КИНОЖУРНАЛ · ПИТЕР УИР, 1998 Шоу Трумана: человек, который заметил каме
+   449px nav.breadcrumbs: ФИЛЬМЫ ШОУ ТРУМАНА
+   525px h1.articleTitle: Шоу Трумана: человек, который заметил камеру
+   674px p.articleStandfirst: Обычный день, знакомые лица и вещь, которой здесь быть не должно. Питер Уир рассказывает о
+
+== 1440×900: first article paragraph top=376px, visible buttons/controls=1, visible h2=[], scrollH=7024
+   0px header.siteHeader: CAUSTICS BEYOND THE FRAME ФИЛЬМЫ О ЖУРНАЛЕ Разделы 01
+   26px nav.siteNav: ФИЛЬМЫ О ЖУРНАЛЕ
+   17px button.readingOutlineTrigger: Разделы 01
+   106px figure.filmEntryPlate: РАЗБОР · 1998 · ПИТЕР УИР Что дороже: безопасная клетка, где всё устроено, — или истина, з
+   376px p.filmEntryPlateKicker: РАЗБОР · 1998 · ПИТЕР УИР
+   450px p.filmEntryPlateQuestion: Что дороже: безопасная клетка, где всё устроено, — или истина, за которую придётся заплати
+   628px p.filmEntryPlateMeta: 102 мин 58 с издания Редакционная иллюстрация · не кадр фильма
+   698px header.sectionShell: ФИЛЬМЫ ШОУ ТРУМАНА КИНОЖУРНАЛ · ПИТЕР УИР, 1998 Шоу Трумана: человек, который заметил каме
+   778px nav.breadcrumbs: ФИЛЬМЫ ШОУ ТРУМАНА
+   895px h1.articleTitle: Шоу Трумана: человек, который заметил камеру
