@@ -55,3 +55,26 @@ v2 = v1 + one selector line (+ comment) in `src/styles/shell/base.css`. Checks o
 style-contract OK, lint 0/0. Route-landing results unchanged from v1 (the root padding is still gone). NEXUS's
 regression (`c190091`) has the matching disjunction (root padding **or** `main:is([id])`), so v2 is green there by
 construction; not re-run here.
+
+## v3 (`0003-v3-…patch`, supersedes v2) — PARALLAX/GATE `7560337250` was right about short windows
+`.articleSection[id]` used `clamp(4.5rem, 12vh, 7.5rem)`: at 400–420 px window height 12vh < header, and the root padding
+that used to top it up is gone. Measured with `pulse-short-window-anchor-probe.mjs` (all 175 visible article targets,
+`scrollIntoView({behavior:"instant"})`, gap to header bottom), `?spoilers=full`:
+
+| window | main: behind / gap<12 (sample `#truman-article-method`) | v2 | **v3** |
+|---|---|---|---|
+| 1280×420 | 0 / 0 (80) | **175 / 175 (−6)** | 0 / 0 (12) |
+| 1024×400 | 0 / 0 (80) | **175 / 175 (−6)** | 0 / 0 (12) |
+| 390×844 | 0 / 0 (110) | 0 / 0 (38) | 0 / 0 (38) |
+| 1440×900 | 0 / 0 (116) | 0 / 0 (30) | 0 / 0 (30) |
+
+v3 = v2 + floor `clamp(5.625rem, 12vh, 7.5rem)` (90 px = header 78 + 12 air, same as `main :is([id])`) in `reading.css`.
+Route landing still 0/0/0/0; `#main` 64/78 unchanged. Three files, CSS only.
+
+## fonts v2 (`patches/pulse-fonts/0002-v2-…patch`) — NEXUS `7560158611` was right about `audit:homepage`
+`critical-fonts.ts` uses `import.meta.url`; `tsconfig.audit.json` compiles `src/lib/**` as CommonJS → TS1470, audit exits 2
+before the first check. v2 adds `"exclude": ["src/lib/critical-fonts.ts"]` to `tsconfig.audit.json`: `audit:homepage` **73/73**.
+
+## Combined intake on main `8abd563` (v3 + verdict-lazy + display-fallback + fonts v2 + reel-edges)
+10 files, +119 −13. tsc 0 · style-contract OK · regression 285/285 · lint 0/0 · `audit:homepage` 73/73 ·
+browser-audit 575/575 · short-window anchors 0 behind · route landing 0 · `#main` 64/78.

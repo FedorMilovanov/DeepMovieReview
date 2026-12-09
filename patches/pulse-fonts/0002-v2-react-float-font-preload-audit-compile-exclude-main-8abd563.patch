@@ -1,0 +1,92 @@
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 07ecfbe..49b91e2 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -2,6 +2,8 @@ import type { Metadata } from "next";
+ import "@fontsource-variable/inter";
+ import "@fontsource-variable/oswald";
+ import "@fontsource-variable/jetbrains-mono";
++import { preload } from "react-dom";
++import { criticalFontUrls } from "@/lib/critical-fonts";
+ import { ExperienceDiagnostics } from "@/components/experience/experience-diagnostics";
+ import { ExperienceQualityProvider } from "@/components/experience/experience-quality-provider";
+ import { MoralLensCursor } from "@/components/moral-lens-cursor";
+@@ -97,6 +99,12 @@ export const metadata: Metadata = {
+ };
+ 
+ export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
++  // React Float: the same hashed files the @fontsource CSS points at are
++  // announced in the document head during prerender, so the preload scanner
++  // starts them before the stylesheet is parsed. No copies, no second
++  // @font-face set. On dynamic routes the hint travels in the flight payload
++  // instead, which still starts the fetch earlier than the stylesheet does.
++  for (const href of criticalFontUrls) preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+   return (
+     <html lang="ru">
+       <body>
+diff --git a/src/lib/critical-fonts.ts b/src/lib/critical-fonts.ts
+new file mode 100644
+index 0000000..8f55b0a
+--- /dev/null
++++ b/src/lib/critical-fonts.ts
+@@ -0,0 +1,15 @@
++/**
++ * The six font files that draw the Russian first screen (latin + cyrillic of
++ * each family). Resolved through the bundler so the URLs are the very same
++ * hashed `/_next/static/media/...` files the @fontsource stylesheets request:
++ * a preload that does not match the stylesheet's URL byte for byte is a
++ * second download, not a head start.
++ */
++export const criticalFontUrls = [
++  new URL("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2", import.meta.url).pathname,
++  new URL("@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2", import.meta.url).pathname,
++  new URL("@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2", import.meta.url).pathname,
++  new URL("@fontsource-variable/oswald/files/oswald-cyrillic-wght-normal.woff2", import.meta.url).pathname,
++  new URL("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2", import.meta.url).pathname,
++  new URL("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-wght-normal.woff2", import.meta.url).pathname,
++] as const;
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index b2ea17a..dbd517f 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -8742,3 +8742,25 @@ test("a running-time absence is resolved against the measured runtime, not taken
+   );
+   assert.deepEqual(run(context(6177.792), {}), [], "with a locked edition the declaration is checkable and passes");
+ });
++
++test("critical fonts are preloaded through React Float, as the same hashed files the stylesheet requests", () => {
++  // #168: the earlier self-host + manual <head> attempt hung WebKit's load
++  // event and was reverted. This variant keeps the measured CLS gain through
++  // the mechanism Next itself uses for next/font — ReactDOM.preload() during
++  // prerender — and never ships a second copy of a font. Contract: the six
++  // critical files exist in the installed @fontsource packages, the layout
++  // announces exactly those, and no hand-written <head> or /public/fonts
++  // duplicate returns.
++  const layout = readFileSync("src/app/layout.tsx", "utf8");
++  const layoutJsx = layout.replace(/\/\/[^\n]*|\{\/\*[\s\S]*?\*\/\}|\/\*[\s\S]*?\*\//g, "");
++  assert.ok(!/<head[\s>]/.test(layoutJsx), "the root layout must not hand-write a <head>: Next owns it");
++  assert.match(layout, /preload\(href, \{ as: "font", type: "font\/woff2", crossOrigin: "anonymous" \}\)/, "fonts are announced with React Float");
++  assert.ok(!existsSync("public/fonts"), "no self-hosted copies: one URL per font file");
++  const source = readFileSync("src/lib/critical-fonts.ts", "utf8");
++  const files = [...source.matchAll(/new URL\("(@fontsource-variable\/[^"]+\.woff2)", import\.meta\.url\)/g)].map((m) => m[1]);
++  assert.equal(files.length, 6, "latin + cyrillic of the three families, nothing more: every preload competes with the hero image");
++  for (const file of files) assert.ok(existsSync(`node_modules/${file}`), `${file} must exist in the installed package: a preload of a missing file is a 404 the reader pays for`);
++  for (const family of ["inter", "oswald", "jetbrains-mono"]) for (const subset of ["latin", "cyrillic"]) {
++    assert.ok(files.some((f) => f.endsWith(`${family}-${subset}-wght-normal.woff2`)), `${family} ${subset} subset is critical for the Russian first screen`);
++  }
++});
+diff --git a/tsconfig.audit.json b/tsconfig.audit.json
+index 033f662..69069cb 100644
+--- a/tsconfig.audit.json
++++ b/tsconfig.audit.json
+@@ -19,5 +19,8 @@
+     "src/data/films/the-truman-show-production-sources.ts",
+     "src/lib/**/*.ts",
+     "src/data/**/*.ts"
++  ],
++  "exclude": [
++    "src/lib/critical-fonts.ts"
+   ]
+-}
+\ No newline at end of file
++}

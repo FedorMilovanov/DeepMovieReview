@@ -1,0 +1,65 @@
+diff --git a/src/styles/article/reading.css b/src/styles/article/reading.css
+index 21d6965..ec6f192 100644
+--- a/src/styles/article/reading.css
++++ b/src/styles/article/reading.css
+@@ -22,10 +22,12 @@
+ }
+ 
+ /* Anchors from the outline and from deep links land below the sticky header
+-   instead of under it. */
++   instead of under it. The floor is the header (78px) plus 12px of air: on a
++   short window (1280×420, 1024×400) 12vh is below the header height, and the
++   root no longer adds scroll padding on top of this margin. */
+ .articleSection[id],
+ .articleSection [id] {
+-  scroll-margin-block-start: calc(clamp(4.5rem, 12vh, 7.5rem) + env(safe-area-inset-top, 0px));
++  scroll-margin-block-start: calc(clamp(5.625rem, 12vh, 7.5rem) + env(safe-area-inset-top, 0px));
+ }
+ 
+ /* A figure reserves its own space before the file arrives: the ratio comes
+diff --git a/src/styles/primitives.css b/src/styles/primitives.css
+index b8da5ad..24c0185 100644
+--- a/src/styles/primitives.css
++++ b/src/styles/primitives.css
+@@ -1,7 +1,13 @@
++/* No `scroll-padding-top` on the root on purpose. Next's App Router
++   (layout-router scroll handler) treats the route fragment as "off screen"
++   when its top edge is above the root's scroll padding; with the sticky
++   header shorter than that padding, every client navigation from a page at
++   scrollY = 0 ended with scrollIntoView() on the route's LAST node (the film
++   page opened at the appendix, the home at #films). Anchors keep their
++   clearance through `scroll-margin-block-start` on `main :is([id])`. */
+ html {
+   background: var(--surface-canvas);
+   color-scheme: dark;
+-  scroll-padding-top: 86px;
+ }
+ 
+ body {
+@@ -275,10 +281,6 @@ h3 {
+ }
+ 
+ @media (max-width: 720px) {
+-  html {
+-    scroll-padding-top: 72px;
+-  }
+-
+   .shellGrid {
+     grid-template-columns: repeat(4, minmax(0, 1fr));
+   }
+diff --git a/src/styles/shell/base.css b/src/styles/shell/base.css
+index 6be67df..f817018 100644
+--- a/src/styles/shell/base.css
++++ b/src/styles/shell/base.css
+@@ -17,7 +17,10 @@
+ 
+   /* Anchors land under a sticky header without this: the header is 78px tall,
+      so a jump link puts the target's own top edge behind it. Declared here, in
+-     the layer that owns the shell, so every route inherits it. */
++     the layer that owns the shell, so every route inherits it. `main` itself is
++     the skip link's target (#main) and gets the same clearance: the root no
++     longer carries `scroll-padding-top` (see primitives.css). */
++  main:is([id]),
+   main :is([id]) {
+     scroll-margin-block-start: calc(78px + 0.75rem);
+   }

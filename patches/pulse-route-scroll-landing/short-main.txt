@@ -1,0 +1,4 @@
+1280×420: targets 175, behind header 0, gap<12px 0, sample {"truman-article-method":80}
+1024×400: targets 175, behind header 0, gap<12px 0, sample {"truman-article-method":80}
+390×844: targets 175, behind header 0, gap<12px 0, sample {"truman-article-method":110}
+1440×900: targets 175, behind header 0, gap<12px 0, sample {"truman-article-method":116}
