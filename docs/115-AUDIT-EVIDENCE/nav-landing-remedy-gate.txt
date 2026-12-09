@@ -1,0 +1,18 @@
+=== port=3215 expectation=top expected_exit=1 ===
+FAIL 1: expected top, got 46665/46665
+FAIL 2: expected top, got 46665/46665
+FAIL 3: expected top, got 46665/46665
+DIVE return: 0/3 matched top; failures=3
+exit=1
+=== port=3215 expectation=bottom expected_exit=0 ===
+PASS 1: /films/the-truman-show y=46665/46665, attribute=null, client-side=true, expected=bottom
+PASS 2: /films/the-truman-show y=46665/46665, attribute=null, client-side=true, expected=bottom
+PASS 3: /films/the-truman-show y=46665/46665, attribute=null, client-side=true, expected=bottom
+DIVE return: 3/3 matched bottom; failures=0
+exit=0
+=== port=3216 expectation=top expected_exit=0 ===
+PASS 1: /films/the-truman-show y=0/46665, attribute=smooth, client-side=true, expected=top
+PASS 2: /films/the-truman-show y=0/46665, attribute=smooth, client-side=true, expected=top
+PASS 3: /films/the-truman-show y=0/46665, attribute=smooth, client-side=true, expected=top
+DIVE return: 3/3 matched top; failures=0
+exit=0
