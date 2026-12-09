@@ -9,6 +9,8 @@ import { gzipSync } from "node:zlib";
 import { decodeEvidence, evidenceManifest } from "../scripts/lib/evidence-transfer.mjs";
 import { planEvidence, publishEvidence } from "../scripts/lib/evidence-publisher.mjs";
 import { appShellFailureExcerpt, iosTransportErrorExcerpt } from "../scripts/lib/ios-transport-history.mjs";
+// The transport check must not bless measurements taken from an unrelated server.
+import "./contrast-owned-server.test.mjs";
 
 const revision = "a".repeat(40), head = "b".repeat(40);
 
