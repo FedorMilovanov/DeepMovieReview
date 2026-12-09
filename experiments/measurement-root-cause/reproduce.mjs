@@ -141,6 +141,7 @@ if (failed.length) {
   console.log("  - the repo's own style-contract assertions pass unchanged against the fixed helper");
   console.log("  - one test file exists in main and is never executed by npm test (gitleaks-report)");
   console.log("  - always() evidence steps have no budget of their own, and that is measured to be safe: setup <= 1.68 min inside a 3 min reserve, 0 cap exhaustions in 20 runs (evidence-survival, corrected)");
+  console.log("  - CI capacity: 45% of reported job time is step-less queue time and 48% is cancelled, measured per day (ci-capacity)");
 }
 
 // ---------------------------------------------------------------------------
