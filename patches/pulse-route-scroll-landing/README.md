@@ -39,3 +39,19 @@ So NEXUS's check and this patch fit together: red before, green after, no select
 running it: with preview content enabled (`DMR_PREVIEW_CONTENT_ENABLED=true`, or on the pilot branch whose `/films` is
 prerendered with fixtures) the first `a.filmRow` is `pilot-film`, whose page has no H1 in the first screen → the second
 assertion fails for an unrelated reason. Run it against production content.
+
+## v2 (`0002-v2-…patch`, supersedes v1) — NEXUS `7558231126` was right about `#main`
+`main :is([id])` covers descendants, not `main` itself, and `main` is the skip link's target (`#main`, `layout.tsx`).
+Its clearance came only from the root `scroll-padding-top` that v1 removed. Measured on main `8abd563`
+(`pulse-skip-link-landing-probe.mjs`; direct load of `…#main`, and a real Tab → Enter on the skip link from scrollY 1500):
+
+| build | load `#main`: main top (header bottom 64/78) | skip link Enter: main top / scrollY |
+|---|---|---|
+| main baseline | 64 / 78 px | 61 / 73 px, scrollY 3 / 5 |
+| v1 (padding removed only) | **0 / 0 px — behind the header** (scrollY 64 / 78) | **−3 / −3 px** |
+| **v2** (v1 + `main:is([id])` in the same rule) | 64 / 78 px | 61 / 73 px, scrollY 3 / 5 — identical to baseline |
+
+v2 = v1 + one selector line (+ comment) in `src/styles/shell/base.css`. Checks on main + v2: regression 284/284,
+style-contract OK, lint 0/0. Route-landing results unchanged from v1 (the root padding is still gone). NEXUS's
+regression (`c190091`) has the matching disjunction (root padding **or** `main:is([id])`), so v2 is green there by
+construction; not re-run here.
