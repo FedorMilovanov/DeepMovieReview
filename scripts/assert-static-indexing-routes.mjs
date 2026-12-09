@@ -170,13 +170,27 @@ export function findFrozenRobots(pages, root = process.cwd()) {
     // request time. A route that declares a *static* robots literal still freezes
     // the build's answer, which is the defect — so `robots:` alone is not enough.
     const declares = declaresOwnRobots(page, root);
+    // A COMPUTED robots is not sufficient on its own. Without `force-dynamic` the
+    // route is still prerendered, so the computation runs once at build and the
+    // result is frozen — PARALLAX's second control: deleting the dynamic line and
+    // single-quoting the import kept this guard green while the served page said
+    // index,follow against robots.txt Disallow: /. Request-time evaluation needs
+    // BOTH a computed answer AND request rendering. A permanent noindex is the only
+    // exception, because it cannot contradict robots.txt whatever the build did.
     const answersAtRequestTime =
       declares.declared &&
-      (requestRendered ||
-        (!optedOut && (declares.evaluated || declares.permanentlyClosed)));
+      (requestRendered || (!optedOut && declares.permanentlyClosed));
     if (requestRendered || noCache) continue;
     if (answersAtRequestTime) continue;
-    violations.push({ route, page, reason: optedOut ? "force-static" : "inherits" });
+    violations.push({
+      route,
+      page,
+      reason: optedOut
+        ? "force-static"
+        : declares.declared
+          ? "frozen-answer" // it declares robots, but nothing makes it request-rendered
+          : "inherits",
+    });
   }
   return violations;
 }
@@ -201,11 +215,16 @@ if (invokedDirectly) {
       "static indexing assertion: PASS — every prerendered route decides its own indexing",
     );
   } else {
-    for (const { route, page } of violations) {
+    for (const { route, page, reason } of violations) {
       const listed = advertised.has(route) ? " and is listed in sitemap.xml" : "";
+      const because =
+        reason === "frozen-answer"
+          ? "declares robots but is still prerendered, so that answer is computed once at build"
+          : reason === "force-static"
+            ? 'is marked `dynamic = "force-static"`, which opts out of request rendering'
+            : "declares no robots";
       console.error(
-        `static indexing assertion: ${route} is prerendered${listed} but declares no robots` +
-          ` (${page}).\n` +
+        `static indexing assertion: ${route} ${because} (${page}).\n` +
           `  The root layout computes robots when its module is evaluated — at build time\n` +
           `  for a static route — so the build's answer is frozen into the served bytes and\n` +
           `  cannot follow a runtime DMR_SITE_INDEXING_ENABLED change.\n` +

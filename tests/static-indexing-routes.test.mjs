@@ -65,22 +65,46 @@ test("force-dynamic on the route clears it, because the layout is then read per 
   }
 });
 
-test("an explicit robots clears it ONLY when it is computed at request time", () => {
-  // This test used to assert the opposite — that any `robots:` in the route's own
-  // metadata is enough. PARALLAX's independent acceptance of #181 showed why that
-  // is wrong: a prerendered route with a literal robots freezes a build-time
-  // verdict exactly as inheriting one does. Only a computed answer counts.
+test("a computed robots alone is NOT enough — the route must also be request-rendered", () => {
+  // PARALLAX's second control on #181: deleting `dynamic = "force-dynamic"` while
+  // keeping a computed robots kept the guard green, because a prerendered route
+  // still evaluates that computation ONCE AT BUILD. Request-time evaluation needs
+  // both halves. This test used to assert the weaker (wrong) rule.
   const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
   try {
     writeTree(root, {
       "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
-      "src/app/computed/page.tsx": `import { siteIndexingEnabled } from "@/lib/site-indexing";
-export const metadata = { robots: siteIndexingEnabled() ? { index: true } : { index: false } };
-export default function C() { return null; }
+      "src/app/prerendered/page.tsx": `import { siteIndexingEnabled } from "@/lib/site-indexing";
+export function generateMetadata() { return { robots: siteIndexingEnabled() ? { index: true } : { index: false } }; }
+export default function P() { return null; }
+`,
+      "src/app/requested/page.tsx": `import { siteIndexingEnabled } from "@/lib/site-indexing";
+export const dynamic = "force-dynamic";
+export function generateMetadata() { return { robots: siteIndexingEnabled() ? { index: true } : { index: false } }; }
+export default function R() { return null; }
 `,
     });
-    assert.deepEqual(findFrozenRobots(["src/app/computed/page.tsx"], root), [],
-      "a route that computes its answer from the one switch is an answer");
+    const violations = findFrozenRobots(["src/app/prerendered/page.tsx", "src/app/requested/page.tsx"], root);
+    assert.deepEqual(violations.map((v) => v.route), ["/prerendered"],
+      "computed + prerendered is still frozen; computed + force-dynamic is the answer");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("deleting the dynamic line is caught — the mutant that survived the 15/15 suite", () => {
+  // Recorded as its own case because it is the one that got past me twice.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/methodology/page.tsx": `import { siteIndexingEnabled } from '@/lib/site-indexing';
+export function generateMetadata() { return { robots: siteIndexingEnabled() ? { index: true } : { index: false } }; }
+export default function M() { return null; }
+`,
+    });
+    const violations = findFrozenRobots(["src/app/methodology/page.tsx"], root);
+    assert.deepEqual(violations.map((v) => v.route), ["/methodology"]);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
