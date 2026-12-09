@@ -1,0 +1,1730 @@
+[
+  {
+    "w": 390,
+    "states": [
+      {
+        "state": "act-entry",
+        "url": "/films/the-truman-show/dive?act=sirius",
+        "ovfX": 0,
+        "scrollH": 9801,
+        "heads": [
+          "H1:Шоу Трумана",
+          "H2:Улика на утренней улице",
+          "H2:01 / До проверки",
+          "H2:02 / Три канала проверки",
+          "H3:Два уровня утверждения об одном ",
+          "H3:Снятие слоя ложной очевидности",
+          "H3:Сколько первоисточников стоит за",
+          "H2:03 / Проверка языка"
+        ],
+        "btns": [
+          {
+            "i": 0,
+            "text": "Меню",
+            "disabled": false,
+            "expanded": "false",
+            "pressed": null
+          },
+          {
+            "i": 1,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 2,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 3,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 4,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 5,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 6,
+            "text": "00:04:50 · Билборд Kaiser Chicken",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 7,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 8,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 9,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 10,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 11,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 12,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 13,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 14,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 15,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 16,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 17,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 18,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 19,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 20,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 21,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 22,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 23,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 24,
+            "text": "Зафиксировать исследование",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 25,
+            "text": "Удалить только выборы и заметку текущего акт",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 26,
+            "text": "Удалить все мои выборы и заметки этого фильм",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 27,
+            "text": "Закрыть улику ×",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          }
+        ]
+      },
+      {
+        "state": "click-1",
+        "clicked": "Меню",
+        "url": "/films/the-truman-show/dive?act=sirius",
+        "ovfX": 0,
+        "scrollH": 9801,
+        "heads": [
+          "H1:Шоу Трумана",
+          "H2:Улика на утренней улице",
+          "H2:01 / До проверки",
+          "H2:02 / Три канала проверки",
+          "H3:Два уровня утверждения об одном ",
+          "H3:Снятие слоя ложной очевидности",
+          "H3:Сколько первоисточников стоит за",
+          "H2:03 / Проверка языка"
+        ],
+        "btns": [
+          {
+            "i": 0,
+            "text": "Закрыть",
+            "disabled": false,
+            "expanded": "true",
+            "pressed": null
+          },
+          {
+            "i": 1,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 2,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 3,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 4,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 5,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 6,
+            "text": "00:04:50 · Билборд Kaiser Chicken",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 7,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 8,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 9,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 10,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 11,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 12,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 13,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 14,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 15,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 16,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 17,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 18,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 19,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 20,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 21,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 22,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 23,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 24,
+            "text": "Зафиксировать исследование",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 25,
+            "text": "Удалить только выборы и заметку текущего акт",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 26,
+            "text": "Удалить все мои выборы и заметки этого фильм",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 27,
+            "text": "Закрыть улику ×",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          }
+        ]
+      },
+      {
+        "state": "click-2",
+        "clicked": "00:03:30 · Прожектор «Сириус»",
+        "url": "/films/the-truman-show/dive?act=sirius",
+        "ovfX": 0,
+        "scrollH": 9801,
+        "heads": [
+          "H1:Шоу Трумана",
+          "H2:Улика на утренней улице",
+          "H2:01 / До проверки",
+          "H2:02 / Три канала проверки",
+          "H3:Два уровня утверждения об одном ",
+          "H3:Снятие слоя ложной очевидности",
+          "H3:Сколько первоисточников стоит за",
+          "H2:03 / Проверка языка"
+        ],
+        "btns": [
+          {
+            "i": 0,
+            "text": "Закрыть",
+            "disabled": false,
+            "expanded": "true",
+            "pressed": null
+          },
+          {
+            "i": 1,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 2,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 3,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 4,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 5,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 6,
+            "text": "00:04:50 · Билборд Kaiser Chicken",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 7,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 8,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 9,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 10,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 11,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 12,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 13,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 14,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 15,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 16,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 17,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 18,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 19,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 20,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 21,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 22,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 23,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 24,
+            "text": "Зафиксировать исследование",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 25,
+            "text": "Удалить только выборы и заметку текущего акт",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 26,
+            "text": "Удалить все мои выборы и заметки этого фильм",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 27,
+            "text": "Закрыть улику ×",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          }
+        ]
+      },
+      {
+        "state": "click-3",
+        "clicked": "00:03:30 · Прожектор «Сириус»",
+        "url": "/films/the-truman-show/dive?act=sirius",
+        "ovfX": 0,
+        "scrollH": 9801,
+        "heads": [
+          "H1:Шоу Трумана",
+          "H2:Улика на утренней улице",
+          "H2:01 / До проверки",
+          "H2:02 / Три канала проверки",
+          "H3:Два уровня утверждения об одном ",
+          "H3:Снятие слоя ложной очевидности",
+          "H3:Сколько первоисточников стоит за",
+          "H2:03 / Проверка языка"
+        ],
+        "btns": [
+          {
+            "i": 0,
+            "text": "Закрыть",
+            "disabled": false,
+            "expanded": "true",
+            "pressed": null
+          },
+          {
+            "i": 1,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 2,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 3,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 4,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 5,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 6,
+            "text": "00:04:50 · Билборд Kaiser Chicken",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 7,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 8,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 9,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 10,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 11,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 12,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 13,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 14,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 15,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 16,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 17,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 18,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 19,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 20,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 21,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 22,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 23,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 24,
+            "text": "Зафиксировать исследование",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 25,
+            "text": "Удалить только выборы и заметку текущего акт",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 26,
+            "text": "Удалить все мои выборы и заметки этого фильм",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 27,
+            "text": "Закрыть улику ×",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "w": 1440,
+    "states": [
+      {
+        "state": "act-entry",
+        "url": "/films/the-truman-show/dive?act=sirius",
+        "ovfX": 0,
+        "scrollH": 6939,
+        "heads": [
+          "H1:Шоу Трумана",
+          "H2:Улика на утренней улице",
+          "H2:01 / До проверки",
+          "H2:02 / Три канала проверки",
+          "H3:Два уровня утверждения об одном ",
+          "H3:Снятие слоя ложной очевидности",
+          "H3:Сколько первоисточников стоит за",
+          "H2:03 / Проверка языка"
+        ],
+        "btns": [
+          {
+            "i": 0,
+            "text": "Меню",
+            "disabled": false,
+            "expanded": "false",
+            "pressed": null
+          },
+          {
+            "i": 1,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 2,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 3,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 4,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 5,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 6,
+            "text": "00:04:50 · Билборд Kaiser Chicken",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 7,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 8,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 9,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 10,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 11,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 12,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 13,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 14,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 15,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 16,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 17,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 18,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 19,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 20,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 21,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 22,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 23,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 24,
+            "text": "Зафиксировать исследование",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 25,
+            "text": "Удалить только выборы и заметку текущего акт",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 26,
+            "text": "Удалить все мои выборы и заметки этого фильм",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 27,
+            "text": "Закрыть улику ×",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          }
+        ]
+      },
+      {
+        "state": "click-1",
+        "clicked": "Меню",
+        "url": "/films/the-truman-show/dive?act=sirius",
+        "ovfX": 0,
+        "scrollH": 6939,
+        "heads": [
+          "H1:Шоу Трумана",
+          "H2:Улика на утренней улице",
+          "H2:01 / До проверки",
+          "H2:02 / Три канала проверки",
+          "H3:Два уровня утверждения об одном ",
+          "H3:Снятие слоя ложной очевидности",
+          "H3:Сколько первоисточников стоит за",
+          "H2:03 / Проверка языка"
+        ],
+        "btns": [
+          {
+            "i": 0,
+            "text": "Закрыть",
+            "disabled": false,
+            "expanded": "true",
+            "pressed": null
+          },
+          {
+            "i": 1,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 2,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 3,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 4,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 5,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 6,
+            "text": "00:04:50 · Билборд Kaiser Chicken",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 7,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 8,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 9,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 10,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 11,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 12,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 13,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 14,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 15,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 16,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 17,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 18,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 19,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 20,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 21,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 22,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 23,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 24,
+            "text": "Зафиксировать исследование",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 25,
+            "text": "Удалить только выборы и заметку текущего акт",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 26,
+            "text": "Удалить все мои выборы и заметки этого фильм",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 27,
+            "text": "Закрыть улику ×",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          }
+        ]
+      },
+      {
+        "state": "click-2",
+        "clicked": "00:03:30 · Прожектор «Сириус»",
+        "url": "/films/the-truman-show/dive?act=sirius",
+        "ovfX": 0,
+        "scrollH": 6939,
+        "heads": [
+          "H1:Шоу Трумана",
+          "H2:Улика на утренней улице",
+          "H2:01 / До проверки",
+          "H2:02 / Три канала проверки",
+          "H3:Два уровня утверждения об одном ",
+          "H3:Снятие слоя ложной очевидности",
+          "H3:Сколько первоисточников стоит за",
+          "H2:03 / Проверка языка"
+        ],
+        "btns": [
+          {
+            "i": 0,
+            "text": "Закрыть",
+            "disabled": false,
+            "expanded": "true",
+            "pressed": null
+          },
+          {
+            "i": 1,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 2,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 3,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 4,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 5,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 6,
+            "text": "00:04:50 · Билборд Kaiser Chicken",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 7,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 8,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 9,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 10,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 11,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 12,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 13,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 14,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 15,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 16,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 17,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 18,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 19,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 20,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 21,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 22,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 23,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 24,
+            "text": "Зафиксировать исследование",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 25,
+            "text": "Удалить только выборы и заметку текущего акт",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 26,
+            "text": "Удалить все мои выборы и заметки этого фильм",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 27,
+            "text": "Закрыть улику ×",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          }
+        ]
+      },
+      {
+        "state": "click-3",
+        "clicked": "00:03:30 · Прожектор «Сириус»",
+        "url": "/films/the-truman-show/dive?act=sirius",
+        "ovfX": 0,
+        "scrollH": 6939,
+        "heads": [
+          "H1:Шоу Трумана",
+          "H2:Улика на утренней улице",
+          "H2:01 / До проверки",
+          "H2:02 / Три канала проверки",
+          "H3:Два уровня утверждения об одном ",
+          "H3:Снятие слоя ложной очевидности",
+          "H3:Сколько первоисточников стоит за",
+          "H2:03 / Проверка языка"
+        ],
+        "btns": [
+          {
+            "i": 0,
+            "text": "Закрыть",
+            "disabled": false,
+            "expanded": "true",
+            "pressed": null
+          },
+          {
+            "i": 1,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 2,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 3,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 4,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 5,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 6,
+            "text": "00:04:50 · Билборд Kaiser Chicken",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 7,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 8,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 9,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 10,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 11,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 12,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 13,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 14,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 15,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 16,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 17,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 18,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 19,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 20,
+            "text": "00:03:30 · Прожектор «Сириус»",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 21,
+            "text": "00:03:50 · Объяснение в тексте субтитров",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 22,
+            "text": "00:00:19 · Начальное интервью: текст субтитр",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 23,
+            "text": "00:02:50 · Жизнь по расписанию",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 24,
+            "text": "Зафиксировать исследование",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 25,
+            "text": "Удалить только выборы и заметку текущего акт",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 26,
+            "text": "Удалить все мои выборы и заметки этого фильм",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          },
+          {
+            "i": 27,
+            "text": "Закрыть улику ×",
+            "disabled": false,
+            "expanded": null,
+            "pressed": null
+          }
+        ]
+      }
+    ]
+  }
+]
