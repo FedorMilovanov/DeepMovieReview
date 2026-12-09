@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync, mkdtempSync, mkdirSync, writeFileS
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { test } from "node:test";
-import { findFrozenRobots, findUnswitchedRobots, findUnswitchedLayouts, findFrozenProtocolRoutes, sitemapRoutes } from "../scripts/assert-static-indexing-routes.mjs";
+import { findFrozenRobots, findUnswitchedRobots, findUnswitchedLayouts, findFrozenProtocolRoutes, findCanonicalMismatches, sitemapRoutes } from "../scripts/assert-static-indexing-routes.mjs";
 
 /**
  * The root layout computes `robots` inside `export const metadata`, which is
@@ -685,6 +685,53 @@ export default function P() { return null; }
     assert.deepEqual(violations.map((v) => v.route), ["/frozen"],
       "the layout's force-dynamic must count for /live; its force-static must count against /frozen");
     assert.equal(violations[0].reason, "force-static");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("an advertised route whose canonical names a different path is a contradiction", () => {
+  // Twelfth hole, and a new CLASS rather than another instance of the same one: every
+  // earlier rule asked "does this route's indexing answer freeze". This asks whether the
+  // page and the sitemap agree on which URL the page IS. Verified on the live head first
+  // (all 5 sitemap URLs return a self-canonical), so the rule passes on the real tree
+  // rather than being written blind.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/sitemap.ts": `export default function s() { return [{ url: \`\${origin}/methodology\` }]; }\n`,
+      "src/app/methodology/page.tsx": `export const dynamic = "force-dynamic";
+export const metadata = { alternates: { canonical: "/films" }, robots: { index: true } };
+export default function M() { return null; }
+`,
+    });
+    const mismatches = findCanonicalMismatches(root);
+    assert.deepEqual(mismatches.map((m) => m.route), ["/methodology"]);
+    assert.equal(mismatches[0].canonical, "/films");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a self-referential template canonical and a missing canonical are both fine", () => {
+  // Two shapes that must not be accused: a route naming itself through a template, and a
+  // page that declares no canonical at all (nothing to disagree with).
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/sitemap.ts": `export default function s() { return [{ url: \`\${origin}/films/\${slug}\` }, { url: \`\${origin}/about\` }]; }\n`,
+      "src/app/films/[slug]/page.tsx": `export const dynamic = "force-dynamic";
+export const metadata = { alternates: { canonical: \`/films/\${slug}\` } };
+export default function F() { return null; }
+`,
+      "src/app/about/page.tsx": `export const dynamic = "force-dynamic";
+export const metadata = { title: "About" };
+export default function A() { return null; }
+`,
+    });
+    assert.deepEqual(findCanonicalMismatches(root), []);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

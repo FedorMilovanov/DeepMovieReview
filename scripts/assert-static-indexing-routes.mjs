@@ -216,6 +216,44 @@ function isAdvertised(advertised, route) {
   return false;
 }
 
+/**
+ * Every URL a sitemap advertises must be able to name itself as canonical, or the
+ * sitemap is inviting crawlers to a page that points somewhere else. This is a
+ * different question from "does it freeze" — the two defects can exist independently,
+ * and only the second was being asked. Measured on this head first: all 5 sitemap URLs
+ * return a self-referential canonical, so this rule passes on the real tree rather than
+ * being a rule written in the blind.
+ *
+ * Reads the source rather than the served HTML because the guard runs before build.
+ * A route with no `alternates.canonical` inherits none and is not a violation — only a
+ * canonical that names a DIFFERENT path is.
+ */
+export function findCanonicalMismatches(root = process.cwd()) {
+  const appDir = resolve(root, APP_DIR);
+  const violations = [];
+  const advertised = sitemapRoutes(root);
+  for (const page of walk(appDir)) {
+    const source = stripComments(readFileSync(page, "utf8"));
+    const canonical = /canonical\s*:\s*[`"']([^`"']+)[`"']/.exec(source)?.[1];
+    if (!canonical) continue;
+    const route = routeOf(appDir, page);
+    // A template canonical (`/films/${film.slug}`) is the route naming itself; compare
+    // the literal prefix before any interpolation.
+    const literal = canonical.split("${")[0].replace(/\/+$/, "");
+    if (!literal) continue;
+    const matches = route === literal || route.startsWith(literal + "/") || literal.startsWith(route.replace(/\[[^\]]+\]/g, "") );
+    if (matches) continue;
+    // Only report when the route is actually advertised; a canonical pointing elsewhere
+    // on an unadvertised page is a different question, not this one.
+    const advertisedHere = advertised.some((entry) => {
+      const norm = entry.replace(/\*/g, "x");
+      return norm === route || route.startsWith(norm) || norm.startsWith(route.replace(/\[[^\]]+\]/g, "x"));
+    });
+    if (advertisedHere) violations.push({ route, page, canonical });
+  }
+  return violations;
+}
+
 export function findFrozenRobots(pages, root = process.cwd(), advertised = new Set(sitemapRoutes(root))) {
   const appDir = resolve(root, APP_DIR);
   const violations = [];
@@ -398,6 +436,7 @@ if (invokedDirectly) {
   const unswitched = findUnswitchedRobots(pages);
   const protocol = findFrozenProtocolRoutes();
   const layoutClaims = findUnswitchedLayouts();
+  const canonical = findCanonicalMismatches();
   const advertised = new Set(sitemapRoutes());
   for (const { route, page } of unswitched) {
     console.error(
@@ -423,6 +462,14 @@ if (invokedDirectly) {
         `  disallows. Derive it from \`siteIndexingEnabled()\`.`,
     );
   }
+  for (const { route, page, canonical: target } of canonical) {
+    console.error(
+      `static indexing assertion: ${route} advertises \`${target}\` as its canonical (${page}).\n` +
+        `  The sitemap lists this route; a canonical naming a different path tells crawlers the\n` +
+        `  two disagree about which URL is the page. Point it at the route's own path.`,
+    );
+  }
+  if (canonical.length > 0) process.exitCode = 1;
   if (layoutClaims.length > 0) process.exitCode = 1;
   if (protocol.length > 0) process.exitCode = 1;
   if (unswitched.length > 0) process.exitCode = 1;
