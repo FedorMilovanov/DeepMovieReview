@@ -32,6 +32,70 @@ try {
     console.log(`PASS ${width}: manual scroll retained (${initial} -> ${moved} -> ${settled})`);
     await page.close();
   }
+
+  // Cold entry (LUMEN e47e0341, #152). The router scrolls to page children it
+  // considers off-screen while the document stands at scrollTop 0, and the last
+  // call wins; a reader who clicked a card from /films therefore opened the film
+  // at its last node — «Продолжить чтение?», the closed appendix and the footer
+  // instead of the title. Measured through real clicks, not URL loads: a direct
+  // entry was never broken, which is why the older checks stayed green.
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    const page = await browser.newPage({ viewport: { width, height } });
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+
+    await page.goto(`${base}/films`, { waitUntil: "load" });
+    await page.evaluate(() => { window.scrollTo(0, 0); return document.fonts.ready; });
+    assert.equal(await page.evaluate(() => scrollY), 0, `${width}: the film list must stand at the top before the click`);
+    const card = page.locator("main a.filmRow:visible").first();
+    const href = (await card.getAttribute("href")) ?? "";
+    assert.ok(href.length > "/films/".length, `${width}: the film list links to a film`);
+    await card.click();
+    await page.waitForURL((url) => url.pathname.startsWith(href.split("?")[0]), { timeout: 15000 });
+    await page.waitForLoadState("load");
+    await page.evaluate(() => document.fonts.ready);
+    // The router settles late (the former correction window was 3.2s), so the
+    // reading is taken after a stable stretch, not once at 1.2s: a late jump to
+    // the bottom would otherwise pass as a good entry.
+    let settledY = -1;
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      await page.waitForTimeout(300);
+      settledY = await page.evaluate(() => Math.round(scrollY));
+    }
+
+    const landed = await page.evaluate(() => {
+      const heading = document.querySelector("main h1");
+      return {
+        headingTop: heading ? Math.round(heading.getBoundingClientRect().top) : null,
+        viewport: innerHeight,
+        documentHeight: document.documentElement.scrollHeight,
+      };
+    });
+    assert.ok(settledY <= 1, `${width}: the clicked film opens at ${settledY} of ${landed.documentHeight}, not at the top`);
+    assert.ok(
+      landed.headingTop !== null && landed.headingTop >= 0 && landed.headingTop < landed.viewport,
+      `${width}: the title must be in the first screen (top ${landed.headingTop}, viewport ${landed.viewport})`,
+    );
+    assert.deepEqual(errors, [], `${width}: no script errors on the cold entry`);
+    console.log(`PASS ${width}: cold entry lands at the top (${settledY}, title at ${landed.headingTop}px)`);
+    await page.close();
+  }
+
+  // The same mechanism on the second entry the owner named: the brand link is
+  // the masthead, and it must open the homepage at its hero, not mid-page.
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto(`${base}/films`, { waitUntil: "load" });
+    await page.evaluate(() => { window.scrollTo(0, 0); return document.fonts.ready; });
+    await page.locator(".siteHeader .brand").click();
+    await page.waitForURL((url) => url.pathname === "/", { timeout: 15000 });
+    await page.waitForLoadState("load");
+    await page.waitForTimeout(3000);
+    const y = await page.evaluate(() => Math.round(scrollY));
+    assert.ok(y <= 1, `390: the brand opens the homepage at ${y}, not at the top`);
+    console.log(`PASS 390: brand opens the homepage at the top (${y})`);
+    await page.close();
+  }
 } finally {
   await browser.close();
 }
