@@ -24,6 +24,34 @@ const newGestureReport = () => ({ revision: report.revision, phase: "not started
 const newGestureEvidence = () => ({ violations: [], incomplete: [], actions: [], screenshots: [] });
 let gestureReport = newGestureReport(), gestureEvidence = newGestureEvidence();
 const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "0.0.0.0", "-p", "3213"], { stdio: "inherit" });
+// The server must be READY before anything fetches from it.
+//
+// Measured on run 48256521856, job `Native iOS Safari`: `next start` was spawned
+// here and the first SSR baseline was fetched minutes later, but nothing waited
+// for the port. That run failed with `Native HTML baseline failed:
+// http://127.0.0.1:3213/films` - a connection refused, not a native defect - and
+// it was read as the known XCTest timeout because both arrive as "the job is
+// red". The repo's other server-owning scripts (`run-contrast-audit.mjs`, the
+// workflow's own preview step) already poll for readiness; this one did not.
+//
+// A refused connection here is an audit-harness failure, so it is asserted with
+// a named error and the server's own output, instead of surfacing later as a
+// misleading "baseline" failure from whichever fetch happens to be first.
+async function waitForHostServer(url, { attempts = 60, delayMs = 500 } = {}) {
+  let last;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    if (server.exitCode !== null) {
+      throw new Error(`The preview server exited (code ${server.exitCode}) before it served ${url}`);
+    }
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(2000) });
+      if (response.ok) return response.status;
+      last = `HTTP ${response.status}`;
+    } catch (error) { last = error.message; }
+    await new Promise(resolve => setTimeout(resolve, delayMs));
+  }
+  throw new Error(`The preview server never served ${url} within ${attempts * delayMs} ms (last: ${last})`);
+}
 const systemEnv = { ...process.env };
 delete systemEnv.DEVELOPER_DIR;
 let safari, restoreDeveloperDirectory, automation;
@@ -281,6 +309,9 @@ try {
   // SafariDriver measures the installed Safari layout but sends NO pointer or
   // touch actions. All four menu interactions remain mandatory in normal
   // MobileSafari/XCTest, with a stricter passive trusted-event/state oracle.
+  // Prove the server is serving before any baseline is fetched from it.
+  report.phase = "waiting for the preview server to serve before the first fetch";
+  await waitForHostServer("http://127.0.0.1:3213/films");
   for (const route of ["/", "/films", "/films/the-truman-show/article?spoilers=full", "/films/the-truman-show/making"]) {
     report.phase = `native iOS route ${route}`;
     await safari.goto(`http://127.0.0.1:3213${route}`);
