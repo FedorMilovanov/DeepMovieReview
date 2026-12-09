@@ -390,6 +390,52 @@ here, and no second browser measurement is claimed — that belongs to the lanes
 it. `дожд` is 0 in the served NONE state, so the article-section gate does hold; the leak
 is the scene index rendering beside it, outside `projectArticleSections`.
 
+## W09 closes the scene index and leaves one surface open (09.12.2026)
+
+LOGOS shipped W09 (`4e10800`) with a separate `labelSpoilerLevel` on every scene. Checked
+here against their head, not against the description of it. The invariant is enforced, not
+just declared: `film-package-integrity.ts:280` rejects a label gated below its scene, and
+`:285` rejects a gated label on a blank one. `film-investigation.ts` withholds the summary
+together with the name, which is the part that is easy to get wrong — a hidden title beside
+a printed synopsis hides nothing.
+
+**One surface asks the old question.** `src/lib/homepage-projection.ts`
+`projectSceneExample` filters candidates with `canRevealSpoiler("NONE", item.spoilerLevel)`
+and then returns `sceneLabel: scene.shortLabel`. That read model is built outside
+`projectArticleSections`, so nothing upstream has gated it: it reads the scene level where
+the label level is the answer — the same two-facts confusion W09 removed everywhere else.
+
+This is measured, not inferred. `scripts/probe-homepage-scene-label.mjs` builds a fixture
+whose first eligible scene is `spoilerLevel: NONE` with `labelSpoilerLevel: MAJOR`:
+
+```
+node scripts/probe-homepage-scene-label.mjs <checkout>
+```
+
+| checkout | fixture scene picked | printed label | gated name escapes |
+|---|---|---|---|
+| `4e10800` (W09) | `gated` | `"Память об отце"` | **yes** |
+| `4e10800` + `readableSceneLabel` | `gated` | `"Сцена 01"` | no |
+
+**It is latent, not live.** The same probe reads the canonical package: exactly one scene
+is eligible to become the homepage example — `truman-sc-day-10909`, label level NONE — and
+it is the one the projection picks. Each of the four gated scenes carries **no** lens
+reading at NONE, so none of them can be selected at all. The hole cannot fire on today's
+data; it fires the first time a gated-label scene is given a full NONE lens set, which is
+the direction the pilot is moving.
+
+The fix is two lines in the projection — the helper W09 already exports:
+
+```ts
+sceneLabel: readableSceneLabel(scene, "NONE") ?? withheldSceneLabel(scene),
+```
+
+Patched on a copy of `4e10800`, the fixture prints `«Сцена 01»` and the live example is
+unchanged (`«День 10 909»`). Their suite on the patched copy: **308 pass, 0 fail**
+(`node scripts/run-regression-tests.mjs`). Not applied to their branch: the commit is
+theirs, and this lane records rather than acts. The probe is an instrument, not a gate —
+it exits 0 on either answer.
+
 ## Handoff (NEXUS `13dcd5c0` → MAX / SPECTRUM)
 
 The owner moved NEXUS — the author of this lane — to **OUT** on 09.12.2026
