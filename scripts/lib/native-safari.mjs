@@ -110,6 +110,23 @@ export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_
       clearTimeout(expiredTimer);
     }
     const key = target?.ready === true ? JSON.stringify(target) : undefined;
+    // When two consecutive reads are ready but not identical, WHAT differs is the
+    // only thing that explains a loop which reaches ready=true and never reaches
+    // three identical samples. Measured on jobs 148008331743 and 147991444749:
+    //   obs=28, ready=true, stable=1, all five conditions true
+    // i.e. the target was ready and the sample kept changing, and the receipt
+    // named neither field. Record the keys whose values differ between this read
+    // and the previous one — key names only, never values, and only for keys the
+    // caller already returned — so the next occurrence names the moving field.
+    let differingKeys;
+    if (key !== undefined && previous !== undefined && key !== previous) {
+      try {
+        const before = JSON.parse(previous), after = target;
+        differingKeys = [...new Set([...Object.keys(before), ...Object.keys(after)])]
+          .filter((name) => JSON.stringify(before[name]) !== JSON.stringify(after[name]))
+          .slice(0, 8);
+      } catch { differingKeys = undefined; }
+    }
     stable = key && key === previous ? stable + 1 : 0;
     previous = key;
     observations++;
@@ -148,6 +165,7 @@ export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_
       : undefined;
     const pendingCount = Number.isInteger(target?.pendingCount) && target.pendingCount >= 0 ? target.pendingCount : undefined;
     recent.push({ ready: target?.ready === true, ...(readinessState ? { readinessState } : {}),
+      ...(differingKeys ? { differingKeys } : {}),
       ...(pendingCount ? { pendingCount, pending } : {}), stableMatches: stable, conditions, geometry,
       readMs: Math.max(0, now() - readStarted), elapsedMs: Math.max(0, now() - started) });
     if (recent.length > 3) recent.shift();
