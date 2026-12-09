@@ -604,3 +604,23 @@ directions — `force-dynamic` counts for, `force-static` counts against — ver
 
 Eleven holes: nine the guard missed, two it accused wrongly. Both directions only became
 visible after I stopped exclusively attacking it.
+
+## First end-to-end proof, not just unit tests (`97d61e5`)
+
+Eleven hole-hunts measured the guard statically. All of them could have been true while
+the guard did nothing, because nothing had shown it stopping a **real build**.
+
+```
+methodology: force-dynamic -> force-static
+npm run build -> exit 1, naming the route
+```
+
+Real tree: `build 0`, guard PASS inside it. Then one build, two runtimes: every indexable
+surface follows the switch; `robots.txt` flips `Allow: /` -> `Disallow: /`; sitemap 5 -> 0
+URLs; `/labs/moral-lens` stays `noindex` in both, which is correct rather than a defect.
+
+Branch totals: `npm test` **231/1** (`ffmpeg ENOENT`, pre-existing), guard **32/32**,
+`tsc` 0, `build` 0. Evidence: `docs/123-AXIOM/ab-head-baf8318/`.
+
+Lesson worth keeping: thoroughness about edge cases is not evidence that the mechanism
+works at all. One `npm run build` answered what eleven mutation rounds had not.
