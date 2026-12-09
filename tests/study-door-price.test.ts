@@ -106,3 +106,38 @@ test("the entry names the study's own gate, not a hardcoded phrase, in both stat
   assert.ok(endingGate.includes("финал"), "a differently gated study must name its own level");
   assert.ok(!endingGate.includes("значительные спойлеры"), "the hardcoded phrase must be gone");
 });
+
+// §31-bis. Measured on main `c54249a`, public build, Chromium 153, at
+// ?spoilers=none: the study's own threshold page printed
+//   «Откройте его, если готовы к значительным спойлерам…»
+//   «Открыть исследование · значительные спойлеры →»
+// while the link beside that sentence carried `?spoilers=major`, i.e. the level
+// is data (`projection.requiredLevel`). Same defect class as the entry copy: a
+// hardcoded phrase next to data that can change. The next two tests read the
+// real route file, so the phrase cannot come back.
+
+import { readFileSync } from "node:fs";
+
+// Same convention as regression.test.ts:182 — read from the repo root.
+const studyRouteSource = () => readFileSync("src/app/films/[slug]/study/[studyId]/page.tsx", "utf8");
+
+test("the study threshold page states its price from data, not a hardcoded level", () => {
+  const source = studyRouteSource();
+  assert.ok(
+    !source.includes("значительные спойлеры"),
+    "the gated page may not hardcode a level name next to projection.requiredLevel — measure, don't assume MAJOR",
+  );
+  assert.ok(
+    source.includes("spoilerLevelName(projection.requiredLevel)"),
+    "the price must be derived from the projection's requiredLevel",
+  );
+});
+
+test("the study threshold page describes the gate as a level, matching how the session threshold speaks", () => {
+  // The product already states this correctly in session-threshold.tsx:
+  // «Ссылка поднимает его до «{levelNames[required]}» — это видимый выбор».
+  // The threshold page must name the level, not promise an amorphous "significant spoilers".
+  const source = studyRouteSource();
+  assert.ok(source.includes("откроется на уровне"), "the threshold page must say which level opens the study");
+  assert.ok(source.includes("на вашем сейчас закрыто"), "and that it is closed at the reader's own level");
+});

@@ -11,7 +11,7 @@ import {
   resolveStudyIllustration,
 } from "@/data/scene-studies";
 import { projectSceneStudy, EPISTEMIC_LABELS } from "@/lib/scene-study";
-import { parseSpoilerLevel, withSpoilerQuery } from "@/lib/spoilers";
+import { parseSpoilerLevel, spoilerLevelName, withSpoilerQuery } from "@/lib/spoilers";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
 import { SceneStudy } from "@/components/film-study/scene-study";
 import { SpoilerLevelControl } from "@/components/spoiler-level-control";
@@ -75,10 +75,11 @@ export default async function FilmStudyPage({ params, searchParams }: StudyPageP
         <h1 id="study-gate-title">{projection.title}</h1>
         <p className="sectionIntro">
           Это исследование разбирает сцену, которая раскрывает существенный сюжетный поворот «{pkg.film.title}».
-          Откройте его, если готовы к значительным спойлерам, или начните с чтения статьи без спойлеров.
+          Оно откроется на уровне «{spoilerLevelName(projection.requiredLevel)}» — на вашем сейчас закрыто.
+          Поднимите уровень осознанно или начните с чтения статьи без спойлеров.
         </p>
         <div className="studyGateActions">
-          <Link className="buttonPrimary" href={withSpoilerQuery(pathname, projection.requiredLevel)}>Открыть исследование · значительные спойлеры →</Link>
+          <Link className="buttonPrimary" href={withSpoilerQuery(pathname, projection.requiredLevel)}>Открыть исследование · «{spoilerLevelName(projection.requiredLevel)}» →</Link>
           <Link className="studySecondary" href={withSpoilerQuery(`/films/${slug}`, "NONE")}>Читать статью без спойлеров →</Link>
         </div>
       </section>
