@@ -828,3 +828,21 @@ ffmpeg-absent case).
 Same rule as the first incident, one level finer: a delivery is a set of *changes*, not
 of files. Copying a file because "it is the one I edited" ships whatever else that file
 has learned on a branch the base never saw.
+
+## CI on the corrected head `41651ef` (09.12, ~20:37Z)
+
+`app-shell` — the job that was red on `7e280d28`, `b9044852` and `8f7840f` — **passed**.
+So did every other job that completed in that run: Accessibility axe (three engines),
+Actual AT (macos-15, windows-2022), all four contrast engines, CodeQL and Gitleaks,
+and the retained evidence uploads. `Native iOS Safari` was still `queued` when this was
+written; it is #166's lane and not this package's, and it has never been green on this
+branch's runs.
+
+Two reds from this block are now accounted for, and neither was a product defect left
+behind:
+- `app-shell` on `d5045b9` — my packaging error (whole-file copy, see above). Fixed and
+  re-run green on `41651ef`.
+- `reading-quality-audit.mjs:955` on `7e280d28` — never reproduced here (10/10 pass on the
+  unfixed tree); with `app-shell` green on the corrected head, the observable state is
+  consistent with the flaky/environmental explanation and inconsistent with a product
+  defect introduced by this package. It is still not proven, and is recorded as such.
