@@ -19,5 +19,8 @@
     "src/data/films/the-truman-show-production-sources.ts",
     "src/lib/**/*.ts",
     "src/data/**/*.ts"
+  ],
+  "exclude": [
+    "src/lib/critical-fonts.ts"
   ]
 }
