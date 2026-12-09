@@ -118,3 +118,58 @@ test("a character card's printed thesis is allowed at the reader's level", () =>
     "the known set of printed theses gated above the reader's level changed",
   );
 });
+
+// §41. The second shipped package, measured in the browser for the first time:
+// at ?spoilers=none the card prints
+//   <h3>Брайан О’Коннер / «Брайан Спилнер»</h3>
+// so the alias sits in `name`, and `name` has no level of its own — it prints at
+// every level by construction. `contradiction` beside it names the premise.
+//
+// This test pins the character-level fact rather than the sentence: a character
+// whose name carries an alternate identity must not do so at a level below the
+// one where that identity is revealed.
+test("a character's name does not carry an alias below the level that reveals it", () => {
+  // An alias is not detectable from text reliably, so the rule is stated where it
+  // can be: the name must not contain a second identity delimiter («…» or " / ")
+  // while the record is gated at NONE. That is the shape the defect had.
+  const offenders: string[] = [];
+  for (const pkg of filmPackages) {
+    if (pkg.film.status === "draft") continue; // drafts are gated below, not ignored
+    for (const projected of projectFilmModules(pkg.modules, "NONE")) {
+      if (projected.kind !== "characters") continue;
+      for (const character of projected.characters) {
+        if (/[«»]|\s\/\s/.test(character.name)) {
+          offenders.push(`${pkg.film.slug}: ${character.id} name=${character.name}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(
+    offenders,
+    [],
+    "a published film must not print a second identity in the name at NONE:\n  " + offenders.join("\n  "),
+  );
+});
+
+test("a draft that would leak if published is named, so publishing cannot happen quietly", () => {
+  // §41.3: the draft is unreachable in production, so its leaks are not visible to
+  // a reader today. That is precisely why they must be written down here: the day
+  // someone flips status to "published", this test is the one that says no.
+  const draftLeaks: string[] = [];
+  for (const pkg of filmPackages) {
+    if (pkg.film.status !== "draft") continue;
+    for (const projected of projectFilmModules(pkg.modules, "NONE")) {
+      if (projected.kind !== "characters") continue;
+      for (const character of projected.characters) {
+        if (/[«»]|\s\/\s/.test(character.name)) {
+          draftLeaks.push(`${pkg.film.slug}: ${character.id} name=${character.name}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(
+    draftLeaks,
+    ["the-fast-and-the-furious: ff-ch-brian name=Брайан О’Коннер / «Брайан Спилнер»"],
+    "the known draft leak changed: fix it and update this list, or a new one appeared",
+  );
+});
