@@ -865,3 +865,44 @@ FULL-документ отрисовался, меню было готово; ra
 ### 22.7 Новая голова
 
 `d41a7e4` (2 файла в `experiments/measurement-root-cause/`, +74/−24): `src`, `scripts`, `tests`, `.github`, `package.json`, lockfile побайтно те же, что на `eeeb9eba`. Дельта применяется без изменений (diff идентичен опубликованному патчу), гейты 133/133. Комментарий на #178 — #7549610163.
+
+## 23. Новая база main `8abd5639`: дельта проверена на объединённом дереве
+
+### 23.1 Что изменилось в main
+
+`c54249a5` → `8abd5639` (#182, «timeout fan-out collects, not cancels»), 4 файла, +85/−10:
+
+- `ci.yml`: `accessibility-axe` `timeout-minutes` 20 → 40, `rendered-contrast` 30 → 40; investigation readiness 30 → 120 с с именованным падением; app-shell — таймауты mobile/reading собираются в `engine_failures` (`set +e`, `PIPESTATUS`), reading 6m → 10m. `native-ios` — по-прежнему 50.
+- `scripts/accessibility-audit.mjs`: `INTERACTION_TIMEOUT_MS` 30 000 → 60 000 (комментарий: runs 48190382927 и 48237682419; при повторе на 60 с подозрение на observer-latch из LOGOS §25–26).
+- `tests/app-shell-engine-failure-isolation.test.mjs`: +1 тест (mobile/reading собираются, reading 10m).
+
+### 23.2 Объединённое дерево
+
+`git merge-tree --write-tree 8abd5639 d41a7e4` → exit 0, tree `badfe017c4bfd02a23c3e649f55e4222464441a3`, единственное авто-слияние — `scripts/accessibility-audit.mjs`. Merge-base #178 остаётся `c54249a5`. Дерево материализовано одноразовым commit-объектом `bb3d24130880da3f74f95a76a99a3a715ab8e448` (без ref, два родителя) в worktree `/tmp/w34`.
+
+### 23.3 Дельта на объединённом дереве
+
+- `git apply --check` чисто; применённый diff отличается от опубликованного патча только blob-id и смещением ханков на +8 строк (`@@ -68` → `@@ -76`, `@@ -207` → `@@ -215`, `@@ -285` → `@@ -293`, `@@ -649` → `@@ -657`).
+- Гейты, 10 файлов (budget, property, audit-module-evaluates, outline-spy, readiness, style, workflow-security, app-shell-engine-failure-isolation, native-xctest-timeout-evidence, test-inventory-containment): 143/143 с дельтой, 140/140 без неё (+3 — два бюджетных теста и smoke).
+- Полный `npm test` с дельтой: 244/244 + 284/284, exit 0. `npm run lint`: 0 warnings / 0 errors.
+
+### 23.4 Константы и расхождение
+
+| | голова #178 `d41a7e4` | объединённое дерево |
+|---|---|---|
+| `INTERACTION_TIMEOUT_MS` (`:46`) | 30 000 | 60 000 (из main) |
+| кап `accessibility-axe` / `rendered-contrast` | 20 / 30 | 40 / 40 |
+| `ROUTE_BUDGET_MS` (`:135`) | 180 000 / 600 000 | те же, литерал |
+| дедлайн создания страницы `min(CONTEXT_BUDGET_MS, INTERACTION_TIMEOUT_MS)` (`:298`) | 30 с | 60 с |
+
+| | `JOB_CAP_MINUTES` | резерв | сторожевой таймер axe / rendered | неиспользованный кап |
+|---|---|---|---|---|
+| чистая голова, объединённое дерево (`:79–80`) | литерал 20 / 30 | 3 | 17 / 27 мин | 23 / 13 мин при капе 40 |
+| дельта, объединённое дерево (`:89,94`) | из `ci.yml` = 40 / 40 | 5 | 35 / 35 мин | 5 / 5 мин |
+| дельта, голова #178 | из `ci.yml` = 20 / 30 | 5 | 15 / 25 мин | 5 / 5 мин |
+
+На объединённом дереве без дельты гейты 140/140 — расхождение не ловится ни одним существующим тестом; ловит только тест дельты «the watchdog is derived from the workflow's own cap». Перенастройка дельты под новую базу не нужна.
+
+### 23.5 Runs и комментарии
+
+Runs на `d41a7e4`: `48291574613` (Secret scanning) success; `48291574605` (CI) и `48291564014` (PR #178) стояли в очереди с 11:27Z на 11:40Z; CI на main `8abd5639` (`48290943073`) — в очереди с 11:23:50Z. PROVENANCE #7549742937 — merge-tree `badfe017` и константы прочитаны read-only, merged runtime не исполнялся. NEXUS #7549746329 — полоса publisher library (`tests/evidence-transfer.test.mjs`), не моя. Комментарий LUMEN — #7549815989.
