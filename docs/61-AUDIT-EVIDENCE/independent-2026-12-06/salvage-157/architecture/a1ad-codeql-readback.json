@@ -1,0 +1,70 @@
+{
+  "head": "a1ad3b618654eacea798222a8cba8ce2feea3ac8",
+  "evidenceCheck": {
+    "id": 148167760361,
+    "name": "Security evidence (javascript-codeql)",
+    "head_sha": "a1ad3b618654eacea798222a8cba8ce2feea3ac8",
+    "publisher": "github-actions",
+    "status": "completed",
+    "conclusion": "success",
+    "manifest": {
+      "revision": "a1ad3b618654eacea798222a8cba8ce2feea3ac8",
+      "sha256": "343dffb212e0f4eb1a6835dc725ac2c302f8814a7da3c6b9b4c1aefe4a2f646c",
+      "encoding": "gzip+base64",
+      "chunks": 69,
+      "bytes": 205765
+    },
+    "annotationRows": 69
+  },
+  "verification": "Node24 called repository scripts/lib/evidence-transfer.mjs decodeEvidence(check,rows,exactHead); validated chunk order/count, publisher/head/completion, compressed size/SHA; separately verified inner SARIF bytes/SHA",
+  "innerSARIF": {
+    "name": "javascript.sarif",
+    "bytes": 828593,
+    "sha256": "2f9b1ff45e6ce411a2f0b4cedba23c8023e5f00c1750a39e8e4ad24a1f6aebf8"
+  },
+  "payloadSummary": {
+    "revision": "a1ad3b618654eacea798222a8cba8ce2feea3ac8",
+    "results": [],
+    "failures": [
+      "AssertionError [ERR_ASSERTION]: CodeQL reported findings: js/http-to-file-access\n\n1 !== 0\n"
+    ]
+  },
+  "findings": [
+    {
+      "ruleId": "js/http-to-file-access",
+      "message": {
+        "text": "Write to file system depends on [Untrusted data](1)."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "scripts/ios-safari-audit.mjs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+            },
+            "region": {
+              "startLine": 472,
+              "startColumn": 46,
+              "endColumn": 77
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "failedJob": {
+    "id": 148166951276,
+    "run": 48264674268,
+    "failedStep": "Require complete clean analysis",
+    "publishedSARIFStep": "success",
+    "retainedSARIFStep": "success"
+  },
+  "interpretation": "Successful evidence transport preserves a failed source analysis verdict. Analyzer finding is not an exploitability verdict or proof of a new runtime vulnerability. No suppression or fix proposed.",
+  "limits": [
+    "Readback only; did not initiate Checks publication, CI or scan.",
+    "Original full hosted logs not downloaded; API steps + verified published SARIF examined.",
+    "This receipt deliberately excludes full SARIF/chunk content; hashes/API IDs allow exact readback.",
+    "PR181 moved to7dfd80f0; prior combined62PASS belongs only to old exact pair, not current181."
+  ]
+}
