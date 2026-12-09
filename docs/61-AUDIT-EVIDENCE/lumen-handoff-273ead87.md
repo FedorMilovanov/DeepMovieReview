@@ -112,3 +112,13 @@ MAX #7535068760: «зона LUMEN (натуральная речь/AT-слова
 ## 8. Чего я не проверял
 
 Hosted-логи и артефакты; реальный браузер; `npm ci`; полный `npm test` с ffmpeg; сборку `273ead87`; VoiceOver/Safari; итог шага 21 app-shell и `Native iOS Safari` на `273ead87` (ещё шли на момент readback).
+
+## 9. Дополнение: head ушёл на `1cac012b` (00:14:52Z)
+
+`273ead87..1cac012b6bd7633626d1e788dd6318a3a4cc57f5` — один файл, `scripts/accessibility-audit.mjs` (+9/−3): `INTERACTION_TIMEOUT_MS = 30000` (`:36`), `context.setDefaultTimeout(INTERACTION_TIMEOUT_MS)` (`:132`); `IDLE_TIMEOUT_MS = 8000` остаётся только для `waitForLoadState("networkidle")` (`:152`).
+
+- Это адресует §1.2: 8-секундный внутренний предел, обрезавший реальное ожидание scroll-spy на `?spoilers=full`, поднят до 30 с. Результат — на батарее нового head'а (на 00:17:35Z: Secret scanning success, CI pending).
+- §1.1 без изменений: `AUDIT_BUDGET_MS` 120 мин (`:53`), `ROUTE_BUDGET_MS` 180 с (`:62`), потолки 20/30 мин (`.github/workflows/ci.yml:736`, `:1043`); тест бюджета 7/7.
+- §1.3: неточный комментарий «page.evaluate and waitForFunction ignore setDefaultTimeout» остаётся (`:141–143`) и в тесте бюджета, хотя сама правка `1cac012b` исходит из того, что `waitForFunction` предел уважает.
+- Батарея `273ead87` прервана: `app-shell` отменён в 00:15:30Z на шаге 21 (concurrency-группа нового head'а), `Native iOS Safari` ещё шёл. «app-shell PASS на финальном head» для `273ead87` не установлен.
+- Остальные пункты §2 без изменений по построению: diff затрагивает один файл.
