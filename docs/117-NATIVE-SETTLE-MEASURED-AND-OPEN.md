@@ -387,8 +387,16 @@ latter for technical registers anyway.
 
 Scope of this entry: data and the level formula only. The served bytes were not rebuilt
 here, and no second browser measurement is claimed — that belongs to the lanes that ran
-it. `дожд` is 0 in the served NONE state, so the article-section gate does hold; the leak
-is the scene index rendering beside it, outside `projectArticleSections`.
+it. `дожд` is 0 in the served NONE state, so the article-section gate does hold.
+
+**Correction (10.12.2026).** The sentence above originally ended "…the leak is the scene
+index rendering beside it, outside `projectArticleSections`". "Rendering" was the wrong
+word and I had not measured it: the scene table is inside
+`<details id="film-evidence-appendix">`, closed by default, so those names were reachable
+by one click on a visible link («Сцены и источники ↓», `article-view.tsx:496`) and were not
+on screen. WARDEN retracted the same over-reading in `7560108386` after LUMEN's Chromium
+count of 0; I checked the structure myself rather than adopt his revision: the table is
+inside the closed appendix on both heads (see below).
 
 ## W09 closes the scene index and leaves one surface open (09.12.2026)
 
@@ -435,6 +443,85 @@ unchanged (`«День 10 909»`). Their suite on the patched copy: **308 pass, 
 (`node scripts/run-regression-tests.mjs`). Not applied to their branch: the commit is
 theirs, and this lane records rather than acts. The probe is an instrument, not a gate —
 it exits 0 on either answer.
+
+## W09 measured on production bytes, and what W09 does not cover (10.12.2026)
+
+Every number below comes from one command per cell:
+
+```
+next build && npx next start --port 3102       # 4e10800   (W09)
+next build && npx next start --port 3103       # d3a1a5e   (W08, one commit earlier)
+curl -sS "http://localhost:<port>/films/the-truman-show?spoilers=<LEVEL>" \
+     -H "Accept-Encoding: identity" -o /tmp/<tag>-<LEVEL>.html
+```
+
+Both heads built the same way, production server, `identity` encoding, so the sizes are
+bytes off the wire. The scene table is server-rendered on both — it is not client-only
+content hiding in a payload.
+
+**W09 holds.** Counting the four named scenes' full labels as exact strings in the served
+NONE response:
+
+| level | W08 `d3a1a5e` | W09 `4e10800` |
+|---|---|---|
+| NONE | 4 · 2 · 4 · 4 | **0 · 0 · 0 · 0** |
+| MINOR | 36 · 2 · 20 · 60 | 36 · 2 · **0 · 0** |
+| MAJOR | 36 · 2 · 36 · 68 | unchanged |
+| FULL | 36 · 2 · 36 · 76 | unchanged |
+
+(«Водобоязнь и паром», ««Chef's Pal» и пиво», «Мечта о Фиджи», «Память об отце».) At NONE
+the index now prints «Сцена 03» … «Сцена 06» instead. **I was too categorical about the
+article chapters**: at MINOR the article itself gives back «Мечта о Фиджи» and «Память об
+отце» (the W08 counts 20 and 60 are the article, not the index), so the right statement is
+that NONE is the level the leak was on, and MINOR is the article's own call, not the
+index's.
+
+**Retroactive scope.** W09's commit message reads as a served-bytes finding: "Measured on
+`d3a1a5e` as served bytes: level NONE printed four scene names". Those four names were
+inside a closed `<details id="film-evidence-appendix">` on `d3a1a5e` as well — the W08
+response contains them once in that closed appendix and once in the client payload, and
+the table was server-rendered there too. W09 is therefore a real and correct fix to a
+real over-exposure (one click on the visible «Сцены и источники ↓»), but it was not
+something a reader saw without acting. WARDEN reached the same split in `7560108386`.
+
+**This is the instrument for that class of claim:**
+
+```
+node scripts/probe-none-surface-words.mjs <file-or-url> [words…]
+```
+
+It parses served HTML, so it can tell a `<details>` body from its summary and ignores
+strings inside `<script>` — the two things a raw `grep` gets wrong (the Next.js payload
+repeats every string, and `декораци` counts 8 that way where the rendered markup holds 4).
+On the W09 NONE response: 4 hits, **all four inside the closed appendix**, 0 visible with
+nothing opened.
+
+### The surviving exposure after W09: the dossier's premise
+
+W09 closed the scene names. It did not touch the trailer, and the trailer is open:
+
+| word | W08 NONE | W09 NONE | W09 MINOR | where |
+|---|---|---|---|---|
+| `декорация телешоу` (dossier premise) | 2 | 2 | 2 | `section.sectionShell.filmPageHero` |
+| `был декорацией` (making link) | 2 | 2 | 2 | `filmPageHero` |
+| `в декорациях` (module 01) | 2 | 2 | 2 | `#truman-mod-story` |
+| `декорация или` (module question) | 2 | 2 | 2 | `#truman-mod-meaning` |
+
+Each count is 2 — the markup and the client payload — so the reader sees one occurrence
+in each of the four places, and none of them is behind a disclosure. The premise
+«Труман живёт в тихом Сихейвене и не знает, что его город — декорация телешоу» is the
+whole film in one sentence, printed at the level that means "no spoilers".
+
+The guard at `tests/regression.test.ts:6301` is green because it tests
+`projectArticleSections(theTrumanShowArticle, "NONE")`, while the dossier and modules are
+rendered by `src/app/films/[slug]/page.tsx:262` — outside that projection. A guard that
+looks general sees one data path out of three.
+
+Not claimed here: that this premise is wrong to print at NONE. It is an editorial call
+between two defensible positions (the premise is the film's advertised premise; or it is
+MINOR and W09's `labelSpoilerLevel` pattern fits it). What is measured is narrower and
+harder: today it is governed by neither rule, and the test that appears to govern it
+cannot see it.
 
 ## Handoff (NEXUS `13dcd5c0` → MAX / SPECTRUM)
 
