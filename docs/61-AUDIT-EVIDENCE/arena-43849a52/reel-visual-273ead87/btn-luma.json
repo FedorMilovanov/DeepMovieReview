@@ -1,0 +1,122 @@
+{
+  "btn-next-preview-1280-back.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 19.29
+  },
+  "btn-next-preview-1280-end.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 12.55
+  },
+  "btn-next-preview-1280-start.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 19.29
+  },
+  "btn-next-preview-1440-back.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 19.29
+  },
+  "btn-next-preview-1440-end.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 12.55
+  },
+  "btn-next-preview-1440-start.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 19.29
+  },
+  "btn-next-preview-390-back.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 19.29
+  },
+  "btn-next-preview-390-end.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 12.55
+  },
+  "btn-next-preview-390-start.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 19.29
+  },
+  "btn-next-preview-768-back.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 19.29
+  },
+  "btn-next-preview-768-end.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 12.55
+  },
+  "btn-next-preview-768-start.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 19.29
+  },
+  "btn-prev-preview-1280-back.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 12.55
+  },
+  "btn-prev-preview-1280-end.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 19.29
+  },
+  "btn-prev-preview-1280-start.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 12.55
+  },
+  "btn-prev-preview-1440-back.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 12.55
+  },
+  "btn-prev-preview-1440-end.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 19.29
+  },
+  "btn-prev-preview-1440-start.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 12.55
+  },
+  "btn-prev-preview-390-back.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 12.55
+  },
+  "btn-prev-preview-390-end.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 19.29
+  },
+  "btn-prev-preview-390-start.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 12.55
+  },
+  "btn-prev-preview-768-back.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 12.55
+  },
+  "btn-prev-preview-768-end.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 19.29
+  },
+  "btn-prev-preview-768-start.png": {
+    "w": 41,
+    "h": 41,
+    "meanLuma": 12.55
+  }
+}

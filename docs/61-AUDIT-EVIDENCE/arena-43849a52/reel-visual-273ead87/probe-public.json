@@ -1,0 +1,134 @@
+{
+  "mode": "public",
+  "base": "http://127.0.0.1:3214",
+  "results": [
+    {
+      "width": 390,
+      "start": {
+        "cards": 1,
+        "scrollWidth": 346,
+        "clientWidth": 346,
+        "scrollLeft": 0,
+        "overflow": 0,
+        "nextDisabled": true,
+        "prevDisabled": true
+      },
+      "clickBlocked": true,
+      "afterNext": {
+        "cards": 1,
+        "scrollWidth": 346,
+        "clientWidth": 346,
+        "scrollLeft": 0,
+        "overflow": 0,
+        "nextDisabled": true,
+        "prevDisabled": true
+      },
+      "backBlocked": true,
+      "afterBack": {
+        "cards": 1,
+        "scrollWidth": 346,
+        "clientWidth": 346,
+        "scrollLeft": 0,
+        "overflow": 0,
+        "nextDisabled": true,
+        "prevDisabled": true
+      }
+    },
+    {
+      "width": 768,
+      "start": {
+        "cards": 1,
+        "scrollWidth": 682,
+        "clientWidth": 682,
+        "scrollLeft": 0,
+        "overflow": 0,
+        "nextDisabled": true,
+        "prevDisabled": true
+      },
+      "clickBlocked": true,
+      "afterNext": {
+        "cards": 1,
+        "scrollWidth": 682,
+        "clientWidth": 682,
+        "scrollLeft": 0,
+        "overflow": 0,
+        "nextDisabled": true,
+        "prevDisabled": true
+      },
+      "backBlocked": true,
+      "afterBack": {
+        "cards": 1,
+        "scrollWidth": 682,
+        "clientWidth": 682,
+        "scrollLeft": 0,
+        "overflow": 0,
+        "nextDisabled": true,
+        "prevDisabled": true
+      }
+    },
+    {
+      "width": 1280,
+      "start": {
+        "cards": 1,
+        "scrollWidth": 1137,
+        "clientWidth": 1137,
+        "scrollLeft": 0,
+        "overflow": 0,
+        "nextDisabled": true,
+        "prevDisabled": true
+      },
+      "clickBlocked": true,
+      "afterNext": {
+        "cards": 1,
+        "scrollWidth": 1137,
+        "clientWidth": 1137,
+        "scrollLeft": 0,
+        "overflow": 0,
+        "nextDisabled": true,
+        "prevDisabled": true
+      },
+      "backBlocked": true,
+      "afterBack": {
+        "cards": 1,
+        "scrollWidth": 1137,
+        "clientWidth": 1137,
+        "scrollLeft": 0,
+        "overflow": 0,
+        "nextDisabled": true,
+        "prevDisabled": true
+      }
+    },
+    {
+      "width": 1440,
+      "start": {
+        "cards": 1,
+        "scrollWidth": 1279,
+        "clientWidth": 1279,
+        "scrollLeft": 0,
+        "overflow": 0,
+        "nextDisabled": true,
+        "prevDisabled": true
+      },
+      "clickBlocked": true,
+      "afterNext": {
+        "cards": 1,
+        "scrollWidth": 1279,
+        "clientWidth": 1279,
+        "scrollLeft": 0,
+        "overflow": 0,
+        "nextDisabled": true,
+        "prevDisabled": true
+      },
+      "backBlocked": true,
+      "afterBack": {
+        "cards": 1,
+        "scrollWidth": 1279,
+        "clientWidth": 1279,
+        "scrollLeft": 0,
+        "overflow": 0,
+        "nextDisabled": true,
+        "prevDisabled": true
+      }
+    }
+  ]
+}
