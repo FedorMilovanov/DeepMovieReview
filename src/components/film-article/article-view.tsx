@@ -19,7 +19,7 @@ import type {
 } from "@/lib/film-package";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { illustrationView } from "@/data/film-illustrations";
-import { accessibleImageAlt } from "@/lib/presentation-labels";
+import { accessibleImageAlt, formatSignatureDate } from "@/lib/presentation-labels";
 import { ClaimLedgerNote } from "@/components/claim-ledger-note";
 import type { ArticleMeasurementView, ArticleProjection } from "@/lib/film-article";
 import { articleReadingMinutes } from "@/lib/film-article";
@@ -485,6 +485,11 @@ export function ArticleView({
         <p className="articleStandfirst">{article.standfirst}</p>
         <div className="articleByline">
           <span>{article.byline.author}</span>
+          <span>
+            {article.byline.reviewedAt
+              ? `редакция ${article.byline.editorialRevision} · ${formatSignatureDate(article.byline.reviewedAt)}`
+              : `черновик · ${article.byline.editorialRevision}`}
+          </span>
           <span>≈ {readingMinutes} мин {complete ? "чтения" : "открытого текста"}</span>
         </div>
         <p className="articleReadingNote">{complete ? "Открыт весь текст, включая финал." : spoilerLevel === "NONE" ? "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»." : "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."}</p>

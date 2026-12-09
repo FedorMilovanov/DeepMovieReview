@@ -355,3 +355,10 @@ export const evidenceUnreadableLabels: Record<"unrecorded" | "pending", string> 
   unrecorded: "основа проверки не записана в журнале",
   pending: evidenceBasisOutcomeLabels.pending,
 };
+
+/** `2026-10-28` → `28.10.2026`. The article's signature line names the revision
+ * the reader is actually looking at, with its date in the site's date voice. */
+export function formatSignatureDate(iso: string): string {
+  const [year, month, day] = iso.split("-");
+  return `${day}.${month}.${year}`;
+}

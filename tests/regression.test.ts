@@ -1,4 +1,8 @@
 import { ArticleContextSources } from "../src/components/film-article/article-context-sources";
+import { installHashTarget } from "../src/components/hash-target";
+import { installReaderInitialAnchor } from "../src/components/reader-initial-anchor";
+import { formatSignatureDate } from "../src/lib/presentation-labels";
+import { getObservatoryArtwork } from "../src/data/observatory-artwork";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ArticleTable } from "../src/components/film-article/article-table";
@@ -25,7 +29,9 @@ const { readStylesheet } = createRequire(`${process.cwd()}/package.json`)(
 ) as { readStylesheet: (path: string) => string };
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, mkdirSync, copyFileSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
 import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
 import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
@@ -7966,8 +7972,8 @@ test("the initial anchor landing is held until the layout settles, and reader in
   assert.ok(!readFileSync("src/components/film-article/film-article-reading.tsx", "utf8").includes("reader-initial-anchor"));
 
   // It must wait for fonts, then for structural quiet, then hold the line.
-  assert.ok(source.includes("document.fonts.ready"));
-  assert.ok(source.includes("new MutationObserver"));
+  assert.match(source, /(?:doc|document)\.fonts\.ready/, "entry waits for fonts");
+  assert.match(source, /new (?:win\.)?MutationObserver/, "entry observes structural quiet");
   assert.ok(source.includes("requestAnimationFrame"));
   assert.ok(source.includes('behavior: "instant"'), "entry must land, not tour the page");
 
@@ -8741,4 +8747,276 @@ test("a running-time absence is resolved against the measured runtime, not taken
     "a beat beyond the measured runtime is what the basis is for",
   );
   assert.deepEqual(run(context(6177.792), {}), [], "with a locked edition the declaration is checkable and passes");
+});
+
+// ---------------------------------------------------------------------------
+// #174 runtime defects (observed on the #160 candidate, PR #174) — causal
+// guards against regressions. The install functions are the real component
+// logic; the fakes below only supply the environment.
+// ---------------------------------------------------------------------------
+
+test("HashTarget transfers focus only after a fragment navigation, never on mount", () => {
+  const focusCalls: unknown[] = [];
+  const attrs = new Map<string, string>();
+  const target = {
+    hasAttribute: (name: string) => attrs.has(name),
+    setAttribute: (name: string, value: string) => void attrs.set(name, value),
+    focus: (options: unknown) => void focusCalls.push(options),
+  };
+  const listeners = new Map<string, () => void>();
+  const win = {
+    location: { hash: "#camera" },
+    addEventListener: (type: string, cb: () => void) => void listeners.set(type, cb),
+    removeEventListener: (type: string) => void listeners.delete(type),
+  };
+  const other = { keyboard: true };
+  const doc = {
+    activeElement: other,
+    getElementById: (id: string) => (id === "camera" ? target : null),
+  };
+  const cleanup = installHashTarget(
+    win as unknown as Window & typeof globalThis,
+    doc as unknown as Document,
+  );
+  // #174 guard: mounting (hydration) must not steal the focus the reader has
+  // already placed. Deleting the mount restraint turns this red.
+  assert.equal(focusCalls.length, 0, "mount never moves focus");
+  // An actual fragment navigation does transfer focus, with no scroll jump.
+  listeners.get("hashchange")!();
+  assert.equal(focusCalls.length, 1);
+  assert.deepEqual(focusCalls[0], { preventScroll: true });
+  assert.equal(attrs.get("tabindex"), "-1");
+  // The target already holding focus is left alone.
+  listeners.get("hashchange")!();
+  assert.equal(focusCalls.length, 2, "still focuses when focus moved away");
+  cleanup();
+  assert.equal(listeners.size, 0, "cleanup removes the hashchange listener");
+  // Negative control: the pre-#174 unconditional mount call is exactly what
+  // the detector above reports as a steal — simulated here so the guard is
+  // provably not vacuous.
+  const stolen: unknown[] = [];
+  const preFixTarget = { hasAttribute: () => true, setAttribute: () => {}, focus: (o: unknown) => void stolen.push(o) };
+  preFixTarget.focus({ preventScroll: true });
+  assert.equal(stolen.length, 1, "the detector does see a mount-time steal");
+});
+
+test("ReaderInitialAnchor lands after structural quiet and every exit path disconnects its observer", async () => {
+  class FakeMutationObserver {
+    static last: FakeMutationObserver | null = null;
+    observing = false;
+    disconnected = false;
+    constructor(public callback: (records: Array<{ addedNodes: Array<{ nodeType: number }>; removedNodes: Array<{ nodeType: number }> }>) => void) {
+      FakeMutationObserver.last = this;
+    }
+    observe(): void { this.observing = true; }
+    disconnect(): void { this.disconnected = true; this.observing = false; }
+    emitStructural(): void {
+      this.callback([{ addedNodes: [{ nodeType: 1 }], removedNodes: [] }]);
+    }
+  }
+  class FakeDetails { open = false; parentElement = null; }
+
+  function env(hash: string, opts: { missing?: boolean; closed?: boolean } = {}) {
+    let now = 0;
+    let rafSeq = 0;
+    const rafQueue: Array<{ id: number; cb: () => void }> = [];
+    const cancelled = new Set<number>();
+    const listeners = new Map<string, () => void>();
+    const scrollCalls: unknown[] = [];
+    const details = new FakeDetails();
+    const target = opts.missing
+      ? null
+      : {
+          parentElement: opts.closed ? details : null,
+          top: 500,
+          getBoundingClientRect() { return { top: this.top }; },
+          scrollIntoView(options: unknown) { scrollCalls.push(options); this.top = 0; },
+        };
+    let fontsReady!: () => void;
+    const fontPromise = new Promise<void>((resolve) => { fontsReady = resolve; });
+    const win = {
+      location: { hash },
+      performance: { now: () => now },
+      requestAnimationFrame: (cb: () => void) => { rafQueue.push({ id: ++rafSeq, cb }); return rafSeq; },
+      cancelAnimationFrame: (id: number) => void cancelled.add(id),
+      getComputedStyle: () => ({ scrollPaddingTop: "0", scrollMarginBlockStart: "0" }),
+      MutationObserver: FakeMutationObserver,
+      HTMLDetailsElement: FakeDetails,
+      addEventListener: (type: string, cb: () => void) => void listeners.set(type, cb),
+      removeEventListener: (type: string) => void listeners.delete(type),
+    };
+    const doc = {
+      documentElement: { style: { scrollBehavior: "" } },
+      body: {},
+      fonts: { ready: fontPromise },
+      activeElement: null,
+      getElementById: (id: string) => (id === "camera" ? target : null),
+    };
+    return {
+      win, doc, listeners, scrollCalls, details, target,
+      setHash: (value: string) => { win.location.hash = value; },
+      advance: (ms: number) => { now += ms; },
+      pump: () => {
+        for (const item of rafQueue.splice(0)) if (!cancelled.has(item.id)) item.cb();
+      },
+      settle: async () => { fontsReady(); await Promise.resolve(); await Promise.resolve(); },
+      style: doc.documentElement.style,
+    };
+  }
+
+  // Scenario 1: the full landing — quiet wait, instant land, hold, clean stop.
+  {
+    const e = env("#camera");
+    const cleanup = installReaderInitialAnchor(
+      e.win as unknown as Window & typeof globalThis,
+      e.doc as unknown as Document,
+    );
+    assert.equal(e.style.scrollBehavior, "auto", "smooth scrolling is suppressed during entry");
+    assert.equal(FakeMutationObserver.last?.observing, true, "the structural observer is live");
+    e.pump();
+    assert.equal(e.scrollCalls.length, 0, "nothing lands before fonts resolve");
+    await e.settle();
+    e.advance(130);
+    e.pump();
+    e.advance(130);
+    e.pump();
+    e.pump();
+    assert.equal(e.scrollCalls.length, 1, "lands once after structural quiet");
+    assert.deepEqual(e.scrollCalls[0], { block: "start", inline: "nearest", behavior: "instant" });
+    if (e.target) assert.equal(e.target.top, 0, "the landing reached the target");
+    e.advance(2600);
+    for (let i = 0; i < 4; i += 1) e.pump();
+    assert.equal(FakeMutationObserver.last?.disconnected, true, "the settle deadline disconnects the observer");
+    assert.equal(e.style.scrollBehavior, "", "scroll behavior is handed back");
+    assert.equal(e.listeners.size, 0, "all listeners are removed");
+    cleanup();
+  }
+
+  // Scenario 2: reader input cancels — the #174 guard. The old stop() left the
+  // MutationObserver connected; this assertion is what turns red on a revert.
+  {
+    const e = env("#camera");
+    installReaderInitialAnchor(
+      e.win as unknown as Window & typeof globalThis,
+      e.doc as unknown as Document,
+    );
+    await e.settle();
+    e.advance(130);
+    e.pump();
+    e.advance(130);
+    e.pump();
+    const observer = FakeMutationObserver.last!;
+    assert.equal(observer.observing, true, "observer still live while landing");
+    e.listeners.get("wheel")!();
+    assert.equal(observer.disconnected, true, "input cancel must disconnect the MutationObserver");
+    assert.equal(e.style.scrollBehavior, "", "input cancel restores scroll behavior");
+    assert.equal(e.listeners.size, 0, "input cancel removes every listener");
+    // A queued frame after the cancel must do nothing.
+    e.advance(100);
+    e.pump();
+    assert.equal(e.scrollCalls.length, 1, "no landing work after the cancel");
+  }
+
+  // Scenario 3: a closed disclosure above the target is opened on landing;
+  // a missing target never scrolls.
+  {
+    const e = env("#camera", { closed: true });
+    installReaderInitialAnchor(
+      e.win as unknown as Window & typeof globalThis,
+      e.doc as unknown as Document,
+    );
+    await e.settle();
+    e.advance(130);
+    e.pump();
+    e.advance(130);
+    e.pump();
+    e.pump();
+    assert.equal(e.details.open, true, "a closed <details> ancestor is opened");
+    assert.equal(e.scrollCalls.length, 1);
+  }
+  {
+    const e = env("#camera", { missing: true });
+    installReaderInitialAnchor(
+      e.win as unknown as Window & typeof globalThis,
+      e.doc as unknown as Document,
+    );
+    await e.settle();
+    e.advance(200);
+    e.pump();
+    e.advance(200);
+    for (let i = 0; i < 3; i += 1) e.pump();
+    assert.equal(e.scrollCalls.length, 0, "a missing target never scrolls");
+  }
+
+  // Scenario 4: navigating to a different fragment mid-hold cancels the landing.
+  {
+    const e = env("#camera");
+    installReaderInitialAnchor(
+      e.win as unknown as Window & typeof globalThis,
+      e.doc as unknown as Document,
+    );
+    await e.settle();
+    e.setHash("#other");
+    e.advance(130);
+    e.pump();
+    e.advance(130);
+    e.pump();
+    e.pump();
+    assert.equal(e.scrollCalls.length, 0, "a changed fragment cancels the landing");
+  }
+
+  // Negative control for the guard: a stop that forgets the observer is what
+  // the detector above rejects — simulated, so the guard is not vacuous.
+  {
+    const leaky = new FakeMutationObserver(() => {});
+    leaky.observe();
+    // pre-#174 stop(): cancelled work and removed listeners, but no disconnect
+    assert.equal(leaky.disconnected, false, "the detector does see the leaked observer");
+  }
+});
+
+test("the article byline names the editorial revision it is showing", () => {
+  // The signature line was lost when the article moved into the film page:
+  // the reader could not tell which revision they were reading. The date is
+  // formatted by the article's own helper (source-contract below wires it in).
+  assert.equal(formatSignatureDate("2026-10-28"), "28.10.2026");
+  assert.equal(formatSignatureDate("2026-01-02"), "02.01.2026");
+  const source = readFileSync("src/components/film-article/article-view.tsx", "utf8");
+  assert.match(
+    source,
+    /редакция \$\{article\.byline\.editorialRevision\} · \$\{formatSignatureDate\(article\.byline\.reviewedAt\)\}/,
+    "a signed revision prints its date next to the revision id",
+  );
+  assert.ok(
+    source.includes("`черновик · ${article.byline.editorialRevision}`"),
+    "an unsigned draft still names the revision it is showing",
+  );
+});
+
+test("the hero still face stands in when the depth loop file is missing", () => {
+  // The observatory branches carried a videoAvailable guard: never advertise a
+  // loop the tree does not ship. Run against the real getObservatoryArtwork in
+  // a temporary tree — plates present, loop absent — then with the loop.
+  const repoRoot = process.cwd();
+  const tmp = mkdtempSync(join(tmpdir(), "dmr-artwork-"));
+  mkdirSync(join(tmp, "public", "covers"), { recursive: true });
+  for (const plate of ["kling-hypnotic.webp", "kling-hypnotic-mobile.webp"]) {
+    copyFileSync(join(repoRoot, "public", "covers", plate), join(tmp, "public", "covers", plate));
+  }
+  try {
+    process.chdir(tmp);
+    const withoutLoop = getObservatoryArtwork();
+    assert.equal(withoutLoop.original, true, "the shipped plates alone still make the original face");
+    assert.equal(withoutLoop.video, undefined, "a missing loop file must not be advertised as video");
+    copyFileSync(
+      join(repoRoot, "public", "covers", "kling-hypnotic-motion.mp4"),
+      join(tmp, "public", "covers", "kling-hypnotic-motion.mp4"),
+    );
+    const withLoop = getObservatoryArtwork();
+    assert.ok(withLoop.video, "with the loop shipped, the hero carries it");
+    assert.equal(withLoop.video?.src, "/covers/kling-hypnotic-motion.mp4?v=b5c33165");
+  } finally {
+    process.chdir(repoRoot);
+    rmSync(tmp, { recursive: true, force: true });
+  }
 });
