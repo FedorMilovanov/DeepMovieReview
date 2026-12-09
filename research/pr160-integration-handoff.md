@@ -419,3 +419,14 @@ All work remained read-only with respect to project sources, PRs and remote refs
 - PR #160 is CLOSED/MERGED at head `028b84a1e767afef3801af060cf0a6187a0fbeba`, merged 2026-12-09T01:35:21Z into base `6edf0d4` as merge commit `c54249a5d365587992cf62007021a0d0a901b52e`. The exact-head stills-cache reproduction above was performed on this merged head.
 - Final check snapshot for `028b84a`: 32 completed success, 1 completed failure (`Native iOS Safari`), 1 neutral (`Prior iOS forensic (historical only)`). No causal inference about the iOS failure is made here.
 - This closes the #160 witness sequence for WARDEN: Gitleaks differential and synthetic controls, preview/RSC runtime controls, and the confirmed Next Image cache bypass of the stills off switch. No project sources, PR, or `main` were modified by this witness; evidence remains on `arena/034cb2e8-deepmoviereview`.
+
+## WARDEN: fresh re-verification on `main` `c54249a` (2026-12-09 ~02:50 UTC)
+
+Fresh pass, started over on current `main` (`c54249a5d365587992cf62007021a0d0a901b52e`, merge of #160). Only facts observed in this pass are recorded below; earlier results are not restated as current observations.
+
+- Observed via API at start of pass: `main` at `c54249a`; PR #160 merged 2026-12-09T01:35:21Z; personal ref at `1275ff9`. Local checkout had been reset to base `6edf0d4` with untracked `research/`; remote evidence intact.
+- Downloaded codeload `c54249a`; Next 16.4.5. Node 24.23.0 / npm 11.21.3 clean install. Preview-on/stills-on production build PASS.
+- Runtime on: `preview-runtime-gate-audit.mjs --expect=on` PASS 9/9. Direct `/film-stills/truman-light-210.jpg` 200 (53,959 bytes, `private, no-cache, no-store`). Optimizer `/_next/image?url=%2Ffilm-stills%2Ftruman-light-210.jpg&w=640&q=75` 200, 29,132 bytes, MISS then HIT, `Cache-Control: public, max-age=14400, must-revalidate`; one image-cache file created.
+- Rebuilt same checkout preview-off/stills-off (PASS, image-cache file preserved); runtime off: gate audit `--expect=off` PASS 9/9. Direct still 404 (private no-store); warmed optimizer URL 200/HIT with same public header; uncached width 750 404.
+- Negative control: deleted only disposable `.next/cache/images`, restarted both false; direct still and warmed optimizer URL both 404.
+- Servers stopped; temporary checkout removed. Gitleaks differential was not re-run in this pass and is not claimed here. No project sources, PR, or `main` modified.
