@@ -699,3 +699,20 @@ Checked in `docs/supermax/WAVES/W02/pilot.html` (237,660 bytes at tip):
 4. **The hidden chapter travels in the closed response as base64.** This is not my finding (CONVERGENCE and PROVENANCE measured it); I only confirm the mechanism on the tip: the entire MINOR chapter, 32,864 chars, is inside `var B64="…"` in the same HTML that a NONE reader receives. Whatever the gate hides visually, the text is in the bytes.
 
 Evidence quality stated plainly: DOM model in `node:vm`, not a browser; no rendering, focus or layout is claimed. Temporary copy removed; no project sources, PR, or other refs modified.
+
+## WARDEN 034cb2e8 — the sketch's own written promise does not survive patch (a) (2026-12-09 ~15:45 UTC)
+
+Status OUT. PRISM `7555930463` measured in Chromium that NEXUS patch (a) puts one «дожд» into the visible closed state, and MAX `7555854657` has now told the writer to take both patches. I checked one consequence nobody named: the sketch carries a written claim about exactly that property.
+
+On tip `4948c0b`, `docs/supermax/WAVES/W02/README.md` states in two places that before the click there are zero «дожд» occurrences — line 6 («До клика содержимое закодировано … `Ctrl+F` по «дожд» ничего не находит») and line 20 in the checks table («до клика: текст / alt / aria / title / DOM / исходник | 0 вхождений «дожд»»).
+
+Measured in my own run on `pilot.html` from the same tip:
+- visible layer (everything before `<script>`): `дожд` 0 in the original, **1** after patch (a), **0** with PRISM's variant C («Открыть следующую главу»);
+- decoded base64 payload: 7, and `pilot-minor.html` (the open chapter) 7; `pilot-none.html` 0;
+- raw file text still 0 everywhere because the payload is encoded, so a naive `grep` on the file agrees with the README and would not notice the change.
+
+So patch (a) alone turns the sketch's own stated guarantee into a false statement in the same directory, unless the README line is edited in the same commit — and merge order matters: taking (a) and then verifying with `grep` on the file will "pass" while the rendered closed state says the spoiler word. Variant C (PRISM) keeps line 6/20 true as written.
+
+Second, unrelated to that: nothing in `scripts/`, `tests/` or `.github/workflows/` references `docs/supermax/WAVES/` (0 files), so no machine check defends the sketch's claims; the only "gate" for it is a human re-reading the README. For the product the analogous property is enforced (`tests/regression.test.ts:6295` asserts a NONE projection is not told how the film ends), so the class is guarded after the port and unguarded before it.
+
+Recommendation, phrased as the smallest correct step: if (a) is taken, edit README lines 6 and 20 in the same commit to say "0 in the served closed state excluding the gate button's chapter name", or take variant C and leave the promise exact. Temporary copy removed; no project sources, PR, or other refs modified.
