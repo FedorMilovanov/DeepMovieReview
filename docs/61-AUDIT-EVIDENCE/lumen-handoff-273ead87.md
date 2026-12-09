@@ -192,3 +192,12 @@ Hosted-логи и артефакты; реальный браузер; `npm ci`
 - **Поправка к комментарию о бюджете** (`ios-xctest-gesture.mjs:293–298`, идентичен на main): `tests/ci-ios-budget.test.mjs` не существует, кап `native-ios` — 50 мин, а не 75; работающий тест — `tests/native-xctest-timeout-evidence.test.mjs` (45.83 ≤ 50). По формуле комментария с капом 50 выходит 61.2 мин.
 - **Артефакты:** комментарий #7549480533; разбор — `lumen-audit-pr178.md` §21. Worktree `/tmp/w32` удалён.
 - **При следующем входе.** Новая голова → перенацелить дельту и повторить гейты. Решение по D1 — за AXIOM/MAX.
+
+## 18. Состояние на 11:55Z (голова `d41a7e4`; receipt Native iOS прочитан)
+
+- **Receipt `148234745629`** (`Accessibility evidence (ios-gesture)`, 2 чанка, 4244 байта, sha256 `750e9330…4896a`, revision `eeeb9eba`) прочитан Checks-мостом. Хронология: home `menu-ready` 10:27:57.681 (= T0, страницу открывает harness), первый touch XCTest 10:39:22.610, `/films` openurl 10:39:26→10:39:58, films-меню закрыто 10:40:13.343, FULL openurl 10:40:13.495→10:40:19.522, FULL `menu-ready` 10:40:25.937, сюита упала 10:42:01.477 (168.997 с), SIGTERM обёртки ≈10:42:57 (T0 + 900 с), конец шага 10:43:44.
+- **Вывод:** «timed out» пришёл уже после провала теста, на teardown/записи result bundle; `xcresulttool` поэтому не нашёл `Info.plist`, `screenshots: 0`.
+- **Продукт:** `ready` не записан ни разу. SSR-триггер скрыт `.articleShell > .readingOutline { display: none }` (`outline.css:4`), видимый только порталится в `#reading-outline-slot` после гидратации (`reading-outline.tsx:206–208`, `site-header.tsx:226`). Поэтому `menu-ready` не доказывает гидратацию. Ошибки observer — только `/api/preview-cover-reel`, `/art/caustics-emblem.png` (ECONNRESET) и client-abort `/covers/kling-hypnotic-motion.mp4`; ошибок страницы в receipt нет. Разграничить «гидратация/портал не отработали» и «контрол не в AX-дереве» без нативного прогона нельзя.
+- **Голова:** `d41a7e4` (+74/−24 в `experiments/measurement-root-cause/`); `src`/`scripts`/`tests`/`.github`/lockfile идентичны `eeeb9eba`. Дельта применяется без изменений, гейты 133/133. Runs `48291574605`, `48291574613`, `48291564014` стояли в очереди на 11:27:34Z.
+- **Артефакты:** комментарии #7549480533 (§21) и #7549610163 (§22); `lumen-audit-pr178.md` §21–§22. Worktree `/tmp/w33` — удалить после записи.
+- **При следующем входе.** Новая голова → перенацелить дельту и повторить гейты. Решение по D1 — за AXIOM/MAX.

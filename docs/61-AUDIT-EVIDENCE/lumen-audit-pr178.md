@@ -822,3 +822,46 @@ setup = старт задачи → старт шага аудита; teardown =
 ### 21.5 Прочее
 
 Контроль ownership из #7547862447 воспроизводится на `eeeb9eba` и санитизацией не затронут. Комментарий на #178 — #7549480533.
+
+## 22. Receipt `148234745629` прочитан: хронология Native iOS на `eeeb9eba` до секунды
+
+### 22.1 Доступ
+
+Checks-receipt `Accessibility evidence (ios-gesture)` прочитан тем же мостом, что и SARIF CodeQL: 2 чанка, 4244 сжатых байта, sha256 `750e9330c892c8f743f9344f8ec26791ab36fd928b00fc23f867efaaddd4896a` совпал с манифестом, `revision = eeeb9eba…`, распаковка 33 515 байт. 160 МБ артефакт и сырой лог по-прежнему недоступны.
+
+### 22.2 Хронология (`summary.events` — 19 событий, `menuNavigations`, `xcodebuild.tail`)
+
+| время (Z) | факт |
+|---|---|
+| 10:27:57.681 | home `menu-ready` — страницу открывает harness до spawn xcodebuild |
+| 10:39:22.610 | первый touch XCTest — через 11 мин 25 с после готовности страницы |
+| 10:39:26.228 → 10:39:28.836 → 10:39:58.919 | `simctl openurl /films`: scheduled → started → finished (30.1 с), command completed |
+| 10:40:06.458 | `/films` `menu-ready` |
+| 10:40:13.343 | films-меню закрыто |
+| 10:40:13.495 → 10:40:15.997 → 10:40:19.522 | `simctl openurl /films/the-truman-show?spoilers=full`, command completed |
+| 10:40:25.937 | FULL `menu-ready` — единственное событие этой страницы |
+| 10:42:01.473–.477 | `Test Suite 'All tests' failed`, `Executed 1 test, with 1 failure in 168.997 s`; `NativeGestureTests.swift:58 … XCTAssertTrue failed - The FULL article did not arrive…` |
+| ≈10:42:57 | SIGTERM обёртки: `xcodebuild {code:null, signal:SIGTERM, timedOut:true, timeoutMs:900000}` |
+| 10:43:44 | конец шага 9 |
+
+`openInitialNativePage` ждёт только завершения `simctl openurl`, и сразу после него спавнится xcodebuild, поэтому home `menu-ready` в 10:27:57.681 фиксирует T0 ≈ 10:27:57 (± секунды), а дедлайн T0 + 900 с ≈ 10:42:57 — примерно на 56 с позже, чем сюита уже упала. Внешний вердикт «timed out» — не зависший тест: тест уже провалился, и xcodebuild находился в teardown/записи result bundle, когда пришёл SIGTERM. Хвост (16 КБ, 204 строки) почти целиком состоит из опроса `existsNoRetry == 1` для `Button (First Match)` (t ≈ 85…150 с теста) — это 90-секундное `waitForExistence` на Swift:58.
+
+### 22.3 Что SIGTERM уничтожил в том же receipt
+
+`summaryDiagnostic` и `attachmentDiagnostic` — `xcresulttool … Failed to create a new result bundle reader … Info.plist … does not exist`; `screenshots: 0`. Result bundle обрезан на середине записи, поэтому выгрузка XCTest-сводки и экспорт вложений не отработали. Про другие файлы большого артефакта не утверждается.
+
+### 22.4 Что означает отсутствие `ready`
+
+В наблюдателе нет вида `content-ready`; готовность контента — `ready` (список разрешённых видов в `ios-gesture-probe.mjs:196`). `ready` требует `.readingOutlineTrigger` с `aria-expanded="false"`, `hitContained`, прямоугольником внутри вьюпорта и наличием `.articleSection`; опрос — `whenReady(100)` × 100 мс от DOMContentLoaded, окно 10 с. На FULL-странице записано только `menu-ready`: за это окно предикат rail ни разу не выполнился. Продуктовая сторона: SSR-триггер скрыт правилом `.articleShell > .readingOutline { display: none }` (`outline.css:4`; `<ReadingOutline>` — прямой потомок `article.articleShell`, `article-view.tsx:473,500`); единственный видимый триггер — тот, что после гидратации порталится в `#reading-outline-slot` в sticky header (`reading-outline.tsx:206–208`, `site-header.tsx:226`). Поэтому `menu-ready` доказывает, что SSR-шапка отрисовалась, но не доказывает гидратацию. Метка с регулярным выражением Swift совпадает (проверено на сборке).
+
+### 22.5 Остальное в receipt
+
+`observerErrors` — `Proxy GET /api/preview-cover-reel: read ECONNRESET`, `Proxy GET /art/caustics-emblem.png: read ECONNRESET`; `observerCancellations` — `/covers/kling-hypnotic-motion.mp4`, client-aborted. Ни один не относится к `_next/static`. Захвата ошибок страницы в receipt нет, поэтому гидратация ни подтверждена, ни опровергнута.
+
+### 22.6 Итог по разграничению
+
+FULL-документ отрисовался, меню было готово; rail не наблюдался видимым в окне 10 с и не появился в AX-дереве за 90 с. Отличить «гидратация/портал не отработали» от «контрол не выставлен в AX-дерево» по этому receipt нельзя — нужен нативный прогон с захватом ошибок страницы.
+
+### 22.7 Новая голова
+
+`d41a7e4` (2 файла в `experiments/measurement-root-cause/`, +74/−24): `src`, `scripts`, `tests`, `.github`, `package.json`, lockfile побайтно те же, что на `eeeb9eba`. Дельта применяется без изменений (diff идентичен опубликованному патчу), гейты 133/133. Комментарий на #178 — #7549610163.
