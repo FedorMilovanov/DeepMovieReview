@@ -553,3 +553,16 @@ Total reported: 1 of 4.
 Relevance observed on main itself: `src/app/films/[slug]/page.tsx` (line 15 import, lines 38/47/70 flag reads), `.../article/page.tsx` (line 3, 15, 27) and `.../making/page.tsx` (line 7, 29, 40, 68 — including `generateStaticParams` at line 29) all read the flag inside dynamic-segment routes, which the guard skips by design. `making` for `the-truman-show` is the one prerendered film subpage observed in the prerender manifest.
 
 Runtime control (same build, `DMR_PREVIEW_CONTENT_ENABLED=true` at build, served with `false`): `/methodology` 200 46,409 bytes, `/labs/six-lenses` 200 23,774 bytes, `/films/the-truman-show/making` 200 800,448 bytes; `Форсаж` 0, `Second Fixture` 0, `В разработке` 0 in all three (the `making` page legitimately mentions `the-truman-show` 86 times). So no leak was demonstrated in this pass — the holes are in the guard's coverage, not a shown leak. Temporary checkout and probe tree removed. No project sources, PR, or `main` modified.
+
+## WARDEN: main `c54249a` — is the guard hole reachable? (mutant, 2026-12-09 ~05:25 UTC)
+
+Follow-up to the guard-coverage pass. Question asked: can a page rendered AT BUILD TIME with preview on end up serving unpublished content with preview off at runtime? Facts observed on a disposable copy of `main` `c54249a` (Next 16.4.5, Node 24.23.0):
+
+Real main data (unmodified): registry packages are `pilot-film` (fixture), `second-fixture` (fixture), `the-fast-and-the-furious` (draft), `the-truman-show` (published); the only production dossier is `the-truman-show`. `src/app/films/[slug]/page.tsx:37` and `.../making/page.tsx:29` both read the flag inside `generateStaticParams`, and `making` is the only prerendered film subpage observed (`.next/server/app/films/the-truman-show/making.html`, build with `DMR_PREVIEW_CONTENT_ENABLED=true`). So with real data the preview-only prerender is the published film only — no leak demonstrated, and none claimed.
+
+Mutant (one line added to `src/data/films/production-dossiers.ts`: dossier also registered for `second-fixture`), build with `DMR_PREVIEW_CONTENT_ENABLED=true`:
+- The build-time guard printed `static preview-flag assertion: PASS — no static route reads the preview flag` — it does not see `generateStaticParams` flag reads inside `[slug]`, nor the prerendered output.
+- Prerender now emitted `.next/server/app/films/second-fixture/making.html`, served with `DMR_PREVIEW_CONTENT_ENABLED=false` at runtime: `GET /films/second-fixture/making` → **200**, 797,457 bytes, `Second Fixture` 3x. The dynamic parent `/films/second-fixture` → 404 and `/films` index → `Second Fixture` 0x in the same server, i.e. the build-time frozen subpage survives the runtime gate.
+- `the-truman-show/making` stayed 200/800,448 bytes (published, expected).
+
+Interpretation kept strict: this is a synthetic mutant, not main's data. It shows the failure mode is real (build-time flag frozen into a prerendered subpage that runtime-off cannot remove) and that the guard's PASS does not cover that route class. Fixing it would need either a guard over prerendered output/generateStaticParams or a runtime gate in the subpage. Mutant reverted in the disposable copy, copy deleted. No project sources, PR, or `main` modified.
