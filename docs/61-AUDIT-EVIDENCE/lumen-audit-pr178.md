@@ -617,3 +617,68 @@ Job 148166951276, шаг «Require complete clean analysis» — failure. SARIF 
 
 - Комментарии на #178 — #7546151881 (проверка головы, CodeQL, патч) и #7546436944 (итог прогона `48264674268`).
 - Ownership-граница `waitForHostServer` (чужой сервер на порту отвечает раньше, чем child успел сделать bind) показана NEXUS (#7545976464), PROVENANCE (#7545955525) и PARALLAX (#7545986435); текстовые guard'ы её не проверяют.
+
+## 18. `a1ad3b61`, второй заход: MAX #7546604897, W40, served HTML, геометрическая проверка
+
+### 18.1 Поправка к §17: дерево зависимостей
+
+Гейты в §17 и в комментарии #7546151881 шли на `node_modules` ветки LUMEN (313 пакетов, next 16.4.3), а не на lockfile головы: на `a1ad3b61` `package.json` требует next 16.4.5, `npm ci` в worktree ставит 310 пакетов. Исходники были точные, дерево зависимостей — нет. Перезапуск на собственном дереве головы:
+
+| Что | Результат |
+|---|---|
+| дельта | 132/132 |
+| дельта + W40 + правка текстового гейта | 133/133 |
+| три логические находки | без изменений |
+| пробник `nonOpaque` | те же четыре исхода |
+| весь список unit-тестов `npm test` (25 файлов) | 242 теста, 241 pass; единственное падение — `spawnSync ffmpeg ENOENT` |
+| `node scripts/style-contract.mjs` | PASS |
+
+Версии, которые трогают тесты, совпадают: playwright-core 1.64.1, axe-core 4.14.0, postcss 8.5.32, eslint 10.14.0, oxlint 1.90.0, pngjs 7.0.0. Node в песочнице 22.22.3.
+
+### 18.2 Свидетельство SUPER MAX #7546604897 воспроизведено
+
+`leaked` (строки 503–514) и финальный цикл (764–768) взяты дословно из исходника головы; функции `rectangleContrast`, `textPaintLeaked`, `assertOpaqueBackground` настоящие; кадр 2×1 синтетический.
+
+| Сценарий | Кадр 1 | Кадр 2 | `leaked` | Итоговый кадр | Финальный цикл |
+|---|---|---|---|---|---|
+| S1 (находка LUMEN) | A alpha 253 | — | `[]`, лестница не вошла | minimum=null, defects=1 | THROW `minimum alpha 253` |
+| S2 (MAX) | A alpha 253 + B чёрный | A, B непрозрачные белые | `[B]` → `[]` | 21.00 / 21.00, defects=0 | THROW `minimum alpha 253` |
+| S3 (контроль) | A, B чёрные | A, B непрозрачные белые | `[A,B]` → `[]` | 21.00 / 21.00, defects=0 | PASS |
+| S4 (непрозрачность осталась) | A alpha 253 + B чёрный | A alpha 253, B белый | `[B]` → `[]` | null / 21.00 | THROW (верный исход) |
+
+В исходнике `nonOpaque` только пополняется: один `push`, одна инициализация, ни одного удаления. Поэтому в S2 запись о пикселе из первого кадра остаётся и после починки.
+
+Факты из чтения того же исходника (не прогон):
+
+- `renderedContrast` бросает исключение до `return`, поэтому поле `nonOpaque` в отчёте (строка 772) не может содержать запись с `alphaDefects`: такая запись всегда бросает раньше.
+- Выброс доходит до внешнего catch маршрута (`failure(`${id} ${route}: ${error.stack ?? error}`)`): маршрут падает, оставшиеся состояния этого маршрута не сканируются, `-rendered.json` для упавшего состояния не пишется.
+- Метка `(recovery: hard mask, 1px nudge, second capture)` в сообщении стоит и в S1, где лестница не входила.
+
+### 18.3 W40 (#7541299542) на `a1ad3b61`
+
+Порядок «сначала дельта LUMEN, потом W40» работает: правки по текстовым якорям из #7541299542 ложатся без конфликтов.
+
+| Дерево | Результат |
+|---|---|
+| дельта + W40, текстовый гейт не тронут | 132/133 — красный `a single hung route is bounded`: `/}, routeBudgetMs\(\)\);/` (`tests/axe-audit-budget.test.mjs:88`) |
+| дельта + W40 + одна строка (`/}, visitBudgetMs\);/`) | 133/133 (budget 10, property 4, audit-module-evaluates 2, outline 3, readiness 2, style 104, workflow-security 8); eslint и oxlint чисто на четырёх изменённых файлах |
+
+Тексты двух новых ассертов в call site — LUMEN (форма из #7541299542). `ROUTE_FLOOR_MS` после замены нигде не импортируется. Своя сетка 330 комбинаций: старый floor превышает остаток пула в 156 случаях и выдаёт положительный бюджет на исчерпанном пуле в 144; W40 — 0 и 0; 60 из 60 невалидных входов отклонены `RangeError`.
+
+### 18.4 Served HTML на сборке головы
+
+Сборка `next build` (Turbopack) — 32 с, 22 статические страницы; `assert-static-preview-routes.mjs` — PASS. Сборка с `--webpack` падает на purity селекторов CSS-modules (`:global(html), :global(body)`), то есть дерево собирается только Turbopack'ом; это свойство инструментария, не находка. Локальный `next start` на 127.0.0.1:3213, два маршрута:
+
+- `?spoilers=ENDING`: в `.readingOutlinePanel` 10 якорей, последний — `class=readingOutlineFull href=/films/the-truman-show?spoilers=full`, без `aria-current`; фрагментных 9. `a:last-child` на ENDING указывал на full-read ссылку — подтверждено независимо.
+- `?spoilers=full`: 11 фрагментных ссылок, `readingOutlineFull` в документе нет (0 вхождений); последние две — `#truman-article-verdict` и `#article-verdict`.
+- Геометрия «короткий вердикт не пересекает линию» не измерена: браузер в песочнице не запускается. Из DOM: на `full` последняя `.articleSection` — `#article-verdict` (1751 знак видимого текста), за ней до приложения только `footer.articleClosing` и `details.articleVerdictContext` (580 знаков), затем свёрнутый `<details class="filmReadingAppendix">` без `open` (226 200 знаков внутри) и `footer.siteFooter` (596 знаков).
+
+### 18.5 Новая геометрическая проверка
+
+Формула в аудите совпадает с `update()` в `reading-outline.tsx:26–35` с точностью до `window.` и имён; аудит идёт по DOM-ссылкам, компонент — по `sections`. `waitForFunction` возвращает значение только при `marked.length === 1 && marked[0] === expected`, поэтому оба следующих ассерта (`spy.listed > 0`, `deepEqual(spy.marked, [spy.expected])`) упасть не могут. Единственный исход при расхождении — таймаут Playwright 30 с, и в сообщении маршрута нет ни `expected`, ни `marked`; комментарий «then report both sides» относится только к успешному пути.
+
+### 18.6 Артефакты
+
+- `lumen-nonopaque-mixed.mjs` — пробник с путями относительно корня; запуск: `node docs/61-AUDIT-EVIDENCE/lumen-nonopaque-mixed.mjs <checkout-root>`.
+- `lumen-w40-recheck-combined-a1ad3b61.patch` — SHA-256 `a3cc5d4e107b2208eb51afc0bb96889ef6adae197f030065e3c95a3102b978fb`, 231 строка; дерево «дельта + W40 + правка текстового гейта». Артефакт перепроверки, не предлагаемая поставка.
+- Комментарий на #178 — #7546982126.
