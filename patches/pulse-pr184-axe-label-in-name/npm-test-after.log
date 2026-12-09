@@ -1,0 +1,1399 @@
+
+> deep-movie-review@0.1.0 test
+> node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/package-lock-root-contract.test.mjs tests/study-evidence-toolchain-contract.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/interrupted-reader-diagnostics.test.mjs tests/workflow-security-contract.test.mjs tests/ledger-status-contract.test.mjs tests/axe-audit-budget.test.mjs tests/app-shell-engine-failure-isolation.test.mjs tests/native-xctest-timeout-evidence.test.mjs tests/static-preview-assertion.test.mjs tests/preview-runtime-gate-audit.test.mjs && node scripts/run-regression-tests.mjs
+
+Style contract passed: 74 CSS files; composition, size, identity, data boundary and imports checked.
+TAP version 13
+# Subtest: the engine loop collects failures instead of exiting on the first
+ok 1 - the engine loop collects failures instead of exiting on the first
+  ---
+  duration_ms: 1.593144
+  type: 'test'
+  ...
+# Subtest: the step still fails, but only after the rest of the audit has run
+ok 2 - the step still fails, but only after the rest of the audit has run
+  ---
+  duration_ms: 0.161642
+  type: 'test'
+  ...
+# Subtest: the mobile and reading timeouts are collected too, not fatal
+ok 3 - the mobile and reading timeouts are collected too, not fatal
+  ---
+  duration_ms: 0.155056
+  type: 'test'
+  ...
+# Subtest: all three engines remain in the fan-out
+ok 4 - all three engines remain in the fan-out
+  ---
+  duration_ms: 0.082234
+  type: 'test'
+  ...
+# Subtest: no navigation or idle wait is left on Playwright's invisible default
+ok 5 - no navigation or idle wait is left on Playwright's invisible default
+  ---
+  duration_ms: 1.570566
+  type: 'test'
+  ...
+# Subtest: the bounds are faster than the default they replace
+ok 6 - the bounds are faster than the default they replace
+  ---
+  duration_ms: 0.430238
+  type: 'test'
+  ...
+# Subtest: Playwright's own default is what the old code inherited
+ok 7 - Playwright's own default is what the old code inherited
+  ---
+  duration_ms: 9.352628
+  type: 'test'
+  ...
+# Subtest: a hung audit still writes evidence and exits non-zero
+ok 8 - a hung audit still writes evidence and exits non-zero
+  ---
+  duration_ms: 0.39882
+  type: 'test'
+  ...
+# Subtest: the watchdog is cleared on the clean path so it cannot delay a success
+ok 9 - the watchdog is cleared on the clean path so it cannot delay a success
+  ---
+  duration_ms: 0.191075
+  type: 'test'
+  ...
+# Subtest: a single hung route is bounded, so the audit continues instead of dying
+ok 10 - a single hung route is bounded, so the audit continues instead of dying
+  ---
+  duration_ms: 0.222305
+  type: 'test'
+  ...
+# Subtest: the route budget cannot itself overrun the audit budget
+ok 11 - the route budget cannot itself overrun the audit budget
+  ---
+  duration_ms: 1.053057
+  type: 'test'
+  ...
+# Subtest: the retired publication name never returns to shipped source
+ok 12 - the retired publication name never returns to shipped source
+  ---
+  duration_ms: 89.849464
+  type: 'test'
+  ...
+# Subtest: Node and shell bundle tools preserve source PTS, scan threshold and subtitle identity
+not ok 13 - Node and shell bundle tools preserve source PTS, scan threshold and subtitle identity
+  ---
+  duration_ms: 3.194779
+  type: 'test'
+  location: '/tmp/dmr-main/tests/bundle-tools.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync ffmpeg ENOENT'
+  code: 'ENOENT'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    run (file:///tmp/dmr-main/tests/bundle-tools.test.mjs:14:18)
+    ok (file:///tmp/dmr-main/tests/bundle-tools.test.mjs:19:18)
+    TestContext.<anonymous> (file:///tmp/dmr-main/tests/bundle-tools.test.mjs:26:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: subtitle gaps use the union of nested, overlapping, touching and separate SRT cues
+ok 14 - subtitle gaps use the union of nested, overlapping, touching and separate SRT cues
+  ---
+  duration_ms: 149.144091
+  type: 'test'
+  ...
+# Subtest: a rounded CSV score must be consistent with the recorded strict detection threshold
+ok 15 - a rounded CSV score must be consistent with the recorded strict detection threshold
+  ---
+  duration_ms: 237.363395
+  type: 'test'
+  ...
+# Subtest: zero or one detected transition never invents an adjacent interval
+ok 16 - zero or one detected transition never invents an adjacent interval
+  ---
+  duration_ms: 58.264299
+  type: 'test'
+  ...
+# Subtest: runtime per detection differs from the mean of adjacent detection gaps
+ok 17 - runtime per detection differs from the mean of adjacent detection gaps
+  ---
+  duration_ms: 37.552104
+  type: 'test'
+  ...
+# Subtest: cue starts are counted in [from,to), not by interval intersection
+ok 18 - cue starts are counted in [from,to), not by interval intersection
+  ---
+  duration_ms: 29.706872
+  type: 'test'
+  ...
+# Subtest: measurement inputs stay within the rounded runtime and never produce a negative tail
+ok 19 - measurement inputs stay within the rounded runtime and never produce a negative tail
+  ---
+  duration_ms: 355.964502
+  type: 'test'
+  ...
+# Subtest: subtitle parsing ignores blanks and declared NOTE blocks but reports malformed cue location
+ok 20 - subtitle parsing ignores blanks and declared NOTE blocks but reports malformed cue location
+  ---
+  duration_ms: 206.363705
+  type: 'test'
+  ...
+# Subtest: multipart evidence publishes and reads back a lossless receipt over 1,000 chunks
+ok 21 - multipart evidence publishes and reads back a lossless receipt over 1,000 chunks
+  ---
+  duration_ms: 89.186475
+  type: 'test'
+  ...
+# Subtest: security evidence uses a distinct check and preserves a failed source verdict
+ok 22 - security evidence uses a distinct check and preserves a failed source verdict
+  ---
+  duration_ms: 0.958942
+  type: 'test'
+  ...
+# Subtest: eventually visible Checks annotations are verified without appending duplicates
+ok 23 - eventually visible Checks annotations are verified without appending duplicates
+  ---
+  duration_ms: 0.756328
+  type: 'test'
+  ...
+# Subtest: permanently invisible annotations fail closed after a finite read-back budget
+ok 24 - permanently invisible annotations fail closed after a finite read-back budget
+  ---
+  duration_ms: 0.741777
+  type: 'test'
+  ...
+# Subtest: new GitHub checks reconcile a 404 whether the first PATCH committed or not
+ok 25 - new GitHub checks reconcile a 404 whether the first PATCH committed or not
+  ---
+  duration_ms: 0.993311
+  type: 'test'
+  ...
+# Subtest: a transient annotation append is reconciled before any retry, including partial or complete writes
+ok 26 - a transient annotation append is reconciled before any retry, including partial or complete writes
+  ---
+  duration_ms: 4.964062
+  type: 'test'
+  ...
+# Subtest: reconciliation covers previous pages and a transient read without duplicating a later batch
+ok 27 - reconciliation covers previous pages and a transient read without duplicating a later batch
+  ---
+  duration_ms: 4.726003
+  type: 'test'
+  ...
+# Subtest: ambiguous or persistent annotation errors fail closed and retain the original source verdict
+ok 28 - ambiguous or persistent annotation errors fail closed and retain the original source verdict
+  ---
+  duration_ms: 1.659203
+  type: 'test'
+  ...
+# Subtest: corrupt multipart read-back marks every created check failed
+ok 29 - corrupt multipart read-back marks every created check failed
+  ---
+  duration_ms: 9.613743
+  type: 'test'
+  ...
+# Subtest: publisher and reader CLIs round-trip multipart evidence through a simulated Checks API
+ok 30 - publisher and reader CLIs round-trip multipart evidence through a simulated Checks API
+  ---
+  duration_ms: 941.254243
+  type: 'test'
+  ...
+# Subtest: historical iOS diagnostics keep only bounded transport errors from that step
+ok 31 - historical iOS diagnostics keep only bounded transport errors from that step
+  ---
+  duration_ms: 2.536198
+  type: 'test'
+  ...
+# Subtest: historical app-shell diagnostics identify the step without copying arbitrary logs
+ok 32 - historical app-shell diagnostics identify the step without copying arbitrary logs
+  ---
+  duration_ms: 0.369162
+  type: 'test'
+  ...
+# Subtest: optional recovery does not fail when no previous successful CI run exists
+ok 33 - optional recovery does not fail when no previous successful CI run exists
+  ---
+  duration_ms: 76.257171
+  type: 'test'
+  ...
+# Subtest: historical diagnostic reports only an earlier failed publication, never the current head
+ok 34 - historical diagnostic reports only an earlier failed publication, never the current head
+  ---
+  duration_ms: 104.672303
+  type: 'test'
+  ...
+# Subtest: interrupted reading diagnostics expose the engine, revision and original failure
+ok 35 - interrupted reading diagnostics expose the engine, revision and original failure
+  ---
+  duration_ms: 26.634331
+  type: 'test'
+  ...
+# Subtest: publisher errors before check creation are visible in workflow annotations
+ok 36 - publisher errors before check creation are visible in workflow annotations
+  ---
+  duration_ms: 32.086625
+  type: 'test'
+  ...
+# Subtest: transport ECONNRESET reconciles none/partial/all accepted chunks before retry
+ok 37 - transport ECONNRESET reconciles none/partial/all accepted chunks before retry
+  ---
+  duration_ms: 1.83225
+  type: 'test'
+  ...
+# Subtest: transport ETIMEDOUT reconciles none/partial/all accepted chunks before retry
+ok 38 - transport ETIMEDOUT reconciles none/partial/all accepted chunks before retry
+  ---
+  duration_ms: 1.201346
+  type: 'test'
+  ...
+# Subtest: transport EAI_AGAIN reconciles none/partial/all accepted chunks before retry
+ok 39 - transport EAI_AGAIN reconciles none/partial/all accepted chunks before retry
+  ---
+  duration_ms: 1.270342
+  type: 'test'
+  ...
+# Subtest: transport annotation reads are bounded and non-transport exceptions never retry
+ok 40 - transport annotation reads are bounded and non-transport exceptions never retry
+  ---
+  duration_ms: 1.01593
+  type: 'test'
+  ...
+# Subtest: transport reconciliation preserves duplicate, changed, unstable and persistent failure guards
+ok 41 - transport reconciliation preserves duplicate, changed, unstable and persistent failure guards
+  ---
+  duration_ms: 1.791639
+  type: 'test'
+  ...
+# Subtest: transport retries never replay check creation or final status updates
+ok 42 - transport retries never replay check creation or final status updates
+  ---
+  duration_ms: 0.805249
+  type: 'test'
+  ...
+# Subtest: full CodeQL keeps the database upload permission without enabling conflicting SARIF upload
+ok 43 - full CodeQL keeps the database upload permission without enabling conflicting SARIF upload
+  ---
+  duration_ms: 2.016179
+  type: 'test'
+  ...
+# Subtest: full CodeQL security gate rejects diff/overlay, missing coverage, diagnostics and findings
+ok 44 - full CodeQL security gate rejects diff/overlay, missing coverage, diagnostics and findings
+  ---
+  duration_ms: 8.082073
+  type: 'test'
+  ...
+# Subtest: canonical checkpoint preserves errors, identity and recent rows
+ok 45 - canonical checkpoint preserves errors, identity and recent rows
+  ---
+  duration_ms: 28.680031
+  type: 'test'
+  ...
+# Subtest: investigation array reports do not collapse to empty objects
+ok 46 - investigation array reports do not collapse to empty objects
+  ---
+  duration_ms: 55.722926
+  type: 'test'
+  ...
+# Subtest: explicit failures take precedence over auxiliary errors
+ok 47 - explicit failures take precedence over auxiliary errors
+  ---
+  duration_ms: 26.960558
+  type: 'test'
+  ...
+# Subtest: incomplete JSON remains bounded and command-escaped
+ok 48 - incomplete JSON remains bounded and command-escaped
+  ---
+  duration_ms: 25.734287
+  type: 'test'
+  ...
+# Subtest: initial Simulator navigation recovery never retries input and never masks other errors
+ok 49 - initial Simulator navigation recovery never retries input and never masks other errors
+  ---
+  duration_ms: 2.404678
+  type: 'test'
+  ...
+# Subtest: Swift CodeQL gate rejects findings, extraction failures and vacuous reports
+ok 50 - Swift CodeQL gate rejects findings, extraction failures and vacuous reports
+  ---
+  duration_ms: 56.454207
+  type: 'test'
+  ...
+# Subtest: SafariDriver evidence retains only validated simulator identity
+ok 51 - SafariDriver evidence retains only validated simulator identity
+  ---
+  duration_ms: 0.742984
+  type: 'test'
+  ...
+# Subtest: simctl diagnostics preserve failure without treating command completion as page arrival
+ok 52 - simctl diagnostics preserve failure without treating command completion as page arrival
+  ---
+  duration_ms: 0.472999
+  type: 'test'
+  ...
+# Subtest: menu readiness barrier waits for a fresh observed route without treating it as a passing tap
+ok 53 - menu readiness barrier waits for a fresh observed route without treating it as a passing tap
+  ---
+  duration_ms: 1.832662
+  type: 'test'
+  ...
+# Subtest: native readiness barrier rejects stale articles and requires a new FULL document at each stage
+ok 54 - native readiness barrier rejects stale articles and requires a new FULL document at each stage
+  ---
+  duration_ms: 0.976978
+  type: 'test'
+  ...
+# Subtest: four native menus require distinct ordered documents and uninterrupted trusted open/close touches
+ok 55 - four native menus require distinct ordered documents and uninterrupted trusted open/close touches
+  ---
+  duration_ms: 3.0297
+  type: 'test'
+  ...
+# Subtest: menu navigation errors are never accepted without the subsequent distinct exact page
+ok 56 - menu navigation errors are never accepted without the subsequent distinct exact page
+  ---
+  duration_ms: 0.480848
+  type: 'test'
+  ...
+# Subtest: native gesture acceptance requires ordered trusted touch, real scroll and a visible rail activation
+ok 57 - native gesture acceptance requires ordered trusted touch, real scroll and a visible rail activation
+  ---
+  duration_ms: 3.230504
+  type: 'test'
+  ...
+# Subtest: native spoiler trace requires one completed trusted touch and the exact independent NONE projection
+ok 58 - native spoiler trace requires one completed trusted touch and the exact independent NONE projection
+  ---
+  duration_ms: 2.587467
+  type: 'test'
+  ...
+# Subtest: Safari bootstrap observes host-launched foreground and closes only real native onboarding
+ok 59 - Safari bootstrap observes host-launched foreground and closes only real native onboarding
+  ---
+  duration_ms: 0.2772
+  type: 'test'
+  ...
+# Subtest: native scene lookup retains the complete accessible name and emits failure diagnostics
+ok 60 - native scene lookup retains the complete accessible name and emits failure diagnostics
+  ---
+  duration_ms: 0.23472
+  type: 'test'
+  ...
+# Subtest: native scene trace requires trusted touches, the real disclosure, visible evidence and NONE projection
+ok 61 - native scene trace requires trusted touches, the real disclosure, visible evidence and NONE projection
+  ---
+  duration_ms: 2.197271
+  type: 'test'
+  ...
+# Subtest: native route markers match the XCTest source and must exist in rendered HTML, not scripts
+ok 62 - native route markers match the XCTest source and must exist in rendered HTML, not scripts
+  ---
+  duration_ms: 0.546203
+  type: 'test'
+  ...
+# Subtest: only a narrow, correlated menu cancellation can trigger one independent Simulator rerun
+ok 63 - only a narrow, correlated menu cancellation can trigger one independent Simulator rerun
+  ---
+  duration_ms: 3.19825
+  type: 'test'
+  ...
+# Subtest: fresh CI Simulator runs the complete callback once, uses another UDID and always deletes it
+ok 64 - fresh CI Simulator runs the complete callback once, uses another UDID and always deletes it
+  ---
+  duration_ms: 1.295842
+  type: 'test'
+  ...
+# Subtest: OS touch diagnostics are bounded, retain cancellation provenance and never infer a cause
+ok 65 - OS touch diagnostics are bounded, retain cancellation provenance and never infer a cause
+  ---
+  duration_ms: 0.966791
+  type: 'test'
+  ...
+# Subtest: touch forensics selects exactly the failed device archive and stays diagnostic-only
+ok 66 - touch forensics selects exactly the failed device archive and stays diagnostic-only
+  ---
+  duration_ms: 1.551449
+  type: 'test'
+  ...
+# Subtest: historical iOS recovery validates provenance and publishes only a neutral diagnostic
+ok 67 - historical iOS recovery validates provenance and publishes only a neutral diagnostic
+  ---
+  duration_ms: 287.416259
+  type: 'test'
+  ...
+# Subtest: a failed driver allows only one independent gesture on an established booted simulator
+ok 68 - a failed driver allows only one independent gesture on an established booted simulator
+  ---
+  duration_ms: 0.273328
+  type: 'test'
+  ...
+# Subtest: XCTest evidence must contain exactly one passed, unskipped test on the chosen iOS Simulator
+ok 69 - XCTest evidence must contain exactly one passed, unskipped test on the chosen iOS Simulator
+  ---
+  duration_ms: 0.659515
+  type: 'test'
+  ...
+# Subtest: XCTest exports only the explicitly named screenshots, not arbitrary failure images
+ok 70 - XCTest exports only the explicitly named screenshots, not arbitrary failure images
+  ---
+  duration_ms: 0.660672
+  type: 'test'
+  ...
+# Subtest: loopback observer is valid JavaScript, is passive and requires a fresh token
+ok 71 - loopback observer is valid JavaScript, is passive and requires a fresh token
+  ---
+  duration_ms: 109.411314
+  type: 'test'
+  ...
+# Subtest: loopback proxy distinguishes client-aborted navigations from upstream resets
+ok 72 - loopback proxy distinguishes client-aborted navigations from upstream resets
+  ---
+  duration_ms: 13.060959
+  type: 'test'
+  ...
+# Subtest: native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG
+ok 73 - native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG
+  ---
+  duration_ms: 0.755624
+  type: 'test'
+  ...
+# Subtest: native baseline failures retain the URL and nested transport cause without retry
+ok 74 - native baseline failures retain the URL and nested transport cause without retry
+  ---
+  duration_ms: 2.535197
+  type: 'test'
+  ...
+# (node:3265) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/dmr-main/src/lib/evidence-review.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/dmr-main/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unknown and inherited ledger statuses reject before observation derivation
+ok 75 - unknown and inherited ledger statuses reject before observation derivation
+  ---
+  duration_ms: 0.922609
+  type: 'test'
+  ...
+# Subtest: all four recorded ledger statuses preserve distinct material and outcome
+ok 76 - all four recorded ledger statuses preserve distinct material and outcome
+  ---
+  duration_ms: 0.213411
+  type: 'test'
+  ...
+# Subtest: valid ledger basis retains unsigned metadata rather than inventing a signature
+ok 77 - valid ledger basis retains unsigned metadata rather than inventing a signature
+  ---
+  duration_ms: 0.450813
+  type: 'test'
+  ...
+# Subtest: reviewed lint consumers resolve the patched minimatch and no local adapter
+ok 78 - reviewed lint consumers resolve the patched minimatch and no local adapter
+  ---
+  duration_ms: 5.023298
+  type: 'test'
+  ...
+# Subtest: reviewed TypeScript project-service glob uses the patched matcher
+ok 79 - reviewed TypeScript project-service glob uses the patched matcher
+  ---
+  duration_ms: 1136.647803
+  type: 'test'
+  ...
+# Subtest: current browser, Node and ECMAScript globals remain usable
+ok 80 - current browser, Node and ECMAScript globals remain usable
+  ---
+  duration_ms: 189.9384
+  type: 'test'
+  ...
+# Subtest: patched minimatch bounds optimization-level-two expansion
+not ok 81 - patched minimatch bounds optimization-level-two expansion
+  ---
+  duration_ms: 1180.205578
+  type: 'test'
+  location: '/tmp/dmr-main/tests/lint-toolchain.test.mjs:106:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + null
+    - "RangeError: optimizationLevel 2: too many patterns from '**/..'"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: "RangeError: optimizationLevel 2: too many patterns from '**/..'"
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/dmr-main/tests/lint-toolchain.test.mjs:124:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Next, Hooks, TypeScript and accessibility rules remain enabled
+ok 82 - Next, Hooks, TypeScript and accessibility rules remain enabled
+  ---
+  duration_ms: 254.700702
+  type: 'test'
+  ...
+# Subtest: JSX accessibility component glob matching uses the real v11 API
+ok 83 - JSX accessibility component glob matching uses the real v11 API
+  ---
+  duration_ms: 11.00056
+  type: 'test'
+  ...
+# Subtest: local React policy retains deprecated API and direct anonymous wrapper checks
+ok 84 - local React policy retains deprecated API and direct anonymous wrapper checks
+  ---
+  duration_ms: 126.608636
+  type: 'test'
+  ...
+# Subtest: native React and import rules reject representative legacy regressions
+ok 85 - native React and import rules reject representative legacy regressions
+  ---
+  duration_ms: 47.007709
+  type: 'test'
+  ...
+# Subtest: both lint engines visit the same project files
+ok 86 - both lint engines visit the same project files
+  ---
+  duration_ms: 12045.491808
+  type: 'test'
+  ...
+# Subtest: every native libc variant in the lock declares the libc it is built for
+ok 87 - every native libc variant in the lock declares the libc it is built for
+  ---
+  duration_ms: 2.57921
+  type: 'test'
+  ...
+# Subtest: no entry carries a libc value outside the declared contract
+ok 88 - no entry carries a libc value outside the declared contract
+  ---
+  duration_ms: 0.231565
+  type: 'test'
+  ...
+# Subtest: glibc and musl variants are both described, so the choice is not a coin flip
+ok 89 - glibc and musl variants are both described, so the choice is not a coin flip
+  ---
+  duration_ms: 0.356012
+  type: 'test'
+  ...
+# Subtest: the captured xcodebuild tail is printed, not only stored
+ok 90 - the captured xcodebuild tail is printed, not only stored
+  ---
+  duration_ms: 0.744698
+  type: 'test'
+  ...
+# Subtest: a timeout names the deadline it exhausted
+ok 91 - a timeout names the deadline it exhausted
+  ---
+  duration_ms: 0.998216
+  type: 'test'
+  ...
+# Subtest: the XCTest ceiling fits inside the job budget with room to report
+ok 92 - the XCTest ceiling fits inside the job budget with room to report
+  ---
+  duration_ms: 0.709599
+  type: 'test'
+  ...
+# Subtest: package-lock root identity and dependency declarations match package.json
+ok 93 - package-lock root identity and dependency declarations match package.json
+  ---
+  duration_ms: 1.02149
+  type: 'test'
+  ...
+# Subtest: a frozen draft card on the homepage fails the opt-out audit by name
+ok 94 - a frozen draft card on the homepage fails the opt-out audit by name
+  ---
+  duration_ms: 33.639304
+  type: 'test'
+  ...
+# Subtest: a clean artifact passes the opt-out audit
+ok 95 - a clean artifact passes the opt-out audit
+  ---
+  duration_ms: 14.269127
+  type: 'test'
+  ...
+# Subtest: an empty or wrong index cannot masquerade as a clean one
+ok 96 - an empty or wrong index cannot masquerade as a clean one
+  ---
+  duration_ms: 9.6244
+  type: 'test'
+  ...
+# Subtest: a server error on a content route is a FAIL, never a silent pass
+ok 97 - a server error on a content route is a FAIL, never a silent pass
+  ---
+  duration_ms: 11.190199
+  type: 'test'
+  ...
+# Subtest: a redirect on a content route is a FAIL, never a silent pass
+ok 98 - a redirect on a content route is a FAIL, never a silent pass
+  ---
+  duration_ms: 14.092947
+  type: 'test'
+  ...
+# Subtest: a streamed not-found (200 + canonical boundary) counts as absent; the slug echo is not a leak
+ok 99 - a streamed not-found (200 + canonical boundary) counts as absent; the slug echo is not a leak
+  ---
+  duration_ms: 7.166314
+  type: 'test'
+  ...
+# Subtest: a bare 200 without the not-found boundary fails an absent route even when marker-free
+ok 100 - a bare 200 without the not-found boundary fails an absent route even when marker-free
+  ---
+  duration_ms: 6.384269
+  type: 'test'
+  ...
+# Subtest: the visibility positive control passes only when draft content is really visible
+ok 101 - the visibility positive control passes only when draft content is really visible
+  ---
+  duration_ms: 17.396164
+  type: 'test'
+  ...
+# Subtest: an absent/absent row is a content assertion, not gate evidence (AXIOM admissibility rule)
+ok 102 - an absent/absent row is a content assertion, not gate evidence (AXIOM admissibility rule)
+  ---
+  duration_ms: 0.420498
+  type: 'test'
+  ...
+# Subtest: content on a making route fails even though the row cannot witness the flag
+ok 103 - content on a making route fails even though the row cannot witness the flag
+  ---
+  duration_ms: 6.579757
+  type: 'test'
+  ...
+# Subtest: an inventory with zero gate-evidence rows fails: it cannot witness the flag
+ok 104 - an inventory with zero gate-evidence rows fails: it cannot witness the flag
+  ---
+  duration_ms: 2.894189
+  type: 'test'
+  ...
+# Subtest: a static page that reaches the preview flag is a violation
+ok 105 - a static page that reaches the preview flag is a violation
+  ---
+  duration_ms: 2.384939
+  type: 'test'
+  ...
+# Subtest: the reach is transitive — the shape the real leak had
+ok 106 - the reach is transitive — the shape the real leak had
+  ---
+  duration_ms: 1.104796
+  type: 'test'
+  ...
+# Subtest: force-dynamic, revalidate = 0 and dynamic segments are not violations
+ok 107 - force-dynamic, revalidate = 0 and dynamic segments are not violations
+  ---
+  duration_ms: 1.113728
+  type: 'test'
+  ...
+# Subtest: the real tree passes the assertion it ships with
+ok 108 - the real tree passes the assertion it ships with
+  ---
+  duration_ms: 42.779094
+  type: 'test'
+  ...
+# Subtest: the study-evidence workflow runs its loop harness under the locked fail-closed install
+ok 109 - the study-evidence workflow runs its loop harness under the locked fail-closed install
+  ---
+  duration_ms: 3.53306
+  type: 'test'
+  ...
+# Subtest: shared editorial surfaces and frames remain neutral black, not a second blue theme
+ok 110 - shared editorial surfaces and frames remain neutral black, not a second blue theme
+  ---
+  duration_ms: 4.210132
+  type: 'test'
+  ...
+# Subtest: HTML budgets distinguish UTF-16 units, UTF-8 bytes and estimated gzip bytes
+ok 111 - HTML budgets distinguish UTF-16 units, UTF-8 bytes and estimated gzip bytes
+  ---
+  duration_ms: 0.958802
+  type: 'test'
+  ...
+# Subtest: article metadata audit distinguishes preview and published indexable builds
+ok 112 - article metadata audit distinguishes preview and published indexable builds
+  ---
+  duration_ms: 5.242039
+  type: 'test'
+  ...
+# Subtest: indexability audit checks the actual URL and never borrows another crawler's policy
+ok 113 - indexability audit checks the actual URL and never borrows another crawler's policy
+  ---
+  duration_ms: 0.758678
+  type: 'test'
+  ...
+# Subtest: indexability audit rejects malformed XML, wrong sitemap structure and ambiguous wildcard conflicts
+ok 114 - indexability audit rejects malformed XML, wrong sitemap structure and ambiguous wildcard conflicts
+  ---
+  duration_ms: 1.415408
+  type: 'test'
+  ...
+# Subtest: shared style contract accepts another data-only article
+ok 115 - shared style contract accepts another data-only article
+  ---
+  duration_ms: 147.475778
+  type: 'test'
+  ...
+# Subtest: composition entries reject appended rules
+ok 116 - composition entries reject appended rules
+  ---
+  duration_ms: 51.728725
+  type: 'test'
+  ...
+# Subtest: style imports reject cycles
+ok 117 - style imports reject cycles
+  ---
+  duration_ms: 53.866128
+  type: 'test'
+  ...
+# Subtest: study entry cannot become a catch-all stylesheet
+ok 118 - study entry cannot become a catch-all stylesheet
+  ---
+  duration_ms: 53.93919
+  type: 'test'
+  ...
+# Subtest: study parts obey the same force-priority budget
+ok 119 - study parts obey the same force-priority budget
+  ---
+  duration_ms: 58.075689
+  type: 'test'
+  ...
+# Subtest: style imports reject missing owners
+ok 120 - style imports reject missing owners
+  ---
+  duration_ms: 54.505282
+  type: 'test'
+  ...
+# Subtest: shared owners cannot grow beyond the line budget
+ok 121 - shared owners cannot grow beyond the line budget
+  ---
+  duration_ms: 59.468399
+  type: 'test'
+  ...
+# Subtest: new priority overrides fail closed
+ok 122 - new priority overrides fail closed
+  ---
+  duration_ms: 55.439967
+  type: 'test'
+  ...
+# Subtest: film-specific shared styles fail closed
+ok 123 - film-specific shared styles fail closed
+  ---
+  duration_ms: 53.300697
+  type: 'test'
+  ...
+# Subtest: film data cannot ship its own stylesheet
+ok 124 - film data cannot ship its own stylesheet
+  ---
+  duration_ms: 139.73614
+  type: 'test'
+  ...
+# Subtest: film data cannot import styles
+ok 125 - film data cannot import styles
+  ---
+  duration_ms: 153.983229
+  type: 'test'
+  ...
+# Subtest: film data cannot choose presentation classes
+ok 126 - film data cannot choose presentation classes
+  ---
+  duration_ms: 131.295993
+  type: 'test'
+  ...
+# Subtest: film data cannot bypass styles with inline declarations
+ok 127 - film data cannot bypass styles with inline declarations
+  ---
+  duration_ms: 130.850534
+  type: 'test'
+  ...
+# Subtest: import reader preserves declarations in cascade order
+ok 128 - import reader preserves declarations in cascade order
+  ---
+  duration_ms: 6.623355
+  type: 'test'
+  ...
+# Subtest: shell entry cannot become a new catch-all stylesheet
+ok 129 - shell entry cannot become a new catch-all stylesheet
+  ---
+  duration_ms: 56.92084
+  type: 'test'
+  ...
+# Subtest: vendor twins are accepted before or after the standard declaration
+ok 130 - vendor twins are accepted before or after the standard declaration
+  ---
+  duration_ms: 0.605867
+  type: 'test'
+  ...
+# Subtest: vendor twins cannot come from a neighbouring selector or a comment
+ok 131 - vendor twins cannot come from a neighbouring selector or a comment
+  ---
+  duration_ms: 0.251328
+  type: 'test'
+  ...
+# Subtest: migrated components cannot return to legacy tokens
+ok 132 - migrated components cannot return to legacy tokens
+  ---
+  duration_ms: 134.921152
+  type: 'test'
+  ...
+# Subtest: compatibility aliases cannot silently change meaning
+ok 133 - compatibility aliases cannot silently change meaning
+  ---
+  duration_ms: 50.517236
+  type: 'test'
+  ...
+# Subtest: compatibility aliases cannot reference missing canonical tokens
+ok 134 - compatibility aliases cannot reference missing canonical tokens
+  ---
+  duration_ms: 52.443319
+  type: 'test'
+  ...
+# Subtest: compatibility aliases cannot acquire per-component overrides
+ok 135 - compatibility aliases cannot acquire per-component overrides
+  ---
+  duration_ms: 48.792203
+  type: 'test'
+  ...
+# Subtest: src/styles/methodology.css: migrated styles reject legacy tokens
+ok 136 - src/styles/methodology.css: migrated styles reject legacy tokens
+  ---
+  duration_ms: 119.172359
+  type: 'test'
+  ...
+# Subtest: src/components/experience/verdict-core.module.css: migrated styles reject legacy tokens
+ok 137 - src/components/experience/verdict-core.module.css: migrated styles reject legacy tokens
+  ---
+  duration_ms: 56.998745
+  type: 'test'
+  ...
+# Subtest: src/styles/home/hero.css: migrated styles reject legacy tokens
+ok 138 - src/styles/home/hero.css: migrated styles reject legacy tokens
+  ---
+  duration_ms: 114.554101
+  type: 'test'
+  ...
+# Subtest: new CSS Modules cannot escape canonical token governance
+ok 139 - new CSS Modules cannot escape canonical token governance
+  ---
+  duration_ms: 52.498113
+  type: 'test'
+  ...
+# Subtest: components cannot redefine the legacy compatibility bridge
+ok 140 - components cannot redefine the legacy compatibility bridge
+  ---
+  duration_ms: 76.350169
+  type: 'test'
+  ...
+# Subtest: platform utilities cannot return to legacy tokens
+ok 141 - platform utilities cannot return to legacy tokens
+  ---
+  duration_ms: 122.422867
+  type: 'test'
+  ...
+# Subtest: Tailwind bridge emits canonical font and colour utilities without font self-reference
+ok 142 - Tailwind bridge emits canonical font and colour utilities without font self-reference
+  ---
+  duration_ms: 178.145037
+  type: 'test'
+  ...
+# Subtest: Apple toolchain selection ignores beta/default aliases and rejects incompatible iOS majors
+ok 143 - Apple toolchain selection ignores beta/default aliases and rejects incompatible iOS majors
+  ---
+  duration_ms: 9.754611
+  type: 'test'
+  ...
+# Subtest: Safari diagnostics are bounded and isolated to the actual driver pid
+ok 144 - Safari diagnostics are bounded and isolated to the actual driver pid
+  ---
+  duration_ms: 1.713338
+  type: 'test'
+  ...
+# Subtest: VoiceOver shortcuts retain native command codes without app activation
+ok 145 - VoiceOver shortcuts retain native command codes without app activation
+  ---
+  duration_ms: 49.391728
+  type: 'test'
+  ...
+# Subtest: host Simulator diagnostics do not get displaced by runtime daemon paths
+ok 146 - host Simulator diagnostics do not get displaced by runtime daemon paths
+  ---
+  duration_ms: 0.36182
+  type: 'test'
+  ...
+# Subtest: evidence transport verifies provenance and rejects corruption without hiding audit failures
+ok 147 - evidence transport verifies provenance and rejects corruption without hiding audit failures
+  ---
+  duration_ms: 3.600015
+  type: 'test'
+  ...
+# Subtest: SafariDriver log PIDs come from the observed launcher tree, not arithmetic
+ok 148 - SafariDriver log PIDs come from the observed launcher tree, not arithmetic
+  ---
+  duration_ms: 0.46368
+  type: 'test'
+  ...
+# Subtest: launchd SafariDriver listener ownership is checked independently of parent PID
+ok 149 - launchd SafariDriver listener ownership is checked independently of parent PID
+  ---
+  duration_ms: 0.307733
+  type: 'test'
+  ...
+# Subtest: native navigation has its own bounded deadline, not a generic 30s command timeout
+ok 150 - native navigation has its own bounded deadline, not a generic 30s command timeout
+  ---
+  duration_ms: 1.211662
+  type: 'test'
+  ...
+# Subtest: native Safari read-only probes preserve values without injected focus or CSS
+ok 151 - native Safari read-only probes preserve values without injected focus or CSS
+  ---
+  duration_ms: 1.554501
+  type: 'test'
+  ...
+# Subtest: native Safari restores CI-only JavaScript preference on close and setup failure
+ok 152 - native Safari restores CI-only JavaScript preference on close and setup failure
+  ---
+  duration_ms: 0.691684
+  type: 'test'
+  ...
+# Subtest: native Safari Apple Events adapter waits for real DOM/fonts and reads geometry
+ok 153 - native Safari Apple Events adapter waits for real DOM/fonts and reads geometry
+  ---
+  duration_ms: 1.138081
+  type: 'test'
+  ...
+# Subtest: native row capture observes the real phrase during one command without accepting stale speech
+ok 154 - native row capture observes the real phrase during one command without accepting stale speech
+  ---
+  duration_ms: 2.576008
+  type: 'test'
+  ...
+# Subtest: native row capture fails closed when the pre-command phrase is unavailable
+ok 155 - native row capture fails closed when the pre-command phrase is unavailable
+  ---
+  duration_ms: 0.580694
+  type: 'test'
+  ...
+# Subtest: native row capture preserves command failures and observation errors
+ok 156 - native row capture preserves command failures and observation errors
+  ---
+  duration_ms: 0.543116
+  type: 'test'
+  ...
+# Subtest: late native VoiceOver speech is awaited without replaying navigation
+ok 157 - late native VoiceOver speech is awaited without replaying navigation
+  ---
+  duration_ms: 0.28441
+  type: 'test'
+  ...
+# Subtest: VoiceOver entry and on-demand skip-link description remain distinct, with native focus required
+ok 158 - VoiceOver entry and on-demand skip-link description remain distinct, with native focus required
+  ---
+  duration_ms: 0.665287
+  type: 'test'
+  ...
+# Subtest: cold Simulator boot diagnostics preserve the bounded final output
+ok 159 - cold Simulator boot diagnostics preserve the bounded final output
+  ---
+  duration_ms: 0.230921
+  type: 'test'
+  ...
+# Subtest: native speech timeout never manufactures a semantic pass
+ok 160 - native speech timeout never manufactures a semantic pass
+  ---
+  duration_ms: 0.214038
+  type: 'test'
+  ...
+# Subtest: NVDA table captions are not mistaken for an active table cell
+ok 161 - NVDA table captions are not mistaken for an active table cell
+  ---
+  duration_ms: 0.50887
+  type: 'test'
+  ...
+# Subtest: scene disclosure speech identifies the visible count, scene, role, and collapsed state
+ok 162 - scene disclosure speech identifies the visible count, scene, role, and collapsed state
+  ---
+  duration_ms: 0.412941
+  type: 'test'
+  ...
+# Subtest: VoiceOver chooser may name its selected skip link but not generic page help alone
+ok 163 - VoiceOver chooser may name its selected skip link but not generic page help alone
+  ---
+  duration_ms: 0.397022
+  type: 'test'
+  ...
+# Subtest: a typed keystroke echo is not a heading announcement
+ok 164 - a typed keystroke echo is not a heading announcement
+  ---
+  duration_ms: 0.87764
+  type: 'test'
+  ...
+# Subtest: VoiceOver table help is not a named table announcement
+ok 165 - VoiceOver table help is not a named table announcement
+  ---
+  duration_ms: 0.214079
+  type: 'test'
+  ...
+# Subtest: actual screen reader table assertion requires the named row and detected count
+ok 166 - actual screen reader table assertion requires the named row and detected count
+  ---
+  duration_ms: 0.195299
+  type: 'test'
+  ...
+# Subtest: scoped rendered contrast bounds skip unrelated page tiles without changing whole-document scope
+ok 167 - scoped rendered contrast bounds skip unrelated page tiles without changing whole-document scope
+  ---
+  duration_ms: 5.171292
+  type: 'test'
+  ...
+# Subtest: rendered contrast bounds use every background pixel, not averages or rounding
+ok 168 - rendered contrast bounds use every background pixel, not averages or rounding
+  ---
+  duration_ms: 9.643288
+  type: 'test'
+  ...
+# Subtest: contrast background isolation preserves color/currentColor paint and restores inline style
+ok 169 - contrast background isolation preserves color/currentColor paint and restores inline style
+  ---
+  duration_ms: 0.873438
+  type: 'test'
+  ...
+# Subtest: contrast coverage does not demand a line box that draws nothing
+ok 170 - contrast coverage does not demand a line box that draws nothing
+  ---
+  duration_ms: 0.206895
+  type: 'test'
+  ...
+# Subtest: contrast coverage rejects a disappearing target even after prior measurements
+ok 171 - contrast coverage rejects a disappearing target even after prior measurements
+  ---
+  duration_ms: 0.107227
+  type: 'test'
+  ...
+# Subtest: text decoration paint is isolated at its ancestor without changing background paint
+ok 172 - text decoration paint is isolated at its ancestor without changing background paint
+  ---
+  duration_ms: 0.647945
+  type: 'test'
+  ...
+# Subtest: Safari XPC diagnostic log requires exact system executable and actual TCP ownership
+ok 173 - Safari XPC diagnostic log requires exact system executable and actual TCP ownership
+  ---
+  duration_ms: 0.536743
+  type: 'test'
+  ...
+# Subtest: iOS automation switch is CI-only, verified, exactly restored and idempotent
+ok 174 - iOS automation switch is CI-only, verified, exactly restored and idempotent
+  ---
+  duration_ms: 1.08281
+  type: 'test'
+  ...
+# Subtest: macOS26 XPC diagnostic identity is still a sealed-system path, not a look-alike
+ok 175 - macOS26 XPC diagnostic identity is still a sealed-system path, not a look-alike
+  ---
+  duration_ms: 0.156545
+  type: 'test'
+  ...
+# Subtest: live text ranges refresh on the same node and old versions cannot cover new text
+ok 176 - live text ranges refresh on the same node and old versions cannot cover new text
+  ---
+  duration_ms: 0.344837
+  type: 'test'
+  ...
+# Subtest: native Safari probes reject arbitrary code and hostile URL data
+ok 177 - native Safari probes reject arbitrary code and hostile URL data
+  ---
+  duration_ms: 0.219256
+  type: 'test'
+  ...
+# Subtest: real VoiceOver CI preflight starts once and waits for actual service output
+ok 178 - real VoiceOver CI preflight starts once and waits for actual service output
+  ---
+  duration_ms: 0.383751
+  type: 'test'
+  ...
+# Subtest: reader image check waits for intrinsic data and rejects a blank render
+ok 179 - reader image check waits for intrinsic data and rejects a blank render
+  ---
+  duration_ms: 6.720434
+  type: 'test'
+  ...
+# Subtest: iOS spoiler audit requires the exact NONE projection, not just a changed URL
+ok 180 - iOS spoiler audit requires the exact NONE projection, not just a changed URL
+  ---
+  duration_ms: 1.71439
+  type: 'test'
+  ...
+# Subtest: reading layout wraps inset artwork and preserves accessible navigation
+ok 181 - reading layout wraps inset artwork and preserves accessible navigation
+  ---
+  duration_ms: 0.999144
+  type: 'test'
+  ...
+# Subtest: unavailable decision alternatives remain readable rather than opacity-disabled
+ok 182 - unavailable decision alternatives remain readable rather than opacity-disabled
+  ---
+  duration_ms: 1.791198
+  type: 'test'
+  ...
+# Subtest: disclosure touch policy is scoped to controls, not article selection
+ok 183 - disclosure touch policy is scoped to controls, not article selection
+  ---
+  duration_ms: 10.106908
+  type: 'test'
+  ...
+# Subtest: spoiler and scene links do not restrict native touch and zoom
+ok 184 - spoiler and scene links do not restrict native touch and zoom
+  ---
+  duration_ms: 2.008335
+  type: 'test'
+  ...
+# Subtest: counterevidence retains high-contrast secondary text
+ok 185 - counterevidence retains high-contrast secondary text
+  ---
+  duration_ms: 1.224331
+  type: 'test'
+  ...
+# Subtest: native touch waits for a stable hit target without repeating the gesture
+ok 186 - native touch waits for a stable hit target without repeating the gesture
+  ---
+  duration_ms: 0.756505
+  type: 'test'
+  ...
+# Subtest: native readiness accommodates slow observation but preserves strict bounded failure evidence
+ok 187 - native readiness accommodates slow observation but preserves strict bounded failure evidence
+  ---
+  duration_ms: 0.609702
+  type: 'test'
+  ...
+# Subtest: quaternary meta text clears AA on the lightest elevated surface
+ok 188 - quaternary meta text clears AA on the lightest elevated surface
+  ---
+  duration_ms: 0.308347
+  type: 'test'
+  ...
+# Subtest: sticky header is opaque so meta text never blends through it
+ok 189 - sticky header is opaque so meta text never blends through it
+  ---
+  duration_ms: 1.312539
+  type: 'test'
+  ...
+# Subtest: rendered contrast keeps the longest fully exposed band, not header paint
+ok 190 - rendered contrast keeps the longest fully exposed band, not header paint
+  ---
+  duration_ms: 0.269543
+  type: 'test'
+  ...
+# Subtest: contrast sampling snaps to whole exposed pixel rows
+ok 191 - contrast sampling snaps to whole exposed pixel rows
+  ---
+  duration_ms: 0.14144
+  type: 'test'
+  ...
+# Subtest: renderer mask fallback never hides an owner's gradient, pseudo-element or descendants
+ok 192 - renderer mask fallback never hides an owner's gradient, pseudo-element or descendants
+  ---
+  duration_ms: 0.749385
+  type: 'test'
+  ...
+# Subtest: a text-coloured background is a contrast failure, not a lost mask
+ok 193 - a text-coloured background is a contrast failure, not a lost mask
+  ---
+  duration_ms: 0.152794
+  type: 'test'
+  ...
+# Subtest: page-serialised probes never reference module-scope helpers
+ok 194 - page-serialised probes never reference module-scope helpers
+  ---
+  duration_ms: 1.028537
+  type: 'test'
+  ...
+# Subtest: browser audit exempts only the console log correlated to the requested 404 document
+ok 195 - browser audit exempts only the console log correlated to the requested 404 document
+  ---
+  duration_ms: 0.174953
+  type: 'test'
+  ...
+# Subtest: axe CI gate is independent of reader and native observer failures
+ok 196 - axe CI gate is independent of reader and native observer failures
+  ---
+  duration_ms: 0.513468
+  type: 'test'
+  ...
+# Subtest: VoiceOver chooser query types once and captures only after the complete query
+ok 197 - VoiceOver chooser query types once and captures only after the complete query
+  ---
+  duration_ms: 0.402947
+  type: 'test'
+  ...
+# Subtest: reader comparison audit opens the native appendix by keyboard before visible assertions
+ok 198 - reader comparison audit opens the native appendix by keyboard before visible assertions
+  ---
+  duration_ms: 0.64706
+  type: 'test'
+  ...
+# Subtest: reader homepage journeys use journal admission rather than obsolete film-lens fixtures
+ok 199 - reader homepage journeys use journal admission rather than obsolete film-lens fixtures
+  ---
+  duration_ms: 0.429532
+  type: 'test'
+  ...
+# Subtest: reader time gate rejects frozen duration, missing projections and dishonest scope labels
+ok 200 - reader time gate rejects frozen duration, missing projections and dishonest scope labels
+  ---
+  duration_ms: 1.745267
+  type: 'test'
+  ...
+# Subtest: failed native scene-link context is bounded, read-only and survives serialization
+ok 201 - failed native scene-link context is bounded, read-only and survives serialization
+  ---
+  duration_ms: 1.317834
+  type: 'test'
+  ...
+# Subtest: craft table reader gate opens by keyboard and rejects a non-opening disclosure
+ok 202 - craft table reader gate opens by keyboard and rejects a non-opening disclosure
+  ---
+  duration_ms: 0.544902
+  type: 'test'
+  ...
+# Subtest: hidden-interactive diagnostic exempts only explicitly decorative non-control media
+ok 203 - hidden-interactive diagnostic exempts only explicitly decorative non-control media
+  ---
+  duration_ms: 0.430454
+  type: 'test'
+  ...
+# Subtest: cold-anchor diagnostic rejects late drift, missing samples and non-finite geometry
+ok 204 - cold-anchor diagnostic rejects late drift, missing samples and non-finite geometry
+  ---
+  duration_ms: 0.479673
+  type: 'test'
+  ...
+# Subtest: anchor geometry and font diagnostics stay independent without weakening strict acceptance
+ok 205 - anchor geometry and font diagnostics stay independent without weakening strict acceptance
+  ---
+  duration_ms: 0.416615
+  type: 'test'
+  ...
+# Subtest: audit DevTools discovery accepts only an owned loopback browser identity
+ok 206 - audit DevTools discovery accepts only an owned loopback browser identity
+  ---
+  duration_ms: 4.474681
+  type: 'test'
+  ...
+# Subtest: cold-anchor stress configuration is explicit, bounded and does not relax geometry
+ok 207 - cold-anchor stress configuration is explicit, bounded and does not relax geometry
+  ---
+  duration_ms: 0.302155
+  type: 'test'
+  ...
+# Subtest: a partial scroll into a mandatory snap track survives the measurement and keeps the reader's CSS
+ok 208 - a partial scroll into a mandatory snap track survives the measurement and keeps the reader's CSS
+  ---
+  duration_ms: 0.863985
+  type: 'test'
+  ...
+# Subtest: a snap track that cannot move hands snapping back at once instead of leaving it disabled
+ok 209 - a snap track that cannot move hands snapping back at once instead of leaving it disabled
+  ---
+  duration_ms: 1.237072
+  type: 'test'
+  ...
+# Subtest: a vertical snap region is measured too, and a plain region is never restyled
+ok 210 - a vertical snap region is measured too, and a plain region is never restyled
+  ---
+  duration_ms: 1.052738
+  type: 'test'
+  ...
+# Subtest: the contents list leaves the flow before paint, and only for a scripting reader
+ok 211 - the contents list leaves the flow before paint, and only for a scripting reader
+  ---
+  duration_ms: 0.998859
+  type: 'test'
+  ...
+# Subtest: a delivered static asset is excused, a missing response is not
+ok 212 - a delivered static asset is excused, a missing response is not
+  ---
+  duration_ms: 0.398552
+  type: 'test'
+  ...
+# Subtest: scene evidence links are read from the product, and the retry needs them
+ok 213 - scene evidence links are read from the product, and the retry needs them
+  ---
+  duration_ms: 0.660189
+  type: 'test'
+  ...
+# Subtest: Paramount card requires the final film URL and visible title, year and runtime
+ok 214 - Paramount card requires the final film URL and visible title, year and runtime
+  ---
+  duration_ms: 1.730836
+  type: 'test'
+  ...
+# Subtest: a 200 homepage after redirect is a failure, even if it mentions the film
+ok 215 - a 200 homepage after redirect is a failure, even if it mentions the film
+  ---
+  duration_ms: 0.464591
+  type: 'test'
+  ...
+# Subtest: a valid response passes through the same async verifier used by the CLI
+ok 216 - a valid response passes through the same async verifier used by the CLI
+  ---
+  duration_ms: 1.363421
+  type: 'test'
+  ...
+# Subtest: secret scanning is explicitly read-only
+ok 217 - secret scanning is explicitly read-only
+  ---
+  duration_ms: 1.081247
+  type: 'test'
+  ...
+# Subtest: every external action is pinned to a full SHA and version comment
+ok 218 - every external action is pinned to a full SHA and version comment
+  ---
+  duration_ms: 0.974199
+  type: 'test'
+  ...
+# Subtest: Gitleaks container image is pinned by version and immutable linux/amd64 digest
+ok 219 - Gitleaks container image is pinned by version and immutable linux/amd64 digest
+  ---
+  duration_ms: 0.132236
+  type: 'test'
+  ...
+# Subtest: full-history scan runs on main PRs, pushes, schedule and manual dispatch
+ok 220 - full-history scan runs on main PRs, pushes, schedule and manual dispatch
+  ---
+  duration_ms: 0.196364
+  type: 'test'
+  ...
+# Subtest: a red scan names its findings instead of dying silently
+ok 221 - a red scan names its findings instead of dying silently
+  ---
+  duration_ms: 0.132412
+  type: 'test'
+  ...
+# Subtest: the scan reads a config that extends, never replaces, the default rules
+ok 222 - the scan reads a config that extends, never replaces, the default rules
+  ---
+  duration_ms: 0.101457
+  type: 'test'
+  ...
+# Subtest: Gitleaks extends default rules and scopes its false-positive suppression narrowly
+ok 223 - Gitleaks extends default rules and scopes its false-positive suppression narrowly
+  ---
+  duration_ms: 0.305126
+  type: 'test'
+  ...
+# Subtest: failed scans publish only bounded, sanitized diagnostic metadata
+ok 224 - failed scans publish only bounded, sanitized diagnostic metadata
+  ---
+  duration_ms: 0.076767
+  type: 'test'
+  ...
+1..224
+# tests 224
+# suites 0
+# pass 222
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22267.435188

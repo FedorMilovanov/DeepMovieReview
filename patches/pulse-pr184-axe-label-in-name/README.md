@@ -32,3 +32,25 @@ routine). Both are old-header contracts; the owner asked for these to be replace
 
 **Hover behaviour measured** (`scripts/pulse-brand-hover-probe.mjs`, 1440): brand box 227×56; hover starts 32 animations,
 all `opacity`/`transform` (one `fill`), 0 remaining 600 ms after leave; **0 brand media requests** (old MP4 gone).
+
+## v2 — `0002-v2-…patch` (supersedes 0001 for intake; 0001 remains as the minimal axe fix)
+
+Took the other two pre-existing CI reds on `0011ff00` as well, so #184 can go green in `app-shell` too:
+
+1. **`npm test` died at step 0**: `scripts/style-contract.mjs` → `header.css: do not resolve cascade conflicts by force` —
+   the V7 reduced-motion / forced-colors block has 5 `!important`, budget for `shell/` is 0. Rewritten with selectors of the
+   same specificity as the `[data-active]` rules (`.movieBrandMark[data-active] :is(…)`), placed later in the file.
+   Verified in Chromium with the attribute forced on under `reducedMotion: reduce` and `forcedColors: active`:
+   animations 0, record/lens/warm/exposure opacity 0, letter transform none, tag transition none, fills `CanvasText` — identical to `!important`.
+2. **regression 282/284** — the two old-header contracts replaced with new-intent checks, not disabled:
+   - `the page survives paper, anchors and the sticky header`: name = `${SITE_NAME} ${SITE_SUBTITLE}…`, lockup `aria-hidden`,
+     visible `<text>` is `SITE_SUBTITLE`, **no `<title>` in the hidden SVGs**, wordmark `display:block` with ≥100 px at every breakpoint,
+     no `display:none` on `.movieWordmark/.movieTag/.movieBrandMark`.
+   - `the brand mark downloads nothing and moves only with ambient-media permission` (replaces the emblem-video detach test):
+     no `<video>/<img>/.mp4/url(/…)` in header or mark, `brandMotionAllowed = hydrated && ambientMedia`, both props passed,
+     loop never starts without permission, `cancelAnimationFrame` on cleanup, reduced-motion rule present.
+   - Negative controls: `<title>` back → red; `.movieWordmark{display:none}` at 320 → red; `<video>` in the mark → red.
+
+**Result on `0011ff00` + v2:** style-contract OK · regression **284/284** · tsc 0 · lint 0/0 · `npm test` 222/224 — the two
+remaining are environment-only and fail identically on `main 8abd563` in this sandbox (`spawnSync ffmpeg ENOENT`; Node 22 vs CI Node 24 for
+the minimatch probe). Chromium axe 21/21 as in 0001. 3 files: `movie-brand-mark.tsx`, `shell/header.css`, `tests/regression.test.ts`.
