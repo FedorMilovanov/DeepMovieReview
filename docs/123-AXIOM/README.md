@@ -136,3 +136,37 @@ switch), `scripts/assert-static-indexing-routes.mjs`,
 MAX adds two tokens, deliberately not in the patch: `node
 scripts/assert-static-indexing-routes.mjs &&` into `build`, and
 `tests/static-indexing-routes.test.mjs` into `test`.
+
+## Revalidated on the final head `273ead87` (the merge target)
+
+`8900dfce → 273ead87` changes **one file**, `scripts/accessibility-audit.mjs`
+(the axe route budget recalibration). Every indexing-relevant file is byte-identical,
+so D6-v2 was not guessed to still apply — it was checked: `git apply --check`
+against a clean archive of `273ead87` passes, and then the behaviour was measured
+on that tree.
+
+**Exact `273ead87`, one build, two runtimes — the defect is present:**
+
+| | ON | OFF |
+|---|---|---|
+| `/robots.txt` | `Disallow: /` | `Disallow: /` |
+| `/sitemap.xml` | 0 URLs | 0 URLs |
+| `/` | `noindex` | `noindex` |
+| `/methodology` | `noindex` | `noindex` |
+| `/films` | **`index, follow`** | `noindex` |
+
+**`273ead87` + D6-v2, rebuilt, same two runtimes:**
+
+| | ON | OFF |
+|---|---|---|
+| `/robots.txt` | `Allow: /` | `Disallow: /` |
+| `/sitemap.xml` | 5 URLs | 0 URLs |
+| `/` | unmarked | `noindex` |
+| `/films` | unmarked | `noindex` |
+| `/methodology` | `index, follow` | `noindex, nofollow` |
+
+Manifest after the patch: only `_global-error`, `_not-found`, `icon.svg`,
+`apple-icon.png` are prerendered. Guard PASS, guard tests 13/13.
+
+So the patch needs no rebase for the merge target, and the measurement now exists
+on the head that will actually ship.
