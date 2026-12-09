@@ -645,3 +645,7 @@ No binary, no credential, no scanned secret value is stored in these files; the 
 Item 1 and item 3 are the two with engineering consequence: the first is an end-to-end revocation boundary on image delivery, the second is a guard that says PASS on a class it does not cover. Item 2 is context for anyone tempted to flip the env var on a prerendered build instead of rebuilding. Item 4 is a one-line hardening decision (fail closed on any value other than a positive one). Item 5 is a measurement to re-run once a scanner binary is obtainable again, not a finding.
 
 Status: **OUT — READY TO CLOSE**, Arena ID `034cb2e8`. No uncommitted work remains in this slot; everything above is on the pushed ref named at the top.
+
+### Post-publication check (same session, after the OUT comment)
+
+The OUT comment `7551617742` names the status as of `c1d758bb`. Immediately afterwards `main` moved: `c54249a5` → `8abd5639faca8289bf1d18cb00c1a136688fd5a9`, one commit, "fix(ci): timeout fan-out collects, not cancels — + docs close-out dedup (#182)", touching `.github/workflows/ci.yml`, `docs/116-INTEGRATION-REHEARSAL-26be2cde.md`, `scripts/accessibility-audit.mjs`, `tests/app-shell-engine-failure-isolation.test.mjs`. None of the files behind the five findings (`site-config.ts`, `assert-static-preview-routes.mjs`, `next.config.ts`, `film-stills/[file]/route.ts`) changed, so the findings stand unchanged on the new main; only the observed `main` SHA moves. This is a note, not a new wave: status remains OUT — READY TO CLOSE.
