@@ -1,0 +1,12 @@
+== 390
+  #truman-article-method: target top 173px, header bottom 64px → below header ✓
+  #spoiler-title: target top 162px, header bottom 64px → below header ✓
+  #truman-mod-sources: target top 144px, header bottom 64px → below header ✓
+  #film-evidence-appendix: target top 162px, header bottom 64px → below header ✓
+  ids outside <main>: div#reading-outline-slot
+== 1440
+  #truman-article-method: target top 194px, header bottom 78px → below header ✓
+  #spoiler-title: target top 176px, header bottom 78px → below header ✓
+  #truman-mod-sources: target top 178px, header bottom 78px → below header ✓
+  #film-evidence-appendix: target top 176px, header bottom 78px → below header ✓
+  ids outside <main>: div#reading-outline-slot

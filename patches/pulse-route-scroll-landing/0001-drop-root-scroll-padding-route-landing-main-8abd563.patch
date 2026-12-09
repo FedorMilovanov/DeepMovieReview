@@ -1,0 +1,30 @@
+diff --git a/src/styles/primitives.css b/src/styles/primitives.css
+index b8da5ad..24c0185 100644
+--- a/src/styles/primitives.css
++++ b/src/styles/primitives.css
+@@ -1,7 +1,13 @@
++/* No `scroll-padding-top` on the root on purpose. Next's App Router
++   (layout-router scroll handler) treats the route fragment as "off screen"
++   when its top edge is above the root's scroll padding; with the sticky
++   header shorter than that padding, every client navigation from a page at
++   scrollY = 0 ended with scrollIntoView() on the route's LAST node (the film
++   page opened at the appendix, the home at #films). Anchors keep their
++   clearance through `scroll-margin-block-start` on `main :is([id])`. */
+ html {
+   background: var(--surface-canvas);
+   color-scheme: dark;
+-  scroll-padding-top: 86px;
+ }
+ 
+ body {
+@@ -275,10 +281,6 @@ h3 {
+ }
+ 
+ @media (max-width: 720px) {
+-  html {
+-    scroll-padding-top: 72px;
+-  }
+-
+   .shellGrid {
+     grid-template-columns: repeat(4, minmax(0, 1fr));
+   }
