@@ -44,3 +44,26 @@ set -e
 if [ "$actual" -eq 0 ]; then echo 'Expected the synthetic suite itself to fail' >&2; exit 1; fi
 grep -q 'SYNTHETIC GATE FAILURE' actual.log
 echo 'PASS: directly executed synthetic suite still fails; it was never registered'
+
+# Re-screen the repaired PR head; it ships a separate parsing module too.
+newpr=0700c764fb72ebec9f72bcac05d271e5cc042b7d
+git -C "$repo" show "$newpr:tests/test-inventory.test.mjs" > tests/test-inventory.test.mjs
+git -C "$repo" show "$newpr:scripts/lib/test-inventory.mjs" > scripts/lib/test-inventory.mjs
+set +e
+node --test tests/test-inventory.test.mjs > new-comment.log 2>&1
+newcomment=$?
+set -e
+if [ "$newcomment" -eq 0 ]; then echo 'Expected repaired inventory to reject comment-only mention' >&2; exit 1; fi
+grep -q 'tests/synthetic-gate.test.mjs' new-comment.log
+echo 'PASS: updated inventory rejects previous comment-only mutant'
+printf '\n      - name: Print a diagnostic command\n        run: echo node --test tests/synthetic-gate.test.mjs\n' >> .github/workflows/ci.yml
+node --test tests/test-inventory.test.mjs > new-echo.log 2>&1
+grep -q '# pass 12' new-echo.log
+echo 'OBSERVED: updated inventory passes 12/12 when workflow only echoes the test command'
+set +e
+node --test tests/synthetic-gate.test.mjs > new-actual.log 2>&1
+newactual=$?
+set -e
+if [ "$newactual" -eq 0 ]; then echo 'Expected synthetic gate to still fail' >&2; exit 1; fi
+grep -q 'SYNTHETIC GATE FAILURE' new-actual.log
+echo 'PASS: directly executed synthetic gate still fails'
