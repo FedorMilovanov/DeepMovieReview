@@ -13,6 +13,7 @@ import { withFreshGestureSimulator } from "./lib/ios-fresh-simulator.mjs";
 import { parseArticleSectionIds } from "./lib/ios-spoiler-observation.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
 import { captureSimulatorScreenshot } from "./lib/simulator-screenshot.mjs";
+import { iosFailureLine } from "./lib/ios-failure-summary.mjs";
 const directory = "at-report/ios-safari", gestureDirectory = "at-report/ios-gesture";
 mkdirSync(directory, { recursive: true });
 mkdirSync(gestureDirectory, { recursive: true });
@@ -447,7 +448,9 @@ try {
   try { report.failedHostSimulatorProcesses = hostSimulatorProcesses(); }
   catch (diagnosticError) { report.failedHostSimulatorProcesses = diagnosticError.message; }
   report.failures.push(inspect(error, { depth: 8, maxStringLength: 16000 }));
-  console.error(workflowError(`iOS Safari Simulator: ${error.stack ?? error}`));
+  // The annotation does not reach summary.json, so the phase and the screenshot
+  // transport state are appended to the fatal line itself.
+  console.error(workflowError(iosFailureLine({ phase: report.phase, transport: report.failedScreenshotTransport, error })));
 } finally {
   report.results.push({ browser: "ios-safari-simulator", version: report.safariVersion ?? safari?.version ?? "not-started", width: 0,
     route: "/", state: "native-ios-simulator", scope: "iPhone Simulator, not physical hardware", file: "actual-ios.json" });

@@ -14,6 +14,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { iosFailureLine } from "../scripts/lib/ios-failure-summary.mjs";
 import { captureSimulatorScreenshot } from "../scripts/lib/simulator-screenshot.mjs";
 
 const UDID = "01234567-89ab-cdef-0123-456789abcdef";
@@ -87,7 +88,7 @@ test("a non-timeout command failure is not wrapped into capture diagnostics", ()
 test("the audit prints the capture state, and does not swallow the failure", () => {
   // The helper knowing is not enough: summary.json lives in an artifact that a
   // restricted sandbox cannot download, which is how the settle diagnostics were
-  // lost twice before. The state must reach the job log.
+  // lost twice. The state must reach the job log.
   const source = readFileSync(new URL("../scripts/ios-safari-audit.mjs", import.meta.url), "utf8");
   assert.match(source, /catch \(error\) \{[\s\S]{0,400}captureDiagnostics/);
   assert.match(source, /console\.error\(workflowError\(`iOS Simulator screenshot diagnostics/);
@@ -95,4 +96,45 @@ test("the audit prints the capture state, and does not swallow the failure", () 
   // And it must still fail: printing diagnostics is not a recovery.
   const block = source.slice(source.indexOf("let capture;"), source.indexOf("report.nativeScreenshotTransport = {"));
   assert.match(block, /throw error;/, "a failed capture is still a failed capture");
+});
+
+test("the fatal line names the phase, the route and both attempts", () => {
+  // An annotation carries this line and nothing else. On 48193475661 it read
+  // only `spawnSync xcrun ETIMEDOUT`, so four possible routes were
+  // indistinguishable and it was impossible to tell a stalled framebuffer from a
+  // wrong device from a corrupt write.
+  const error = Object.assign(new Error("spawnSync xcrun ETIMEDOUT"), { code: "ETIMEDOUT" });
+  const line = iosFailureLine({
+    phase: "native iOS route /films/the-truman-show/making",
+    transport: {
+      route: "native iOS route /films/the-truman-show/making",
+      perAttempt: [
+        { attempt: 1, outcome: "timeout, no file", commandError: "ETIMEDOUT", bytes: 0, pngHeader: false, elapsedMs: 45003 },
+        { attempt: 2, outcome: "timeout, no file", commandError: "ETIMEDOUT", bytes: 0, pngHeader: false, elapsedMs: 45002 },
+      ],
+    },
+    error,
+  });
+  assert.match(line, /^iOS Safari Simulator \(phase: native iOS route \/films\/the-truman-show\/making\)/);
+  assert.match(line, /screenshot transport: route native iOS route \/films\/the-truman-show\/making/);
+  assert.match(line, /attempt 1: timeout, no file\/ETIMEDOUT\/0B\/png=false\/45003ms/);
+  assert.match(line, /attempt 2: timeout, no file\/ETIMEDOUT\/0B\/png=false\/45002ms/);
+  // The original error text and its stack survive verbatim, so existing readers
+  // still match `iOS Safari Simulator: Error: spawnSync xcrun ETIMEDOUT`.
+  assert.match(line, /: Error: spawnSync xcrun ETIMEDOUT\n/, line);
+  assert.match(line, /\n {4}at .*\.test\.mjs:\d+:\d+\)/, "the stack is still there");
+});
+
+test("a phase with no transport state still gets a phase, never \"undefined\"", () => {
+  // The settle failure path has no screenshot transport at all. It must still be
+  // obvious which phase stopped the run.
+  const line = iosFailureLine({
+    phase: "native iOS route /",
+    transport: undefined,
+    error: new Error("Native target did not settle or remained occluded (observations=3)"),
+  });
+  assert.match(line, /^iOS Safari Simulator \(phase: native iOS route \/\):/);
+  assert.equal(line.includes("screenshot transport"), false, "no invented transport state");
+  assert.equal(line.includes("undefined"), false, line);
+  assert.match(line, /did not settle or remained occluded \(observations=3\)/);
 });
