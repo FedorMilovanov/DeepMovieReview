@@ -396,19 +396,34 @@ jobs:
           npm run start -- -p 3219 > /tmp/dmr-investigation-next.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          # 120 s readiness window with a named failure. This bare `test` used to
+          # be the whole readiness gate over a 30 s loop: a slow production start
+          # under runner load died here as a silent "exit code 1" with no
+          # annotation at all (three app-shell reds across PRs #160/#182 where
+          # every later fact showed the gates themselves healthy). The window
+          # must sit above the healthy tail like every other bound in this file.
           ready=false
-          for _ in $(seq 1 30); do
+          for _ in $(seq 1 120); do
             if curl --fail --silent http://127.0.0.1:3219/ > /dev/null; then
               ready=true
               break
             fi
             sleep 1
           done
-          test "$ready" = true
-          node scripts/investigation-audit.mjs http://127.0.0.1:3219
-          node scripts/investigation-acts-audit.mjs http://127.0.0.1:3219
-          node scripts/canonical-reader-audit.mjs http://127.0.0.1:3219
-          node scripts/reader-gate-mutation-audit.mjs http://127.0.0.1:3219
+          if [[ "$ready" != "true" ]]; then
+            echo "::error title=Investigation gates::server did not become ready in 120 s"
+            cat /tmp/dmr-investigation-next.log
+            exit 1
+          fi
+          # Each gate names itself when it fails: a bare `node` under set -e
+          # exits 1 into an annotation that says nothing about which of the four
+          # gates fired, which is why three intermittent reds stayed undiagnosed.
+          for gate in investigation-audit investigation-acts-audit canonical-reader-audit reader-gate-mutation-audit; do
+            if ! node "scripts/$gate.mjs" http://127.0.0.1:3219; then
+              echo "::error title=Investigation gate::$gate failed (exit $?)"
+              exit 1
+            fi
+          done
 
       - name: Retain investigation evidence even on failure
         if: always()
