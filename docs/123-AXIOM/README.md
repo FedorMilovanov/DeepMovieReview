@@ -759,3 +759,30 @@ every same-page anchor on the site, not only this one.
 `docs/123-AXIOM/home-route-repeat-hash.test.mjs` pins the decision in source; two of its
 three tests fail if the condition is removed. 245 tests: 240 pass, 1 fails — the
 pre-existing ffmpeg-absent case, unrelated.
+
+## A delivery tree is not a patch: two ways mine was wrong
+
+The package was rebuilt three times on one day, twice because of packaging, not code.
+
+**First delivery (`8f7840f`) was based on `8abd5639` and carried this branch's
+`package.json`.** That file wires `build` and `test` to scripts and suites that do not
+exist on `main` (`scripts/assert-no-draft-in-client-bundle.mjs`, three test files). The
+tree builds nothing: `npm run build` → `MODULE_NOT_FOUND`, before `next build` runs. It
+was never pushed as the final head; caught by building the delivery tree itself rather
+than trusting `lint`/`tsc`/unit tests, which do not run `build`.
+
+The lesson is not "copy fewer files". It is that the integration base is the *whole*
+tree, and a file that looks PR-local (`package.json`) can depend on files the base does
+not have. The corrected delivery is built **from the previously verified head**
+(`7e280d28`, 676 files, complete against `main`) and adds four files on top, so nothing
+can go missing between the base and the package.
+
+**Second: the archive was not the tree.** `git archive <base> | tar -x` in this sandbox
+produced a tree missing files the base tracks (`public/art/*.webp`,
+`scripts/preview-runtime-gate-audit.mjs`, several `tests/*`). `git status` inside it
+looked clean because the extracted `.git` knew nothing about them. Diffing that tree
+against the commit reported those files as **deletions** — a package that would have
+silently removed seven assets and six gates from `main`. Checking the staged file count
+(17) against the expected file count, and picking a base whose tree is complete, caught
+it. Both incidents point at the same rule: verify the delivered tree by its file
+inventory, not by a clean `git status` inside it.
