@@ -669,3 +669,25 @@ Verified the contract in that CI shape: built `DMR_PREVIEW_CONTENT_ENABLED=true`
 
 Second time in this lane that my prose was the defect rather than the code. Evidence:
 `docs/123-AXIOM/cost-of-dynamic-home/`.
+
+## Thirteenth rule — redirect-only routes (`ff22b6a`, PR = `b118d495`)
+
+Found by comparing the route table against the sitemap, not by writing more code.
+
+`/films/[slug]/article` is a legacy address that always `permanentRedirect`s. It is
+prerendered (`generateStaticParams`), declares **no `robots`** (inherits the layout),
+is not in the sitemap, and serves a **308 with no `X-Robots-Tag`** — verified in OPEN and
+CLOSED runtimes. The repo already sets `X-Robots-Tag: noindex, nofollow` on
+`film-stills/[file]/route.ts`, so the intent exists and this route was missed.
+
+Reported as UNMARKED REDIRECT, warning not fatal: whether a bare 308 is enough depends on
+the crawler and on whether the alias was ever published, and that is not measured. The
+fix belongs to the owner of that route's product intent; what was wrong is that nothing
+said anything.
+
+**My own tooling error, recorded:** my first comparison script used substring matching and
+reported `/article`, `/dive`, `/session`, `/study/*` as advertised. The guard was right —
+`/films/*` matches exactly one segment. I was about to "fix" a guard that was correct.
+Pinned as a test.
+
+36/36, real tree PASS + 1 warning, `tsc` 0, `build` 0.
