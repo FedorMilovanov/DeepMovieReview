@@ -682,3 +682,51 @@ Job 148166951276, шаг «Require complete clean analysis» — failure. SARIF 
 - `lumen-nonopaque-mixed.mjs` — пробник с путями относительно корня; запуск: `node docs/61-AUDIT-EVIDENCE/lumen-nonopaque-mixed.mjs <checkout-root>`.
 - `lumen-w40-recheck-combined-a1ad3b61.patch` — SHA-256 `a3cc5d4e107b2208eb51afc0bb96889ef6adae197f030065e3c95a3102b978fb`, 231 строка; дерево «дельта + W40 + правка текстового гейта». Артефакт перепроверки, не предлагаемая поставка.
 - Комментарий на #178 — #7546982126.
+
+## 19. Голова `eeeb9eba`: фикс CodeQL, полный `npm test`, дельта без перенацеливания
+
+### 19.1 Коммит
+
+`eeeb9eb` «Keep network-derived text out of the evidence file (CodeQL was right)», 2 файла, +39/−7. В `waitForHostServer` теперь `lastStatus = Number(response.status)`, `catch { sawRefusal = true; }`, `Number(server.exitCode)`; `error.message` и строковый `last` ушли. В `tests/native-server-readiness.test.mjs` стало 3 теста (было 2).
+
+### 19.2 Гейты и мутанты на чистой голове
+
+Гейты 130/130 (budget 7, property 3, audit-module-evaluates 2, outline 3, readiness 3, style 104, workflow-security 8).
+
+| Мутант | Результат |
+|---|---|
+| `await` убран | тесты 1 и 3 красные |
+| `catch (error) { lastStatus = error.message; }` | тест 2 красный |
+| ``lastStatus = `HTTP ${response.status}` `` | тест 2 красный |
+| гейт перенесён внутрь цикла первого маршрута | тест 1 красный |
+
+Новый тест текстовый: фиксирует форму этой реализации, а не свойство для любой реализации.
+
+### 19.3 Прогон `48273541832` на `eeeb9eba`
+
+Full CodeQL (javascript) — success, 10:20:03→10:21:47: помеченный путь ушёл, новых результатов нет. Состояние на 10:22Z: axe, Actual AT (macos-15, windows-2022), CodeQL (python) — success; firefox и webkit contrast, Swift CodeQL, app-shell, Native iOS — в работе; chromium и Full CodeQL (actions) — в очереди. Очередь была длинной: задачи стартовали с 09:45Z до 10:20Z.
+
+### 19.4 Полный `npm test` на ветке
+
+Рецепт ffmpeg/ffprobe из #7546794280 работает в этой песочнице: `pip install --target /tmp/ffpy imageio-ffmpeg` (ffmpeg 9.0.2) и `npm install --prefix /tmp/ffi @ffprobe-installer/linux-x64`, симлинки в `/tmp/bin`. Дерево — собственный lockfile головы.
+
+| Дерево | unit | regression | exit |
+|---|---|---|---|
+| чистая голова | 240/240 | 284/284 | 0 |
+| голова + дельта LUMEN | 243/243 | 284/284 | 0 |
+
+### 19.5 Дельта
+
+`git apply --check` на `eeeb9eba` чистый, diff после применения побайтно равен опубликованному патчу (SHA-256 `a9273a18…0515`); гейты 133/133, `npm run lint` чисто. Перенацеливание не потребовалось.
+
+### 19.6 Без изменений на `eeeb9eba`
+
+Три логические находки; пробник `nonOpaque` — те же четыре исхода (S2: 21.00/21.00, defects=0, THROW `minimum alpha 253`); ownership-граница `waitForHostServer` (чужой сервер на порту отвечает раньше bind) этим коммитом не тронута.
+
+### 19.7 Состав отчёта
+
+Тест «no network-derived text reaches the written evidence» проверяет только текст helper'а. В `scripts/ios-safari-audit.mjs:358–364` идёт `await baselineResponse.text()` → `parseArticleSectionIds` → `report.spoilerBaseline.expectedSectionIds` → `summary.json` (строка 484). CodeQL этот путь не помечал ни в `48264674268`, ни в `48273541832`.
+
+### 19.8 Артефакты
+
+Комментарий на #178 — #7547878322. Worktree `/tmp/w31` (дельта применена) подлежит удалению.
