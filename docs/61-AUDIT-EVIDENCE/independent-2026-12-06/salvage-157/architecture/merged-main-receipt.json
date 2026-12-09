@@ -1,0 +1,70 @@
+{
+  "kind": "post-merge identity receipt, not acceptance matrix",
+  "pullRequest": {
+    "baseRefName": "main",
+    "headRefOid": "028b84a1e767afef3801af060cf0a6187a0fbeba",
+    "mergeCommit": {
+      "oid": "c54249a5d365587992cf62007021a0d0a901b52e"
+    },
+    "mergedAt": "2026-12-09T01:35:21Z",
+    "number": 160,
+    "state": "MERGED",
+    "url": "https://github.com/FedorMilovanov/DeepMovieReview/pull/160"
+  },
+  "remoteMainAtReadback": "c54249a5d365587992cf62007021a0d0a901b52e",
+  "candidateTree": "4da5651f0d21d098e4fc41fee840f29b8a64ef9c",
+  "mergeTree": "4da5651f0d21d098e4fc41fee840f29b8a64ef9c",
+  "treeEqual": true,
+  "ownedAcceptedPackagePaths": [
+    {
+      "path": "scripts/lib/native-safari.mjs",
+      "sha256": "4985e289debacae291b0d7147d14c8874ad193920d31ab8d68295f1b06efb0e2",
+      "candidateToMainUnchanged": true
+    },
+    {
+      "path": "scripts/lib/evidence-publisher.mjs",
+      "sha256": "c039c372874de76765ced84b899c0205b2a098fb3d7b2d5a5612c2e71f302c6c",
+      "candidateToMainUnchanged": true
+    },
+    {
+      "path": "tests/evidence-transfer.test.mjs",
+      "sha256": "0cd44be61bd6c25ac7bd93e2aab328bc5bc3d959c43b4b640fbfc2ec6d1e7a11",
+      "candidateToMainUnchanged": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "ef5ce8702962185ed49fffeb0a6655ac1a5d20ebf3e0464f4c92d35d67dbe72e",
+      "candidateToMainUnchanged": true
+    },
+    {
+      "path": "scripts/report-interrupted-reader.mjs",
+      "sha256": "11555895bda359023cae5752a000c041aa3be6a579ec7b15681fef2eea382e26",
+      "candidateToMainUnchanged": true
+    },
+    {
+      "path": "tests/interrupted-reader-diagnostics.test.mjs",
+      "sha256": "8b8b242069808108544fed6189b2c5ccbf2dabea504932f1979accb3dbad7bcd",
+      "candidateToMainUnchanged": true
+    },
+    {
+      "path": "src/lib/evidence-review.ts",
+      "sha256": "2482151852b609311815d09fa314f3f9335a52f61ee2681fa5fcdb0a14f49a11",
+      "candidateToMainUnchanged": true
+    },
+    {
+      "path": "tests/ledger-status-contract.test.mjs",
+      "sha256": "a42640d5eed3ed6f99d40b4b6477171bca86f8b56869717510005d80e2918734",
+      "candidateToMainUnchanged": true
+    }
+  ],
+  "statusGuardAndRoundTripFieldsPresent": true,
+  "ledgerAndDiagnosticSuiteTokensPresent": true,
+  "resourceFormatterReplacementLanded": false,
+  "knownResiduals": [
+    "alpha254 counterexample from 2f3a988 transfers to identical merged tree; SPECTRUM owner",
+    "330min audit vs20/30min caps still LUMEN/FORGE-owned",
+    "898d resource-bounded replacement not integrated; old ee64 superseded",
+    "other SEXTANT/PARALLAX data/security residuals not closed by Git merge"
+  ],
+  "limits": "Tree equality binds candidate source evidence to merged source only; does not establish deployed build identity, live production, completed CI or release approval. Eight path hashes are not a fresh behavioral rerun."
+}
