@@ -5609,6 +5609,30 @@ test("Metadata fits the places it is shown: tabs truncate at 60, snippets at 160
   );
 });
 
+test("the verdict quotes the critic it names, and does not claim the critic agreed", () => {
+  // The paragraph used Rosenbaum as support: «и умным, и глупым», "и в этом он
+  // прав". The source register records him as the loudest dissenter — his point
+  // was that the film pretends to be daring while repeating what the industry
+  // already thinks. Quoting half of a critic's sentence and reading it as
+  // agreement is the same defect as the inverted Кристоф line, one level up:
+  // the words are real, the position is reversed.
+  const verdict = theTrumanShowArticle.sections
+    .find((section) => section.id === "truman-article-verdict")!;
+  const weakness = verdict.blocks.find((block) => block.id === "truman-article-verdict-weakness");
+  assert.ok(weakness && weakness.kind === "paragraph");
+  assert.match(weakness.text, /Розенбаум/);
+  assert.match(weakness.text, /притворяется дерзким/, "his actual objection is quoted, not only his label");
+  assert.equal(
+    /и в этом он прав/.test(weakness.text),
+    false,
+    "the article may answer a critic; it may not present his disagreement as agreement",
+  );
+
+  // And the quote is the source register's wording, not a paraphrase.
+  const dossierText = JSON.stringify(productionDossiers) + JSON.stringify(theTrumanShowProductionDossier);
+  assert.match(dossierText, /притворяется дерзким/, "the source register records this sentence");
+});
+
 test("a line the article puts in quotation marks is the line the evidence register recorded", () => {
   // «Ты был настоящим» stood in the article while the register recorded
   // «Настоящим был ты» — the same two words in the other order, an audible
