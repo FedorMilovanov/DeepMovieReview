@@ -1,6 +1,7 @@
 import { ArticleContextSources } from "../src/components/film-article/article-context-sources";
 import { installHashTarget } from "../src/components/hash-target";
 import { installReaderInitialAnchor } from "../src/components/reader-initial-anchor";
+import { formatSignatureDate } from "../src/lib/presentation-labels";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ArticleTable } from "../src/components/film-article/article-table";
@@ -8969,4 +8970,22 @@ test("ReaderInitialAnchor lands after structural quiet and every exit path disco
     // pre-#174 stop(): cancelled work and removed listeners, but no disconnect
     assert.equal(leaky.disconnected, false, "the detector does see the leaked observer");
   }
+});
+
+test("the article byline names the editorial revision it is showing", () => {
+  // The signature line was lost when the article moved into the film page:
+  // the reader could not tell which revision they were reading. The date is
+  // formatted by the article's own helper (source-contract below wires it in).
+  assert.equal(formatSignatureDate("2026-10-28"), "28.10.2026");
+  assert.equal(formatSignatureDate("2026-01-02"), "02.01.2026");
+  const source = readFileSync("src/components/film-article/article-view.tsx", "utf8");
+  assert.match(
+    source,
+    /редакция \$\{article\.byline\.editorialRevision\} · \$\{formatSignatureDate\(article\.byline\.reviewedAt\)\}/,
+    "a signed revision prints its date next to the revision id",
+  );
+  assert.ok(
+    source.includes("`черновик · ${article.byline.editorialRevision}`"),
+    "an unsigned draft still names the revision it is showing",
+  );
 });
