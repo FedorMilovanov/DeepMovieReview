@@ -32,7 +32,11 @@ export function getObservatoryArtwork(): ObservatoryArtwork {
   // lower motion mismatch (5.5 vs 7.3). The still WebP plates are derived from
   // frame 0 of that exact loop, so the reduced-motion / lite face matches the
   // motion pixel-for-pixel; the loop crossfades over them only when motion is
-  // allowed.
+  // allowed. The loop file ships next to the plates; if it is absent the hero
+  // stays on its still face instead of advertising a video that 404s (the
+  // videoAvailable guard carried by the observatory branches, adapted here).
+  const videoSrc="/covers/kling-hypnotic-motion.mp4";
+  const videoAvailable=existsSync(join(process.cwd(),"public",videoSrc.slice(1)));
   return {src:desktop[desktop.length-1].src+"?v="+plateVersion,desktop:srcSet(desktop),mobile:srcSet(mobile),original:true,
-    video:{src:"/covers/kling-hypnotic-motion.mp4?v=b5c33165",width:1280,height:720}};
+    video:videoAvailable?{src:videoSrc+"?v=b5c33165",width:1280,height:720}:undefined};
 }

@@ -2,6 +2,7 @@ import { ArticleContextSources } from "../src/components/film-article/article-co
 import { installHashTarget } from "../src/components/hash-target";
 import { installReaderInitialAnchor } from "../src/components/reader-initial-anchor";
 import { formatSignatureDate } from "../src/lib/presentation-labels";
+import { getObservatoryArtwork } from "../src/data/observatory-artwork";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ArticleTable } from "../src/components/film-article/article-table";
@@ -28,7 +29,9 @@ const { readStylesheet } = createRequire(`${process.cwd()}/package.json`)(
 ) as { readStylesheet: (path: string) => string };
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, mkdirSync, copyFileSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
 import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
 import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
@@ -8988,4 +8991,32 @@ test("the article byline names the editorial revision it is showing", () => {
     source.includes("`черновик · ${article.byline.editorialRevision}`"),
     "an unsigned draft still names the revision it is showing",
   );
+});
+
+test("the hero still face stands in when the depth loop file is missing", () => {
+  // The observatory branches carried a videoAvailable guard: never advertise a
+  // loop the tree does not ship. Run against the real getObservatoryArtwork in
+  // a temporary tree — plates present, loop absent — then with the loop.
+  const repoRoot = process.cwd();
+  const tmp = mkdtempSync(join(tmpdir(), "dmr-artwork-"));
+  mkdirSync(join(tmp, "public", "covers"), { recursive: true });
+  for (const plate of ["kling-hypnotic.webp", "kling-hypnotic-mobile.webp"]) {
+    copyFileSync(join(repoRoot, "public", "covers", plate), join(tmp, "public", "covers", plate));
+  }
+  try {
+    process.chdir(tmp);
+    const withoutLoop = getObservatoryArtwork();
+    assert.equal(withoutLoop.original, true, "the shipped plates alone still make the original face");
+    assert.equal(withoutLoop.video, undefined, "a missing loop file must not be advertised as video");
+    copyFileSync(
+      join(repoRoot, "public", "covers", "kling-hypnotic-motion.mp4"),
+      join(tmp, "public", "covers", "kling-hypnotic-motion.mp4"),
+    );
+    const withLoop = getObservatoryArtwork();
+    assert.ok(withLoop.video, "with the loop shipped, the hero carries it");
+    assert.equal(withLoop.video?.src, "/covers/kling-hypnotic-motion.mp4?v=b5c33165");
+  } finally {
+    process.chdir(repoRoot);
+    rmSync(tmp, { recursive: true, force: true });
+  }
 });
