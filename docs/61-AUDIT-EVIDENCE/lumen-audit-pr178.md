@@ -474,6 +474,8 @@ Property-тест проверяет помощника, а не подключ�
 | мутант: `ROUTE_VISITS` без числа движков | 127/127 — значение `routeVisits` не проверяется |
 | свежий worktree `f4796739` | `git apply --check` чисто, diff идентичен, 127/127 |
 | eslint / oxlint на двух файлах | чисто |
+| `npm run lint` на пропатченном дереве | 0 warnings, 0 errors (302 файла) |
+| `node scripts/style-contract.mjs` до и после патча | pass (74 CSS-файла) |
 | кап axe в `ci.yml` 15 / 20 / 30 | сторож 10 / 15 / 25 мин |
 
 ### 15.6 Прочее
