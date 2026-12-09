@@ -47,11 +47,17 @@ R.push(["real failures not masked", await (async () => {
 const patch = readFileSync(new URL("./PATCH-accessibility-audit.mjs", import.meta.url), "utf8");
 R.push(["exported, importable", /export \{ withRouteBudget \}/.test(patch)]);
 
-// 7. The guard test's string contract on the audit file would still hold.
-const audit = readFileSync("/tmp/new-audit.mjs", "utf8");
+// 7. The guard test's string contract, against the REAL repository file.
+// This used to read `/tmp/new-audit.mjs`, a scratch copy left by an earlier
+// session. It passed because that file still carried the old call site, while
+// the repository had moved on - a vacuous exit 0 that proved nothing about what
+// ships. Reading the repo makes the check able to fail.
+const audit = readFileSync(new URL("../../scripts/accessibility-audit.mjs", import.meta.url), "utf8");
 const contract = [
   [/withRouteBudget\(`\$\{id\} \$\{route\}`/.test(audit), "call site label"],
-  [/\}, ROUTE_BUDGET_MS\);/.test(audit), "call site closing"],
+  [/\}, routeBudgetMs\(\)\);/.test(audit), "call site closing (clipped to the pool)"],
+  [/clipRouteBudget\(\{/.test(audit), "route clipped to remaining pool"],
+  [! /AUDIT_BUDGET_MS \/ ROUTE_VISITS/.test(audit), "route bound is not the matrix average"],
   [/const ROUTE_BUDGET_MS = Number\(process\.env\.A11Y_ROUTE_BUDGET_MS/.test(audit), "env override"],
   [/process\.exit\(1\)/.test(audit), "watchdog exits non-zero"],
   [/clearTimeout\(watchdog\)/.test(audit), "watchdog cleared on clean path"],

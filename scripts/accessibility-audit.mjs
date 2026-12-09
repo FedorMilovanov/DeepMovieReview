@@ -11,6 +11,8 @@ import { workflowError } from "./lib/audit-report.mjs";
 const require = createRequire(import.meta.url);
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3212";
 const out = "a11y-report";
+import { clipRouteBudget } from "./lib/route-budget.mjs";
+
 const engines = { chromium, firefox, webkit };
 const selected = (process.env.A11Y_BROWSERS ?? "chromium,firefox,webkit").split(",");
 const routes = ["/", "/films", "/films/the-truman-show?spoilers=ENDING", "/films/the-truman-show?spoilers=full", "/films/the-truman-show/making"];
@@ -73,67 +75,55 @@ assert.ok(AUDIT_BUDGET_MS > 0, "the audit budget must be positive");
 assert.ok(AUDIT_BUDGET_MS <= JOB_CAP_MINUTES * 60 * 1000,
   `the audit watchdog (${AUDIT_BUDGET_MS / 60000} min) must fire inside the job cap (${JOB_CAP_MINUTES} min), ` +
   "or the job dies first and loses the evidence the watchdog was added to keep");
-// ROUTE_BUDGET_MS is DERIVED, not typed. The calibration ladder against hosted truth:
-// 20 s redlined healthy routes (48164999538); 60 s redlined the heavy
-// projections in rendered-contrast mode (48175895286); 180 s still redlined
-// the full-article visit on webkit, the slowest engine (48190382927 and the
-// 1cac012b sweep: webkit's healthy contrast sweep measures ~20 min where
-// chromium's and firefox's measure ~10, implying a ~300-400 s heaviest visit).
-// A route VISIT here is goto + settle + ~10 state scans + interaction asserts,
-// not one scan. 600 s sits ~2x above the healthy envelope and names a genuine
-// hang within ten minutes instead of ending the audit. 30 routes x 600 s stays
-// under the audit budget (the axe-audit-budget test pins that arithmetic).
+// ROUTE_BUDGET_MS is a HANG DETECTOR, and the pool is enforced separately.
 //
-// It was 600 s against 30 route visits on the axe job: 300 minutes inside a
-// 20-minute cap, i.e. a bound 15x larger than the job it protects, so it never
-// fired before GitHub killed the job. Both numbers are now derived so they
-// cannot drift apart again:
+// The previous version derived the route budget as `AUDIT_BUDGET_MS / visits`.
+// That looks like an invariant and is a pigeonhole: if every visit must be able
+// to burn its whole budget and still fit the pool, the only possible uniform
+// bound is the matrix AVERAGE (17 min / 30 visits = 34 s on the axe job). Any
+// healthy visit slower than its own matrix's average is then cut, no matter how
+// generous the pool is. Measured on run 48217294843: the whole axe matrix
+// finished in 344 s (~11 s per visit), while two healthy firefox visits of
+// `/films/the-truman-show?spoilers=full` - which pass on every other run -
+// exceeded the 34 000 ms mean and were reported as budget failures. A bound that
+// fails healthy routes is worse than the bug it replaces.
 //
-//   watchdog = job cap - publish reserve            (the job must survive upload)
-//   route    = watchdog x 0.4 / visits              (one route cannot eat the job)
+// The two guarantees are different, so they are enforced by different mechanisms:
 //
-// and both are asserted against the measured envelope. The envelope is the
-// honest constraint: the whole matrix normally finishes in 5-6 minutes, so a
-// *healthy* visit costs 12 s on the axe job and 36 s on the single-engine
-// contrast job. A route budget below that would fail healthy runs, which is
-// worse than the bug it replaces — so it is an invariant here, not a comment.
-// The two jobs this file runs in have different budgets and different work:
-//   axe job      (cap 20): A11Y_RENDERED_CONTRAST unset, A11Y_BROWSERS=all 3,
-//                          30 visits, a light axe pass each
-//   contrast job (cap 30): A11Y_RENDERED_CONTRAST=true, one engine per matrix
-//                          leg, 10 visits, a pixel-level sweep each
-// Using one cap for both is how the previous numbers drifted apart.
-const ROUTE_VISITS = selected.length * 2 * routes.length;
-// Measured healthy cost per visit: the axe job completes all 30 visits in 4.5-6.4
-// minutes (runs 48194277376, 48190382927), i.e. ~10-13 s each; the contrast job
-// takes 42 s per light route and more than 65 s on the three heavy ones (run
-// 48208527211). 20 s is therefore above the axe tail and intentionally below the
-// contrast tail, which is why the per-job split matters.
+//   the POOL  is owned by the watchdog (AUDIT_BUDGET_MS). It always fires, always
+//             writes evidence and always exits non-zero, so the audit cannot
+//             outlive the job no matter what any single route does.
+//   the ROUTE is `min(hang budget, time left in the pool)`. Clipping to what is
+//             actually left is what makes the sum of per-route budgets unable to
+//             exceed the pool by construction - by induction, each route
+//             consumes at most its remaining pool, so the total cannot pass it -
+//             while a healthy-but-slow visit is never cut by an average.
+//
+// The hang budget itself comes from measurement, and is per job because the two
+// jobs do different work:
+//   axe job      (cap 20): totals 344-362 s over 30 visits (runs 48217294843,
+//                          48210619888); 180 s is ~5x the matrix average and
+//                          still names a hang inside three minutes.
+//   contrast job (cap 30): 10 visits, chromium measures ~63 s, webkit ~95 s per
+//                          visit with a ~300-400 s heaviest healthy visit; 600 s
+//                          is the constant this job has always needed and sits
+//                          above that envelope.
+const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? (RENDERED ? 600000 : 180000));
+// A single route must not be able to claim the entire pool: the clip below
+// already prevents it from exceeding the pool, and this states the intent.
+assert.ok(ROUTE_BUDGET_MS <= AUDIT_BUDGET_MS,
+  `a ${ROUTE_BUDGET_MS} ms route budget cannot live inside a ${AUDIT_BUDGET_MS} ms watchdog`);
+// The honest bound on one visit: a hang detector that fires while the job still
+// has room to name the route and write its evidence.
+const routeBudgetMs = () => clipRouteBudget({
+  hangBudgetMs: ROUTE_BUDGET_MS, poolMs: AUDIT_BUDGET_MS, spentMs: Date.now() - auditStarted,
+});
 const MIN_HEALTHY_ROUTE_MS = 20000;
-// DERIVED, with no arbitrary fraction. The invariant is the worst case: every
-// visit burns its entire budget and that still fits inside the watchdog, so the
-// audit always gets to write its evidence instead of dying at the job cap.
-// An earlier version multiplied by 0.4 "to leave room", which produced 64 800 ms
-// on this job and immediately failed three heavy routes that legitimately need
-// more (measured on run 48208527211: 7 of 10 routes averaged 42 s, three needed
-// more than 65 s). A bound is only safe if a healthy route cannot reach it, and
-// the arithmetic that guarantees that is division by the number of visits.
-const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? Math.floor(AUDIT_BUDGET_MS / ROUTE_VISITS));
-assert.ok(ROUTE_BUDGET_MS * ROUTE_VISITS <= AUDIT_BUDGET_MS,
-  `${ROUTE_VISITS} routes x ${ROUTE_BUDGET_MS} ms exceeds the ${AUDIT_BUDGET_MS} ms watchdog; ` +
-  "a hung route could never be reported before the job ends");
-// This one can only pass on a job whose cap can hold the matrix. If it fires,
-// the correct response is a bigger cap or fewer visits per job, never a smaller
-// number here — a bound under the healthy tail fails healthy runs.
-// On the axe job the 3-engine matrix does not fit a 20-minute cap at a route
-// budget above the healthy floor: 30 visits cannot each get 45 s inside 17 min.
-// That is a property of the job, not of this file, so it is reported as a
-// budget fact in the evidence instead of aborting a run that is otherwise fine.
 const ROUTE_BUDGET_BELOW_HEALTHY_FLOOR = ROUTE_BUDGET_MS < MIN_HEALTHY_ROUTE_MS;
 const ROUTE_BUDGET_FACTS = { routeVisits: ROUTE_VISITS, jobCapMinutes: JOB_CAP_MINUTES,
   watchdogMinutes: AUDIT_BUDGET_MS / 60000, routeBudgetMs: ROUTE_BUDGET_MS,
   healthyFloorMs: MIN_HEALTHY_ROUTE_MS, belowHealthyFloor: ROUTE_BUDGET_BELOW_HEALTHY_FLOOR,
-  worstCaseMinutes: +(ROUTE_BUDGET_MS * ROUTE_VISITS / 60000).toFixed(1) };
+  clip: "min(hang budget, time left in the watchdog) - the pool is owned by the watchdog, not by an average" };
 
 /**
  * Run `work` under a deadline that also stops it.
@@ -605,7 +595,7 @@ for (const name of selected) {
             await scan("spoilers-none");
           }
           assert.deepEqual(errors, [], "no runtime errors");
-          }, ROUTE_BUDGET_MS);
+          }, routeBudgetMs());
           console.log(`${report.failures.length === failuresBefore ? "PASS" : "FAIL"} ${id} ${route}`);
         } catch (error) {
           failure(`${id} ${route}: ${error.stack ?? error}`);

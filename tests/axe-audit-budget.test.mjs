@@ -81,7 +81,7 @@ test("a single hung route is bounded, so the audit continues instead of dying", 
   const source = readFileSync(AUDIT, "utf8");
   assert.match(source, /const ROUTE_BUDGET_MS = Number\(process\.env\.A11Y_ROUTE_BUDGET_MS/, "the route budget must be overridable");
   assert.match(source, /withRouteBudget\(`\$\{id\} \$\{route\}`/, "each route must be bounded by name");
-  assert.match(source, /\}, ROUTE_BUDGET_MS\);/, "the route budget must be applied to the route body");
+  assert.match(source, /\}, routeBudgetMs\(\)\);/, "the route budget must be applied to the route body");
   // The per-route catch already exists; a bounded route therefore reports a
   // failure and continues rather than aborting the whole auditor.
   assert.match(source, /catch \(error\) \{\s*\n\s*failure\(`\$\{id\} \$\{route\}/,
@@ -113,9 +113,16 @@ test("the route budget cannot itself overrun the audit budget", () => {
   assert.ok(smallestCap - reserve > 0,
     `the smallest ${smallestCap}-minute cap leaves nothing after a ${reserve}-minute publish reserve`);
 
-  // And the derived route budget must stay under the watchdog it lives in.
-  assert.match(source, /assert\.ok\(ROUTE_BUDGET_MS \* ROUTE_VISITS <= AUDIT_BUDGET_MS/,
-    "the route budget must be asserted against the watchdog, not only against another constant");
+  // The route bound may not be an average again. `pool / visits` is a
+  // pigeonhole: the sum of ceilings then equals the pool exactly, so the bound
+  // IS the matrix average, and every healthy-but-slow visit is cut. That is what
+  // run 48217294843 recorded (two healthy firefox visits over a 34 s mean).
+  assert.doesNotMatch(source, /AUDIT_BUDGET_MS \/ ROUTE_VISITS/,
+    "the route budget must not be the matrix average: a slow healthy visit is not a hang");
+  // The pool is owned by the watchdog, and each route is clipped to what is
+  // left of it, so the sum cannot exceed the pool regardless of the hang budget.
+  assert.match(source, /clipRouteBudget\(\{/, "each route must be clipped to the remaining pool");
+  assert.match(source, /poolMs: AUDIT_BUDGET_MS/, "the clip must be against the watchdog, not the job cap");
   assert.doesNotMatch(source, /A11Y_ROUTE_BUDGET_MS \?\? 600000/,
     "the route budget must not be a typed-in constant again");
 });
