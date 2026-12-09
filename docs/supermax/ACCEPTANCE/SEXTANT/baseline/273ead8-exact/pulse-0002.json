@@ -1,0 +1,502 @@
+{
+  "browser": "153.0.8010.0",
+  "scope": "four exact extracted assertions only; PULSE 0002 over exact 273; API/DOM mutants synthetic; not full audit or native/AT",
+  "rows": [
+    {
+      "width": 390,
+      "scenario": "on-actual",
+      "titles": [
+        "Шоу Трумана",
+        "Форсаж"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": false
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scenario": "on-empty-mutant",
+      "titles": [
+        "Шоу Трумана"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": false,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": false,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 1,
+            "clientWidth": 346,
+            "scrollWidth": 346,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 1,
+            "clientWidth": 346,
+            "scrollWidth": 346,
+            "nextDisabled": true
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scenario": "on-wrong-entry-mutant",
+      "titles": [
+        "Шоу Трумана",
+        "SYNTHETIC WRONG DRAFT"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": false
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scenario": "on-disabled-arrow-mutant",
+      "titles": [
+        "Шоу Трумана",
+        "Форсаж"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": false,
+          "details": {
+            "cards": 2,
+            "clientWidth": 346,
+            "scrollWidth": 639,
+            "nextDisabled": true
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scenario": "off-actual",
+      "titles": [
+        "Шоу Трумана"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0
+          }
+        },
+        {
+          "name": "home cover reel: the draft API is empty while the gate is closed",
+          "passed": true,
+          "details": {
+            "previewGateOpen": false,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0
+          }
+        },
+        {
+          "name": "home cover reel: only the published card is in the DOM while the gate is closed",
+          "passed": true,
+          "details": {
+            "previewGateOpen": false,
+            "cards": 1,
+            "clientWidth": 346,
+            "scrollWidth": 346,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 1,
+            "clientWidth": 346,
+            "scrollWidth": 346,
+            "nextDisabled": true
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scenario": "on-actual",
+      "titles": [
+        "Шоу Трумана",
+        "Форсаж"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": false
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scenario": "on-empty-mutant",
+      "titles": [
+        "Шоу Трумана"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": false,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": false,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 1,
+            "clientWidth": 1279,
+            "scrollWidth": 1279,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 1,
+            "clientWidth": 1279,
+            "scrollWidth": 1279,
+            "nextDisabled": true
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scenario": "on-wrong-entry-mutant",
+      "titles": [
+        "Шоу Трумана",
+        "SYNTHETIC WRONG DRAFT"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": false
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": false
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scenario": "on-disabled-arrow-mutant",
+      "titles": [
+        "Шоу Трумана",
+        "Форсаж"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1
+          }
+        },
+        {
+          "name": "home cover reel: the draft API lists the draft layer while the gate is open",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 1
+          }
+        },
+        {
+          "name": "home cover reel: the hydrated draft card is in the DOM and the track overflows",
+          "passed": true,
+          "details": {
+            "previewGateOpen": true,
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": false,
+          "details": {
+            "cards": 2,
+            "clientWidth": 1279,
+            "scrollWidth": 1376,
+            "nextDisabled": true
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scenario": "off-actual",
+      "titles": [
+        "Шоу Трумана"
+      ],
+      "checks": [
+        {
+          "name": "home cover reel: the draft API answers per request with no-store",
+          "passed": true,
+          "details": {
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0
+          }
+        },
+        {
+          "name": "home cover reel: the draft API is empty while the gate is closed",
+          "passed": true,
+          "details": {
+            "previewGateOpen": false,
+            "status": 200,
+            "cacheControl": "no-store",
+            "entries": 0
+          }
+        },
+        {
+          "name": "home cover reel: only the published card is in the DOM while the gate is closed",
+          "passed": true,
+          "details": {
+            "previewGateOpen": false,
+            "cards": 1,
+            "clientWidth": 1279,
+            "scrollWidth": 1279,
+            "nextDisabled": true
+          }
+        },
+        {
+          "name": "home cover reel: next arrow is enabled once the hydrated track overflows",
+          "passed": true,
+          "details": {
+            "cards": 1,
+            "clientWidth": 1279,
+            "scrollWidth": 1279,
+            "nextDisabled": true
+          }
+        }
+      ]
+    }
+  ]
+}

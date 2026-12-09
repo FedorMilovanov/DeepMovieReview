@@ -1,0 +1,197 @@
+{
+  "scope": "diagnostic approximation without axe/rendered contrast scans",
+  "results": [
+    {
+      "run": 1,
+      "ok": true,
+      "trace": [
+        "section 10 article-verdict",
+        "section 0 truman-article-method",
+        "section 10 article-verdict",
+        "section 5 truman-article-craft",
+        "section 0 truman-article-method"
+      ],
+      "state": {
+        "lastSection": "article-verdict",
+        "lastLink": "#article-verdict",
+        "lastCurrent": "location",
+        "active": "#article-verdict",
+        "scrollY": 47163,
+        "sections": [
+          {
+            "id": "truman-article-method",
+            "top": -45589
+          },
+          {
+            "id": "truman-article-machine",
+            "top": -42475
+          },
+          {
+            "id": "truman-article-cast",
+            "top": -36506
+          },
+          {
+            "id": "truman-article-bonds",
+            "top": -32969
+          },
+          {
+            "id": "truman-article-props",
+            "top": -24938
+          },
+          {
+            "id": "truman-article-craft",
+            "top": -20477
+          },
+          {
+            "id": "truman-article-decision",
+            "top": -18616
+          },
+          {
+            "id": "truman-article-morality",
+            "top": -14275
+          },
+          {
+            "id": "truman-article-biblical",
+            "top": -4811
+          },
+          {
+            "id": "truman-article-verdict",
+            "top": -1999
+          },
+          {
+            "id": "article-verdict",
+            "top": -17
+          }
+        ]
+      }
+    },
+    {
+      "run": 2,
+      "ok": true,
+      "trace": [
+        "section 10 article-verdict",
+        "section 0 truman-article-method",
+        "section 10 article-verdict",
+        "section 5 truman-article-craft",
+        "section 0 truman-article-method"
+      ],
+      "state": {
+        "lastSection": "article-verdict",
+        "lastLink": "#article-verdict",
+        "lastCurrent": "location",
+        "active": "#article-verdict",
+        "scrollY": 47025,
+        "sections": [
+          {
+            "id": "truman-article-method",
+            "top": -45451
+          },
+          {
+            "id": "truman-article-machine",
+            "top": -42337
+          },
+          {
+            "id": "truman-article-cast",
+            "top": -36368
+          },
+          {
+            "id": "truman-article-bonds",
+            "top": -32831
+          },
+          {
+            "id": "truman-article-props",
+            "top": -24800
+          },
+          {
+            "id": "truman-article-craft",
+            "top": -20339
+          },
+          {
+            "id": "truman-article-decision",
+            "top": -18478
+          },
+          {
+            "id": "truman-article-morality",
+            "top": -14137
+          },
+          {
+            "id": "truman-article-biblical",
+            "top": -4673
+          },
+          {
+            "id": "truman-article-verdict",
+            "top": -1861
+          },
+          {
+            "id": "article-verdict",
+            "top": 121
+          }
+        ]
+      }
+    },
+    {
+      "run": 3,
+      "ok": true,
+      "trace": [
+        "section 10 article-verdict",
+        "section 0 truman-article-method",
+        "section 10 article-verdict",
+        "section 5 truman-article-craft",
+        "section 0 truman-article-method"
+      ],
+      "state": {
+        "lastSection": "article-verdict",
+        "lastLink": "#article-verdict",
+        "lastCurrent": "location",
+        "active": "#article-verdict",
+        "scrollY": 47054,
+        "sections": [
+          {
+            "id": "truman-article-method",
+            "top": -45480
+          },
+          {
+            "id": "truman-article-machine",
+            "top": -42366
+          },
+          {
+            "id": "truman-article-cast",
+            "top": -36397
+          },
+          {
+            "id": "truman-article-bonds",
+            "top": -32860
+          },
+          {
+            "id": "truman-article-props",
+            "top": -24829
+          },
+          {
+            "id": "truman-article-craft",
+            "top": -20368
+          },
+          {
+            "id": "truman-article-decision",
+            "top": -18507
+          },
+          {
+            "id": "truman-article-morality",
+            "top": -14166
+          },
+          {
+            "id": "truman-article-biblical",
+            "top": -4702
+          },
+          {
+            "id": "truman-article-verdict",
+            "top": -1890
+          },
+          {
+            "id": "article-verdict",
+            "top": 92
+          }
+        ]
+      }
+    }
+  ]
+}

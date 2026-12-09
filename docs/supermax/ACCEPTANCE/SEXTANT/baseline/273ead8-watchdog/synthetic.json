@@ -1,0 +1,153 @@
+{
+  "input": "/tmp/sextant273/accessibility-audit.mjs",
+  "runtime": "v22.22.3",
+  "routeBudgetMs": 25,
+  "globalBudgetMs": 700,
+  "environment": "stubbed Playwright/axe, actual audit module and real Node timers",
+  "rows": [
+    {
+      "name": "8b-route-timeout-cleanup-works",
+      "exit": 1,
+      "elapsedMs": 102,
+      "gotos": 10,
+      "events": [
+        "goto:1:http://127.0.0.1:3212/",
+        "screenshot:1",
+        "close:1",
+        "goto:2:http://127.0.0.1:3212/films",
+        "screenshot:2",
+        "close:2",
+        "goto:3:http://127.0.0.1:3212/films/the-truman-show?spoilers=ENDING",
+        "screenshot:3",
+        "close:3",
+        "goto:4:http://127.0.0.1:3212/films/the-truman-show?spoilers=full",
+        "screenshot:4",
+        "close:4",
+        "goto:5:http://127.0.0.1:3212/films/the-truman-show/making",
+        "screenshot:5",
+        "close:5",
+        "goto:6:http://127.0.0.1:3212/",
+        "screenshot:6",
+        "close:6",
+        "goto:7:http://127.0.0.1:3212/films",
+        "screenshot:7",
+        "close:7",
+        "goto:8:http://127.0.0.1:3212/films/the-truman-show?spoilers=ENDING",
+        "screenshot:8",
+        "close:8",
+        "goto:9:http://127.0.0.1:3212/films/the-truman-show?spoilers=full",
+        "screenshot:9",
+        "close:9",
+        "goto:10:http://127.0.0.1:3212/films/the-truman-show/making",
+        "screenshot:10",
+        "close:10",
+        "browser-close"
+      ],
+      "summary": true,
+      "watchdog": false,
+      "failures": [
+        "chromium-1440-0 /: Error: chromium-1440-0 /: route exceeded its 25 ms budget\n    at Timeout.<anonymous> (file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:67:37)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)",
+        "chromium-1440-1 /films: AssertionError [ERR_ASSERTION]: /films: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-1440-2 /films/the-truman-show?spoilers=ENDING: AssertionError [ERR_ASSERTION]: /films/the-truman-show?spoilers=ENDING: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-1440-3 /films/the-truman-show?spoilers=full: AssertionError [ERR_ASSERTION]: /films/the-truman-show?spoilers=full: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-1440-4 /films/the-truman-show/making: AssertionError [ERR_ASSERTION]: /films/the-truman-show/making: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-390-0 /: AssertionError [ERR_ASSERTION]: /: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-390-1 /films: AssertionError [ERR_ASSERTION]: /films: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-390-2 /films/the-truman-show?spoilers=ENDING: AssertionError [ERR_ASSERTION]: /films/the-truman-show?spoilers=ENDING: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-390-3 /films/the-truman-show?spoilers=full: AssertionError [ERR_ASSERTION]: /films/the-truman-show?spoilers=full: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-390-4 /films/the-truman-show/making: AssertionError [ERR_ASSERTION]: /films/the-truman-show/making: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11"
+      ],
+      "stderrTail": "nt-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11\nchromium-390-4 /films/the-truman-show/making: AssertionError [ERR_ASSERTION]: /films/the-truman-show/making: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11\n"
+    },
+    {
+      "name": "8b-late-work",
+      "exit": 1,
+      "elapsedMs": 189,
+      "gotos": 10,
+      "events": [
+        "goto:1:http://127.0.0.1:3212/",
+        "screenshot:1",
+        "close:1",
+        "goto:2:http://127.0.0.1:3212/films",
+        "screenshot:2",
+        "close:2",
+        "goto:3:http://127.0.0.1:3212/films/the-truman-show?spoilers=ENDING",
+        "screenshot:3",
+        "close:3",
+        "goto:4:http://127.0.0.1:3212/films/the-truman-show?spoilers=full",
+        "screenshot:4",
+        "close:4",
+        "goto:5:http://127.0.0.1:3212/films/the-truman-show/making",
+        "screenshot:5",
+        "close:5",
+        "goto:6:http://127.0.0.1:3212/",
+        "screenshot:6",
+        "close:6",
+        "goto:7:http://127.0.0.1:3212/films",
+        "screenshot:7",
+        "close:7",
+        "goto:8:http://127.0.0.1:3212/films/the-truman-show?spoilers=ENDING",
+        "screenshot:8",
+        "close:8",
+        "goto:9:http://127.0.0.1:3212/films/the-truman-show?spoilers=full",
+        "screenshot:9",
+        "close:9",
+        "goto:10:http://127.0.0.1:3212/films/the-truman-show/making",
+        "screenshot:10",
+        "close:10",
+        "browser-close",
+        "late-goto:1"
+      ],
+      "summary": true,
+      "watchdog": false,
+      "failures": [
+        "chromium-1440-0 /: Error: chromium-1440-0 /: route exceeded its 25 ms budget\n    at Timeout.<anonymous> (file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:67:37)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)",
+        "chromium-1440-1 /films: AssertionError [ERR_ASSERTION]: /films: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-1440-2 /films/the-truman-show?spoilers=ENDING: AssertionError [ERR_ASSERTION]: /films/the-truman-show?spoilers=ENDING: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-1440-3 /films/the-truman-show?spoilers=full: AssertionError [ERR_ASSERTION]: /films/the-truman-show?spoilers=full: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-1440-4 /films/the-truman-show/making: AssertionError [ERR_ASSERTION]: /films/the-truman-show/making: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-390-0 /: AssertionError [ERR_ASSERTION]: /: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-390-1 /films: AssertionError [ERR_ASSERTION]: /films: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-390-2 /films/the-truman-show?spoilers=ENDING: AssertionError [ERR_ASSERTION]: /films/the-truman-show?spoilers=ENDING: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-390-3 /films/the-truman-show?spoilers=full: AssertionError [ERR_ASSERTION]: /films/the-truman-show?spoilers=full: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11",
+        "chromium-390-4 /films/the-truman-show/making: AssertionError [ERR_ASSERTION]: /films/the-truman-show/making: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11"
+      ],
+      "stderrTail": "nt-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11\nchromium-390-4 /films/the-truman-show/making: AssertionError [ERR_ASSERTION]: /films/the-truman-show/making: HTTP 503\n    at file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:143:18\n    at async file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:141:11\n"
+    },
+    {
+      "name": "8b-screenshot-stalls",
+      "exit": 1,
+      "elapsedMs": 760,
+      "gotos": 1,
+      "events": [
+        "goto:1:http://127.0.0.1:3212/",
+        "screenshot:1"
+      ],
+      "summary": true,
+      "watchdog": true,
+      "failures": [
+        "chromium-1440-0 /: Error: chromium-1440-0 /: route exceeded its 25 ms budget\n    at Timeout.<anonymous> (file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:67:37)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)",
+        "axe audit exceeded its 700 ms budget after 705 ms, in flight: chromium / 1440px /. Exiting non-zero with the results collected so far so the job can publish them instead of losing them to the cap."
+      ],
+      "stderrTail": "0 /: route exceeded its 25 ms budget\n    at Timeout.<anonymous> (file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:67:37)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)\naxe audit exceeded its 700 ms budget after 705 ms, in flight: chromium / 1440px /. Exiting non-zero with the results collected so far so the job can publish them instead of losing them to the cap.\n"
+    },
+    {
+      "name": "8b-close-stalls",
+      "exit": 1,
+      "elapsedMs": 746,
+      "gotos": 1,
+      "events": [
+        "goto:1:http://127.0.0.1:3212/",
+        "screenshot:1",
+        "close:1"
+      ],
+      "summary": true,
+      "watchdog": true,
+      "failures": [
+        "chromium-1440-0 /: Error: chromium-1440-0 /: route exceeded its 25 ms budget\n    at Timeout.<anonymous> (file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:67:37)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)",
+        "axe audit exceeded its 700 ms budget after 705 ms, in flight: chromium / 1440px /. Exiting non-zero with the results collected so far so the job can publish them instead of losing them to the cap."
+      ],
+      "stderrTail": "0 /: route exceeded its 25 ms budget\n    at Timeout.<anonymous> (file:///tmp/sextant-route-budget-ZmuEgd/scripts/accessibility-audit.mjs:67:37)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)\naxe audit exceeded its 700 ms budget after 705 ms, in flight: chromium / 1440px /. Exiting non-zero with the results collected so far so the job can publish them instead of losing them to the cap.\n"
+    }
+  ]
+}
