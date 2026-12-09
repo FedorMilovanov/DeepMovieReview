@@ -1,0 +1,119 @@
+Куда приземляется клиентский переход без фрагмента
+Сборка: /tmp/wt-main (дерево c54249a5), next start -H 0.0.0.0 -p 3215, http://127.0.0.1:3215
+Продукт: git diff --name-status c54249a5 8abd5639 -- src пуст — тот же продукт, что раздаёт main 8abd5639.
+Движок: headless Chromium 158.0.8127.0, playwright-core 1.64.1; 1280x800, если не указано иное. Песочница, не CI.
+Прогоны: 14:23–14:48Z.
+
+Пробы (docs/115-AUDIT-EVIDENCE/):
+  nav-landing-matrix.mjs           sha256 e388a48e28955797f8fd9beb1252cf6d18bae00babb16416746100f439b2fdbb
+  nav-landing-sequence.mjs         sha256 cba04f6c0c7ed57b699caf0104a9542e5237073e3c3037a5d809896bade93fe4
+  nav-landing-extra.mjs            sha256 33d58c0938d442a2b580a0b9ac89003b3daaf67d8752e31744bc36bffeb328d9
+  nav-landing-loads.mjs            sha256 623179f4bfaca36f71ddbda9069a175fb2a1f6292c7555d58d1d9efd9a95d351
+  nav-landing-deeplink-levels.mjs  sha256 2f7eeef04ab9119e9ccbec3eb8d88fa621692b2f9b3499bac6c4f247375495f9
+Запуск: cd /tmp/wt-main && node <проба>.mjs http://127.0.0.1:3215 [прогонов] [id,id]
+
+1. Продукт как есть
+Реальный клик мышью по видимой части ссылки, новый контекст на прогон, переход клиентский (документ не менялся),
+0 ошибок страницы во всех прогонах. Ожидание для перехода без фрагмента — начало страницы, как при прямой загрузке.
+
+переход                                                   исх. y  прогонов  приземление
+погружение → «← Вернуться к чтению» (статья, full)        0       5 из 5   46665 из 46665 — конец статьи
+/films → карточка «Шоу Трумана» (1920x1080)                0       5 из 5   4739 из 4739 — конец статьи
+статья → логотип «CAUSTICS» (/)                            0       5 из 5   624 из 1640 — секция «ВЫБОР ФИЛЬМА»
+главная → «О журнале» (/methodology)                       0       5 из 5   745 из 6008 — вторая секция
+статья → логотип, статья прокручена на 300                 300     5 из 5   0 — начало
+главная → «О журнале», главная прокручена на 300           300     5 из 5   0 — начало
+/films → карточка, список прокручен на 700 (1280x800)      700     5 из 5   0 — начало
+статья → «Начать погружение →» (погружение)                600     3 из 3   0 — начало
+404 → «Фильмы» (/films)                                    0       3 из 3   0 — начало (у /films один host-ребёнок)
+
+Другие вьюпорты: возврат из погружения 390x844 — 54981 из 54981, 1920x1080 — 49761 из 49761;
+/films → карточка 2560x1440 — 4379 из 4379. Все — конец.
+
+Журнал вызовов (база, возврат из погружения, прогон 1):
+  3910ms scrollIntoView(film-evidence-appendix) 0->0 ; scrollIntoView(ARTICLE) 0->0 ; scrollIntoView(SCRIPT) 0->0 ; scrollIntoView(reading-outline-handover) 0->0
+  позиция по 100 ms: 0 4340 37903 45007 46663 46665 46665 46665 46665
+Журнал вызовов (база, статья → логотип):
+  1721ms scrollIntoView(SECTION) 0->0 ; scrollIntoView(films) 0->0 ; scrollIntoView(SECTION) 0->0 → 624
+Журнал вызовов (база, главная → «О журнале»):
+  1676ms семь вызовов scrollIntoView(SECTION) 0->0 → 745
+
+2. Механика: серии вызовов scrollIntoView(true) на статье (full), без Next
+start — позиция до серии; behavior — inline-стиль html; в скобках — порядок вызовов
+
+E1 0   smooth [appendix, article]                    → 46665 (конец)
+E2 0   smooth [appendix]                             → 46665
+E3 0   smooth [article]                              → 0
+E4 0   smooth [article, appendix]                    → 46665
+E5 0   auto   [appendix, article]                    → 0 (мгновенно: appendix 0->46665, article 46665->0)
+E6 300 smooth [appendix, article]                    → 0
+E7 0   smooth [appendix, article], пауза 60 ms       → 0 (article вызван, когда анимация уже сдвинула страницу на 119)
+E8 0   smooth [appendix, article, ld+json, handover] → 46665
+E9 0   auto   [appendix, article, ld+json, handover] → 0
+
+Правило: при плавном скролле вызов, чья цель совпадает с текущей позицией (или элемент display:none),
+не отменяет уже идущую анимацию; вызов с другой целью её перенаправляет. Побеждает последний вызов обхода,
+который реально меняет цель.
+
+3. Причина
+- src/styles/shell/base.css:8-10 — html { scroll-behavior: smooth }, без условий.
+- src/app/layout.tsx:101 — <html lang="ru"> без data-scroll-behavior.
+- next 16.4.5, node_modules/next/dist/esm/client/components/layout-router.js:100-152 (InnerScrollHandler):
+  disableSmoothScrollDuringRouteTransition(fn, { dontForceLayout: true }) → fn(): getScrollTargetState() = 2
+  (фрагмент маршрута выше scroll-padding-top: 86 px; у статьи верх фрагмента 78 px) → htmlElement.scrollTop = 0,
+  затем instance.scrollIntoView() — у фрагмента маршрута.
+- node_modules/next/dist/shared/lib/router/utils/disable-smooth-scroll.js: без data-scroll-behavior="smooth"
+  на <html> стиль не трогается и fn() выполняется как плавный скролл. Предупреждение Next (только dev):
+  «Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions,
+  add `data-scroll-behavior="smooth"` to your <html> element.»
+- React: .next/static/chunks/2qwy2m6rn-eon.js, cB.prototype.scrollIntoView — обходит host-детей фрагмента
+  от последней к первой, вызывая scrollIntoView на каждой, без раннего выхода.
+  Статья (DOM): script#reading-outline-handover, script ld+json, article.articleShell, details#film-evidence-appendix.
+  Главная: section (герой), #films, section. /methodology: семь section. /films: одна section.
+- Стек (проба со стек-трейсами, возврат из погружения):
+  scrollTop(html)=0 ← dontForceLayout (1ua2kfq9s-me6.js:1:7397) ← n (1ua2kfq9s-me6.js:1:13691) ← ix (2qwy2m6rn-eon.js:31:103340)
+  scrollIntoView(film-evidence-appendix) ← cB.scrollIntoView (2qwy2m6rn-eon.js:31:191942) ← dontForceLayout (1ua2kfq9s-me6.js:1:7416)
+- Возврат из погружения — клиентский push, не history back: тот же документ, history.length 2→3→4,
+  history.scrollRestoration auto, pageshow не приходит. Ссылка несёт /films/the-truman-show?spoilers=full, без фрагмента.
+- Проявляется при исходной позиции 0: тогда вызов на верхнем ребёнке цели не меняет (цель равна текущей позиции),
+  и анимация к дальнему ребёнку доходит до конца. При исходной позиции больше 0 верхний ребёнок
+  перенаправляет анимацию в 0.
+
+4. Средство (проба ставит data-scroll-behavior="smooth" на <html> сама; продукт не менялся)
+
+переход                                                   исх. y  прогонов  приземление
+погружение → «← Вернуться к чтению»                       0       3 из 3   0 — начало
+/films → карточка (1920x1080)                             0       3 из 3   0 — начало
+статья → логотип (/)                                      0       3 из 3   0 — начало
+главная → «О журнале» (/methodology)                      0       3 из 3   0 — начало
+статья → логотип с 300                                    300     3 из 3   0 — начало
+главная → «О журнале» с 300                               300     3 из 3   0 — начало
+/films → карточка с 700 (1280x800)                        700     3 из 3   0 — начало
+статья → «Начать погружение →»                            600     3 из 3   0 — начало
+404 → «Фильмы»                                            0       3 из 3   0 — начало
+
+Журнал (возврат из погружения): scrollIntoView(film-evidence-appendix) 0->46665 ; scrollIntoView(ARTICLE) 46665->0 ; … → 0
+Журнал (статья → логотип): scrollIntoView(SECTION) 0->1175 ; scrollIntoView(films) 1175->624 ; scrollIntoView(SECTION) 624->0 → 0
+Журнал (главная → «О журнале»): 5853->5104 ; 5104->4358 ; 4358->2503 ; 2503->1512 ; 1512->745 ; 745->0 → 0
+Отдельная проба: 2560x1440, /films → карточка — база 4379 из 4379, с атрибутом 0.
+Правка на стороне продукта — одна строка: data-scroll-behavior="smooth" на <html lang="ru"> в src/app/layout.tsx:101.
+Этой веткой не вносилась.
+
+5. Что не меняется
+- Прямые загрузки (1280x800): / 0 из 1640; /methodology 0 из 6008; /films 0 из 961; статья 0 из 4504;
+  статья?spoilers=full 0 из 46665; погружение 0 из 6026; /#films — 624 (цель #films, top 176 px).
+- Якорный переход внутри статьи: #truman-article-verdict — 44038 из 46665, 14 промежуточных отсчётов (плавно)
+  и без атрибута, и с ним; #film-evidence-appendix — 47027 из 122603 (details открыт); без спойлеров — 4866 из 19118;
+  #top — 0.
+- Глубокая ссылка на главу #truman-article-duel-kitchen: на major / ending / full — 16555 (цель, top 182 px);
+  на уровне «без спойлеров» и minor цель не рендерится, страница остаётся в 0.
+- Вход в погружение — 0 в обоих режимах.
+- Читатели с уменьшенным движением не затронуты: src/styles/experience.css:155-187 (data-reduced-motion
+  и prefers-reduced-motion) уже ставят scroll-behavior: auto.
+
+6. Не установлено
+- WebKit, Firefox, native Safari, hosted CI. Только headless Chromium 158 в песочнице.
+- Должен ли возврат из погружения восстанавливать позицию читателя: ссылка несёт только ?spoilers=full,
+  с атрибутом читатель попадёт в начало статьи, а не туда, где был. Это отдельное решение владельца
+  (фрагмент или сохранённая позиция на ссылке возврата).
+- Поведение на страницах, где верх фрагмента маршрута был бы не ниже scroll-padding-top: там Next не скроллит вовсе.
