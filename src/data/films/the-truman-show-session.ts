@@ -239,7 +239,7 @@ export const trumanDoorSession: FilmSessionDefinition = {
         uncertainty:
           "По выборочным кадрам и записям субтитров нельзя установить ни адресата реплик, ни интонации, ни того, что́ участники говорят вне показанного.",
         articleAnchor: "truman-article-bonds",
-        articleAnchorLabel: "Глава 04 · Любовь и дружба, в которых нельзя сказать правду",
+        articleAnchorLabel: "Глава 05 · Любовь и дружба, в которых нельзя сказать правду",
         evidenceIds: ["truman-ev-beer", "truman-ev-album", "truman-ev-quota"],
       },
       {
@@ -254,7 +254,7 @@ export const trumanDoorSession: FilmSessionDefinition = {
         uncertainty:
           "Намерение авторов и реакцию зрителей мы по кадрам не устанавливаем; вывод о «нас» остаётся интерпретацией.",
         articleAnchor: "truman-article-craft",
-        articleAnchorLabel: "Глава 06 · Как кино заставляет нас смотреть иначе",
+        articleAnchorLabel: "Глава 07 · Как кино заставляет нас смотреть иначе",
         evidenceIds: ["truman-ev-elevator", "truman-ev-radio", "truman-ev-interviews"],
       },
     ],

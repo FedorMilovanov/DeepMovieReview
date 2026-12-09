@@ -51,7 +51,7 @@ export const theTrumanShowArticle: FilmArticle = {
       eyebrow: "01 / Человек",
       heading: "Утро, которое повторяется",
       standfirst:
-        "«Шоу Трумана» начинается не с загадки, а с человека, которому можно поверить. Поэтому начнём с его утра, а не с того, что в нём сломается.",
+        "«Шоу Трумана» начинается не с загадки, а с человека, которому можно поверить. Поэтому начнём с его утра и с одной фразы, которую он повторяет каждый день.",
       spoilerLevel: "NONE",
       moduleIds: ["truman-mod-sources"],
       blocks: [
@@ -59,7 +59,7 @@ export const theTrumanShowArticle: FilmArticle = {
           kind: "paragraph",
           id: "truman-article-method-1",
           text:
-            "Труман Бёрбанк продаёт страховки в маленьком городе у моря. У него есть дом, газон, жена, соседи и работа в трёх минутах ходьбы. Каждое утро он произносит соседям одну и ту же фразу: «А если не увидимся — добрый день, добрый вечер и доброй ночи». Фраза уютная и немного нелепая, как привычка, которую человек перенял у кого-то и уже не помнит у кого.",
+            "Труман Бёрбанк живёт в маленьком городе у моря. Каждое утро одно и то же: соседи, собака, приветствия — в одном и том же порядке, будто мир движется по заранее расставленным точкам. И одну и ту же фразу он говорит соседям: «А если не увидимся — добрый день, добрый вечер и доброй ночи». Фраза уютная и немного нелепая, как привычка, которую человек перенял у кого-то и уже не помнит у кого.",
           support: { evidenceIds: ["truman-ev-routine", "truman-ev-greeting"] },
         },
         {
@@ -291,8 +291,81 @@ export const theTrumanShowArticle: FilmArticle = {
       ],
     },
     {
-      id: "truman-article-cast",
+      id: "truman-article-gesture",
       number: 3,
+      eyebrow: "03 / Приём",
+      heading: "Мир, который поворачивается к камере",
+      standfirst:
+        "Дождь — не первая странность и не главная. Сначала фильм учит читателя одному: замечать, кому на самом деле адресован жест.",
+      spoilerLevel: "MINOR",
+      moduleIds: ["truman-mod-story"],
+      blocks: [
+        {
+          kind: "paragraph",
+          id: "truman-article-gesture-1",
+          text:
+            "Прежде чем идти дальше, стоит назвать то, что мы видели, но не сказали вслух. Предмет упал на его улицу — а реклама повернулась к нему лицом: двое прохожих оттесняют Трумана спиной к щиту с логотипом Kaiser Chicken так, что человек оказывается частью картинки, которую он не заказывал.",
+          support: { evidenceIds: ["truman-ev-light", "truman-ev-kaiser"] },
+        },
+        {
+          kind: "paragraph",
+          id: "truman-article-gesture-2",
+          text:
+            "На улице это выглядит случайно. В кино это второй раз подряд, когда вещь занимает место, предназначенное для глаза: сначала осветительный прибор занял тротуар, теперь щит занял человека. Уир не объясняет, что это значит, и не подсвечивает совпадение. Он ставит два кадра рядом — и второй начинает отбрасывать тень на первый.",
+          support: { evidenceIds: ["truman-ev-kaiser", "truman-ev-light"] },
+        },
+        { kind: "subhead", id: "truman-article-gesture-heading", text: "Жест в сторону камеры" },
+        {
+          kind: "paragraph",
+          id: "truman-article-gesture-3",
+          text:
+            "Дальше появляется вещь сильнее любой случайности: люди разворачивают к камере то, что должны показывать друг другу. У трапа парома Труман спрашивает: «Паром ещё здесь, да?» — и не поднимается на борт. На мосту Марлон поднимает банку и поворачивает её этикеткой прямо в объектив: «Вот это пиво».",
+          support: { evidenceIds: ["truman-ev-ferry", "truman-ev-beer"] },
+        },
+        {
+          kind: "duel",
+          id: "truman-article-duel-gesture",
+          label: "Дуэль 04 · адресат жеста",
+          question: "Кому Марлон на самом деле показывает банку?",
+          sides: [
+            {
+              id: "truman-article-duel-gesture-friend",
+              label: "Как это выглядит в разговоре",
+              reading:
+                "Двое друзей на мосту, пиво, разговор о жизни. Жест остаётся жестом, даже если этикетка случайно оказалась к нам лицом: так бывает, когда человек просто держит то, что собирается выпить.",
+              evidenceIds: ["truman-ev-beer"],
+            },
+            {
+              id: "truman-article-duel-gesture-lens",
+              label: "Что видит кадр",
+              reading:
+                "Банку разворачивают не к собеседнику, а к съёмочной точке. Собеседник, который в разговоре с тобой заботится о том, как читается надпись в его руке, разговаривает не с тобой: он разговаривает через тебя — с тем, кто смотрит.",
+              evidenceIds: ["truman-ev-beer", "truman-ev-interviews"],
+            },
+          ],
+          open:
+            "Запись удостоверяет сам жест — банка развёрнута этикеткой в объектив, — но не намерение Марлона. Мы не знаем, сделал ли он это по указанию и понимал ли, для кого старается. Кино показывает адрес, но не показывает замысел: поэтому жест читается, а человек не осуждается.",
+        },
+        {
+          kind: "paragraph",
+          id: "truman-article-gesture-4",
+          text:
+            "Отсюда у приёма есть формулировка, которую можно держать в голове весь фильм: дело не в том, что мир фальшив, а в том, что мир поворачивается к камере. Подделывают не людей — подделывают жест, которым человек поворачивается к другому человеку. И когда это случается в разговоре с глазу на глаз, фальшь уже нельзя списать на невезение.",
+          support: { evidenceIds: ["truman-ev-beer", "truman-ev-kaiser"] },
+        },
+        {
+          kind: "paragraph",
+          id: "truman-article-gesture-5",
+          text:
+            "И вот честный вопрос, который теперь нельзя не задать: если вы знаете о человеке больше, чем он сам, в какой момент молчание становится решением? Фильм не отвечает за вас — он ставит вас в положение, где молчать удобно.",
+          support: { evidenceIds: ["truman-ev-interviews"] },
+        },
+      ],
+    },
+
+    {
+      id: "truman-article-cast",
+      number: 4,
       eyebrow: "03 / Персонажи",
       heading: "Мечта, страх и люди, которым веришь",
       standfirst:
@@ -394,7 +467,7 @@ export const theTrumanShowArticle: FilmArticle = {
     },
     {
       id: "truman-article-bonds",
-      number: 4,
+      number: 5,
       eyebrow: "04 / Связи",
       heading: "Любовь и дружба, в которых нельзя сказать правду",
       standfirst:
@@ -629,7 +702,7 @@ export const theTrumanShowArticle: FilmArticle = {
     },
     {
       id: "truman-article-props",
-      number: 5,
+      number: 6,
       eyebrow: "05 / Реквизит",
       heading: "Мир как реквизит: три предмета, которые всё объясняют",
       standfirst:
@@ -737,7 +810,7 @@ export const theTrumanShowArticle: FilmArticle = {
     },
     {
       id: "truman-article-craft",
-      number: 6,
+      number: 7,
       eyebrow: "06 / Ремесло",
       heading: "Как кино заставляет нас смотреть иначе",
       standfirst:
@@ -847,7 +920,7 @@ export const theTrumanShowArticle: FilmArticle = {
     },
     {
       id: "truman-article-decision",
-      number: 7,
+      number: 8,
       eyebrow: "07 / Решение",
       heading: "Дверь, море и поклон",
       standfirst:
@@ -954,7 +1027,7 @@ export const theTrumanShowArticle: FilmArticle = {
     },
     {
       id: "truman-article-morality",
-      number: 8,
+      number: 9,
       eyebrow: "08 / Нравственный счёт",
       heading: "Кто виноват и в чём",
       spoilerLevel: "ENDING",
@@ -1219,7 +1292,7 @@ export const theTrumanShowArticle: FilmArticle = {
     },
     {
       id: "truman-article-biblical",
-      number: 9,
+      number: 10,
       eyebrow: "09 / Библейская оптика",
       heading: "Подмена, а не аллегория",
       spoilerLevel: "ENDING",
@@ -1323,7 +1396,7 @@ export const theTrumanShowArticle: FilmArticle = {
     },
     {
       id: "truman-article-verdict",
-      number: 10,
+      number: 11,
       eyebrow: "10 / Вердикт",
       heading: "Вопрос остаётся",
       spoilerLevel: "FULL",
