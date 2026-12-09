@@ -67,7 +67,13 @@ test("the expectation is computed from reading-line geometry, not from position"
   assert.match(source, /innerHeight \* 0\.28/, "the spy must use the component's 28% reading line");
   assert.match(source, /scrollPaddingTop/, "the spy must honour scroll-padding like the component");
   assert.match(source, /scrollMarginBlockStart/, "the spy must honour scroll-margin like the component");
-  // And it must scroll to the end first, so the last reachable section is in play.
-  assert.match(source, /window\.scrollTo\(0, document\.documentElement\.scrollHeight\)/,
-    "the spy must scroll to the end of the article before judging");
+  // The scroll action must stay the reader's own: the LAST SECTION to the top.
+  // An earlier attempt scrolled the document to its end instead, which moved the
+  // article out from under the adjacent "opening contents must not move it"
+  // assertion and broke three browsers. The measuring logic was the defect; the
+  // navigation was not, so it keeps its original shape.
+  assert.match(source, /locator\('\.articleSection'\)\.last\(\)\.evaluate\(el => el\.scrollIntoView\(\{ block: 'start'/,
+    "the spy must still scroll the last section to the top, not the document to its end");
+  assert.doesNotMatch(source, /window\.scrollTo\(0, document\.documentElement\.scrollHeight\)/,
+    "the spy must not scroll the whole document: it disturbs the assertions that follow");
 });

@@ -484,38 +484,40 @@ for (const name of selected) {
               await page.keyboard.press('Enter');
               assert.equal(await context.evaluate(el => el.open), false);
             }
-            // Scroll-spy: the outline must mark the section the reader is in.
+            // Scroll-spy: the outline must agree with the reading line.
             //
             // This assertion used to be
             //   `querySelector('.readingOutlinePanel a:last-child').aria-current === 'location'`
             // and it stalled for 30 s on every run, which the route budget hid
-            // because the budget sat above it. Two independent defects, both
-            // confirmed against the served HTML of this route:
+            // because the budget is 600 s and the wait inside it is 30 s. Two
+            // independent defects, both confirmed against the served HTML:
             //
             //   1. The panel's last child is the "read everything" link
             //      (.readingOutlineFull) whenever the article is incomplete.
-            //      Verified: `?spoilers=ENDING` contains readingOutlineFull and
-            //      `?spoilers=full` does not. That link never carries
-            //      aria-current, so on ENDING the wait could only ever expire.
-            //   2. On the complete route the last section is the verdict, which
-            //      is shorter than the viewport: scrolling it with block:'start'
-            //      is clamped at the document end, so its top may never cross
-            //      the reading line and it can never become current.
+            //      Verified with curl on the built app: present on
+            //      `?spoilers=ENDING`, absent on `?spoilers=full`. That link never
+            //      carries aria-current, so on ENDING the wait could only expire.
+            //   2. On `full` the last section is the verdict, a short final block,
+            //      so scrolling it to the top clamps at the document end and its
+            //      top may never cross the reading line. It cannot be current
+            //      there either.
             //
-            // The contract the page actually offers is "the outline agrees with
-            // the reading line", so that is what is asserted: scroll to the end
-            // as a reader would, compute the expected section with the same
-            // formula the component uses, and require exactly that link to be
-            // current. It still fails if the spy is stuck, and it no longer
-            // depends on whether the final section can reach the line.
-            await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-            const spy = await page.evaluate(() => {
+            // The page's real contract is "the outline marks the section at the
+            // reading line", so that is what is asserted: scroll the last section
+            // to the top exactly as before, then require the outline to mark the
+            // section that geometry says is current, using the component's own
+            // formula. Short final sections are handled by construction instead
+            // of being assumed reachable.
+            await page.locator('.articleSection').last().evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+            const spy = await (await page.waitForFunction(() => {
               const links = [...document.querySelectorAll('.readingOutlinePanel a[href^="#"]')];
               const ids = links.map(link => link.getAttribute('href').slice(1));
               const first = document.getElementById(ids[0] ?? "");
               const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
               const margin = first ? parseFloat(getComputedStyle(first).scrollMarginBlockStart) || 0 : 0;
-              // Same formula as src/components/film-article/reading-outline.tsx.
+              // Same formula as src/components/film-article/reading-outline.tsx:
+              // the reading line is 28% of the viewport, raised to clear native
+              // scroll-padding/scroll-margin and never past the last pixel.
               const line = Math.min(innerHeight - 1, Math.max(innerHeight * 0.28, padding + margin + 1));
               let expected = ids[0] ?? "";
               for (const id of ids) {
@@ -524,8 +526,9 @@ for (const name of selected) {
               }
               const marked = links.filter(link => link.getAttribute("aria-current") === "location")
                 .map(link => link.getAttribute("href").slice(1));
-              return { expected, marked, listed: ids.length };
-            });
+              // Wait for the spy to settle on agreement, then report both sides.
+              return marked.length === 1 && marked[0] === expected ? { expected, marked, listed: ids.length } : null;
+            })).jsonValue();
             assert.ok(spy.listed > 0, "the outline lists section links on every route");
             assert.deepEqual(spy.marked, [spy.expected],
               `the outline must mark exactly the section at the reading line: expected ${spy.expected}, marked ${JSON.stringify(spy.marked)}`);
