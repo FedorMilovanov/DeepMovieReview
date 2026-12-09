@@ -1,0 +1,8 @@
+== 3411
+{"route":"/films/the-truman-show","status":200,"kb":236,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":35.7,"rps":43,"p50_ms":462.2,"p95_ms":740.9,"errs":0}
+{"route":"/films/the-truman-show?spoilers=full","status":200,"kb":2276,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":168.8,"rps":9,"p50_ms":2929.7,"p95_ms":5025,"errs":0}
+{"route":"/films/the-truman-show/article?spoilers=full","status":200,"kb":2276,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":168.8,"rps":8,"p50_ms":3198.9,"p95_ms":4762.6,"errs":0}
+== 3412
+{"route":"/films/the-truman-show","status":200,"kb":240,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":31.2,"rps":46,"p50_ms":438,"p95_ms":661.6,"errs":0}
+{"route":"/films/the-truman-show?spoilers=full","status":200,"kb":2327,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":165.7,"rps":9,"p50_ms":3108.7,"p95_ms":4743.6,"errs":0}
+{"route":"/films/the-truman-show/article?spoilers=full","status":200,"kb":2327,"cache":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","warm_med_ms":166.7,"rps":8,"p50_ms":3017,"p95_ms":4848.6,"errs":0}
