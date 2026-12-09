@@ -432,3 +432,58 @@ test("private folders and parallel slots are not routes and must not be reported
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("a dynamic route with no live mechanism is reported as unproven, not as a pass", () => {
+  // The guard used to `continue` on any bracket, i.e. skip dynamic routes on the
+  // assumption "brackets mean request-rendered". Every dynamic route in this tree
+  // does have `searchParams` (measured: 7/7), which is why the assumption happened
+  // to hold — but an assumption that cannot fail is not a check. A dynamic route
+  // under an advertised prefix with no mechanism now says so.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/films/[slug]/page.tsx": `export const dynamicParams = false;
+export function generateStaticParams() { return [{ slug: "a" }]; }
+export const metadata = { title: "x" };
+export default function F() { return null; }
+`,
+    });
+    const warnings = [];
+    const orig = console.warn;
+    console.warn = (m) => warnings.push(String(m));
+    try {
+      findFrozenRobots(["src/app/films/[slug]/page.tsx"], root, new Set(["/films"]));
+    } finally {
+      console.warn = orig;
+    }
+    assert.equal(warnings.length, 1, "exactly one unproven warning");
+    assert.match(warnings[0], /UNVERIFIED \/films\/\[slug\]/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a dynamic route that proves liveness is not warned about", () => {
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/films/[slug]/page.tsx": `type P = { searchParams: Promise<{ spoilers?: string }> };
+export function generateStaticParams() { return [{ slug: "a" }]; }
+export default function F({ searchParams }: P) { return null; }
+`,
+    });
+    const warnings = [];
+    const orig = console.warn;
+    console.warn = (m) => warnings.push(String(m));
+    try {
+      findFrozenRobots(["src/app/films/[slug]/page.tsx"], root, new Set(["/films"]));
+    } finally {
+      console.warn = orig;
+    }
+    assert.deepEqual(warnings, [], "searchParams is a real request-rendering mechanism");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

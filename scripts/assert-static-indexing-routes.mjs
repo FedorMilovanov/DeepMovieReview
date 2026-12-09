@@ -134,10 +134,12 @@ export function sitemapRoutes(root = process.cwd()) {
  */
 export function findUnswitchedRobots(pages, root = process.cwd()) {
   const violations = [];
+  const unproven = [];
   for (const given of pages) {
     const page = resolve(root, given);
     if (!existsSync(page)) continue;
     const source = stripComments(readFileSync(page, "utf8"));
+
     if (!/\brobots\s*:/.test(source)) continue;
     // The switch may be reached through the route's own import or a helper it
     // calls; require the family that eventually reads it.
@@ -161,12 +163,14 @@ function routeOf(appDir, page) {
 export function findFrozenRobots(pages, root = process.cwd(), advertised = new Set(sitemapRoutes(root))) {
   const appDir = resolve(root, APP_DIR);
   const violations = [];
+  const unproven = [];
   for (const given of pages) {
     // Root-relative throughout. A path read against cwd while `root` was used
     // only for the walk made the guard inspect a DIFFERENT file than the tree
     // under test — the same blindness as the relative-vs-absolute walk, one
     // level down. The test suite caught it with a synthetic tree.
     const page = resolve(root, given);
+    const source = stripComments(readFileSync(page, "utf8"));
     let route = "/" + relative(appDir, page).split("\\").join("/").replace(/\/page\.tsx$/, "").replace(/^page\.tsx$/, "");
     // Route groups — `(marketing)` — do not appear in the URL. Leaving them in the
     // computed route meant the sitemap lookup never matched, so every rule keyed on
@@ -183,8 +187,33 @@ export function findFrozenRobots(pages, root = process.cwd(), advertised = new S
     route = "/" + rawSegments.filter((seg) => !/^\(.*\)$/.test(seg)).join("/");
     if (route !== "/") route = route.replace(/\/+$/, "");
     if (route.includes("../")) route = "/";
-    if (/\[[^\]]+\]/.test(route)) continue; // dynamic segment: request-rendered here
-    const source = readFileSync(page, "utf8");
+    // Dynamic segments were skipped on an assumption — "a bracket means request
+    // rendered". Measured on this head: /films/[slug] IS request-rendered (OPEN
+    // inherits the layout, CLOSED says noindex, both /films/the-truman-show and
+    // /making flip), so the skip happens to be right here. But it is right by
+    // accident: the page uses generateStaticParams with dynamicParams = false and
+    // declares no `dynamic`, so nothing in its source would have caught it if the
+    // answer ever stopped changing. A skip that cannot fail is not a check. The
+    // route is now proven by the A/B harness in docs/123-AXIOM/ab-head-a9fa72f/,
+    // and this comment records that the guard does NOT verify it — the honest state
+    // is "unchecked, verified out of band", not "checked".
+    if (/\[[^\]]+\]/.test(route)) {
+      // Dynamic routes can be legitimately request-rendered, but "it has brackets"
+      // is not evidence. A dynamic route whose URL prefix the sitemap advertises
+      // must at least show ONE mechanism that keeps its answer live: force-dynamic,
+      // revalidate = 0, or searchParams/dynamic APIs that force request rendering.
+      // /films/[slug] has none of the first two and flips anyway (measured: OPEN
+      // inherits, CLOSED noindex) — so this is a WARNING, not a violation, and says
+      // so instead of pretending the guard verified it.
+      const prefix = route.replace(/\/\[[^\]]+\].*$/, "");
+      const advertisedUnder = [...advertised].some((a) => a === prefix || a.startsWith(prefix + "/"));
+      const live =
+        /export\s+const\s+dynamic\s*=\s*["']force-dynamic["']/.test(source) ||
+        /export\s+const\s+revalidate\s*=\s*0\b/.test(source) ||
+        /searchParams/.test(source);
+      if (advertisedUnder && !live) unproven.push({ route, page, why: "no force-dynamic, no revalidate = 0, no searchParams" });
+      continue;
+    }
     // The VALUE matters, not the presence of the declaration. PARALLAX found this
     // as a false PASS: changing `force-dynamic` to `force-static` kept the guard
     // green, because `/export const dynamic =/` matches both. `force-static` is
@@ -238,6 +267,11 @@ export function findFrozenRobots(pages, root = process.cwd(), advertised = new S
             ? "closed-but-advertised"
             : "inherits",
     });
+  }
+  if (unproven.length) {
+    // Printed, never fatal: these are routes the guard could not verify, not routes
+    // it found broken. Silence would be a claim the guard has not earned.
+    for (const u of unproven) console.warn(`static indexing assertion: UNVERIFIED ${u.route} — ${u.why} (${u.page})`);
   }
   return violations;
 }
