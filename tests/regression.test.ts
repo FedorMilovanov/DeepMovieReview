@@ -8559,3 +8559,40 @@ test("a session invitation prints the clock of the session it opens, not one typ
   // not being printed twice by accident.
   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
 });
+
+test("cold anchor: the frame that lands comes AFTER fonts resolve, not before", () => {
+  // #167. Measured mechanism: scrollIntoView must not run in the same task that
+  // resolves document.fonts.ready, because the font swap reaches layout only on
+  // the following frame. Landing on the pre-swap geometry leaves the reader
+  // 450-740 px above the target once the document collapses.
+  //
+  // The assertions above check that `document.fonts.ready` and
+  // `requestAnimationFrame` both appear — which is still true if the fonts
+  // continuation calls the landing directly, i.e. exactly the defect. Verified
+  // by mutation: replacing the frame in that continuation with a direct call
+  // must fail here.
+  const landing = readFileSync("src/components/hash-landing.tsx", "utf8");
+
+  // Isolate the fonts continuation: from `document.fonts.ready.then(` to its
+  // closing. Everything the landing does on the cold entry path is scheduled
+  // from inside this block, and nothing else may be.
+  const fontsAt = landing.indexOf("document.fonts.ready.then(");
+  assert.ok(fontsAt > 0, "landing must wait for fonts");
+  const continuation = landing.slice(fontsAt, landing.indexOf("stopRef.current = stop", fontsAt));
+  assert.ok(continuation.length > 0, "the fonts continuation must be readable");
+
+  const frames = continuation.match(/requestAnimationFrame/g) ?? [];
+  assert.ok(frames.length >= 1,
+    "the fonts continuation must schedule its work on a frame, not run it in the fonts task");
+
+  // The continuation must not reach the landing directly.
+  assert.ok(!/\bland\(/.test(continuation),
+    "the fonts continuation must not land directly — that is the #167 defect");
+  assert.ok(!/scrollIntoView/.test(continuation),
+    "the fonts continuation must not scroll directly");
+
+  // And the geometry is re-verified against the real offset rather than scrolled
+  // blind, so an already-correct document is left alone.
+  assert.ok(landing.includes("expectedLandingOffset"));
+  assert.ok(/TOLERANCE_PX/.test(landing));
+});
