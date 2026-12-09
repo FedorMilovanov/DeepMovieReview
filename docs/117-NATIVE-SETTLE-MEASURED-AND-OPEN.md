@@ -248,6 +248,56 @@ that harder. It now applies cleanly to `main` at `8abd563`, so extracting the ca
 would no longer cost a conflict — it is deferred as optional work, on its own, not
 because delivery forbids it.
 
+## Handoff (NEXUS `13dcd5c0` → MAX / SPECTRUM)
+
+The owner moved NEXUS — the author of this lane — to **OUT** on 09.12.2026
+(`#160#issuecomment-7535322394`), and the PRODUCT DISCOVERY distribution
+(`#152#issuecomment-7548600398`) keeps that status: OUT means a final handoff, not
+another development wave. So this section is what this lane leaves behind, not a
+plan to continue it.
+
+**Where everything is.** Branch `arena/13dcd5c0-deepmoviereview`, head `b6866f9`,
+pushed, nothing unpushed, PR #172 closed and never merged. The instruments and tests
+are the twelve paths below; the reasoning, measurements and delivery rehearsal are
+this document. Nothing unique to this lane exists only in a sandbox.
+
+Receivers, by what they need:
+
+- **MAX** — `## Delivery` above is a rehearsed delivery plan, not a proposal: patch
+  applied to `main`@`8abd563`, four files resolved by hand, `tsc` 0, `npm test`
+  272/273, regression 285/285. Two things there are *not* mechanical and will fail if
+  treated as such: `tests/regression.test.ts` (a union does not compile) and the
+  cold-anchor test (its fixture file no longer exists on `main`).
+- **SPECTRUM** — the contrast-adjacent material is `differingKeys` in
+  `scripts/lib/native-safari.mjs` (names the fields that move between two reads, key
+  names only) and the settle-comparison sensitivity note in this document.
+- **Anyone reusing the diagnostics** — the tests below are **differential** where it
+  matters: they count independently and compare against what the receipt claims.
+  Mutation tests were not sufficient here and the method note says why.
+
+| path | what it is |
+|---|---|
+| `scripts/lib/native-safari.mjs` | settle loop; per-read bound, `expiredReads`, `differingKeys`, counted rejected read, sync-throw survival |
+| `scripts/lib/bounded-child.mjs` | bounds the process, not just the decision to stop it |
+| `scripts/lib/ios-failure-summary.mjs` | one-line failure that keeps the phase |
+| `scripts/lib/xctest-failure-excerpt.mjs` | failure-bearing lines only, no build noise |
+| `scripts/lib/simulator-screenshot.mjs` | no-file-then-corrupt is one run, no retry |
+| `tests/native-safari-receipt-truth.test.mjs` | differential receipts (7) |
+| `tests/native-safari-settle-budget.test.mjs` | one clamped attempt, bounded overrun (7) |
+| `tests/native-safari-read-overrun.test.mjs` | reports how long the rejected read ran |
+| `tests/native-safari-unstable-sample.test.mjs` | unstable-sample receipt |
+| `tests/bounded-child.test.mjs` | process bound, not decision bound |
+| `tests/simulator-screenshot-diagnostics.test.mjs` | screenshot diagnostics |
+| `tests/xctest-failure-excerpt.test.mjs` | excerpt selection |
+
+**The open question does not need this lane to be answered.** Which field moves on a
+failing run of this branch is still unknown, and the honest statement is that the
+instruments were built to answer it on the next real native run — not that they have.
+Held to the same standard: **no native PASS** exists for this lane, and this document
+does not claim one. The only receipts cited are annotations from jobs verified against
+`head_sha`, and the three cross-branch jobs are withdrawn here because they are not
+this code.
+
 ## Delivery
 
 The instrumentation in this document is on
