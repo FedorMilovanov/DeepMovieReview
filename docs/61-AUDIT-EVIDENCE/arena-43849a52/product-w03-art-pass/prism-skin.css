@@ -1,0 +1,74 @@
+/* PRISM skin «Прожектор» — только слой кожи (CSS), контент writer'а не тронут.
+   Источник концепции: #152 комментарии 7551567736 (2 концепта) и 7551784507 (прототип).
+   Правила §26.1.1: читатель понимает и наслаждается без контролов. */
+:root{
+  --prism-gold:#d8a24a;
+  --prism-gold-soft:#b98c3e;
+  --prism-canvas:#0c1017;
+  --prism-panel:#111826;
+}
+body{
+  background:
+    radial-gradient(900px 420px at 50% -6%, rgba(216,162,74,.12), transparent 70%),
+    var(--prism-canvas);
+}
+article{max-width:46rem}
+.chap{position:relative;padding:96px 0 16px}
+/* мотиф света: тёплая точка + тонкий световой след в поле слева */
+.chap::before{
+  content:"";position:absolute;left:-22px;top:104px;width:7px;height:7px;border-radius:50%;
+  background:var(--prism-gold);box-shadow:0 0 12px 3px rgba(216,162,74,.5);
+}
+.chap::after{
+  content:"";position:absolute;left:-19px;top:118px;bottom:-8px;width:1px;
+  background:linear-gradient(180deg, rgba(216,162,74,.55), transparent 88%);
+}
+@media(max-width:700px){.chap::before{left:-12px}.chap::after{left:-9px}}
+.eyebrow{color:var(--prism-gold-soft);letter-spacing:.26em}
+h1{
+  font-family:Georgia,'Times New Roman',serif;font-weight:500;
+  letter-spacing:-.015em;line-height:1.12;
+  background:linear-gradient(180deg,#f6efdd 55%, #d9cfb6);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+h1.dim{font-family:Georgia,'Times New Roman',serif;color:var(--ink3);background:none;-webkit-text-fill-color:currentColor}
+.lede{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.62;color:var(--ink2);max-width:36rem}
+p{font-family:Georgia,'Times New Roman',serif;font-size:19.5px;line-height:1.8;color:#d5cec0}
+p.lead{color:var(--ink1)}
+h2{
+  font-family:ui-monospace,monospace;font-weight:500;font-size:12.5px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--prism-gold);
+  margin:56px 0 18px;
+}
+h2::before{content:"◆ ";color:var(--prism-gold-soft);font-size:10px;vertical-align:2px}
+/* кадр-«экспонат» */
+figure{margin:52px -28px}
+figure img{border:1px solid rgba(216,162,74,.35);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 44px rgba(0,0,0,.55)}
+figcaption{
+  border-top:1px dotted rgba(216,162,74,.35);padding-top:12px;margin:14px 28px 0;
+  color:var(--ink3);letter-spacing:.06em;
+}
+@media(max-width:700px){figure{margin:36px -10px}figcaption{margin:12px 10px 0}}
+/* порог */
+.gate{
+  background:linear-gradient(180deg,#121826,#0e141f);
+  border:1px solid rgba(216,162,74,.30);
+  border-top:2px solid var(--prism-gold);
+  padding:32px 30px;
+}
+.gate p{font-family:Georgia,'Times New Roman',serif;font-size:17px;color:var(--ink2);margin:0 0 22px}
+.gateLink{
+  font-family:ui-monospace,monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--prism-gold);color:#0c1017;padding:16px 24px;
+  transition:background .2s;
+}
+.gateLink:hover{background:#e7b45e}
+.gateLink::after{content:" →"}
+@media (prefers-reduced-motion: reduce){.gateLink{transition:none}}
+aside{border-left-color:var(--prism-gold)}
+aside .lbl{color:var(--prism-gold-soft)}
+@media(max-width:700px){
+  .chap{padding:52px 0 8px}
+  .lede{font-size:18.5px}
+  p{font-size:17.5px}
+}
