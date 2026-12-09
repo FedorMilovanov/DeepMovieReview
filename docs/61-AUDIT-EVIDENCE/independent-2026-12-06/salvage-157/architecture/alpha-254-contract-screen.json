@@ -1,0 +1,33 @@
+{
+  "beforeRef": "1cac012b6bd7633626d1e788dd6318a3a4cc57f5",
+  "afterRef": "028b84a1e767afef3801af060cf0a6187a0fbeba",
+  "foreground": [
+    110,
+    120,
+    122,
+    1
+  ],
+  "imageRGBA": [
+    255,
+    255,
+    255,
+    254
+  ],
+  "threshold": 4.5,
+  "reportedMinimum": 4.535033981836927,
+  "validBlackBacking": {
+    "compositeRGB": [
+      254,
+      254,
+      254
+    ],
+    "ratio": 4.496603227593244
+  },
+  "controls": {
+    "beforeRejects254": true,
+    "afterRejects253": true,
+    "opaque255SameReportedValue": true
+  },
+  "finding": "Accepting alpha 254 while ignoring alpha is not a conservative lower contrast bound for unknown backing",
+  "limits": "Exact unmodified module execution, synthetic 1px image object. Not actual PNG decoding, browser capture, production color defect, or proof of the origin of WebKit alpha254. No alternative implementation delivered; SPECTRUM owns contrast contract."
+}
