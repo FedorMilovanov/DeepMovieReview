@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync, mkdtempSync, mkdirSync, writeFileS
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { test } from "node:test";
-import { findFrozenRobots, findUnswitchedRobots, findFrozenProtocolRoutes, sitemapRoutes } from "../scripts/assert-static-indexing-routes.mjs";
+import { findFrozenRobots, findUnswitchedRobots, findUnswitchedLayouts, findFrozenProtocolRoutes, sitemapRoutes } from "../scripts/assert-static-indexing-routes.mjs";
 
 /**
  * The root layout computes `robots` inside `export const metadata`, which is
@@ -521,6 +521,35 @@ test("a static robots.txt that ignores the switch is not reported", () => {
       "src/app/robots.ts": `export default function robots() { return { rules: { disallow: "/" } }; }\n`,
     });
     assert.deepEqual(findFrozenProtocolRoutes(root), []);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a segment layout may not hardcode index: true — it speaks for its whole subtree", () => {
+  // Eighth hole. The unswitched check walked pages only, but a layout's metadata
+  // applies to every child that does not override robots. One hardcoded positive
+  // claim in `labs/layout.tsx` covered every /labs/* page and the guard said PASS.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/labs/layout.tsx": `export const metadata = { robots: { index: true, follow: true } };\nexport default function L({ children }) { return children; }\n`,
+    });
+    assert.deepEqual(findUnswitchedLayouts(root).map((v) => v.route), ["/labs"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a permanent index:false layout is not reported, and a computed one is not either", () => {
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/labs/layout.tsx": `export const metadata = { robots: { index: false, follow: false } };\nexport default function L({ children }) { return children; }\n`,
+    });
+    assert.deepEqual(findUnswitchedLayouts(root), [], "a permanent noindex cannot contradict robots.txt");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

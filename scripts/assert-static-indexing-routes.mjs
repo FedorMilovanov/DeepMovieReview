@@ -156,6 +156,39 @@ export function findUnswitchedRobots(pages, root = process.cwd()) {
   return violations;
 }
 
+/**
+ * A segment `layout.tsx` speaking `robots` speaks for its whole subtree, so a
+ * hardcoded positive claim there is the same second-source-of-truth defect as one in
+ * a page — but wider, because it covers every child that does not override it. The
+ * unswitched check walked pages only. Found by asking what else can declare robots
+ * rather than what else can be written in a page. Eight hole.
+ */
+export function findUnswitchedLayouts(root = process.cwd()) {
+  const violations = [];
+  const appDir = resolve(root, APP_DIR);
+  for (const layout of walkNamed(appDir, "layout.tsx")) {
+    const source = stripComments(readFileSync(layout, "utf8"));
+    if (!/\brobots\s*:/.test(source)) continue;
+    if (/siteIndexingEnabled\s*\(/.test(source) || /resolveIndexingRequest\s*\(/.test(source)) continue;
+    // Same rule as pages: only a positive claim is a contradiction. A permanent
+    // `index: false` (the labs instrument) cannot disagree with robots.txt.
+    if (!/index\s*:\s*true/.test(source)) continue;
+    violations.push({
+      page: layout,
+      route: routeOf(appDir, layout).replace(/\/layout\.tsx$/, "").replace(/layout\.tsx$/, "") || "/",
+    });
+  }
+  return violations;
+}
+
+function* walkNamed(dir, name) {
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (statSync(full).isDirectory()) yield* walkNamed(full, name);
+    else if (entry === name) yield full;
+  }
+}
+
 function routeOf(appDir, page) {
   return "/" + relative(appDir, page).split("\\").join("/").replace(/\/page\.tsx$/, "").replace(/^page\.tsx$/, "");
 }
@@ -307,6 +340,7 @@ if (invokedDirectly) {
   const violations = findFrozenRobots(pages);
   const unswitched = findUnswitchedRobots(pages);
   const protocol = findFrozenProtocolRoutes();
+  const layoutClaims = findUnswitchedLayouts();
   const advertised = new Set(sitemapRoutes());
   for (const { route, page } of unswitched) {
     console.error(
@@ -324,6 +358,15 @@ if (invokedDirectly) {
         (reason === "force-static" ? "" : `\n  Add \`export const dynamic = "force-dynamic"\`.`),
     );
   }
+  for (const { route, page } of layoutClaims) {
+    console.error(
+      `static indexing assertion: the layout at ${route} declares a hardcoded \`index: true\` (${page}).\n` +
+        `  A segment layout speaks for its whole subtree, so this is a positive crawl claim\n` +
+        `  with no site switch behind it: closed builds would advertise pages robots.txt\n` +
+        `  disallows. Derive it from \`siteIndexingEnabled()\`.`,
+    );
+  }
+  if (layoutClaims.length > 0) process.exitCode = 1;
   if (protocol.length > 0) process.exitCode = 1;
   if (unswitched.length > 0) process.exitCode = 1;
   if (violations.length === 0) {
