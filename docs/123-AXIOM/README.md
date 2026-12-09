@@ -279,3 +279,33 @@ that will bite a later edit.
 **Environment:** this sandbox dropped to Node 22.22.3; deps reinstalled with
 `--engine-strict=false`. The `main` build, both served modes and the guard tests
 above are Node-22 results.
+
+## Delivered as PR #181 (branch `axiom/d6-indexing-on-main`, head `55cbca1`)
+
+Not a description any more. One commit on top of `main c54249a5d`, parent verified:
+
+```
+git rev-parse PR-head^ == c54249a5d365587992cf62007021a0d0a901b52e
+diff --name-status c54249a5..head
+  M package.json            (two additive tokens only)
+  A scripts/assert-static-indexing-routes.mjs
+  M src/app/layout.tsx
+  M src/app/methodology/page.tsx
+  M src/app/page.tsx
+  M src/app/robots.ts
+  M src/app/sitemap.ts
+  A tests/static-indexing-routes.test.mjs
+```
+
+Eight files, **no deletion of anyone's work**. Verified on `main` + patch:
+both guards PASS, guard tests 13/13, `tsc` 0, build PASS, both served modes
+measured (OPEN: Allow / 5 URLs / index,follow; CLOSED: Disallow / 0 URLs / noindex).
+
+Not run here: the suite-wide style-contract and lint-toolchain tests — this sandbox
+is on Node 22.22.3 with `playwright-core` absent from the partial install, and those
+fail identically on unpatched `main` for the same reason. CI must run them.
+
+Status note: the 2026-12-09 decision abolished RESERVE; AXIOM is ACTIVE, profile
+auditor 9.0 (SEO, evidence reliability, registration completeness, test
+sensitivity). The `RESERVE — ГОТОВ К ЗАКРЫТИЮ` line in an earlier comment is
+superseded by that decision, not by me.
