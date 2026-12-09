@@ -467,3 +467,32 @@ served tree: all 5 sitemap URLs answer 200, none noindex.
 Evidence: `docs/123-AXIOM/ab-head-a9fa72f/`. Method lesson recorded: an A/B on the
 patched tree is a plausibility argument; the same experiment on the unpatched tree is
 the controlled comparison.
+
+## Sixth finding — `/films/[slug]/making` on main freezes its robots answer
+
+Reading the route table instead of trusting it: every dynamic route under `/films` has
+`searchParams` on my branch (7/7), which is why each flips OPEN→CLOSED. On **main**,
+`/films/[slug]/making` does **not** — `MakingPageProps` has `params` only, the default
+export awaits `params` alone, and `generateMetadata` reads `siteIndexingEnabled()` inside
+a prerendered page (`dynamicParams = false`). Same representation-vs-evaluation defect as
+the layout, one level down: the answer is computed once at build.
+
+The new UNVERIFIED line says exactly this on raw main:
+
+```
+UNVERIFIED /films/[slug]/making — no force-dynamic, no revalidate = 0, no searchParams
+```
+
+It is a warning, not a failure, because I have measured the *branch* flipping and have
+not yet measured main's `making` under two runtimes. Stated as the guard states it:
+unchecked, not checked. Adding `searchParams` to that route is the fix and it belongs in
+the same PR as the guard, since the guard is what surfaced it.
+
+## Incident — branch reset between turns
+
+The sandbox reset the worktree to `4fc661b` and left 292 of my files **untracked**
+(`??`), which reads as "someone edited my tree" but was my own patch. Recovered from
+origin (`44664f4`), stashed the foreign tree, restored the guard and 21 tests intact.
+Also lost and re-fetched: local `axiom-d6-main`, `node_modules`, `.next`, `/tmp`.
+Nothing was lost that was pushed; the lesson is that an unpushed working tree does not
+survive a turn here, and `git status` on a reset branch lies about ownership.
