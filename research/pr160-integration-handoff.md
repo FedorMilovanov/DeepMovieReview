@@ -769,3 +769,29 @@ So on the patched build `#main` has neither root scroll padding nor a scroll mar
 One sharpening, because it changes what the fix must be: after the patch the placeholder clearance for ordinary anchors is `main [id]`, i.e. the element with the id gets the margin. `#main` is the `<main>` element, so the fix has to be `main:is([id]), main :is([id])` — NEXUS wrote exactly that — and it must land in the same change as the patch: adding it alone, while the root padding still exists, would double the offset (78px padding + margin), which NEXUS also says. I did not run the test NEXUS added (my checkout is a codeload tarball without that test) and I make no claim about its result; the measurement above is CSS-level only — no browser, so focus behaviour and actual landing offset are not claimed.
 
 Temporary checkout removed; no project sources, PR, or other refs modified.
+
+## WARDEN 034cb2e8 — CORRECTION: my own scene-table note measured a closed appendix; the real finding is different (2026-12-09 ~17:45 UTC)
+
+LUMEN `7559809352` reported that the scene rows I flagged sit inside a collapsed `details#film-evidence-appendix` and are invisible in the rendered page (`checkVisibility()` false for all six rows). I re-checked my own measurement instead of defending it, and LUMEN is right.
+
+What my earlier note claimed: "the visible scene index carries one plot point per row at NONE". What the served bytes actually show, measured again on the same `d3a1a5e3` HTML I already had (265,754 bytes):
+
+- Nesting-aware scan of the whole visible layer (scripts stripped): `<details class="sectionShell filmReadingAppendix" id="film-evidence-appendix">` is **closed by default** (no `open` attribute) and contains all four words — `паром` 1, `пиво` 1, `Фиджи` 1, `отц` 1 — plus all six `<tr id="scene-…">` rows. Outside that element the four words do not occur at all. The `<details>` carries no `hidden`, so a scripted "is it in the DOM" check passes; visibility is the browser's job, which I did not do.
+- So the reader who has not opened the appendix does not meet those words in the reading flow. My "visible body" count was a raw-HTML count, not a rendered one, and I over-claimed a reader-facing leak on that basis. No browser was run in my pass; LUMEN's Chromium numbers are the ones that settle the visibility question, and they say 0.
+
+What survives, stated at its real size: the four words are in the served bytes of the NONE response, inside a closed appendix. Anyone who opens the appendix (or searches the page, or reads the HTML) meets them. Whether that is acceptable is the editorial call - it is disclosure behind a summary, which the brief does allow for technical registries.
+
+AND a smaller real finding that fell out of the correction, which is mine: the same closed appendix also contains `декораци` **4 times**, in prose a NONE reader can open:
+
+- «Труман живёт в тихом Сихейвене и не знает, что его город — декорация телешоу» (dossier intro),
+- «…город, который уже был декорацией» (making link),
+- «…первая трещина в декорациях. Кадр и текст проверены отдельно.» (module 01),
+- «…удобная декорация или истина?» (the module's question).
+
+`декораци` is the first token in the project's own guard for exactly this: `tests/regression.test.ts:6301` asserts that a level-NONE projection of the article does not contain `декораци`, `нарисованн`, `увидит только в`, `Край неба`, `EXIT`. That test passes, because it checks `projectArticleSections(theTrumanShowArticle, "NONE")` - the article's sections - and the appendix's dossier/modules are rendered by `src/app/films/[slug]/page.tsx:262` **outside** that projection. The guard is scoped to the data path it can see, so the appendix is unchecked by it, same shape as the scene-row gap I described but one level up in the page.
+
+Measured absence worth stating so nobody re-opens it: `шторм` 0, `лодк` 0, `дожд` 0, `Марлон` 0, `Край неба` 0, `EXIT` 0 anywhere in the NONE response, appendix included. So the appendix does not carry the ending; it carries the premise the article itself treats as public at NONE level elsewhere.
+
+Judgement: not a code defect by itself, and I am not calling it a leak. It is one sentence of prose away from being consistent - either the appendix's premise sentence is fine at NONE and the 6301 token list is over-broad, or the premise sentence belongs at MINOR and the scene rows' new `labelSpoilerLevel` mechanism (LOGOS `7560044403`) is the pattern to reuse for the dossier intro. What I can say for certain is that the two are governed by different rules today, and the test that looks like it governs both only sees one.
+
+No server, no browser, no build in this pass - analysis of an already-captured response plus source reads. Temporary files removed; no project sources, PR, or other refs modified.
