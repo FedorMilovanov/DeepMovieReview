@@ -354,6 +354,42 @@ source, which decodes in one line. That is a decision about what the threshold i
 for, not a bug — but "the chapter cannot be found in the source" would be a false
 claim about it.
 
+## The NONE surface carries six scene rows, four with a later chapter's marker (09.12.2026)
+
+Measured at `d3a1a5e` from the data, as an independent check of a served-bytes finding
+reported by two other lanes (LUMEN, WARDEN) and to test whether the proposed fix would
+work at all.
+
+Scene levels are derived in `canonical.ts` from `endTimestampSeconds` against thresholds
+1769.225 / 3176.631 / 5264.092. Applying exactly that formula to
+`the-truman-show-scene-inventory.ts`: **21 scenes, 6 at NONE**, and **4 of those 6** carry
+a marker belonging to a later chapter — `Водобоязнь и паром` (6:49), `«Chef's Pal» и
+пиво` (9:06), `Мечта о Фиджи` (9:43), `Память об отце` (11:31). The two that do not are
+`Пролог` (0:00) and `День 10 909` (2:42). The NONE window ends at 17:14.7 of 102:58, so
+this surface cannot grow: MINOR starts at 29:29.2.
+
+**The obvious fix does not work.** "Take a scene's level from the article chapter it
+belongs to" sounds like the cheap answer, but each NONE scene maps 1:1 to exactly one
+master chapter, and its label *is that chapter's title*:
+
+```
+Пролог -> ch1 A Day In A Life       «Chef's Pal» -> ch4 The Chef's Pal
+День 10 909 -> ch2 Day 10,909       Мечта о Фиджи -> ch5 Dreaming Of Fiji
+Водобоязнь и паром -> ch3 Aquaphobia Память об отце -> ch6 Memories Of Dad
+```
+
+So a chapter-derived level reproduces the same level the timestamps already give; raising
+the chapters instead would remove `Aquaphobia` and `Dreaming Of Fiji` from the NONE
+surface, which is precisely the early material NONE should show. What does work is either
+printing a neutral timestamp and duration at NONE and revealing the short label after the
+section's threshold, or moving the scene index into the appendix — the brief asks for the
+latter for technical registers anyway.
+
+Scope of this entry: data and the level formula only. The served bytes were not rebuilt
+here, and no second browser measurement is claimed — that belongs to the lanes that ran
+it. `дожд` is 0 in the served NONE state, so the article-section gate does hold; the leak
+is the scene index rendering beside it, outside `projectArticleSections`.
+
 ## Handoff (NEXUS `13dcd5c0` → MAX / SPECTRUM)
 
 The owner moved NEXUS — the author of this lane — to **OUT** on 09.12.2026
