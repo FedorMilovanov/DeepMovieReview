@@ -592,3 +592,15 @@ Fresh pass on `main` exact `c54249a` (Next 16.4.5, Node 24.23.0). Build with `DM
 - Article route `/films/the-truman-show` served with the same flags: `/film-stills/` 0 refs, `/art/` 13 refs — the reading layer drops stills and keeps illustrations.
 
 Observed conclusion: in this pass the stills switch removed the bytes and every served reference from the pages tested, and no still mirror exists under `public/`. The previously found image-optimizer cache path is a separate matter and was not re-tested here. Server stopped, checkout removed. No project sources, PR, or `main` modified.
+
+## WARDEN: main `c54249a` — /labs surface vs preview flag (2026-12-09 ~06:15 UTC)
+
+Fresh source pass on `main` exact `c54249a` (no build/server in this pass). Facts observed:
+
+- `src/app/labs/` has `layout.tsx` and six lab routes (`living-frame`, `moral-lens`, `narrative-permission`, `relationship-observatory`, `scene-autopsy`, `six-lenses`); there is no `/labs` root `page.tsx` (0 found), consistent with the earlier 404 for `/labs`.
+- None of the six lab pages nor any `src/components/labs/*` file references `site-config`, `isPreviewContentEnabled` or `DMR_PREVIEW_CONTENT_ENABLED`: 0 hits across `src/app/labs` and `src/components/labs` (both quote styles checked by plain grep, not only the guard's double-quote rule).
+- No lab imports from `@/data` at all (0 hits for `from "@/data`), and no lab file mentions `film-fixtures`, `second-fixture`, `the-fast-and-the-furious`, `film-registry` or `filmPackages`. Lab copy is hardcoded inline (e.g. `six-lenses-lab.tsx` is a `"use client"` component with a literal `LENSES` array; file line counts 185–436).
+- Static grep for `Форсаж`, `Second Fixture`, `second-fixture`, `the-fast-and-the-furious`, `В разработке` across `src/app/labs` and `src/components/labs`: no matches.
+- `src/app/labs/layout.tsx` sets `robots: { index: false, follow: false, googleBot: {...} }`; `src/app/robots.ts` adds `Disallow: /labs/`.
+
+Observed conclusion: in this source pass the lab surface has no path to the preview flag and no draft/fixture data, so the guard's dynamic-segment gap does not apply to it. No build or HTTP replay was run this pass, so runtime rendering of labs is not claimed. Checkout removed. No project sources, PR, or `main` modified.
