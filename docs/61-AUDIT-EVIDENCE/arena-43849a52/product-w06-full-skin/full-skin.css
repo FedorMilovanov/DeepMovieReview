@@ -1,0 +1,72 @@
+/* PRISM full skin «Прожектор» — только CSS, поверх отданной страницы (W08 tip).
+   Концепты #152 7551567736 · прототип 7551784507 · шёпот строк 7557048978.
+   §26.1.1: текст полон без контролов. Текст/разметка не тронуты. */
+:root{
+  --ps-gold:#d8a24a; --ps-gold-soft:#b98c3e; --ps-ink:#f2eee6;
+}
+body{
+  background:
+    radial-gradient(900px 420px at 50% -6%, rgba(216,162,74,.10), transparent 70%),
+    #0c1017 !important;
+}
+.articleTitle{
+  font-family:Georgia,'Times New Roman',serif !important;font-weight:500;
+  letter-spacing:-.012em;line-height:1.12 !important;
+  background:linear-gradient(180deg,#f6efdd 55%,#d9cfb6);
+  -webkit-background-clip:text;background-clip:text;color:transparent !important;
+}
+.articleStandfirst{font-family:Georgia,'Times New Roman',serif !important;font-size:21px !important;line-height:1.62 !important;color:#d5cec0 !important}
+.articleByline{color:rgba(242,238,230,.45) !important}
+.microLabel{color:var(--ps-gold-soft) !important;letter-spacing:.24em !important}
+.articleParagraph{font-family:Georgia,'Times New Roman',serif !important;font-size:19.5px !important;line-height:1.8 !important;color:#d5cec0 !important;text-wrap:pretty}
+.articleSubhead{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace !important;font-weight:500 !important;
+  font-size:12.5px !important;letter-spacing:.22em !important;text-transform:uppercase !important;
+  color:var(--ps-gold) !important;margin:56px 0 18px !important;
+}
+.articleSubhead::before{content:"◆ ";color:rgba(216,162,74,.55);font-size:9px;vertical-align:2px}
+.articleParagraph + .claimLedger, .articleParagraph + .evidenceBasis{margin-top:2px}
+.claimLedger{
+  font:10.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace !important;
+  letter-spacing:.14em;text-transform:uppercase;color:rgba(242,238,230,.42) !important;
+  margin:2px 0 0 !important;padding:0 !important;border:0 !important;background:none !important;
+}
+.claimLedger::before{content:"◆ ";color:rgba(216,162,74,.55);font-size:8px;vertical-align:1.5px}
+.evidenceBasis{
+  font:10.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace !important;
+  color:rgba(242,238,230,.36) !important;margin:1px 0 0 !important;padding:0 !important;border:0 !important;
+}
+.evidenceBasis span{letter-spacing:.12em;text-transform:uppercase;color:rgba(216,162,74,.42)}
+.articleSupport{margin:14px 0 !important}
+.articleBody details, .articleSupport details{margin:8px 0 !important;border:0 !important;background:none !important;padding:0 0 0 2px !important}
+.articleBody details summary, .articleSupport details summary{
+  font:10.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace !important;
+  letter-spacing:.12em;text-transform:uppercase;color:rgba(242,238,230,.45) !important;
+  padding:2px 0 !important;border:0 !important;background:none !important;
+}
+.articleDoorNotice{
+  border-left:2px solid var(--ps-gold) !important;background:rgba(216,162,74,.06) !important;
+  padding:18px 22px !important;
+}
+.articleKnowledgeDiagram{
+  border:1px solid rgba(216,162,74,.32) !important;background:#10161f !important;
+  box-shadow:0 18px 44px rgba(0,0,0,.5) !important;
+}
+.articleDiagramLabel{color:var(--ps-gold-soft) !important;letter-spacing:.18em !important}
+.articleDuel{border:1px solid rgba(216,162,74,.30) !important;background:#111826 !important}
+.articleDuelQuestion{font-family:Georgia,'Times New Roman',serif !important;color:var(--ps-ink) !important}
+.articleDuelLabel{color:var(--ps-gold-soft) !important;letter-spacing:.2em !important}
+.articleDuelSide{border-color:rgba(216,162,74,.35) !important;background:#0e141f !important}
+.articlePerspectiveHint{color:rgba(242,238,230,.5) !important}
+.articleSceneStill{border:1px solid rgba(216,162,74,.32) !important}
+.articleTimecode{color:var(--ps-gold-soft) !important}
+.sectionRule{border-color:rgba(216,162,74,.18) !important}
+.buttonPrimary,.articleReveal .buttonPrimary{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace !important;
+  letter-spacing:.12em;text-transform:uppercase;background:var(--ps-gold) !important;color:#0c1017 !important;
+}
+h2{font-family:Georgia,'Times New Roman',serif !important;color:var(--ps-ink) !important}
+@media(max-width:700px){
+  .articleParagraph{font-size:17.5px !important;line-height:1.72 !important}
+  .articleStandfirst{font-size:18.5px !important}
+}
