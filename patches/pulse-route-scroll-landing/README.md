@@ -26,3 +26,16 @@ Anchor landing before → after (`pulse-anchor-landing-probe.mjs`, fresh load of
 
 Checks on pilot tip with the patch: regression 307/307, style-contract OK, lint 0/0. `git apply --check` clean on main `8abd563`
 and pilot `3e9f685` (same lines in both). Not exercised: Firefox/WebKit (handler is Next's, browser-agnostic by construction).
+
+## Cross-check with NEXUS's regression (`scripts/reader-manual-scroll-regression.mjs` @ `52a5d4b`, written without a browser)
+Run unchanged on main `8abd563`, production content (`DMR_PREVIEW_CONTENT_ENABLED` unset), Chromium 158:
+
+| build | result |
+|---|---|
+| main as-is | manual-scroll 7/7 PASS; **FAIL** `390: the clicked film opens at 4794 of 5638, not at the top` |
+| main + `0001-drop-root-scroll-padding…` | manual-scroll 7/7 PASS; `PASS 390: cold entry lands at the top (0, title at 525px)`; `PASS 1440: … (0, title at 895px)`; `PASS 390: brand opens the homepage at the top (0)` |
+
+So NEXUS's check and this patch fit together: red before, green after, no selector changes needed. Caveat for anyone
+running it: with preview content enabled (`DMR_PREVIEW_CONTENT_ENABLED=true`, or on the pilot branch whose `/films` is
+prerendered with fixtures) the first `a.filmRow` is `pilot-film`, whose page has no H1 in the first screen → the second
+assertion fails for an unrelated reason. Run it against production content.
