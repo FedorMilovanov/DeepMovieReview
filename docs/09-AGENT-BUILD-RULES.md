@@ -381,6 +381,16 @@ Do not let code become the only documentation of product philosophy.
 
 Adopted from the owner's development instructions of 2026-12-02 and the MOVIE SUPER MAX SOLO W9–W13 acceptance work. Applies to every current and future agent, not just a single conversation or branch.
 
+### 26.0. Original intent and design trajectory — owner directive 2026-12-09
+
+Apply the shared [Visual Loop, PRODUCT INTENT FIRST](https://github.com/FedorMilovanov/AuditRepo/blob/main/references/VISUAL_LOOP_PROTOCOL.md) to visible product work proportionately; see [AuditRepo #700](https://github.com/FedorMilovanov/AuditRepo/pull/700) for the corresponding policy change. The owner directive is effective for this work even while the common policy PR is under review.
+
+- Before a substantial visual or experience change, open the original owner-approved references and current brief, not merely the last agent's screenshot. Establish the intended cinematic editorial journey, focal hierarchy, substantive insight and what is deliberately adapted or rejected. Reuse the governed artwork library with provenance; no literal AI mockup copying or unverified film-frame claims.
+- First deliver a coherent real scene/chapter and its entry → exploration → evidence → return, before reproducing a visual language across the whole site. Preserve proven evidence, spoiler, rights, accessibility, performance and renderer contracts. Do not equate generic SVG medallions, dashboards, boxes, decorative effects or polished empty templates with the owner's cinematic vision. Carefully craft meaningful signs and assets at actual size, both themes and interaction states where applicable.
+- For each substantial iteration compare original intent/reference, actual previous product and exact candidate screenshots. Record direction (toward / stalled / away / unknown) separately from technical and artistic acceptance. A strong authored adaptation can be better than its reference. Do not renew a bad baseline or call a visually off-target candidate ready because CI is green.
+- The current MAX/integrator is accountable for the whole experience and names the existing design owner and independent visual reviewer in the canonical PR. Role allocations in historical examples are not current appointments. If drift is demonstrated, stop spreading that visual package, correct the root design/architecture and re-review the real scene; independent unrelated fixes can continue. Acknowledge and resolve handoff in the existing lane. No extra permanent gate service, competing implementation, blanket freeze, or duplicate scorecard.
+- On integration, re-open the exact real reader journey and owner-reported screens, compare to original intent, and show owner the actual candidate, not an isolated fixture or a favorable mobile crop. Follow §§26.1–26.6 and existing approval boundaries; no extra owner round-trip for every small improvement.
+
 ### 26.1. Product outcome, not activity
 
 - Build a distinctive cinematic editorial research experience: visual excellence, intellectual depth, original and interesting analysis, and a coherent reader journey. The website itself is the deliverable. A working interface is the floor, not the artistic goal.
