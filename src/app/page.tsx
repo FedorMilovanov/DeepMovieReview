@@ -9,12 +9,24 @@ import { getCoverReel } from "@/data/cover-reel";
 // froze the draft card into the served HTML and RSC payload even when the
 // runtime flag was off. Serving it request-time makes the flag honest here.
 //
-// This costs throughput on the most-visited route (measured: ~1170 → ~220 RPS,
-// p50 15 → 84–98 ms at 20 concurrency). The cheaper fix is to render the
-// published projection statically and hydrate gated content at runtime; that is
-// a render-model change, tracked separately. What keeps this one line from being
-// a patch instead of a fix is the build-time assertion beside it: any other
-// static route that reaches the preview flag now fails the build.
+// This costs throughput on the most-visited route. Re-measured on the guard head:
+// 181 RPS / p50 107.6 ms at 20 concurrency, against 1000 RPS / p50 18.2 ms for a
+// static route on the same server — about 5.5x. That is the real price of the flag
+// being honest here.
+//
+// A cheaper fix was previously written into this comment: "render the published
+// projection statically and hydrate gated content at runtime". That is NOT available,
+// and saying so is the correction: `isPreviewContentEnabled()` reads `process.env` at
+// request time and is not `NEXT_PUBLIC_`, so `next.config` exposes nothing to the
+// browser. Moving the filter into the already-client `ObservatoryHero` would either
+// see `undefined` on the client (wrong) or require inlining the flag at build time
+// (the exact defect this line removes). The only cheap version would be to gate the
+// draft card on a build-time constant AND prove the build/serve flags never differ —
+// which CI deliberately makes false (it builds with preview on and serves with it off).
+//
+// So this is not a patch to be cheapened later without changing the contract. What
+// keeps it a fix rather than a patch is the assertion beside it: any other static
+// route that reaches the preview flag fails the build.
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
