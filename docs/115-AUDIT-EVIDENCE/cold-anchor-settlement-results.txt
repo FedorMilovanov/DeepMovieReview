@@ -1,0 +1,36 @@
+Cold anchor settlement diagnostic, Chromium 158, 1440x900, reducedMotion=reduce.
+Baseline: c54249a5 production build, src identical to main 8abd5639, port 3215.
+Candidate: main 8abd5639 + navigation attribute patch, rebuilt under /tmp, port 3217.
+Candidate external clean build exit 0; no nested workspace-root warning at start.
+Six actual delayed font requests in every run. No page errors.
+Times below are relative to document.fonts.ready resolution, not navigation start.
+Early: same rounded top/y stable for 4 intervals of 80ms (canonical criterion).
+Final: measured after at least 5500ms. No input after navigation.
+Arm order alternates by round. Small sample, not a causal effect-size estimate.
+
+round=1 delay=300 arm=baseline early={'ms': 659, 'top': -113.515625, 'expected': 194, 'drift': -307.515625, 'y': 18247} final={'ms': 5576, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+  first later on-line sample: {'ms': 739, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+round=1 delay=300 arm=candidate early={'ms': 606, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939} final={'ms': 5507, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+round=1 delay=700 arm=baseline early={'ms': 586, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939} final={'ms': 5569, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+round=1 delay=700 arm=candidate early={'ms': 578, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939} final={'ms': 5561, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+round=2 delay=300 arm=candidate early={'ms': 604, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939} final={'ms': 5502, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+round=2 delay=300 arm=baseline early={'ms': 571, 'top': -113.515625, 'expected': 194, 'drift': -307.515625, 'y': 18247} final={'ms': 5554, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+  first later on-line sample: {'ms': 651, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+round=2 delay=700 arm=candidate early={'ms': 461, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939} final={'ms': 5523, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+round=2 delay=700 arm=baseline early={'ms': 504, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939} final={'ms': 5569, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+round=3 delay=300 arm=baseline early={'ms': 602, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939} final={'ms': 5503, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+round=3 delay=300 arm=candidate early={'ms': 636, 'top': -113.515625, 'expected': 194, 'drift': -307.515625, 'y': 18247} final={'ms': 5547, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+  first later on-line sample: {'ms': 716, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+round=3 delay=700 arm=baseline early={'ms': 463, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939} final={'ms': 5533, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+round=3 delay=700 arm=candidate early={'ms': 571, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939} final={'ms': 5566, 'top': 194.484375, 'expected': 194, 'drift': 0.484375, 'y': 17939}
+
+Early off-line: baseline 2/6, candidate 1/6. Final off-line: 0/12.
+All three early failures have top=-113.515625, expected=194, drift=-307.515625.
+All 12 final samples have top=194.484375, drift=0.484375.
+Conclusion: canonical stable-window exit can precede a later corrective landing.
+This reproduces the signature from section 40 on BOTH arms; not evidence that
+the navigation attribute introduced that transient failure.
+The original section-40 failed run was not traced to 5.5s, so its recovery remains unknown.
+Do not silently quarantine drift or declare canonical-reader globally fixed.
+A later measurement alone does not test whether late corrective scroll overrides input.
+Other widths, engines, timing profiles, and post-input behavior are outside this probe.
