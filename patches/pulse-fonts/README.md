@@ -46,3 +46,22 @@ tsc чисто · ESLint 0/0 · `run-regression-tests` **268/268** · style-cont
 - `document.fonts.ready` в харнессе резолвится до старта загрузок (нет pending faces в момент вызова) — поле `fontsReady` в JSON не использовать как метрику.
 - Альтернатива без сетевого риска — метрически совместимый фолбэк (`size-adjust`), см. #168: закрывает тот же 0.015 без preload, но Oswald 71 % — дизайн-решение владельца, я его не принимаю.
 - Стоимость runtime preview-защиты главной: измерять только когда она применена на конкретном дереве (её ещё нет в #160), по назначению.
+
+## Post-merge baseline on `main` = `c54249a5` (2026-12-09) and the fonts patch re-based on it
+
+`0001-react-float-font-preload-main-c54249a5.patch` (3 files, +45; same content as the `a97a53a` export; tsc 0, regression 285/285,
+browser-audit with it **570/570**). Harness `scripts/pulse-fonts-ab.mjs`, Chromium 158, medians of 3, `fonts-main-c54249a5*.json`.
+
+| route · viewport · throttle | main CLS (runs) | main+Float CLS | main LCP | +Float LCP | first font request main → +Float |
+|---|---|---|---|---|---|
+| `/` 390 d0 | 0 | 0 | 156 | 144 | 58 → 15 ms |
+| `/` 1440 d300 | 0.0001 | 0.0001 | 180 | 260* | 68 → 16 ms |
+| film 390 d0 | **0.0283** (0.0149 / 0.0283 / 0.0401) | **0** (0/0/0) | 296 | 264 | 168 → 42 ms |
+| film 1440 d300 | 0.0144 | 0.0146 | 356 | 288 | 91 → 28 ms |
+
+\* same late-font LCP trade seen before under 300 ms RTT on the home route (fonts become the LCP gate when preloaded); still well inside budget.
+
+Reading: on merged `main` the film page's font-swap shift at 390 is **larger and noisier than on 34daf42a** (0.0149 → 0.0283 median,
+up to 0.040) — the article grew (LOGOS/PROVENANCE content), so the swap moves more text. With React Float preload it is **0 in 3/3**.
+Still under the 0.1 "good" bound; this is the #168 item, now with a post-merge measurement. `/` throughput on main: 1298 RPS @20, p50 13 ms.
+WebKit remains unmeasured locally — acceptance via CI webkit reader-regression as before.
