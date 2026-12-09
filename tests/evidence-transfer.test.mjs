@@ -59,11 +59,16 @@ test("contrast launcher uses its own ready process, not a pre-existing server", 
     mkdirSync(join(dir, "scripts"), { recursive: true });
     mkdirSync(join(dir, "node_modules/next/dist/bin"), { recursive: true });
     mkdirSync(join(dir, ".next"));
+    mkdirSync(join(dir, "scripts/lib"), { recursive: true });
+    mkdirSync(join(dir, ".next/server/app"), { recursive: true });
     copyFileSync(new URL("../scripts/run-contrast-audit.mjs", import.meta.url), join(dir, "scripts/run-contrast-audit.mjs"));
+    copyFileSync(new URL("../scripts/lib/build-identity.mjs", import.meta.url), join(dir, "scripts/lib/build-identity.mjs"));
     writeFileSync(join(dir, ".next/BUILD_ID"), "fixture-build");
+    // The launcher also compares served bytes with the prerendered page when it exists.
+    writeFileSync(join(dir, ".next/server/app/index.html"), "fixture-build");
     writeFileSync(join(dir, "node_modules/next/dist/bin/next"), `
 const http = require('node:http');
-const server = http.createServer((req,res)=>{ res.end(process.env.CASE === 'wrong-build' ? 'different-build' : 'fixture-build'); if (process.env.CASE === 'wrong-build') setTimeout(()=>process.exit(2),50); });
+const server = http.createServer((req,res)=>{ res.end(process.env.CASE === 'wrong-build' ? 'different-build' : process.env.CASE === 'stale-html' ? 'other-page' : 'fixture-build'); if (process.env.CASE === 'wrong-build') setTimeout(()=>process.exit(2),50); });
 setTimeout(()=>server.listen(3214,'127.0.0.1',()=>{console.log('✓ Ready in 1ms'); if (process.env.CASE === 'dies') setTimeout(()=>process.exit(3),400);}), 150);
 server.on('error',()=>process.exit(2));
 `);
@@ -87,7 +92,14 @@ if (process.env.CASE === 'dies') await new Promise(resolve=>setTimeout(resolve,3
     rmSync(join(dir, "audit-marker"));
     assert.notEqual(await run("wrong-build"), 0);
     assert.equal(existsSync(join(dir, "audit-marker")), false);
+    // That case may leave the marker behind only from the earlier valid run.
+    rmSync(join(dir, "audit-marker"), { force: true });
     assert.notEqual(await run("dies"), 0, "server death during audit must fail");
+    // This case does run the audit, so clear its marker before the next assertion.
+    rmSync(join(dir, "audit-marker"), { force: true });
+    // Serves the expected id but not the prerendered page: a different artifact.
+    assert.notEqual(await run("stale-html"), 0, "served page must match the built artifact");
+    assert.equal(existsSync(join(dir, "audit-marker")), false);
   } finally {
     if (decoy) await new Promise(resolve => decoy.close(resolve));
     rmSync(dir, { recursive: true, force: true });
