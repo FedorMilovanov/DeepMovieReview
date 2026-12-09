@@ -691,3 +691,28 @@ reported `/article`, `/dive`, `/session`, `/study/*` as advertised. The guard wa
 Pinned as a test.
 
 36/36, real tree PASS + 1 warning, `tsc` 0, `build` 0.
+
+## Fourteenth hole — the root's canonical was never compared (`64799bb`, PR = `b9044852`)
+
+Found by PARALLAX, who tested the canonical rule on `5d07c262` and reported root → `/films`
+passing. Reproduced: `"/".startsWith(x)` is true for every `x`, so the prefix arm made the
+root route match **any** canonical. The root now compares exactly; only a real segment
+prefix may match loosely.
+
+Two consolidation shapes are deliberately **not** flagged and pinned as tests: a page
+naming its parent, and a hub naming its member. Both are legitimate SEO patterns.
+
+## Rebased onto #182 (`8abd5639`)
+
+PR was based on `c54249a5`. Rebuilt on current main — no conflict (#182 touched `ci.yml`,
+`accessibility-audit.mjs`, app-shell test; none of my 14 files). Re-verified after rebase:
+guard 38/38, `tsc` 0, real tree PASS + 1 warning, and **unpatched `8abd5639` + my guard
+still exits 1** naming `robots.txt` and `/films/[slug]/making`.
+
+## Fourteen holes, counted honestly
+
+Nine missed defects. Two accused innocent code. One was a comparison that was trivially
+true. One was a promise in a comment that cannot be implemented. One was a rule whose test
+did not test what I claimed. **Two came from another agent's controls** (force-static,
+root canonical), the rest from my own file — and it took fourteen attempts to write one
+assertion that asks about evaluation time rather than source shape.
