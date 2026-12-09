@@ -1,0 +1,92 @@
+diff --git a/src/lib/film-article-integrity.ts b/src/lib/film-article-integrity.ts
+index f19ea88..35e8771 100644
+--- a/src/lib/film-article-integrity.ts
++++ b/src/lib/film-article-integrity.ts
+@@ -349,10 +349,16 @@ export function checkCorrectionRow(
+       // taken on the row's word. A claim that an interval lies beyond the
+       // measured runtime must actually lie beyond it.
+       if (row.absenceBasis === "running-time") {
+-        const measured = context.edition?.state === "MASTER_IDENTIFIED"
+-          ? context.edition.measuredRuntimeSeconds
+-          : undefined;
+-        if (measured === undefined) {
++        // Both states that carry a measured runtime resolve the claim: a LOCKED
++        // edition — the only state `validateFilmArticle` accepts — and a
++        // MASTER_IDENTIFIED one, which the direct-call tests use. Reading it for
++        // MASTER_IDENTIFIED alone refused every running-time row inside a valid
++        // article ("needs a locked edition ... this package has none" on an
++        // edition that is locked and has one) and made the beyond-runtime check
++        // below unreachable in production.
++        const edition = context.edition;
++        const measured = edition && edition.state !== "TARGET_ONLY" ? edition.measuredRuntimeSeconds : undefined;
++        if (typeof measured !== "number" || !Number.isFinite(measured)) {
+           errors.push(
+             `${path}: running-time absence needs a locked edition with a measured runtime; this package has none.`,
+           );
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index b2ea17a..a8f4bfe 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -8593,6 +8593,62 @@ test("a frame sweep cannot prove that sound is absent", () => {
+   assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "running-time" }), [], "duration arithmetic is modality-independent");
+ });
+ 
++test("a running-time absence resolves against the LOCKED edition the article validator requires", () => {
++  // D1: the row rule read the measured runtime only for MASTER_IDENTIFIED, while
++  // validateFilmArticle accepts only LOCKED. The intersection was empty: every
++  // running-time absence row in a valid article was refused with "needs a locked
++  // edition with a measured runtime; this package has none" on an edition that
++  // is locked and has one, and the beyond-runtime check never ran.
++  const LOCKED = { state: "LOCKED", sourceId: "s", editionIdentity: "e", measuredRuntimeSeconds: 6177.792,
++    timestampConvention: "t", verifiedAt: "2026-11-04" };
++  const MASTER = { state: "MASTER_IDENTIFIED", sourceId: "s", editionIdentity: "e", measuredRuntimeSeconds: 6177.792,
++    timestampConvention: "t", identifiedAt: "2026-11-04", note: "n" };
++  const run = (
++    edition: Record<string, unknown>,
++    row: Record<string, unknown> = {},
++    resolveMeasurement?: (ref: unknown) => unknown,
++  ): string[] => {
++    const errors: string[] = [];
++    const base = {
++      id: "absent-row",
++      commonClaim: "общее утверждение",
++      onScreen: "что видно",
++      contentSpoilerLevel: "NONE" as const,
++      absentFromMaster: true,
++      absenceBasis: "running-time",
++      absenceOf: "sound",
++    };
++    const context = { evidenceById: new Map(), realFilm: true, edition, resolveMeasurement } as never;
++    // eslint-disable-next-line @typescript-eslint/no-explicit-any
++    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
++    return errors;
++  };
++  const span = (from: number) => () => ({ context: { kind: "span", from } });
++  const source = { absenceSource: { kind: "measurement", measurement: { pointer: "x", value: 1 } } };
++
++  assert.deepEqual(run(LOCKED), [], "a LOCKED edition with a measured runtime resolves a running-time absence");
++  assert.deepEqual(run(MASTER), [], "the direct-call state stays accepted");
++  assert.ok(
++    run({ ...LOCKED, measuredRuntimeSeconds: undefined }).some((e) => /needs a locked edition/.test(e)),
++    "an edition without a measured runtime still cannot resolve it",
++  );
++  assert.ok(
++    run({ ...LOCKED, measuredRuntimeSeconds: Number.NaN }).some((e) => /needs a locked edition/.test(e)),
++    "a runtime that is not a finite number cannot resolve it",
++  );
++  assert.ok(
++    run({ state: "TARGET_ONLY", sourceId: "s", note: "n" }).some((e) => /needs a locked edition/.test(e)),
++    "a target-only edition cannot resolve it",
++  );
++  // The beyond-runtime check is only reachable once the runtime is read.
++  assert.ok(
++    run(LOCKED, source, span(100)).some((e) => /inside the measured runtime/.test(e)),
++    "a beat inside the measured runtime cannot be absent for running-time reasons",
++  );
++  assert.deepEqual(run(LOCKED, source, span(7000)), [], "a beat beyond the measured runtime may be");
++  assert.deepEqual(run(LOCKED, source, span(6177.792)), [], "a beat starting exactly at the measured runtime is not inside it");
++});
++
+ test("a corrections block of bare absences does not make its section supported", () => {
+   // The third hole: any `corrections` block set `supported = true`, so a section
+   // whose only content was a row saying "this beat is absent" counted as
