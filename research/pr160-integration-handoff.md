@@ -456,3 +456,12 @@ Fresh source inspection (via Contents API) of PR #172 current head `94a0aa68502a
 - The normal path writes the summary directly at line 479: `writeFileSync(`${out}/summary.json`, ...)`, not via `writeEvidence`.
 - File-wide counts observed: `writeFileSync` 5 (import + lines 198, 212, 218, 479), `writeEvidence` 3, `clearTimeout(watchdog)` 1.
 - Source-level consequence observed: the watchdog-path call to `writeEvidence()` cannot write evidence (no write in the function; the recursion throws and is caught at line 105 before `process.exit(1)`). The normal path is unaffected (line 479). No browser execution was performed in this pass. No project sources, PR, or `main` modified.
+
+## WARDEN: fresh source check of #157 caption (2026-12-09 ~03:30 UTC)
+
+Fresh source inspection (via Contents API) of PR #157 head `577108c2418ad8088df4cb356b8bd130f9d48e6c` (observed as CLOSED, not merged). Only facts observed in this pass:
+
+- `src/components/film-index-filter.tsx` line 52 contains `Редакционная иллюстрация · не кадр фильма` inside `{film.coverSrc ? <small className="filmRowArtNote">...</small> : null}`.
+- `src/components/film-article/film-entry-plate.tsx` line 39 contains `Редакционная иллюстрация · не кадр фильма`.
+- Counts observed: `Авторская иллюстрация` 0 in all three checked files (`film-index-filter.tsx`, `film-entry-plate.tsx`, `film-media-frame.tsx`); `Редакционная иллюстрация` 1, 1, 0 respectively.
+- Correction to the earlier note: on this head the source does contain an illustration caption, worded `Редакционная...` (not `Авторская...`), and in the index filter it is conditional on `film.coverSrc`. Whether it renders was not tested in this pass, so visibility is not claimed here. No project sources, PR, or `main` modified.
