@@ -2,6 +2,22 @@ export const SPOILER_LEVELS = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"] as co
 
 export type SpoilerLevel = (typeof SPOILER_LEVELS)[number];
 
+/**
+ * How a level is said to a reader. One map, because a level that is named
+ * differently in the gate and in the article is two different promises.
+ */
+export const SPOILER_LEVEL_NAMES: Record<SpoilerLevel, string> = {
+  NONE: "без спойлеров",
+  MINOR: "ранние повороты",
+  MAJOR: "середина фильма",
+  ENDING: "финал",
+  FULL: "весь фильм",
+};
+
+export function spoilerLevelName(level: SpoilerLevel): string {
+  return SPOILER_LEVEL_NAMES[level];
+}
+
 const SPOILER_RANK: Record<SpoilerLevel, number> = {
   NONE: 0,
   MINOR: 1,

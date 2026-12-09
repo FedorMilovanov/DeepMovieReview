@@ -1,0 +1,180 @@
+/* Observatory / editorial entrance. Real video and responsive art share one optical plane. */
+.observatoryHero { --obs-ink:#f4f0e9; --obs-muted:#d6d6d6; --obs-brass:#e8cba1; --obs-edge:clamp(1rem,5.6vw,6.6rem); position:relative; isolation:isolate; overflow:hidden; min-height:calc(100vh - 78px); min-height:calc(100svh - 78px); display:grid; grid-template-rows:1fr; color:var(--obs-ink); background:#141414; }
+.siteHeader[data-observatory] { width:100%; max-width:none; padding-inline:var(--gutter); min-height:78px; background:var(--surface-canvas); border-color:var(--stroke-subtle); }
+.siteHeader[data-observatory] .brand { gap:12px; }
+.siteHeader[data-observatory] .brandMark { border:0; padding:0; display:flex; }
+.siteHeader[data-observatory] .brandMark::before { content:none; }
+.siteHeader[data-observatory] .brandText { display:grid; gap:.32rem; justify-items:center; color:#f1eee8; }
+.siteHeader[data-observatory] .brandText strong { font:500 1.12rem/1 var(--font-display); letter-spacing:.22em; text-indent:.22em; text-transform:uppercase; }
+.siteHeader[data-observatory] .brandText small { display:flex; align-items:center; gap:.5em; font:400 .52rem/1 var(--font-meta); letter-spacing:.16em; text-transform:uppercase; color:#d5d5d5; }
+.siteHeader[data-observatory] .brandText small::before,.siteHeader[data-observatory] .brandText small::after { content:""; width:1.1em; height:1px; flex:none; background:currentColor; opacity:.55; }
+.siteHeader[data-observatory] .siteNav { font-family:var(--font-meta); font-weight:500; text-transform:uppercase; letter-spacing:.16em; color:#d8d8d8; font-size:.7rem; align-items:center; }
+.siteHeader[data-observatory] .siteNav a { min-height:44px; display:inline-flex; align-items:center; }
+.siteHeader[data-observatory] .siteNav a { position:relative; }
+.siteHeader[data-observatory] .siteNav a:is(:hover,:focus-visible,[aria-current="page"]) { color:var(--instrument-gold); }
+.siteHeader[data-observatory] .siteNav a[aria-current="page"]::after { content:""; position:absolute; inset:auto 0 3px; height:1px; background:#e9c79d; }
+.observatoryScene,.observatoryPicture,.observatoryPicture img,.observatoryShade { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.observatoryScene { z-index:-1; overflow:hidden; }
+/* Two kept designs crossfade: the Gemini arch (main) and the Kling depth. */
+.heroScene { position:absolute; inset:0; opacity:0; transition:opacity .8s ease; }
+.heroScene[data-active="true"] { opacity:1; }
+/* РЕД.49: Depth is the one cover; the Arch parallax layer is gone. The Depth
+   plate stays perfectly static — the owner's film supplies all the motion. */
+.heroDepthVideo { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0; transition:opacity .8s ease; }
+.heroDepthVideo[data-playing] { opacity:1; }
+.heroDepthVideo { object-fit:cover; object-position:50% 56%; }
+/* Cinematic finishing: a soft vignette focuses the eye and a fine film-grain
+   texture gives the frame analog body. Static textures over the owner's film —
+   no motion substitute, no extra bytes beyond a tiny inline SVG noise tile. */
+.heroVignette,.heroGrain { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.heroVignette { background:radial-gradient(ellipse 125% 95% at 50% 42%,transparent 50%,rgba(2,6,11,.4) 100%); }
+.heroGrain { opacity:.05; mix-blend-mode:overlay; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size:160px 160px; }
+.observatoryPicture img { object-fit:cover; object-position:50% 56%; }
+.observatoryShade { background:linear-gradient(90deg,rgba(3,12,20,.89) 0%,rgba(4,16,24,.76) 20%,rgba(5,19,29,.38) 42%,transparent 68%),linear-gradient(180deg,rgba(3,10,17,.24),transparent 28%,transparent 66%,rgba(3,10,16,.91)); }
+.observatoryHero[data-art="fallback"] .observatoryShade { background:linear-gradient(90deg,#061522e8,#071722b0 48%,#07172235 72%),linear-gradient(0deg,#041019f0,transparent 35%); }
+/* The depth design is the owner's own Kling film: the still WebP plate is the
+   reduced-motion / lite face, and the seamless crossfade loop plays over it
+   when motion is allowed. No programmatic light layers — the film is the
+   motion. The plate itself never drifts. */
+.observatoryMain { display:flex; align-items:flex-start; width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; padding-block:clamp(3rem,9vh,7rem) clamp(6rem,15vh,10rem); }
+.observatoryEditorial { display:grid; justify-items:start; gap:1.05rem; width:min(100%,36rem); min-width:0; }
+.observatoryKicker { margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; line-height:1.5; color:#e9d5b9; }
+.observatoryKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
+.observatoryHero h1 { margin:0; font:400 clamp(3.8rem,6.35vw,6.6rem)/.97 Georgia,"Times New Roman",serif; letter-spacing:-.055em; text-transform:none; text-wrap:initial; text-shadow:none; }
+.observatoryHero h1 span,.observatoryHero h1 em { display:block; white-space:nowrap; }
+.observatoryHero h1 em { font-weight:400; color:#e9d7b6; }
+.observatoryPromise { margin:.3rem 0 0; font:400 clamp(1.2rem,1.9vw,1.65rem)/1.3 Georgia,"Times New Roman",serif; color:#f4f0e9; }
+.observatoryIntro { margin:0; max-width:42ch; font-size:clamp(.97rem,1.2vw,1.1rem); line-height:1.62; color:#d9d9d9; text-shadow:none; }
+.observatoryActions { display:flex; align-items:center; flex-wrap:wrap; gap:.85rem; margin-top:.5rem; }
+.observatoryHero .observatoryCta { display:inline-flex; align-items:center; justify-content:initial; position:relative; isolation:isolate; gap:.8rem; min-height:70px; min-width:274px; padding:.55rem .95rem .55rem .6rem; border:1px solid #e2c29a; border-radius:999px; background:var(--instrument-panel); color:#fff1dc; box-shadow:inset 0 1px 0 #f5dfb344,0 10px 34px #090909c0; transition:border-color .25s ease,box-shadow .25s ease,background .25s ease,transform .25s var(--ease-standard); text-transform:none; letter-spacing:0; }
+.observatoryHero .observatoryCta::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(115deg,transparent 25%,#ecdebd18 48%,transparent 65%); opacity:0; transition:opacity .25s ease; }
+.observatoryHero .observatoryCta:hover { color:#fff5e3; border-color:#ffe6bf; background:var(--instrument-raised); box-shadow:inset 0 1px 0 #ffe5bb66,0 0 27px #ddbb7d44,0 10px 32px #090909a0; }
+.observatoryHero .observatoryCta:hover::before { opacity:1; }
+.observatoryCtaIcon { display:grid; place-items:center; width:48px; height:48px; flex:none; border-radius:0.7rem; border:1px solid #a68f6e; background:var(--surface-canvas); color:#ead3ad; }
+.observatoryCtaIcon svg { width:27px; height:27px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.observatoryCtaCopy { display:grid; gap:.32rem; text-align:start; line-height:1.15; flex:1; }
+.observatoryCtaCopy strong { font-size:.95rem; font-weight:600; }
+.observatoryCtaCopy small { color:#e2c9a9; font:400 .55rem var(--font-meta); letter-spacing:.12em; }
+.observatoryCtaArrow { width:20px; height:20px; flex:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; transition:transform .25s var(--ease-standard); }
+.observatoryCta:hover .observatoryCtaArrow { transform:translateX(3px); }
+.observatoryRead { display:inline-flex; align-items:center; gap:.55rem; background:#151515b8; border:1px solid #bfbfbf7c; border-radius:999px; padding:.75rem 1rem; min-height:50px; color:#ececec; font-size:.86rem; }
+.observatoryRead svg { width:19px; height:19px; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.observatoryRead:hover { background:var(--instrument-raised); border-color:#e1e1e1; }
+/* The design switch is a quiet compact pill under the CTA, inside the text
+   column — it never overlays the artwork and costs the cover no height. */
+
+.observatoryHero :is(a,button):focus-visible { outline:2px solid #e4cba3; outline-offset:4px; }
+/* A single quiet entrance: the editorial column rises into place once on load,
+   staggered line by line. It runs from first paint (no hydration flash) and is
+   removed entirely for reduced-motion / forced-colors readers. */
+@keyframes heroRise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.observatoryEditorial > * { animation:heroRise .7s var(--ease-standard) both; }
+.observatoryEditorial > *:nth-child(2) { animation-delay:.08s; }
+.observatoryEditorial > *:nth-child(3) { animation-delay:.16s; }
+.observatoryEditorial > *:nth-child(4) { animation-delay:.24s; }
+.observatoryEditorial > *:nth-child(5) { animation-delay:.32s; }
+.observatoryEditorial > *:nth-child(6) { animation-delay:.4s; }
+@media (min-width:761px) and (max-width:1020px) {
+  .observatoryHero { --obs-edge:clamp(1.5rem,4vw,3rem); }
+  .observatoryEditorial { width:min(100%,30rem); }
+  .observatoryHero h1 { font-size:clamp(3.4rem,6.6vw,5.3rem); }
+}
+@media (max-width:760px) {
+  .observatoryHero { --obs-edge:clamp(1rem,5vw,1.6rem); min-height:calc(100vh - 62px); min-height:calc(100svh - 62px); }
+  .siteHeader[data-observatory] { min-height:62px; }
+  .siteHeader[data-observatory] .brand { gap:9px; }
+  .siteHeader[data-observatory] .brandMark { inline-size:32px; block-size:32px; }
+  .siteHeader[data-observatory] .brandText strong { font-size:.9rem; letter-spacing:.2em; text-indent:.2em; }
+  .siteHeader[data-observatory] .brandText small { font-size:.46rem; letter-spacing:.15em; gap:.4em; }
+  .siteHeader[data-observatory] .brandText small::before,.siteHeader[data-observatory] .brandText small::after { width:.8em; }
+  .observatoryPicture img,.heroDepthVideo { object-position:50% 60%; }
+  .observatoryShade { background:linear-gradient(180deg,rgba(4,13,22,.86) 0%,rgba(4,15,24,.68) 27%,rgba(4,14,23,.32) 48%,transparent 66%,#041019eb 100%); }
+  .observatoryMain { justify-content:center; padding-block:clamp(1.25rem,4vh,2.8rem) clamp(2rem,6vh,4rem); }
+  .observatoryEditorial { justify-items:center; text-align:center; gap:.62rem; width:100%; }
+  .observatoryKicker { font-size:.53rem; letter-spacing:.08em; gap:.45rem; }
+  .observatoryKicker > span { width:1rem; }
+  .observatoryHero h1 { font-size:clamp(2.5rem,10vw,4.4rem); line-height:1.01; }
+  .observatoryPromise { font-size:clamp(1.04rem,4vw,1.4rem); margin:.18rem 0 0; }
+  .observatoryIntro { font-size:.89rem; line-height:1.5; max-width:36ch; }
+  .observatoryActions { width:100%; justify-content:center; gap:.4rem; margin-top:.2rem; }
+  .observatoryHero .observatoryCta { min-width:0; width:min(100%,315px); min-height:61px; gap:.6rem; padding:.4rem .8rem .4rem .5rem; }
+  .observatoryCtaIcon { width:43px; height:43px; }
+  .observatoryCtaIcon svg { width:36px; height:36px; }
+  .observatoryRead { min-height:44px; padding:.45rem .8rem; background:#181818dd; }
+}
+@media (max-width:360px) {
+  .observatoryHero h1 { font-size:2.35rem; }
+  .observatoryIntro { font-size:.84rem; }
+  .observatoryCtaCopy strong { font-size:.86rem; }
+  .observatoryMain { padding-block-start:1.1rem; padding-block-end:2.5rem; }
+}
+
+@media (forced-colors:active) { .observatoryScene { display:none; } .observatoryHero,.observatoryHero .observatoryCta,.observatoryRead { color:CanvasText; background:Canvas; border-color:CanvasText; box-shadow:none; } }
+
+/* Editorial optical system: one decisive entrance, quiet utilities, no duplicate arrows. */
+.observatoryHero { --obs-brass:#e7c99e; }
+.observatoryMain { align-items:center; padding-block:clamp(2rem,6vh,5rem) clamp(2.5rem,7vh,5.5rem); }
+.observatoryEditorial { gap:1rem; width:min(100%,34rem); }
+.observatoryHero h1 { font-size:clamp(3.35rem,5.9vw,6.25rem); }
+.observatoryKicker { letter-spacing:.16em; }
+.observatoryHero .observatoryCta { border-radius:8px; min-height:70px; padding:.55rem 1rem .55rem .65rem; background:var(--instrument-panel); box-shadow:inset 0 1px 0 #f5dfb333,0 6px 24px #09090980; }
+.observatoryHero .observatoryCta:hover { background:var(--instrument-raised); box-shadow:0 0 20px #ddbb7d30,0 8px 26px #09090980; }
+.observatoryCtaIcon { border:0; background:none; color:var(--obs-brass); }
+.observatoryCtaIcon svg { stroke-width:1.15; }
+.observatoryCtaArrow { color:var(--obs-brass); }
+.observatoryRead { border-color:transparent; border-radius:4px; background:transparent; padding-inline:.65rem; text-decoration:underline; text-underline-offset:.32em; text-decoration-color:#d5d5d56b; }
+.observatoryRead:hover { background:var(--instrument-raised); border-color:#bfbfbf7c; }
+@media (min-width:761px) and (max-width:1020px) {
+  .observatoryHero h1 { font-size:clamp(3.1rem,6.6vw,5.3rem); }
+}
+@media (max-width:760px) {
+  .observatoryMain { align-items:flex-start; padding-block:clamp(1.3rem,4vh,2.5rem) clamp(2rem,6vh,4rem); }
+  .observatoryEditorial { width:100%; gap:.6rem; }
+  .observatoryHero h1 { font-size:clamp(2.4rem,9.5vw,4.2rem); }
+  .observatoryKicker { letter-spacing:.08em; }
+  .observatoryHero .observatoryCta { min-height:57px; padding:.4rem .8rem .4rem .5rem; }
+  .observatoryRead { background:#15151555; }
+}
+@media (max-width:360px) {
+  .observatoryHero h1 { font-size:2.25rem; }
+  .observatoryMain { padding-block:1.1rem 2.5rem; }
+}
+@media (forced-colors:active) {
+  .observatoryHero .observatoryCta,.observatoryHero .observatoryCta:hover,.observatoryRead,.observatoryRead:hover { color:CanvasText; background:Canvas; border-color:CanvasText; box-shadow:none; }
+  .observatoryCtaIcon,.observatoryCtaArrow { color:CanvasText; stroke:CanvasText; }
+}
+
+/* The home wordmark keeps both lines at every width; only the type shrinks. */
+@media (max-width:360px) {
+ .siteHeader[data-observatory] .brandText strong { font-size:.8rem; letter-spacing:.18em; text-indent:.18em; }
+ .siteHeader[data-observatory] .brandText small { font-size:.42rem; letter-spacing:.14em; }
+}
+
+/* Match the original state selectors so stillness wins without force priority. */
+@media (prefers-reduced-motion:reduce) {
+ .observatoryHero :is(.observatoryCta,.observatoryCtaArrow), .observatoryHero .observatoryCta::before { transition:none; }
+ .observatoryHero .observatoryCta:hover .observatoryCtaArrow { transform:none; }
+ .heroScene,.heroDepthVideo { transition:none; }
+ .observatoryEditorial > * { animation:none; }
+}
+@media (forced-colors:active) { .observatoryEditorial > * { animation:none; } }
+
+/* Editorial space must never push the entrance off a short screen. */
+@media (max-width:760px) and (max-height:650px) {
+ .observatoryMain { padding-block:1.1rem 2.4rem; }
+ .observatoryHero h1 { font-size:clamp(2rem,8vw,3.2rem); }
+ .observatoryEditorial { gap:.45rem; }
+ .observatoryIntro { line-height:1.4; }
+}
+@media (min-width:761px) and (max-height:650px) {
+ .observatoryMain { padding-block:1.4rem 2.2rem; }
+ .observatoryHero h1 { font-size:clamp(2.6rem,6vw,4.5rem); }
+ .observatoryEditorial { gap:.65rem; }
+}
+@media (max-width:760px) {
+ .observatoryHero h1 span,.observatoryHero h1 em { white-space:normal; }
+ .observatoryHero h1 { max-width:100%; overflow-wrap:break-word; }
+}
+@media (forced-colors:active) {
+ .observatoryHero h1,.observatoryHero h1 em,.observatoryPromise,.observatoryIntro,.observatoryKicker,.observatoryCtaCopy small { color:CanvasText; text-shadow:none; }
+}

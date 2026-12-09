@@ -4,19 +4,22 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    # Exact integration candidate; do not borrow checks from the older PR HEAD.
+    branches: [main, arena/b698036e-deepmoviereview]
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # Preserve measured native evidence on the integration branch. A new candidate
+  # queues behind the running one; PR/main keep normal supersession behavior.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/arena/b698036e-deepmoviereview' }}
 
 jobs:
   app-shell:
     runs-on: ubuntu-24.04
-    # Three real reader engines, the full browser audit, axe, and a second
+    # Three real reader engines, the full browser audit, and a second
     # public build share this job. Leave time to publish failure evidence too.
     timeout-minutes: 40
     permissions:
@@ -83,7 +86,28 @@ jobs:
           ffprobe -version
 
       - name: Domain regression tests
-        run: npm test
+        shell: bash
+        # Keep the log and turn it into annotations: the job log itself is not
+        # always retrievable from outside, and "exit code 1" in a 20-line step
+        # does not say which of the nine suites inside `npm test` failed.
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/npm-test.log"
+
+      - name: Name the failing gate
+        if: failure()
+        shell: bash
+        run: |
+          log="$RUNNER_TEMP/npm-test.log"
+          if [[ ! -s "$log" ]]; then
+            echo "::error title=npm test::the step failed before the log was written"
+            exit 0
+          fi
+          grep -nE '^(✖|not ok |not ok$|ℹ fail|FAIL| ×)' "$log" | head -40 | while IFS= read -r line; do
+            echo "::error title=npm test::${line//$'\n'/ }"
+          done
+          echo "--- tail ---"
+          tail -30 "$log"
 
       - name: Lint
         run: npm run lint
@@ -132,7 +156,7 @@ jobs:
               echo "Prelaunch homepage must remain noindex/nofollow even when the launch flag is enabled."
               exit 1
             fi
-          elif grep -Fq 'Открыть разбор' /tmp/home.html; then
+          elif grep -Fq 'class="observatoryHero"' /tmp/home.html || grep -Fq 'Открыть разбор' /tmp/home.html; then
             site_state="published-preview"
             if ! grep -Eiq 'name="robots"[^>]*content="noindex, nofollow"|content="noindex, nofollow"[^>]*name="robots"' /tmp/home.html; then
               echo "Preview builds must remain noindex/nofollow even when the configured homepage film is published."
@@ -162,7 +186,13 @@ jobs:
           done
 
           grep -Eq 'rel="canonical"[^>]*href="https://deepwaters\.example\.test/?"|href="https://deepwaters\.example\.test/?"[^>]*rel="canonical"' /tmp/home.html
-          grep -Fq 'Предполагаемый тезис' /tmp/home.html
+          grep -Fq 'Выбрать фильм' /tmp/home.html
+          grep -Fq 'href="#films"' /tmp/home.html
+          grep -Fq 'id="films"' /tmp/home.html
+          if grep -Fq 'class="lensStageSection"' /tmp/home.html || grep -Fq 'Предполагаемый тезис' /tmp/home.html; then
+            echo "Journal leaked a film-specific analytical section."
+            exit 1
+          fi
           if grep -Fq 'Явная теза' /tmp/home.html; then
             echo "Homepage leaked legacy apparent-claim label."
             exit 1
@@ -201,10 +231,6 @@ jobs:
           grep -Fq 'Брайан и Дом: доверие под прикрытием' /tmp/fast-full.html
           grep -Fq 'Арестовать или отдать ключи' /tmp/fast-full.html
 
-          # Visibility positive control for the runtime-gate audit: while the
-          # preview flag is on, the audit must be able to see draft content.
-          node scripts/preview-runtime-gate-audit.mjs http://127.0.0.1:3210 --expect=on
-
           # Film 001 ships a LOCKED edition, so its route must not carry the
           # research-draft banner any more; Film 002 is still a research draft.
           grep -Fq 'Исследовательский черновик · вторичные источники · мастер не заблокирован' /tmp/fast-draft.html
@@ -242,7 +268,7 @@ jobs:
           fi
           # Each route can override the layout's metadata independently. In
           # particular, the production dossier once silently dropped noindex.
-          for suffix in article making; do
+          for suffix in making; do
             preview_film_page="/tmp/truman-preview-${suffix}.html"
             curl --fail --silent --show-error "http://127.0.0.1:3210/films/the-truman-show/${suffix}" > "$preview_film_page"
             if ! grep -Eiq 'name="robots"[^>]*content="noindex, nofollow"|content="noindex, nofollow"[^>]*name="robots"' "$preview_film_page"; then
@@ -254,6 +280,18 @@ jobs:
               exit 1
             fi
           done
+          # Verify the server-rendered metadata and preserved legacy redirect.
+          for level in minor major ending full; do
+            curl --fail --silent --show-error "http://127.0.0.1:3210/films/the-truman-show?spoilers=$level" > /tmp/preview-spoiler.html
+            grep -Eiq 'name="robots"[^>]*content="noindex, nofollow"' /tmp/preview-spoiler.html
+            grep -Eq 'rel="canonical"[^>]*href="https://deepwaters\.example\.test/films/the-truman-show"' /tmp/preview-spoiler.html
+          done
+          curl --fail --silent --show-error 'http://127.0.0.1:3210/films/the-truman-show/dive?spoilers=minor' > /tmp/preview-dive.html
+          grep -Eiq 'name="robots"[^>]*content="noindex, nofollow"' /tmp/preview-dive.html
+          grep -Eq 'rel="canonical"[^>]*href="https://deepwaters\.example\.test/films/the-truman-show"' /tmp/preview-dive.html
+          legacy_status=$(curl --silent --show-error --dump-header /tmp/preview-legacy.headers --output /dev/null --write-out '%{http_code}' 'http://127.0.0.1:3210/films/the-truman-show/article?spoilers=MINOR')
+          test "$legacy_status" = "308"
+          grep -Eiq '^location: ([^[:space:]]+://[^/]+)?/films/the-truman-show\?spoilers=minor[[:space:]]*$' /tmp/preview-legacy.headers
           if grep -Eiq 'rel="canonical"' /tmp/fast-draft.html; then
             echo "Research draft must not advertise a canonical public film URL."
             exit 1
@@ -289,6 +327,11 @@ jobs:
             echo "Unknown film route rendered film content instead of the not-found boundary."
             exit 1
           fi
+
+          # The runtime-gate witness (docs/115): the full gated inventory as one
+          # audit — the visibility positive control included, so a future leak
+          # and a future blind audit fail in the same named place.
+          node scripts/preview-runtime-gate-audit.mjs http://127.0.0.1:3210 --expect=on
 
       - name: Preview-built film index honors runtime opt-out
         env:
@@ -330,10 +373,8 @@ jobs:
             fi
           done
 
-          # Full-inventory regression witness: the runtime opt-out must hold on
-          # every preview-gated surface, not only on /films — a statically
-          # prerendered route can otherwise freeze the build-time flag into the
-          # served HTML/RSC payload (measured: the homepage cover reel card).
+          # The same witness on the opt-out side: this is the exact scenario of
+          # the docs/115 leak (preview-built artifact, runtime gate closed).
           node scripts/preview-runtime-gate-audit.mjs http://127.0.0.1:3213 --expect=off
 
       - name: Install portable accessibility browsers
@@ -348,11 +389,49 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
 
-      - name: Browser visual and accessibility audit
+      - name: Investigation and canonical-reader production evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start -- -p 3219 > /tmp/dmr-investigation-next.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for _ in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3219/ > /dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          test "$ready" = true
+          node scripts/investigation-audit.mjs http://127.0.0.1:3219
+          node scripts/investigation-acts-audit.mjs http://127.0.0.1:3219
+          node scripts/canonical-reader-audit.mjs http://127.0.0.1:3219
+          node scripts/reader-gate-mutation-audit.mjs http://127.0.0.1:3219
+
+      - name: Retain investigation evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: investigation-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            browser-audit/investigation/
+            browser-audit/investigation-acts/
+            browser-audit/canonical-reader/
+            browser-audit/reader-gate-mutations/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Browser visual and reader audit
         id: browser_audit
         shell: bash
         run: |
           set -euo pipefail
+          # 47670942466 failed this step after 240 s of a green-worth 1072 s and
+          # named nothing: every sub-audit is a bare command with set -e, so the
+          # annotation was just "exit code 1". Name the command that failed.
+          trap 'status=$?; printf "::error title=App-shell audit::Failed command (exit %s): %s\n" "$status" "$BASH_COMMAND"' ERR
           rm -rf browser-audit
           PORT=3212 npm run start -- -p 3212 > /tmp/deep-movie-review-browser-next.log 2>&1 &
           server_pid=$!
@@ -380,6 +459,14 @@ jobs:
           echo '::notice title=CI progress::Calibrating the passive native-iOS observer in Chromium (not an iOS test)'
           BASE_URL=http://127.0.0.1:3212 node scripts/ios-observer-smoke.mjs
           echo '::notice title=CI progress::Starting three-engine reader regression'
+          # One engine failing must not cancel the other two, nor the reading-quality,
+          # PDF and browser audits that follow. Measured on 48123150060: a single
+          # `chromium no-js duel reaches the exact subtitle record` timeout hit the
+          # `exit` below, so firefox, webkit, reading-quality for all three engines,
+          # PDF inspection and the browser audit never ran — 93 reader checks became
+          # whatever chromium got through, and the job reported one line about it.
+          # Failures are collected and the step still fails at the end.
+          engine_failures=()
           for engine in chromium firefox webkit; do
             echo "::notice title=Reader engine::Starting $engine (8 minute deadline)"
             set +e
@@ -393,7 +480,7 @@ jobs:
             fi
             if [[ "$status" -ne 0 ]]; then
               echo "::error title=Reader engine::$engine failed or exceeded its deadline (exit $status)"
-              exit "$status"
+              engine_failures+=("reader $engine (exit $status)")
             fi
             echo "::notice title=Reader engine::Completed $engine; checking mobile scene/evidence paths"
             timeout 3m env BASE_URL=http://127.0.0.1:3212 MOBILE_BROWSER="$engine" MOBILE_AUDIT_DIR="browser-audit/mobile-$engine" node scripts/mobile-path-audit.mjs 2>&1 | tee "/tmp/dmr-mobile-$engine.log"
@@ -406,9 +493,15 @@ jobs:
           done
           echo '::notice title=CI progress::Reader regression finished; starting browser audit'
           BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs 2>&1 | tee /tmp/dmr-browser-audit.log
-          echo '::notice title=CI progress::Browser audit finished; starting axe scans'
-          BASE_URL=http://127.0.0.1:3212 npm run test:a11y 2>&1 | tee /tmp/dmr-axe-audit.log
-          echo '::notice title=CI progress::Browser and accessibility audits finished'
+          echo '::notice title=CI progress::Browser and reader audits finished; axe runs independently'
+
+          # The step must still fail if any engine failed, but only AFTER the rest
+          # of the audit ran. Failing fast is what turned one reader timeout into
+          # a loss of four audits and two engines of coverage.
+          if [[ ${#engine_failures[@]} -gt 0 ]]; then
+            printf '::error title=Reader engines::%s\n' "${engine_failures[*]}"
+            exit 1
+          fi
 
       - name: Preserve interrupted reader diagnostics
         if: always() && steps.browser_audit.outcome == 'failure'
@@ -434,17 +527,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/recover-native-evidence.py
-
-      - name: Publish lossless accessibility diagnostics to checks API
-        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ ! -f a11y-report/summary.json ] && [ "${{ steps.browser_audit.outcome }}" != "success" ]; then
-            echo '::notice title=Accessibility evidence::The browser audit stopped before creating an axe summary; the original failure and interrupted-audit diagnostics remain authoritative.'
-          else
-            node scripts/publish-a11y-evidence.mjs
-          fi
 
       - name: Upload browser audit evidence
         if: always()
@@ -493,7 +575,7 @@ jobs:
             exit 1
           fi
 
-          if grep -Fq 'Открыть разбор' /tmp/public-home.html; then
+          if grep -Fq 'class="observatoryHero"' /tmp/public-home.html || grep -Fq 'Открыть разбор' /tmp/public-home.html; then
             public_state="published"
             if grep -Eiq 'name="robots"[^>]*content="noindex, nofollow"|content="noindex, nofollow"[^>]*name="robots"' /tmp/public-home.html; then
               echo "Published public homepage remained noindex despite launch flag and preview mode being disabled."
@@ -527,13 +609,13 @@ jobs:
           grep -Fq 'Sitemap: https://deepwaters.example.test/sitemap.xml' /tmp/public-robots.txt
 
           curl --fail --silent --show-error http://127.0.0.1:3211/sitemap.xml > /tmp/public-sitemap.xml
-          for public_path in '/films/the-truman-show</loc>' '/films/the-truman-show/article</loc>' '/films/the-truman-show/making</loc>'; do
+          for public_path in '/films/the-truman-show</loc>' '/films/the-truman-show/making</loc>'; do
             if ! grep -Fq "$public_path" /tmp/public-sitemap.xml; then
               echo "Published sitemap is missing public route: $public_path"
               exit 1
             fi
           done
-          for forbidden_path in '/labs/' '/films/the-fast-and-the-furious' '/films/pilot-film'; do
+          for forbidden_path in '/labs/' '/films/the-fast-and-the-furious' '/films/pilot-film' '/films/the-truman-show/article</loc>' '/films/the-truman-show/dive</loc>'; do
             if grep -Fq "$forbidden_path" /tmp/public-sitemap.xml; then
               echo "Public sitemap leaked non-public route: $forbidden_path"
               exit 1
@@ -586,7 +668,7 @@ jobs:
             exit 1
           fi
           grep -Fq 'Труман Бёрбанк' /tmp/public-truman-route.html
-          for suffix in article making; do
+          for suffix in making; do
             public_film_page="/tmp/truman-public-${suffix}.html"
             curl --fail --silent --show-error "http://127.0.0.1:3211/films/the-truman-show/${suffix}" > "$public_film_page"
             if grep -Eiq 'name="robots"[^>]*content="noindex|content="noindex[^>]*name="robots"' "$public_film_page"; then
@@ -598,6 +680,19 @@ jobs:
               exit 1
             fi
           done
+
+          # Verify the server-rendered metadata and preserved legacy redirect.
+          for level in minor major ending full; do
+            curl --fail --silent --show-error "http://127.0.0.1:3211/films/the-truman-show?spoilers=$level" > /tmp/public-spoiler.html
+            grep -Eiq 'name="robots"[^>]*content="noindex, follow"' /tmp/public-spoiler.html
+            grep -Eq 'rel="canonical"[^>]*href="https://deepwaters\.example\.test/films/the-truman-show"' /tmp/public-spoiler.html
+          done
+          curl --fail --silent --show-error 'http://127.0.0.1:3211/films/the-truman-show/dive?spoilers=minor' > /tmp/public-dive.html
+          grep -Eiq 'name="robots"[^>]*content="noindex, follow"' /tmp/public-dive.html
+          grep -Eq 'rel="canonical"[^>]*href="https://deepwaters\.example\.test/films/the-truman-show"' /tmp/public-dive.html
+          legacy_status=$(curl --silent --show-error --dump-header /tmp/public-legacy.headers --output /dev/null --write-out '%{http_code}' 'http://127.0.0.1:3211/films/the-truman-show/article?spoilers=FULL')
+          test "$legacy_status" = "308"
+          grep -Eiq '^location: ([^[:space:]]+://[^/]+)?/films/the-truman-show\?spoilers=full[[:space:]]*$' /tmp/public-legacy.headers
 
           fast_status=$(curl --silent --output /tmp/public-fast-route.html --write-out '%{http_code}' http://127.0.0.1:3211/films/the-fast-and-the-furious)
           if [[ "$fast_status" != "200" && "$fast_status" != "404" ]]; then
@@ -635,10 +730,75 @@ jobs:
             exit 1
           fi
 
+  accessibility-axe:
+    name: Accessibility axe (three engines)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      checks: write
+    env:
+      DMR_SITE_INDEXING_ENABLED: "true"
+      DMR_PREVIEW_CONTENT_ENABLED: "true"
+      DMR_SITE_URL: "https://deepwaters.example.test"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright-core install --with-deps chromium firefox webkit
+      - run: npm run build
+      - name: Scan production accessibility independently of reader and observer
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start -- -p 3212 > /tmp/dmr-axe-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for _ in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3212/ > /dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$ready" != "true" ]]; then
+            cat /tmp/dmr-axe-server.log
+            exit 1
+          fi
+          BASE_URL=http://127.0.0.1:3212 npm run test:a11y 2>&1 | tee /tmp/dmr-axe-audit.log
+      - name: Publish lossless axe diagnostics (transport is not semantic PASS)
+        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f a11y-report/summary.json ]; then
+            node scripts/publish-a11y-evidence.mjs a11y-report axe
+          else
+            echo '::notice title=Missing axe summary::Setup/build/scan did not produce evidence; preceding failure remains authoritative.'
+          fi
+      - name: Retain axe evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: axe-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            a11y-report/
+            /tmp/dmr-axe-server.log
+            /tmp/dmr-axe-audit.log
+          if-no-files-found: warn
+          retention-days: 7
+
   assistive-desktop:
     name: Actual AT (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
       checks: write

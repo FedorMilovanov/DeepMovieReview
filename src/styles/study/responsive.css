@@ -1,0 +1,57 @@
+/* Two full experiences: the wide bench keeps the stage in view while reading;
+   the narrow one stacks into a thumb-reachable vertical instrument. */
+
+@media (max-width: 960px) {
+  .studyBench {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .studyStageColumn {
+    position: static;
+    justify-items: center;
+  }
+
+  .studyPorthole { width: min(100%, 22rem); }
+
+  .studyTopBar { grid-template-columns: minmax(0, 1fr); }
+  .studyTopBar .spoilerOptions { flex-wrap: wrap; }
+}
+
+@media (max-width: 560px) {
+  .studyShell { gap: var(--space-5); padding-block: var(--space-5) var(--space-7); }
+
+  .studyTopBar { gap: var(--space-3); }
+
+  .studyShutterControls { grid-template-columns: minmax(0, 1fr); }
+
+  .studyPosition {
+    grid-auto-flow: column;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .studyPositionCopy { gap: 0.1rem; }
+
+  .studyReadout { padding: var(--space-4); }
+
+  .studyStrip { grid-auto-columns: minmax(9.5rem, 1fr); }
+
+  .studySynthesis { padding: var(--space-4); }
+
+  .studyFoot { flex-direction: column; }
+}
+
+@media (max-width: 360px) {
+  .studyPorthole { width: min(100%, 17rem); }
+  .studyBeatLabel { font-size: 1.15rem; }
+  .studyStrip { grid-auto-columns: minmax(8.5rem, 1fr); }
+}
+
+/* Reduced motion: the instrument stays fully usable, the light show is dropped. */
+@media (prefers-reduced-motion: reduce) {
+  .studyStageMedia,
+  .studyLightSweep { animation: none; }
+  .studyCoverageBar i { transition: none; }
+}

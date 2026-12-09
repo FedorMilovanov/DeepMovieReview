@@ -41,6 +41,7 @@ export function LivingFrameLab() {
   const pointerRef = useRef<{ clientX: number; clientY: number; timestamp: number } | null>(null);
   const frameRequestRef = useRef<number | null>(null);
   const cssBenchmarkFrameRef = useRef<number | null>(null);
+  const gpuBenchmarkTimerRef = useRef<number | null>(null);
   const pointerSamplesRef = useRef<Record<"A" | "B", number[]>>({ A: [], B: [] });
   const [showDepth, setShowDepth] = useState(false);
   const [selectedVariant, setSelectedVariant] = useState<LivingFrameVariant>("B");
@@ -98,6 +99,7 @@ export function LivingFrameLab() {
   useEffect(() => () => {
     cancelPendingFrame();
     if (cssBenchmarkFrameRef.current !== null) cancelAnimationFrame(cssBenchmarkFrameRef.current);
+    if (gpuBenchmarkTimerRef.current !== null) window.clearTimeout(gpuBenchmarkTimerRef.current);
   }, [cancelPendingFrame]);
 
   const flushPointer = useCallback(() => {
@@ -144,6 +146,10 @@ export function LivingFrameLab() {
   }
 
   const handleGpuBenchmarkComplete = useCallback((benchmark: LivingFrameGpuBenchmark) => {
+    if (gpuBenchmarkTimerRef.current !== null) {
+      window.clearTimeout(gpuBenchmarkTimerRef.current);
+      gpuBenchmarkTimerRef.current = null;
+    }
     setMetrics((current) => ({
       ...current,
       A: {
@@ -214,6 +220,17 @@ export function LivingFrameLab() {
     }
 
     if (effectiveVariant === "A") {
+      if (gpuBenchmarkTimerRef.current !== null) window.clearTimeout(gpuBenchmarkTimerRef.current);
+      gpuBenchmarkTimerRef.current = window.setTimeout(() => {
+        gpuBenchmarkTimerRef.current = null;
+        // The GPU canvas reports no frames when its context is lost or absent.
+        // Never dead-end the control: the variant reads as unmeasured instead.
+        setMetrics((current) => ({
+          ...current,
+          A: { ...current.A, p95FrameMs: null, frameSamples: 0, p95PointerMs: current.A.p95PointerMs },
+        }));
+        setBenchmarking(false);
+      }, 6000);
       setGpuBenchmarkToken((token) => token + 1);
       return;
     }

@@ -1,0 +1,74 @@
+/* РЕД.49 — the CAUSTICS method block in the owner's epic black-and-white
+   instrument voice: condensed uppercase display titles over a sharp 1px table
+   grid (the same board language as the original «Выберите, с чего начать»
+   paths grid). White on black; gold is allowed elsewhere but this board stays
+   monochrome. The Proverbs note sits to the side, not across the showcase. */
+.sixLenses { --obs-edge:clamp(1rem,5.6vw,6.6rem); position:relative; background:#0a0a0a; padding-block:clamp(2.4rem,6vh,4.2rem) clamp(2.6rem,6vh,4.4rem); }
+.sixLenses::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(244,240,233,.18) 18%,rgba(244,240,233,.18) 82%,transparent); pointer-events:none; }
+.sixLensesInner { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,320px); gap:clamp(1.6rem,3vw,3rem); align-items:start; }
+.sixLensesMain { display:grid; gap:1.1rem; min-width:0; }
+.sixLensesTitle { margin:0; font:600 clamp(1.9rem,3.6vw,3.1rem)/1.08 var(--font-display); letter-spacing:.04em; text-transform:uppercase; color:#f4f0e9; }
+.sixLensesTitle em { font-style:normal; color:#f4f0e9; }
+.sixLensesIntro { margin:0; max-width:46rem; font:400 clamp(.95rem,1.4vw,1.05rem)/1.65 var(--font-body); color:#b9bfc7; }
+/* The table grid: 1px gaps over a stroke-coloured ground draw the rules, each
+   card sits on the canvas — sharp corners, no rounded gold panels. */
+.sixLensesGrid { list-style:none; margin:.6rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; border:1px solid var(--stroke-default); background:var(--stroke-default); }
+.sixLensCard { position:relative; display:flex; flex-direction:column; gap:.6rem; min-width:0; min-height:150px; padding:1.25rem; background:var(--surface-canvas); transition:background .3s var(--ease-standard); }
+/* РЕД.53 — a passive attention response in the board's own monochrome voice:
+   the attended cell lifts a tone and a white hairline draws across its top while
+   the index/code brighten. No pointer cursor and no link — the lenses stay
+   informational; this is the panel acknowledging the reader's eye, not a control. */
+.sixLensCard::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:#f4f0e9; transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease-standard); pointer-events:none; }
+.sixLensCard:is(:hover,:focus-within) { background:#0e0e0e; }
+.sixLensCard:is(:hover,:focus-within)::before { transform:scaleX(1); }
+.sixLensCard:is(:hover,:focus-within) :is(.sixLensNumber,.sixLensCode) { color:#f4f0e9; }
+.sixLensNumber { font:500 .62rem var(--font-meta); letter-spacing:.2em; color:#8f969e; transition:color .3s var(--ease-standard); }
+.sixLensCode { position:absolute; inset:1.25rem 1.25rem auto auto; font:500 .56rem var(--font-meta); letter-spacing:.18em; color:#8f969e; transition:color .3s var(--ease-standard); }
+.sixLensTitle { margin:0; font:500 1.18rem/1.2 var(--font-display); letter-spacing:.06em; text-transform:uppercase; color:#f4f0e9; }
+.sixLensQuestion { margin:0; font:400 .92rem/1.5 var(--font-body); color:#e6e1d8; }
+.sixLensSummary { margin:auto 0 0; font:400 .8rem/1.55 var(--font-body); color:#9aa1a9; }
+.sixLensesApply { margin:.4rem 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; font:400 .85rem/1.6 var(--font-body); color:#b9bfc7; }
+.sixLensesLink { display:inline-flex; align-items:center; gap:.4rem; font:600 .72rem var(--font-meta); letter-spacing:.12em; text-transform:uppercase; color:#f4f0e9; text-decoration:none; border-bottom:1px solid rgba(244,240,233,.4); padding-bottom:.15em; transition:border-color .25s ease,color .25s ease; }
+.sixLensesLink:is(:hover,:focus-visible) { color:#fff; border-color:#f4f0e9; }
+.sixLensesLink:focus-visible { outline:2px solid #f4f0e9; outline-offset:3px; }
+.sixLensesLink svg { width:15px; height:15px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; transition:transform .3s var(--ease-standard); }
+.sixLensesLink:is(:hover,:focus-visible) svg { transform:translateX(3px); }
+/* РЕД.54 — the judgment chain: a quiet full-width flow under the board showing
+   HOW a verdict is reached (observation → thesis → evidence → counter-evidence →
+   confidence → norm → synthesis). Same monochrome meta voice; depth is visible in
+   the order, not declared. Spans both columns of the board grid. */
+.methodChain { position:relative; grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.1rem; margin-top:.4rem; padding-top:1.1rem; }
+/* РЕД.55 — the chain's top seam uses the board's own fading hairline (the same
+   gradient .sixLenses::before draws), not a hard rule: a quieter, cinematic
+   transition that matches the reel and board seams. */
+.methodChain::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(244,240,233,.18) 18%,rgba(244,240,233,.18) 82%,transparent); pointer-events:none; }
+.methodChainLabel { margin:0; font:500 .62rem var(--font-meta); letter-spacing:.2em; text-transform:uppercase; color:#8f969e; }
+.methodChainSteps { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .5rem; }
+.methodChainStep { display:inline-flex; align-items:center; gap:.5rem; font:500 .66rem var(--font-meta); letter-spacing:.08em; text-transform:uppercase; color:#b9bfc7; }
+.methodChainStep:not(:last-child)::after { content:"→"; color:#6f767e; font-size:.8em; }
+.methodChainLink { margin-left:auto; display:inline-flex; align-items:center; gap:.4rem; font:600 .68rem var(--font-meta); letter-spacing:.12em; text-transform:uppercase; color:#f4f0e9; text-decoration:none; border-bottom:1px solid rgba(244,240,233,.4); padding-bottom:.15em; transition:border-color .25s ease,color .25s ease; }
+.methodChainLink:is(:hover,:focus-visible) { color:#fff; border-color:#f4f0e9; }
+.methodChainLink:focus-visible { outline:2px solid #f4f0e9; outline-offset:3px; }
+.methodChainLink svg { width:15px; height:15px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; transition:transform .3s var(--ease-standard); }
+.methodChainLink:is(:hover,:focus-visible) svg { transform:translateX(3px); }
+@media (max-width:1100px) { .sixLensesInner { grid-template-columns:1fr; } }
+@media (max-width:1000px) { .sixLensesGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:640px) { .sixLensesGrid { grid-template-columns:1fr; } }
+@media (forced-colors:active) { .sixLensesGrid { border-color:CanvasText; background:CanvasText; } .sixLensCard { background:Canvas; animation:none; } .sixLensCard::before { background:CanvasText; } .sixLensesLink { border-color:CanvasText; } .sixLensesLink:focus-visible { outline-color:CanvasText; } .methodChain::before { background:CanvasText; } .methodChain,.proverbsAside { animation:none; } .methodChainLabel,.methodChainStep,.methodChainStep:not(:last-child)::after { color:CanvasText; } .methodChainLink { border-color:CanvasText; } .methodChainLink:focus-visible { outline-color:CanvasText; } }
+@media (prefers-reduced-motion:reduce) { .sixLensCard,.sixLensCard::before,.sixLensNumber,.sixLensCode,.sixLensesLink,.sixLensesLink svg,.methodChainLink,.methodChainLink svg { transition:none; } .sixLensCard,.methodChain,.proverbsAside { animation:none; } .sixLensesLink:is(:hover,:focus-visible) svg,.methodChainLink:is(:hover,:focus-visible) svg { transform:none; } }
+/* РЕД.53/55 — a cinematic staggered reveal as the method block scrolls into
+   view, in the same rise language as the hero entrance. РЕД.55 extends it from
+   the six cards to the judgment chain and the position note, so the WHOLE block
+   reveals in one motion language instead of half animating. Progressive
+   enhancement: only where scroll-driven animations exist AND motion is allowed;
+   every other engine (and reduced-motion / forced-colors) sees everything fully
+   present, never hidden. Each element reveals on its own view() timeline, so the
+   stagger follows the reader's scroll. */
+@keyframes lensReveal { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    /* Scroll timelines do not stop when animation-duration is shortened.
+       Use the existing quality provider state to omit the animation entirely. */
+    html:not([data-reduced-motion="true"]) :is(.sixLensCard,.methodChain,.proverbsAside) { animation:lensReveal .8s var(--ease-standard) both; animation-timeline:view(); animation-range:entry 8% entry 52%; }
+  }
+}

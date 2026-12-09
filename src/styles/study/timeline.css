@@ -1,0 +1,93 @@
+/* The film-strip timeline: every verified beat as a frame chip with three
+   knowledge lamps. Horizontal scroll-snap on narrow screens, a row on wide. */
+
+.studyTimeline { display: grid; gap: var(--space-3); }
+
+.studyTimelineLabel {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.studyStrip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(11rem, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0 0 var(--space-2);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.studyStrip li { scroll-snap-align: start; }
+
+.studyBeat {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--stroke-default);
+  border-top: 2px solid var(--stroke-strong);
+  background: var(--surface-1);
+  color: var(--ink-2);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+}
+
+.studyBeat:hover { border-color: var(--stroke-strong); }
+
+.studyBeat[aria-current="true"] {
+  border-top-color: var(--study-accent);
+  background: var(--surface-1); /* opaque fallback for legacy engines */
+  background: color-mix(in srgb, var(--study-accent) 9%, var(--surface-1));
+  color: var(--ink-1);
+}
+
+.studyBeat[data-divergence="true"] { border-top-style: dashed; }
+
+.studyBeatTime {
+  font-family: var(--font-meta);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--study-accent);
+}
+
+.studyBeatName {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.15;
+}
+
+.studyLamps { display: inline-flex; gap: 0.35rem; }
+
+.studyLamps i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--stroke-strong);
+  background: transparent;
+}
+
+.studyLamps i[data-lamp="0"][data-on="true"] { background: var(--study-lamp-0); border-color: var(--study-lamp-0); }
+.studyLamps i[data-lamp="1"][data-on="true"] { background: var(--study-lamp-1); border-color: var(--study-lamp-1); }
+.studyLamps i[data-lamp="2"][data-on="true"] { background: var(--study-lamp-2); border-color: var(--study-lamp-2); }
+.studyLamps i[data-active="true"] { box-shadow: 0 0 0 2px color-mix(in srgb, var(--study-accent) 40%, transparent); }
+
+.studyBeatMark {
+  font-family: var(--font-meta);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--instrument-warning);
+}
+
+.studyBeatMark[data-kind="decisive"] { color: var(--instrument-gold); }

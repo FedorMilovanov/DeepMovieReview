@@ -14,6 +14,8 @@ export function ExperienceDiagnostics() {
       <span>DPR {quality.dpr.toFixed(2)}</span>
       <span>{quality.reducedMotion ? "reduced motion" : "motion"}</span>
       <span>{quality.documentVisible ? "visible" : "hidden"}</span>
+      <span>{quality.dataSaver === null ? "connection ?" : quality.dataSaver ? "save-data" : "full data"}</span>
+      <span>{quality.ambientMedia ? "ambient media" : "posters only"}</span>
       {quality.downgradeReason ? <span title={quality.downgradeReason}>downgraded</span> : null}
     </output>
   );

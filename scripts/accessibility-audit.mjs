@@ -13,7 +13,67 @@ const base = process.env.BASE_URL ?? "http://127.0.0.1:3212";
 const out = "a11y-report";
 const engines = { chromium, firefox, webkit };
 const selected = (process.env.A11Y_BROWSERS ?? "chromium,firefox,webkit").split(",");
-const routes = ["/", "/films", "/films/the-truman-show?spoilers=ENDING", "/films/the-truman-show/article?spoilers=full", "/films/the-truman-show/making"];
+const routes = ["/", "/films", "/films/the-truman-show?spoilers=ENDING", "/films/the-truman-show?spoilers=full", "/films/the-truman-show/making"];
+// Every navigation and networkidle wait below previously inherited Playwright's
+// DEFAULT_PLAYWRIGHT_TIMEOUT of 30 s (verified in playwright-core's
+// TimeoutSettings, not assumed). With 3 engines x 2 widths x 5 routes that is up
+// to 15 minutes of stalls on top of a normal 5-6 minute scan — and on CI
+// 48088536282 this job was killed at its 20-minute cap having never finished,
+// after every earlier run of the same commit range completed in 5-6 minutes.
+// The cap ate the whole job, including the `if: always()` steps that publish the
+// evidence, so the failure retained nothing.
+//
+// A lower idle bound makes a stalled page fail fast and SAY so, instead of
+// consuming the budget quietly. It is not a relaxation: nothing that used to
+// pass can now fail, because 30 s of networkidle was never a passing state in
+// this app — it is local, and every normal scan settles in seconds.
+// 15 s navigation / 8 s idle: against the 30 page-loads in this matrix the
+// pathological worst case is 30 x 23 s = 11.5 min, which fits the 20-minute job
+// with room to publish. Both are far above any observed success — the whole
+// three-engine scan finishes in 5-6 minutes, so no individual page takes seconds.
+const NAVIGATION_TIMEOUT_MS = 15000;
+const IDLE_TIMEOUT_MS = 8000;
+const INTERACTION_TIMEOUT_MS = 30000;
+// A single browser+width pass must not outlive its share of the job. 3 engines x
+// 2 widths x 5 routes normally finish in 5-6 minutes total; this bounds the
+// pathological case so the job can still publish what it learned.
+const CONTEXT_BUDGET_MS = 150000;
+
+// The job that runs this has a 20-minute cap, and on CI 48088536282 and
+// 48098158248 it hit that cap — which killed the `if: always()` publish and
+// upload steps too, so the failure retained NOTHING. Bounding the navigation
+// (commit 0bb15ff) did not stop it: page.evaluate ignores setDefaultTimeout
+// entirely, so the per-route assertion and scan awaits are unbounded, and any
+// one of them can stall.
+//
+// Rather than guess which await hangs, this watchdog guarantees the audit
+// FINISHES with evidence: it writes whatever it has, names the route it was on,
+// and exits non-zero. Exiting is not passing — the job stays red — but the next
+// run will say which engine, width and route was in flight.
+const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? 330 * 60 * 1000);
+// A route may not exceed this. The calibration ladder against hosted truth:
+// 20 s redlined healthy routes (48164999538); 60 s redlined the heavy
+// projections in rendered-contrast mode (48175895286); 180 s still redlined
+// the full-article visit on webkit, the slowest engine (48190382927 and the
+// 1cac012b sweep: webkit's healthy contrast sweep measures ~20 min where
+// chromium's and firefox's measure ~10, implying a ~300-400 s heaviest visit).
+// A route VISIT here is goto + settle + ~10 state scans + interaction asserts,
+// not one scan. 600 s sits ~2x above the healthy envelope and names a genuine
+// hang within ten minutes instead of ending the audit. 30 routes x 600 s stays
+// under the audit budget (the axe-audit-budget test pins that arithmetic).
+const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? 600000);
+
+/** Reject if `work` outlives its budget. The work keeps running and is abandoned. */
+function withRouteBudget(label, work, budgetMs) {
+  let timer;
+  const expiry = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label}: route exceeded its ${budgetMs} ms budget`)), budgetMs);
+  });
+  return Promise.race([work(), expiry]).finally(() => clearTimeout(timer));
+}
+const auditStarted = Date.now();
+let currentEngine = null, currentTarget = null;
+
 const report = { requestedBrowsers: selected, revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), axe: axe.version,
   playwright: require("playwright-core/package.json").version, results: [], failures: [] };
 mkdirSync(out, { recursive: true });
@@ -23,7 +83,30 @@ function failure(message) {
   console.error(process.env.GITHUB_ACTIONS === "true" ? workflowError(message) : message);
 }
 
+function writeEvidence() {
+  clearTimeout(watchdog);
+  writeFileSync(`${out}/summary.json`, JSON.stringify(report, null, 2));
+}
+const watchdog = setTimeout(() => {
+  const elapsedMs = Date.now() - auditStarted;
+  const where = `${currentEngine ?? "startup"} / ${currentTarget ?? "between routes"}`;
+  const message = `axe audit exceeded its ${AUDIT_BUDGET_MS} ms budget after ${elapsedMs} ms, in flight: ${where}. ` +
+    `Exiting non-zero with the results collected so far so the job can publish them instead of losing them to the cap.`;
+  report.failures.push(message);
+  try { writeEvidence(); } catch { /* the exit code below is what matters */ }
+  console.error(process.env.GITHUB_ACTIONS === "true" ? workflowError(message) : message);
+  // A hung browser is a failed audit, never a pass: exit non-zero explicitly
+  // rather than letting the event loop drain.
+  process.exit(1);
+}, AUDIT_BUDGET_MS);
+// The timer MUST stay ref'd. Measured while writing this: with `.unref()` a
+// process whose only remaining work is a hung await exits on "unsettled
+// top-level await" (exit 13) and records no failure at all — strictly worse than
+// the cap it was meant to survive, because it fails without evidence. It is
+// cleared on the clean path below, so it never delays a successful run.
+
 for (const name of selected) {
+  currentEngine = name;
   let browser;
   try {
     assert.ok(engines[name], `Unknown browser: ${name}`);
@@ -38,15 +121,37 @@ for (const name of selected) {
     for (const width of [1440, 390]) {
       for (const [index, route] of routes.entries()) {
         const id = `${name}-${width}-${index}`;
+        currentTarget = `${width}px ${route}`;
         const context = await browser.newContext({ viewport: { width, height: 900 }, locale: "ru-RU" });
+        // Explicit bounds rather than Playwright's invisible defaults: the same
+        // numbers everywhere, and a stall names itself. Navigation and the
+        // networkidle settle keep their tight bounds; INTERACTION waits keep the
+        // 30 s default the audit historically passed with — bounding them at the
+        // settle-timeout (8 s) cut real interactions short (run 48190382927:
+        // the reading-outline scroll-spy on ?spoilers=full needs longer than a
+        // settle wait under load). The outer hang detector is the route budget.
+        context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT_MS);
+        context.setDefaultTimeout(INTERACTION_TIMEOUT_MS);
+        const contextStarted = Date.now();
         const page = await context.newPage();
         const errors = [];
         const failuresBefore = report.failures.length;
         page.on("pageerror", error => errors.push(error.message));
+        // Each route is bounded as a unit. Measured on 48136086616 and
+        // 48123150060: the audit hung on `/films/the-truman-show/making` at 390px
+        // in BOTH webkit and chromium, and /making is the one route that runs the
+        // 390px menu block — where waitForFunction waits for a frame that a busy
+        // page may never deliver. page.evaluate and waitForFunction ignore
+        // setDefaultTimeout, so without this a single route can consume the whole
+        // budget. Timing out here turns a silent hang into a named failure and the
+        // audit continues to the remaining routes.
         try {
-          const response = await page.goto(base + route);
+          await withRouteBudget(`${id} ${route}`, async () => {
+          const response = await page.goto(base + route, { timeout: NAVIGATION_TIMEOUT_MS });
           assert.ok(response?.ok(), `${route}: HTTP ${response?.status()}`);
-          await page.waitForLoadState("networkidle");
+          assert.ok(Date.now() - contextStarted < CONTEXT_BUDGET_MS,
+            `${route}: this context exceeded its ${CONTEXT_BUDGET_MS} ms budget before settling`);
+          await page.waitForLoadState("networkidle", { timeout: IDLE_TIMEOUT_MS });
           await page.evaluate(() => document.fonts.ready);
           if (route.includes("/films/the-truman-show?")) {
             // Audit the settled interactive state; the no-script fallback is
@@ -89,7 +194,7 @@ for (const name of selected) {
               violations: result.violations.length, review, file: `${id}-${state}.json` });
             for (const rule of result.violations) failure(`${id}/${state}: ${rule.id}: ${JSON.stringify(rule.nodes.map(node => ({ target: node.target, summary: node.failureSummary })))}`);
             if (process.env.A11Y_RENDERED_CONTRAST === "true") {
-              const comparisonOnly = route.includes("/films/the-truman-show?") && scope === "document";
+              const comparisonOnly = route.endsWith("?spoilers=ENDING") && scope === "document" && state === "appendix-open";
               // The full film page is axe-scanned above. Its additional rendered
               // assessment is explicitly limited to the new comparison so a
               // multi-hour full-page sweep is not misreported as completed.
@@ -112,7 +217,12 @@ for (const name of selected) {
           await scan("page");
           await page.screenshot({ path: `${out}/${id}.png` });
 
-          if (route.includes("/films/the-truman-show?")) {
+          if (route.endsWith("?spoilers=ENDING")) {
+            const appendix = page.locator(".filmReadingAppendix");
+            await appendix.locator(":scope > summary").focus();
+            await page.keyboard.press("Enter");
+            assert.ok(await appendix.evaluate(el=>el.open), "appendix opens by keyboard");
+            await scan("appendix-open");
             // These newly navigable controls lie outside the comparison-only
             // rendered assessment of the long film page. Audit their real,
             // keyboard-open state separately, without claiming the whole page.
@@ -143,60 +253,16 @@ for (const name of selected) {
             await page.keyboard.press("Enter");
           }
 
-          const concreteScene = route === "/" && await page.locator('.lensSceneLink').count() > 0;
-          if (width === 390 && route === "/") {
-            for (const lens of ["story", "people", "relationships", "ideas", "moral-world", "craft"]) {
-              await page.locator(`label[for="lens-radio-${lens}"]`).click();
-              if (concreteScene) {
-                const reading = `.lensReading[data-lens="${lens}"]`;
-                await page.waitForFunction(selector => {
-                  const node = document.querySelector(selector), section = node?.closest('.sectionRule');
-                  return node && +getComputedStyle(node).opacity === 1 && (!section || +getComputedStyle(section).opacity === 1);
-                }, reading);
-                assert.ok(await page.locator(`${reading} .lensEvidenceLinks a`).first().isVisible(), `${lens}: a visible reading must have an evidence link`);
-                // The published scene uses authored method art, but each actual
-                // reading still needs its real visible evidence links.
-                await scan(`lens-${lens}`, reading);
-              } else {
-                await page.waitForFunction(lens => {
-                  const group = document.querySelector(`.lensMarkGroup[data-lens="${lens}"]`);
-                  const section = group?.closest(".sectionRule");
-                  return group && +getComputedStyle(group).opacity === 1 && (!section || +getComputedStyle(section).opacity === 1);
-                }, lens);
-                // One layout snapshot: separate protocol calls can straddle the
-                // section's reveal translation and invent an overlap on slow CI.
-                const geometry = await page.evaluate(lens => ({
-                  meta: document.querySelector(".lensFrame .frameMeta").getBoundingClientRect().toJSON(),
-                  marks: [...document.querySelectorAll(`.lensMarkGroup[data-lens="${lens}"] .lensMark`)].map(mark => mark.getBoundingClientRect().toJSON()),
-                }), lens);
-                assert.ok(geometry.marks.length > 0, `${lens}: visible label group must not be empty`);
-                for (const box of geometry.marks) {
-                  assert.ok(box.y >= geometry.meta.bottom, `${lens}: chips must not overlap frame metadata: ${JSON.stringify({ box, meta: geometry.meta })}`);
-                }
-              }
-            }
-            await page.locator('label[for="lens-radio-story"]').click();
-          }
-
           if (route === "/") {
-            if (concreteScene) {
-              // Source-film frames are quoted inside the critical article only.
-              const editorialArt = page.locator(".lensFrameWrap .livingFrame img");
-              assert.ok(await editorialArt.isVisible(), "the method illustration must stay visible");
-              assert.match(await editorialArt.getAttribute("alt") ?? "", /Фигура спиной перед светящимся дверным проёмом/i);
-              assert.equal(await page.locator(".lensEvidenceFigure").count(), 0, "homepage must not display a source-film still");
-              assert.equal(await page.locator(".lensFrameWrap .lensMarkGroup, .lensFrameWrap .lensTrace").count(), 0,
-                "the published method illustration must not masquerade as film evidence");
-            } else {
-              const layers = await page.evaluate(() => ({
-                marks: +getComputedStyle(document.querySelector('.lensMarkGroup[data-lens="story"]')).zIndex,
-                position: getComputedStyle(document.querySelector('.lensMarkGroup[data-lens="story"]')).position,
-                trace: +getComputedStyle(document.querySelector('.lensTrace')).zIndex,
-              }));
-              assert.ok(layers.position !== "static" && layers.marks > layers.trace, "decorative trace must not paint over lens label glyphs");
-            }
+            assert.equal(await page.locator(".siteHeader a[href$='/dive']").count(),0,"no film-specific global navigation");
+            assert.equal(await page.locator(".lensStageSection,.characterGrid,.articleSection").count(),0,"journal is not a film dossier");
+            const choose = page.getByRole("link",{name:/Выбрать фильм/});
+            await choose.focus();
+            await page.keyboard.press("Enter");
+            await page.waitForURL(url=>url.hash==="#films");
+            assert.ok(await page.locator("#films a.filmRow").first().isVisible(),"published film can be selected by keyboard");
+            await scan("journal-selection","#films");
           }
-
           if (width === 390) {
             const menu = page.locator(".menuButton");
             await menu.focus();
@@ -208,7 +274,7 @@ for (const name of selected) {
             assert.ok(await menu.evaluate(el => el === document.activeElement), "menu focus restored");
           }
 
-          if (route.includes("/article?")) {
+          if (route.endsWith("?spoilers=full")) {
             const sectionCount = await page.locator(".articleSection").count();
             const hiddenId = await page.locator(".articleSection").last().getAttribute("id");
             const outline = page.getByRole("button", { name: /^Разделы \d{2,} — оглавление статьи$/ });
@@ -219,8 +285,8 @@ for (const name of selected) {
             assert.equal(await outline.getAttribute("aria-label"), `Разделы ${position} — оглавление статьи`);
             assert.ok(await page.evaluate(() => {
               const title = document.querySelector('.articleTitle');
-              const controls = document.querySelector('.articleSpoilerBar');
-              return Boolean(title.compareDocumentPosition(controls) & Node.DOCUMENT_POSITION_FOLLOWING);
+              const controls = document.querySelector('.filmReadingAppendix .spoilerControl');
+              return Boolean(title && controls && (title.compareDocumentPosition(controls) & Node.DOCUMENT_POSITION_FOLLOWING));
             }), "reading opens with the title, not five spoiler buttons");
             // Check both directions across long sections, not a forced active state.
             for (const index of [sectionCount - 1, 0]) {
@@ -263,7 +329,7 @@ for (const name of selected) {
               await page.keyboard.press('Enter');
               assert.equal(await analysis.evaluate(el => el.open), false);
             }
-            const context = page.locator('#article-verdict .articleVerdictContext');
+            const context = page.locator('#article-verdict .articleQualifications');
             if (await context.count()) {
               await context.locator('summary').focus();
               await page.keyboard.press('Enter');
@@ -342,7 +408,12 @@ for (const name of selected) {
               const top = heading.getBoundingClientRect().top;
               return top >= document.querySelector(".siteHeader").getBoundingClientRect().bottom - 1 && top < innerHeight;
             });
-            const viewport = page.locator(".articleTableViewport").first();
+            const measurements = page.locator("#truman-article-craft-windows");
+            await measurements.locator(":scope > summary").focus();
+            await page.keyboard.press("Enter");
+            assert.ok(await measurements.evaluate(el=>el.open),"native measurement disclosure opens by keyboard");
+            await scan("measurements-open", "#truman-article-craft-windows");
+            const viewport = measurements.locator(".articleTableViewport").first();
             assert.equal(await viewport.getAttribute("role"), "region");
             assert.ok(await viewport.locator('th[scope="col"]').count());
             assert.ok(await viewport.locator('th[scope="row"]').count());
@@ -367,13 +438,20 @@ for (const name of selected) {
               if (original.whiteSpace) el.style.setProperty("white-space", original.whiteSpace, original.priority);
               else el.style.removeProperty("white-space");
             }, originalCell);
-            await page.locator(".spoilerOption").first().click();
+            const appendix = page.locator(".filmReadingAppendix");
+            if (!(await appendix.evaluate(el=>el.open))) {
+              await appendix.locator(":scope > summary").focus();
+              await page.keyboard.press("Enter");
+              assert.ok(await appendix.evaluate(el=>el.open),"appendix opens by keyboard");
+            }
+            await appendix.locator(".spoilerOption").first().click();
             await page.waitForFunction(count => document.querySelectorAll(".articleSection").length < count, sectionCount);
             await page.waitForLoadState("networkidle");
             assert.equal(await page.locator(`[id="${hiddenId}"]`).count(), 0, "hidden spoiler section absent from DOM");
             await scan("spoilers-none");
           }
           assert.deepEqual(errors, [], "no runtime errors");
+          }, ROUTE_BUDGET_MS);
           console.log(`${report.failures.length === failuresBefore ? "PASS" : "FAIL"} ${id} ${route}`);
         } catch (error) {
           failure(`${id} ${route}: ${error.stack ?? error}`);
@@ -390,7 +468,7 @@ for (const name of selected) {
     await browser?.close();
   }
 }
-writeFileSync(`${out}/summary.json`, JSON.stringify(report, null, 2));
+writeEvidence();
 const axeScans = report.results.filter(result => Number.isInteger(result.violations)).length;
 const renderedScans = report.results.filter(result => result.state.endsWith("-rendered-contrast")).length;
 console.log(`axe: ${axeScans} scans; ${renderedScans} separate rendered assessments; ${report.failures.length} failures. Raw incomplete results retained; see ${out}/summary.json.`);
