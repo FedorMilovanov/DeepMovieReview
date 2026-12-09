@@ -1,0 +1,3618 @@
+[
+  {
+    "w": 390,
+    "flow": "default",
+    "states": [
+      {
+        "state": "gate",
+        "url": "/films/the-truman-show/session",
+        "ovfX": 0,
+        "scrollH": 1299,
+        "heads": [
+          "H1:Сеанс 01"
+        ],
+        "interactives": [
+          {
+            "tag": "a",
+            "text": "Перейти к содержимому",
+            "href": "#main",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "CAUSTICS Beyond the frame — на главную",
+            "href": "/",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Меню",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": "false",
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Открыть главу и сеанс",
+            "href": "/films/the-truman-show/session?spoilers=minor",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Вернуться к разбору на уровне «без спойлеров",
+            "href": "/films/the-truman-show",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "state": "experience",
+        "unlockHref": "/films/the-truman-show/session?spoilers=minor",
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 7171,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лифта",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ],
+        "interactives": [
+          {
+            "tag": "a",
+            "text": "Перейти к содержимому",
+            "href": "#main",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "CAUSTICS Beyond the frame — на главную",
+            "href": "/",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Меню",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": "false",
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Шоу Трумана",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "К чтению →",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "01 · Наблюдение",
+            "href": "#plate",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "02 · Поле зрения",
+            "href": "#vantage",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "03 · Цена",
+            "href": "#threshold",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Протокол",
+            "href": "#protocol",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Пропустить исследование — сразу к главе, кот",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1Лицо Труманамир героя",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2Служебное помещение за проёмомшов",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3Человек в служебной рубашкеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4Разъём в рукеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5Кабели внизуплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "01Жизнь как материалМожно ли построить безоп",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "02Люди внутри обманаЧто остаётся от отношени",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "03Наше сочувствиеЧто делать с позицией, из к",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Читать главу 02 целиком",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Начать сеанс заново",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Распечатать протокол",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Перейти к сеансу →",
+            "href": "/films/the-truman-show/session/truman-session-02?spoilers=major",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "state": "marker-1",
+        "markerLabel": "1Лицо Труманамир героя",
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 7171,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лифта",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ],
+        "interactives": [
+          {
+            "tag": "a",
+            "text": "Перейти к содержимому",
+            "href": "#main",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "CAUSTICS Beyond the frame — на главную",
+            "href": "/",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Меню",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": "false",
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Шоу Трумана",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "К чтению →",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "01 · Наблюдение",
+            "href": "#plate",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "02 · Поле зрения",
+            "href": "#vantage",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "03 · Цена",
+            "href": "#threshold",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Протокол",
+            "href": "#protocol",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Пропустить исследование — сразу к главе, кот",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1Лицо Труманамир героя",
+            "href": null,
+            "pressed": "true",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2Служебное помещение за проёмомшов",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3Человек в служебной рубашкеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4Разъём в рукеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5Кабели внизуплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "01Жизнь как материалМожно ли построить безоп",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "02Люди внутри обманаЧто остаётся от отношени",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "03Наше сочувствиеЧто делать с позицией, из к",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Читать главу 02 целиком",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Начать сеанс заново",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Распечатать протокол",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Перейти к сеансу →",
+            "href": "/films/the-truman-show/session/truman-session-02?spoilers=major",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "state": "marker-2",
+        "markerLabel": "2Служебное помещение за проёмомшов",
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 7262,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лифта",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ],
+        "interactives": [
+          {
+            "tag": "a",
+            "text": "Перейти к содержимому",
+            "href": "#main",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "CAUSTICS Beyond the frame — на главную",
+            "href": "/",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Меню",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": "false",
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Шоу Трумана",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "К чтению →",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "01 · Наблюдение",
+            "href": "#plate",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "02 · Поле зрения",
+            "href": "#vantage",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "03 · Цена",
+            "href": "#threshold",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Протокол",
+            "href": "#protocol",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Пропустить исследование — сразу к главе, кот",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1Лицо Труманамир героя",
+            "href": null,
+            "pressed": "true",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2Служебное помещение за проёмомшов",
+            "href": null,
+            "pressed": "true",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3Человек в служебной рубашкеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4Разъём в рукеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5Кабели внизуплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "01Жизнь как материалМожно ли построить безоп",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "02Люди внутри обманаЧто остаётся от отношени",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "03Наше сочувствиеЧто делать с позицией, из к",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Читать главу 02 целиком",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Начать сеанс заново",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Распечатать протокол",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Перейти к сеансу →",
+            "href": "/films/the-truman-show/session/truman-session-02?spoilers=major",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "state": "marker-3",
+        "markerLabel": "3Человек в служебной рубашкеплощадка",
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 7238,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лифта",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ],
+        "interactives": [
+          {
+            "tag": "a",
+            "text": "Перейти к содержимому",
+            "href": "#main",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "CAUSTICS Beyond the frame — на главную",
+            "href": "/",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Меню",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": "false",
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Шоу Трумана",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "К чтению →",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "01 · Наблюдение",
+            "href": "#plate",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "02 · Поле зрения",
+            "href": "#vantage",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "03 · Цена",
+            "href": "#threshold",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Протокол",
+            "href": "#protocol",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Пропустить исследование — сразу к главе, кот",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1Лицо Труманамир героя",
+            "href": null,
+            "pressed": "true",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2Служебное помещение за проёмомшов",
+            "href": null,
+            "pressed": "true",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3Человек в служебной рубашкеплощадка",
+            "href": null,
+            "pressed": "true",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4Разъём в рукеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5Кабели внизуплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "01Жизнь как материалМожно ли построить безоп",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "02Люди внутри обманаЧто остаётся от отношени",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "03Наше сочувствиеЧто делать с позицией, из к",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Читать главу 02 целиком",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Начать сеанс заново",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Распечатать протокол",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Перейти к сеансу →",
+            "href": "/films/the-truman-show/session/truman-session-02?spoilers=major",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "w": 1440,
+    "flow": "default",
+    "states": [
+      {
+        "state": "gate",
+        "url": "/films/the-truman-show/session",
+        "ovfX": 0,
+        "scrollH": 1059,
+        "heads": [
+          "H1:Сеанс 01"
+        ],
+        "interactives": [
+          {
+            "tag": "a",
+            "text": "Перейти к содержимому",
+            "href": "#main",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "CAUSTICS Beyond the frame — на главную",
+            "href": "/",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Меню",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": "false",
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Открыть главу и сеанс",
+            "href": "/films/the-truman-show/session?spoilers=minor",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Вернуться к разбору на уровне «без спойлеров",
+            "href": "/films/the-truman-show",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "state": "experience",
+        "unlockHref": "/films/the-truman-show/session?spoilers=minor",
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 4860,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лифта",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ],
+        "interactives": [
+          {
+            "tag": "a",
+            "text": "Перейти к содержимому",
+            "href": "#main",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "CAUSTICS Beyond the frame — на главную",
+            "href": "/",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Меню",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": "false",
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Шоу Трумана",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "К чтению →",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "01 · Наблюдение",
+            "href": "#plate",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "02 · Поле зрения",
+            "href": "#vantage",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "03 · Цена",
+            "href": "#threshold",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Протокол",
+            "href": "#protocol",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Пропустить исследование — сразу к главе, кот",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1Лицо Труманамир героя",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2Служебное помещение за проёмомшов",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3Человек в служебной рубашкеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4Разъём в рукеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5Кабели внизуплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "01Жизнь как материалМожно ли построить безоп",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "02Люди внутри обманаЧто остаётся от отношени",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "03Наше сочувствиеЧто делать с позицией, из к",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Читать главу 02 целиком",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Начать сеанс заново",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Распечатать протокол",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Перейти к сеансу →",
+            "href": "/films/the-truman-show/session/truman-session-02?spoilers=major",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "state": "marker-1",
+        "markerLabel": "1Лицо Труманамир героя",
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 4860,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лифта",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ],
+        "interactives": [
+          {
+            "tag": "a",
+            "text": "Перейти к содержимому",
+            "href": "#main",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "CAUSTICS Beyond the frame — на главную",
+            "href": "/",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Меню",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": "false",
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Шоу Трумана",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "К чтению →",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "01 · Наблюдение",
+            "href": "#plate",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "02 · Поле зрения",
+            "href": "#vantage",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "03 · Цена",
+            "href": "#threshold",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Протокол",
+            "href": "#protocol",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Пропустить исследование — сразу к главе, кот",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1Лицо Труманамир героя",
+            "href": null,
+            "pressed": "true",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2Служебное помещение за проёмомшов",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3Человек в служебной рубашкеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4Разъём в рукеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5Кабели внизуплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "01Жизнь как материалМожно ли построить безоп",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "02Люди внутри обманаЧто остаётся от отношени",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "03Наше сочувствиеЧто делать с позицией, из к",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Читать главу 02 целиком",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Начать сеанс заново",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Распечатать протокол",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Перейти к сеансу →",
+            "href": "/films/the-truman-show/session/truman-session-02?spoilers=major",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "state": "marker-2",
+        "markerLabel": "2Служебное помещение за проёмомшов",
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 4907,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лифта",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ],
+        "interactives": [
+          {
+            "tag": "a",
+            "text": "Перейти к содержимому",
+            "href": "#main",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "CAUSTICS Beyond the frame — на главную",
+            "href": "/",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Меню",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": "false",
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Шоу Трумана",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "К чтению →",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "01 · Наблюдение",
+            "href": "#plate",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "02 · Поле зрения",
+            "href": "#vantage",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "03 · Цена",
+            "href": "#threshold",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Протокол",
+            "href": "#protocol",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Пропустить исследование — сразу к главе, кот",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1Лицо Труманамир героя",
+            "href": null,
+            "pressed": "true",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2Служебное помещение за проёмомшов",
+            "href": null,
+            "pressed": "true",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3Человек в служебной рубашкеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4Разъём в рукеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5Кабели внизуплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "01Жизнь как материалМожно ли построить безоп",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "02Люди внутри обманаЧто остаётся от отношени",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "03Наше сочувствиеЧто делать с позицией, из к",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Читать главу 02 целиком",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Начать сеанс заново",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Распечатать протокол",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Перейти к сеансу →",
+            "href": "/films/the-truman-show/session/truman-session-02?spoilers=major",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "state": "marker-3",
+        "markerLabel": "3Человек в служебной рубашкеплощадка",
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 4882,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лифта",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ],
+        "interactives": [
+          {
+            "tag": "a",
+            "text": "Перейти к содержимому",
+            "href": "#main",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "CAUSTICS Beyond the frame — на главную",
+            "href": "/",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Меню",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": "false",
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Шоу Трумана",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "К чтению →",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "01 · Наблюдение",
+            "href": "#plate",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "02 · Поле зрения",
+            "href": "#vantage",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "03 · Цена",
+            "href": "#threshold",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Протокол",
+            "href": "#protocol",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Пропустить исследование — сразу к главе, кот",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "1Лицо Труманамир героя",
+            "href": null,
+            "pressed": "true",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "2Служебное помещение за проёмомшов",
+            "href": null,
+            "pressed": "true",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "3Человек в служебной рубашкеплощадка",
+            "href": null,
+            "pressed": "true",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "4Разъём в рукеплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "5Кабели внизуплощадка",
+            "href": null,
+            "pressed": "false",
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Внутри мираВидит город как мир",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "На границеВидит эфир, не видит площадку",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "За аппаратомВидит производство",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "01Жизнь как материалМожно ли построить безоп",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "02Люди внутри обманаЧто остаётся от отношени",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "03Наше сочувствиеЧто делать с позицией, из к",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Читать главу 02 целиком",
+            "href": "/films/the-truman-show?spoilers=minor#truman-article-machine",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Начать сеанс заново",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Распечатать протокол",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Перейти к сеансу →",
+            "href": "/films/the-truman-show/session/truman-session-02?spoilers=major",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "w": 390,
+    "flow": "spoilers-none",
+    "states": [
+      {
+        "state": "closed-gate",
+        "url": "/films/the-truman-show/session?spoilers=none",
+        "ovfX": 0,
+        "scrollH": 1299,
+        "heads": [
+          "H1:Сеанс 01"
+        ],
+        "interactives": [
+          {
+            "tag": "a",
+            "text": "Перейти к содержимому",
+            "href": "#main",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "CAUSTICS Beyond the frame — на главную",
+            "href": "/",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Меню",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": "false",
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Открыть главу и сеанс",
+            "href": "/films/the-truman-show/session?spoilers=minor",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Вернуться к разбору на уровне «без спойлеров",
+            "href": "/films/the-truman-show",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "w": 1440,
+    "flow": "spoilers-none",
+    "states": [
+      {
+        "state": "closed-gate",
+        "url": "/films/the-truman-show/session?spoilers=none",
+        "ovfX": 0,
+        "scrollH": 1059,
+        "heads": [
+          "H1:Сеанс 01"
+        ],
+        "interactives": [
+          {
+            "tag": "a",
+            "text": "Перейти к содержимому",
+            "href": "#main",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "CAUSTICS Beyond the frame — на главную",
+            "href": "/",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "button",
+            "text": "Меню",
+            "href": null,
+            "pressed": null,
+            "current": null,
+            "expanded": "false",
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/#films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Открыть главу и сеанс",
+            "href": "/films/the-truman-show/session?spoilers=minor",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Вернуться к разбору на уровне «без спойлеров",
+            "href": "/films/the-truman-show",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "Фильмы",
+            "href": "/films",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          },
+          {
+            "tag": "a",
+            "text": "О журнале",
+            "href": "/methodology",
+            "pressed": null,
+            "current": null,
+            "expanded": null,
+            "disabled": false
+          }
+        ]
+      }
+    ]
+  }
+]
