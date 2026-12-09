@@ -1,34 +1,3 @@
-# LOGOS d01b1231 — the whole reading lane, against main c54249a
-#
-# Verified, not assumed: applied to a CLEAN worktree of origin/main (c54249a)
-# with a real node_modules copy, then
-#   git apply --check                       PASS
-#   tsc -p tsconfig.tests.json              0
-#   reading-outline-position   9/9    study-door-price        4/4
-#   reading-outline-coverage   4/4    absence-notice-render   3/3
-#   study-return-anchor        4/4    spoiler-ladder          3/3
-#   next build                              OK
-#   mutant: revert article-correction-table -> absence-notice 0/3 (gate is real)
-#
-# Contents — 5 modified components + 1 new module + 6 new tests:
-#   reading-outline.tsx           end-of-document rule + frame latch (§25, §26)
-#   reading-outline-position.ts   both rules as pure functions
-#   film-article-reading.tsx      the study door reads sceneStudyDoor (§23)
-#   study-entry.tsx               the door prints its price before the click (§23)
-#   article-view.tsx              renders the door-level notice (§23)
-#   article-correction-table.tsx  absence notice inside the absence cell (§16)
-#
-# article-view.tsx is REQUIRED: film-article-reading passes `doorLevelNotice` to
-# it, and without that file next build fails with TS2322. Found by building, not
-# by reading.
-#
-# Registration (2 lines, once):
-#   tsconfig.tests.json               include "src/lib/reading-outline-position.ts"
-#   scripts/run-regression-tests.mjs  add the 4 compiled tests; the 2 .mjs tests
-#                                     run under node --test as they are
-#
-# This SUPERSEDES logos-reading-outline-end-of-document-fe748b0.patch (outline
-# only). Do not apply both.
 diff --git a/src/components/film-article/article-correction-table.tsx b/src/components/film-article/article-correction-table.tsx
 index 8731ca8..c30a041 100644
 --- a/src/components/film-article/article-correction-table.tsx
@@ -53,16 +22,20 @@ index 8731ca8..c30a041 100644
                    <ul className="articleCorrectionEvidence" aria-label="Опоры этой поправки">
                      {records.map((record) => (
 diff --git a/src/components/film-article/article-view.tsx b/src/components/film-article/article-view.tsx
-index bba2bc5..1b2e9f6 100644
+index bba2bc5..b10aba2 100644
 --- a/src/components/film-article/article-view.tsx
 +++ b/src/components/film-article/article-view.tsx
-@@ -58,7 +58,15 @@ type ArticleViewProps = {
+@@ -58,7 +58,19 @@ type ArticleViewProps = {
    /** Cinematic opening image carried down from the journal index. */
    entryPlate?: ReactNode;
    /** Optional scene-study invitation placed next to the paragraph that argues it. */
 -  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string };
-+  /** The door to a scene study. `raisesTo` is set only when opening it raises the reader's level. */
-+  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string; raisesTo?: string };
++  /**
++   * The door to a scene study. `raisesTo` is set only when opening it raises the
++   * reader's level; `gateLabel` always names the study's own gate, so the entry
++   * can state the price exactly instead of guessing it.
++   */
++  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string; raisesTo?: string; gateLabel: string };
 +  /**
 +   * The level the header's door row raises the reader to, when it does.
 +   * Rendered as one sentence directly under the row, because the row is the
@@ -73,7 +46,7 @@ index bba2bc5..1b2e9f6 100644
    /** Present only when the film has a validated research session. */
    sessionInvite?: SessionInvite;
    bondsInvite?: SessionInvite;
-@@ -381,7 +389,10 @@ function OpeningKnowledgeDiagram() {
+@@ -381,7 +393,10 @@ function OpeningKnowledgeDiagram() {
    );
  }
  
@@ -85,7 +58,7 @@ index bba2bc5..1b2e9f6 100644
  const trumanStillPlacement: Record<string, string> = {
    "truman-article-anchor-rain": "truman-article-machine-rain",
    "truman-article-anchor-ghost": "truman-article-machine-4",
-@@ -401,13 +412,15 @@ const trumanStillPlacement: Record<string, string> = {
+@@ -401,13 +416,15 @@ const trumanStillPlacement: Record<string, string> = {
    "truman-article-anchor-nothing-left": "truman-article-morality-4",
  };
  
@@ -103,7 +76,7 @@ index bba2bc5..1b2e9f6 100644
        if (!item.still || !target || !targets.has(target)) return true;
        placements.set(target, [...(placements.get(target) ?? []), item]);
        return false;
-@@ -420,19 +433,24 @@ function readingBlocks(section: ArticleSection): ArticleBlock[] {
+@@ -420,19 +437,24 @@ function readingBlocks(section: ArticleSection): ArticleBlock[] {
    });
  }
  
@@ -133,7 +106,7 @@ index bba2bc5..1b2e9f6 100644
          <SessionInvitation invite={props.sessionInvite} />
        ) : null}
      </>
-@@ -453,6 +471,7 @@ export function ArticleView({
+@@ -453,6 +475,7 @@ export function ArticleView({
    moduleHeadings,
    entryPlate,
    sceneStudyEntry,
@@ -141,7 +114,7 @@ index bba2bc5..1b2e9f6 100644
    sessionInvite,
    bondsInvite,
  }: ArticleViewProps) {
-@@ -495,6 +514,11 @@ export function ArticleView({
+@@ -495,6 +518,11 @@ export function ArticleView({
            <Link className="microLabel" href={`/films/${filmSlug}/making`}>Как это снимали →</Link>
            <a className="microLabel" href="#film-evidence-appendix">Сцены и источники ↓</a>
          </div>
@@ -153,7 +126,7 @@ index bba2bc5..1b2e9f6 100644
        </header>
  
        <ReadingOutline sections={readingSections} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
-@@ -514,14 +538,14 @@ export function ArticleView({
+@@ -514,14 +542,14 @@ export function ArticleView({
            <div className="articleBody">
              {/* Projection keeps every block in its original section order; the
                  compact position key avoids serializing long editorial IDs twice. */}
@@ -167,12 +140,12 @@ index bba2bc5..1b2e9f6 100644
                    contextSourcesById={contextSourcesById} formatTimecode={formatTimecode} />
                  {sceneStudyEntry && sceneStudyEntry.anchorBlockId === block.id ? (
 -                  <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} />
-+                  <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} requiredLabel={sceneStudyEntry.raisesTo} />
++                  <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} requiredLabel={sceneStudyEntry.raisesTo} gateLabel={sceneStudyEntry.gateLabel} />
                  ) : null}
                </Fragment>
              ))}
 diff --git a/src/components/film-article/film-article-reading.tsx b/src/components/film-article/film-article-reading.tsx
-index 1003a5c..ad1c9ff 100644
+index 1003a5c..4897a04 100644
 --- a/src/components/film-article/film-article-reading.tsx
 +++ b/src/components/film-article/film-article-reading.tsx
 @@ -9,7 +9,8 @@ import { listSceneStudies } from "@/data/scene-studies";
@@ -185,7 +158,7 @@ index 1003a5c..ad1c9ff 100644
  import type { FilmPackage } from "@/lib/film-package";
  import type { SessionInvite } from "@/components/film-session/session-invitation";
  
-@@ -25,15 +26,37 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
+@@ -25,15 +26,40 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
    });
    const finalModule = filmPackage.modules.find(module => module.kind === "final-synthesis");
    const finalProjection = finalModule ? projectFilmModule(finalModule, spoilerLevel) : null;
@@ -216,6 +189,9 @@ index 1003a5c..ad1c9ff 100644
          standfirst: primaryStudy.standfirst,
          anchorBlockId: primaryStudy.articleAnchorBlockId,
 +        raisesTo: studyRaisesTo,
++        // The gate itself, not the reader's level: the entry has to be able to
++        // name the price exactly whether the door is open or rising.
++        gateLabel: spoilerLevelName(primaryStudy.minimumSpoilerLevel),
        }
      : undefined;
 +  const doorRow = {
@@ -225,7 +201,7 @@ index 1003a5c..ad1c9ff 100644
    const breadcrumbSchema = {
      "@context": "https://schema.org",
      "@type": "BreadcrumbList",
-@@ -73,7 +96,8 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
+@@ -73,7 +99,8 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
            filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.heading]),
          )}
          entryPlate={<FilmEntryPlate filmPackage={filmPackage} />}
@@ -306,10 +282,10 @@ index d61abd4..4609440 100644
        cancelAnimationFrame(frame);
        observer?.disconnect();
 diff --git a/src/components/film-study/study-entry.tsx b/src/components/film-study/study-entry.tsx
-index 6d8498f..2ce0d41 100644
+index 6d8498f..3ec8054 100644
 --- a/src/components/film-study/study-entry.tsx
 +++ b/src/components/film-study/study-entry.tsx
-@@ -4,9 +4,27 @@ import Link from "next/link";
+@@ -4,9 +4,41 @@ import Link from "next/link";
   * Inline entry from the reading layer into a scene study. It appears next to the
   * paragraph that argues the scene, so the invitation to investigate arrives at
   * the moment the reader is already thinking about it. Server-rendered: the link
@@ -317,11 +293,12 @@ index 6d8498f..2ce0d41 100644
 + * works without scripting and carries the reader's own spoiler level — never a
 + * higher one, because the study route's gate page is where a raise is asked for.
 + *
-+ * The copy is honest about the price. A study is gated, and when the reader is
-+ * below that gate this entry says, before the click, which level the gate will
-+ * ask about and that accepting it is the reader's own choice. A door that
-+ * arrives pre-authorised is not a quieter door: it is a different promise from
-+ * the one the spoiler control makes, and it skips the page that asks.
++ * The copy is honest about the price, in both directions. Below the gate it says
++ * which level will be asked about and that accepting it is the reader's own
++ * choice. At or above the gate it says there is no raise, and names the gate so
++ * the sentence is checkable rather than reassuring. A hardcoded "significant
++ * spoilers" did neither: it overstated the cost for a reader who had already
++ * paid it, and it never warned the reader who had not.
   */
 -export function StudyEntry({ href, title, standfirst }: { href: string; title: string; standfirst: string }) {
 +export function StudyEntry({
@@ -329,23 +306,40 @@ index 6d8498f..2ce0d41 100644
 +  title,
 +  standfirst,
 +  requiredLabel,
++  gateLabel,
 +}: {
 +  href: string;
 +  title: string;
 +  standfirst: string;
 +  /** Set only when opening this study raises the reader's current spoiler level. */
 +  requiredLabel?: string;
++  /**
++   * The level the study is gated at, named in the reader's terms.
++   *
++   * The previous copy printed "значительные спойлеры" unconditionally, and it is
++   * wrong wherever the gate is not MAJOR: the one canonical study is gated at
++   * MAJOR, so a reader at MAJOR, ENDING or FULL is inside the gate and the entry
++   * claimed a cost they had already paid — while a reader at NONE was told the
++   * same thing with no mention that the level would rise. Measured on
++   * `c54249a`: door falls `rises` at NONE/MINOR and `open` at MAJOR/ENDING/FULL,
++   * and the copy said "значительные спойлеры" in all five.
++   */
++  gateLabel: string;
 +}) {
    return (
      <aside className="studyEntry" aria-labelledby="study-entry-title">
        <div className="studyEntryOrb" aria-hidden="true">
-@@ -29,7 +47,9 @@ export function StudyEntry({ href, title, standfirst }: { href: string; title: s
+@@ -29,7 +61,13 @@ export function StudyEntry({ href, title, standfirst }: { href: string; title: s
            Открыть двойную экспозицию
            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
          </Link>
 -        <small>≈ 5–8 минут · значительные спойлеры · интерактивное исследование с опорами</small>
 +        <small>
-+          ≈ 5–8 минут · {requiredLabel ? `откроется на уровне «${requiredLabel}» — это ваш выбор` : "значительные спойлеры"} · интерактивное исследование с опорами
++          ≈ 5–8 минут ·{" "}
++          {requiredLabel
++            ? `откроется на уровне «${requiredLabel}» — это ваш выбор`
++            : `без подъёма уровня: он у вас уже не ниже «${gateLabel}»`}{" "}
++          · интерактивное исследование с опорами
 +        </small>
        </div>
      </aside>
@@ -805,7 +799,7 @@ diff --git a/tests/study-door-price.test.ts b/tests/study-door-price.test.ts
 new file mode 100644
 --- /dev/null
 +++ b/tests/study-door-price.test.ts
-@@ -0,0 +1,80 @@
+@@ -0,0 +1,108 @@
 +import test from "node:test";
 +import assert from "node:assert/strict";
 +import { createElement } from "react";
@@ -868,7 +862,8 @@ new file mode 100644
 +      href: "/films/the-truman-show/study/kitchen?spoilers=none",
 +      title: "Кухня: одна сцена — два фильма",
 +      standfirst: "Сцена, которая раскрывает поворот.",
-+      requiredLabel: "значительные спойлеры",
++      requiredLabel: "середина фильма",
++      gateLabel: "середина фильма",
 +    }),
 +  );
 +  assert.ok(
@@ -882,9 +877,36 @@ new file mode 100644
 +      href: "/films/the-truman-show/study/kitchen?spoilers=major",
 +      title: "Кухня: одна сцена — два фильма",
 +      standfirst: "Сцена, которая раскрывает поворот.",
++      gateLabel: "середина фильма",
 +    }),
 +  );
 +  assert.ok(!open.includes("откроется на уровне"), "an open door must not warn about a raise that is not happening");
++  // And it must not claim a cost the reader has already paid either. Measured on
++  // c54249a: the copy said "значительные спойлеры" at every level, which is wrong
++  // at MAJOR, ENDING and FULL, where the door is `open` and raises nothing.
++  assert.ok(!open.includes("значительные спойлеры"), "an open door must not describe a cost the reader already paid");
++  assert.ok(open.includes("середина фильма"), "the exact gate must still be named, so the sentence is checkable");
++});
++
++test("the entry names the study's own gate, not a hardcoded phrase, in both states", () => {
++  // A second gate at a different level: if the copy is hardcoded, the label
++  // cannot follow the data.
++  const entry = (gateLabel: string, requiredLabel?: string) => renderToStaticMarkup(
++    createElement(StudyEntry, {
++      href: "/films/the-truman-show/study/kitchen?spoilers=none",
++      title: "Кухня: одна сцена — два фильма",
++      standfirst: "Сцена, которая раскрывает поворот.",
++      gateLabel,
++      requiredLabel,
++    }),
++  );
++  const majorGate = entry("середина фильма", "середина фильма");
++  assert.ok(majorGate.includes("середина фильма"), "the gate's own name must appear");
++  assert.ok(!majorGate.includes("финал"), "no unrelated level may leak into the sentence");
++
++  const endingGate = entry("финал", "финал");
++  assert.ok(endingGate.includes("финал"), "a differently gated study must name its own level");
++  assert.ok(!endingGate.includes("значительные спойлеры"), "the hardcoded phrase must be gone");
 +});
 diff --git a/tests/absence-notice-render.test.ts b/tests/absence-notice-render.test.ts
 new file mode 100644
