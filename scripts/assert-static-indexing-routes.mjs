@@ -53,6 +53,20 @@ function walk(dir, out = []) {
 }
 
 /** True when this file or one of its ancestor segment layouts declares robots. */
+/**
+ * Source text with comments removed, so a `robots:` mentioned in prose is not an
+ * answer. Found by my own attack: deleting the real robots block from
+ * `labs/layout.tsx` while leaving `// robots: { index: false }` in a comment kept
+ * the guard green — the same representation-for-semantics defect the whole file
+ * exists to catch, inside the file itself.
+ */
+function stripComments(source) {
+  return source
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/^\s*\/\/.*$/gm, "")
+    .replace(/(^|[^:])\/\/.*$/gm, "$1");
+}
+
 function declaresOwnRobots(page, root) {
   // Absolute from the first step: a relative page path with an absolute
   // appRoot never compares equal, so the walk used to reach the root layout
@@ -69,7 +83,7 @@ function declaresOwnRobots(page, root) {
       if (atAppRoot && name === "layout.tsx") continue;
       const candidate = join(dir, name);
       if (!existsSync(candidate)) continue;
-      const source = readFileSync(candidate, "utf8");
+      const source = stripComments(readFileSync(candidate, "utf8"));
       // A `robots` key alone is not an answer at request time. What matters is
       // whether it is COMPUTED when the route renders — a generateMetadata, or a
       // call to the switch — or a literal frozen at build. PARALLAX's point, and
@@ -123,7 +137,7 @@ export function findUnswitchedRobots(pages, root = process.cwd()) {
   for (const given of pages) {
     const page = resolve(root, given);
     if (!existsSync(page)) continue;
-    const source = readFileSync(page, "utf8");
+    const source = stripComments(readFileSync(page, "utf8"));
     if (!/\brobots\s*:/.test(source)) continue;
     // The switch may be reached through the route's own import or a helper it
     // calls; require the family that eventually reads it.
@@ -144,7 +158,7 @@ function routeOf(appDir, page) {
   return "/" + relative(appDir, page).split("\\").join("/").replace(/\/page\.tsx$/, "").replace(/^page\.tsx$/, "");
 }
 
-export function findFrozenRobots(pages, root = process.cwd()) {
+export function findFrozenRobots(pages, root = process.cwd(), advertised = new Set(sitemapRoutes(root))) {
   const appDir = resolve(root, APP_DIR);
   const violations = [];
   for (const given of pages) {
@@ -177,9 +191,26 @@ export function findFrozenRobots(pages, root = process.cwd()) {
     // index,follow against robots.txt Disallow: /. Request-time evaluation needs
     // BOTH a computed answer AND request rendering. A permanent noindex is the only
     // exception, because it cannot contradict robots.txt whatever the build did.
+    // A permanent `index: false` is legitimate ONLY for a route the sitemap does
+    // not advertise. Found by attacking my own guard: `/methodology` — which IS in
+    // sitemap.xml — silently switched to a hardcoded `robots: { index: false }`
+    // passed, because the earlier rule accepted any permanent noindex. A route the
+    // sitemap invites crawlers to must derive its answer from the switch, or it is
+    // the same contradiction from the other side.
+    const advertisedHere = advertised.has(route);
+    const closedButAdvertised = declares.permanentlyClosed && advertisedHere;
     const answersAtRequestTime =
       declares.declared &&
+      !closedButAdvertised &&
       (requestRendered || (!optedOut && declares.permanentlyClosed));
+    // The advertised-and-hardcoded-noindex contradiction is independent of how the
+    // route renders: a request-rendered page that always says noindex is still a
+    // sitemap that invites crawlers to a page that refuses them. Checked BEFORE the
+    // request-rendered shortcut, which is what hid it.
+    if (closedButAdvertised) {
+      violations.push({ route, page, reason: "closed-but-advertised" });
+      continue;
+    }
     if (requestRendered || noCache) continue;
     if (answersAtRequestTime) continue;
     violations.push({
@@ -189,7 +220,9 @@ export function findFrozenRobots(pages, root = process.cwd()) {
         ? "force-static"
         : declares.declared
           ? "frozen-answer" // it declares robots, but nothing makes it request-rendered
-          : "inherits",
+          : closedButAdvertised
+            ? "closed-but-advertised"
+            : "inherits",
     });
   }
   return violations;
@@ -220,9 +253,11 @@ if (invokedDirectly) {
       const because =
         reason === "frozen-answer"
           ? "declares robots but is still prerendered, so that answer is computed once at build"
-          : reason === "force-static"
-            ? 'is marked `dynamic = "force-static"`, which opts out of request rendering'
-            : "declares no robots";
+          : reason === "closed-but-advertised"
+            ? "is listed in sitemap.xml but hardcodes `index: false`, so the sitemap and the page disagree"
+            : reason === "force-static"
+              ? 'is marked `dynamic = "force-static"`, which opts out of request rendering'
+              : "declares no robots";
       console.error(
         `static indexing assertion: ${route} ${because} (${page}).\n` +
           `  The root layout computes robots when its module is evaluated — at build time\n` +

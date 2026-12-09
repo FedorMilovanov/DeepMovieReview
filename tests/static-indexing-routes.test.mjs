@@ -308,3 +308,55 @@ export default function P() { return null; }
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("an advertised route may not hardcode index:false — sitemap and page must agree", () => {
+  // Third hole, found by attacking my own guard rather than waiting for a reviewer.
+  // /methodology is listed in sitemap.xml; hardcoding `robots: { index: false }` on
+  // it (even while request-rendered) told crawlers "come in" and "go away" at once.
+  // The earlier rule accepted ANY permanent noindex — correct for /labs/*, wrong
+  // for anything the sitemap advertises.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/sitemap.ts": `export default function sitemap() { return [{ url: \`\${origin}/methodology\` }]; }\n`,
+      "src/app/methodology/page.tsx": `export const dynamic = "force-dynamic";
+export const metadata = { robots: { index: false, follow: false } };
+export default function M() { return null; }
+`,
+      "src/app/labs/page.tsx": `export const metadata = { robots: { index: false, follow: false } };
+export default function L() { return null; }
+`,
+    });
+    const violations = findFrozenRobots(
+      ["src/app/methodology/page.tsx", "src/app/labs/page.tsx"],
+      root,
+      new Set(["/methodology"]),
+    );
+    assert.deepEqual(violations.map((v) => v.route), ["/methodology"],
+      "only the advertised route is a contradiction; /labs is legitimately closed");
+    assert.equal(violations[0].reason, "closed-but-advertised");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a robots: mentioned only in a comment is not a declaration", () => {
+  // Also found by attacking the guard: deleting the real robots block from
+  // labs/layout.tsx while leaving the text in a comment kept it green.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/prose/page.tsx": `// robots: { index: false } documented only
+export const metadata = {};
+export default function P() { return null; }
+`,
+    });
+    const violations = findFrozenRobots(["src/app/prose/page.tsx"], root, new Set());
+    assert.deepEqual(violations.map((v) => v.route), ["/prose"],
+      "a comment cannot suppress a declaration the code does not make");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
