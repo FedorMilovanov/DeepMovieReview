@@ -1,0 +1,490 @@
+[
+  {
+    "level": "none",
+    "w": 390,
+    "milestones": [
+      {
+        "frac": 0,
+        "scrollY": 0,
+        "scrollMax": 4821,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": null,
+        "match": false,
+        "readingLine": 236,
+        "sectionCount": 1
+      },
+      {
+        "frac": 0.25,
+        "scrollY": 1205,
+        "scrollMax": 4821,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": "truman-article-method",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 1
+      },
+      {
+        "frac": 0.5,
+        "scrollY": 2411,
+        "scrollMax": 4821,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": "truman-article-method",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 1
+      },
+      {
+        "frac": 0.75,
+        "scrollY": 3616,
+        "scrollMax": 4821,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": "truman-article-method",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 1
+      },
+      {
+        "frac": 1,
+        "scrollY": 4821,
+        "scrollMax": 4821,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": "truman-article-method",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 1
+      }
+    ]
+  },
+  {
+    "level": "none",
+    "w": 1440,
+    "milestones": [
+      {
+        "frac": 0,
+        "scrollY": 0,
+        "scrollMax": 4571,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": null,
+        "match": false,
+        "readingLine": 252,
+        "sectionCount": 1
+      },
+      {
+        "frac": 0.25,
+        "scrollY": 1143,
+        "scrollMax": 4571,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": null,
+        "match": false,
+        "readingLine": 252,
+        "sectionCount": 1
+      },
+      {
+        "frac": 0.5,
+        "scrollY": 2286,
+        "scrollMax": 4571,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": "truman-article-method",
+        "match": true,
+        "readingLine": 252,
+        "sectionCount": 1
+      },
+      {
+        "frac": 0.75,
+        "scrollY": 3428,
+        "scrollMax": 4571,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": "truman-article-method",
+        "match": true,
+        "readingLine": 252,
+        "sectionCount": 1
+      },
+      {
+        "frac": 1,
+        "scrollY": 4571,
+        "scrollMax": 4571,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": "truman-article-method",
+        "match": true,
+        "readingLine": 252,
+        "sectionCount": 1
+      }
+    ]
+  },
+  {
+    "level": "minor",
+    "w": 390,
+    "milestones": [
+      {
+        "frac": 0,
+        "scrollY": 0,
+        "scrollMax": 10957,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": null,
+        "match": false,
+        "readingLine": 236,
+        "sectionCount": 2
+      },
+      {
+        "frac": 0.25,
+        "scrollY": 2666,
+        "scrollMax": 10957,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": "truman-article-method",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 2
+      },
+      {
+        "frac": 0.5,
+        "scrollY": 5385,
+        "scrollMax": 10957,
+        "ariaCurrentHref": "#truman-article-machine",
+        "ariaCurrentText": "02Когда привычный мир начина",
+        "geometryActiveSection": "truman-article-machine",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 2
+      },
+      {
+        "frac": 0.75,
+        "scrollY": 8121,
+        "scrollMax": 10957,
+        "ariaCurrentHref": "#truman-article-machine",
+        "ariaCurrentText": "02Когда привычный мир начина",
+        "geometryActiveSection": "truman-article-machine",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 2
+      },
+      {
+        "frac": 1,
+        "scrollY": 10957,
+        "scrollMax": 10957,
+        "ariaCurrentHref": "#truman-article-machine",
+        "ariaCurrentText": "02Когда привычный мир начина",
+        "geometryActiveSection": "truman-article-machine",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 2
+      }
+    ]
+  },
+  {
+    "level": "minor",
+    "w": 1440,
+    "milestones": [
+      {
+        "frac": 0,
+        "scrollY": 0,
+        "scrollMax": 10455,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": null,
+        "match": false,
+        "readingLine": 252,
+        "sectionCount": 2
+      },
+      {
+        "frac": 0.25,
+        "scrollY": 2543,
+        "scrollMax": 10455,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": "truman-article-method",
+        "match": true,
+        "readingLine": 252,
+        "sectionCount": 2
+      },
+      {
+        "frac": 0.5,
+        "scrollY": 5150,
+        "scrollMax": 10455,
+        "ariaCurrentHref": "#truman-article-machine",
+        "ariaCurrentText": "02Когда привычный мир начина",
+        "geometryActiveSection": "truman-article-machine",
+        "match": true,
+        "readingLine": 252,
+        "sectionCount": 2
+      },
+      {
+        "frac": 0.75,
+        "scrollY": 7762,
+        "scrollMax": 10455,
+        "ariaCurrentHref": "#truman-article-machine",
+        "ariaCurrentText": "02Когда привычный мир начина",
+        "geometryActiveSection": "truman-article-machine",
+        "match": true,
+        "readingLine": 252,
+        "sectionCount": 2
+      },
+      {
+        "frac": 1,
+        "scrollY": 10455,
+        "scrollMax": 10455,
+        "ariaCurrentHref": "#truman-article-machine",
+        "ariaCurrentText": "02Когда привычный мир начина",
+        "geometryActiveSection": "truman-article-machine",
+        "match": true,
+        "readingLine": 252,
+        "sectionCount": 2
+      }
+    ]
+  },
+  {
+    "level": "major",
+    "w": 390,
+    "milestones": [
+      {
+        "frac": 0,
+        "scrollY": 0,
+        "scrollMax": 24634,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": null,
+        "match": false,
+        "readingLine": 236,
+        "sectionCount": 6
+      },
+      {
+        "frac": 0.25,
+        "scrollY": 5228,
+        "scrollMax": 24634,
+        "ariaCurrentHref": "#truman-article-machine",
+        "ariaCurrentText": "02Когда привычный мир начина",
+        "geometryActiveSection": "truman-article-machine",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 6
+      },
+      {
+        "frac": 0.5,
+        "scrollY": 11060,
+        "scrollMax": 24634,
+        "ariaCurrentHref": "#truman-article-cast",
+        "ariaCurrentText": "03Мечта, страх и люди, котор",
+        "geometryActiveSection": "truman-article-cast",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 6
+      },
+      {
+        "frac": 0.75,
+        "scrollY": 17177,
+        "scrollMax": 24634,
+        "ariaCurrentHref": "#truman-article-bonds",
+        "ariaCurrentText": "04Любовь и дружба, в которых",
+        "geometryActiveSection": "truman-article-bonds",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 6
+      },
+      {
+        "frac": 1,
+        "scrollY": 24634,
+        "scrollMax": 24634,
+        "ariaCurrentHref": "#truman-article-bonds",
+        "ariaCurrentText": "04Любовь и дружба, в которых",
+        "geometryActiveSection": "truman-article-duel-promise",
+        "match": false,
+        "readingLine": 236,
+        "sectionCount": 6
+      }
+    ]
+  },
+  {
+    "level": "major",
+    "w": 1440,
+    "milestones": [
+      {
+        "frac": 0,
+        "scrollY": 0,
+        "scrollMax": 21916,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": null,
+        "match": false,
+        "readingLine": 252,
+        "sectionCount": 6
+      },
+      {
+        "frac": 0.25,
+        "scrollY": 4827,
+        "scrollMax": 21916,
+        "ariaCurrentHref": "#truman-article-machine",
+        "ariaCurrentText": "02Когда привычный мир начина",
+        "geometryActiveSection": "truman-article-machine",
+        "match": true,
+        "readingLine": 252,
+        "sectionCount": 6
+      },
+      {
+        "frac": 0.5,
+        "scrollY": 10054,
+        "scrollMax": 21916,
+        "ariaCurrentHref": "#truman-article-machine",
+        "ariaCurrentText": "02Когда привычный мир начина",
+        "geometryActiveSection": "truman-article-machine",
+        "match": true,
+        "readingLine": 252,
+        "sectionCount": 6
+      },
+      {
+        "frac": 0.75,
+        "scrollY": 15448,
+        "scrollMax": 21916,
+        "ariaCurrentHref": "#truman-article-bonds",
+        "ariaCurrentText": "04Любовь и дружба, в которых",
+        "geometryActiveSection": "truman-article-bonds",
+        "match": true,
+        "readingLine": 252,
+        "sectionCount": 6
+      },
+      {
+        "frac": 1,
+        "scrollY": 21916,
+        "scrollMax": 21916,
+        "ariaCurrentHref": "#truman-article-bonds",
+        "ariaCurrentText": "04Любовь и дружба, в которых",
+        "geometryActiveSection": "truman-article-duel-promise",
+        "match": false,
+        "readingLine": 252,
+        "sectionCount": 6
+      }
+    ]
+  },
+  {
+    "level": "full",
+    "w": 390,
+    "milestones": [
+      {
+        "frac": 0,
+        "scrollY": 0,
+        "scrollMax": 55193,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": null,
+        "match": false,
+        "readingLine": 236,
+        "sectionCount": 14
+      },
+      {
+        "frac": 0.25,
+        "scrollY": 10875,
+        "scrollMax": 55193,
+        "ariaCurrentHref": "#truman-article-cast",
+        "ariaCurrentText": "03Мечта, страх и люди, котор",
+        "geometryActiveSection": "truman-article-cast",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 14
+      },
+      {
+        "frac": 0.5,
+        "scrollY": 24091,
+        "scrollMax": 55193,
+        "ariaCurrentHref": "#truman-article-bonds",
+        "ariaCurrentText": "04Любовь и дружба, в которых",
+        "geometryActiveSection": "truman-article-duel-promise",
+        "match": false,
+        "readingLine": 236,
+        "sectionCount": 14
+      },
+      {
+        "frac": 0.75,
+        "scrollY": 37773,
+        "scrollMax": 55193,
+        "ariaCurrentHref": "#truman-article-morality",
+        "ariaCurrentText": "08Кто виноват и в чём",
+        "geometryActiveSection": "truman-article-morality",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 14
+      },
+      {
+        "frac": 1,
+        "scrollY": 55193,
+        "scrollMax": 55193,
+        "ariaCurrentHref": "#article-verdict",
+        "ariaCurrentText": "11Вердикт",
+        "geometryActiveSection": "article-verdict",
+        "match": true,
+        "readingLine": 236,
+        "sectionCount": 14
+      }
+    ]
+  },
+  {
+    "level": "full",
+    "w": 1440,
+    "milestones": [
+      {
+        "frac": 0,
+        "scrollY": 0,
+        "scrollMax": 47359,
+        "ariaCurrentHref": "#truman-article-method",
+        "ariaCurrentText": "01Звезда на тротуаре",
+        "geometryActiveSection": null,
+        "match": false,
+        "readingLine": 252,
+        "sectionCount": 14
+      },
+      {
+        "frac": 0.25,
+        "scrollY": 9332,
+        "scrollMax": 47359,
+        "ariaCurrentHref": "#truman-article-machine",
+        "ariaCurrentText": "02Когда привычный мир начина",
+        "geometryActiveSection": "truman-article-machine",
+        "match": true,
+        "readingLine": 252,
+        "sectionCount": 14
+      },
+      {
+        "frac": 0.5,
+        "scrollY": 20672,
+        "scrollMax": 47359,
+        "ariaCurrentHref": "#truman-article-bonds",
+        "ariaCurrentText": "04Любовь и дружба, в которых",
+        "geometryActiveSection": "truman-article-duel-promise",
+        "match": false,
+        "readingLine": 252,
+        "sectionCount": 14
+      },
+      {
+        "frac": 0.75,
+        "scrollY": 32593,
+        "scrollMax": 47359,
+        "ariaCurrentHref": "#truman-article-morality",
+        "ariaCurrentText": "08Кто виноват и в чём",
+        "geometryActiveSection": "truman-article-morality",
+        "match": true,
+        "readingLine": 252,
+        "sectionCount": 14
+      },
+      {
+        "frac": 1,
+        "scrollY": 47359,
+        "scrollMax": 47359,
+        "ariaCurrentHref": "#article-verdict",
+        "ariaCurrentText": "11Вердикт",
+        "geometryActiveSection": "article-verdict",
+        "match": true,
+        "readingLine": 252,
+        "sectionCount": 14
+      }
+    ]
+  }
+]
