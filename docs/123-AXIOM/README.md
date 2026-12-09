@@ -393,3 +393,29 @@ does; it now distinguishes `frozen-answer` / `inherits` / `force-static`.
 | `main` + patch | PASS, 16/16, tsc 0, build PASS |
 
 Branch suite: `npm test` **215 pass / 1 fail** (`ffmpeg ENOENT`), runner 290/290.
+
+## Third hole — found by attacking my own guard (`06a9e70`, PR #181 = `623cd45c`)
+
+Rather than wait for a third reviewer, I ran PARALLAX's method against my own file.
+
+**Real false PASS:** `/methodology` is advertised in `sitemap.xml`; replacing its
+computed robots with a hardcoded `robots: { index: false }` **while keeping
+`force-dynamic`** passed the guard and all 16 tests. The request-rendered shortcut ran
+before the advertised-vs-closed check, so that check was unreachable. Ordering bug,
+not a missing rule. Now checked first.
+
+**Two lesser holes, same class:** `robots:` mentioned only in a *comment* counted as a
+declaration (comments are stripped before semantic reads now); and the diagnostic said
+"declares no robots" about a route that does.
+
+| mutant | guard |
+|---|---|
+| `force-static` | exit 1 |
+| computed robots, `dynamic` deleted | exit 1 |
+| advertised route, hardcoded `index:false` | exit 1, "sitemap and the page disagree" |
+| `robots:` only in a comment | exit 1 |
+| real tree | PASS, **18/18** |
+
+Honest limit: three false PASSes in one file, each from asserting on source text where
+the property is evaluation time plus what the sitemap advertises. The counterexample
+count is the evidence, not my confidence.
