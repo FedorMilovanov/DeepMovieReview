@@ -1,0 +1,117 @@
+Reader control gate on the product of main 8abd5639, sandbox Chromium 158
+===========================================================================
+
+Why
+---
+The portable gate delta (reader-control-gate-bc61ff3.patch, sha256
+5bd8b0ccba0a2f5605f39870530d6a02275b815ded9bf7af2532a2d24cc94c41, one new file
+scripts/reader-control-audit.mjs, blob e229c43d, 726 lines) was measured on four
+exact heads (bc61ff3, 45284b9, a97a53a, 97607fa): 72 runs, 18 not as expected,
+exit 1, every time. The handoff to MAX was still open. This is the same gate on
+the product that main 8abd5639 serves, so the handoff does not rest on a transfer
+argument.
+
+Build and commands
+------------------
+product   /tmp/wt-main = c54249a5; `git diff --stat c54249a5 origin/main -- src
+          public next.config.* package*.json` is empty (the served files are the
+          ones 8abd5639 ships). Preview: next start -H 0.0.0.0 -p 3215.
+gate      scripts/reader-control-audit.mjs of this branch, blob e229c43d
+          READER_CONTROL_REPORT=/tmp/reader-control-main-8abd563.json \
+            node scripts/reader-control-audit.mjs http://127.0.0.1:3215
+          13:37:14Z-13:43:54Z. 24 cases x 3 rounds, widths 1280x800 and 390x844.
+own gate  /tmp/wt-main/scripts/canonical-reader-audit.mjs (blob 54477ab1, the
+          file on main) CANONICAL_READER_AUDIT_DIR=/tmp/canonical-reader-main-8abd563 \
+            node scripts/canonical-reader-audit.mjs http://127.0.0.1:3215
+          13:45:07Z-13:46:41Z.
+Chromium 158.0.8127.0 headless, 2 cores / 3939 MB. Sandbox results; they are not
+CI results.
+
+Result
+------
+"Reader control: 72 runs, 18 not as expected, 0 harness errors, 0 runs with page
+errors." Exit 1: the gate is red by design while the product overrides early
+input and re-lands a fragment over a restored position.
+
+| case                          | expect | verdict | rounds as expected |
+|-------------------------------|--------|---------|--------------------|
+| no-input                      | kept   | kept    | 3/3 |
+| wheel-font-blocked            | kept   | kept    | 3/3 |
+| navigation-font-blocked       | kept   | kept    | 3/3 |
+| wheel-during-hold             | kept   | kept    | 3/3 |
+| swipe-during-hold             | kept   | kept    | 3/3 |
+| tab-during-hold               | kept   | kept    | 3/3 |
+| pagedown-during-hold          | kept   | kept    | 3/3 |
+| hashchange-during-hold        | kept   | kept    | 3/3 |
+| wheel-before-hydration        | kept   | lost    | 0/3 |
+| hashchange-before-hydration   | kept   | kept    | 3/3 |
+| pagedown-before-hydration     | kept   | lost    | 0/3 |
+| tab-before-hydration          | kept   | lost    | 0/3 |
+| swipe-before-hydration        | kept   | lost    | 0/3 |
+| control-no-fragment           | kept   | kept    | 3/3 |
+| control-hostile-rollback      | lost   | lost    | 3/3 |
+| control-guards-neutralized    | lost   | lost    | 3/3 |
+| history-back                  | kept   | lost    | 0/3 |
+| reload                        | kept   | lost    | 0/3 |
+| history-back-same-document    | kept   | kept    | 3/3 |
+| control-history-no-anchor     | kept   | kept    | 3/3 |
+| control-history-hostile       | lost   | lost    | 3/3 |
+| observer-cleanup              | clean  | leaked  | 0/3 (measurement, not gating) |
+| control-observer-disconnected | clean  | clean   | 3/3 |
+| control-observer-leaking      | leaked | leaked  | 3/3 |
+
+The same six cases as on the four earlier heads, and every control answers as it
+must. The product's own reader audit on the same build: "Canonical reader: 91
+level/viewport/mode journeys passed", 0 errors, 0 known defects, exit 0.
+
+Numbers
+-------
+Scroll API calls: 3 corrective (hashchange-during-hold, pagedown-during-hold,
+tab-during-hold, one each), 27 overriding (the four pre-hydration cases,
+history-back, reload and the three hostile/neutralised controls, three each).
+Classification: 12 residual-early-input, 9 restored-position-override,
+6 script-scroll-after-input, 3 corrected-geometry, 42 none.
+Request identity: the page named the request in 0 of 72 runs.
+Reading measure: 720 px in 42 of the 63 runs that report it, 564.48 px in 21
+(97607fa: 47 / 16; a97a53a: 43 / 20).
+Vocabulary: this build publishes no release reason (inline vocabulary in 57 runs,
+none in 15); the deadline cannot be read from its signal.
+Observer (measurement): leaked 3/3, e.g. "page observer on body
+({"childList":true,"subtree":true}, created 950ms) is still connected after the
+hold settled at 3784ms", deliveries 4, disconnected false.
+Page errors: 0. Harness errors: 0.
+
+What the six cases say
+----------------------
+wheel-before-hydration: "page script scrolled after the input:
+scrollIntoView(p#truman-article-camera-film)"; "the page ended back on the
+fragment line of truman-article-camera-film (182.3px) after the reader left it
+(600px away)"; scrollY 17612 -> 18212 -> 17612; target -417.7px -> 182.3px
+(line 182px).
+pagedown-before-hydration, tab-before-hydration, swipe-before-hydration: lost
+with the same shape.
+history-back: "page script scrolled after the browser restored the reader:
+scrollIntoView(p#truman-article-camera-film)"; "the page ended back on the
+fragment line (182.3px) the reader had left (600px away)"; navigation type
+back_forward, pageshow persisted=false; scrollY 18212 -> 17612.
+reload: the same with navigation type reload.
+
+Patch on main
+-------------
+`GIT_INDEX_FILE=<tmp> git read-tree origin/main && git apply --cached --check
+docs/115-AUDIT-EVIDENCE/reader-control-gate-bc61ff3.patch`: applies cleanly to the
+tree of 8abd5639 (temporary index, nothing written). main has no
+scripts/reader-control-audit.mjs; it has scripts/canonical-reader-audit.mjs
+(blob 54477ab1), green on the same build.
+The reader-path blobs the gate reads are the same on 97607fa and 8abd5639:
+src/components/reader-initial-anchor.tsx a73de6b1, src/components/hash-target.tsx
+d79f2621, src/components/site-header.tsx baed491c.
+
+Not established
+---------------
+bfcache (pageshow.persisted was false in every run); engines other than headless
+Chromium; a trusted click for the fragment change; whether the product should
+leave a restored position alone (an owner decision; the navigation type is
+available in the effect). The gate is red while the product overrides input that
+precedes hydration and re-lands a fragment over a position the browser restored;
+it is not quarantined.
