@@ -1,0 +1,47 @@
+diff --git a/src/components/experience/verdict-core-lazy.tsx b/src/components/experience/verdict-core-lazy.tsx
+new file mode 100644
+index 0000000..cb27137
+--- /dev/null
++++ b/src/components/experience/verdict-core-lazy.tsx
+@@ -0,0 +1,30 @@
++"use client";
++
++import dynamic from "next/dynamic";
++
++import styles from "@/components/experience/verdict-core.module.css";
++
++// Async boundary for the verdict optics. verdict-core pulls three.js
++// (1.5 MB raw / 407 KB gzip); imported statically it lands in the film page's
++// shared client chunk group and is downloaded at every spoiler level, although
++// the final synthesis renders only where the verdict is on the page. A client
++// side dynamic import gives it its own chunk, fetched when the module mounts.
++// The component is a WebGL/WebGPU canvas with its own role="img" fallback, so
++// nothing is lost by skipping server rendering.
++export const VerdictCoreLazy = dynamic(
++  () => import("@/components/experience/verdict-core").then((mod) => mod.VerdictCore),
++  {
++    ssr: false,
++    // Same shell box as the real component, so the section keeps its height
++    // in server HTML and while the chunk loads: no shift when it mounts.
++    loading: () => (
++      <div
++        className={styles.shell}
++        role="img"
++        aria-label="Адаптивная кинематографическая визуализация вердикта"
++        data-render-visible="false"
++        data-optics="loading"
++      />
++    ),
++  },
++);
+diff --git a/src/components/film-modules/final-synthesis-view.tsx b/src/components/film-modules/final-synthesis-view.tsx
+index 8dc2138..592095d 100644
+--- a/src/components/film-modules/final-synthesis-view.tsx
++++ b/src/components/film-modules/final-synthesis-view.tsx
+@@ -1,5 +1,5 @@
+ import { ClaimLedgerNote } from "@/components/claim-ledger-note";
+-import { VerdictCore } from "@/components/experience/verdict-core";
++import { VerdictCoreLazy as VerdictCore } from "@/components/experience/verdict-core-lazy";
+ import type { FilmModuleRenderContext } from "@/components/film-modules/module-components";
+ import type { FinalSynthesisModule } from "@/lib/film-package";
+ import { confidenceLabels } from "@/lib/presentation-labels";
