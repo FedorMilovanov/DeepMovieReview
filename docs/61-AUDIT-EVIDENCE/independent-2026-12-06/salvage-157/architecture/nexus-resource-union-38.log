@@ -1,0 +1,50 @@
+✔ publisher preserves original mobile full-article screenshot on canonical and legacy routes (244.785111ms)
+✔ contrast launcher uses its own ready process, not a pre-existing server (1984.197736ms)
+✔ multipart evidence publishes and reads back a lossless receipt over 1,000 chunks (131.102204ms)
+✔ security evidence uses a distinct check and preserves a failed source verdict (1.376441ms)
+✔ eventually visible Checks annotations are verified without appending duplicates (1.212727ms)
+✔ permanently invisible annotations fail closed after a finite read-back budget (0.85951ms)
+✔ new GitHub checks reconcile a 404 whether the first PATCH committed or not (1.426285ms)
+✔ a transient annotation append is reconciled before any retry, including partial or complete writes (7.453502ms)
+✔ reconciliation covers previous pages and a transient read without duplicating a later batch (9.123895ms)
+✔ ambiguous or persistent annotation errors fail closed and retain the original source verdict (2.362186ms)
+✔ corrupt multipart read-back marks every created check failed (18.337711ms)
+✔ publisher and reader CLIs round-trip multipart evidence through a simulated Checks API (1281.535027ms)
+✔ historical iOS diagnostics keep only bounded transport errors from that step (2.608655ms)
+✔ historical app-shell diagnostics identify the step without copying arbitrary logs (0.362613ms)
+✔ optional recovery does not fail when no previous successful CI run exists (36.798239ms)
+✔ historical diagnostic reports only an earlier failed publication, never the current head (144.296844ms)
+✔ interrupted reading diagnostics expose the engine, revision and original failure (40.110486ms)
+✔ publisher errors before check creation are visible in workflow annotations (46.153599ms)
+✔ transport annotation reads are bounded and non-transport exceptions never retry (1.464806ms)
+✔ transport reconciliation preserves duplicate, changed, unstable and persistent failure guards (1.999034ms)
+✔ transport retries never replay check creation or final status updates (0.479218ms)
+✔ canonical checkpoint preserves errors, identity and recent rows (36.596782ms)
+✔ investigation array reports do not collapse to empty objects (73.051092ms)
+✔ explicit failures take precedence over auxiliary errors (35.362956ms)
+✔ incomplete JSON remains bounded and command-escaped (43.601109ms)
+✔ escaped UTF-8 annotation budget includes prefix for percent (37.654549ms)
+✔ escaped UTF-8 annotation budget includes prefix for CRLF (38.486604ms)
+✔ escaped UTF-8 annotation budget includes prefix for unicode (46.099161ms)
+✔ escaped UTF-8 annotation budget includes prefix for mixed (46.264966ms)
+✔ short escaped Unicode diagnostic is preserved without truncation (46.926875ms)
+✔ malformed raw log stays within escaped byte budget: "%" (50.821182ms)
+✔ malformed raw log stays within escaped byte budget: "\r\n" (42.297886ms)
+✔ malformed raw log stays within escaped byte budget: "Кадр🎬" (38.78632ms)
+✔ malformed raw log stays within escaped byte budget: "%\r\nКадр🎬" (38.887832ms)
+✔ large malformed diagnostic retains endpoints under a limited heap (177.23724ms)
+(node:5880) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<main-composition-fixture>/src/lib/evidence-review.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <main-composition-fixture>/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unknown and inherited ledger statuses reject before observation derivation (1.350733ms)
+✔ all four recorded ledger statuses preserve distinct material and outcome (0.314912ms)
+✔ valid ledger basis retains unsigned metadata rather than inventing a signature (0.650503ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5139.874922

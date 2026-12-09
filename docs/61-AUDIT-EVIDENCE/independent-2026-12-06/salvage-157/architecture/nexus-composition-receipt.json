@@ -1,0 +1,36 @@
+{
+  "base": "c54249a5d365587992cf62007021a0d0a901b52e",
+  "donor": "60487416706df36057ac75feaef4312f8a8eec13",
+  "selectedPaths": [
+    "scripts/run-contrast-audit.mjs",
+    "scripts/publish-a11y-evidence.mjs",
+    "tests/evidence-transfer.test.mjs"
+  ],
+  "selectedPatchSha256": "5f68c66221ac8557a9cee4ae86c4871085f76f07e30ce4d1ec212c56b3771880",
+  "publisherLibrary": "main preserved; not copied from old donor",
+  "results": [
+    {
+      "fixture": "main + selected three paths",
+      "pass": 25,
+      "fail": 0
+    },
+    {
+      "fixture": "above + existing resource replacement",
+      "pass": 35,
+      "fail": 0
+    },
+    {
+      "fixture": "above + three main transport tests appended verbatim",
+      "pass": 38,
+      "fail": 0
+    }
+  ],
+  "allMainTopLevelTransportTestNamesRetainedInUnion": true,
+  "droppedByWholeDonorTestReplacement": [
+    "transport annotation reads are bounded and non-transport exceptions never retry",
+    "transport reconciliation preserves duplicate, changed, unstable and persistent failure guards",
+    "transport retries never replay check creation or final status updates"
+  ],
+  "context": "Node24, partial main archive, detached git metadata at base; synthetic overlays only. Launcher tests exercise synthetic subprocesses/HTTP, not Next build or browsers.",
+  "limits": "Not a merged candidate, full donor branch acceptance, real GitHub publish, full npm/build/CI/browser/hosted. Main library retained deliberately; full donor tree was not proposed or tested. No replacement patch variant published."
+}
