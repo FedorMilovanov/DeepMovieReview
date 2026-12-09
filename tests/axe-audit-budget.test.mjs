@@ -89,11 +89,33 @@ test("a single hung route is bounded, so the audit continues instead of dying", 
 });
 
 test("the route budget cannot itself overrun the audit budget", () => {
+  // The previous version compared two constants from this same file
+  // (`route * 30 < audit`), which is an identity rather than a safety property:
+  // it holds for any pair where one exceeds the other, including pairs where
+  // neither can ever fire. That is exactly how 600 s x 30 routes = 300 min
+  // survived next to a 20-minute job cap. The property has to cross the file
+  // boundary, so the cap is read from the workflow.
   const source = readFileSync(AUDIT, "utf8");
-  const route = Number(/const ROUTE_BUDGET_MS = Number\(process\.env\.A11Y_ROUTE_BUDGET_MS \?\? (\d+)\)/.exec(source)[1]);
-  const audit = Number(/const AUDIT_BUDGET_MS = Number\(process\.env\.A11Y_BUDGET_MS \?\? (\d+) \* 60 \* 1000\)/.exec(source)[1]) * 60000;
-  // 3 engines x 2 widths x 5 routes, plus the extra scan states on two routes.
-  const routeCount = 3 * 2 * 5;
-  assert.ok(route * routeCount < audit,
-    `${routeCount} routes x ${route} ms exceeds the ${audit} ms audit budget`);
+  const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
+
+  // The watchdog must be derived from the job cap, not typed in.
+  assert.match(source, /const AUDIT_BUDGET_MS = Number\(process\.env\.A11Y_BUDGET_MS \?\? \(JOB_CAP_MINUTES - PUBLISH_RESERVE_MINUTES\) \* 60 \* 1000\)/,
+    "the audit budget must be derived from the job cap minus the publish reserve");
+  assert.match(source, /const JOB_CAP_MINUTES = Number\(process\.env\.A11Y_JOB_CAP_MINUTES \?\?/,
+    "the job cap must be overridable so the workflow and the audit cannot disagree silently");
+
+  // Every job that runs this file must leave room for the publish step.
+  const caps = [...workflow.matchAll(/timeout-minutes:\s*(\d+)/g)].map(m => Number(m[1]));
+  assert.ok(caps.length > 0, "the workflow must declare job caps");
+  const smallestCap = Math.min(...caps.filter(c => c >= 10));
+  const reserve = Number(/const PUBLISH_RESERVE_MINUTES = (\d+);/.exec(source)[1]);
+  assert.ok(reserve > 0, "a publish reserve is required or the watchdog cannot preserve evidence");
+  assert.ok(smallestCap - reserve > 0,
+    `the smallest ${smallestCap}-minute cap leaves nothing after a ${reserve}-minute publish reserve`);
+
+  // And the derived route budget must stay under the watchdog it lives in.
+  assert.match(source, /assert\.ok\(ROUTE_BUDGET_MS \* ROUTE_VISITS <= AUDIT_BUDGET_MS/,
+    "the route budget must be asserted against the watchdog, not only against another constant");
+  assert.doesNotMatch(source, /A11Y_ROUTE_BUDGET_MS \?\? 600000/,
+    "the route budget must not be a typed-in constant again");
 });

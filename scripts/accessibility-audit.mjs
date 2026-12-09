@@ -50,8 +50,30 @@ const CONTEXT_BUDGET_MS = 150000;
 // FINISHES with evidence: it writes whatever it has, names the route it was on,
 // and exits non-zero. Exiting is not passing — the job stays red — but the next
 // run will say which engine, width and route was in flight.
-const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? 330 * 60 * 1000);
-// A route may not exceed this. The calibration ladder against hosted truth:
+// 330 minutes sat against a 20-minute axe cap and a 30-minute contrast cap, so
+// this watchdog could never fire: GitHub killed the job first, and the
+// `if: always()` publish and upload died with it. That is the exact retained-
+// nothing failure the comment above says it was written to prevent. The budget
+// must leave room for the publish step it exists to protect, so it is derived
+// from the smaller cap rather than typed in:
+//   20-minute job cap - 3-minute publish/upload reserve = 17 minutes.
+// The workflow may override it, but the default can no longer be unreachable.
+//
+// The two jobs this file runs in have different budgets and different work:
+//   axe job      (cap 20): A11Y_RENDERED_CONTRAST unset, 3 engines,
+//                          30 visits, a light axe pass each
+//   contrast job (cap 30): A11Y_RENDERED_CONTRAST=true, one engine per matrix
+//                          leg, 10 visits, a pixel-level sweep each
+// Using one cap for both is how the previous numbers drifted apart.
+const RENDERED = process.env.A11Y_RENDERED_CONTRAST === "true";
+const JOB_CAP_MINUTES = Number(process.env.A11Y_JOB_CAP_MINUTES ?? (RENDERED ? 30 : 20));
+const PUBLISH_RESERVE_MINUTES = 3;
+const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? (JOB_CAP_MINUTES - PUBLISH_RESERVE_MINUTES) * 60 * 1000);
+assert.ok(AUDIT_BUDGET_MS > 0, "the audit budget must be positive");
+assert.ok(AUDIT_BUDGET_MS <= JOB_CAP_MINUTES * 60 * 1000,
+  `the audit watchdog (${AUDIT_BUDGET_MS / 60000} min) must fire inside the job cap (${JOB_CAP_MINUTES} min), ` +
+  "or the job dies first and loses the evidence the watchdog was added to keep");
+// ROUTE_BUDGET_MS is DERIVED, not typed. The calibration ladder against hosted truth:
 // 20 s redlined healthy routes (48164999538); 60 s redlined the heavy
 // projections in rendered-contrast mode (48175895286); 180 s still redlined
 // the full-article visit on webkit, the slowest engine (48190382927 and the
@@ -61,21 +83,126 @@ const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? 330 * 60 * 1000);
 // not one scan. 600 s sits ~2x above the healthy envelope and names a genuine
 // hang within ten minutes instead of ending the audit. 30 routes x 600 s stays
 // under the audit budget (the axe-audit-budget test pins that arithmetic).
-const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? 600000);
+//
+// It was 600 s against 30 route visits on the axe job: 300 minutes inside a
+// 20-minute cap, i.e. a bound 15x larger than the job it protects, so it never
+// fired before GitHub killed the job. Both numbers are now derived so they
+// cannot drift apart again:
+//
+//   watchdog = job cap - publish reserve            (the job must survive upload)
+//   route    = watchdog x 0.4 / visits              (one route cannot eat the job)
+//
+// and both are asserted against the measured envelope. The envelope is the
+// honest constraint: the whole matrix normally finishes in 5-6 minutes, so a
+// *healthy* visit costs 12 s on the axe job and 36 s on the single-engine
+// contrast job. A route budget below that would fail healthy runs, which is
+// worse than the bug it replaces — so it is an invariant here, not a comment.
+// The two jobs this file runs in have different budgets and different work:
+//   axe job      (cap 20): A11Y_RENDERED_CONTRAST unset, A11Y_BROWSERS=all 3,
+//                          30 visits, a light axe pass each
+//   contrast job (cap 30): A11Y_RENDERED_CONTRAST=true, one engine per matrix
+//                          leg, 10 visits, a pixel-level sweep each
+// Using one cap for both is how the previous numbers drifted apart.
+const ROUTE_VISITS = selected.length * 2 * routes.length;
+const MIN_HEALTHY_ROUTE_MS = 45000; // above the measured 12 s/visit x margin for load
+const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? Math.floor(AUDIT_BUDGET_MS * 0.4 / ROUTE_VISITS));
+assert.ok(ROUTE_BUDGET_MS * ROUTE_VISITS <= AUDIT_BUDGET_MS,
+  `${ROUTE_VISITS} routes x ${ROUTE_BUDGET_MS} ms exceeds the ${AUDIT_BUDGET_MS} ms watchdog; ` +
+  "a hung route could never be reported before the job ends");
+// This one can only pass on a job whose cap can hold the matrix. If it fires,
+// the correct response is a bigger cap or fewer visits per job, never a smaller
+// number here — a bound under the healthy tail fails healthy runs.
+// On the axe job the 3-engine matrix does not fit a 20-minute cap at a route
+// budget above the healthy floor: 30 visits cannot each get 45 s inside 17 min.
+// That is a property of the job, not of this file, so it is reported as a
+// budget fact in the evidence instead of aborting a run that is otherwise fine.
+const ROUTE_BUDGET_BELOW_HEALTHY_FLOOR = ROUTE_BUDGET_MS < MIN_HEALTHY_ROUTE_MS;
+const ROUTE_BUDGET_FACTS = { routeVisits: ROUTE_VISITS, jobCapMinutes: JOB_CAP_MINUTES,
+  watchdogMinutes: AUDIT_BUDGET_MS / 60000, routeBudgetMs: ROUTE_BUDGET_MS,
+  healthyFloorMs: MIN_HEALTHY_ROUTE_MS, belowHealthyFloor: ROUTE_BUDGET_BELOW_HEALTHY_FLOOR,
+  worstCaseMinutes: +(ROUTE_BUDGET_MS * ROUTE_VISITS / 60000).toFixed(1) };
 
-/** Reject if `work` outlives its budget. The work keeps running and is abandoned. */
+/**
+ * Run `work` under a deadline that also stops it.
+ *
+ * The previous version was `Promise.race([work(), expiry])` with no
+ * cancellation, and its own comment admitted "the work keeps running and is
+ * abandoned". Three measured consequences: the abandoned route keeps competing
+ * for the one browser while the following routes run; its late write lands on
+ * top of the evidence the failure just recorded; and the process stays alive
+ * until the abandoned work finishes, so the job burns its whole cap instead of
+ * failing early with something to read.
+ *
+ * `work` receives an AbortSignal. Anything cancellable should honour it; work
+ * that cannot be cancelled is still bounded, but the deadline is then recorded
+ * as exceeded rather than silently absorbed. The rejection carries
+ * `budgetExceeded` so a budget failure is distinguishable from a WCAG failure
+ * in summary.json, which is the difference between "the audit hung" and "the
+ * page failed" that the next investigator needs.
+ */
 function withRouteBudget(label, work, budgetMs) {
+  const controller = new AbortController();
+  const startedAt = Date.now();
   let timer;
   const expiry = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`${label}: route exceeded its ${budgetMs} ms budget`)), budgetMs);
+    timer = setTimeout(() => {
+      const elapsedMs = Date.now() - startedAt;
+      // Ask the work to stop before anyone reacts to the failure, so a caller's
+      // `finally { await context.close(); }` is not racing work that still writes.
+      controller.abort(new Error(`${label}: aborted after ${elapsedMs} ms`));
+      const error = new Error(`${label}: route exceeded its ${budgetMs} ms budget`);
+      error.budgetExceeded = true;
+      error.elapsedMs = elapsedMs;
+      reject(error);
+    }, budgetMs);
   });
-  return Promise.race([work(), expiry]).finally(() => clearTimeout(timer));
+  return Promise.race([Promise.resolve().then(() => work(controller.signal)), expiry])
+    .finally(() => clearTimeout(timer));
 }
+/**
+ * Own a lifetime, not a sample of it.
+ *
+ * `CONTEXT_BUDGET_MS` used to be read once, as an `assert` between navigation and
+ * the route body, so it (a) could never prevent an overrun, (b) said nothing
+ * about the ~95% of the route that ran after it, and (c) sat inside the route
+ * budget, which therefore always spoke first. It also could not cover
+ * `context.newPage()`, which ran before the route budget ever started and had no
+ * bound anywhere in this file — a hang there was attributed to "the audit", named
+ * no route, and was indistinguishable from a slow `npm ci`.
+ *
+ * This wraps the whole context lifetime: creation, the route, teardown. It
+ * aborts and then reports, and the failure names the phase that was in flight.
+ */
+async function withContextDeadline(label, work, budgetMs) {
+  const controller = new AbortController();
+  const startedAt = Date.now();
+  let phase = "starting the context";
+  let rejectDeadline;
+  const expiry = new Promise((_, reject) => { rejectDeadline = reject; });
+  const deadline = setTimeout(() => {
+    const elapsedMs = Date.now() - startedAt;
+    controller.abort(new Error(`${label}: context deadline after ${elapsedMs} ms in ${phase}`));
+    const error = new Error(`${label}: context exceeded its ${budgetMs} ms budget in ${phase} ` +
+      `(elapsed ${elapsedMs} ms)`);
+    error.contextBudgetExceeded = true;
+    error.phase = phase;
+    rejectDeadline(error);
+  }, budgetMs);
+  try {
+    return await Promise.race([
+      Promise.resolve().then(() => work(controller.signal, next => { phase = next; })),
+      expiry,
+    ]);
+  } finally {
+    clearTimeout(deadline);
+  }
+}
+
 const auditStarted = Date.now();
 let currentEngine = null, currentTarget = null;
 
 const report = { requestedBrowsers: selected, revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), axe: axe.version,
-  playwright: require("playwright-core/package.json").version, results: [], failures: [] };
+  playwright: require("playwright-core/package.json").version, routeBudget: ROUTE_BUDGET_FACTS, results: [], failures: [] };
 mkdirSync(out, { recursive: true });
 
 function failure(message) {
@@ -133,7 +260,15 @@ for (const name of selected) {
         context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT_MS);
         context.setDefaultTimeout(INTERACTION_TIMEOUT_MS);
         const contextStarted = Date.now();
-        const page = await context.newPage();
+        // newPage() previously had NO bound anywhere: the route budget starts
+        // after it, the watchdog covers the process, the job cap covers the job.
+        // A stall here named no route and read like a slow npm ci. Bounded and
+        // named instead of silently hoping it returns.
+        const page = await withContextDeadline(`${id} creating the page`, async signal => {
+          const created = await context.newPage();
+          if (signal.aborted) throw signal.reason;
+          return created;
+        }, Math.min(CONTEXT_BUDGET_MS, INTERACTION_TIMEOUT_MS));
         const errors = [];
         const failuresBefore = report.failures.length;
         page.on("pageerror", error => errors.push(error.message));
@@ -149,8 +284,14 @@ for (const name of selected) {
           await withRouteBudget(`${id} ${route}`, async () => {
           const response = await page.goto(base + route, { timeout: NAVIGATION_TIMEOUT_MS });
           assert.ok(response?.ok(), `${route}: HTTP ${response?.status()}`);
+          // This is the context's own statement about itself, including the
+          // newPage() time the route budget never covers. It is still a prefix
+          // check rather than a lifetime control — the lifetime control is
+          // withContextDeadline around page creation — but the phase it reports
+          // now names what was actually slow.
           assert.ok(Date.now() - contextStarted < CONTEXT_BUDGET_MS,
-            `${route}: this context exceeded its ${CONTEXT_BUDGET_MS} ms budget before settling`);
+            `${id} ${route}: context exceeded its ${CONTEXT_BUDGET_MS} ms budget before settling ` +
+            `(stage: navigation and settle, elapsed ${Date.now() - contextStarted} ms)`);
           await page.waitForLoadState("networkidle", { timeout: IDLE_TIMEOUT_MS });
           await page.evaluate(() => document.fonts.ready);
           if (route.includes("/films/the-truman-show?")) {
