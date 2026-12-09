@@ -274,6 +274,31 @@ What did hold, measured: zero `дожд` in the visible part of the page; five i
 decoded payload; `alt=""` and no `aria-label`/`title`/`noscript`/`data-*` leaking;
 `#openSlot` hidden at rest, `hidden=false` and focus on the `h1` after the click.
 
+**Re-checked at the next tip (`ea84051`, blob `0236355`), both still present.** The
+branch moved one commit while this was being written, so the finding was re-measured
+rather than left as a claim about a stale file: same label, same payload `<h1>`, and
+still no `location.hash`/`hashchange` anywhere in the file. `pilot-minor.html` and
+`pilot-none.html` have no gate at all (`gateLink` absent, no payload), so the defect
+is local to the gated variant, not to the three-variant scheme.
+
+The fix offered for it is two edits, both to gate behaviour and neither to the prose
+(an anchored `str.replace` per edit, each anchor verified to occur exactly once):
+label the button with the payload's own `<h1>`, and reopen the slot when the page is
+loaded with `#open`. Since no browser can be downloaded in this sandbox — `playwright
+install` fails on the network — the page's own script was executed against a minimal
+DOM in `node:vm` instead of asserting from reading: label matches payload; cold load
+keeps the slot hidden and empty; a load with `#open` reopens it with the real title
+and hides the spent gate. The fixed file passes 3/3; the original fails on the label;
+a control with only the label fixed fails on the reload. Rendered output is **not**
+claimed — a DOM model proves gate logic, not layout, focus or `hashchange` delivery.
+
+**A correction to a source-level claim.** The review that passed this pilot stated
+"zero occurrences of the rain … in source". That is true of the visible markup layer
+and false of the file: `дожд` occurs 5 times in the payload at `ac593be` and 7 times at
+`ea84051`, all inside base64. The conclusion it supports — the reader sees nothing
+before the click — stands; the wording does not, and the next audit would look in the
+wrong place.
+
 Worth stating plainly for whoever owns that gate: the payload is 44 084 base64
 characters (**18,9 %** of the page) carrying a **170-word** chapter. Base64 keeps the
 chapter out of Ctrl+F and out of the visible text; it does not keep it out of the
