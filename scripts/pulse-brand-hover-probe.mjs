@@ -1,0 +1,13 @@
+import { chromium } from "playwright-core";
+const b = await chromium.launch({ executablePath: process.env.CHROME_BIN, args: ["--no-sandbox"] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const reqs = []; p.on("request", r => reqs.push(r.url()));
+await p.goto("http://127.0.0.1:3411/", { waitUntil: "networkidle" });
+const box = await p.locator("a.brand").boundingBox();
+await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.waitForTimeout(400);
+const anims = await p.evaluate(() => document.getAnimations().filter(a => a.effect?.target?.closest("a.brand")).map(a => ({ name: a.animationName, props: a.effect.getKeyframes().flatMap(k => Object.keys(k)).filter((v,i,s)=>!["offset","computedOffset","easing","composite"].includes(v)&&s.indexOf(v)===i) })));
+await p.mouse.move(5, 600); await p.waitForTimeout(600);
+const after = await p.evaluate(() => document.getAnimations().filter(a => a.effect?.target?.closest("a.brand")).length);
+const mp4 = reqs.filter(u => /\.mp4|\.webm/.test(u) && /brand|emblem|caustic|logo/i.test(u));
+console.log(JSON.stringify({ brandBox: { w: Math.round(box.width), h: Math.round(box.height) }, hoverAnimations: anims, animsAfterLeave: after, brandMediaRequests: mp4, totalRequests: reqs.length }));
+await b.close();

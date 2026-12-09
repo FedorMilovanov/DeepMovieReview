@@ -1,0 +1,25 @@
+diff --git a/src/components/movie-brand-mark.tsx b/src/components/movie-brand-mark.tsx
+index e1ce6a6..577ca40 100644
+--- a/src/components/movie-brand-mark.tsx
++++ b/src/components/movie-brand-mark.tsx
+@@ -1,7 +1,7 @@
+ "use client";
+ 
+ import { useEffect, useId, useRef } from "react";
+-import { SITE_NAME, SITE_SUBTITLE } from "@/data/site-identity";
++import { SITE_SUBTITLE } from "@/data/site-identity";
+ 
+ /** V7: one small SVG mark, no media downloads. The shell's ambient-media
+  * policy owns motion permission. The letters and subtitle have fixed bounds. */
+@@ -129,8 +129,10 @@ export function MovieBrandMark({ active, motionAllowed }: { active: boolean; mot
+       <path d="M8 39v9" stroke="#ffe0a2" strokeWidth=".65" opacity=".45"/>
+       </g>
+       </svg>
++      {/* No <title> here: the mark is aria-hidden and the link carries the
++          name. A <title> counts as visible text for the label-in-name check
++          and glued "MOVIE" to the subtitle, failing it on every page. */}
+       <svg className="movieWordmark" viewBox="0 0 244 80" aria-hidden="true">
+-      <title>{SITE_NAME}</title>
+       <defs>
+       <linearGradient id={id("word1-ivory")} x1="0" y1="0" x2="0" y2="1">
+       <stop stopColor="#fff8e9"/>

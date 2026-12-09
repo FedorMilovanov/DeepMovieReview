@@ -1,0 +1,11 @@
+FAIL chromium-1440-0 /
+FAIL chromium-1440-1 /films
+FAIL chromium-1440-2 /films/the-truman-show?spoilers=ENDING
+FAIL chromium-1440-3 /films/the-truman-show?spoilers=full
+FAIL chromium-1440-4 /films/the-truman-show/making
+FAIL chromium-390-0 /
+FAIL chromium-390-1 /films
+FAIL chromium-390-2 /films/the-truman-show?spoilers=ENDING
+FAIL chromium-390-3 /films/the-truman-show?spoilers=full
+FAIL chromium-390-4 /films/the-truman-show/making
+axe: 31 scans; 0 separate rendered assessments; 21 failures. Raw incomplete results retained; see a11y-report/summary.json.
