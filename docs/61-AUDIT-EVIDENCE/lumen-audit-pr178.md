@@ -379,6 +379,20 @@ Property-тест проверяет помощника, а не подключ�
 
 Прогон отменён в 03:43:55Z. Swift CodeQL `148008331633` — `cancelled` на 15.27 мин; Native iOS Safari `148008331743` — `failure` (30.73 мин): сначала `Native target did not settle or remained occluded (obs=28, ready=true, stable=1, …)` в `waitForStableNativeTarget`, затем XCUITest timeout SIGTERM; app-shell success (24.08 мин); Full CodeQL (javascript) success.
 
+### 10.5 Два inventory-guard'а: #178 и #176 — проверено исполнением на `30453b70`
+
+`tests/test-inventory.test.mjs` и `scripts/lib/test-inventory.mjs` из #176 (`bbad4e61`) запущены на голове `30453b70` без регистрации в `npm test`, поэтому единственное красное в базе — сам скопированный файл (`these tests exist but no reachable command executes them: tests/test-inventory.test.mjs`). Других неисполняемых модулей на этой голове guard #176 не находит.
+
+| Случай | guard #178 | guard #176 |
+|---|---|---|
+| `.mjs` есть, но не назван в `npm test` | красный (тест 1) | красный (тест 1) |
+| `.mjs` назван в `npm test`, но отсутствует в дереве | красный (тест 2) | зелёный (11/12, только self) |
+| `.ts` есть, но не зарегистрирован раннером | зелёный (не смотрит) | красный (тест 1) |
+| `.ts`-сьют зарегистрирован раннером, но файла нет | зелёный (не смотрит) | красный (тест 2) |
+| сам guard не назван | красный (тесты 1 и 3) | красный (тест 1) |
+
+На `main` `c54249a5` guard #176 тоже не находит неисполняемых модулей, кроме себя; `tests/gitleaks-report.test.mjs` покрыт как `["workflow"]`. Комментарий на #178 — #7539953355.
+
 ## 14. Дельта-патч на `30453b70`: кап из workflow, резерв 5 мин, `routeTimings`
 
 `lumen-budget-delta-pr178-30453b70.patch` — SHA-256 `41649ff5a3497f7ba88be057e19bea7bb12f6e5d2a409d0fe781d5736d8de628`, 104 строки, 2 файла, +54/−4. Починку `ROUTE_VISITS` (§13.1) не включает — это строка MAX.
@@ -403,16 +417,66 @@ Property-тест проверяет помощника, а не подключ�
 
 Сторож, следующий за капом, исполнен на модуле с временно восстановленной строкой `ROUTE_VISITS` (scratch-правка, в патч не входит): без неё модуль на этой голове не загружается.
 
-### 10.5 Два inventory-guard'а: #178 и #176 — проверено исполнением на `30453b70`
+§14 относится к `30453b70`. Голова ушла на `f4796739`; патч перенацелен и дополнен smoke-тестом — см. §15.5. Файл `lumen-budget-delta-pr178-30453b70.patch` оставлен как то, что было опубликовано в #7539824534.
 
-`tests/test-inventory.test.mjs` и `scripts/lib/test-inventory.mjs` из #176 (`bbad4e61`) запущены на голове `30453b70` без регистрации в `npm test`, поэтому единственное красное в базе — сам скопированный файл (`these tests exist but no reachable command executes them: tests/test-inventory.test.mjs`). Других неисполняемых модулей на этой голове guard #176 не находит.
+## 15. Голова `f4796739`: crash закрыт; новый тест MAX удаляет корневой `a11y-report/`; дельта-патч перенацелен
 
-| Случай | guard #178 | guard #176 |
+### 15.1 Что изменилось между `30453b70` и `f4796739`
+
+`git diff --stat`: 3 файла, +90/−1.
+
+- `scripts/accessibility-audit.mjs`: перед `ROUTE_BUDGET_MS` восстановлено `const ROUTE_VISITS = selected.length * 2 * routes.length;` (+2 строки).
+- `tests/audit-module-evaluates.test.mjs` (новый, 87 строк) добавлен в `npm test`.
+- `package.json`: имя файла в списке `node --test`.
+
+### 15.2 Исполнение на `f4796739`
+
+| Что | Результат |
+|---|---|
+| axe-режим | модуль загружается, доходит до `browserType.launch`, exit 1, `summary.json` записан; `routeVisits 10, jobCap 20, watchdog 17, route 180000` |
+| contrast-режим | то же; `jobCap 30, watchdog 27, route 600000` |
+| `tests/audit-module-evaluates.test.mjs` | 2/2 |
+| run `48223036606` (`30453b70`) | отменён 04:07:23Z |
+| run `48226045745` (`f4796739`) | запущен 04:07:22Z |
+
+Браузеров Playwright в песочнице нет, поэтому единственная запись `failures` — `Executable doesn't exist`; браузерное поведение не проверялось.
+
+### 15.3 Побочный эффект нового теста (подтверждён исполнением)
+
+`tests/audit-module-evaluates.test.mjs:60`: `finally { rmSync(reportDir, { recursive: true, force: true }) }` для корневого `a11y-report/` (cwd — корень репозитория, строка 45); probe пишет туда же `summary.json`. Положил `a11y-report/paint-pairs/SENTINEL.txt`, запустил только положительный тест: PASS, каталог и sentinel исчезли. Независимо подтверждает PARALLAX (#7540060178).
+
+### 15.4 Что покрывают два теста
+
+| Случай | `audit-module-evaluates` (MAX) | smoke-тест из дельты |
 |---|---|---|
-| `.mjs` есть, но не назван в `npm test` | красный (тест 1) | красный (тест 1) |
-| `.mjs` назван в `npm test`, но отсутствует в дереве | красный (тест 2) | зелёный (11/12, только self) |
-| `.ts` есть, но не зарегистрирован раннером | зелёный (не смотрит) | красный (тест 1) |
-| `.ts`-сьют зарегистрирован раннером, но файла нет | зелёный (не смотрит) | красный (тест 2) |
-| сам guard не назван | красный (тесты 1 и 3) | красный (тест 1) |
+| module-load `ReferenceError` | красный | красный (на `30453b70`) |
+| сторож не пишет evidence | зелёный | красный |
+| сторож выходит 0 | зелёный | красный |
+| сторож не записывает failure | зелёный | красный |
+| корневой `a11y-report/` | удаляется | не трогается |
 
-На `main` `c54249a5` guard #176 тоже не находит неисполняемых модулей, кроме себя; `tests/gitleaks-report.test.mjs` покрыт как `["workflow"]`. Комментарий на #178 — #7539953355.
+Причина: probe MAX идёт с `A11Y_BROWSERS=__none__` и заканчивается на `assert.ok(engines[name])` (`scripts/accessibility-audit.mjs:258`) — до сторожевого таймера. Smoke-тест запускает child в `mkdtemp(os.tmpdir())` с `GIT_DIR=<root>/.git`, бюджетами 1 мс и проверяет, что в `summary.json` именно сторож (`exceeded its 1 ms budget`). 1 мс — наименьшее значение, которое пропускает `assert.ok(AUDIT_BUDGET_MS > 0)`; 50/50 запусков без браузеров (самый быстрый отказ) дали сторож. С sentinel'ом в корневом `a11y-report/` тест проходит, sentinel на месте, временных каталогов не остаётся.
+
+### 15.5 Дельта-патч на `f4796739`
+
+`lumen-budget-delta-pr178-f479673.patch` — SHA-256 `f0781b9d38f7274ec80fb7194cc2a8a740bac107a08daeb7b968f1249d75c96a`, 156 строк, 2 файла, +98/−5. Заменяет патч из §14.
+
+| Проверка | Результат |
+|---|---|
+| gates (budget 10 + property 3 + audit-module-evaluates 2 + style 104 + workflow-security 8) | 127/127 |
+| весь список unit-тестов `npm test` (23 файла) | 237 тестов, 235 pass; падения — `spawnSync ffmpeg ENOENT` и сообщение minimatch в песочнице |
+| мутант: резерв 3 мин | 126/127 |
+| мутант: литеральные капы | 126/127 |
+| мутант: `routeTimings.push` убран | 126/127 |
+| мутант: сторож не пишет evidence | 126/127 (smoke) |
+| мутант: сторож выходит 0 | 125/127 (текстовый тест + smoke) |
+| мутант: сторож не пишет failure | 126/127 (smoke) |
+| мутант: `ROUTE_VISITS` без числа движков | 127/127 — значение `routeVisits` не проверяется |
+| свежий worktree `f4796739` | `git apply --check` чисто, diff идентичен, 127/127 |
+| eslint / oxlint на двух файлах | чисто |
+| кап axe в `ci.yml` 15 / 20 / 30 | сторож 10 / 15 / 25 мин |
+
+### 15.6 Прочее
+
+- `.github/workflows/ci.yml` на `f4796739` побайтно равен `main` (SHA-256 `3ca1177365d185f3…`), то есть PR не вносит и не чинит структуру готовности, о которой писал NEXUS (#7539943899). В задаче axe этот цикл — `ci.yml:763–772` (без проверки `kill -0`), а не 347–368 (это блок предпросмотра на 3213).
+- Комментарий на #178 — #7540177636.
