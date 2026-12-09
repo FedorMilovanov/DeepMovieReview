@@ -1,0 +1,787 @@
+[
+  {
+    "name": "home",
+    "path": "/",
+    "w": 390,
+    "run": 1,
+    "cls": 0.00005692352749912314,
+    "shifts": [
+      {
+        "value": 0.00005692352749912314,
+        "startTime": 178.39999999990687,
+        "sources": [
+          {
+            "desc": "undefined. «CAUSTICS»",
+            "prev": [
+              16.0625,
+              21
+            ],
+            "cur": [
+              13.0625,
+              21
+            ]
+          },
+          {
+            "desc": "?",
+            "prev": [
+              39.75,
+              1
+            ],
+            "cur": [
+              39.75,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "fontsReadyAt": 707.7999999999302,
+    "fonts": [
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Oswald Variable/unloaded"
+    ],
+    "scrollHeight": 3971
+  },
+  {
+    "name": "home",
+    "path": "/",
+    "w": 390,
+    "run": 2,
+    "cls": 0.00005692352749912314,
+    "shifts": [
+      {
+        "value": 0.00005692352749912314,
+        "startTime": 204.19999999995343,
+        "sources": [
+          {
+            "desc": "undefined. «CAUSTICS»",
+            "prev": [
+              16.0625,
+              21
+            ],
+            "cur": [
+              13.0625,
+              21
+            ]
+          },
+          {
+            "desc": "?",
+            "prev": [
+              39.75,
+              1
+            ],
+            "cur": [
+              39.75,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "fontsReadyAt": 668.8000000000466,
+    "fonts": [
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Oswald Variable/unloaded"
+    ],
+    "scrollHeight": 3971
+  },
+  {
+    "name": "home",
+    "path": "/",
+    "w": 1440,
+    "run": 1,
+    "cls": 0.00003278061771262003,
+    "shifts": [
+      {
+        "value": 0.000018401706104252402,
+        "startTime": 137.30000000004657,
+        "sources": [
+          {
+            "desc": "undefined. «CAUSTICS»",
+            "prev": [
+              20.828125,
+              26
+            ],
+            "cur": [
+              17.828125,
+              26
+            ]
+          }
+        ]
+      },
+      {
+        "value": 0.000014378911608367627,
+        "startTime": 239.30000000004657,
+        "sources": [
+          {
+            "desc": "NAV.siteNav «ФильмыО журнале» [1233,17 164x44]",
+            "prev": [
+              16.5,
+              44
+            ],
+            "cur": [
+              16.5,
+              44
+            ]
+          }
+        ]
+      }
+    ],
+    "fontsReadyAt": 1077.3000000000466,
+    "fonts": [
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Oswald Variable/unloaded"
+    ],
+    "scrollHeight": 2525
+  },
+  {
+    "name": "home",
+    "path": "/",
+    "w": 1440,
+    "run": 2,
+    "cls": 0.000055617712620027434,
+    "shifts": [
+      {
+        "value": 0.000055617712620027434,
+        "startTime": 158.09999999997672,
+        "sources": [
+          {
+            "desc": "NAV.siteNav «ФильмыО журнале» [1233,17 164x44]",
+            "prev": [
+              16.5,
+              44
+            ],
+            "cur": [
+              16.5,
+              44
+            ]
+          },
+          {
+            "desc": "undefined. «CAUSTICS»",
+            "prev": [
+              20.828125,
+              26
+            ],
+            "cur": [
+              17.828125,
+              26
+            ]
+          }
+        ]
+      }
+    ],
+    "fontsReadyAt": 1120,
+    "fonts": [
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Oswald Variable/unloaded"
+    ],
+    "scrollHeight": 2525
+  },
+  {
+    "name": "film",
+    "path": "/films/the-truman-show",
+    "w": 390,
+    "run": 1,
+    "cls": 0.003238420674804716,
+    "shifts": [
+      {
+        "value": 0.003238420674804716,
+        "startTime": 295.79999999993015,
+        "sources": [
+          {
+            "desc": "HEADER.sectionShell.articleHeader «ФильмыШоу ТруманаКиножур» [20,417 351x911]",
+            "prev": [
+              423.21875,
+              420.78125
+            ],
+            "cur": [
+              417.375,
+              426.625
+            ]
+          },
+          {
+            "desc": "undefined. «CAUSTICS»",
+            "prev": [
+              17.171875,
+              20
+            ],
+            "cur": [
+              15.171875,
+              20
+            ]
+          },
+          {
+            "desc": "?",
+            "prev": [
+              39.78125,
+              1
+            ],
+            "cur": [
+              39.78125,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "fontsReadyAt": 730.3999999999069,
+    "fonts": [
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Oswald Variable/unloaded"
+    ],
+    "scrollHeight": 5665
+  },
+  {
+    "name": "film",
+    "path": "/films/the-truman-show",
+    "w": 390,
+    "run": 2,
+    "cls": 0.029161321981660625,
+    "shifts": [
+      {
+        "value": 0.013000754543897895,
+        "startTime": 198.79999999993015,
+        "sources": [
+          {
+            "desc": "HEADER.sectionShell.articleHeader «ФильмыШоу ТруманаКиножур» [20,417 351x911]",
+            "prev": [
+              423.21875,
+              420.78125
+            ],
+            "cur": [
+              447.328125,
+              396.671875
+            ]
+          },
+          {
+            "desc": "undefined. «CAUSTICS»",
+            "prev": [
+              17.171875,
+              20
+            ],
+            "cur": [
+              15.171875,
+              20
+            ]
+          }
+        ]
+      },
+      {
+        "value": 0.01616056743776273,
+        "startTime": 324.69999999995343,
+        "sources": [
+          {
+            "desc": "HEADER.sectionShell.articleHeader «ФильмыШоу ТруманаКиножур» [20,417 351x911]",
+            "prev": [
+              447.328125,
+              396.671875
+            ],
+            "cur": [
+              417.375,
+              426.625
+            ]
+          },
+          {
+            "desc": "?",
+            "prev": [
+              39.78125,
+              1
+            ],
+            "cur": [
+              39.78125,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "fontsReadyAt": 622.5999999999767,
+    "fonts": [
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Oswald Variable/unloaded"
+    ],
+    "scrollHeight": 5665
+  },
+  {
+    "name": "film",
+    "path": "/films/the-truman-show",
+    "w": 1440,
+    "run": 1,
+    "cls": 0.014313558068295075,
+    "shifts": [
+      {
+        "value": 0.013589138580447854,
+        "startTime": 228.30000000004657,
+        "sources": [
+          {
+            "desc": "?",
+            "prev": [
+              244.28125,
+              452.90625
+            ],
+            "cur": [
+              285.109375,
+              412.078125
+            ]
+          },
+          {
+            "desc": "NAV.siteNav «ФильмыО журнале» [1233,26 164x25]",
+            "prev": [
+              26.40625,
+              24.1875
+            ],
+            "cur": [
+              25.90625,
+              25.1875
+            ]
+          },
+          {
+            "desc": "undefined. «CAUSTICS»",
+            "prev": [
+              21.625,
+              25
+            ],
+            "cur": [
+              18.625,
+              25
+            ]
+          },
+          {
+            "desc": "SPAN. «Шоу Трумана» [252,778 94x14]",
+            "prev": [
+              778.1875,
+              13
+            ],
+            "cur": [
+              778.1875,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "value": 0.0007244194878472223,
+        "startTime": 384.0999999999767,
+        "sources": [
+          {
+            "desc": "NAV.siteNav «ФильмыО журнале» [1068,26 164x25]",
+            "prev": [
+              25.90625,
+              25.1875
+            ],
+            "cur": [
+              25.90625,
+              25.1875
+            ]
+          }
+        ]
+      }
+    ],
+    "fontsReadyAt": 945.2000000000698,
+    "fonts": [
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Oswald Variable/unloaded"
+    ],
+    "scrollHeight": 5471
+  },
+  {
+    "name": "film",
+    "path": "/films/the-truman-show",
+    "w": 1440,
+    "run": 2,
+    "cls": 0.030146366156014234,
+    "shifts": [
+      {
+        "value": 0.00001950104220250343,
+        "startTime": 221.5,
+        "sources": [
+          {
+            "desc": "undefined. «CAUSTICS»",
+            "prev": [
+              21.625,
+              25
+            ],
+            "cur": [
+              18.625,
+              25
+            ]
+          }
+        ]
+      },
+      {
+        "value": 0.02940244562596451,
+        "startTime": 300.60000000009313,
+        "sources": [
+          {
+            "desc": "?",
+            "prev": [
+              203.453125,
+              493.734375
+            ],
+            "cur": [
+              285.109375,
+              412.078125
+            ]
+          },
+          {
+            "desc": "NAV.siteNav «ФильмыО журнале» [1233,26 164x25]",
+            "prev": [
+              25.90625,
+              25.1875
+            ],
+            "cur": [
+              25.90625,
+              25.1875
+            ]
+          }
+        ]
+      },
+      {
+        "value": 0.0007244194878472223,
+        "startTime": 391.80000000004657,
+        "sources": [
+          {
+            "desc": "NAV.siteNav «ФильмыО журнале» [1068,26 164x25]",
+            "prev": [
+              25.90625,
+              25.1875
+            ],
+            "cur": [
+              25.90625,
+              25.1875
+            ]
+          }
+        ]
+      }
+    ],
+    "fontsReadyAt": 801.8000000000466,
+    "fonts": [
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Oswald Variable/unloaded"
+    ],
+    "scrollHeight": 5471
+  },
+  {
+    "name": "reader",
+    "path": "/films/the-truman-show/article",
+    "w": 390,
+    "run": 1,
+    "cls": 0.003238420674804716,
+    "shifts": [
+      {
+        "value": 0.003238420674804716,
+        "startTime": 244.80000000004657,
+        "sources": [
+          {
+            "desc": "HEADER.sectionShell.articleHeader «ФильмыШоу ТруманаКиножур» [20,417 351x911]",
+            "prev": [
+              423.21875,
+              420.78125
+            ],
+            "cur": [
+              417.375,
+              426.625
+            ]
+          },
+          {
+            "desc": "undefined. «CAUSTICS»",
+            "prev": [
+              17.171875,
+              20
+            ],
+            "cur": [
+              15.171875,
+              20
+            ]
+          },
+          {
+            "desc": "?",
+            "prev": [
+              39.78125,
+              1
+            ],
+            "cur": [
+              39.78125,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "fontsReadyAt": 574.4000000000233,
+    "fonts": [
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Oswald Variable/unloaded"
+    ],
+    "scrollHeight": 5665
+  },
+  {
+    "name": "reader",
+    "path": "/films/the-truman-show/article",
+    "w": 390,
+    "run": 2,
+    "cls": 0.00004361294011209922,
+    "shifts": [
+      {
+        "value": 0.00004361294011209922,
+        "startTime": 192.40000000002328,
+        "sources": [
+          {
+            "desc": "undefined. «CAUSTICS»",
+            "prev": [
+              17.171875,
+              20
+            ],
+            "cur": [
+              15.171875,
+              20
+            ]
+          },
+          {
+            "desc": "?",
+            "prev": [
+              39.78125,
+              1
+            ],
+            "cur": [
+              39.78125,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "fontsReadyAt": 727.2000000000698,
+    "fonts": [
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Oswald Variable/unloaded"
+    ],
+    "scrollHeight": 5665
+  },
+  {
+    "name": "reader",
+    "path": "/films/the-truman-show/article",
+    "w": 1440,
+    "run": 1,
+    "cls": 0.029991619847929526,
+    "shifts": [
+      {
+        "value": 0.0000441478587962963,
+        "startTime": 248,
+        "sources": [
+          {
+            "desc": "NAV.siteNav «ФильмыО журнале» [1233,26 164x25]",
+            "prev": [
+              26.40625,
+              24.1875
+            ],
+            "cur": [
+              25.90625,
+              25.1875
+            ]
+          },
+          {
+            "desc": "undefined. «CAUSTICS»",
+            "prev": [
+              21.625,
+              25
+            ],
+            "cur": [
+              18.625,
+              25
+            ]
+          }
+        ]
+      },
+      {
+        "value": 0.02922305250128601,
+        "startTime": 324.4000000000233,
+        "sources": [
+          {
+            "desc": "?",
+            "prev": [
+              203.453125,
+              493.734375
+            ],
+            "cur": [
+              285.109375,
+              412.078125
+            ]
+          }
+        ]
+      },
+      {
+        "value": 0.0007244194878472223,
+        "startTime": 420.5999999999767,
+        "sources": [
+          {
+            "desc": "NAV.siteNav «ФильмыО журнале» [1068,26 164x25]",
+            "prev": [
+              25.90625,
+              25.1875
+            ],
+            "cur": [
+              25.90625,
+              25.1875
+            ]
+          }
+        ]
+      }
+    ],
+    "fontsReadyAt": 1003,
+    "fonts": [
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Oswald Variable/unloaded"
+    ],
+    "scrollHeight": 5471
+  },
+  {
+    "name": "reader",
+    "path": "/films/the-truman-show/article",
+    "w": 1440,
+    "run": 2,
+    "cls": 0.029991619847929526,
+    "shifts": [
+      {
+        "value": 0.0000441478587962963,
+        "startTime": 270.19999999995343,
+        "sources": [
+          {
+            "desc": "NAV.siteNav «ФильмыО журнале» [1233,26 164x25]",
+            "prev": [
+              26.40625,
+              24.1875
+            ],
+            "cur": [
+              25.90625,
+              25.1875
+            ]
+          },
+          {
+            "desc": "undefined. «CAUSTICS»",
+            "prev": [
+              21.625,
+              25
+            ],
+            "cur": [
+              18.625,
+              25
+            ]
+          }
+        ]
+      },
+      {
+        "value": 0.02922305250128601,
+        "startTime": 367.5,
+        "sources": [
+          {
+            "desc": "?",
+            "prev": [
+              203.453125,
+              493.734375
+            ],
+            "cur": [
+              285.109375,
+              412.078125
+            ]
+          }
+        ]
+      },
+      {
+        "value": 0.0007244194878472223,
+        "startTime": 456.19999999995343,
+        "sources": [
+          {
+            "desc": "NAV.siteNav «ФильмыО журнале» [1068,26 164x25]",
+            "prev": [
+              25.90625,
+              25.1875
+            ],
+            "cur": [
+              25.90625,
+              25.1875
+            ]
+          }
+        ]
+      }
+    ],
+    "fontsReadyAt": 910.1999999999534,
+    "fonts": [
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/unloaded",
+      "Inter Variable/loaded",
+      "Oswald Variable/unloaded"
+    ],
+    "scrollHeight": 5471
+  }
+]

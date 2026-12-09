@@ -1,0 +1,1066 @@
+{
+  "base": "http://127.0.0.1:3214",
+  "mode": "full",
+  "results": [
+    {
+      "route": "home",
+      "path": "/",
+      "width": 320,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "h1": {
+        "text": "Look beyondthe frame",
+        "fontSize": "36px",
+        "lineHeight": "36.36px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.98px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "ВЫБОР ФИЛЬМА",
+        "fontSize": "32px",
+        "lineHeight": "36.8px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.96px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "CINEMA · HUMAN NATURE · WORLDVIEW",
+        "fontSize": "8.48px",
+        "lineHeight": "12.72px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "0.6784px",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 3989
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "h1": {
+        "text": "Look beyondthe frame",
+        "fontSize": "38.4px",
+        "lineHeight": "38.784px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-2.112px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "ВЫБОР ФИЛЬМА",
+        "fontSize": "32px",
+        "lineHeight": "36.8px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.96px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "CINEMA · HUMAN NATURE · WORLDVIEW",
+        "fontSize": "8.48px",
+        "lineHeight": "12.72px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "0.6784px",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 3971
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "width": 768,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "h1": {
+        "text": "Look beyondthe frame",
+        "fontSize": "50.688px",
+        "lineHeight": "49.1674px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-2.78784px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "ВЫБОР ФИЛЬМА",
+        "fontSize": "32px",
+        "lineHeight": "36.8px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.96px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "CINEMA · HUMAN NATURE · WORLDVIEW",
+        "fontSize": "10.88px",
+        "lineHeight": "16.32px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.7408px",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 3155
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "h1": {
+        "text": "Look beyondthe frame",
+        "fontSize": "84.96px",
+        "lineHeight": "82.4112px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-4.6728px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "ВЫБОР ФИЛЬМА",
+        "fontSize": "57.6px",
+        "lineHeight": "66.24px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.728px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "CINEMA · HUMAN NATURE · WORLDVIEW",
+        "fontSize": "10.88px",
+        "lineHeight": "16.32px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.7408px",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 2525
+    },
+    {
+      "route": "films",
+      "path": "/films",
+      "width": 320,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Фильмы · CAUSTICS",
+      "h1": {
+        "text": "Фильмы",
+        "fontSize": "33.6px",
+        "lineHeight": "37.632px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.008px",
+        "textTransform": "none"
+      },
+      "h2": null,
+      "p": {
+        "text": "Опубликованные разборы связывают историю",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1360
+    },
+    {
+      "route": "films",
+      "path": "/films",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Фильмы · CAUSTICS",
+      "h1": {
+        "text": "Фильмы",
+        "fontSize": "40.95px",
+        "lineHeight": "45.864px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.2285px",
+        "textTransform": "none"
+      },
+      "h2": null,
+      "p": {
+        "text": "Опубликованные разборы связывают историю",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1377
+    },
+    {
+      "route": "films",
+      "path": "/films",
+      "width": 768,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Фильмы · CAUSTICS",
+      "h1": {
+        "text": "Фильмы",
+        "fontSize": "43.2px",
+        "lineHeight": "48.384px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.296px",
+        "textTransform": "none"
+      },
+      "h2": null,
+      "p": {
+        "text": "Опубликованные разборы связывают историю",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1024
+    },
+    {
+      "route": "films",
+      "path": "/films",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Фильмы · CAUSTICS",
+      "h1": {
+        "text": "Фильмы",
+        "fontSize": "80.64px",
+        "lineHeight": "90.3168px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-2.4192px",
+        "textTransform": "none"
+      },
+      "h2": null,
+      "p": {
+        "text": "Опубликованные разборы связывают историю",
+        "fontSize": "21.6px",
+        "lineHeight": "33.48px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1078
+    },
+    {
+      "route": "film",
+      "path": "/films/the-truman-show",
+      "width": 320,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "h1": {
+        "text": "Шоу Трумана: человек, который заметил ка",
+        "fontSize": "34.4px",
+        "lineHeight": "39.904px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.1008px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Звезда на тротуаре",
+        "fontSize": "28px",
+        "lineHeight": "32.76px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.56px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Разбор · 1998 · Питер Уир",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.5232px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 6245
+    },
+    {
+      "route": "film",
+      "path": "/films/the-truman-show",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "h1": {
+        "text": "Шоу Трумана: человек, который заметил ка",
+        "fontSize": "34.4px",
+        "lineHeight": "39.904px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.1008px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Звезда на тротуаре",
+        "fontSize": "28px",
+        "lineHeight": "32.76px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.56px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Разбор · 1998 · Питер Уир",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.5232px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 5665
+    },
+    {
+      "route": "film",
+      "path": "/films/the-truman-show",
+      "width": 768,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "h1": {
+        "text": "Шоу Трумана: человек, который заметил ка",
+        "fontSize": "36.096px",
+        "lineHeight": "41.8714px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.15507px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Звезда на тротуаре",
+        "fontSize": "28px",
+        "lineHeight": "32.76px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.56px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Разбор · 1998 · Питер Уир",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.5232px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 4805
+    },
+    {
+      "route": "film",
+      "path": "/films/the-truman-show",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "h1": {
+        "text": "Шоу Трумана: человек, который заметил ка",
+        "fontSize": "67.68px",
+        "lineHeight": "78.5088px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-2.16576px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Звезда на тротуаре",
+        "fontSize": "45.6px",
+        "lineHeight": "53.352px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.912px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Разбор · 1998 · Питер Уир",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.5232px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 5471
+    },
+    {
+      "route": "reader",
+      "path": "/films/the-truman-show/article",
+      "width": 320,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "h1": {
+        "text": "Шоу Трумана: человек, который заметил ка",
+        "fontSize": "34.4px",
+        "lineHeight": "39.904px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.1008px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Звезда на тротуаре",
+        "fontSize": "28px",
+        "lineHeight": "32.76px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.56px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Разбор · 1998 · Питер Уир",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.5232px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 6245
+    },
+    {
+      "route": "reader",
+      "path": "/films/the-truman-show/article",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "h1": {
+        "text": "Шоу Трумана: человек, который заметил ка",
+        "fontSize": "34.4px",
+        "lineHeight": "39.904px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.1008px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Звезда на тротуаре",
+        "fontSize": "28px",
+        "lineHeight": "32.76px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.56px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Разбор · 1998 · Питер Уир",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.5232px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 5665
+    },
+    {
+      "route": "reader",
+      "path": "/films/the-truman-show/article",
+      "width": 768,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "h1": {
+        "text": "Шоу Трумана: человек, который заметил ка",
+        "fontSize": "36.096px",
+        "lineHeight": "41.8714px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.15507px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Звезда на тротуаре",
+        "fontSize": "28px",
+        "lineHeight": "32.76px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.56px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Разбор · 1998 · Питер Уир",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.5232px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 4805
+    },
+    {
+      "route": "reader",
+      "path": "/films/the-truman-show/article",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Шоу Трумана: человек, который заметил камеру · CAUSTICS",
+      "h1": {
+        "text": "Шоу Трумана: человек, который заметил ка",
+        "fontSize": "67.68px",
+        "lineHeight": "78.5088px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-2.16576px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Звезда на тротуаре",
+        "fontSize": "45.6px",
+        "lineHeight": "53.352px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.912px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Разбор · 1998 · Питер Уир",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.5232px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 5471
+    },
+    {
+      "route": "study",
+      "path": "/films/the-truman-show/study",
+      "width": 320,
+      "status": 404,
+      "docOverflowX": 0,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "h1": {
+        "text": "В этом кадре пусто.",
+        "fontSize": "33.6px",
+        "lineHeight": "30.912px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.336px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Запрошенная страница не существует или н",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 938
+    },
+    {
+      "route": "study",
+      "path": "/films/the-truman-show/study",
+      "width": 390,
+      "status": 404,
+      "docOverflowX": 0,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "h1": {
+        "text": "В этом кадре пусто.",
+        "fontSize": "40.95px",
+        "lineHeight": "37.674px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.4095px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Запрошенная страница не существует или н",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 952
+    },
+    {
+      "route": "study",
+      "path": "/films/the-truman-show/study",
+      "width": 768,
+      "status": 404,
+      "docOverflowX": 0,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "h1": {
+        "text": "В этом кадре пусто.",
+        "fontSize": "43.2px",
+        "lineHeight": "39.744px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.432px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Запрошенная страница не существует или н",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1024
+    },
+    {
+      "route": "study",
+      "path": "/films/the-truman-show/study",
+      "width": 1440,
+      "status": 404,
+      "docOverflowX": 0,
+      "title": "CAUSTICS — За гранью увиденного — Анализ кино",
+      "h1": {
+        "text": "В этом кадре пусто.",
+        "fontSize": "80.64px",
+        "lineHeight": "74.1888px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.8064px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Запрошенная страница не существует или н",
+        "fontSize": "21.6px",
+        "lineHeight": "33.48px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 900
+    },
+    {
+      "route": "making",
+      "path": "/films/the-truman-show/making",
+      "width": 320,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Как снимали «Шоу Трумана»: история создания · CAUSTICS",
+      "h1": {
+        "text": "Как снимали «Шоу Трумана»: поиск режиссё",
+        "fontSize": "34.4px",
+        "lineHeight": "39.904px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.1008px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Фильм, которого не должно было быть",
+        "fontSize": "28px",
+        "lineHeight": "32.76px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.56px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Paramount заключила сделку на полтора ми",
+        "fontSize": "18.08px",
+        "lineHeight": "28.2048px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 105116
+    },
+    {
+      "route": "making",
+      "path": "/films/the-truman-show/making",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Как снимали «Шоу Трумана»: история создания · CAUSTICS",
+      "h1": {
+        "text": "Как снимали «Шоу Трумана»: поиск режиссё",
+        "fontSize": "34.4px",
+        "lineHeight": "39.904px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.1008px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Фильм, которого не должно было быть",
+        "fontSize": "28px",
+        "lineHeight": "32.76px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.56px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Paramount заключила сделку на полтора ми",
+        "fontSize": "18.08px",
+        "lineHeight": "28.2048px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 90197
+    },
+    {
+      "route": "making",
+      "path": "/films/the-truman-show/making",
+      "width": 768,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Как снимали «Шоу Трумана»: история создания · CAUSTICS",
+      "h1": {
+        "text": "Как снимали «Шоу Трумана»: поиск режиссё",
+        "fontSize": "36.096px",
+        "lineHeight": "41.8714px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.15507px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Фильм, которого не должно было быть",
+        "fontSize": "28px",
+        "lineHeight": "32.76px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.56px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Paramount заключила сделку на полтора ми",
+        "fontSize": "18.08px",
+        "lineHeight": "28.2048px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 60849
+    },
+    {
+      "route": "making",
+      "path": "/films/the-truman-show/making",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Как снимали «Шоу Трумана»: история создания · CAUSTICS",
+      "h1": {
+        "text": "Как снимали «Шоу Трумана»: поиск режиссё",
+        "fontSize": "67.68px",
+        "lineHeight": "78.5088px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-2.16576px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Фильм, которого не должно было быть",
+        "fontSize": "45.6px",
+        "lineHeight": "53.352px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.912px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Paramount заключила сделку на полтора ми",
+        "fontSize": "24px",
+        "lineHeight": "37.44px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 61987
+    },
+    {
+      "route": "methodology",
+      "path": "/methodology",
+      "width": 320,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Методология · CAUSTICS",
+      "h1": {
+        "text": "Сначала понять фильм. Потом судить по до",
+        "fontSize": "35.2px",
+        "lineHeight": "40.128px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.056px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Не сводить разные вопросы к одному верди",
+        "fontSize": "27.2px",
+        "lineHeight": "32.64px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.544px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Caustics — не счётчик грехов и не один м",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 9159
+    },
+    {
+      "route": "methodology",
+      "path": "/methodology",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Методология · CAUSTICS",
+      "h1": {
+        "text": "Сначала понять фильм. Потом судить по до",
+        "fontSize": "35.2px",
+        "lineHeight": "40.128px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.056px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Не сводить разные вопросы к одному верди",
+        "fontSize": "27.2px",
+        "lineHeight": "32.64px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.544px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Caustics — не счётчик грехов и не один м",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 8190
+    },
+    {
+      "route": "methodology",
+      "path": "/methodology",
+      "width": 768,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Методология · CAUSTICS",
+      "h1": {
+        "text": "Сначала понять фильм. Потом судить по до",
+        "fontSize": "38.4px",
+        "lineHeight": "43.776px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-1.152px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Не сводить разные вопросы к одному верди",
+        "fontSize": "27.2px",
+        "lineHeight": "32.64px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.544px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Caustics — не счётчик грехов и не один м",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 6288
+    },
+    {
+      "route": "methodology",
+      "path": "/methodology",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Методология · CAUSTICS",
+      "h1": {
+        "text": "Сначала понять фильм. Потом судить по до",
+        "fontSize": "72px",
+        "lineHeight": "82.08px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-2.16px",
+        "textTransform": "none"
+      },
+      "h2": {
+        "text": "Не сводить разные вопросы к одному верди",
+        "fontSize": "49.6px",
+        "lineHeight": "59.52px",
+        "fontFamily": "Georgia",
+        "letterSpacing": "-0.992px",
+        "textTransform": "none"
+      },
+      "p": {
+        "text": "Caustics — не счётчик грехов и не один м",
+        "fontSize": "21.6px",
+        "lineHeight": "33.48px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 7055
+    },
+    {
+      "route": "focus-walk",
+      "width": 390,
+      "focusTrail": [
+        {
+          "tag": "A",
+          "label": "Перейти к содержимому"
+        },
+        {
+          "tag": "A",
+          "label": "CAUSTICS Beyond the frame — на"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Меню"
+        },
+        {
+          "tag": "A",
+          "label": "Выбрать фильмEXPLORE THE JOURN"
+        },
+        {
+          "tag": "A",
+          "label": "О журнале"
+        }
+      ]
+    },
+    {
+      "route": "focus-walk",
+      "width": 1440,
+      "focusTrail": [
+        {
+          "tag": "A",
+          "label": "Перейти к содержимому"
+        },
+        {
+          "tag": "A",
+          "label": "CAUSTICS Beyond the frame — на"
+        },
+        {
+          "tag": "A",
+          "label": "Фильмы"
+        },
+        {
+          "tag": "A",
+          "label": "О журнале"
+        },
+        {
+          "tag": "A",
+          "label": "Выбрать фильмEXPLORE THE JOURN"
+        }
+      ]
+    }
+  ]
+}
