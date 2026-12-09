@@ -5672,6 +5672,46 @@ test("a line the article puts in quotation marks is the line the evidence regist
   );
 });
 
+test("a line the article quotes as the film's speech stands on a recorded check", () => {
+  // Found while auditing quotes after W25: «не «он живёт», а «он идёт»» was set in
+  // quotation marks as something the creator says about Truman. No record in the
+  // register carries it, and the register's own note on the same scene says the
+  // voice and wording were not checked beyond subtitles. The article no longer
+  // repeats it — the point survives without pretending to quote a line.
+  //
+  // This is a narrower rule than «every quote must be in the register», because
+  // the article also quotes the Bible, book titles and a critic's label, and
+  // those legitimately come from elsewhere. It speaks only about words the
+  // article presents as spoken on screen by a character.
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  const evidenceText = (pkg.evidence ?? [])
+    .map((record) => `${record.label} ${record.observation}`)
+    .join(" ");
+  const blocks = pkg.article!.sections.flatMap((section) => section.blocks);
+  const ownership = blocks.find((block) => block.id === "truman-article-morality-ownership");
+  assert.ok(ownership && ownership.kind === "paragraph");
+  assert.equal(
+    /«он идёт»/.test(ownership.text),
+    false,
+    "a line quoted as the creator's speech must come from a recorded check, not from memory",
+  );
+  assert.equal(
+    /«он живёт»/.test(ownership.text),
+    false,
+    "the negative half of the invented contrast goes with the positive half",
+  );
+  assert.match(
+    evidenceText,
+    /Он родился в прямом эфире/,
+    "the point still rests on the line the register does record",
+  );
+  assert.match(
+    ownership.text,
+    /как говорят о запущенном проекте/,
+    "the thought survives the removal of the quote",
+  );
+});
+
 test("An aside may speak for the site's conviction, but never as a reading of the film", () => {
   const biblical = theTrumanShowArticle.sections.find(
     (section) => section.id === "truman-article-biblical",
