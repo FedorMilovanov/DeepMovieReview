@@ -74,3 +74,27 @@ test("the transport honours a caller-supplied deadline", () => {
   assert.match(text, /execute:\s*\(script,\s*deadline\)\s*=>/,
     "execute must forward the deadline into request, or the narrowing never happens");
 });
+
+test("every readiness caller forwards the deadline it is given", async () => {
+  // The half-fix measured on 1859ddc: waitForStableNativeTarget passed a deadline
+  // to `read`, and both callers were written `() => safari.execute(...)`, so the
+  // argument was dropped and request() fell back to the full 60 s ceiling inside
+  // a 45 s budget. The run failed exactly as before, at the same command.
+  //
+  // A transport that accepts a deadline is worthless if its callers discard it,
+  // so the call sites are checked as a set: every callback handed to
+  // waitForStableNativeTarget must accept the deadline, and every safari.execute
+  // inside one must pass it on.
+  const { readFileSync } = await import("node:fs");
+  const audit = readFileSync("scripts/ios-safari-audit.mjs", "utf8");
+  const callbacks = [...audit.matchAll(/waitForStableNativeTarget\(([^=)]*)=>\s*safari\.execute\(/g)];
+  assert.ok(callbacks.length > 0, "expected readiness call sites in the audit");
+  const discarding = callbacks.filter(match => match[1].trim() === "");
+  assert.deepEqual(discarding.length, 0,
+    "a readiness callback that declares no parameter cannot forward the budget deadline");
+
+  // And the forwarding must reach execute, not stop at the arrow.
+  const forwarded = [...audit.matchAll(/waitForStableNativeTarget\(deadline =>[\s\S]*?\`, deadline\)\)/g)];
+  assert.equal(forwarded.length, callbacks.length,
+    `${callbacks.length} readiness callbacks but only ${forwarded.length} forward the deadline into execute`);
+});

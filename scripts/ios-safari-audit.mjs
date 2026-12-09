@@ -327,7 +327,7 @@ try {
   for (const route of ["/", "/films", "/films/the-truman-show/article?spoilers=full", "/films/the-truman-show/making"]) {
     report.phase = `native iOS route ${route}`;
     await safari.goto(`http://127.0.0.1:3213${route}`);
-    const box = await waitForStableNativeTarget(() => safari.execute(`const el=document.querySelector('.menuButton');
+    const box = await waitForStableNativeTarget(deadline => safari.execute(`const el=document.querySelector('.menuButton');
       const nav=document.getElementById('site-menu'), r=el?.getBoundingClientRect();
       const hit=r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
       const conditions={documentComplete:document.readyState==='complete',fontsLoaded:document.fonts.status==='loaded',
@@ -337,7 +337,7 @@ try {
         width:innerWidth,height:innerHeight,scroll:document.documentElement.scrollWidth,lang:document.documentElement.lang,
         h1:document.querySelectorAll('main h1').length,expanded:el?.getAttribute('aria-expanded'),inert:nav?.inert,
         visible:nav?getComputedStyle(nav).display!=='none':null,
-        menuRect:r?{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}:null};`));
+        menuRect:r?{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}:null};`, deadline));
     assert.ok(box.width > 0 && box.width < 500 && box.height > 0 && box.scroll <= box.width + 1,
       `${route}: native iOS reflow ${JSON.stringify(box)}`);
     assert.equal(box.lang, "ru"); assert.equal(box.h1, 1);
@@ -383,7 +383,7 @@ try {
   report.phase = "native iOS scene support and evidence";
   await safari.goto(`http://127.0.0.1:3213${sceneRoute}`);
   const supportSelector = "#scene-truman-sc-day-10909 .filmSceneSupports summary";
-  const supportGeometry = await waitForStableNativeTarget(() => safari.execute(`const el = document.querySelector(${JSON.stringify(supportSelector)}), wrap = el?.closest('.filmSceneTableWrap');
+  const supportGeometry = await waitForStableNativeTarget(deadline => safari.execute(`const el = document.querySelector(${JSON.stringify(supportSelector)}), wrap = el?.closest('.filmSceneTableWrap');
     const r = el?.getBoundingClientRect(), w = wrap?.getBoundingClientRect();
     const hit = r && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
     const conditions = { documentComplete: document.readyState === 'complete', fontsLoaded: document.fonts.status === 'loaded',
@@ -391,7 +391,7 @@ try {
       hitContained: !!hit && !!el && el.contains(hit) };
     return { ready: Object.values(conditions).every(Boolean), conditions,
       rect: r?.toJSON() ?? null, wrap: w?.toJSON() ?? null, scrollLeft: wrap?.scrollLeft ?? null, innerWidth, innerHeight,
-      hitContained: conditions.hitContained };`));
+      hitContained: conditions.hitContained };`, deadline));
   assert.ok(supportGeometry.rect.left >= supportGeometry.wrap.left && supportGeometry.rect.right <= supportGeometry.wrap.right + 1 &&
     supportGeometry.rect.top >= 60 && supportGeometry.rect.bottom <= supportGeometry.innerHeight && supportGeometry.hitContained && supportGeometry.scrollLeft === 0,
     `Mobile scene support must be visible and hittable without horizontal scrolling: ${JSON.stringify(supportGeometry)}`);
