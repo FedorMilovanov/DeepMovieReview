@@ -1,0 +1,12 @@
+✔ the static projection never carries a draft card, even with the gate wide open (0.995074ms)
+✔ the draft half exists, is marked as a draft, and links nowhere (0.826067ms)
+✔ the runtime gate is read per request, not per build (3.921376ms)
+✔ the projection module cannot read the runtime flag at all (0.347728ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.202424

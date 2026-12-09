@@ -1,0 +1,10 @@
+{
+  "candidate": "1cac012b6bd7633626d1e788dd6318a3a4cc57f5",
+  "routeRestoredSHA256": "d6b006a24d3b60702841a3d0dc4d943e4ff7b766d96667ddc156ab98989783d1",
+  "mutation": "Only GET JSON entry.title replaced with SYNTHETIC WRONG TITLE; slug/media/flags unchanged",
+  "originalExistingSuite": "4/4 PASS",
+  "mutatedExistingSuite": "4/4 PASS",
+  "independentIdentityProbeOnMutation": "exit 1, registry title mismatch",
+  "restoredIdentityProbe": "8 sequential production flags PASS",
+  "limits": "tsconfig.tests compiled exact canonical archive; symlink to existing policy-installed owned dependencies; no fresh scratch install, HTTP server, browser, next build, full npm test or hosted acceptance"
+}

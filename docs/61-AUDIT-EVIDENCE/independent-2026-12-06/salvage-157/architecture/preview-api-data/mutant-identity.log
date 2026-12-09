@@ -1,0 +1,14 @@
+AssertionError [ERR_ASSERTION]: API title must match authoritative registry
++ actual - expected
+
++ 'SYNTHETIC WRONG TITLE'
+- 'Форсаж'
+
+    at <owned-root>/docs/61-AUDIT-EVIDENCE/independent-2026-12-06/salvage-157/architecture/preview-api-data-screen.cjs:36:18 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'SYNTHETIC WRONG TITLE',
+  expected: 'Форсаж',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

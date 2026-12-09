@@ -1,0 +1,46 @@
+{
+  "candidate": "1cac012b6bd7633626d1e788dd6318a3a4cc57f5",
+  "results": [
+    {
+      "flag": "(unset)",
+      "entries": 0,
+      "identityAndHeaders": "PASS"
+    },
+    {
+      "flag": "false",
+      "entries": 0,
+      "identityAndHeaders": "PASS"
+    },
+    {
+      "flag": "TRUE",
+      "entries": 0,
+      "identityAndHeaders": "PASS"
+    },
+    {
+      "flag": "1",
+      "entries": 0,
+      "identityAndHeaders": "PASS"
+    },
+    {
+      "flag": "",
+      "entries": 0,
+      "identityAndHeaders": "PASS"
+    },
+    {
+      "flag": "true",
+      "entries": 1,
+      "identityAndHeaders": "PASS"
+    },
+    {
+      "flag": "false",
+      "entries": 0,
+      "identityAndHeaders": "PASS"
+    },
+    {
+      "flag": "true",
+      "entries": 1,
+      "identityAndHeaders": "PASS"
+    }
+  ],
+  "limits": "Exact compiled handler and registry in-process; existing installed dependencies, no fresh install, HTTP/cache transport/build/browser/hosted acceptance not claimed."
+}
