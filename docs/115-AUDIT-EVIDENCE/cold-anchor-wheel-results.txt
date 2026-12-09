@@ -1,0 +1,46 @@
+Wheel after early geometric stability: trusted-event-timestamp run
+Same candidate and baseline as section 41; Chromium 158, reduced motion, 1440x900.
+Fonts delayed 300/700ms; alternating arms; 3 rounds each; six fonts per run.
+Only Element.scrollIntoView is wrapped; no claim to cover every scroll API.
+Input: page.mouse.move then page.mouse.wheel(0,600), once early stability detected.
+The wheel request timestamp is NOT the event timestamp. Classification below uses
+the actual DOM wheel event performance.now(), with isTrusted=true.
+
+{"round": 1, "delay": 300, "arm": "baseline", "fonts": 6, "early": {"ms": 610, "top": 194.484375, "expected": 194, "drift": 0.484375, "y": 17939}, "input": {"at": 1530.7000000029802, "after": {"ms": 926, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}}, "wheels": [{"ms": 1669.9000000022352, "trusted": true, "deltaY": 600, "y": 18539}], "final": {"ms": 5508, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}, "errors": []}
+  scrollIntoView after actual wheel event: []
+{"round": 1, "delay": 300, "arm": "candidate", "fonts": 6, "early": {"ms": 613, "top": -113.515625, "expected": 194, "drift": -307.515625, "y": 18247}, "input": {"at": 1604.300000000745, "after": {"ms": 851, "top": -713.515625, "expected": 194, "drift": -907.515625, "y": 18847}}, "wheels": [{"ms": 1653.6000000014901, "trusted": true, "deltaY": 600, "y": 18847}], "final": {"ms": 5514, "top": -713.515625, "expected": 194, "drift": -907.515625, "y": 18847}, "errors": []}
+  scrollIntoView after actual wheel event: []
+{"round": 1, "delay": 700, "arm": "baseline", "fonts": 6, "early": {"ms": 324, "top": 194.484375, "expected": 194, "drift": 0.484375, "y": 17939}, "input": {"at": 1980.6000000014901, "after": {"ms": 553, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}}, "wheels": [{"ms": 2023.800000000745, "trusted": true, "deltaY": 600, "y": 18539}], "final": {"ms": 5538, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}, "errors": []}
+  scrollIntoView after actual wheel event: []
+{"round": 1, "delay": 700, "arm": "candidate", "fonts": 6, "early": {"ms": 581, "top": 194.484375, "expected": 194, "drift": 0.484375, "y": 17939}, "input": {"at": 1990.7999999970198, "after": {"ms": 819, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}}, "wheels": [{"ms": 2042.8999999985099, "trusted": true, "deltaY": 600, "y": 18539}], "final": {"ms": 5564, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}, "errors": []}
+  scrollIntoView after actual wheel event: []
+{"round": 2, "delay": 300, "arm": "candidate", "fonts": 6, "early": {"ms": 638, "top": 194.484375, "expected": 194, "drift": 0.484375, "y": 17939}, "input": {"at": 1504, "after": {"ms": 875, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}}, "wheels": [{"ms": 1554.5, "trusted": true, "deltaY": 600, "y": 18539}], "final": {"ms": 5533, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}, "errors": []}
+  scrollIntoView after actual wheel event: []
+{"round": 2, "delay": 300, "arm": "baseline", "fonts": 6, "early": {"ms": 618, "top": 194.484375, "expected": 194, "drift": 0.484375, "y": 17939}, "input": {"at": 1428.300000000745, "after": {"ms": 841, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}}, "wheels": [{"ms": 1464.800000000745, "trusted": true, "deltaY": 600, "y": 18539}], "final": {"ms": 5503, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}, "errors": []}
+  scrollIntoView after actual wheel event: []
+{"round": 2, "delay": 700, "arm": "candidate", "fonts": 6, "early": {"ms": 441, "top": 194.484375, "expected": 194, "drift": 0.484375, "y": 17939}, "input": {"at": 2185.60000000149, "after": {"ms": 675, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}}, "wheels": [{"ms": 2234, "trusted": true, "deltaY": 600, "y": 18539}], "final": {"ms": 5580, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}, "errors": []}
+  scrollIntoView after actual wheel event: []
+{"round": 2, "delay": 700, "arm": "baseline", "fonts": 6, "early": {"ms": 502, "top": 194.484375, "expected": 194, "drift": 0.484375, "y": 17939}, "input": {"at": 2085.10000000149, "after": {"ms": 733, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}}, "wheels": [{"ms": 2128.800000000745, "trusted": true, "deltaY": 600, "y": 18539}], "final": {"ms": 5559, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}, "errors": []}
+  scrollIntoView after actual wheel event: []
+{"round": 3, "delay": 300, "arm": "baseline", "fonts": 6, "early": {"ms": 745, "top": 194.484375, "expected": 194, "drift": 0.484375, "y": 17939}, "input": {"at": 1688.800000000745, "after": {"ms": 1013, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}}, "wheels": [{"ms": 1776.8999999985099, "trusted": true, "deltaY": 600, "y": 18539}], "final": {"ms": 5518, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}, "errors": []}
+  scrollIntoView after actual wheel event: []
+{"round": 3, "delay": 300, "arm": "candidate", "fonts": 6, "early": {"ms": 732, "top": 194.484375, "expected": 194, "drift": 0.484375, "y": 17939}, "input": {"at": 1717.699999999255, "after": {"ms": 967, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}}, "wheels": [{"ms": 1766, "trusted": true, "deltaY": 600, "y": 18539}], "final": {"ms": 5550, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}, "errors": []}
+  scrollIntoView after actual wheel event: []
+{"round": 3, "delay": 700, "arm": "baseline", "fonts": 6, "early": {"ms": 322, "top": 194.484375, "expected": 194, "drift": 0.484375, "y": 17939}, "input": {"at": 2048.5, "after": {"ms": 552, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}}, "wheels": [{"ms": 2091.300000000745, "trusted": true, "deltaY": 600, "y": 18539}], "final": {"ms": 5539, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}, "errors": []}
+  scrollIntoView after actual wheel event: []
+{"round": 3, "delay": 700, "arm": "candidate", "fonts": 6, "early": {"ms": 487, "top": 194.484375, "expected": 194, "drift": 0.484375, "y": 17939}, "input": {"at": 2186.60000000149, "after": {"ms": 721, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}}, "wheels": [{"ms": 2234.199999999255, "trusted": true, "deltaY": 600, "y": 18539}], "final": {"ms": 5549, "top": -405.515625, "expected": 194, "drift": -599.515625, "y": 18539}, "errors": []}
+  scrollIntoView after actual wheel event: []
+
+Results: 12/12 trusted wheel events, no scrollIntoView calls after actual event.
+12/12 final positions remained at the post-wheel position (within 2px).
+11 began on the anchor line and finished ~600px away; one candidate run began
+at drift -307.515625 and finished at -907.515625, retaining the wheel displacement.
+Therefore anchor-line geometry is not a valid success criterion after reader input.
+This is not the before-hydration input scenario and does not clear section 35 failures.
+
+Earlier exploratory batch used request-start timestamps rather than DOM event time.
+It logged two calls after request start, which cannot be classified as overriding
+the wheel: dispatch may happen later. No such causal claim is made.
+Only this corrected, trusted-event-timestamp batch is used for the result above.
+No no-input arm rerun in this batch; section 41 supplies prior no-input observations.
+Small sample; no Firefox/WebKit/native Safari or full reader-control rerun.
