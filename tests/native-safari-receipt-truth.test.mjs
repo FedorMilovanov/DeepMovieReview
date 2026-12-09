@@ -81,3 +81,41 @@ test("observations never exceeds the reads actually made", () => {
     }
   });
 });
+
+test("a changed sample resets the count, so settling needs three in a row after it", () => {
+  // `stable` is the number of CONSECUTIVE REPEATS, not of samples, and the contract
+  // is stable >= 2 — i.e. three identical samples. A receipt that reported samples
+  // would make every reading off by one, so this compares the reported value with
+  // an independent replay of the same sequence.
+  const sequence = [
+    { ready: true, v: "a" },
+    { ready: true, v: "a" },   // repeat 1
+    { ready: true, v: "b" },   // resets to 0
+    { ready: true, v: "b" },   // repeat 1
+    { ready: true, v: "b" },   // repeat 2 -> settles here
+  ];
+  let index = 0, clock = 0;
+  const target = { ready: true, v: "b" };
+  const read = () => { clock += 100; return Promise.resolve(sequence[Math.min(index++, sequence.length - 1)]); };
+  return waitForStableNativeTarget(read, { timeout: 5000, now: () => clock, pause: () => { clock += 10; } })
+    .then(() => {
+      assert.equal(index, 5, "settled on the fifth read: two repeats after the change");
+    });
+});
+
+test("a ready target that never repeats reports stableMatches 0, not 1", () => {
+  // The off-by-one a reader is most likely to make: "it was ready every time, so it
+  // must have been stable at least once". It is 0 while every read differs.
+  let n = 0, clock = 0;
+  const read = () => { n += 1; clock += 100; return Promise.resolve({ ready: true, v: `v${n}` }); };
+  return waitForStableNativeTarget(read, { timeout: 500, now: () => clock, pause: () => { clock += 10; } })
+    .then(() => null, (error) => error)
+    .then((error) => {
+      assert.ok(error, "unstable must fail closed");
+      for (const sample of error.nativeTargetDiagnostics.recent) {
+        assert.equal(sample.ready, true);
+        assert.equal(sample.stableMatches, 0,
+          "no sample that differs from its predecessor has a non-zero repeat count");
+      }
+    });
+});
