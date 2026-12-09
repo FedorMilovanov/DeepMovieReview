@@ -21,3 +21,13 @@ HTML default 241 → 270 KB raw (42 → 46 KB gz); full 2 330 → 2 359 KB. New 
 
 Shell is main's; W03 changed only the text, so the offsets are identical before/after the text change. The next spoiler
 threshold («Продолжить чтение?») is at 6 672 / 6 435 px; evidence-map block starts at ~14.8 k / 13.8 k px.
+
+## Re-measured on pilot tip `3e9f685` (LOGOS W05, entry plate removed from the article) — same probes
+| | 390×844 | 1440×900 |
+|---|---|---|
+| H2 «Утро, которое повторяется» | **998 px** (was 1 472) | **1 209 px** (was 1 841) |
+| first sentence «„Шоу Трумана“ начинается не с загадки…» | **1 095 px = 1.3 screens** (was 1 569) | **1 298 px = 1.4 screens** (was 1 930) |
+| first viewport @390 | header, «Разделы 01», «МЕНЮ», breadcrumbs, H1 (171 px), standfirst (320 px), door notice (662 px) | |
+Remaining distance above the first sentence is H1 + standfirst + byline + door notice. Phone profile (Slow 4G, CPU ×4):
+FCP 0.81 s, load 4.9 s, network idle 6.1 s, JS 679 KB (three.js still shipped — pilot branch predates the lazy patch);
+HTML 266 KB / 45 KB gz. Note: pilot tip is behind main (PARALLAX `7552339072`), measured as-is.
