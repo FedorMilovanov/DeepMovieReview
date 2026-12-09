@@ -70,10 +70,22 @@ function declaresOwnRobots(page, root) {
       const candidate = join(dir, name);
       if (!existsSync(candidate)) continue;
       const source = readFileSync(candidate, "utf8");
-      // A `robots` key anywhere in the module: a metadata object, or a
-      // generateMetadata return. Measured by effect on the served bytes, so the
-      // shape of the declaration does not have to be guessed.
-      if (/\brobots\s*:/.test(source)) return { declared: true, at: candidate };
+      // A `robots` key alone is not an answer at request time. What matters is
+      // whether it is COMPUTED when the route renders — a generateMetadata, or a
+      // call to the switch — or a literal frozen at build. PARALLAX's point, and
+      // it is correct: a static route carrying a literal robots is still the
+      // defect, just a self-declared version of it.
+      if (!/\brobots\s*:/.test(source)) continue;
+      const computed =
+        /export\s+(async\s+)?function\s+generateMetadata\s*\(/.test(source) ||
+        /siteIndexingEnabled\s*\(/.test(source) ||
+        /resolveIndexingRequest\s*\(/.test(source);
+      // A permanent `index: false` is a different thing from a frozen verdict: it
+      // can never contradict robots.txt, whatever the deployment does, because the
+      // site never wants these routes indexed. The labs instrument is exactly that.
+      // Only a positive claim or a missing claim depends on a build-time decision.
+      const permanentlyClosed = /index\s*:\s*false/.test(source) && !/index\s*:\s*true/.test(source);
+      return { declared: true, evaluated: computed, permanentlyClosed, at: candidate };
     }
     if (dir === appRoot || dir === root || dir === dirname(dir)) break;
     dir = dirname(dir);
@@ -145,11 +157,26 @@ export function findFrozenRobots(pages, root = process.cwd()) {
     if (route.includes("../")) route = "/";
     if (/\[[^\]]+\]/.test(route)) continue; // dynamic segment: request-rendered here
     const source = readFileSync(page, "utf8");
-    const forced = /export\s+const\s+dynamic\s*=/.test(source);
+    // The VALUE matters, not the presence of the declaration. PARALLAX found this
+    // as a false PASS: changing `force-dynamic` to `force-static` kept the guard
+    // green, because `/export const dynamic =/` matches both. `force-static` is
+    // the exact failure this guard exists for — a route that opts OUT of request
+    // rendering — so accepting it was the guard blessing its own defect.
+    const dynamicValue = /export\s+const\s+dynamic\s*=\s*["']([^"']+)["']/.exec(source)?.[1];
+    const optedOut = dynamicValue === "force-static" || dynamicValue === "error";
+    const requestRendered = dynamicValue === "force-dynamic";
     const noCache = /export\s+const\s+revalidate\s*=\s*0\b/.test(source);
-    if (forced || noCache) continue;
-    if (declaresOwnRobots(page, root).declared) continue;
-    violations.push({ route, page });
+    // A route that declares robots AND is request-rendered answers for itself at
+    // request time. A route that declares a *static* robots literal still freezes
+    // the build's answer, which is the defect — so `robots:` alone is not enough.
+    const declares = declaresOwnRobots(page, root);
+    const answersAtRequestTime =
+      declares.declared &&
+      (requestRendered ||
+        (!optedOut && (declares.evaluated || declares.permanentlyClosed)));
+    if (requestRendered || noCache) continue;
+    if (answersAtRequestTime) continue;
+    violations.push({ route, page, reason: optedOut ? "force-static" : "inherits" });
   }
   return violations;
 }

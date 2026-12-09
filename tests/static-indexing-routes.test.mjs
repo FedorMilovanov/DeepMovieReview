@@ -65,14 +65,22 @@ test("force-dynamic on the route clears it, because the layout is then read per 
   }
 });
 
-test("an explicit robots in the route's own metadata clears it too", () => {
+test("an explicit robots clears it ONLY when it is computed at request time", () => {
+  // This test used to assert the opposite — that any `robots:` in the route's own
+  // metadata is enough. PARALLAX's independent acceptance of #181 showed why that
+  // is wrong: a prerendered route with a literal robots freezes a build-time
+  // verdict exactly as inheriting one does. Only a computed answer counts.
   const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
   try {
     writeTree(root, {
       "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
-      "src/app/page.tsx": `export const metadata = { robots: { index: true, follow: true } };\nexport default function Page() { return null; }\n`,
+      "src/app/computed/page.tsx": `import { siteIndexingEnabled } from "@/lib/site-indexing";
+export const metadata = { robots: siteIndexingEnabled() ? { index: true } : { index: false } };
+export default function C() { return null; }
+`,
     });
-    assert.deepEqual(findFrozenRobots(["src/app/page.tsx"], root), []);
+    assert.deepEqual(findFrozenRobots(["src/app/computed/page.tsx"], root), [],
+      "a route that computes its answer from the one switch is an answer");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -223,4 +231,56 @@ test("the real tree has no hardcoded positive robots claim", () => {
   };
   walk(resolve("src/app"));
   assert.deepEqual(findUnswitchedRobots(pages).map((v) => v.route), []);
+});
+
+test("force-static is an opt-OUT, not an answer — PARALLAX's false PASS, pinned", () => {
+  // Found in independent acceptance of #181. The guard tested
+  // /export const dynamic =/ — presence, not value — so changing force-dynamic to
+  // force-static kept the guard green and the 13 tests green, while a build made
+  // OPEN and run CLOSED served /methodology with `index, follow` against
+  // robots.txt `Disallow: /`. The guard blessed its own defect.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/forced/page.tsx": `import { siteIndexingEnabled } from "@/lib/site-indexing";
+export const dynamic = "force-static";
+export const metadata = { robots: siteIndexingEnabled() ? { index: true } : { index: false } };
+export default function P() { return null; }
+`,
+      "src/app/ok/page.tsx": `import { siteIndexingEnabled } from "@/lib/site-indexing";
+export const dynamic = "force-dynamic";
+export const metadata = { robots: siteIndexingEnabled() ? { index: true } : { index: false } };
+export default function O() { return null; }
+`,
+    });
+    const violations = findFrozenRobots(["src/app/forced/page.tsx", "src/app/ok/page.tsx"], root);
+    assert.deepEqual(violations.map((v) => v.route), ["/forced"],
+      "force-static must be a violation even when the route declares its own robots");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a static robots literal is still a frozen verdict — declaring robots is not enough", () => {
+  // PARALLAX's second point: a prerendered route with a hardcoded `robots` literal
+  // freezes the build's answer exactly as inheriting it does. Only a COMPUTED
+  // answer (generateMetadata / the switch) at request time is an answer.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/literal/page.tsx": `export const metadata = { robots: { index: true, follow: true } };
+export default function L() { return null; }
+`,
+      "src/app/permanent/page.tsx": `export const metadata = { robots: { index: false, follow: false } };
+export default function P() { return null; }
+`,
+    });
+    const violations = findFrozenRobots(["src/app/literal/page.tsx", "src/app/permanent/page.tsx"], root);
+    assert.deepEqual(violations.map((v) => v.route), ["/literal"],
+      "a positive literal freezes a build-time verdict; a permanent noindex never contradicts robots.txt");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
