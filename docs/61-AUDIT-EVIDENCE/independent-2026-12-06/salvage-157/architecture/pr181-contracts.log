@@ -1,0 +1,57 @@
+✔ multipart evidence publishes and reads back a lossless receipt over 1,000 chunks (133.77593ms)
+✔ security evidence uses a distinct check and preserves a failed source verdict (1.43824ms)
+✔ eventually visible Checks annotations are verified without appending duplicates (3.584728ms)
+✔ permanently invisible annotations fail closed after a finite read-back budget (0.691581ms)
+✔ new GitHub checks reconcile a 404 whether the first PATCH committed or not (1.134669ms)
+✔ a transient annotation append is reconciled before any retry, including partial or complete writes (5.991513ms)
+✔ reconciliation covers previous pages and a transient read without duplicating a later batch (7.609666ms)
+✔ ambiguous or persistent annotation errors fail closed and retain the original source verdict (2.081121ms)
+✔ corrupt multipart read-back marks every created check failed (16.089372ms)
+✔ publisher and reader CLIs round-trip multipart evidence through a simulated Checks API (1218.672504ms)
+✔ historical iOS diagnostics keep only bounded transport errors from that step (5.480372ms)
+✔ historical app-shell diagnostics identify the step without copying arbitrary logs (0.481336ms)
+✔ optional recovery does not fail when no previous successful CI run exists (36.201878ms)
+✔ historical diagnostic reports only an earlier failed publication, never the current head (152.106387ms)
+✔ interrupted reading diagnostics expose the engine, revision and original failure (37.708015ms)
+✔ publisher errors before check creation are visible in workflow annotations (46.700531ms)
+✔ transport ECONNRESET reconciles none/partial/all accepted chunks before retry (2.499977ms)
+✔ transport ETIMEDOUT reconciles none/partial/all accepted chunks before retry (1.514197ms)
+✔ transport EAI_AGAIN reconciles none/partial/all accepted chunks before retry (1.197908ms)
+✔ transport annotation reads are bounded and non-transport exceptions never retry (1.276411ms)
+✔ transport reconciliation preserves duplicate, changed, unstable and persistent failure guards (1.728061ms)
+✔ transport retries never replay check creation or final status updates (0.560497ms)
+✔ canonical checkpoint preserves errors, identity and recent rows (37.391044ms)
+✔ investigation array reports do not collapse to empty objects (76.522579ms)
+✔ explicit failures take precedence over auxiliary errors (36.715964ms)
+✔ incomplete JSON remains bounded and command-escaped (38.361318ms)
+(node:4458) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<pr181-fixture>/src/lib/evidence-review.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <pr181-fixture>/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unknown and inherited ledger statuses reject before observation derivation (1.384532ms)
+✔ all four recorded ledger statuses preserve distinct material and outcome (0.375257ms)
+✔ valid ledger basis retains unsigned metadata rather than inventing a signature (0.615693ms)
+✔ a prerendered route with no robots of its own is a violation, named by route (2.176426ms)
+✔ force-dynamic on the route clears it, because the layout is then read per request (1.420314ms)
+✔ a computed robots alone is NOT enough — the route must also be request-rendered (1.181872ms)
+✔ deleting the dynamic line is caught — the mutant that survived the 15/15 suite (0.668189ms)
+✔ a segment layout answering for its subtree counts; the ROOT layout never does (0.968035ms)
+✔ dynamic segments are excluded — their params make them request-rendered in this tree (0.502227ms)
+✔ the sitemap the guard cross-references lists every hand-written route it should (0.401103ms)
+✔ the real tree passes, and the tree the guard walks is not empty (3.79705ms)
+✔ a reverted fix fails the real tree by name — the mutation that proved the walk was blind (0.804708ms)
+✔ the root layout really does compute robots at module evaluation, which is why this exists (0.551189ms)
+✔ robots.txt and sitemap.xml stay per-request, so only pages can disagree with them (0.261419ms)
+✔ every route a prerendered page could inherit is reachable from the root layout (0.147114ms)
+✔ a hardcoded positive robots is the mirrored defect, and the guard catches it by name (0.835924ms)
+✔ the real tree has no hardcoded positive robots claim (1.352017ms)
+✔ force-static is an opt-OUT, not an answer — PARALLAX's false PASS, pinned (0.610079ms)
+✔ a static robots literal is still a frozen verdict — declaring robots is not enough (0.637079ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2315.394296
