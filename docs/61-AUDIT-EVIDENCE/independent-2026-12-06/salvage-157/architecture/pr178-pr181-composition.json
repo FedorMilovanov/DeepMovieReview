@@ -1,0 +1,33 @@
+{
+  "heads": {
+    "178": "f47967395385c808e0e31f78443dfbcb5bd7a4ea",
+    "181": "a9fa72fef13bc20258841b2307a9e2fc0c856f7c"
+  },
+  "mergeTree": {
+    "exit": 1,
+    "tree": "efb6c350d80df96c1000f83f5bca0020b64b4ae8",
+    "conflicts": [
+      "package.json"
+    ]
+  },
+  "scratchManifestResolution": "Start from #178 JSON; set scripts.build to #181 scripts.build; insert tests/static-indexing-routes.test.mjs once immediately before && node scripts/run-regression-tests.mjs; retain other #178 fields",
+  "manifestAssertions": {
+    "all178TestTokensRetained": true,
+    "181GuardRegistrationCount": 1,
+    "buildEquals181": true
+  },
+  "selectedRuns": [
+    {
+      "scope": "Combined PRs, four suites (21 indexing guard +29 owned contracts)",
+      "pass": 50,
+      "fail": 0
+    },
+    {
+      "scope": "Above + selected corrected NEXUS62827fb three paths + unchanged resource replacement",
+      "pass": 62,
+      "fail": 0
+    }
+  ],
+  "limits": "Scratch composition, not committed integration candidate. Node24 selected suites only; no audit-module test/dependency installation/full npm/build/browser/hosted or real publication. Synthetic launcher/Checks controls.",
+  "setupCorrections": "First partial archive lacked src/app and real-tree guard tests failed ENOENT; extracted exact merge-tree src/app then reran50/50. Sandbox resumed historical dirty base: 368 changed/untracked paths byte-matched remote7c2534c, backed up, staged-tree equality verified after excluding local backup, safely ff-refreshed before new work."
+}
