@@ -1,0 +1,253 @@
+diff --git a/scripts/accessibility-audit.mjs b/scripts/accessibility-audit.mjs
+index eb0c4d6..45115b4 100644
+--- a/scripts/accessibility-audit.mjs
++++ b/scripts/accessibility-audit.mjs
+@@ -1,6 +1,6 @@
+ import assert from "node:assert/strict";
+ import { execFileSync } from "node:child_process";
+-import { mkdirSync, writeFileSync } from "node:fs";
++import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+ import { createRequire } from "node:module";
+ import { chromium, firefox, webkit } from "playwright-core";
+ import axe from "axe-core";
+@@ -50,77 +50,53 @@ const CONTEXT_BUDGET_MS = 150000;
+ // FINISHES with evidence: it writes whatever it has, names the route it was on,
+ // and exits non-zero. Exiting is not passing — the job stays red — but the next
+ // run will say which engine, width and route was in flight.
+-// 330 minutes sat against a 20-minute axe cap and a 30-minute contrast cap, so
+-// this watchdog could never fire: GitHub killed the job first, and the
+-// `if: always()` publish and upload died with it. That is the exact retained-
+-// nothing failure the comment above says it was written to prevent. The budget
+-// must leave room for the publish step it exists to protect, so it is derived
+-// from the smaller cap rather than typed in:
+-//   20-minute job cap - 3-minute publish/upload reserve = 17 minutes.
+-// The workflow may override it, but the default can no longer be unreachable.
++// The jobs that run this have hard caps — `timeout-minutes` in ci.yml: 20 for
++// accessibility-axe, 30 for rendered-contrast — and a cap kill also kills the
++// `if: always()` publish and upload steps, so the failure retains NOTHING (CI
++// 48088536282, 48098158248). The watchdog therefore has to fire BEFORE the cap,
++// so it is derived from the workflow's own cap minus EVIDENCE_RESERVE_MS
++// (setup, publish and a cold runner; measured setup + publish 1.07-1.95 min).
++// A literal here would go stale the moment a cap changes; the budget test pins
++// budget + reserve <= cap and budget >= measured healthy sweep + margin.
+ //
+-// The two jobs this file runs in have different budgets and different work:
+-//   axe job      (cap 20): A11Y_RENDERED_CONTRAST unset, 3 engines,
+-//                          30 visits, a light axe pass each
+-//   contrast job (cap 30): A11Y_RENDERED_CONTRAST=true, one engine per matrix
+-//                          leg, 10 visits, a pixel-level sweep each
+-// Using one cap for both is how the previous numbers drifted apart.
+-const RENDERED = process.env.A11Y_RENDERED_CONTRAST === "true";
+-const JOB_CAP_MINUTES = Number(process.env.A11Y_JOB_CAP_MINUTES ?? (RENDERED ? 30 : 20));
+-const PUBLISH_RESERVE_MINUTES = 3;
+-const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? (JOB_CAP_MINUTES - PUBLISH_RESERVE_MINUTES) * 60 * 1000);
+-assert.ok(AUDIT_BUDGET_MS > 0, "the audit budget must be positive");
+-assert.ok(AUDIT_BUDGET_MS <= JOB_CAP_MINUTES * 60 * 1000,
+-  `the audit watchdog (${AUDIT_BUDGET_MS / 60000} min) must fire inside the job cap (${JOB_CAP_MINUTES} min), ` +
+-  "or the job dies first and loses the evidence the watchdog was added to keep");
+-// ROUTE_BUDGET_MS is DERIVED, not typed. The calibration ladder against hosted truth:
+-// 20 s redlined healthy routes (48164999538); 60 s redlined the heavy
+-// projections in rendered-contrast mode (48175895286); 180 s still redlined
+-// the full-article visit on webkit, the slowest engine (48190382927 and the
+-// 1cac012b sweep: webkit's healthy contrast sweep measures ~20 min where
+-// chromium's and firefox's measure ~10, implying a ~300-400 s heaviest visit).
+-// A route VISIT here is goto + settle + ~10 state scans + interaction asserts,
+-// not one scan. 600 s sits ~2x above the healthy envelope and names a genuine
+-// hang within ten minutes instead of ending the audit. 30 routes x 600 s stays
+-// under the audit budget (the axe-audit-budget test pins that arithmetic).
+-//
+-// It was 600 s against 30 route visits on the axe job: 300 minutes inside a
+-// 20-minute cap, i.e. a bound 15x larger than the job it protects, so it never
+-// fired before GitHub killed the job. Both numbers are now derived so they
+-// cannot drift apart again:
+-//
+-//   watchdog = job cap - publish reserve            (the job must survive upload)
+-//   route    = watchdog x 0.4 / visits              (one route cannot eat the job)
++// It is a hang detector, not a capacity plan. Several bounded routes may
++// legitimately outlast it; firing is then the designed outcome — evidence is
++// written and the audit exits non-zero — never a pass.
++const EVIDENCE_RESERVE_MS = 5 * 60 * 1000;
++const CONTRAST_ONLY = process.env.A11Y_RENDERED_CONTRAST === "true";
++function jobCapMs(job) {
++  const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
++  const start = workflow.indexOf(`\n  ${job}:`);
++  const match = start < 0 ? null : /timeout-minutes:\s*(\d+)/.exec(workflow.slice(start, start + 600));
++  if (!match) throw new Error(`ci.yml: no timeout-minutes for ${job}`);
++  return Number(match[1]) * 60000;
++}
++const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? jobCapMs(CONTRAST_ONLY ? "rendered-contrast" : "accessibility-axe") - EVIDENCE_RESERVE_MS);
++// ROUTE_BUDGET_MS is a measured floor, not a share of the cap. The calibration
++// ladder against hosted truth: 20 s redlined healthy routes (48164999538); 60 s
++// redlined the heavy projections in rendered-contrast mode (48175895286); 180 s
++// still redlined the full-article visit on webkit, the slowest engine
++// (48190382927 and the 1cac012b sweep). A route VISIT here is goto + settle +
++// ~10 state scans + interaction asserts, not one scan. 600 s sits ~2x above the
++// healthy envelope and names a genuine hang within ten minutes instead of
++// ending the audit.
+ //
+-// and both are asserted against the measured envelope. The envelope is the
+-// honest constraint: the whole matrix normally finishes in 5-6 minutes, so a
+-// *healthy* visit costs 12 s on the axe job and 36 s on the single-engine
+-// contrast job. A route budget below that would fail healthy runs, which is
+-// worse than the bug it replaces — so it is an invariant here, not a comment.
+-// The two jobs this file runs in have different budgets and different work:
+-//   axe job      (cap 20): A11Y_RENDERED_CONTRAST unset, A11Y_BROWSERS=all 3,
+-//                          30 visits, a light axe pass each
+-//   contrast job (cap 30): A11Y_RENDERED_CONTRAST=true, one engine per matrix
+-//                          leg, 10 visits, a pixel-level sweep each
+-// Using one cap for both is how the previous numbers drifted apart.
++// It cannot be derived from the cap. 30 visits x 180 s is already 90 minutes
++// against a 20-minute cap, so "every visit fits inside the watchdog" is false
++// for ANY route budget above the measured healthy tail; the caps would have to
++// be 78-128 minutes. Deriving it from the cap anyway gives 13.6 s on the axe job
++// and 64.8 s on the contrast job — below the 20 s and 180 s that already
++// redlined healthy visits, and below webkit's 105 s MEAN visit (17.57 min / 10,
++// run 48200030419). The route budget is therefore pinned to the measured
++// envelope by the budget test (route > 180 s, route < watchdog), and the fact
++// that the matrix does not fit the cap is reported as a budget fact instead of
++// shrinking the bound under healthy work.
+ const ROUTE_VISITS = selected.length * 2 * routes.length;
+-const MIN_HEALTHY_ROUTE_MS = 45000; // above the measured 12 s/visit x margin for load
+-const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? Math.floor(AUDIT_BUDGET_MS * 0.4 / ROUTE_VISITS));
+-assert.ok(ROUTE_BUDGET_MS * ROUTE_VISITS <= AUDIT_BUDGET_MS,
+-  `${ROUTE_VISITS} routes x ${ROUTE_BUDGET_MS} ms exceeds the ${AUDIT_BUDGET_MS} ms watchdog; ` +
+-  "a hung route could never be reported before the job ends");
+-// This one can only pass on a job whose cap can hold the matrix. If it fires,
+-// the correct response is a bigger cap or fewer visits per job, never a smaller
+-// number here — a bound under the healthy tail fails healthy runs.
+-// On the axe job the 3-engine matrix does not fit a 20-minute cap at a route
+-// budget above the healthy floor: 30 visits cannot each get 45 s inside 17 min.
+-// That is a property of the job, not of this file, so it is reported as a
+-// budget fact in the evidence instead of aborting a run that is otherwise fine.
+-const ROUTE_BUDGET_BELOW_HEALTHY_FLOOR = ROUTE_BUDGET_MS < MIN_HEALTHY_ROUTE_MS;
+-const ROUTE_BUDGET_FACTS = { routeVisits: ROUTE_VISITS, jobCapMinutes: JOB_CAP_MINUTES,
++const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? 600000);
++const ROUTE_BUDGET_FACTS = { routeVisits: ROUTE_VISITS,
++  jobCapMinutes: jobCapMs(CONTRAST_ONLY ? "rendered-contrast" : "accessibility-axe") / 60000,
+   watchdogMinutes: AUDIT_BUDGET_MS / 60000, routeBudgetMs: ROUTE_BUDGET_MS,
+-  healthyFloorMs: MIN_HEALTHY_ROUTE_MS, belowHealthyFloor: ROUTE_BUDGET_BELOW_HEALTHY_FLOOR,
+-  worstCaseMinutes: +(ROUTE_BUDGET_MS * ROUTE_VISITS / 60000).toFixed(1) };
++  healthyFloorMs: 180000, worstCaseMinutes: +(ROUTE_BUDGET_MS * ROUTE_VISITS / 60000).toFixed(1) };
+ 
+ /**
+  * Run `work` under a deadline that also stops it.
+diff --git a/tests/axe-audit-budget.test.mjs b/tests/axe-audit-budget.test.mjs
+index 4a49678..80d4113 100644
+--- a/tests/axe-audit-budget.test.mjs
++++ b/tests/axe-audit-budget.test.mjs
+@@ -15,6 +15,22 @@ import assert from "node:assert/strict";
+ import { readFileSync } from "node:fs";
+ 
+ const AUDIT = new URL("../scripts/accessibility-audit.mjs", import.meta.url);
++const WORKFLOW = new URL("../.github/workflows/ci.yml", import.meta.url);
++
++// The caps are the workflow's own numbers; this file must not restate them.
++function jobCapMs(workflow, job) {
++  const start = workflow.indexOf(`\n  ${job}:`);
++  assert.ok(start >= 0, `${job} must exist in the workflow`);
++  const match = /timeout-minutes:\s*(\d+)/.exec(workflow.slice(start, start + 600));
++  assert.ok(match, `${job} must declare timeout-minutes`);
++  return Number(match[1]) * 60000;
++}
++
++function reserveMs(source) {
++  const match = /const EVIDENCE_RESERVE_MS = (\d+) \* 60 \* 1000/.exec(source);
++  assert.ok(match, "the evidence reserve must be declared in one place");
++  return Number(match[1]) * 60000;
++}
+ 
+ test("no navigation or idle wait is left on Playwright's invisible default", () => {
+   const source = readFileSync(AUDIT, "utf8");
+@@ -88,34 +104,65 @@ test("a single hung route is bounded, so the audit continues instead of dying",
+     "a bounded route must record a failure on that route");
+ });
+ 
+-test("the route budget cannot itself overrun the audit budget", () => {
+-  // The previous version compared two constants from this same file
+-  // (`route * 30 < audit`), which is an identity rather than a safety property:
+-  // it holds for any pair where one exceeds the other, including pairs where
+-  // neither can ever fire. That is exactly how 600 s x 30 routes = 300 min
+-  // survived next to a 20-minute job cap. The property has to cross the file
+-  // boundary, so the cap is read from the workflow.
+-  const source = readFileSync(AUDIT, "utf8");
+-  const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
++// The old identity `route x 30 < audit` is deliberately gone: at route = 600 s it
++// demands an audit budget above 300 minutes, which no job that runs this script
++// can reach (caps 20 and 30 minutes), and a watchdog that cannot fire is not a
++// guarantee. The three properties below are the ones the watchdog exists for.
+ 
+-  // The watchdog must be derived from the job cap, not typed in.
+-  assert.match(source, /const AUDIT_BUDGET_MS = Number\(process\.env\.A11Y_BUDGET_MS \?\? \(JOB_CAP_MINUTES - PUBLISH_RESERVE_MINUTES\) \* 60 \* 1000\)/,
+-    "the audit budget must be derived from the job cap minus the publish reserve");
+-  assert.match(source, /const JOB_CAP_MINUTES = Number\(process\.env\.A11Y_JOB_CAP_MINUTES \?\?/,
+-    "the job cap must be overridable so the workflow and the audit cannot disagree silently");
++test("the watchdog is reachable inside every job that runs it", () => {
++  const source = readFileSync(AUDIT, "utf8");
++  const workflow = readFileSync(WORKFLOW, "utf8");
++  assert.match(source,
++    /const AUDIT_BUDGET_MS = Number\(process\.env\.A11Y_BUDGET_MS \?\? jobCapMs\(CONTRAST_ONLY \? "rendered-contrast" : "accessibility-axe"\) - EVIDENCE_RESERVE_MS\);/,
++    "the watchdog budget must be the job's own cap minus the evidence reserve, never a literal");
++  const reserve = reserveMs(source);
++  // Measured setup + publish (step timings): 1.07-1.95 min across 273ead87,
++  // 1cac012b and 028b84a1 (axe jobs 147916339369, 147932498961, 147949932015
++  // and the contrast jobs of the same runs). The reserve covers them with room
++  // for a cold runner.
++  assert.ok(reserve >= 5 * 60000, `reserve ${reserve / 60000} min does not cover setup, publish and a cold runner`);
++  for (const job of ["accessibility-axe", "rendered-contrast"]) {
++    const cap = jobCapMs(workflow, job);
++    assert.ok(cap - reserve > 0, `${job}: the reserve ${reserve / 60000} min exceeds the job cap ${cap / 60000} min`);
++  }
++});
+ 
+-  // Every job that runs this file must leave room for the publish step.
+-  const caps = [...workflow.matchAll(/timeout-minutes:\s*(\d+)/g)].map(m => Number(m[1]));
+-  assert.ok(caps.length > 0, "the workflow must declare job caps");
+-  const smallestCap = Math.min(...caps.filter(c => c >= 10));
+-  const reserve = Number(/const PUBLISH_RESERVE_MINUTES = (\d+);/.exec(source)[1]);
+-  assert.ok(reserve > 0, "a publish reserve is required or the watchdog cannot preserve evidence");
+-  assert.ok(smallestCap - reserve > 0,
+-    `the smallest ${smallestCap}-minute cap leaves nothing after a ${reserve}-minute publish reserve`);
++test("the watchdog sits above the measured healthy sweep", () => {
++  const source = readFileSync(AUDIT, "utf8");
++  const workflow = readFileSync(WORKFLOW, "utf8");
++  const reserve = reserveMs(source);
++  // Measured healthy sweeps (step timings): axe 3.45 / 4.37 / 4.38 min
++  // (273ead87, 1cac012b, 028b84a1); rendered contrast chromium 8.87 / 8.78 /
++  // 8.78, firefox 8.90 / 8.68 / 8.92, webkit 15.20 min at a 180 s route budget
++  // (273ead87) and 17.6 min at 600 s (028b84a1). A watchdog that
++  // fires on a healthy run is a false failure, so it stays `margin` above the
++  // slowest measured sweep; the margin covers the run-to-run variation seen so
++  // far.
++  const healthy = { axe: 4.4, contrast: 17.6 };
++  const margin = 3;
++  const caps = { axe: jobCapMs(workflow, "accessibility-axe"), contrast: jobCapMs(workflow, "rendered-contrast") };
++  for (const job of ["axe", "contrast"]) {
++    const budget = caps[job] - reserve;
++    assert.ok(budget >= (healthy[job] + margin) * 60000,
++      `${job}: watchdog ${budget / 60000} min is below the measured healthy sweep ${healthy[job]} min plus a ${margin} min margin`);
++  }
++});
+ 
+-  // And the derived route budget must stay under the watchdog it lives in.
+-  assert.match(source, /assert\.ok\(ROUTE_BUDGET_MS \* ROUTE_VISITS <= AUDIT_BUDGET_MS/,
+-    "the route budget must be asserted against the watchdog, not only against another constant");
+-  assert.doesNotMatch(source, /A11Y_ROUTE_BUDGET_MS \?\? 600000/,
+-    "the route budget must not be a typed-in constant again");
++test("the route budget is a hang detector above the measured healthy visit and below the watchdog", () => {
++  const source = readFileSync(AUDIT, "utf8");
++  const workflow = readFileSync(WORKFLOW, "utf8");
++  assert.match(source, /const ROUTE_BUDGET_MS = Number\(process\.env\.A11Y_ROUTE_BUDGET_MS \?\? \d+\)/,
++    "the route budget must be a measured literal pinned by this test, not a share of the cap");
++  const route = Number(/const ROUTE_BUDGET_MS = Number\(process\.env\.A11Y_ROUTE_BUDGET_MS \?\? (\d+)\)/.exec(source)[1]);
++  // 60 s redlined healthy heavy visits in rendered-contrast mode (48175895286)
++  // and 180 s redlined the full-article visit on webkit (1cac012b): the budget
++  // must stay above that measured floor or healthy visits fail. Deriving the
++  // route budget from the cap gives 13.6 s (axe) and 64.8 s (contrast) at the
++  // current caps — below this floor — so the floor is pinned here.
++  assert.ok(route > 180000, `route budget ${route} ms is at or below the 180 s that redlined webkit's healthy full-article visit`);
++  // A single visit must not be able to outlast the watchdog, or the first hung
++  // route would end the audit instead of being named and skipped.
++  const reserve = reserveMs(source);
++  const smallest = Math.min(jobCapMs(workflow, "accessibility-axe"), jobCapMs(workflow, "rendered-contrast")) - reserve;
++  assert.ok(route < smallest, `route budget ${route} ms can outlast the ${smallest / 60000} min watchdog`);
+ });
