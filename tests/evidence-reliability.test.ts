@@ -988,9 +988,16 @@ export function Page() { return (<details open><summary>Приложение</su
  * survived, which is the correct answer, not a gap.
  */
 const namesTheEditionHasUsed = (identitySource: string | null): string[] => {
-  const retired = ["Deep Waters", "Глубокие воды"];
+  // Every generation, not only the oldest one. The middle name is the one that
+  // gets forgotten: `current` covers CAUSTICS while CAUSTICS is the masthead, and
+  // stops covering it the moment the masthead moves to MOVIE — the exact moment a
+  // stored `caustics-method-v1` starts reading as the edition's name while this
+  // guard stays green. That is the shape of the failure the docblock above
+  // describes, one generation later.
+  const retired = ["Deep Waters", "Глубокие воды", "CAUSTICS"];
   const current = identitySource?.match(/SITE_NAME\s*=\s*["'`]([^"'`]+)["'`]/)?.[1];
-  return current ? [...retired, current] : retired;
+  const known = current !== undefined && retired.some((name) => name.toLocaleLowerCase() === current.toLocaleLowerCase());
+  return current && !known ? [...retired, current] : retired;
 };
 
 const publicationNameIn = (value: string, names: readonly string[]): string | null => {
@@ -1038,6 +1045,17 @@ test("a stored identifier the page prints does not carry the publication's name"
 
   const withIdentity = namesTheEditionHasUsed('export const SITE_NAME = "CAUSTICS";');
   assert.ok(withIdentity.includes("CAUSTICS"), "a merged identity module extends the ban to the current name");
+
+  // The rename that makes this matter: once the masthead is MOVIE, the previous
+  // name must stay banned, or the guard loses a generation exactly when a stored
+  // id from that generation can still be printed.
+  const afterRename = namesTheEditionHasUsed('export const SITE_NAME = "MOVIE";');
+  assert.ok(afterRename.includes("MOVIE"), "the new name is banned from stored ids too");
+  assert.equal(
+    publicationNameIn("caustics-method-v1", afterRename),
+    "CAUSTICS",
+    "a stored id from the middle generation is still the edition's name after the rename",
+  );
   assert.equal(publicationNameIn("caustics-method-v2", withIdentity), "CAUSTICS", "the next rename is covered in advance");
 });
 

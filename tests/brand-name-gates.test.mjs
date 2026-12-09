@@ -10,6 +10,7 @@ import {
   brandNamePattern,
   brandVisibleText,
   readSiteName,
+  retiredNames,
 } from "../scripts/lib/brand-name.mjs";
 
 // The gates that read the publication's name used to hard-code it. After the
@@ -113,7 +114,7 @@ test("a name is retired in both places, or the gate says so", () => {
   // The rename script rewrites the retired names; the gate forbids them. A name
   // added to one list only is how a half-renamed branch ships with a green gate.
   const rename = readFileSync("scripts/brand/rename-legacy-name.mjs", "utf8");
-  for (const name of RETIRED_SITE_NAMES) {
+  for (const name of retiredNames(readSiteName())) {
     assert.ok(rename.includes(name), `rename-legacy-name.mjs must still rewrite «${name}»`);
   }
 });
@@ -125,12 +126,13 @@ test("the rename script rewrites every retired name to the current one", () => {
   const dir = mkdtempSync(join(tmpdir(), "brand-rename-"));
   try {
     const sample = join(dir, "sample.ts");
-    writeFileSync(sample, RETIRED_SITE_NAMES.map((name) => `const value = "${name}";`).join("\n") + "\n");
+    const retired = retiredNames(readSiteName());
+    writeFileSync(sample, retired.map((name) => `const value = "${name}";`).join("\n") + "\n");
     const run = spawnSync(process.execPath, ["scripts/brand/rename-legacy-name.mjs", dir, "--write"], { encoding: "utf8" });
     const after = readFileSync(sample, "utf8");
     assert.equal(run.status, 0, `rename left occurrences behind:\n${run.stdout}\n${run.stderr}`);
     assert.equal(
-      RETIRED_SITE_NAMES.some((name) => after.toLocaleLowerCase().includes(name.toLocaleLowerCase())),
+      retired.some((name) => after.toLocaleLowerCase().includes(name.toLocaleLowerCase())),
       false,
       `a retired name survived the rewrite: ${after}`,
     );
@@ -143,4 +145,18 @@ test("the rename script rewrites every retired name to the current one", () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("a rename bans the name it replaces, not only the oldest one", () => {
+  // CAUSTICS is the masthead today, so it is allowed; after the move to MOVIE a
+  // surface without a name must not carry it. A list that knows only «Deep
+  // Waters» would go on passing through exactly that rename.
+  const today = brandNamePattern("CAUSTICS");
+  const afterRename = brandNamePattern("MOVIE");
+  assert.equal(today.test("CAUSTICS"), true, "the masthead's own name is carried by the product");
+  assert.equal(afterRename.test("CAUSTICS"), true, "the previous masthead is forbidden after the rename");
+  assert.equal(afterRename.test("caustics-method-v1"), true, "a stored id that carries the old name is caught too");
+  assert.equal(retiredNames("MOVIE").includes("CAUSTICS"), true);
+  assert.equal(retiredNames("CAUSTICS").includes("CAUSTICS"), false, "the current name is not retired from itself");
+  assert.equal(retiredNames("CAUSTICS").includes("Caustics"), false, "case is not a second name");
 });

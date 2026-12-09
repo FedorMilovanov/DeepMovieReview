@@ -4,6 +4,8 @@ export declare const RETIRED_SITE_NAMES: string[];
 
 export declare function readSiteName(path?: string): string;
 
+export declare function retiredNames(siteName: string): string[];
+
 export declare function brandNamePattern(siteName: string, retired?: string[]): RegExp;
 
 export declare function brandVisibleText(markup: string): string;

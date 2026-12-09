@@ -21,12 +21,32 @@
 import { readFileSync } from "node:fs";
 
 /**
- * Names the product must never carry again. The replacement rules in
- * `scripts/brand/rename-legacy-name.mjs` rewrite them; this list is what the
- * gates forbid. A test keeps the two in step, because a name added to only one
- * of them is how the half-renamed state ships.
+ * Every name the publication has carried. Not every one of them is retired at
+ * any given moment — the masthead is one of them — but all of them are what a
+ * surface must be checked against, because the *previous* name is the one that
+ * gets forgotten. `CAUSTICS` is current today; the moment the masthead moves to
+ * MOVIE it becomes a name that must not appear on a surface without a name, and
+ * a list that only knows the oldest generation would keep passing.
  */
-export const RETIRED_SITE_NAMES = ["Deep Waters", "Глубокие воды", "Глубоких вод", "Глубоким водам"];
+export const RETIRED_SITE_NAMES = [
+  "Deep Waters",
+  "Глубокие воды",
+  "Глубоких вод",
+  "Глубоким водам",
+  "CAUSTICS",
+  "Caustics",
+];
+
+/**
+ * The names that must not appear while `siteName` is the masthead.
+ *
+ * The current name is excluded: it is exactly what a surface is allowed to
+ * carry. Everything else is banned, whichever generation it came from.
+ */
+export function retiredNames(siteName) {
+  const current = String(siteName ?? "").toLocaleLowerCase();
+  return RETIRED_SITE_NAMES.filter((name) => name.toLocaleLowerCase() !== current);
+}
 
 const DECLARATION = /^export\s+const\s+SITE_NAME\s*=\s*"([^"\n]+)"\s*;?/m;
 const COMMENT_LINE = /^\s*(\/\/|\/\*|\*)/;
@@ -53,7 +73,7 @@ export function readSiteName(path = "src/data/site-identity.ts") {
 }
 
 /** Every spelling of a name the product must not show, as one pattern. */
-export function brandNamePattern(siteName, retired = RETIRED_SITE_NAMES) {
+export function brandNamePattern(siteName, retired = retiredNames(siteName)) {
   const names = [siteName, ...retired].filter(Boolean);
   return new RegExp(names.map(escapeRegExp).join("|"), "i");
 }
