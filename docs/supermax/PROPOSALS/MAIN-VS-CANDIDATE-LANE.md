@@ -2510,3 +2510,37 @@ ENDING» и «переписать contradiction под NONE» — **редак�
 моё. Моё дело — сделать так, чтобы такой выбор нельзя было не заметить.
 
 Это тот же принцип, что §28: я не чиню чужой бюджет, я ставлю гейт.
+
+## 38.7 Уточнение после гейта: это не одна запись, а 16
+
+Я записал §38 по одному примеру и назвал одну запись. Гейт показал масштаб.
+
+```
+pilot-film@NONE:               character-a, character-b
+pilot-film@MINOR:              character-a
+the-truman-show@NONE:          truman-ch-truman            (гейт ENDING)
+the-truman-show@MINOR:         truman-ch-truman, truman-ch-mother
+the-truman-show@MAJOR:         truman-ch-truman, truman-ch-christof
+the-fast-and-the-furious@NONE: ff-ch-brian                (гейт ENDING)
+the-fast-and-the-furious@MINOR: ff-ch-dom, brian, mia, letty
+the-fast-and-the-furious@MAJOR: ff-ch-brian, mia, jesse
+```
+
+**16 записей**, и **оба** опубликованных фильма затронуты. То, что я нашёл одно
+вхождение, было делом куда смотреть, а не мерой дефекта: §38 в первой редакции
+описывал симптом.
+
+Проверил, что гейт не завышен — он читает ровно то поле, что рендерится как
+`characterThesis` (`module-components.tsx:176`), и тип сам говорит, что профиль
+прячется, когда `contradiction` «would themselves reveal protected story
+information». Дефект в данных, не в проверке.
+
+Пиннинг 16 записей как известного набора — сознательный выбор: исправление
+данных обязано обновить список, а **новая** утечка немедленно краснеет.
+Мутант (поднять гейт Трумана с ENDING до FULL) → **FAIL** с тремя новыми
+элементами. Набор: **302/302**.
+
+Остаётся нерешённым и требует редактора: у Трумана `contradiction` гейтится
+ENDING, но печатается как тезис профиля. Либо профиль поднимать до ENDING
+(и тогда карточка на NONE опустеет), либо переписать `contradiction` под NONE —
+как уже переписаны `wants`, `fears` и `loyalties`.

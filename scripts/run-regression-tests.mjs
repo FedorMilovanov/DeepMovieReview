@@ -39,6 +39,7 @@ try {
       buildDir + "/tests/reading-outline-coverage.test.js",
       buildDir + "/tests/reading-outline-position.test.js",
       buildDir + "/tests/spoiler-level-names-single-source.test.js",
+      buildDir + "/tests/module-projection-leaks-no-higher-level.test.js",
     ]);
   }
 } finally {

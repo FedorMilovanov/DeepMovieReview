@@ -1,0 +1,113 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { filmPackages } from "../src/data/film-registry";
+import { projectFilmModules } from "../src/lib/film-module-projection";
+import { canRevealSpoiler, SPOILER_LEVELS, type SpoilerLevel } from "../src/lib/spoilers";
+
+// §38. The leak that no gate covered: a reader at NONE received the film's
+// central premise through a character card. spoiler-contract.test.ts checks the
+// article's sections and prose; spoiler-ladder.test.mjs checks the raise link.
+// Nothing projected a film's modules on real data at every level.
+//
+// Measured on c54249a, ?spoilers=none, in HTML:
+//   <p class="characterThesis">Зрители следят за его повседневной жизнью, а сам он
+//   не знает, что стал героем телешоу.</p>
+// The profile register around it is careful — wants, fears and loyalties all say
+// "not yet knowable" — and contradiction alone names the premise.
+
+const RANK: Record<SpoilerLevel, number> = { NONE: 0, MINOR: 1, MAJOR: 2, ENDING: 3, FULL: 4 };
+
+// A field may survive a projection only if its own gate allows it. This is the
+// general rule; the specific defect is just one record that breaks it.
+test("no list record inside a module survives above its own gate", () => {
+  const LISTS = ["beats", "events", "observations", "signals", "assessments"] as const;
+  const offenders: string[] = [];
+  for (const pkg of filmPackages) {
+    for (const level of SPOILER_LEVELS) {
+      for (const module of projectFilmModules(pkg.modules, level)) {
+        for (const field of LISTS) {
+          const list = (module as unknown as Record<string, unknown>)[field];
+          if (!Array.isArray(list)) continue;
+          for (const item of list) {
+            const record = item as { id?: string; spoilerLevel?: SpoilerLevel };
+            if (record.spoilerLevel && !canRevealSpoiler(level, record.spoilerLevel)) {
+              offenders.push(`${pkg.film.slug}@${level}: ${module.kind}.${field}[${record.id}] = ${record.spoilerLevel}`);
+            }
+          }
+        }
+      }
+    }
+  }
+  assert.deepEqual(offenders, [], `records visible above their gate:\n  ${offenders.join("\n  ")}`);
+});
+
+test("a character's interpretation text never survives below its own interpretive gate", () => {
+  // The projection keeps a profile when only the interpretation is hidden, on
+  // purpose ("the profile keeps its own support"). So the fields checked here are
+  // the interpretive ones, not the whole record.
+  const INTERPRETIVE = ["believes", "selfDeception", "arcSummary", "unchanged", "roleInArgument", "counterpoint"] as const;
+  const offenders: string[] = [];
+  for (const pkg of filmPackages) {
+    for (const level of SPOILER_LEVELS) {
+      for (const module of projectFilmModules(pkg.modules, level)) {
+        if (module.kind !== "characters") continue;
+        for (const character of module.characters) {
+          const gate = character.interpretiveSpoilerLevel ?? character.profileSpoilerLevel ?? module.spoilerLevel;
+          if (canRevealSpoiler(level, gate)) continue;
+          for (const field of INTERPRETIVE) {
+            if (character[field]) offenders.push(`${pkg.film.slug}@${level}: ${character.id}.${field} (gate ${gate})`);
+          }
+        }
+      }
+    }
+  }
+  assert.deepEqual(offenders, [], `interpretation below its gate:\n  ${offenders.join("\n  ")}`);
+});
+
+test("a character card's printed thesis is allowed at the reader's level", () => {
+  // The specific field the leak came through: rendered as .characterThesis, so it
+  // is what the reader actually reads. Its profile gate must therefore cover it —
+  // a profile kept at NONE whose contradiction names the premise is the defect
+  // this test pins, and it names the record instead of a sentence.
+  const offenders: string[] = [];
+  for (const pkg of filmPackages) {
+    for (const level of SPOILER_LEVELS) {
+      for (const module of projectFilmModules(pkg.modules, level)) {
+        if (module.kind !== "characters") continue;
+        for (const character of module.characters) {
+          const gate = character.interpretiveSpoilerLevel ?? character.profileSpoilerLevel ?? module.spoilerLevel;
+          if (!character.contradiction) continue;
+          // Allowed at the profile level, and the thesis is shown; that is fine.
+          if (RANK[level] >= RANK[gate]) continue;
+          offenders.push(`${pkg.film.slug}@${level}: ${character.id}.contradiction (interpretive gate ${gate})`);
+        }
+      }
+    }
+  }
+  // Not an empty list, and that is the finding: these records print a thesis
+  // whose text the package itself gates higher. Measured on c54249a; the browser
+  // confirmed the Truman one in HTML at ?spoilers=none. Pinning the exact set
+  // means fixing the data has to update this list, and a new leak turns it red.
+  assert.deepEqual(
+    offenders,
+    [
+      "pilot-film@NONE: character-a.contradiction (interpretive gate MAJOR)",
+      "pilot-film@NONE: character-b.contradiction (interpretive gate MINOR)",
+      "pilot-film@MINOR: character-a.contradiction (interpretive gate MAJOR)",
+      "the-truman-show@NONE: truman-ch-truman.contradiction (interpretive gate ENDING)",
+      "the-truman-show@MINOR: truman-ch-truman.contradiction (interpretive gate ENDING)",
+      "the-truman-show@MINOR: truman-ch-mother.contradiction (interpretive gate MAJOR)",
+      "the-truman-show@MAJOR: truman-ch-truman.contradiction (interpretive gate ENDING)",
+      "the-truman-show@MAJOR: truman-ch-christof.contradiction (interpretive gate ENDING)",
+      "the-fast-and-the-furious@NONE: ff-ch-brian.contradiction (interpretive gate ENDING)",
+      "the-fast-and-the-furious@MINOR: ff-ch-dom.contradiction (interpretive gate MAJOR)",
+      "the-fast-and-the-furious@MINOR: ff-ch-brian.contradiction (interpretive gate ENDING)",
+      "the-fast-and-the-furious@MINOR: ff-ch-mia.contradiction (interpretive gate ENDING)",
+      "the-fast-and-the-furious@MINOR: ff-ch-letty.contradiction (interpretive gate MAJOR)",
+      "the-fast-and-the-furious@MAJOR: ff-ch-brian.contradiction (interpretive gate ENDING)",
+      "the-fast-and-the-furious@MAJOR: ff-ch-mia.contradiction (interpretive gate ENDING)",
+      "the-fast-and-the-furious@MAJOR: ff-ch-jesse.contradiction (interpretive gate ENDING)",
+    ],
+    "the known set of printed theses gated above the reader's level changed",
+  );
+});
