@@ -580,3 +580,15 @@ Runtime observation, same build served with `DMR_FILM_STILLS_ENABLED=0`:
 - `GET /_next/image?url=%2Ffilm-stills%2Ftruman-light-210.jpg&w=640&q=75` → 200, 29,132 bytes.
 
 Meaning kept strict: the documented opt-out is the literal `false` (docs/66 and the source comment say so), and that path was verified 404 earlier. This pass shows only that a plausible wrong spelling (`0`) serves bytes instead of failing closed — not a documented-contract violation and not a leak claim. Server stopped, checkout removed. No project sources, PR, or `main` modified.
+
+## WARDEN: main `c54249a` — stills switch vs public assets (2026-12-09 ~06:00 UTC)
+
+Fresh pass on `main` exact `c54249a` (Next 16.4.5, Node 24.23.0). Build with `DMR_PREVIEW_CONTENT_ENABLED=true DMR_FILM_STILLS_ENABLED=false`, then served with the same values. Facts observed:
+
+- `public/` on main contains only `art/`, `covers/`, `og/`, `og-home.png` — no film-still bytes are mirrored there; `public/art` holds 79 entries (original illustrations plus `caustics-hover.mp4`, `observatory-*.webp`). No `/app` code reads `public/` via fs; `next.config.ts` has only a global security-header block plus a `/covers/:path*` Cache-Control rule, no rewrites.
+- Prerendered HTML under `.next/server/app` contains zero `/film-stills/` references at build time with the switch off (grep over all `*.html`).
+- Runtime with stills off: `/film-stills/truman-light-210.jpg` 404 (9 bytes), `/film-stills/truman-elevator-2110.avif` 404 (9 bytes).
+- Public assets unaffected by that switch, as expected: `/art/hero-master.jpg` 200 (86,919 bytes, `cache-control: public, max-age=0`, `content-type: image/jpeg`, `X-Frame-Options: DENY`), `/art/caustics-hover.mp4` 200 (45,221 bytes).
+- Article route `/films/the-truman-show` served with the same flags: `/film-stills/` 0 refs, `/art/` 13 refs — the reading layer drops stills and keeps illustrations.
+
+Observed conclusion: in this pass the stills switch removed the bytes and every served reference from the pages tested, and no still mirror exists under `public/`. The previously found image-optimizer cache path is a separate matter and was not re-tested here. Server stopped, checkout removed. No project sources, PR, or `main` modified.
