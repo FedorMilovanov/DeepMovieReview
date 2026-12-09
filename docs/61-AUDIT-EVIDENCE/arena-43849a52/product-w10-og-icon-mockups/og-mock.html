@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>MOVIE — макеты OG и Apple-иконки (арт-направление, не реализация)</title>
+<style>
+  :root { --bg: #0c0d0c; --panel: #141513; --text: #e8e2d6; --muted: #9c917f; --accent: #e6c887; --blue: #91B9D1; --record: #c98a4b; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--panel); padding: 24px; font: 14px/1.5 "Segoe UI", sans-serif; color: var(--text); }
+  h1 { font: 600 18px Georgia, serif; color: var(--accent); margin-bottom: 14px; }
+  .mock { background: var(--bg); overflow: hidden; margin-bottom: 22px; }
+
+  /* ---------- OG 1200×630: композиция старого OG с новым брендом ---------- */
+  .og { width: 1200px; height: 630px; position: relative; padding: 84px 100px; display: flex; flex-direction: column; }
+  .og::after { content: ""; position: absolute; right: -140px; top: -140px; width: 560px; height: 560px;
+    background: radial-gradient(circle, rgba(230,200,135,.10), transparent 65%); }
+  .og .lockup { display: flex; align-items: center; gap: 26px; margin-bottom: 54px; }
+  .og .wm { display: flex; flex-direction: column; }
+  .og .wm b { font: 700 58px/1 "Arial Narrow", Arial, sans-serif; letter-spacing: 14px; color: var(--accent); }
+  .og .wm i { font-style: normal; font-size: 17px; letter-spacing: 7px; color: var(--blue); margin-top: 10px; }
+  .og h2 { font: 400 62px/1.22 Georgia, serif; color: var(--text); max-width: 900px; }
+  .og .tag { margin-top: auto; display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 24px; letter-spacing: 1px; }
+  .og .tag::before { content: ""; width: 54px; height: 1px; background: var(--record); }
+
+  /* ---------- Apple-иконка 1024×1024 ---------- */
+  .ai { width: 1024px; height: 1024px; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 30% 25%, #1d1c18, var(--bg) 70%); }
+  .ai .sq { width: 1024px; height: 1024px; display: flex; align-items: center; justify-content: center; }
+
+  /* камера: наливной латунный стиль (арт-макет) */
+  .cam .frame { fill: none; stroke: url(#brassM); stroke-width: 1.7; stroke-linejoin: round; }
+  .cam .reelfill { fill: #151918; stroke: url(#brassM); stroke-width: 1.7; }
+  .cam .hole { fill: var(--accent); }
+  .cam .copper { fill: var(--record); }
+  .cam .beam { fill: var(--record); opacity: .3; }
+  .cam .glass { fill: url(#glassM); }
+  .cam .bevel { fill: none; stroke: url(#brassM); stroke-width: 1.1; opacity: .55; }
+
+  .row { display: flex; gap: 22px; align-items: flex-start; }
+  .cap { color: var(--muted); font-size: 12px; margin-top: 8px; max-width: 340px; }
+  .mini { display: flex; gap: 14px; align-items: center; margin-top: 12px; }
+  .mini .sq180 { width: 180px; height: 180px; border-radius: 40px; overflow: hidden; }
+  .mini .sq60 { width: 60px; height: 60px; border-radius: 14px; overflow: hidden; }
+  .mini .sq32 { width: 32px; height: 32px; border-radius: 8px; overflow: hidden; }
+  .mini .sq16 { width: 16px; height: 16px; border-radius: 4px; overflow: hidden; }
+  .fill { width: 100%; height: 100%; background: radial-gradient(circle at 30% 25%, #1d1c18, var(--bg) 70%); display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<h1>MOVIE — макеты OG и Apple-иконки (арт-направление; реализация — ASTRO/MAX в существующем пакете)</h1>
+
+<!-- Общий defs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="brassM" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8d3a6"/><stop offset=".55" stop-color="#c9ab72"/><stop offset="1" stop-color="#98794f"/>
+    </linearGradient>
+    <radialGradient id="glassM" cx=".32" cy=".24" r=".84">
+      <stop offset="0" stop-color="#90b8d2"/><stop offset=".3" stop-color="#446779"/>
+      <stop offset=".65" stop-color="#172e39"/><stop offset="1" stop-color="#101413"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<div class="row">
+  <div>
+    <!-- OG 1200×630 -->
+    <div class="mock og" id="og">
+      <div class="lockup">
+        <svg class="cam" width="86" height="82" viewBox="0 0 76 72" aria-hidden="true">
+          <path class="frame" d="M9 34H45L49 38V56L45 60H9L5 56V38Z"/>
+          <path class="bevel" d="M8 38v15l3 3h33l3-3V38"/>
+          <path class="frame" d="M49 42h5l8-5h3v20h-3l-8-5h-5"/>
+          <ellipse class="glass" cx="61" cy="52" rx="6.4" ry="7.4"/>
+          <circle class="reelfill" cx="16" cy="19" r="10.7"/>
+          <circle class="hole" cx="16" cy="12.8" r="2.38"/><circle class="hole" cx="21.9" cy="17.1" r="2.38"/>
+          <circle class="hole" cx="19.6" cy="24" r="2.38"/><circle class="hole" cx="12.4" cy="24" r="2.38"/>
+          <circle class="hole" cx="10.1" cy="17.1" r="2.38"/>
+          <circle class="reelfill" cx="41" cy="15" r="13.3"/>
+          <circle class="hole" cx="41" cy="7.4" r="2.95"/><circle class="hole" cx="48.2" cy="12.7" r="2.95"/>
+          <circle class="hole" cx="45.4" cy="21.2" r="2.95"/><circle class="hole" cx="36.6" cy="21.2" r="2.95"/>
+          <circle class="hole" cx="33.8" cy="12.7" r="2.95"/>
+          <circle class="copper" cx="38" cy="40" r="2.1"/>
+          <path class="beam" d="M61 44 72 40v20L61 56Z"/>
+        </svg>
+        <div class="wm"><b>MOVIE</b><i>КИНО · ЧЕЛОВЕК · ИСТИНА</i></div>
+      </div>
+      <h2>Исследование кино через библейскую картину мира</h2>
+      <div class="tag">Сначала фильм. Доказательства — потом вердикт.</div>
+    </div>
+    <div class="cap">OG 1200×630: композиция старого OG (локап + крупный заголовок + строка-вердикт) с новым брендом MOVIE. Подпись — стальной голубой #91B9D1 (решение владельца).</div>
+  </div>
+
+  <div>
+    <!-- Apple-иконка 1024×1024 -->
+    <div class="mock ai" id="apple">
+      <div class="sq">
+        <svg class="cam" width="640" height="608" viewBox="0 0 76 72" aria-hidden="true">
+          <path class="frame" d="M9 34H45L49 38V56L45 60H9L5 56V38Z"/>
+          <path class="bevel" d="M8 38v15l3 3h33l3-3V38"/>
+          <path class="frame" d="M49 42h5l8-5h3v20h-3l-8-5h-5"/>
+          <ellipse class="glass" cx="61" cy="52" rx="6.4" ry="7.4"/>
+          <circle class="reelfill" cx="16" cy="19" r="10.7"/>
+          <circle class="hole" cx="16" cy="12.8" r="2.38"/><circle class="hole" cx="21.9" cy="17.1" r="2.38"/>
+          <circle class="hole" cx="19.6" cy="24" r="2.38"/><circle class="hole" cx="12.4" cy="24" r="2.38"/>
+          <circle class="hole" cx="10.1" cy="17.1" r="2.38"/>
+          <circle class="reelfill" cx="41" cy="15" r="13.3"/>
+          <circle class="hole" cx="41" cy="7.4" r="2.95"/><circle class="hole" cx="48.2" cy="12.7" r="2.95"/>
+          <circle class="hole" cx="45.4" cy="21.2" r="2.95"/><circle class="hole" cx="36.6" cy="21.2" r="2.95"/>
+          <circle class="hole" cx="33.8" cy="12.7" r="2.95"/>
+          <circle class="copper" cx="38" cy="40" r="2.1"/>
+          <path class="beam" d="M61 44 72 40v20L61 56Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="cap">Apple-иконка 1024×1024: одна камера наливным латунным стилем на тёмном поле. Ниже — реальные размеры превью (180/60/32/16 px).</div>
+    <div class="mini">
+      <div class="sq180"><div class="fill">
+        <svg class="cam" width="118" height="112" viewBox="0 0 76 72" aria-hidden="true">
+          <path class="frame" d="M9 34H45L49 38V56L45 60H9L5 56V38Z"/><path class="frame" d="M49 42h5l8-5h3v20h-3l-8-5h-5"/>
+          <circle class="reelfill" cx="16" cy="19" r="10.7"/><circle class="hole" cx="16" cy="12.8" r="2.38"/><circle class="hole" cx="21.9" cy="17.1" r="2.38"/><circle class="hole" cx="19.6" cy="24" r="2.38"/><circle class="hole" cx="12.4" cy="24" r="2.38"/><circle class="hole" cx="10.1" cy="17.1" r="2.38"/>
+          <circle class="reelfill" cx="41" cy="15" r="13.3"/><circle class="hole" cx="41" cy="7.4" r="2.95"/><circle class="hole" cx="48.2" cy="12.7" r="2.95"/><circle class="hole" cx="45.4" cy="21.2" r="2.95"/><circle class="hole" cx="36.6" cy="21.2" r="2.95"/><circle class="hole" cx="33.8" cy="12.7" r="2.95"/>
+          <circle class="copper" cx="38" cy="40" r="2.1"/>
+        </svg>
+      </div></div>
+      <div class="sq60"><div class="fill">
+        <svg class="cam" width="42" height="40" viewBox="0 0 76 72" aria-hidden="true">
+          <path class="frame" d="M9 34H45L49 38V56L45 60H9L5 56V38Z"/><path class="frame" d="M49 42h5l8-5h3v20h-3l-8-5h-5"/>
+          <circle class="reelfill" cx="16" cy="19" r="10.7"/><circle class="hole" cx="16" cy="12.8" r="2.38"/><circle class="hole" cx="21.9" cy="17.1" r="2.38"/><circle class="hole" cx="19.6" cy="24" r="2.38"/><circle class="hole" cx="12.4" cy="24" r="2.38"/><circle class="hole" cx="10.1" cy="17.1" r="2.38"/>
+          <circle class="reelfill" cx="41" cy="15" r="13.3"/><circle class="hole" cx="41" cy="7.4" r="2.95"/><circle class="hole" cx="48.2" cy="12.7" r="2.95"/><circle class="hole" cx="45.4" cy="21.2" r="2.95"/><circle class="hole" cx="36.6" cy="21.2" r="2.95"/><circle class="hole" cx="33.8" cy="12.7" r="2.95"/>
+          <circle class="copper" cx="38" cy="40" r="2.1"/>
+        </svg>
+      </div></div>
+      <div class="sq32"><div class="fill">
+        <svg class="cam" width="24" height="23" viewBox="0 0 76 72" aria-hidden="true">
+          <path class="frame" d="M9 34H45L49 38V56L45 60H9L5 56V38Z"/><path class="frame" d="M49 42h5l8-5h3v20h-3l-8-5h-5"/>
+          <circle class="reelfill" cx="16" cy="19" r="10.7"/><circle class="hole" cx="16" cy="12.8" r="3.2"/><circle class="hole" cx="21.9" cy="17.1" r="3.2"/><circle class="hole" cx="19.6" cy="24" r="3.2"/><circle class="hole" cx="12.4" cy="24" r="3.2"/><circle class="hole" cx="10.1" cy="17.1" r="3.2"/>
+          <circle class="reelfill" cx="41" cy="15" r="13.3"/><circle class="hole" cx="41" cy="7.4" r="4"/><circle class="hole" cx="48.2" cy="12.7" r="4"/><circle class="hole" cx="45.4" cy="21.2" r="4"/><circle class="hole" cx="36.6" cy="21.2" r="4"/><circle class="hole" cx="33.8" cy="12.7" r="4"/>
+        </svg>
+      </div></div>
+      <div class="sq16"><div class="fill">
+        <svg class="cam" width="13" height="12" viewBox="0 0 76 72" aria-hidden="true">
+          <path class="frame" stroke-width="3" d="M9 34H45L49 38V56L45 60H9L5 56V38Z"/><path class="frame" stroke-width="3" d="M49 42h5l8-5h3v20h-3l-8-5h-5"/>
+          <circle class="reelfill" stroke-width="3" cx="16" cy="19" r="10.7"/><circle class="hole" cx="16" cy="12.8" r="3.6"/><circle class="hole" cx="21.9" cy="17.1" r="3.6"/><circle class="hole" cx="19.6" cy="24" r="3.6"/><circle class="hole" cx="12.4" cy="24" r="3.6"/><circle class="hole" cx="10.1" cy="17.1" r="3.6"/>
+          <circle class="reelfill" stroke-width="3" cx="41" cy="15" r="13.3"/><circle class="hole" cx="41" cy="7.4" r="4.4"/><circle class="hole" cx="48.2" cy="12.7" r="4.4"/><circle class="hole" cx="45.4" cy="21.2" r="4.4"/><circle class="hole" cx="36.6" cy="21.2" r="4.4"/><circle class="hole" cx="33.8" cy="12.7" r="4.4"/>
+        </svg>
+      </div></div>
+    </div>
+    <div class="cap">Превью 180/60/32/16 px: силуэт камеры держится до 32 px включительно; на 16 px перфорации крупнее (упрощение для фавикон-масштаба — как в новом icon.svg).</div>
+  </div>
+</div>
+</body>
+</html>
