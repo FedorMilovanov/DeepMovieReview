@@ -419,3 +419,28 @@ declaration (comments are stripped before semantic reads now); and the diagnosti
 Honest limit: three false PASSes in one file, each from asserting on source text where
 the property is evaluation time plus what the sitemap advertises. The counterexample
 count is the evidence, not my confidence.
+
+## Fourth and fifth holes (`7f0159a`, PR #181 = `a9fa72fe`)
+
+**Fourth, structural — it defeated the previous fix.** Route groups `(marketing)` do not
+appear in the URL, but my route computation kept them, so `advertised.has(route)` was
+always false inside a group and every sitemap-keyed rule was unreachable there. Proof:
+the advertised-route-hardcodes-noindex contradiction, placed inside `(marketing)`,
+returned `violations: []`. Groups are stripped; `""` maps to `/`.
+
+This is worse than the first three: those were weak rules, this was a rule that could
+not fire for a whole class of pages. I never asked what URL my own computation produced.
+
+**Fifth, opposite sign.** `_private` and `@slot` are not routable; the guard reported
+them. A guard that invents work is as wrong as one that misses it — noise trains people
+to skip output. Skipped.
+
+| case | guard |
+|---|---|
+| advertised route, hardcoded noindex, inside `(marketing)` | exit 1 |
+| `_private` / `@slot` page | not reported |
+| real tree / `main` + patch | PASS, **21/21**, tsc 0 |
+
+Honest pattern over five holes: each time I reasoned about *source text near the page*
+while the property is about *the URL the page occupies at runtime and when its answer is
+computed*. Counterexamples are the evidence, not my confidence.
