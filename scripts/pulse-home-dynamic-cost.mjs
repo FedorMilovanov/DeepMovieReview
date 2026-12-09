@@ -1,4 +1,4 @@
-const base=process.env.BASE_URL, label=process.env.LABEL, path='/';
+const base=process.env.BASE_URL, label=process.env.LABEL, path=process.env.ROUTE||'/';
 const t=async()=>{const s=performance.now();const r=await fetch(base+path,{headers:{'accept-encoding':'identity'}});const b=await r.arrayBuffer();return {ttfb:performance.now()-s,status:r.status,bytes:b.byteLength,cache:r.headers.get('x-nextjs-cache')||r.headers.get('cache-control')};};
 const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[Math.floor(s.length/2)]};const p=(a,q)=>{const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(s.length*q))]};
 const cold=await t();
