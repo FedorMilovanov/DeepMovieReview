@@ -496,3 +496,25 @@ origin (`44664f4`), stashed the foreign tree, restored the guard and 21 tests in
 Also lost and re-fetched: local `axiom-d6-main`, `node_modules`, `.next`, `/tmp`.
 Nothing was lost that was pushed; the lesson is that an unpushed working tree does not
 survive a turn here, and `git status` on a reset branch lies about ownership.
+
+### Sixth finding — measured on main, and it is a real defect
+
+Build of raw `main` `c54249a5` with indexing enabled, two runtimes on that one build:
+
+```
+○ /methodology                    -> OPEN=[index, follow]  CLOSED=[index, follow]   FROZEN
+● /films/the-truman-show/making   -> OPEN=[]               CLOSED=[]                 (prerendered)
+ƒ /films/the-truman-show          -> OPEN=[]               CLOSED=[noindex, nofollow] flips
+```
+
+`/methodology` is the frozen one — already known, already fixed in the PR.
+`/films/[slug]/making` is **also prerendered on main** (`●` in the route table) and its
+`generateMetadata` returns `robots: undefined` for a published film on an indexed build,
+so the layout's `noindex` must carry the closed case. It cannot: the page is static.
+
+The PR branch does not have this problem for a different reason — `making` there takes
+`searchParams` (spoilers) and is therefore rendered per request. That is worth stating
+plainly: the branch is safe **because of an unrelated feature**, not because the patch
+fixed it. If spoiler support were ever dropped from that route, it would silently return
+to main's behaviour, and the guard would then say so — that is what the UNVERIFIED line
+is for.
