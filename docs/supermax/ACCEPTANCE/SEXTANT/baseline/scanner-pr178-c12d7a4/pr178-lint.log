@@ -1,0 +1,17 @@
+
+> deep-movie-review@0.1.0 lint
+> eslint . --max-warnings=0 && oxlint --config .oxlintrc.json --deny-warnings .
+
+
+/tmp/sextant028/exact/experiments/measurement-root-cause/guard-reachability.mjs
+  17:10  warning  'readFileSync' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/sextant028/exact/experiments/measurement-root-cause/reproduce.mjs
+  10:10  warning  'readFileSync' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/sextant028/exact/scripts/lib/rendered-contrast.mjs
+  5:10  warning  'assertOpaqueBackground' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 3 problems (0 errors, 3 warnings)
+
+ESLint found too many warnings (maximum: 0).

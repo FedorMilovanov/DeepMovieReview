@@ -1,0 +1,25 @@
+{
+  "scope": "exact helper extracted; synthetic timer work; production route callback declared async () with no signal parameter; not actual browser CI",
+  "ignoring": {
+    "error": {
+      "message": "uncooperative: route exceeded its 25 ms budget",
+      "budgetExceeded": true,
+      "elapsed": 26
+    },
+    "calls": [
+      "timeout-reported",
+      "late-evidence-write"
+    ]
+  },
+  "honoring": {
+    "error": {
+      "message": "cooperative: route exceeded its 25 ms budget",
+      "budgetExceeded": true,
+      "elapsed": 25
+    },
+    "calls": [
+      "timeout-reported",
+      "cooperative-stopped"
+    ]
+  }
+}

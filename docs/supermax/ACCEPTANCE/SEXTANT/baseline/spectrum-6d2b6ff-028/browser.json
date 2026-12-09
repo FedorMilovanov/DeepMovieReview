@@ -1,0 +1,155 @@
+{
+  "browser": "153.0.8010.0",
+  "partialBatch": {
+    "exit": 0,
+    "summary": {
+      "total": 1,
+      "inspected": 1,
+      "passed": 1,
+      "notApplicable": 0,
+      "failed": 0,
+      "originalNonOpaquePixels": 0,
+      "backgroundNonOpaquePixels": 0,
+      "sampledNonOpaquePixels": 0,
+      "captureAttempts": 0,
+      "attemptBackgroundNonOpaquePixels": 0,
+      "attemptSampledNonOpaquePixels": 0,
+      "verificationFrames": 0,
+      "verificationBackgroundNonOpaquePixels": 0,
+      "verificationSampledNonOpaquePixels": 0
+    },
+    "orphanOriginalIgnored": true
+  },
+  "scope": "synthetic real Chromium page; injected corruption/error where named; not product or WebKit",
+  "results": [
+    {
+      "case": "high",
+      "screenshots": 2,
+      "assessment": {
+        "pass": true,
+        "ranges": 1,
+        "minimum": 21
+      },
+      "files": [
+        "high-0-background.png",
+        "high-0-capture.json",
+        "high-0-original.png"
+      ],
+      "inspection": [
+        {
+          "status": "foreground-leak-check-complete",
+          "captureUnavailable": false,
+          "captureIntegrityPassed": true,
+          "backgroundAlpha": {
+            "pixels": 57600,
+            "nonOpaquePixels": 0,
+            "minimumAlpha": null,
+            "firstNonOpaque": null
+          },
+          "verificationFrames": 0
+        }
+      ]
+    },
+    {
+      "case": "low",
+      "screenshots": 4,
+      "assessment": {
+        "pass": false,
+        "ranges": 1,
+        "minimum": 1.1602304710270739
+      },
+      "files": [
+        "low-0-0-verified.png",
+        "low-0-1-verified.png",
+        "low-0-background.png",
+        "low-0-capture.json",
+        "low-0-original.png"
+      ],
+      "inspection": [
+        {
+          "status": "foreground-leak-check-complete",
+          "captureUnavailable": false,
+          "captureIntegrityPassed": true,
+          "backgroundAlpha": {
+            "pixels": 57600,
+            "nonOpaquePixels": 0,
+            "minimumAlpha": null,
+            "firstNonOpaque": null
+          },
+          "verificationFrames": 2
+        }
+      ]
+    },
+    {
+      "case": "alpha254",
+      "screenshots": 2,
+      "assessment": null,
+      "error": "Background PNG must be opaque\n\n254 !== 255\n",
+      "files": [
+        "alpha254-0-background.png",
+        "alpha254-0-capture.json",
+        "alpha254-0-original.png"
+      ],
+      "inspection": [
+        {
+          "status": "foreground-leak-check-complete",
+          "captureUnavailable": false,
+          "captureIntegrityPassed": false,
+          "backgroundAlpha": {
+            "pixels": 57600,
+            "nonOpaquePixels": 1,
+            "minimumAlpha": 254,
+            "firstNonOpaque": {
+              "x": 10,
+              "y": 20,
+              "alpha": 254
+            }
+          },
+          "verificationFrames": 0
+        }
+      ]
+    },
+    {
+      "case": "alpha254-outside-sample",
+      "screenshots": 2,
+      "assessment": {
+        "pass": true,
+        "ranges": 1,
+        "minimum": 21
+      },
+      "files": [
+        "alpha254-outside-sample-0-background.png",
+        "alpha254-outside-sample-0-capture.json",
+        "alpha254-outside-sample-0-original.png"
+      ],
+      "inspection": [
+        {
+          "status": "foreground-leak-check-complete",
+          "captureUnavailable": false,
+          "captureIntegrityPassed": false,
+          "backgroundAlpha": {
+            "pixels": 57600,
+            "nonOpaquePixels": 1,
+            "minimumAlpha": 254,
+            "firstNonOpaque": {
+              "x": 0,
+              "y": 0,
+              "alpha": 254
+            }
+          },
+          "verificationFrames": 0
+        }
+      ]
+    },
+    {
+      "case": "screenshot-error",
+      "screenshots": 2,
+      "assessment": null,
+      "error": "independent screenshot failure",
+      "files": [
+        "screenshot-error-0-original.png"
+      ],
+      "inspection": []
+    }
+  ]
+}
