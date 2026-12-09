@@ -189,6 +189,20 @@ behaviour. Assert the **boundary** — the options actually handed to `execFileS
 the block actually executed, the field actually printed — and mutate the code to
 confirm the guard fails first.
 
+**Mutation testing is not enough on its own.** Every guard above fires when its
+behaviour is removed, and two defects still shipped in the diagnostics:
+
+- the read that rejects was never counted (`observations++` ran after the rethrow),
+  so `observations: 6` meant seven reads;
+- a synchronous throw from `read()` escaped before the promise existed and replaced
+  the receipt with `readPromise.catch is not a function`.
+
+Both were found by a **differential** test — one that counts reads independently and
+compares against the receipt — and neither by mutating. The two techniques catch
+disjoint classes: mutation asks whether a guard is load-bearing; differential asks
+whether it tells the truth. `tests/native-safari-receipt-truth.test.mjs` is the
+second kind.
+
 ## Delivery
 
 The instrumentation in this document is on
