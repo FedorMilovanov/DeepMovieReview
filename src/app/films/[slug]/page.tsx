@@ -100,9 +100,13 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
     number: kitchenDefinition.number,
     title: kitchenDefinition.title,
     line: "Один жест. Три адресата. Версия, возражение и предел вывода.",
-    note: kitchenOpen
-      ? "Около десяти минут · материал середины фильма"
-      : `Откроется на уровне «${spoilerLevelName(kitchenDefinition.minSpoilerLevel)}» — это ваш выбор`,
+    // The invitation lives inside a MAJOR-gated article section, so it is only
+    // ever visible at or above MAJOR, and this session's gate is MAJOR: whoever
+    // sees it has already paid. "материал середины фильма" was a level name
+    // hardcoded as if it described this chapter — it would stay "середина"
+    // whatever the definition says. Measured on main c54249a: the invite renders
+    // at MAJOR and FULL only, both saying "материал середины фильма".
+    note: `Около десяти минут · ${spoilerLevelName(kitchenDefinition.minSpoilerLevel)}`,
     timecode: formatTimecode(kitchenDefinition.opening.timecodeSeconds),
   } : undefined;
   const visibleModules = getVisibleFilmModules(modules, spoilerLevel);
