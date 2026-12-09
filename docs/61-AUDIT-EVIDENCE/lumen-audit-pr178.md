@@ -378,3 +378,27 @@ Property-тест проверяет помощника, а не подключ�
 ### 13.8 Итог прогона `48217294843` на `b28d69c4`
 
 Прогон отменён в 03:43:55Z. Swift CodeQL `148008331633` — `cancelled` на 15.27 мин; Native iOS Safari `148008331743` — `failure` (30.73 мин): сначала `Native target did not settle or remained occluded (obs=28, ready=true, stable=1, …)` в `waitForStableNativeTarget`, затем XCUITest timeout SIGTERM; app-shell success (24.08 мин); Full CodeQL (javascript) success.
+
+## 14. Дельта-патч на `30453b70`: кап из workflow, резерв 5 мин, `routeTimings`
+
+`lumen-budget-delta-pr178-30453b70.patch` — SHA-256 `41649ff5a3497f7ba88be057e19bea7bb12f6e5d2a409d0fe781d5736d8de628`, 104 строки, 2 файла, +54/−4. Починку `ROUTE_VISITS` (§13.1) не включает — это строка MAX.
+
+Что меняет:
+
+1. `JOB_CAP_MINUTES` читается из `.github/workflows/ci.yml` (`workflowJobCapMinutes`); литерал 30/20 остаётся только как fallback для дерева без workflow.
+2. `PUBLISH_RESERVE_MINUTES = 5` (обоснование — §13.5).
+3. `report.routeTimings`: каждый визит пишет `{ id, route, width, durationMs, failed }` — хвост здоровых визитов становится измеримым.
+4. Два новых теста в `tests/axe-audit-budget.test.mjs`.
+
+Проверка на `30453b70`:
+
+| Проверка | Результат |
+|---|---|
+| gates (budget 9 + route-budget-property 3 + style 104 + workflow-security 8) | 124/124 |
+| мутант: резерв 3 мин | 123/124, красный новый тест |
+| мутант: литеральные капы вместо чтения workflow | 123/124, тот же тест |
+| мутант: `routeTimings.push` убран | 123/124, красный тест про длительность визита |
+| кап axe в `ci.yml` 15 / 20 / 30 | сторож 10 / 15 / 25 мин — следует за капом |
+| свежий worktree `30453b70` | `git apply --check` чисто, 124/124, diff идентичен патчу |
+
+Сторож, следующий за капом, исполнен на модуле с временно восстановленной строкой `ROUTE_VISITS` (scratch-правка, в патч не входит): без неё модуль на этой голове не загружается.
