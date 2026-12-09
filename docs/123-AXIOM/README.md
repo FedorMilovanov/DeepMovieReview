@@ -716,3 +716,115 @@ true. One was a promise in a comment that cannot be implemented. One was a rule 
 did not test what I claimed. **Two came from another agent's controls** (force-static,
 root canonical), the rest from my own file — and it took fourteen attempts to write one
 assertion that asks about evaluation time rather than source shape.
+
+## What making `/` request-rendered broke, and how far the fix reaches
+
+`/` had to render per request: its preview card and its indexing verdict were frozen at
+build time (the defect #182 measured). That change has a cost I did not look for, and it is
+in the one piece of behaviour this PR did not touch — the header's own links.
+
+**Measured** (headless Chromium, one production build per tree, same script):
+
+| | static `/` (`8abd5639`) | request-rendered `/` |
+|---|---|---|
+| open `/#films`, focus `.siteNav a[href="/#films"]`, Enter | `#films` | **`#films#films`** |
+| same, by mouse click, 10 runs | `#films` 10/10 | doubled in 5/10 |
+
+The doubled fragment comes from the router committing
+`createHrefFromUrl(new URL(window.location.href))`, which already carries the fragment the
+browser set, so the route's own fragment is appended again. On a static route the value
+differs from the committed one, so a real `pushState` runs; on a request-rendered one it
+matches, the commit degrades to `replaceState`, and the address keeps the doubled hash.
+
+**Not the CI failure.** The app-shell red on `7e280d28` names
+`reading-quality-audit.mjs:955` — `document.activeElement.id === "films"` — in **webkit**. I
+tried to reproduce it: the unfixed tree passes that exact assertion **10/10** here, and one
+full audit run against it passed both named checks. WebKit could not be installed in this
+sandbox (download blocked), so the engine that failed was not run. **The red is still
+unexplained and is not attributed to this finding.**
+
+**The fix** is one condition in `closeMenuAfterNavigation`: re-selecting the address the
+reader is already on is a scroll, not a navigation — keep the router out of it, and the
+anchor effect that already exists re-scrolls and focuses. Verified on a rebuilt tree:
+repeat-press leaves `#films` and focuses the section; `/films` → `/#films` (cross-route),
+`/#films` → `/methodology` (different path) and the CTA still behave as before.
+
+**What it does not cure**, stated because it was measured in the same run: a reader who is
+already holding a doubled address (`/#films#films`) and presses the header link stays
+broken — the same-address guard cannot fire on a fragment that differs. The route before
+that state is the one fixed. Treating the repeat as a scroll unconditionally is the
+complete cure and is **left to the owner of the header**, because it changes behaviour for
+every same-page anchor on the site, not only this one.
+
+`docs/123-AXIOM/home-route-repeat-hash.test.mjs` pins the decision in source; two of its
+three tests fail if the condition is removed. 245 tests: 240 pass, 1 fails — the
+pre-existing ffmpeg-absent case, unrelated.
+
+## A delivery tree is not a patch: two ways mine was wrong
+
+The package was rebuilt three times on one day, twice because of packaging, not code.
+
+**First delivery (`8f7840f`) was based on `8abd5639` and carried this branch's
+`package.json`.** That file wires `build` and `test` to scripts and suites that do not
+exist on `main` (`scripts/assert-no-draft-in-client-bundle.mjs`, three test files). The
+tree builds nothing: `npm run build` → `MODULE_NOT_FOUND`, before `next build` runs. It
+was never pushed as the final head; caught by building the delivery tree itself rather
+than trusting `lint`/`tsc`/unit tests, which do not run `build`.
+
+The lesson is not "copy fewer files". It is that the integration base is the *whole*
+tree, and a file that looks PR-local (`package.json`) can depend on files the base does
+not have. The corrected delivery is built **from the previously verified head**
+(`7e280d28`, 676 files, complete against `main`) and adds four files on top, so nothing
+can go missing between the base and the package.
+
+**Second: the archive was not the tree.** `git archive <base> | tar -x` in this sandbox
+produced a tree missing files the base tracks (`public/art/*.webp`,
+`scripts/preview-runtime-gate-audit.mjs`, several `tests/*`). `git status` inside it
+looked clean because the extracted `.git` knew nothing about them. Diffing that tree
+against the commit reported those files as **deletions** — a package that would have
+silently removed seven assets and six gates from `main`. Checking the staged file count
+(17) against the expected file count, and picking a base whose tree is complete, caught
+it. Both incidents point at the same rule: verify the delivered tree by its file
+inventory, not by a clean `git status` inside it.
+
+## Queue state when this was written (17:00–18:35Z, 09.12)
+
+Nothing in the repo started a job after 14:23Z: five CI runs — including this head
+(`d5045b9`), PR #184 and an `arena/…` branch — sat `queued` for two to four hours,
+and `in_progress` was empty repo-wide. This is not slow execution and not this
+branch's concurrency group; it is the runner pool.
+
+Consequence for this package, stated plainly: the local gates are green (guard PASS
++ 1 warning, 38/38 + 3/3, lint 0, tsc 0, build 0, test 264/265 with the known
+ffmpeg case), the browser audit passes 33/33 on the corrected tree in the engine
+this sandbox has, and **the webkit check that made `app-shell` red on `7e280d28`
+has not been re-run**. It stays unexplained, and no green is claimed for it.
+
+Also noticed while reading `ci.yml`: the concurrency opt-out is written as a
+hardcoded branch name — `cancel-in-progress: ${{ github.ref !=
+'refs/heads/arena/b698036e-deepmoviereview' }}`. It does not cover
+`axiom/d6-indexing-on-main`, so each push here supersedes the previous run instead
+of preserving native evidence. Reported, not changed: workflows are not this
+package's files.
+
+### Third packaging defect: a whole-file copy drags the branch along
+
+`site-header.tsx` was copied from this branch onto the `main` base. The file carries two
+differences from `main`, not one: the same-address guard, and an unrelated emblem poster
+change (`.png` → `.webp`) that belongs to this branch alone, where the WebP exists.
+
+On `main`'s tree that second hunk is two failures at once:
+- `tests/regression.test.ts` ("the page survives paper, anchors and the sticky header")
+  pins `poster="/art/caustics-emblem.png"` in the same component — **app-shell step 11,
+  Domain regression tests, first red on `d5045b9`**;
+- `public/art/caustics-emblem.webp` does not exist on `main`, so every page requested a
+  404 (measured: 74 x 404 in one audit run on the uncorrected tree).
+
+The corrected delivery applies **only the nine added lines** of the guard onto `main`'s
+own file: `git diff` against the base is 9 insertions, 0 deletions. Regression suite
+`284/284` on the corrected tree, and `npm test` 264/265 (the one failure is the known
+ffmpeg-absent case).
+
+Same rule as the first incident, one level finer: a delivery is a set of *changes*, not
+of files. Copying a file because "it is the one I edited" ships whatever else that file
+has learned on a branch the base never saw.
