@@ -1,0 +1,71 @@
+--- pr183/src/components/film-article/article-evidence-reader.tsx	2026-12-09 10:32:05.000000000 +0000
++++ pr183c/src/components/film-article/article-evidence-reader.tsx	2026-12-09 18:53:36.292348846 +0000
+@@ -51,6 +51,13 @@
+       // showModal synchronously moves focus; the named content must already
+       // exist when the browser announces the dialog to assistive technology.
+       flushSync(() => setSelected(card));
++      // The page behind a modal must not drift: without this the reader loses
++      // their place on any wheel/touch outside the panel, and focus returns to
++      // a link that has scrolled away. Reserve the classic scrollbar too.
++      const gutter = window.innerWidth - document.documentElement.clientWidth;
++      if (gutter > 0)
++        document.documentElement.style.setProperty("--reader-evidence-gutter", `${gutter}px`);
++      document.documentElement.dataset.readerEvidenceOpen = "";
+       try {
+         modal!.showModal();
+       } catch {
+@@ -61,10 +68,17 @@
+       event.preventDefault();
+     }
+ 
++    function unlock() {
++      delete document.documentElement.dataset.readerEvidenceOpen;
++      document.documentElement.style.removeProperty("--reader-evidence-gutter");
++    }
+     root.addEventListener("click", inspect);
++    modal.addEventListener("close", unlock);
+     root.dataset.readerEvidenceReady = "true";
+     return () => {
+       root.removeEventListener("click", inspect);
++      modal.removeEventListener("close", unlock);
++      unlock();
+       delete root.dataset.readerEvidenceReady;
+       for (const link of links) link.removeAttribute("aria-haspopup");
+     };
+--- pr183/src/components/investigation/investigation.module.css	2026-12-09 10:32:05.000000000 +0000
++++ pr183c/src/components/investigation/investigation.module.css	2026-12-09 18:53:36.292348846 +0000
+@@ -334,3 +334,34 @@
+ @media print {
+   .dialog.readerDialog { display: none; }
+ }
++
++/* Reader LENS fix 0097e010: keep the page still behind the modal and let the
++   bar stay on one line at 320px. Same visual language, no new tokens. */
++html[data-reader-evidence-open] {
++  overflow: hidden;
++  padding-right: var(--reader-evidence-gutter, 0);
++}
++@media (max-width: 900px) {
++  .readerDialog .dialogBar {
++    gap: .5rem;
++  }
++  .readerDialog .dialogBar > span {
++    letter-spacing: .05em;
++  }
++  .readerDialog .dialogBar button {
++    white-space: nowrap;
++  }
++}
++@media (max-width: 360px) {
++  .readerDialog .dialogBar {
++    padding: .6rem .75rem;
++  }
++  .readerDialog .dialogBar > span {
++    font-size: .6rem;
++    letter-spacing: .02em;
++  }
++  .readerDialog .dialogBar button {
++    font-size: .8rem;
++    padding: .45rem .5rem;
++  }
++}
