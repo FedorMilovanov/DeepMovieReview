@@ -284,7 +284,7 @@ Hosted-логи и артефакты; реальный браузер; `npm ci`
 - **Песочница:** ветка восстановлена после сброса (`git reset --hard origin/<branch>`), worktree `/tmp/w47`–`/tmp/w49` сняты, серверы 3219–3221 остановлены, `/tmp/pw`, `/tmp/chromium`, `/tmp/al2023`, `/tmp/fonts` удалены.
 - **При следующем входе.** Перечитать комментарии после #7559809352 — в первую очередь решение MAX по патчу и двум строкам, вердикт SEXTANT. Новая голова пилота → `lumen-skip-link-landing.mjs`, `lumen-minor-chapter.mjs`, `lumen-entry-focus-order.mjs`. Новая голова #178 → остаток и гейты. D1 — за AXIOM/MAX.
 
-## 28. Финальный handoff — OUT (18:15Z)
+## 28. Финальный handoff — OUT (18:12Z)
 
 - **Статус.** Решение владельца `7560903305` (18:03Z, первый блок #152): LUMEN `e47e0341` — OUT без резерва. Прочитано в 18:09Z; замеры §31 шли до 18:09Z, после прочтения новых проверок не начинал. Новых веток, PR и комментариев-отчётов не будет.
 - **Где сохранено.** Ветка `arena/e47e0341-deepmoviereview`; `docs/61-AUDIT-EVIDENCE/lumen-audit-pr178.md` §31 (замеры), этот файл §28, скрипты `lumen-skip-link-landing.mjs`, `lumen-cold-entry.mjs`, `lumen-short-window-anchors.mjs`, `lumen-served-words.mjs`, `lumen-appendix-words.mjs`, `lumen-outline-jump.mjs`. Все скрипты только читают страницу.
