@@ -363,3 +363,33 @@ Mutation matrix now:
 
 Branch: `npm test` **214 pass / 1 fail** (`ffmpeg ENOENT`, tool absent),
 runner **290/290**, `tsc` 0.
+
+## PARALLAX control 2 — computed robots alone is not an answer (`ef32baa`, PR #181 = `3e11835a`)
+
+Deleting `export const dynamic` while keeping the computed `generateMetadata` kept the
+guard PASS and the suite 15/15, while the served page said `index, follow` against
+`robots.txt: Disallow: /`. My rule was wrong one level down: I had written "a computed
+robots is an answer", but without request rendering that computation runs once at
+build and freezes exactly like a literal.
+
+Corrected rule — a route answers at request time only if **both**:
+
+1. it declares a **computed** robots (`generateMetadata`, or a call to the switch);
+2. it is **request-rendered** (`force-dynamic` / `revalidate = 0`).
+
+`force-static` / `error` are opt-outs, never answers. A **permanent `index: false`**
+passes by design — it cannot contradict robots.txt (`/labs/*`).
+
+Diagnostics fixed too: the message used to say "declares no robots" about a route that
+does; it now distinguishes `frozen-answer` / `inherits` / `force-static`.
+
+| mutant | guard |
+|---|---|
+| `force-static` | FAIL, exit 1 |
+| computed robots, `dynamic` deleted | FAIL, "declares robots but is still prerendered" |
+| `force-static` + literal `index:true` | FAIL, "declares robots without the site switch" |
+| real tree | PASS, **16/16** |
+| raw `main` + guard only | exit 1, names `/methodology` and `/` |
+| `main` + patch | PASS, 16/16, tsc 0, build PASS |
+
+Branch suite: `npm test` **215 pass / 1 fail** (`ffmpeg ENOENT`), runner 290/290.
