@@ -11,6 +11,7 @@ import { nativeArticlePath, nativeMenuRoutes, nativeMenuStages, nativeScenePath,
   validateNativeGestureTrace, validateNativeMenuSequence, validateNativeMenuTrace, validateNativeSceneTrace, validateNativeSpoilerTrace, validateXCTestSummary } from "./ios-gesture-probe.mjs";
 import { parseArticleSectionIds } from "./ios-spoiler-observation.mjs";
 import { collectTouchDiagnostics } from "./ios-touch-diagnostics.mjs";
+import { xctestFailureExcerpt } from "./xctest-failure-excerpt.mjs";
 import { normaliseSpace, stripScripts, stripTags } from "./html-scan.mjs";
 
 // Real rendered route text, not injected test-only accessibility markers. The
@@ -364,6 +365,11 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       console.error(`::group::xcodebuild tail (${run.timedOut ? `timed out at ${timeoutMs} ms` : `exit ${run.code}`})`);
       console.error(run.tail || "(no xcodebuild output captured)");
       console.error("::endgroup::");
+      // The job log is not readable everywhere the annotation is. Emit the
+      // failure-bearing lines as their own annotation so the failing test and
+      // assertion survive even when the artifact and the log do not.
+      const excerpt = xctestFailureExcerpt(run.tail);
+      if (excerpt) console.error(`::error::XCUITest failure excerpt (${run.tail.length} B tail): ${excerpt.replace(/\r?\n/g, " | ")}`);
     }
     assert.equal(run.code, 0,
       `XCUITest failed or timed out: ${JSON.stringify({ code: run.code, signal: run.signal, timedOut: run.timedOut, timeoutMs })}`);
