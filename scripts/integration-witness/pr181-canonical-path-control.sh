@@ -1,8 +1,17 @@
 #!/usr/bin/env bash
 # Exact PR #181 source: real-tree mutation plus isolated positive/negative fixtures.
+#
+# OBSOLETE FOR FIXED HEADS: this witness asserts the PRE-FIX behaviour (the guard lets a
+# root canonical mismatch through). It documents heads up to `aaf9a61e`. From `b9044852`
+# the guard fails that mutant, so use `pr181-canonical-root-target-control.sh` instead.
+# Kept because a historical witness that silently starts passing (or failing) is worse
+# than one that says what it was for.
 set -euo pipefail
 repo=$(git rev-parse --show-toplevel)
 head=${PR181_HEAD:-29ed6356025b05c4d1b4af9c38c650b21b136e90}
+case "$head" in
+  b904485*|7e280d2*) echo "This head already contains the fix; run pr181-canonical-root-target-control.sh." >&2; exit 2 ;;
+esac
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 git -C "$repo" archive "$head" | tar -x -C "$work"

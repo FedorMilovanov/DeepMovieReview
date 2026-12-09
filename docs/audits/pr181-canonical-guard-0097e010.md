@@ -19,3 +19,10 @@ Reproduced with `scripts/integration-witness/pr181-canonical-root-target-control
 - **C. scope of `findUnmarkedRedirects`** — `route.ts` with `NextResponse.redirect(…, 308)` → nothing; a page redirecting through its own helper → nothing; a page whose segment layout declares `robots` → still warned. Real tree currently has one redirect (`/films/[slug]/article`), so the gaps are hypothetical, but the boundary is page files with a literal `permanentRedirect(`/`redirect(` call.
 
 Not measured: `npm test` in full, `tsc`, `build`, hosted deploy, browsers, CI on `b9044852`. Handoff: https://github.com/FedorMilovanov/DeepMovieReview/pull/181#issuecomment-7549872076
+
+### Superseded witness
+
+`pr181-canonical-path-control.sh` asserted the **pre-fix** result (mutant accepted). On
+`b9044852` / `7e280d28` it now exits 2 with a message pointing at
+`pr181-canonical-root-target-control.sh`, which is the live check. Re-ran the live check on
+`7e280d28`: A fix holds (exit 1 naming `/`), B still tolerated by design, C unchanged, 38/38.
