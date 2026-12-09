@@ -1,0 +1,3 @@
+{"route":"/films","readyLogAt_ms":447,"first200_ms":462,"probes":17,"transitions":[[3,"ERR ECONNREFUSED"],[462,"200 len=22767 h1=true"]]}
+{"route":"/films","readyLogAt_ms":433,"first200_ms":431,"probes":16,"transitions":[[3,"ERR ECONNREFUSED"],[431,"200 len=22767 h1=true"]]}
+{"route":"/films","readyLogAt_ms":410,"first200_ms":432,"probes":16,"transitions":[[3,"ERR ECONNREFUSED"],[432,"200 len=22767 h1=true"]]}
