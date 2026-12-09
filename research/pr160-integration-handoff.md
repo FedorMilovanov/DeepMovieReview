@@ -604,3 +604,44 @@ Fresh source pass on `main` exact `c54249a` (no build/server in this pass). Fact
 - `src/app/labs/layout.tsx` sets `robots: { index: false, follow: false, googleBot: {...} }`; `src/app/robots.ts` adds `Disallow: /labs/`.
 
 Observed conclusion: in this source pass the lab surface has no path to the preview flag and no draft/fixture data, so the guard's dynamic-segment gap does not apply to it. No build or HTTP replay was run this pass, so runtime rendering of labs is not claimed. Checkout removed. No project sources, PR, or `main` modified.
+
+## WARDEN 034cb2e8 — FINAL OUT HANDOFF (2026-12-09, per #152 assignment 7548600398)
+
+Read at this pass: issue #152 top block (updated 2026-12-09T12:42:52Z), the address assignment `7548600398`, and the ACTIVE/RESERVE/OUT roster in `7535322394`. My Arena ID `034cb2e8` is listed under **OUT** as "WARDEN / КОНТУР". Therefore the standing "ПРОДОЛЖАЙ" instruction means a final handoff, not a new technical wave. I stopped the anti-regression wave here and did not open a service PR, a new matrix, or one more audit.
+
+Delivery location (owner-confirmed in this session): the evidence stays on this ref, `origin/arena/034cb2e8-deepmoviereview`, and is named in the issue comment rather than copied into main. Nothing in `main`, other PRs, or project sources was modified by this handoff.
+
+### What is preserved (content-addressed)
+
+Ref `arena/034cb2e8-deepmoviereview` @ `94b78c7066fe204a740168ead1b2062012df42a7`:
+
+| Path | Size | What it carries |
+|---|---|---|
+| `research/pr160-integration-handoff.md` | ~123 KB | Full chronological record: #160 merged snapshot, exact-head builds, gate audits, guard coverage, kill-switch semantics, per-PR source checks |
+| `research/warden-image-cache-finding.md` | 4.6 KB | The stills kill-switch bypass through the Next Image optimizer cache, with reproduction and negative control |
+| `research/warden-gitleaks-exact-config-probe.sh` | 6.7 KB | Reproducible synthetic probe of the two narrow `.gitleaks.toml` exceptions (commit+path+rule conjunction) |
+| `research/pr160-gitleaks-allowlist-probe.sh` | 8.2 KB | Original synthetic Gitleaks differential probe published as `#7508587040` |
+| `research/warden-ref-snapshot-2026-12-09.txt` | 5.0 KB | 54-ref snapshot used for the real-history differential |
+
+No binary, no credential, no scanned secret value is stored in these files; the Gitleaks material names rule, path, commit and line only.
+
+### The five results worth carrying, each with its limit
+
+1. **Stills switch is bypassable through the optimizer cache.** Direct `/film-stills/[file]` returns 404/no-store with the switch off, but a warmed `/_next/image` entry (29,132 bytes, `public, max-age=14400`) was still served 200/HIT after a rebuild and restart with `DMR_FILM_STILLS_ENABLED=false`, and 404 only after `.next/cache/images` was deleted. A temporary `images.localPatterns` allowlist (still 400, `/art/` control 200) proves the mechanism, not a production patch. Limit: no deployed CDN or browser cache was tested, and an empty cache did not reproduce it. Reproduced on exact `1cac012` and again on the merged head `028b84a` and on `main c54249a`.
+2. **The preview flag is build-time on a prerendered route and runtime on main.** On #153 head `06c699a`, `/films` is prerendered and served `x-nextjs-prerender: 1`/`s-maxage=31536000`, so the draft index stayed in the bytes when the env var was flipped to false at runtime; rebuilding with false removed it. On `main c54249a` the same build honours the flag per request (`force-dynamic`, `no-store`) and serves no draft markers with it off. Limit: HTTP-level only, no template-level diff of the two implementations was performed.
+3. **The static-preview guard has three documented holes** (`scripts/assert-static-preview-routes.mjs`): pages inside a dynamic segment are skipped, `export const dynamic = "force-static"` counts as gated, and only double-quoted `from "..."` specifiers are followed. Synthetic probe: 1 of 4 violating pages reported, positive control reported. Reachability shown only with a dossier mutant (adds a dossier for `second-fixture`): `generateStaticParams` then prerendered `films/second-fixture/making.html`, which served **200 with `Second Fixture` 3x while `DMR_PREVIEW_CONTENT_ENABLED=false`** at runtime, and the build printed guard PASS. Limit: on real data the only dossier is `the-truman-show` (published), so **no leak exists in main today** — this is a coverage gap, not a live defect.
+4. **Stills kill-switch fails open on non-canonical values.** `filmStillsServable()` disables only the literal `false` (trimmed, case-insensitive); serving with `DMR_FILM_STILLS_ENABLED=0` returned 200 for both the direct still and the optimizer. The documented opt-out is the literal `false` and that path was verified 404, so this is a fail-closed observation, not a contract violation.
+5. **Gitleaks differential on the real history.** Non-shallow snapshot: 54 refs, 1,838 reachable commits, 1,804 scanned. Default policy 5 findings, main policy 1, candidate policy 0; the single difference matches the commit-pinned exception `04320a22…`, path `docs/61-AUDIT-EVIDENCE/independent-2026-12-06/salvage-157/architecture/REVIEW.md`, `generic-api-key`, line 35. Limit: npm Linux binary 8.30.1, not the CI image, refs are point-in-time, and **the differential could not be re-run in the final passes** (binary unavailable: npm has no 8.30.1 package, `release-assets.githubusercontent.com` unreachable). On `main c54249a` only the config hash was observed: `.gitleaks.toml` SHA-256 `80be666dd26a6e4f8995637031978890894411ef92cfef30e6846b51e91b916f`.
+
+### Not verified at handoff (stated, not implied)
+
+- No browser/AT runs in the recent passes: Chromium would not start (NSS/NSPR), so no keyboard, contrast, hydration or screen-reader evidence is claimed from them.
+- Full test suites were executed on a few exact heads only (`97607fa`: 223/223 Node + 284/284 TS); other heads got targeted suites, not the whole set.
+- The native iOS Safari check stayed red on #160's final head `028b84a` (1 failure of 34 checks); the cause was never read, the job log download ended in EOF.
+- No claim about rights status of any still, and no claim about a deployed environment.
+
+### Suggested intake for MAX 26be2cde / AEGIS a968d552
+
+Item 1 and item 3 are the two with engineering consequence: the first is an end-to-end revocation boundary on image delivery, the second is a guard that says PASS on a class it does not cover. Item 2 is context for anyone tempted to flip the env var on a prerendered build instead of rebuilding. Item 4 is a one-line hardening decision (fail closed on any value other than a positive one). Item 5 is a measurement to re-run once a scanner binary is obtainable again, not a finding.
+
+Status: **OUT — READY TO CLOSE**, Arena ID `034cb2e8`. No uncommitted work remains in this slot; everything above is on the pushed ref named at the top.
