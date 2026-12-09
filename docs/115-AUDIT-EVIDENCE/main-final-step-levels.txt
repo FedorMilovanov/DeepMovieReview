@@ -1,0 +1,78 @@
+The audit's final outline step on every spoiler level, and two checks around
+the two-change copy's instant scroll (exact main tree c54249a5)
+==========================================================================
+
+Probe: docs/115-AUDIT-EVIDENCE/main-final-step-levels-probe.mjs
+Tree: main c54249a5d365587992cf62007021a0d0a901b52e, /tmp/wt-main, preview on 3215,
+Chromium 158.0.8127.0 headless, 1440x900, locale ru-RU. No preload: the product
+ships as it is.
+
+1. The final step per level
+---------------------------
+The audit's article block runs only on ?spoilers=full (accessibility-audit.mjs:277).
+Its last step scrolls the last .articleSection into view and waits for the last
+<a> of the contents panel to carry aria-current="location" (:340-341). The probe
+runs that step on every level with the contents panel open.
+
+| level  | .articleSection | in panel | panel <a> | last section            | last panel <a>                                                     | wait resolves | aria-current after     |
+|--------|-----------------|----------|-----------|-------------------------|--------------------------------------------------------------------|---------------|------------------------|
+| none   | 1               | 1        | 2         | truman-article-method   | /films/the-truman-show?spoilers=full ("Читать всё, включая финал") | no            | #truman-article-method |
+| minor  | 2               | 2        | 3         | truman-article-machine  | same door                                                          | no            | #truman-article-machine |
+| major  | 4               | 4        | 5         | truman-article-bonds    | same door                                                          | no            | #truman-article-bonds |
+| ending | 9               | 9        | 10        | truman-article-biblical | same door                                                          | no            | #truman-article-biblical |
+| full   | 11              | 11       | 11        | article-verdict         | #article-verdict ("11 Вердикт")                                    | yes           | #article-verdict |
+
+On every level but full the last <a> of the panel is the "Читать всё, включая
+финал" link to ?spoilers=full; it never carries aria-current, so the wait at :341
+could only end in its 30 s timeout. The scroll itself lands as intended on every
+level (last section top 159.5-160.1 px). The last .articleSection is a panel item
+on every level, so "last section = last contents item" holds; what breaks is
+`a:last-child`.
+The audited routes are not affected: the block runs on ?spoilers=full only. If it
+is ever run on another level, :341 has to wait for the last section link (for
+example the link whose href is the last section's id) instead of a:last-child.
+
+2. The contents trigger after the two-change copy's instant scroll
+-----------------------------------------------------------------
+The probe opens and closes the contents panel (the audit's landscape block does
+the same), then performs the copy's :334-335
+  summary.scrollIntoView({ block: "center", behavior: "instant" });
+  summary.focus({ preventScroll: true });
+and samples three boxes for ten animation frames.
+
+  trigger  button.readingOutlineTrigger > div.readingOutline >
+           div#reading-outline-slot.readingOutlineSlot > header.siteHeader [sticky] > div.appShell
+  trigger box   top 16.5, bottom 60.5 in all 12 samples (moved 0 px)
+  last section  top -165.42 right after the scroll, -178.42 from the next frame
+                (the 34 px reveal)
+  summary       top 469.13 right after the scroll, 456.13 from the next frame
+The trigger lives in the sticky header and its position does not depend on the
+section reveal; the audit's next mouse click after :334 is on that trigger (:364).
+
+3. The same late delta, seen from a different angle
+---------------------------------------------------
+In the probe the scroll offset does not stay at 46970: one frame later it is
+46949 (-21). TRACE=1 shows why (trace-scroll-extract.py, ms from the start of
+the trace):
+  67.48 ScrollableArea::SetScrollOffset [0 46969.9]   the probe's instant scroll
+  67.51 ScrollTree::SetScrollOffset 46970
+  68.38 ScrollTree::OnScrollOffsetAnimated 1383.11    a smooth scroll still running
+  68.53 CollectScrollDeltas -21
+  69.18 NotifyDidScroll cur_y 46970 delta -21
+  69.20 ScrollableArea::SetScrollOffset [0 46949]
+The smooth scroll is the probe's own locator.focus() on the sticky trigger - the
+audit's :306 step without the fix. The audit's comment at :343-345 records the
+same effect ("Playwright's programmatic focus() can itself scroll a sticky
+header's original flow box into view"), and html { scroll-behavior: smooth }
+(src/styles/shell/base.css) animates it. An instant scroll that lands while that
+animation runs gets the animation's next delta: -21 here, -81 in an earlier run
+of the same probe, -113 in the failing audit runs of
+main-reading-outline-audit-runs.txt.
+Without the locator.focus() step (no panel at all, or the panel opened by a mouse
+click) the offset stays at 46970; with that step alone it moves by -2. With the
+one-line fix at :306 the two-change traces show no such delta. This is the
+mechanism of sections 29-31 reproduced outside the audit's own sequence.
+
+Not checked
+-----------
+WebKit and Firefox; the hosted runners. Sandbox results are not CI results.
