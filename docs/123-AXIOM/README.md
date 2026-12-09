@@ -170,3 +170,36 @@ Manifest after the patch: only `_global-error`, `_not-found`, `icon.svg`,
 
 So the patch needs no rebase for the merge target, and the measurement now exists
 on the head that will actually ship.
+
+## CORRECTION — my D6 screen was measured with the wrong build env
+
+Everything below about "both runtime modes serve identical bytes" was measured on
+trees built **without `DMR_SITE_URL`**. `resolveIndexingRequest()` correctly returns
+`false` for such a build (a build that does not know its host is not public), so the
+frozen bytes I reported were *that* state, not the state CI ships.
+
+Built the way CI builds — `DMR_SITE_INDEXING_ENABLED=true`,
+`DMR_SITE_URL=https://deepwaters.example.test`, `DMR_PREVIEW_CONTENT_ENABLED=false`
+— clean `1cac012b` serves:
+
+| | |
+|---|---|
+| `/robots.txt` | `Allow: /`, `Disallow: /labs/`, Host + Sitemap — correct |
+| `/sitemap.xml` | 5 public URLs — correct |
+| `/`, `/films`, `/methodology` | `index, follow` — correct |
+
+**My claim that the candidate ships `Disallow: /` was wrong.** The CI `app-shell`
+step asserts this and passes on a clean tree.
+
+The surviving defect is the reverse direction only: build open, run closed. Then
+`robots.txt` and `sitemap.xml` stay baked open (5 URLs) while `/films` correctly says
+`noindex` and `/`, `/methodology` stay `index, follow`. The site cannot be closed
+after a build that opened it. Real, but conditional — it needs a deployment that
+disagrees with its build. Not a release blocker under the CI-shaped flow.
+
+I also briefly read an "unpatched" result off a scratch tree that still had my patch
+applied. Caught and rebuilt clean. Same class as D5: a result attributed to the wrong
+artifact.
+
+D6-v2 stands as a correctness improvement (all five surfaces follow the switch in both
+directions), with the `/` throughput cost. It is the integrator's call, not a blocker.
