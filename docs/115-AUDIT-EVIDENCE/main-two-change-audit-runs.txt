@@ -119,3 +119,20 @@ main-final-target-probe.mjs    layout before the final scroll, both variants
 main-section-style-probe.mjs   section transform before/after scrolling
 main-focus-call-probe.mjs      locator.focus() vs DOM focus(), smooth vs instant
 The traces (4 MB each) were kept in /tmp only; the scroll extracts are above.
+
+Click at :364 after the copy's instant scroll (main-two-change-click-probe.mjs)
+-----------------------------------------------------------------------------
+The copy's :334-335 is an instant scroll; the audit's next mouse click is :364, a
+real click on the contents trigger. The probe repeats the audit's steps :292-369
+with the copy's two lines (the product's smooth scrolling stays on) 15 times per
+width and records the mouse events.
+
+| width | click opened the panel | trigger movement under the pointer | article movement |
+|-------|------------------------|------------------------------------|------------------|
+| 1440  | 15/15                  | 0 px                               | <= 3 px          |
+| 390   | 15/15                  | 0 px                               | <= 3 px          |
+
+The trigger is button.readingOutlineTrigger inside div#reading-outline-slot in
+the sticky header.siteHeader (main-final-step-levels.txt), so the 34 px section
+reveal cannot move it. The audit's own full run of the copy passed the same
+click (10/10).
