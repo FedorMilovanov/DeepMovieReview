@@ -109,6 +109,16 @@ samples in a row identical. The failure is the read that came after it.
    *separate* fact from item 2 — different transport, different code, and fixing it
    says nothing about the WebDriver read.
 
+6. **The stability key is the whole read result, not the readiness conditions.**
+   `JSON.stringify(target)` includes six unrounded floats from
+   `getBoundingClientRect()` (`menuRect`), `documentElement.scrollWidth`, and
+   `pending`/`pendingCount` derived from the resource-timing buffer. Any of them
+   differing between two reads makes `stable` reset while every condition is true —
+   which is the shape of jobs `148008331743` and `147991444749`.
+   **Not measured which field moves**; `differingKeys` (`6a06ea6`) names it on the
+   next occurrence. No fix has been attempted, because rounding geometry or
+   narrowing the compare set on a hypothesis would loosen a gate.
+
 ## Ruled out
 
 - **The page is not stuck.** Item 1.
