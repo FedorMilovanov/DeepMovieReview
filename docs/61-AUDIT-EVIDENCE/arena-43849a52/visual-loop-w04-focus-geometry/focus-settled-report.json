@@ -1,0 +1,2216 @@
+[
+  {
+    "route": "home",
+    "w": 320,
+    "stops": [
+      {
+        "i": 0,
+        "tag": "a",
+        "text": "Перейти к содержимому",
+        "href": "#main",
+        "cls": "skipLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 16,
+          "left": 16,
+          "w": 225,
+          "h": 41
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      },
+      {
+        "i": 1,
+        "tag": "a",
+        "text": "CAUSTICS Beyond the frame — на г",
+        "href": "/",
+        "cls": "brand",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 9,
+          "left": 16,
+          "w": 136,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 2,
+        "tag": "button",
+        "text": "Меню",
+        "href": null,
+        "cls": "menuButton",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 9,
+          "left": 238,
+          "w": 66,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 3,
+        "tag": "a",
+        "text": "Выбрать фильмEXPLORE THE JOURNAL",
+        "href": "#films",
+        "cls": "buttonPrimary observatoryCta",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 332,
+          "left": 16,
+          "w": 288,
+          "h": 58
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      },
+      {
+        "i": 4,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "observatoryRead",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 398,
+          "left": 98,
+          "w": 125,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 5,
+        "tag": "a",
+        "text": "01Шоу Трумана1998ОпубликованоОтк",
+        "href": "/films/the-truman-show",
+        "cls": "coverReelLink filmRow",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 360,
+          "left": 18,
+          "w": 272,
+          "h": 187
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "boxShadow",
+          "background",
+          "borderColor",
+          "transform"
+        ]
+      },
+      {
+        "i": 6,
+        "tag": "a",
+        "text": "«Шоу Трумана»",
+        "href": "/films/the-truman-show",
+        "cls": "sixLensesLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 449,
+          "left": 18,
+          "w": 130,
+          "h": 18
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 7,
+        "tag": "a",
+        "text": "Вся методология",
+        "href": "/methodology",
+        "cls": "methodChainLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 433,
+          "left": 156,
+          "w": 146,
+          "h": 18
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 8,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/films",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 684,
+          "left": 16,
+          "w": 288,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 9,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 728,
+          "left": 16,
+          "w": 288,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 10,
+        "tag": "summary",
+        "text": "КачествоАвто",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 764,
+          "left": 16,
+          "w": 288,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 11,
+        "tag": "body-or-none"
+      },
+      {
+        "i": 12,
+        "tag": "a",
+        "text": "Перейти к содержимому",
+        "href": "#main",
+        "cls": "skipLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 16,
+          "left": 16,
+          "w": 225,
+          "h": 41
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      },
+      {
+        "i": 13,
+        "tag": "a",
+        "text": "CAUSTICS Beyond the frame — на г",
+        "href": "/",
+        "cls": "brand",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 9,
+          "left": 16,
+          "w": 136,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 14,
+        "tag": "button",
+        "text": "Меню",
+        "href": null,
+        "cls": "menuButton",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 9,
+          "left": 238,
+          "w": 66,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 15,
+        "tag": "a",
+        "text": "Выбрать фильмEXPLORE THE JOURNAL",
+        "href": "#films",
+        "cls": "buttonPrimary observatoryCta",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 332,
+          "left": 16,
+          "w": 288,
+          "h": 58
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      },
+      {
+        "i": 16,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "observatoryRead",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 398,
+          "left": 98,
+          "w": 125,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 17,
+        "tag": "a",
+        "text": "01Шоу Трумана1998ОпубликованоОтк",
+        "href": "/films/the-truman-show",
+        "cls": "coverReelLink filmRow",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 360,
+          "left": 18,
+          "w": 272,
+          "h": 187
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "boxShadow",
+          "background",
+          "borderColor",
+          "transform"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "home",
+    "w": 1440,
+    "stops": [
+      {
+        "i": 0,
+        "tag": "a",
+        "text": "Перейти к содержимому",
+        "href": "#main",
+        "cls": "skipLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 16,
+          "left": 16,
+          "w": 225,
+          "h": 41
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      },
+      {
+        "i": 1,
+        "tag": "a",
+        "text": "CAUSTICS Beyond the frame — на г",
+        "href": "/",
+        "cls": "brand",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 17,
+          "left": 43,
+          "w": 180,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 2,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/#films",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 17,
+          "left": 1233,
+          "w": 53,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 3,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 17,
+          "left": 1318,
+          "w": 79,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 4,
+        "tag": "a",
+        "text": "Выбрать фильмEXPLORE THE JOURNAL",
+        "href": "#films",
+        "cls": "buttonPrimary observatoryCta",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 654,
+          "left": 81,
+          "w": 274,
+          "h": 70
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      },
+      {
+        "i": 5,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "observatoryRead",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 665,
+          "left": 368,
+          "w": 125,
+          "h": 50
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 6,
+        "tag": "a",
+        "text": "01Шоу Трумана1998ОпубликованоОтк",
+        "href": "/films/the-truman-show",
+        "cls": "coverReelLink filmRow",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 347,
+          "left": 81,
+          "w": 680,
+          "h": 285
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "boxShadow",
+          "background",
+          "borderColor",
+          "transform"
+        ]
+      },
+      {
+        "i": 7,
+        "tag": "a",
+        "text": "«Шоу Трумана»",
+        "href": "/films/the-truman-show",
+        "cls": "sixLensesLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 582,
+          "left": 463,
+          "w": 130,
+          "h": 18
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 8,
+        "tag": "a",
+        "text": "Вся методология",
+        "href": "/methodology",
+        "cls": "methodChainLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 669,
+          "left": 1213,
+          "w": 146,
+          "h": 18
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 9,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/films",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 777,
+          "left": 517,
+          "w": 219,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 10,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 821,
+          "left": 517,
+          "w": 219,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 11,
+        "tag": "summary",
+        "text": "КачествоАвто",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 777,
+          "left": 1127,
+          "w": 270,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 12,
+        "tag": "body-or-none"
+      },
+      {
+        "i": 13,
+        "tag": "a",
+        "text": "Перейти к содержимому",
+        "href": "#main",
+        "cls": "skipLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 16,
+          "left": 16,
+          "w": 225,
+          "h": 41
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      },
+      {
+        "i": 14,
+        "tag": "a",
+        "text": "CAUSTICS Beyond the frame — на г",
+        "href": "/",
+        "cls": "brand",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 17,
+          "left": 43,
+          "w": 180,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 15,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/#films",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 17,
+          "left": 1233,
+          "w": 53,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 16,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 17,
+          "left": 1318,
+          "w": 79,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 17,
+        "tag": "a",
+        "text": "Выбрать фильмEXPLORE THE JOURNAL",
+        "href": "#films",
+        "cls": "buttonPrimary observatoryCta",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 391,
+          "left": 81,
+          "w": 274,
+          "h": 70
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "article",
+    "w": 320,
+    "stops": [
+      {
+        "i": 0,
+        "tag": "a",
+        "text": "Перейти к содержимому",
+        "href": "#main",
+        "cls": "skipLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 16,
+          "left": 16,
+          "w": 225,
+          "h": 41
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      },
+      {
+        "i": 1,
+        "tag": "a",
+        "text": "CAUSTICS Beyond the frame — на г",
+        "href": "/",
+        "cls": "brand",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 10,
+          "left": 16,
+          "w": 133,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 2,
+        "tag": "button",
+        "text": "Разделы 01 — оглавление статьи",
+        "href": null,
+        "cls": "readingOutlineTrigger",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 10,
+          "left": 149,
+          "w": 81,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 3,
+        "tag": "button",
+        "text": "Меню",
+        "href": null,
+        "cls": "menuButton",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 10,
+          "left": 238,
+          "w": 66,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 4,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/films",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 473,
+          "left": 16,
+          "w": 51,
+          "h": 15
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 5,
+        "tag": "a",
+        "text": "Начать погружение →",
+        "href": "/films/the-truman-show/dive?act=sirius&spoilers=full",
+        "cls": "buttonPrimary",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 435,
+          "left": 16,
+          "w": 175,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "background",
+          "transform"
+        ]
+      },
+      {
+        "i": 6,
+        "tag": "a",
+        "text": "Исследовать сцену →",
+        "href": "/films/the-truman-show/study/kitchen?spoilers=full",
+        "cls": "microLabel",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 489,
+          "left": 16,
+          "w": 162,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 7,
+        "tag": "a",
+        "text": "Сеанс наблюдения →",
+        "href": "/films/the-truman-show/session?spoilers=full",
+        "cls": "microLabel",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 543,
+          "left": 16,
+          "w": 153,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 8,
+        "tag": "a",
+        "text": "Как это снимали →",
+        "href": "/films/the-truman-show/making",
+        "cls": "microLabel",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 596,
+          "left": 16,
+          "w": 144,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 9,
+        "tag": "a",
+        "text": "Сцены и источники ↓",
+        "href": "#film-evidence-appendix",
+        "cls": "microLabel",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 650,
+          "left": 16,
+          "w": 162,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 10,
+        "tag": "summary",
+        "text": "Сцена и источники",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 412,
+          "left": 16,
+          "w": 180,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 11,
+        "tag": "summary",
+        "text": "Таймкод и основание",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 797,
+          "left": 31,
+          "w": 200,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 12,
+        "tag": "summary",
+        "text": "Другие моменты сцены",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 436,
+          "left": 16,
+          "w": 216,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 13,
+        "tag": "summary",
+        "text": "Сцена и источники",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 436,
+          "left": 16,
+          "w": 180,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 14,
+        "tag": "summary",
+        "text": "Сцена и источники",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 436,
+          "left": 16,
+          "w": 180,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 15,
+        "tag": "button",
+        "text": "Войти в исследование",
+        "href": null,
+        "cls": "diveEntryAction",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 426,
+          "left": 37,
+          "w": 246,
+          "h": 66
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 16,
+        "tag": "summary",
+        "text": "Подробнее в аналитическом досье",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 430,
+          "left": 16,
+          "w": 288,
+          "h": 57
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 17,
+        "tag": "summary",
+        "text": "Сцена и источники",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 435,
+          "left": 16,
+          "w": 180,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "article",
+    "w": 1440,
+    "stops": [
+      {
+        "i": 0,
+        "tag": "a",
+        "text": "Перейти к содержимому",
+        "href": "#main",
+        "cls": "skipLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 16,
+          "left": 16,
+          "w": 225,
+          "h": 41
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      },
+      {
+        "i": 1,
+        "tag": "a",
+        "text": "CAUSTICS Beyond the frame — на г",
+        "href": "/",
+        "cls": "brand",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 17,
+          "left": 43,
+          "w": 176,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 2,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/#films",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 26,
+          "left": 1018,
+          "w": 53,
+          "h": 25
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 3,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 26,
+          "left": 1102,
+          "w": 79,
+          "h": 25
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 4,
+        "tag": "button",
+        "text": "Разделы 01 — оглавление статьи",
+        "href": null,
+        "cls": "readingOutlineTrigger",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 17,
+          "left": 1201,
+          "w": 195,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 5,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/films",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 778,
+          "left": 180,
+          "w": 51,
+          "h": 15
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 6,
+        "tag": "a",
+        "text": "Начать погружение →",
+        "href": "/films/the-truman-show/dive?act=sirius&spoilers=full",
+        "cls": "buttonPrimary",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 470,
+          "left": 180,
+          "w": 175,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "background",
+          "transform"
+        ]
+      },
+      {
+        "i": 7,
+        "tag": "a",
+        "text": "Исследовать сцену →",
+        "href": "/films/the-truman-show/study/kitchen?spoilers=full",
+        "cls": "microLabel",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 472,
+          "left": 375,
+          "w": 162,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 8,
+        "tag": "a",
+        "text": "Сеанс наблюдения →",
+        "href": "/films/the-truman-show/session?spoilers=full",
+        "cls": "microLabel",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 472,
+          "left": 557,
+          "w": 153,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 9,
+        "tag": "a",
+        "text": "Как это снимали →",
+        "href": "/films/the-truman-show/making",
+        "cls": "microLabel",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 472,
+          "left": 730,
+          "w": 144,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 10,
+        "tag": "a",
+        "text": "Сцены и источники ↓",
+        "href": "#film-evidence-appendix",
+        "cls": "microLabel",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 472,
+          "left": 894,
+          "w": 162,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 11,
+        "tag": "summary",
+        "text": "Сцена и источники",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 469,
+          "left": 360,
+          "w": 180,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 12,
+        "tag": "summary",
+        "text": "Таймкод и основание",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 471,
+          "left": 375,
+          "w": 200,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 13,
+        "tag": "summary",
+        "text": "Другие моменты сцены",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 570,
+          "left": 360,
+          "w": 216,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 14,
+        "tag": "summary",
+        "text": "Сцена и источники",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 837,
+          "left": 360,
+          "w": 180,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 15,
+        "tag": "summary",
+        "text": "Сцена и источники",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 471,
+          "left": 360,
+          "w": 180,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 16,
+        "tag": "button",
+        "text": "Войти в исследование",
+        "href": null,
+        "cls": "diveEntryAction",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 468,
+          "left": 666,
+          "w": 385,
+          "h": 50
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 17,
+        "tag": "summary",
+        "text": "Подробнее в аналитическом досье",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 735,
+          "left": 360,
+          "w": 297,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "reader",
+    "w": 320,
+    "stops": [
+      {
+        "i": 0,
+        "tag": "a",
+        "text": "Перейти к содержимому",
+        "href": "#main",
+        "cls": "skipLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 16,
+          "left": 16,
+          "w": 225,
+          "h": 41
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      },
+      {
+        "i": 1,
+        "tag": "a",
+        "text": "CAUSTICS Beyond the frame — на г",
+        "href": "/",
+        "cls": "brand",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 10,
+          "left": 16,
+          "w": 133,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 2,
+        "tag": "button",
+        "text": "Меню",
+        "href": null,
+        "cls": "menuButton",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 10,
+          "left": 238,
+          "w": 66,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 3,
+        "tag": "a",
+        "text": "На главную",
+        "href": "/",
+        "cls": "buttonPrimary",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 354,
+          "left": 16,
+          "w": 109,
+          "h": 46
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "background",
+          "transform"
+        ]
+      },
+      {
+        "i": 4,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/films",
+        "cls": "buttonGhost",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 354,
+          "left": 137,
+          "w": 88,
+          "h": 46
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "background",
+          "color",
+          "borderColor",
+          "transform"
+        ]
+      },
+      {
+        "i": 5,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/films",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 667,
+          "left": 16,
+          "w": 288,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 6,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 711,
+          "left": 16,
+          "w": 288,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 7,
+        "tag": "summary",
+        "text": "КачествоАвто",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 765,
+          "left": 16,
+          "w": 288,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 8,
+        "tag": "body-or-none"
+      },
+      {
+        "i": 9,
+        "tag": "a",
+        "text": "Перейти к содержимому",
+        "href": "#main",
+        "cls": "skipLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 16,
+          "left": 16,
+          "w": 225,
+          "h": 41
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      },
+      {
+        "i": 10,
+        "tag": "a",
+        "text": "CAUSTICS Beyond the frame — на г",
+        "href": "/",
+        "cls": "brand",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 10,
+          "left": 16,
+          "w": 133,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 11,
+        "tag": "button",
+        "text": "Меню",
+        "href": null,
+        "cls": "menuButton",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 10,
+          "left": 238,
+          "w": 66,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 12,
+        "tag": "a",
+        "text": "На главную",
+        "href": "/",
+        "cls": "buttonPrimary",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 354,
+          "left": 16,
+          "w": 109,
+          "h": 46
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "background",
+          "transform"
+        ]
+      },
+      {
+        "i": 13,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/films",
+        "cls": "buttonGhost",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 354,
+          "left": 137,
+          "w": 88,
+          "h": 46
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "background",
+          "color",
+          "borderColor",
+          "transform"
+        ]
+      },
+      {
+        "i": 14,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/films",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 667,
+          "left": 16,
+          "w": 288,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 15,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 711,
+          "left": 16,
+          "w": 288,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 16,
+        "tag": "summary",
+        "text": "КачествоАвто",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 765,
+          "left": 16,
+          "w": 288,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 17,
+        "tag": "body-or-none"
+      }
+    ]
+  },
+  {
+    "route": "reader",
+    "w": 1440,
+    "stops": [
+      {
+        "i": 0,
+        "tag": "a",
+        "text": "Перейти к содержимому",
+        "href": "#main",
+        "cls": "skipLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 16,
+          "left": 16,
+          "w": 225,
+          "h": 41
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      },
+      {
+        "i": 1,
+        "tag": "a",
+        "text": "CAUSTICS Beyond the frame — на г",
+        "href": "/",
+        "cls": "brand",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 17,
+          "left": 43,
+          "w": 176,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 2,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/#films",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 26,
+          "left": 1233,
+          "w": 53,
+          "h": 25
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 3,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 26,
+          "left": 1318,
+          "w": 79,
+          "h": 25
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 4,
+        "tag": "a",
+        "text": "На главную",
+        "href": "/",
+        "cls": "buttonPrimary",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 510,
+          "left": 43,
+          "w": 109,
+          "h": 46
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "background",
+          "transform"
+        ]
+      },
+      {
+        "i": 5,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/films",
+        "cls": "buttonGhost",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 510,
+          "left": 164,
+          "w": 88,
+          "h": 46
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "background",
+          "color",
+          "borderColor",
+          "transform"
+        ]
+      },
+      {
+        "i": 6,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/films",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 723,
+          "left": 517,
+          "w": 219,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 7,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 767,
+          "left": 517,
+          "w": 219,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 8,
+        "tag": "summary",
+        "text": "КачествоАвто",
+        "href": null,
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 723,
+          "left": 1127,
+          "w": 270,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 9,
+        "tag": "body-or-none"
+      },
+      {
+        "i": 10,
+        "tag": "a",
+        "text": "Перейти к содержимому",
+        "href": "#main",
+        "cls": "skipLink",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 16,
+          "left": 16,
+          "w": 225,
+          "h": 41
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline",
+          "transform"
+        ]
+      },
+      {
+        "i": 11,
+        "tag": "a",
+        "text": "CAUSTICS Beyond the frame — на г",
+        "href": "/",
+        "cls": "brand",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 17,
+          "left": 43,
+          "w": 176,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 12,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/#films",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 26,
+          "left": 1233,
+          "w": 53,
+          "h": 25
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 13,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 26,
+          "left": 1318,
+          "w": 79,
+          "h": 25
+        },
+        "inViewport": true,
+        "underHeader": true,
+        "styleDelta": [
+          "outline"
+        ]
+      },
+      {
+        "i": 14,
+        "tag": "a",
+        "text": "На главную",
+        "href": "/",
+        "cls": "buttonPrimary",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 510,
+          "left": 43,
+          "w": 109,
+          "h": 46
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "background",
+          "transform"
+        ]
+      },
+      {
+        "i": 15,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/films",
+        "cls": "buttonGhost",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 510,
+          "left": 164,
+          "w": 88,
+          "h": 46
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "background",
+          "color",
+          "borderColor",
+          "transform"
+        ]
+      },
+      {
+        "i": 16,
+        "tag": "a",
+        "text": "Фильмы",
+        "href": "/films",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 723,
+          "left": 517,
+          "w": 219,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      },
+      {
+        "i": 17,
+        "tag": "a",
+        "text": "О журнале",
+        "href": "/methodology",
+        "cls": "",
+        "isFocus": true,
+        "isFocusVisible": true,
+        "rect": {
+          "top": 767,
+          "left": 517,
+          "w": 219,
+          "h": 44
+        },
+        "inViewport": true,
+        "underHeader": false,
+        "styleDelta": [
+          "outline",
+          "color",
+          "borderColor"
+        ]
+      }
+    ]
+  }
+]
