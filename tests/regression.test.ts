@@ -7028,6 +7028,53 @@ test("scene-specific lens readings stay spoiler-scoped and use the gated article
   assert.match(render("NONE"), /id="scene-lenses-truman-sc-day-10909"/);
 });
 
+test("the homepage example never prints a scene name the article withholds", () => {
+  // NEXUS 7560334311 found this by probing the projection instead of the page:
+  // `projectSceneExample` builds its own read model, so the label gate that
+  // guards the scene index never reaches it. No route calls `projectHomepage`
+  // today, so the hole is latent rather than live — which is exactly why it
+  // needs a test instead of a reader: nothing on screen would ever show it.
+  // The fixture below moves a withheld-name scene to the front and gives it a
+  // full set of NONE readings, the two conditions under which it would print.
+  const film = structuredClone(theTrumanShowCanonicalPackage);
+  const donor = film.scenes!.find((item) => item.id === "truman-sc-day-10909")!;
+  const gated = film.scenes!.find((item) => item.id === "truman-sc-dreaming-of-fiji")!;
+  assert.equal(gated.labelSpoilerLevel, "MAJOR", "the fixture needs a name withheld above NONE");
+  assert.equal(donor.lensReadings!.length, 6, "the fixture needs a scene with a full NONE lens set");
+
+  // Move the withheld-name scene to the front and give it the full NONE lens set,
+  // so it is the first candidate on every other criterion. Only the name is left
+  // to disqualify it — which is exactly the hole: before the fix the homepage
+  // printed «Мечта о Фиджи» here while the article withheld it.
+  film.scenes = [gated, ...film.scenes!.filter((item) => item.id !== gated.id)];
+  gated.lensReadings = donor.lensReadings!.map((reading) => ({ ...reading, sceneId: gated.id, spoilerLevel: "NONE" as const }));
+  // Evidence has to point at the moved scene too, or the example fails for the
+  // wrong reason (a missing citation, not a withheld name).
+  film.evidence = [
+    ...film.evidence!.filter((record) => record.sceneId !== gated.id),
+    ...film.evidence!.filter((record) => record.sceneId === donor.id)
+      .map((record) => ({ ...record, id: record.id + "-moved", sceneId: gated.id })),
+  ];
+  const remappedReadings = gated.lensReadings.map((reading) => ({
+    ...reading,
+    support: {
+      ...reading.support,
+      evidenceIds: reading.support.evidenceIds.map((id) => id + "-moved"),
+      counterevidenceIds: reading.support.counterevidenceIds?.map((id) => id + "-moved"),
+    },
+  }));
+  gated.lensReadings = remappedReadings;
+  const home = projectHomepage(film);
+  assert.ok(home.sceneExample, "the example still renders");
+  assert.doesNotMatch(home.sceneExample!.sceneLabel, /Фиджи/i,
+    `the homepage printed a name the article withholds: ${home.sceneExample!.sceneLabel}`);
+  assert.equal(home.sceneExample!.sceneId, donor.id,
+    "a scene whose name is withheld at NONE is not the public example; the next readable one is");
+
+  // And the live package is unchanged by this rule.
+  assert.equal(projectHomepage(theTrumanShowCanonicalPackage).sceneExample?.sceneLabel, "День 10 909");
+});
+
 test("scene lens integrity rejects duplicates, unsupported or cross-scene claims and spoiler inversions", () => {
   const film = structuredClone(theTrumanShowCanonicalPackage);
   const scene = film.scenes!.find((item) => item.id === "truman-sc-day-10909")!;

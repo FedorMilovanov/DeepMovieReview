@@ -2,6 +2,7 @@ import type { LensKey, NarrativePermissionState, ShellFilm } from "@/lib/content
 import type { ArticleSceneStill, Confidence, FilmModule, FilmModuleKind, FilmPackage } from "@/lib/film-package";
 import { projectArticleSections } from "./film-article";
 import { projectFilmModules } from "./film-module-projection";
+import { readableSceneLabel, withheldSceneLabel } from "./scene-label";
 import { canRevealSpoiler } from "./spoilers";
 
 export type HomepageViewModel = {
@@ -76,8 +77,14 @@ function moduleOfKind<K extends FilmModuleKind>(filmPackage: FilmPackage, kind: 
 
 function projectSceneExample(filmPackage: FilmPackage, stills: boolean): HomepageViewModel["sceneExample"] {
   const requiredLenses = new Set(lenses.map((lens) => lens.key));
+  // The homepage is a read model of its own: it never passes through
+  // `projectArticleSections`, so nothing upstream gates the scene name it prints
+  // as the film's public example. A scene may sit at NONE by its timestamps and
+  // still carry a name the article withholds («Память об отце»), so the example
+  // has to be a scene whose *name* is readable at NONE as well.
   const scene = filmPackage.scenes?.find((item) =>
     canRevealSpoiler("NONE", item.spoilerLevel) &&
+    readableSceneLabel(item, "NONE") !== undefined &&
     item.lensReadings?.filter((reading) => canRevealSpoiler("NONE", reading.spoilerLevel)).length === requiredLenses.size,
   );
   if (!scene?.lensReadings) return null;
@@ -107,7 +114,14 @@ function projectSceneExample(filmPackage: FilmPackage, stills: boolean): Homepag
   const still = sections.flatMap((section) => section.blocks.flatMap((block) =>
     block.kind === "timeline" ? block.items.filter((item) => evidenceIds.has(item.evidenceId) && item.still).map((item) => item.still) : [],
   ))[0];
-  return { sceneId: scene.id, sceneLabel: scene.shortLabel, readings, still };
+  // Fail closed even if a future caller skips the filter above: a withheld name
+  // is replaced by the neutral stand-in, never printed.
+  return {
+    sceneId: scene.id,
+    sceneLabel: readableSceneLabel(scene, "NONE") ?? withheldSceneLabel(scene),
+    readings,
+    still,
+  };
 }
 
 /**
