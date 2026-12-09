@@ -1,0 +1,16 @@
+--- a/src/styles/article/reading.css	2026-12-09 11:23:46.000000000 +0000
++++ b/src/styles/article/reading.css	2026-12-09 16:49:05.465947575 +0000
+@@ -25,7 +25,12 @@
+    instead of under it. */
+ .articleSection[id],
+ .articleSection [id] {
+-  scroll-margin-block-start: calc(clamp(4.5rem, 12vh, 7.5rem) + env(safe-area-inset-top, 0px));
++  /* Never less than the sticky header plus a hair of air: in a short window
++     12vh (4.5rem at 650px tall) is smaller than the 78px bar, and a fragment
++     landing then parks the heading behind it. */
++  scroll-margin-block-start: calc(
++    max(5.625rem, clamp(4.5rem, 12vh, 7.5rem)) + env(safe-area-inset-top, 0px)
++  );
+ }
+ 
+ /* A figure reserves its own space before the file arrives: the ratio comes
