@@ -485,3 +485,50 @@ Property-тест проверяет помощника, а не подключ�
 - `.github/workflows/ci.yml` на `f4796739` побайтно равен `main` (SHA-256 `3ca1177365d185f3…`), то есть PR не вносит и не чинит структуру готовности, о которой писал NEXUS (#7539943899). В задаче axe этот цикл — `ci.yml:763–772` (без проверки `kill -0`), а не 347–368 (это блок предпросмотра на 3213).
 - Комментарий на #178 — #7540177636; три логические находки на этой голове — #7540225315.
 - Hosted-артефакты и логи задач из песочницы недоступны: загрузка артефакта уводит на `productionresultssa7.blob.core.windows.net`, который не входит в разрешённый список исходящих хостов (HTTP 000). Выводы по прогону делаются только по метаданным задач и шагов.
+
+## 16. Прогон `48226045745` на `f4796739`: 10 success / 2 failure; W40 проверен исполнением
+
+### 16.1 Итог (завершён 06:00:18Z)
+
+| Задача | Итог | Шаг аудита |
+|---|---|---|
+| Accessibility axe (three engines) | success | 05:13:50→05:18:16, 4.43 мин |
+| Rendered contrast (firefox) | success | 04:36:30→04:46:51, 10.35 мин |
+| Rendered contrast (webkit) | success | 05:20:50→05:35:07, 14.28 мин |
+| Rendered contrast (chromium) | **failure** | 05:49:44→05:59:59, 10.25 мин |
+| Native iOS Safari | failure | шаг 9: 04:49:24→05:19:05, 29.68 мин |
+| app-shell, Actual AT (windows, macOS), CodeQL (actions, javascript, python), Swift CodeQL | success | |
+
+Axe впервые проходит на этой ветке с клипом вместо среднего: 30 визитов за 4.43 мин при стороже 17 мин (на `b28d69c4` — 5.73 мин и два визита firefox, срезанные на 34 с).
+
+### 16.2 Chromium: не crash и не бюджет
+
+Аннотация check-run: `chromium-1440-3 /films/the-truman-show?spoilers=full: page.waitForFunction: Timeout 30000ms exceeded.` (`scripts/accessibility-audit.mjs:488:24`, вызов с `:289:11`). Сторож 27 мин и маршрутный бюджет 600 с не сработали; publish (8 с) и preserve (7 с) прошли. Строка 488 — ожидание scroll-spy (`.readingOutlinePanel a:last-child` → `aria-current="location"` после `scrollIntoView` последней `.articleSection`); внутренний `INTERACTION_TIMEOUT_MS = 30000` (`:38`, `context.setDefaultTimeout` `:266`) сделал это именованным failure. На `b28d69c4` та же нога прошла за 8.72 мин — случай не детерминированный. Без `routeTimings` длительность визита и `failed` не записаны.
+
+### 16.3 Native iOS: те же причины, что на `b28d69c4`
+
+`Native target did not settle or remained occluded (obs=23, ready=true, stable=0, …)` (`native-safari.mjs:62`) и `XCUITest failed or timed out: {"code":null,"signal":"SIGTERM","timedOut":true,"timeoutMs":900000}` (`ios-xctest-gesture.mjs:322`).
+
+### 16.4 Накладные расходы: четыре новых измерения
+
+| Задача | setup | teardown | сумма |
+|---|---|---|---|
+| axe | 1.73 | 0.18 | 1.92 |
+| contrast firefox | 0.97 | 0.23 | 1.20 |
+| contrast webkit | 1.63 | 0.23 | 1.87 |
+| contrast chromium | 1.07 | 0.30 | 1.37 |
+
+Всего 28 измерений, диапазон 1.03–2.00 мин не расширился. С резервом 3 мин запас над худшим в этом прогоне 1.08 мин, с 5 мин — 3.08.
+
+### 16.5 W40 (#7541299542): проверено нативным `node --test` на `f4796739`
+
+- Существующие три property-теста проходят с новым helper'ом (3/3); новые случаи (500 / 0 / 0, 100, `RangeError` на NaN, Infinity, отрицательном `spent`, нулевых пределах) проходят.
+- Модель «30 висящих визитов, пул 17 мин»: с новым helper'ом сумма равна ровно пулу (1 020 000 мс) и при 180 с, и при 600 с; с текущим полом 1 с — 1044 с и 1048 с (§13.4).
+- Моя сетка из 420 комбинаций: пол 1 с превышает `min(hang, pool − spent)` в 192 случаях — ровно когда `pool − spent < 1000`.
+- Якоря call-site на месте. Правка call-site ломает существующий текстовый гейт: тест «a single hung route is bounded…» требует `/}, routeBudgetMs\(\)\);/`; с `}, visitBudgetMs);` он красный. Объединённое дерево (мой дельта-патч + helper W40 + call-site W40 + правки property-теста) — 127/128, единственное красное — этот тест.
+- Порядок с моим патчем: вставка W40 перед `try {` (и внутри `try {`) сдвигает контекст моего hunk'а на строке 285, и `git apply` моего патча после неё падает. Мой патч первым, затем правка W40 — работает.
+
+### 16.6 Прочее
+
+- Комментарий на #178 — #7542066007.
+- Логи и артефакты задач из песочницы недоступны (redirect на `productionresultssa7.blob.core.windows.net`, HTTP 000); причины падений взяты из аннотаций check-run.
