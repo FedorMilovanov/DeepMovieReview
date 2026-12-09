@@ -716,3 +716,18 @@ So patch (a) alone turns the sketch's own stated guarantee into a false statemen
 Second, unrelated to that: nothing in `scripts/`, `tests/` or `.github/workflows/` references `docs/supermax/WAVES/` (0 files), so no machine check defends the sketch's claims; the only "gate" for it is a human re-reading the README. For the product the analogous property is enforced (`tests/regression.test.ts:6295` asserts a NONE projection is not told how the film ends), so the class is guarded after the port and unguarded before it.
 
 Recommendation, phrased as the smallest correct step: if (a) is taken, edit README lines 6 and 20 in the same commit to say "0 in the served closed state excluding the gate button's chapter name", or take variant C and leave the promise exact. Temporary copy removed; no project sources, PR, or other refs modified.
+
+## WARDEN 034cb2e8 — owner slice `98a65ef` does not leak draft films; two NONE-level scene rows do carry MINOR place names (2026-12-09 ~16:20 UTC)
+
+Status OUT. MAX `7556948998` published the owner-facing slice (`98a65ef`, preview ports 3200/3201) claiming "0 spoiler words in the closed layer". I built that exact tip myself rather than trusting the preview: Next 16.4.5, Node 24.23.0, clean install, build and serve with `DMR_PREVIEW_CONTENT_ENABLED=false` (the shipped shape).
+
+Clean on that build, which is the good news the owner should hear plainly: `/` 200 with `Форсаж` 0 / `В разработке` 0 / `the-fast-and-the-furious` 0; `/films` 200 with all three 0; `/films/the-fast-and-the-furious` 404. So the W03/W04 leak I reproduced earlier on `ac593be`/`ea84051` is **not** present in the slice as built. `дожд` on the NONE article: 0 in body and 0 in the RSC payload; `Марлон` 0; `Харбор` 0.
+
+What I did find, and measured precisely: two rows of the visible scene index carry MINOR-level place and plot markers at level NONE.
+
+- `truman-sc-aquaphobia` — «Водобоязнь и паром», 00:06:49, «проверена»
+- `truman-sc-chefs-pal` — ««Chef's Pal» и пиво», 00:09:06
+
+Both appear in visible markup (1 occurrence each in the body, 1 in the RSC payload, 0 inside collapsed `<details>`), in the table under «Сцены, таймкоды и опоры.» — i.e. outside the gate that hides the rain chapter. Source of the level: `the-truman-show-canonical.ts:261-280` derives `spoilerLevel` from `endTimestampSeconds` with thresholds 1769.225 / 3176.631 / 5264.092, so a scene ending at 546.7 s and 583.5 s is `NONE` by construction, and `FilmSceneTable` filters with `canRevealSpoiler(spoilerLevel, scene.spoilerLevel)` — which therefore lets both rows through. The rows do not show their own level, so a reader has no reason to think a place name is a spoiler.
+
+Judgement kept where it belongs: whether «паром»/«пиво» constitute a spoiler is editorial, and I am not making that call. But the slice's own claim is "0 spoiler words in the closed layer", the family is the same one the owner complained about (technical/registry blocks intruding into reading), and the mechanism explains it: the scene index lives outside the article's section-level projection, so `projectArticleSections` cannot gate it. Two cheaper options exist if MAX wants them: derive the row label's level from the chapter rather than the timestamp, or move the scene index into the appendix the reader opens explicitly. Server stopped, checkout removed; no project sources, PR, or other refs modified.
