@@ -294,3 +294,32 @@ Native iOS Safari — FAILURE (32.98 мин, известное транспор
 ### 10.4 Базовый уровень JS-сьютов в этой песочнице
 
 Список `node --test` из `package.json` без `bundle-tools.test.mjs` (ffmpeg отсутствует) на `b28d69c4`: 221 тест, 220 pass, 1 fail — `lint-toolchain`, «patched minimatch bounds optimization-level-two expansion» (`tests/lint-toolchain.test.mjs:106`, ожидался `RangeError: optimizationLevel 2`, получено `null`). Тот же тест падает так же на `main` `c54249a5` (8/9), то есть это среда (Node v22.22.3 при `engines: 24.x`), а не дефект головы.
+
+## 12. Прогон `48217294843` на `b28d69c4`: axe красный при 34 с
+
+Бюджеты на этой голове те же, что на `205e11e5` (код побайтно равен): axe 34 с, contrast 162 с. Прогон `48217294843` создан 02:58:41Z.
+
+| Задача | Итог | Свип (шаг 7) | Аннотации |
+|---|---|---|---|
+| Accessibility axe (three engines) `148008331949` | **FAILURE** | 5.73 мин (03:19:31 → 03:25:15) | 2 |
+| Rendered contrast (webkit) `148008332023` | SUCCESS | 14.18 мин (03:11:15 → 03:25:26) | 0 |
+| Rendered contrast (chromium) `148008331801` | SUCCESS | 8.72 мин (03:11:13 → 03:19:56) | 0 |
+| Rendered contrast (firefox) `148008331684` | SUCCESS | 8.73 мин (03:04:02 → 03:12:46) | 0 |
+
+Аннотации axe: `firefox-390-3 /films/the-truman-show?spoilers=full: route exceeded its 34000 ms budget` и `firefox-1440-3 /films/the-truman-show?spoilers=full: route exceeded its 34000 ms budget`, обе в `scripts/accessibility-audit.mjs:166:21`.
+
+Два прогона при одних и тех же бюджетах:
+
+| Нога | `205e11e5`, прогон `48210619888` | `b28d69c4`, прогон `48217294843` |
+|---|---|---|
+| axe, 34 с | SUCCESS, свип 4.67 мин, 0 аннотаций | **FAILURE**, свип 5.73 мин, 2 аннотации |
+| contrast webkit, 162 с | SUCCESS, 14.23 мин | SUCCESS, 14.18 мин |
+| contrast chromium, 162 с | SUCCESS, 9.33 мин | SUCCESS, 8.72 мин |
+| contrast firefox, 162 с | SUCCESS, 8.52 мин | SUCCESS, 8.73 мин |
+
+Что это значит для решения:
+
+- Формула деления даёт для axe 34 с, и на втором прогоне с этим бюджетом axe красный: полная статья на firefox на обеих ширинах не уложилась в 34 с. Это первое наблюдение красной линии на axe при 34 с; до сих пор она наблюдалась при 20 с (прогон `48164999538`, пять маршрутов).
+- Длительность визита не записывается, поэтому «медленный» и «зависший» по аннотациям не различаются. Но тот же маршрут при том же бюджете прошёл за 66 мин до этого, а при 600 с на `main` axe зелёный во всех прогонах.
+- Contrast при 162 с пока устойчив: webkit 14.23 и 14.18 мин, ноль аннотаций в обоих прогонах.
+- Остальные задачи прогона на момент 03:29Z: Actual AT (macos-15) success, 9.12 мин; Actual AT (windows-2022) success, 1.95 мин; Full CodeQL (actions, python) success; Native iOS, app-shell, Full CodeQL (javascript), Swift CodeQL ещё шли.
