@@ -1,6 +1,6 @@
-# 62 — Задание разработчику после независимого аудита PR #128
+# 62 — Assignment brief: post-audit follow-up for DeepMovieReview
 
-Текст ниже можно передать агенту, который продолжит проект. Он относится к `main@8f72e9a3e89844687fa6912744ab0275f53e0b1d`; сначала проверь актуальный `main` и наличие последующих исправлений. Не считать этот документ, чужой отчёт или зелёный CI доказательством без собственного воспроизведения.
+> **Historical assignment brief — not a standalone prompt.** This task snapshot refers to main@8f72e9a3e89844687fa6912744ab0275f53e0b1d and must not be launched unchanged. For a fresh Arena session, use the single [ARENA_CORE_PROMPT.md](https://github.com/FedorMilovanov/AuditRepo/blob/main/references/ARENA_CORE_PROMPT.md), fill MISSION ASSIGNMENT and attach only the relevant scope from this brief. This reference becomes active after AuditRepo #630 is merged. Refresh current main, project authority, owner, write scope and evidence before reuse. This document and a green CI do not prove a current result.
 
 ---
 
