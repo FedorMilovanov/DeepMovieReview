@@ -10,11 +10,19 @@ export function EvidencePanel({
   card,
   dialogRef,
   returnFocus,
+  presentation = "investigation",
+  onDismiss,
+  onFollowDossier,
 }: {
   card: ProjectedEvidenceCard | null;
   dialogRef: RefObject<HTMLDialogElement | null>;
-  returnFocus: RefObject<HTMLButtonElement | null>;
+  returnFocus: RefObject<HTMLElement | null>;
+  presentation?: "investigation" | "reader";
+  onDismiss?: () => void;
+  onFollowDossier?: () => void;
 }) {
+  const reader = presentation === "reader";
+  const titleId = reader ? "reader-evidence-title" : "evidence-title";
   return (
     <dialog
       onKeyDown={(event) => {
@@ -35,26 +43,42 @@ export function EvidencePanel({
         }
       }}
       ref={dialogRef}
-      className={styles.dialog}
-      aria-labelledby="evidence-title"
-      onClose={() => returnFocus.current?.focus({ preventScroll: true })}
+      className={reader ? `${styles.dialog} ${styles.readerDialog}` : styles.dialog}
+      aria-labelledby={titleId}
+      data-reader-evidence-dialog={reader ? "" : undefined}
+      data-evidence-id={reader ? card?.id : undefined}
+      onClose={() => {
+        if (dialogRef.current?.open) return;
+        returnFocus.current?.focus({ preventScroll: true });
+        onDismiss?.();
+      }}
     >
       <div className={styles.dialogBar}>
-        <span>ОПОРА / НЕ ВЕРДИКТ</span>
+        <span>{reader ? "СЦЕНА / ДОКАЗАТЕЛЬСТВО" : "ОПОРА / НЕ ВЕРДИКТ"}</span>
         <button type="button" onClick={() => dialogRef.current?.close()}>
-          Закрыть улику ×
+          {reader ? "Закрыть ×" : "Закрыть улику ×"}
         </button>
       </div>
       {card ? (
         <div className={styles.dialogBody}>
           <p className={styles.eyebrow}>{card.timecode}</p>
-          <h2 id="evidence-title">{card.label}</h2>
+          <h2 id={titleId}>{card.label}</h2>
           <p>{card.observation}</p>
           <EvidenceBasisLine basis={card.basis} />
-          <Link href={card.dossierAnchorHref}>Перейти к записи в досье →</Link>
+          {reader ? (
+            <a href={card.dossierAnchorHref} data-reader-evidence-register
+              onClick={(event) => {
+                if (!event.defaultPrevented && event.button === 0 &&
+                    !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+                  onFollowDossier?.();
+                }
+              }}>
+              Открыть полную запись в реестре →
+            </a>
+          ) : <Link href={card.dossierAnchorHref}>Перейти к записи в досье →</Link>}
         </div>
       ) : (
-        <h2 id="evidence-title">Улика</h2>
+        <h2 id={titleId}>{reader ? "Доказательство" : "Улика"}</h2>
       )}
     </dialog>
   );

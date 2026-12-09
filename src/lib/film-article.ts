@@ -69,6 +69,36 @@ export function projectArticleSections(
   };
 }
 
+/** Only references from the visible article blocks that expose a local evidence link. */
+export function articleEvidenceIds(projection: ArticleProjection): string[] {
+  const ids = new Set<string>();
+  for (const section of projection.visibleSections) {
+    for (const block of section.blocks) {
+      switch (block.kind) {
+        case "paragraph":
+          for (const id of block.support?.evidenceIds ?? []) ids.add(id);
+          for (const id of block.support?.counterevidenceIds ?? []) ids.add(id);
+          break;
+        case "timeline":
+          for (const item of block.items) ids.add(item.evidenceId);
+          break;
+        case "duel":
+          for (const side of block.sides) {
+            for (const id of side.evidenceIds) ids.add(id);
+          }
+          break;
+        case "corrections":
+          for (const row of block.rows) {
+            if (row.evidenceId) ids.add(row.evidenceId);
+            for (const id of row.evidenceIds ?? []) ids.add(id);
+          }
+          break;
+      }
+    }
+  }
+  return [...ids];
+}
+
 function blockProse(block: ArticleBlock): string {
   switch (block.kind) {
     case "illustration":
