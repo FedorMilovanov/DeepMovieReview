@@ -791,3 +791,50 @@ export default function A() { return null; }
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("the root route must compare its canonical exactly — it is a prefix of everything", () => {
+  // Fourteenth hole, found by PARALLAX testing exactly this case on a previous head.
+  // `"/".startsWith(x)` is true for every x, so the prefix arm made `/` match any
+  // canonical and a root page naming /films as canonical passed. Every string starts
+  // with "/" — the root is the one route where a prefix test is meaningless.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/sitemap.ts": `export default function s() { return [{ url: \`\${origin}/\` }]; }\n`,
+      "src/app/page.tsx": `export const dynamic = "force-dynamic";
+export const metadata = { alternates: { canonical: "/films" }, robots: { index: true } };
+export default function H() { return null; }
+`,
+    });
+    const mismatches = findCanonicalMismatches(root);
+    assert.deepEqual(mismatches.map((m) => m.route), ["/"]);
+    assert.equal(mismatches[0].canonical, "/films");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("consolidation onto a parent or child path is not flagged", () => {
+  // Both directions are legitimate SEO patterns: a more specific page pointing at its
+  // parent, or a hub pointing at its canonical member. Flagging either would be the
+  // guard inventing work, which it has already done twice in this lane.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/sitemap.ts": `export default function s() { return [{ url: \`\${origin}/films\` }, { url: \`\${origin}/films/making\` }]; }\n`,
+      "src/app/films/page.tsx": `export const dynamic = "force-dynamic";
+export const metadata = { alternates: { canonical: "/films/making" }, robots: { index: true } };
+export default function F() { return null; }
+`,
+      "src/app/films/making/page.tsx": `export const dynamic = "force-dynamic";
+export const metadata = { alternates: { canonical: "/films" }, robots: { index: true } };
+export default function M() { return null; }
+`,
+    });
+    assert.deepEqual(findCanonicalMismatches(root), []);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

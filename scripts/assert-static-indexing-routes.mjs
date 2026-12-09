@@ -241,7 +241,15 @@ export function findCanonicalMismatches(root = process.cwd()) {
     // the literal prefix before any interpolation.
     const literal = canonical.split("${")[0].replace(/\/+$/, "");
     if (!literal) continue;
-    const matches = route === literal || route.startsWith(literal + "/") || literal.startsWith(route.replace(/\[[^\]]+\]/g, "") );
+    // Fourteenth hole, found by PARALLAX testing the root: `"/".startsWith(...)` is true
+    // for every string, so the third arm below made the ROOT route match any canonical.
+    // A page naming a different path as canonical passed because every path starts with
+    // "/". The root must compare exactly; only a real segment prefix may match loosely.
+    const routePrefix = route.replace(/\[[^\]]+\]/g, "").replace(/\/+$/, "");
+    const matches =
+      route === literal ||
+      (routePrefix !== "" && (route.startsWith(literal + "/") || literal.startsWith(routePrefix + "/"))) ||
+      (routePrefix !== "" && literal === routePrefix);
     if (matches) continue;
     // Only report when the route is actually advertised; a canonical pointing elsewhere
     // on an unadvertised page is a different question, not this one.
