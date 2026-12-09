@@ -33,7 +33,15 @@ const routes = ["/", "/films", "/films/the-truman-show?spoilers=ENDING", "/films
 // three-engine scan finishes in 5-6 minutes, so no individual page takes seconds.
 const NAVIGATION_TIMEOUT_MS = 15000;
 const IDLE_TIMEOUT_MS = 8000;
-const INTERACTION_TIMEOUT_MS = 30000;
+// Interaction waits: 60 s. The reading-outline scroll-spy on the full-article
+// route twice outgrew its ceiling under hosted load (8 s then 30 s —
+// waitForFunction for aria-current=location after scrolling to the last
+// section; runs 48190382927 and 48237682419). The ceiling names hangs; it must
+// sit above the healthy tail like every other bound in this audit. Residual
+// suspicion if it fires again at 60 s: the observer-latch class LOGOS §25-26
+// audited elsewhere in the tree (bottom-of-page scroll can't reach the target),
+// which would be a product fix in reading-outline, not a bound.
+const INTERACTION_TIMEOUT_MS = 60000;
 // A single browser+width pass must not outlive its share of the job. 3 engines x
 // 2 widths x 5 routes normally finish in 5-6 minutes total; this bounds the
 // pathological case so the job can still publish what it learned.

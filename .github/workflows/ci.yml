@@ -739,7 +739,7 @@ jobs:
   accessibility-axe:
     name: Accessibility axe (three engines)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     permissions:
       contents: read
       checks: write
@@ -1046,7 +1046,7 @@ jobs:
   rendered-contrast:
     name: Rendered contrast (${{ matrix.browser }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     permissions:
       contents: read
       checks: write
