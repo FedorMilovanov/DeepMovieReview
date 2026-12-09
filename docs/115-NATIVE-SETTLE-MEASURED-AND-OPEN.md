@@ -9,15 +9,17 @@ post-mortem: the failure is still open.
 Numbers below are from CI run `48205202712`, job `147968685879`, commit `94a0aa6`,
 unless marked otherwise.
 
-> **Correction, later runs.** Jobs `148008331743` and `147991444749` (other
-> branches, same gate) report `obs=28, ready=true, stable=1` with all five
-> readiness conditions **true**. Those runs end normally at the deadline with a
-> ready target; the run analysed below ended in a *rejected read* instead. They are
-> two different failures, and much of this document investigates the second one.
-> Stability requires three identical consecutive samples, so "ready but never
-> stable" means the returned sample keeps changing — `6a06ea6` now records which
-> key differs (`differingKeys`). Read the transport findings below as the history
-> of one run's read, not as the explanation of the gate.
+> **Withdrawn input.** An earlier revision of this document used jobs
+> `148008331743` and `147991444749` (`obs=28, ready=true, stable=1`) as evidence
+> about this branch. Both run on `b28d69c` and `897d6aa`, which contain **none** of
+> this lane's commits, with a different summariser and different line numbers. The
+> comparison was invalid and that inference is withdrawn: their shape is real, but
+> it is evidence about *that* code. Everything below is about run `48205202712`
+> (`94a0aa6`) on this branch.
+>
+> Before consuming any receipt, resolve its `head_sha` and check it against the
+> branch (`git merge-base --is-ancestor`). This lane has skipped that check three
+> times.
 
 ## The receipt that started it
 
@@ -124,8 +126,11 @@ samples in a row identical. The failure is the read that came after it.
 - **`visible` churning per frame.** `getComputedStyle(nav).display` would churn if
   `display` were animated. It is not: `src/styles/shell/header.css` has `.siteNav
   { display: flex }` with no `display` transition, and `.siteHeader`'s transition
-  covers background-color and border-color only. `expanded`/`inert` are set by the
-  hydration component rather than by CSS and remain possible.
+  covers background-color and border-color only.
+- **`expanded`/`inert` moving during the settle window.** `site-header.tsx` holds
+  `menuOpen` in `useState(false)`, resets it on pathname change, and changes it only
+  from a user gesture. The settle loop reads before any input, so both are constant
+  for its whole duration. They could explain one differing read, never a run.
 
 - **The page is not stuck.** Item 1.
 - **Layout, occlusion, hydration and fonts are not the blocker.** All four were
