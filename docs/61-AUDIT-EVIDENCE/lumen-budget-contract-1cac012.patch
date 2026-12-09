@@ -1,0 +1,209 @@
+diff --git a/scripts/accessibility-audit.mjs b/scripts/accessibility-audit.mjs
+index 294fd4e..8700f81 100644
+--- a/scripts/accessibility-audit.mjs
++++ b/scripts/accessibility-audit.mjs
+@@ -39,26 +39,32 @@ const INTERACTION_TIMEOUT_MS = 30000;
+ // pathological case so the job can still publish what it learned.
+ const CONTEXT_BUDGET_MS = 150000;
+ 
+-// The job that runs this has a 20-minute cap, and on CI 48088536282 and
+-// 48098158248 it hit that cap — which killed the `if: always()` publish and
+-// upload steps too, so the failure retained NOTHING. Bounding the navigation
+-// (commit 0bb15ff) did not stop it: page.evaluate ignores setDefaultTimeout
+-// entirely, so the per-route assertion and scan awaits are unbounded, and any
+-// one of them can stall.
++// The jobs that run this have hard caps — `timeout-minutes` in ci.yml: 20 for
++// accessibility-axe, 30 for rendered-contrast — and a cap kill also kills the
++// `if: always()` publish and upload steps, so the failure retains NOTHING (CI
++// 48088536282, 48098158248). The watchdog therefore has to fire BEFORE the cap,
++// with room for setup, publish and variance: EVIDENCE_RESERVE_MS covers them
++// (measured setup + publish: 1.1-2.0 min on 273ead87 and 1cac012b), and the
++// budget test pins budget + reserve <= cap against the workflow's own numbers.
+ //
+-// Rather than guess which await hangs, this watchdog guarantees the audit
+-// FINISHES with evidence: it writes whatever it has, names the route it was on,
+-// and exits non-zero. Exiting is not passing — the job stays red — but the next
+-// run will say which engine, width and route was in flight.
+-const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? 120 * 60 * 1000);
++// It is a hang detector, not a capacity plan. Several bounded routes may
++// legitimately outlast it; firing is then the designed outcome — evidence is
++// written and the audit exits non-zero — never a pass.
++const EVIDENCE_RESERVE_MS = 5 * 60 * 1000;
++const CONTRAST_ONLY = process.env.A11Y_RENDERED_CONTRAST === "true";
++// Each job's cap minus the reserve above.
++const AUDIT_BUDGET_MINUTES = { axe: 15, contrast: 25 };
++const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? (CONTRAST_ONLY ? AUDIT_BUDGET_MINUTES.contrast : AUDIT_BUDGET_MINUTES.axe) * 60 * 1000);
+ // A route may not exceed this. Recalibrated twice against hosted reality
+ // (48164999538 redlined at 20 s; 48175895286 still redlined the two heavy
+ // projections at 60 s in rendered-contrast mode, where scans screenshot and
+ // measure pixels on top of the axe pass): healthy heavy scans average up to
+ // ~80 s per scan in this repo's own history (16-min sweeps / ~12 scans), so a
+ // hang detector must sit above the healthy tail. 180 s names a genuine hang
+-// within three minutes instead of ending the audit. 30 routes x 180 s stays
+-// under the audit budget (the axe-audit-budget test pins that arithmetic).
++// within three minutes instead of ending the audit. The route budget is NOT
++// required to fit the audit budget — that identity is not a safety property,
++// the watchdog firing with evidence is — only to stay above the measured
++// healthy route and below the watchdog.
+ const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? 180000);
+ 
+ /** Reject if `work` outlives its budget. The work keeps running and is abandoned. */
+@@ -73,7 +79,7 @@ const auditStarted = Date.now();
+ let currentEngine = null, currentTarget = null;
+ 
+ const report = { requestedBrowsers: selected, revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), axe: axe.version,
+-  playwright: require("playwright-core/package.json").version, results: [], failures: [] };
++  playwright: require("playwright-core/package.json").version, results: [], failures: [], routeTimings: [] };
+ mkdirSync(out, { recursive: true });
+ 
+ function failure(message) {
+@@ -111,7 +117,7 @@ for (const name of selected) {
+     browser = await engines[name].launch({
+       ...(name === "chromium" && process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}),
+     });
+-    if (process.env.A11Y_RENDERED_CONTRAST === "true") {
++    if (CONTRAST_ONLY) {
+       report.results.push({ browser: name, version: browser.version(), width: 390, route: "synthetic harness only", state: "rendered-calibration",
+         scope: "synthetic fixtures, not product scans", file: `${name}-calibration.json` });
+       await calibrateRenderedContrast(browser, out, name);
+@@ -134,13 +140,15 @@ for (const name of selected) {
+         const page = await context.newPage();
+         const errors = [];
+         const failuresBefore = report.failures.length;
++        const routeStarted = Date.now();
+         page.on("pageerror", error => errors.push(error.message));
+         // Each route is bounded as a unit. Measured on 48136086616 and
+         // 48123150060: the audit hung on `/films/the-truman-show/making` at 390px
+         // in BOTH webkit and chromium, and /making is the one route that runs the
+         // 390px menu block — where waitForFunction waits for a frame that a busy
+-        // page may never deliver. page.evaluate and waitForFunction ignore
+-        // setDefaultTimeout, so without this a single route can consume the whole
++        // page may never deliver. page.evaluate ignores setDefaultTimeout
++        // entirely (waitForFunction honours it: an 8 s default cut real waits
++        // short, 1cac012b), so without this a single route can consume the whole
+         // budget. Timing out here turns a silent hang into a named failure and the
+         // audit continues to the remaining routes.
+         try {
+@@ -191,7 +199,7 @@ for (const name of selected) {
+             report.results.push({ browser: name, version: browser.version(), width, route, url: page.url(), state, scope,
+               violations: result.violations.length, review, file: `${id}-${state}.json` });
+             for (const rule of result.violations) failure(`${id}/${state}: ${rule.id}: ${JSON.stringify(rule.nodes.map(node => ({ target: node.target, summary: node.failureSummary })))}`);
+-            if (process.env.A11Y_RENDERED_CONTRAST === "true") {
++            if (CONTRAST_ONLY) {
+               const comparisonOnly = route.endsWith("?spoilers=ENDING") && scope === "document" && state === "appendix-open";
+               // The full film page is axe-scanned above. Its additional rendered
+               // assessment is explicitly limited to the new comparison so a
+@@ -450,13 +458,16 @@ for (const name of selected) {
+           }
+           assert.deepEqual(errors, [], "no runtime errors");
+           }, ROUTE_BUDGET_MS);
+-          console.log(`${report.failures.length === failuresBefore ? "PASS" : "FAIL"} ${id} ${route}`);
++          console.log(`${report.failures.length === failuresBefore ? "PASS" : "FAIL"} ${id} ${route} ${Date.now() - routeStarted} ms`);
+         } catch (error) {
+           failure(`${id} ${route}: ${error.stack ?? error}`);
+           await page.screenshot({ path: `${out}/${id}-failure.png` }).catch(() => {});
+         } finally {
+           await context.close();
+         }
++        // The measured healthy tail per route, published in summary.json so the
++        // route budget can be calibrated from data instead of guesses.
++        report.routeTimings.push({ id, route, width, durationMs: Date.now() - routeStarted, failed: report.failures.length > failuresBefore });
+       }
+     }
+   } catch (error) {
+diff --git a/tests/axe-audit-budget.test.mjs b/tests/axe-audit-budget.test.mjs
+index a5f648d..19e65cd 100644
+--- a/tests/axe-audit-budget.test.mjs
++++ b/tests/axe-audit-budget.test.mjs
+@@ -15,6 +15,22 @@ import assert from "node:assert/strict";
+ import { readFileSync } from "node:fs";
+ 
+ const AUDIT = new URL("../scripts/accessibility-audit.mjs", import.meta.url);
++const WORKFLOW = new URL("../.github/workflows/ci.yml", import.meta.url);
++
++// The caps are the workflow's own numbers; this file must not restate them.
++function jobCapMs(workflow, job) {
++  const start = workflow.indexOf(`\n  ${job}:`);
++  assert.ok(start >= 0, `${job} must exist in the workflow`);
++  const match = /timeout-minutes:\s*(\d+)/.exec(workflow.slice(start, start + 600));
++  assert.ok(match, `${job} must declare timeout-minutes`);
++  return Number(match[1]) * 60000;
++}
++
++function budgetMinutes(source) {
++  const match = /const AUDIT_BUDGET_MINUTES = \{ axe: (\d+), contrast: (\d+) \};/.exec(source);
++  assert.ok(match, "the watchdog budgets must be declared per job in one place");
++  return { axe: Number(match[1]), contrast: Number(match[2]) };
++}
+ 
+ test("no navigation or idle wait is left on Playwright's invisible default", () => {
+   const source = readFileSync(AUDIT, "utf8");
+@@ -76,8 +92,9 @@ test("a single hung route is bounded, so the audit continues instead of dying",
+   // Measured on 48136086616 and 48123150060: the hang is on
+   // `/films/the-truman-show/making` at 390px, in BOTH webkit and chromium. /making
+   // is the one route that runs the 390px menu block, where waitForFunction waits
+-  // for a frame a busy page may never deliver — and waitForFunction, like
+-  // page.evaluate, ignores setDefaultTimeout.
++  // for a frame a busy page may never deliver. page.evaluate ignores
++  // setDefaultTimeout; waitForFunction honours it (an 8 s default cut real
++  // waits short, 1cac012b), so the route budget is what bounds the scan awaits.
+   const source = readFileSync(AUDIT, "utf8");
+   assert.match(source, /const ROUTE_BUDGET_MS = Number\(process\.env\.A11Y_ROUTE_BUDGET_MS/, "the route budget must be overridable");
+   assert.match(source, /withRouteBudget\(`\$\{id\} \$\{route\}`/, "each route must be bounded by name");
+@@ -88,12 +105,50 @@ test("a single hung route is bounded, so the audit continues instead of dying",
+     "a bounded route must record a failure on that route");
+ });
+ 
+-test("the route budget cannot itself overrun the audit budget", () => {
++// The old identity `route x 30 < audit` is deliberately gone: at route = 180 s it
++// demands an audit budget above 90 minutes, which no job that runs this script
++// can reach (caps 20 and 30 minutes), and a watchdog that cannot fire is not a
++// guarantee. The three properties below are the ones the watchdog exists for.
++
++test("the watchdog is reachable inside every job that runs it", () => {
++  const source = readFileSync(AUDIT, "utf8");
++  const workflow = readFileSync(WORKFLOW, "utf8");
++  const reserve = Number(/const EVIDENCE_RESERVE_MS = (\d+) \* 60 \* 1000/.exec(source)[1]) * 60000;
++  const minutes = budgetMinutes(source);
++  const caps = { axe: jobCapMs(workflow, "accessibility-axe"), contrast: jobCapMs(workflow, "rendered-contrast") };
++  for (const job of ["axe", "contrast"]) {
++    assert.ok(minutes[job] * 60000 + reserve <= caps[job],
++      `${job}: watchdog ${minutes[job]} min + reserve ${reserve / 60000} min exceeds the job cap ${caps[job] / 60000} min — the cap would kill the job before the watchdog can write evidence`);
++  }
++  // Measured setup + publish (step timings): 1.07-1.95 min on 273ead87
++  // (jobs 147916339369, 147916339741, 147916339726) and 1.07 min on 1cac012b
++  // (job 147932498961). The reserve covers them with room for variance.
++  assert.ok(reserve >= 3 * 60000, `reserve ${reserve / 60000} min does not cover setup, publish and variance`);
++});
++
++test("the watchdog sits above the measured healthy sweep", () => {
++  const source = readFileSync(AUDIT, "utf8");
++  const minutes = budgetMinutes(source);
++  // Measured healthy sweeps: axe 3.45 and 4.37 min (273ead87 job 147916339369,
++  // 1cac012b job 147932498961); rendered contrast firefox 8.90 min
++  // (147916339741) and webkit 15.20 min (147916339726) — the slowest engine is
++  // the tail. A watchdog that fires on a healthy run is a false failure.
++  const healthy = { axe: 4.4, contrast: 15.2 };
++  for (const job of ["axe", "contrast"]) {
++    assert.ok(minutes[job] >= healthy[job] * 1.25,
++      `${job}: watchdog ${minutes[job]} min is too close to the measured healthy sweep ${healthy[job]} min`);
++  }
++});
++
++test("the route budget is a hang detector above the measured healthy route and below the watchdog", () => {
+   const source = readFileSync(AUDIT, "utf8");
+   const route = Number(/const ROUTE_BUDGET_MS = Number\(process\.env\.A11Y_ROUTE_BUDGET_MS \?\? (\d+)\)/.exec(source)[1]);
+-  const audit = Number(/const AUDIT_BUDGET_MS = Number\(process\.env\.A11Y_BUDGET_MS \?\? (\d+) \* 60 \* 1000\)/.exec(source)[1]) * 60000;
+-  // 3 engines x 2 widths x 5 routes, plus the extra scan states on two routes.
+-  const routeCount = 3 * 2 * 5;
+-  assert.ok(route * routeCount < audit,
+-    `${routeCount} routes x ${route} ms exceeds the ${audit} ms audit budget`);
++  // 60 s redlined healthy heavy routes in rendered-contrast mode (48175895286):
++  // the budget must stay above that measured floor or healthy routes fail.
++  assert.ok(route > 60000, `route budget ${route} ms is at or below the 60 s that redlined healthy routes`);
++  // A single route must not be able to outlast the watchdog, or the first hung
++  // route would end the audit instead of being named and skipped.
++  const minutes = budgetMinutes(source);
++  assert.ok(route < Math.min(minutes.axe, minutes.contrast) * 60000,
++    `route budget ${route} ms can outlast the ${Math.min(minutes.axe, minutes.contrast)} min watchdog`);
+ });
