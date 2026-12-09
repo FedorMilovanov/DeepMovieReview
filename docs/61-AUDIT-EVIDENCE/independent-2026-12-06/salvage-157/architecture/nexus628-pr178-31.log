@@ -1,0 +1,43 @@
+✔ publisher preserves original mobile full-article screenshot on canonical and legacy routes (233.102116ms)
+✔ contrast launcher uses its own ready process, not a pre-existing server (1930.96909ms)
+✔ multipart evidence publishes and reads back a lossless receipt over 1,000 chunks (116.941238ms)
+✔ security evidence uses a distinct check and preserves a failed source verdict (1.501516ms)
+✔ eventually visible Checks annotations are verified without appending duplicates (1.229336ms)
+✔ permanently invisible annotations fail closed after a finite read-back budget (3.358046ms)
+✔ new GitHub checks reconcile a 404 whether the first PATCH committed or not (0.956684ms)
+✔ a transient annotation append is reconciled before any retry, including partial or complete writes (5.714079ms)
+✔ reconciliation covers previous pages and a transient read without duplicating a later batch (7.073525ms)
+✔ ambiguous or persistent annotation errors fail closed and retain the original source verdict (1.878956ms)
+✔ corrupt multipart read-back marks every created check failed (14.974594ms)
+✔ publisher and reader CLIs round-trip multipart evidence through a simulated Checks API (1150.975567ms)
+✔ historical iOS diagnostics keep only bounded transport errors from that step (8.555495ms)
+✔ historical app-shell diagnostics identify the step without copying arbitrary logs (0.423674ms)
+✔ optional recovery does not fail when no previous successful CI run exists (33.499113ms)
+✔ historical diagnostic reports only an earlier failed publication, never the current head (130.128191ms)
+✔ interrupted reading diagnostics expose the engine, revision and original failure (34.346916ms)
+✔ publisher errors before check creation are visible in workflow annotations (44.662471ms)
+✔ transport ECONNRESET reconciles none/partial/all accepted chunks before retry (2.096146ms)
+✔ transport ETIMEDOUT reconciles none/partial/all accepted chunks before retry (1.326186ms)
+✔ transport EAI_AGAIN reconciles none/partial/all accepted chunks before retry (1.238144ms)
+✔ transport annotation reads are bounded and non-transport exceptions never retry (1.180676ms)
+✔ transport reconciliation preserves duplicate, changed, unstable and persistent failure guards (1.6025ms)
+✔ transport retries never replay check creation or final status updates (0.510197ms)
+✔ canonical checkpoint preserves errors, identity and recent rows (33.737771ms)
+✔ investigation array reports do not collapse to empty objects (68.186994ms)
+✔ explicit failures take precedence over auxiliary errors (38.129644ms)
+✔ incomplete JSON remains bounded and command-escaped (32.835032ms)
+(node:6355) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<pr178-composition-fixture>/src/lib/evidence-review.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <pr178-composition-fixture>/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unknown and inherited ledger statuses reject before observation derivation (1.254137ms)
+✔ all four recorded ledger statuses preserve distinct material and outcome (0.365161ms)
+✔ valid ledger basis retains unsigned metadata rather than inventing a signature (0.587748ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4270.397101

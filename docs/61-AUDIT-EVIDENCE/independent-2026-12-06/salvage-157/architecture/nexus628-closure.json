@@ -1,0 +1,27 @@
+{
+  "integrationBase": "f47967395385c808e0e31f78443dfbcb5bd7a4ea",
+  "donor": "62827fbcb5bf4b351404149c80eee3056e36790f",
+  "patchBase": "c54249a5d365587992cf62007021a0d0a901b52e",
+  "paths": [
+    "scripts/run-contrast-audit.mjs",
+    "scripts/publish-a11y-evidence.mjs",
+    "tests/evidence-transfer.test.mjs"
+  ],
+  "selectedPatchSha256": "90aef2e932b6032f66e0b36bd1d6410f33e20ef9c9dee27fb5a0bf32842d1806",
+  "retainedMainTestTail": "byte-identical from function fakeChecks to EOF, including all original test bodies",
+  "retainedPublisherLibrary": "byte-identical main and donor and composed fixture",
+  "execution": [
+    {
+      "overlay": "selected donor diff on exact #178",
+      "pass": 31,
+      "fail": 0
+    },
+    {
+      "overlay": "above plus unchanged existing resource replacement",
+      "pass": 41,
+      "fail": 0
+    }
+  ],
+  "application": "Both patches passed git apply --check and applied in scratch only",
+  "limits": "Local Node24 selected suites, simulated Checks API and synthetic launcher child/HTTP controls; no audit-module startup test, npm ci/full npm/build/browser/hosted/live GitHub publish. No real #178 implementation or resource adoption acceptance."
+}
