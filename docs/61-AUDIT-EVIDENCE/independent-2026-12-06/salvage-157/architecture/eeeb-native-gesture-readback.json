@@ -1,0 +1,86 @@
+{
+  "head": "eeeb9eba3fc4b24b18fc3310d694205bd843aa77",
+  "check": {
+    "id": 148234745629,
+    "name": "Accessibility evidence (ios-gesture)",
+    "head_sha": "eeeb9eba3fc4b24b18fc3310d694205bd843aa77",
+    "publisher": "github-actions",
+    "conclusion": "success",
+    "manifest": {
+      "revision": "eeeb9eba3fc4b24b18fc3310d694205bd843aa77",
+      "sha256": "750e9330c892c8f743f9344f8ec26791ab36fd928b00fc23f867efaaddd4896a",
+      "encoding": "gzip+base64",
+      "chunks": 2,
+      "bytes": 4244
+    },
+    "receivedChunks": 2,
+    "decode": "Accepted repository decodeEvidence Node24 verified full two-chunk payload"
+  },
+  "summaryPhase": "XCUITest four native menus, swipe, scene and spoiler input",
+  "outerTimeout": {
+    "code": null,
+    "signal": "SIGTERM",
+    "timedOut": true,
+    "timeoutMs": 900000
+  },
+  "menuNavigations": [
+    {
+      "from": "/",
+      "to": "/films",
+      "method": "simctl openurl after validated native menu close",
+      "scheduledAt": 1796812766228,
+      "startedAt": 1796812768836,
+      "finishedAt": 1796812798919,
+      "command": {
+        "status": "completed"
+      }
+    },
+    {
+      "from": "/films",
+      "to": "/films/the-truman-show?spoilers=full",
+      "method": "simctl openurl after validated native menu close",
+      "scheduledAt": 1796812813495,
+      "startedAt": 1796812815997,
+      "finishedAt": 1796812819522,
+      "command": {
+        "status": "completed"
+      }
+    }
+  ],
+  "fullMenuReady": [
+    {
+      "pageId": "1796812818839-a7dgdkcgyt",
+      "seq": 1,
+      "timestamp": 1796812825937,
+      "kind": "menu-ready",
+      "url": "http://127.0.0.1:52275/films/the-truman-show?spoilers=full",
+      "rail": null
+    }
+  ],
+  "fullMenuReadyAfterCommandFinishedMs": 6415,
+  "eventCount": 19,
+  "contentReadyEventCount": 0,
+  "innerFailureTail": "/Users/runner/work/DeepMovieReview/DeepMovieReview/scripts/ios-native-ui/Tests/NativeGestureTests.swift:58: error: -[NativeGestureUITests.NativeGestureTests testNativeScrollAndRail] : XCTAssertTrue failed - The FULL article did not arrive for its menu test\n    t =   157.49s Tear Down\nTest Case '-[NativeGestureUITests.NativeGestureTests testNativeScrollAndRail]' failed (168.997 seconds).\nTest Suite 'NativeGestureTests' failed at 2026-12-09 10:42:01.473.\n\t Executed 1 test, with 1 failure (0 unexpected) in 168.997 (169.006) seconds\nTest Suite 'NativeGestureUITests.xctest' failed at 2026-12-09 10:42:01.475.\n\t Executed 1 test, with 1 failure (0 unexpected) in 168.997 (169.009) seconds\nTest Suite 'All tests' failed at 2026-12-09 10:42:01.477.\n\t Executed 1 test, with 1 failure (0 unexpected) in 168.997 (169.016) seconds\n** BUILD INTERRUPTED **\n",
+  "observerErrors": [
+    "Proxy GET /api/preview-cover-reel: read ECONNRESET",
+    "Proxy GET /art/caustics-emblem.png: read ECONNRESET"
+  ],
+  "observerCancellations": [
+    {
+      "method": "GET",
+      "path": "/covers/kling-hypnotic-motion.mp4",
+      "reason": "client-aborted",
+      "errorCode": null
+    }
+  ],
+  "screenshotsInBridge": 0,
+  "xcresultDiagnostic": "Summary and attachment export each reports missing xcresult/Info.plist; artifact not fetched to independently inspect bundle",
+  "interpretation": [
+    "Navigation command completed and observer saw exact FULL URL/menu on new document; not merely a missing openurl invocation.",
+    "Does not prove full article contents or AX rail control arrived. No ready event is present in this retained trace.",
+    "rail:null on menu-ready is by design: exact record() inspects rail only for ready/rail-click/rail-state/touchstart-on-rail. Do not infer missing DOM/AX rail from it.",
+    "Inner Swift58 assertion precedes wrapper timeout, consistent with GLOBAL7549229751; independent readback source here is published gesture payload, not raw hosted log.",
+    "Proxy ECONNRESET entries retained as observations, no causal attribution."
+  ],
+  "limits": "Read-only existing Checks evidence; no native/iOS run, screenshot/AX inspection, large artifact download, timeout/selector change, CI retry or root-cause certification."
+}
