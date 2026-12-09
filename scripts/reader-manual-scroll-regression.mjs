@@ -64,20 +64,28 @@ try {
     }
 
     const landed = await page.evaluate(() => {
-      const heading = document.querySelector("main h1");
+      const main = document.querySelector("main");
+      const top = (node) => (node ? Math.round(node.getBoundingClientRect().top) : null);
       return {
-        headingTop: heading ? Math.round(heading.getBoundingClientRect().top) : null,
+        headingTop: top(main?.querySelector("h1") ?? null),
+        firstBlockTop: top(main?.firstElementChild ?? null),
         viewport: innerHeight,
         documentHeight: document.documentElement.scrollHeight,
       };
     });
     assert.ok(settledY <= 1, `${width}: the clicked film opens at ${settledY} of ${landed.documentHeight}, not at the top`);
+    // A route built from preview fixtures has no h1 in its first screen (PARALLAX
+    // 7552339072, PULSE's note on `pilot-film`), so the entry is read as the title
+    // when there is one and as the page's first block when there is not: the
+    // defect is landing at the end, not the shape of the first heading.
+    const entryName = landed.headingTop === null ? "first block" : "title";
+    const entryTop = landed.headingTop ?? landed.firstBlockTop;
     assert.ok(
-      landed.headingTop !== null && landed.headingTop >= 0 && landed.headingTop < landed.viewport,
-      `${width}: the title must be in the first screen (top ${landed.headingTop}, viewport ${landed.viewport})`,
+      entryTop !== null && entryTop >= 0 && entryTop < landed.viewport,
+      `${width}: the ${entryName} must be in the first screen (top ${entryTop}, viewport ${landed.viewport})`,
     );
     assert.deepEqual(errors, [], `${width}: no script errors on the cold entry`);
-    console.log(`PASS ${width}: cold entry lands at the top (${settledY}, title at ${landed.headingTop}px)`);
+    console.log(`PASS ${width}: cold entry lands at the top (${settledY}, ${entryName} at ${entryTop}px)`);
     await page.close();
   }
 
