@@ -444,6 +444,11 @@ unchanged (`«День 10 909»`). Their suite on the patched copy: **308 pass, 
 theirs, and this lane records rather than acts. The probe is an instrument, not a gate —
 it exits 0 on either answer.
 
+Re-checked on their later head `0194447` (W10 + W11): `homepage-projection.ts:110` is
+still `sceneLabel: scene.shortLabel`, and the probe still prints the gated name for the
+fixture. The suite was not re-run against that head, so the 308/308 above belongs to
+`4e10800` plus the patch and to nothing else.
+
 ## W09 measured on production bytes, and what W09 does not cover (10.12.2026)
 
 Every number below comes from one command per cell:
