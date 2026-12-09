@@ -1,0 +1,13 @@
+import { chromium } from "playwright-core";
+const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, args: ["--no-sandbox"] });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, deviceScaleFactor: 3 });
+const page = await ctx.newPage();
+await page.goto("http://127.0.0.1:3411/", { waitUntil: "networkidle" });
+const res = await page.evaluate(() => performance.getEntriesByType("resource").map(e => ({ n: e.name.replace(location.origin, ""), kb: Math.round(e.transferSize / 1024), t: e.initiatorType })));
+const byType = {}; for (const r of res) byType[r.t] = (byType[r.t] || 0) + r.kb;
+console.log(byType, "total", res.reduce((a, r) => a + r.kb, 0), "count", res.length);
+for (const r of res.sort((a, b) => b.kb - a.kb).slice(0, 14)) console.log(String(r.kb).padStart(5), "KB", r.t.padEnd(6), r.n.slice(0, 110));
+const vis = await page.evaluate(() => [...document.images].map(i => ({ src: i.currentSrc.replace(location.origin, "").slice(0, 80), inView: i.getBoundingClientRect().top < innerHeight, loading: i.loading, w: i.naturalWidth })));
+console.log("images:", vis.length, "in first viewport:", vis.filter(v => v.inView).length, "lazy:", vis.filter(v => v.loading === "lazy").length);
+console.log(vis.slice(0, 12));
+await browser.close();
