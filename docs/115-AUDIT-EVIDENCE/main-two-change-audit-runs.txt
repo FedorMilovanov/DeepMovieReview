@@ -1,0 +1,121 @@
+Two-change copy of the audit on the exact main tree (c54249a5), sandbox Chromium 158
+======================================================================================
+
+Tree and scripts
+----------------
+main = c54249a5d365587992cf62007021a0d0a901b52e, /tmp/wt-main, preview on 3215
+(the same tree as in main-reading-outline-audit-runs.txt).
+original   scripts/accessibility-audit.mjs (untouched)
+one-line   scripts/accessibility-audit.prevent-scroll.diagnostic.mjs
+           :306 focus({ preventScroll: true }) on the outline trigger
+two-change scripts/accessibility-audit.two-change.diagnostic.mjs
+           :306 as above, and :334
+             await context.locator('summary').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+             await context.locator('summary').evaluate(el => el.focus({ preventScroll: true }));
+           instead of `await context.locator('summary').focus();`
+
+The audit's `.articleAnalysis` block (:316-329) is skipped on this route:
+`.articleAnalysis` is styled in src/styles but no component renders it
+(main-disclosure-probe.mjs: "articleAnalysis": []). The only summary the audit
+focuses here is `#article-verdict .articleQualifications summary`
+(docTop 47439.13, height 47.59, innerHeight 900, scroll-padding-top 86px).
+
+Runs
+----
+All runs: A11Y_BROWSERS=chromium A11Y_RENDERED_CONTRAST=true,
+BASE_URL=http://127.0.0.1:3215, Chromium 158.0.8127.0 headless.
+"Partial" = stopped right after the chromium-1440-3 verdict; the state is the
+scroll position at that moment (main-trace-preload.mjs).
+
+| tag          | mode            | time (UTC)        | verdict | scrollY | last section top | trace bytes |
+|--------------|-----------------|-------------------|---------|---------|------------------|-------------|
+| two-1        | partial         | 09:10:06-09:11:54 | PASS    | 46577   | 193.578125       | -           |
+| two-2        | partial         | 09:11:55-09:16:16 | PASS    | 46577   | 193.578125       | -           |
+| traced-two-1 | partial, traced | 09:19:38-09:24:12 | PASS    | 46577   | 193.578125       | 4,429,755   |
+| traced-two-2 | partial, traced | 09:24:13-09:28:48 | PASS    | 46577   | 193.578125       | 4,716,039   |
+| two-1        | full, no preload| 09:28:48-09:39:33 | exit 0, 10/10 | - | -            | -           |
+
+Full run: "31 scans; 23 separate rendered assessments; 0 failures".
+The untraced loop was stopped after two runs: both ended on the same position,
+so the remaining four were replaced by the traced runs.
+
+Traces (trace-scroll-extract.py; ms from the start of the landscape step)
+------------------------------------------------------------------------
+traced-two-1 (23,010 events) and traced-two-2 (24,628 events):
+  ScrollTree::OnScrollOffsetAnimated 0, CollectScrollDeltas 0, NotifyDidScroll 0
+  traced-two-1: 767.45 first-section scroll 1007.41; 1152.57 instant scroll to
+    the summary 46969.9; 1293.15 final scrollIntoView 46576.6 -> 46577
+  traced-two-2: 860.31 first-section scroll 1007.41; 1274.32 instant scroll to
+    the summary 46969.9; 1409.80 final scrollIntoView 46576.6 -> 46577
+No compositor scroll animation and no late delta in either run.
+
+Why the final scroll lands on 46577 here and on 46611 with the focus scroll
+--------------------------------------------------------------------------
+Resting landing of the last section: scrollY 46577. Its flow top is 46770.578;
+`html { scroll-padding-top: 86px }` (src/styles/primitives.css) plus
+`.articleSection[id] { scroll-margin-block-start: calc(clamp(4.5rem, 12vh, 7.5rem) + env(safe-area-inset-top, 0px)) }`
+(src/styles/article/reading.css) = 108px at 900px give 194px, so the section's
+top sits at 193.578px in the viewport.
+
+Sections carry a scroll-linked reveal (src/styles/optics/entrance.css):
+  @keyframes dmrSectionReveal { from { transform: translateY(34px) } to { transform: translateY(0) } }
+  .sectionRule { animation: dmrSectionReveal both; animation-timeline: view(); animation-range: entry 0% entry 42%; }
+
+main-section-style-probe.mjs (1440x900, ?spoilers=full): at scrollY 0 every
+section has `transform: matrix(1, 0, 0, 1, 0, 34)`; after an instant scroll to
+20000 the sections that have entered the viewport have `matrix(1, 0, 0, 1, 0, 0)`
+and the ones below it still have the 34px. A section that has not entered yet
+is drawn 34px lower than its flow position, and `scrollIntoView` computes its
+target from the drawn box.
+
+main-final-target-probe.mjs replays the last steps of the audit for both
+variants and reads the layout right before the final scroll:
+
+| variant                        | scrollY before the final scroll | last section docTop | final scrollY | last section top |
+|--------------------------------|---------------------------------|---------------------|---------------|------------------|
+| focus scroll on the summary    | 1004                            | 46804.578           | 46611         | 159.578          |
+| instant scroll + preventScroll | 46970                           | 46770.578           | 46577         | 193.578          |
+
+With the focus scroll the compositor is still at the landscape offset when the
+final scroll is computed, so the last section's reveal has not advanced and the
+section is still drawn 34px low: 46804.578 - 194 = 46610.6. After that scroll
+the reveal completes and the section's top is at 159.58px. With the instant
+scroll the compositor is at 46969.9 before the final scroll, the reveal is at
+its end value, and the final scroll computes 46770.578 - 194 = 46576.6.
+
+Margins of the audit's final wait (scroll-spy line at 252px):
+  resting position 46577: last section top 193.58px, 58.42px above the line
+  one-line copy / unmodified audit 46611: 159.58px, 92.42px above the line
+  failing runs 46498: 272.58px, 20.58px below the line
+
+Why the focus scrolls are animated at all
+-----------------------------------------
+main-focus-call-probe.mjs (fresh page per case, 1440x900, instant scroll to the
+start position, then focus, then scrollY read immediately / after 300ms / 3s):
+
+| case                                             | before | immediate | 300 ms | 3 s   |
+|--------------------------------------------------|--------|-----------|--------|-------|
+| trigger, locator.focus()                         | 1007   | 1007      | 554    | 553   |
+| trigger, DOM focus()                             | 1007   | 1007      | 560    | 553   |
+| trigger, locator.focus(), scroll-behavior:auto   | 1007   | 553       | 553    | 553   |
+| summary, locator.focus()                         | 1004   | 1004      | 10387  | 46970 |
+| summary, DOM focus()                             | 1004   | 1004      | 8771   | 46970 |
+| summary, locator.focus(), scroll-behavior:auto   | 1004   | 46970     | 46970  | 46970 |
+
+Playwright's locator.focus() and the DOM focus() end on the same position
+(centre of the element below scroll-padding-top), and both are animated because
+the product sets `html { scroll-behavior: smooth }` (src/styles/shell/base.css).
+With `scroll-behavior: auto` injected the same scroll is instant. This refines
+the sentence "scroll-behavior: auto nothing changes" in section 29: it does not
+change where the scroll ends, it changes the scroll from a compositor animation
+to an instant jump.
+
+Files
+-----
+main-trace-preload.mjs         preload used for every partial run
+trace-scroll-extract.py        trace reader
+main-disclosure-probe.mjs      disclosures on the audited route
+main-final-target-probe.mjs    layout before the final scroll, both variants
+main-section-style-probe.mjs   section transform before/after scrolling
+main-focus-call-probe.mjs      locator.focus() vs DOM focus(), smooth vs instant
+The traces (4 MB each) were kept in /tmp only; the scroll extracts are above.
