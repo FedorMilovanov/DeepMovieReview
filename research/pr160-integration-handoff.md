@@ -490,3 +490,21 @@ Fresh scope inspection (via Compare API) of PR #174 head `8acec5f8c7b3c1c0782dc0
 - 29 commits ahead of base `6edf0d4`; the change set is audit/patch evidence: added `docs/audits/...`, `patches/...` (pulse-fonts, pulse-save-data, pulse-reel-edges, pulse-sync), `scripts/pulse-*.mjs`, `scripts/pr160-audit-repro.mjs`, and `tests/pr160-audit-repro.test.mjs`.
 - The only modified product file is `package.json`: the `test` script adds `tests/pr160-audit-repro.test.mjs` to the `node --test` list (1 line changed). No application source files are modified.
 - No product-code security defect is identified in this branch by this inspection, and none is claimed. The earlier font-patch compatibility note concerned a patch file in this branch applying to a base; it is not re-verified here. No project sources, PR, or `main` modified.
+
+## WARDEN: #153 runtime-off HTTP replay — build-time flag vs runtime env (2026-12-09 ~04:20 UTC)
+
+Fresh pass on PR #153 exact head `06c699adcee45154031607ea92bf3fc832252693` (CLOSED? no — observed OPEN, unchanged head). Next 16.4.5, Node 24.23.0. Facts observed in this pass:
+
+Model of the switch (source): `src/data/site-config.ts:29` — `NODE_ENV !== "production" || process.env.DMR_PREVIEW_CONTENT_ENABLED === "true"`. `src/app/films/page.tsx:15` calls it; root page does not reference the flag. No middleware file exists.
+
+Run A — build with `DMR_PREVIEW_CONTENT_ENABLED=true`, server started with `DMR_PREVIEW_CONTENT_ENABLED=false`:
+- `/` 200, 24,697 bytes, `Форсаж` 0, `В разработке` 0, `Second Fixture` 0.
+- `/films` 200, 23,670 bytes, `Форсаж` 2, `Second Fixture` 2, `second-fixture` 2, `В разработке` 0; headers `x-nextjs-cache: HIT`, `x-nextjs-prerender: 1`, `s-maxage=31536000`.
+- `/films/second-fixture` 404 (14,489 bytes); `/films/the-fast-and-the-furious` 404 (14,509 bytes). `/api/films`, `/api/preview/films` 404.
+- RSC request `RSC: 1` on `/films` → 307 to `/films?_rsc`.
+
+Run B — rebuild with `DMR_PREVIEW_CONTENT_ENABLED=false`, server started with the variable absent:
+- static `.next/server/app/films.html`: `Форсаж` 0, `Second Fixture` 0, `В разработке` 0, `second-fixture` 0.
+- `/` 200 24,697 bytes, all markers 0; `/films` 200 20,727 bytes, all markers 0; draft routes still 404; public control `/films/the-truman-show` 200 (231,790 bytes).
+
+Observed conclusion: for `/films` the flag is a build-time switch (the page is prerendered and served with `x-nextjs-prerender: 1`); setting the env var false on a running server built with `true` does not remove the draft markup. Draft film routes 404 in both runs. Runtime-off HTTP replay for this head is now performed; temporary checkout removed. No project sources, PR, or `main` modified.
