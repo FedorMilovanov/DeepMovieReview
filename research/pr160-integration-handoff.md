@@ -465,3 +465,12 @@ Fresh source inspection (via Contents API) of PR #157 head `577108c2418ad8088df4
 - `src/components/film-article/film-entry-plate.tsx` line 39 contains `Редакционная иллюстрация · не кадр фильма`.
 - Counts observed: `Авторская иллюстрация` 0 in all three checked files (`film-index-filter.tsx`, `film-entry-plate.tsx`, `film-media-frame.tsx`); `Редакционная иллюстрация` 1, 1, 0 respectively.
 - Correction to the earlier note: on this head the source does contain an illustration caption, worded `Редакционная...` (not `Авторская...`), and in the index filter it is conditional on `film.coverSrc`. Whether it renders was not tested in this pass, so visibility is not claimed here. No project sources, PR, or `main` modified.
+
+## WARDEN: fresh source check of #156 indexing (2026-12-09 ~03:40 UTC)
+
+Fresh source inspection (via Contents API) of PR #156 head `f76b95b45bd32f889a11756801fa7c866aaa6d7b` (observed as CLOSED, not merged). Only facts observed in this pass:
+
+- `src/lib/evidence-review.ts`: `MATERIAL` (line 15) and `OUTCOME` (line 22) are plain object literals typed `Record<...>`. Usage at line 48 `MATERIAL[entry.status]` and line 53 `OUTCOME[entry.status]`.
+- `tallyReviewBasis` initializes `tally` as a plain object literal (lines 109-118) and does `tally[record.basis.outcome] += 1` (line 122).
+- `Object.hasOwn` 0 and `hasOwnProperty` 0 in the file (no own-property guard observed).
+- Source-level observation: the indexing pattern is present without a guard, so an `entry.status`/`outcome` of `constructor` or `__proto__` would resolve to an inherited property rather than `undefined`. No code was executed in this pass; the earlier runtime probe is not re-observed here. No project sources, PR, or `main` modified.
