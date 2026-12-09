@@ -1,0 +1,52 @@
+✔ the engine loop collects failures instead of exiting on the first (0.976467ms)
+✔ the step still fails, but only after the rest of the audit has run (0.162991ms)
+✔ the mobile and reading timeouts are collected too, not fatal (0.150139ms)
+✔ all three engines remain in the fan-out (0.150567ms)
+✔ no navigation or idle wait is left on Playwright's invisible default (5.050849ms)
+✔ the bounds are faster than the default they replace (0.464648ms)
+✔ Playwright's own default is what the old code inherited (13.251898ms)
+✔ a hung audit still writes evidence and exits non-zero (0.395682ms)
+✔ the watchdog is cleared on the clean path so it cannot delay a success (0.326828ms)
+✔ a single hung route is bounded, so the audit continues instead of dying (0.34809ms)
+✔ the route budget cannot itself overrun the audit budget (1.612471ms)
+✔ multipart evidence publishes and reads back a lossless receipt over 1,000 chunks (99.48429ms)
+✔ security evidence uses a distinct check and preserves a failed source verdict (1.357938ms)
+✔ eventually visible Checks annotations are verified without appending duplicates (3.244045ms)
+✔ permanently invisible annotations fail closed after a finite read-back budget (0.754321ms)
+✔ new GitHub checks reconcile a 404 whether the first PATCH committed or not (1.083507ms)
+✔ a transient annotation append is reconciled before any retry, including partial or complete writes (5.856605ms)
+✔ reconciliation covers previous pages and a transient read without duplicating a later batch (7.352501ms)
+✔ ambiguous or persistent annotation errors fail closed and retain the original source verdict (2.416051ms)
+✔ corrupt multipart read-back marks every created check failed (15.376082ms)
+✔ publisher and reader CLIs round-trip multipart evidence through a simulated Checks API (1173.499561ms)
+✔ historical iOS diagnostics keep only bounded transport errors from that step (3.185867ms)
+✔ historical app-shell diagnostics identify the step without copying arbitrary logs (0.389002ms)
+✔ optional recovery does not fail when no previous successful CI run exists (37.961333ms)
+✔ historical diagnostic reports only an earlier failed publication, never the current head (138.184199ms)
+✔ interrupted reading diagnostics expose the engine, revision and original failure (37.009799ms)
+✔ publisher errors before check creation are visible in workflow annotations (45.369548ms)
+✔ transport ECONNRESET reconciles none/partial/all accepted chunks before retry (2.064164ms)
+✔ transport ETIMEDOUT reconciles none/partial/all accepted chunks before retry (1.37458ms)
+✔ transport EAI_AGAIN reconciles none/partial/all accepted chunks before retry (1.086924ms)
+✔ transport annotation reads are bounded and non-transport exceptions never retry (1.059764ms)
+✔ transport reconciliation preserves duplicate, changed, unstable and persistent failure guards (1.628992ms)
+✔ transport retries never replay check creation or final status updates (0.471759ms)
+✔ canonical checkpoint preserves errors, identity and recent rows (37.810344ms)
+✔ investigation array reports do not collapse to empty objects (71.291717ms)
+✔ explicit failures take precedence over auxiliary errors (35.809869ms)
+✔ incomplete JSON remains bounded and command-escaped (36.691062ms)
+(node:2904) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<exact-main8-fixture>/src/lib/evidence-review.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <exact-main8-fixture>/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unknown and inherited ledger statuses reject before observation derivation (1.317615ms)
+✔ all four recorded ledger statuses preserve distinct material and outcome (0.310439ms)
+✔ valid ledger basis retains unsigned metadata rather than inventing a signature (0.590951ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2238.995164

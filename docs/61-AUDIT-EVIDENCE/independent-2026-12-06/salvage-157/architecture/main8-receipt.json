@@ -1,0 +1,67 @@
+{
+  "main": "8abd5639faca8289bf1d18cb00c1a136688fd5a9",
+  "mergedPR": 182,
+  "previousMain": "c54249a5d365587992cf62007021a0d0a901b52e",
+  "acceptedPaths": [
+    {
+      "path": "scripts/lib/native-safari.mjs",
+      "byteEqualPreviousMain": true,
+      "sha256": "4985e289debacae291b0d7147d14c8874ad193920d31ab8d68295f1b06efb0e2"
+    },
+    {
+      "path": "scripts/lib/evidence-publisher.mjs",
+      "byteEqualPreviousMain": true,
+      "sha256": "c039c372874de76765ced84b899c0205b2a098fb3d7b2d5a5612c2e71f302c6c"
+    },
+    {
+      "path": "tests/evidence-transfer.test.mjs",
+      "byteEqualPreviousMain": true,
+      "sha256": "0cd44be61bd6c25ac7bd93e2aab328bc5bc3d959c43b4b640fbfc2ec6d1e7a11"
+    },
+    {
+      "path": "package.json",
+      "byteEqualPreviousMain": true,
+      "sha256": "ef5ce8702962185ed49fffeb0a6655ac1a5d20ebf3e0464f4c92d35d67dbe72e"
+    },
+    {
+      "path": "scripts/report-interrupted-reader.mjs",
+      "byteEqualPreviousMain": true,
+      "sha256": "11555895bda359023cae5752a000c041aa3be6a579ec7b15681fef2eea382e26"
+    },
+    {
+      "path": "tests/interrupted-reader-diagnostics.test.mjs",
+      "byteEqualPreviousMain": true,
+      "sha256": "8b8b242069808108544fed6189b2c5ccbf2dabea504932f1979accb3dbad7bcd"
+    },
+    {
+      "path": "src/lib/evidence-review.ts",
+      "byteEqualPreviousMain": true,
+      "sha256": "2482151852b609311815d09fa314f3f9335a52f61ee2681fa5fcdb0a14f49a11"
+    },
+    {
+      "path": "tests/ledger-status-contract.test.mjs",
+      "byteEqualPreviousMain": true,
+      "sha256": "a42640d5eed3ed6f99d40b4b6477171bca86f8b56869717510005d80e2918734"
+    }
+  ],
+  "localSelectedSuites": {
+    "pass": 40,
+    "fail": 0,
+    "names": [
+      "evidence-transfer",
+      "interrupted-reader-diagnostics",
+      "ledger-status-contract",
+      "app-shell-engine-failure-isolation",
+      "axe-audit-budget"
+    ]
+  },
+  "dependencies": "Only exact npm registry playwright-core1.64.1 tarball extracted to fixture; not npm ci. Needed by source-default test; first partial fixture failed ENOENT until dependency supplied.",
+  "pr178Current": "d41a7e4d16b14f5840422d6b02c7e0cc7fd5b1e0",
+  "mergeTree": {
+    "exit": 0,
+    "tree": "badfe017c4bfd02a23c3e649f55e4222464441a3",
+    "conflicts": [],
+    "sourceReadOnly": "Merged source retains main interaction60000; #178 hardcoded20/30 job-cap defaults and3minute reserve; workflow current40/40. Source facts only, not executed merged audit."
+  },
+  "limits": "Exact main partial archive/cwd/detached metadata; Node24 selected suites only. No full npm/build/browser/native/hosted scan or real publication. Clean merge not semantic acceptance; old multi-package compositions remain pinned to old main."
+}
