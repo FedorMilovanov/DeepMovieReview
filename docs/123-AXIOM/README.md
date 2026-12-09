@@ -624,3 +624,24 @@ Branch totals: `npm test` **231/1** (`ffmpeg ENOENT`, pre-existing), guard **32/
 
 Lesson worth keeping: thoroughness about edge cases is not evidence that the mechanism
 works at all. One `npm run build` answered what eleven mutation rounds had not.
+
+## Twelfth rule — canonical identity, a new class (`ff9de83`, PR #181 = `29ed6356`)
+
+Every earlier rule asked whether a route's indexing answer freezes. This asks whether the
+page and the sitemap agree about **which URL the page is** — a sitemap can list a URL
+whose page names a different canonical.
+
+Measured first on the served head: all 5 sitemap URLs return a self-referential
+canonical, so the rule is written against behaviour rather than blind, and it passes on
+the real tree.
+
+Verified: `canonical: "/methodology" -> "/films"` blocks a real build (exit 1, names the
+route). Two innocent shapes are tested as not-accused: a self-referential template
+canonical, and a page with no canonical at all.
+
+Guard **34/34**, `tsc` 0, `build` 0, mutant build 1, branch `npm test` 231/1
+(`ffmpeg ENOENT`, pre-existing).
+
+The rule set now has a false-alarm row it did not have four blocks ago — bounded ISR,
+unroutable files, inherited `dynamic`, computed noindex — and that row is what decides
+whether anyone keeps the check switched on.
