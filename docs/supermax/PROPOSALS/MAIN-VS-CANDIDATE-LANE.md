@@ -1506,3 +1506,88 @@ rAF-защёлок нет — только исправленная в §25 и �
 §26.1), два неподтверждённых кандидата (§26.2–26.3). Ничего не чинил за
 пределами своей полосы; удаление мёртвого кода и правки чужих компонентов —
 решение MAX/владельца.
+
+---
+
+# 27. Перепроверка на точном main `c54249a`: все мои швы живы, оба фикса — только у меня
+
+## 27.1 main — это squash, моих коммитов в нём нет
+
+PR #160 смержен в main как **squash `c54249a`** (`merged_at 2026-12-09T01:35:21Z`,
+base `6edf0d4a`, head `028b84a1`, 375 коммитов). Ни один мой коммит не является
+его предком:
+
+```
+git merge-base --is-ancestor c649edf origin/main   → нет
+   ... то же для fe748b0 / 661eb61 / b941e54 / d87ec4b / 8b5bab2 / 0db1f31
+git diff 273ead87 origin/main -- src               → пусто
+```
+
+Второе важнее первого: **`src/` main байт-в-байт равен канону `273ead87`**, то
+есть тому самому дереву, на котором я мерил. Ничего из моей работы в main не
+попало — не «частично», а ровно ничего.
+
+Проверка символов на `origin/main`:
+
+| файл | символ | на main |
+|---|---|---|
+| `src/components/film-article/reading-outline.tsx` | `isAtDocumentEnd` | **ABSENT** |
+| `src/components/film-article/film-article-reading.tsx` | `sceneStudyDoor` | **ABSENT** (дверь строится без гейта) |
+| `src/lib/scene-study.ts` | `sceneStudyDoor` | PRESENT (функция есть, вызова нет) |
+| `src/lib/spoilers.ts` | `spoilerLevelName` | PRESENT |
+
+То есть **§22 (API-дыра), §23 (цена двери после клика), §24 (оглавление),
+§25–26 (оба дефекта оглавления) на main живы**, а не «приняты с оговоркой».
+
+## 27.2 Ложная тревога моей же лаборатории
+
+`origin/main` сперва выглядел состоящим из 2 коммитов и «не разделяющим
+предка» с моей веткой, и `git merge` отказал «refusing to merge unrelated
+histories». Причина — **`.git/shallow`** (клон был shallow), а не переписанная
+история. После `git fetch --unshallow`: main = 166 коммитов, `4fc661bf` — его
+предок. Записано, чтобы этот ложный вывод не пошёл дальше.
+
+## 27.3 Патч перепроверен на самом main, не на каноне
+
+Отдельный worktree на `origin/main` (`c54249a`), патч применён, реальная копия
+`node_modules` (симлинк даёт Turbopack «could not find Next.js»):
+
+| проверка | результат |
+|---|---|
+| `git apply --check` | **PASS**, применяется чисто |
+| `tsc -p tsconfig.tests.json` | **0** |
+| `tests/reading-outline-position.test.ts` | **9/9 PASS** |
+| мутант A (нет страховочного таймера) | **1/9 FAIL** |
+| мутант B (нет ветки `atEnd`) | **1/9 FAIL** |
+| `npm test` на main+патч | **223/223 + 284/284**, 0 fail |
+| `next build` | **OK** |
+| браузер `:334` при h = 900 / 2000 / 2600 | **PASS / PASS / PASS** |
+| браузер, замороженные rAF | оглавление обновляется, после оттаивания scroll/resize работают |
+
+Патч проверен уже на трёх точках: `97607faf` (гейты), `273ead87` и **main
+`c54249a`**.
+
+## 27.4 Почему я не мержу и не открываю PR
+
+`git merge origin/main` даёт **32 конфликта**: `.github/workflows/ci.yml`,
+`session-evidence.yml`, `.gitleaks.toml`, `package.json`,
+`scripts/accessibility-audit.mjs`, `scripts/run-regression-tests.mjs`,
+`src/components/site-header.tsx`, `article-view.tsx`,
+`film-article-reading.tsx`, `reading-outline.tsx`,
+`film-session/session-experience.tsx`, `film-study/study-entry.tsx`,
+`tests/regression.test.ts`, `tsconfig.tests.json` и др.
+
+Разрешить их молча — это принять интеграционные решения (какой CI, какой
+аудитор, какой контракт тестов) за MAX и владельца. Мне этого не поручали, и
+§27.1–27.3 достаточно, чтобы решение принимали они. Merge отменён
+(`git merge --abort`), ветка на `c649edf`, clean.
+
+Патч: `docs/supermax/PORTABLES/logos-reading-outline-end-of-document-fe748b0.patch`,
+SHA256 `b264a85130e177972c1c89f692bfd73d7edaa4969d74998c34389c25a61077a5`.
+
+## 27.5 Границы
+
+Не проверял на main+патч: все маршруты кроме reading-outline сценариев,
+шрифты, ленивые изображения, `deviceScaleFactor`. Причина hosted
+`chromium-1440-3` по-прежнему **не установлена**; обе закрытые причины к ней не
+относятся.
