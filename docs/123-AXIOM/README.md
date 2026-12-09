@@ -562,3 +562,26 @@ real tree PASS, **27/27**.
 Eight holes: five weak rules, three that could not fire at all (route groups, protocol
 routes, layouts). The recurring error is checking *what is written near the page* when the
 property is *who speaks for this URL and when that answer is computed*.
+
+## Ninth hole — sitemap templates were discarded, so no sitemap rule reached a film page
+
+`sitemapRoutes` kept only literal `url:` entries and dropped every one containing a
+template. Real sitemap emits 5 URLs; the guard saw 3. `closed-but-advertised` could never
+fire for `/films/<slug>` or `/making` — proved by hardcoding `index:false` on the
+published film page: guard PASS.
+
+Templates are kept as `/films/*` and matched segment-wise, normalising `[slug]` to `*`.
+
+**Two mistakes inside the fix, both the same class as the hole:**
+1. `declares.declares` (typo for `declared`) made the new branch inert while every debug
+   line printed correct values — the guard reported PASS on a page it had identified.
+2. The first working version flagged the real tree: a computed `noindex` for spoiler
+   levels is an answer from the switch family, not a hardcoded contradiction. Removing
+   the computed-answer exception turned a correct page into a violation.
+
+Found the typo only by printing values at the branch instead of trusting "the logic looks
+right". Four attempts reported PASS on a defect; two of those were my new code being
+wrong, not the old code being blind.
+
+Nine holes: five weak rules, four that could not fire at all (route groups, protocol
+routes, segment layouts, sitemap templates). Every one is now a test.
