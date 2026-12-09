@@ -1437,6 +1437,13 @@ ResizeObserver ничего не планирует: оглавление зам
   через таймер** (`frozen-at-end: #article-verdict`), после «оттаивания»
   прокрутка и resize работают; геометрия 900/1952/2000/2600 — все PASS.
 * `npm test` **205/205 + 291/291**, tsc 0, lint 0/0.
+* Полный rendered-contrast аудит на дереве с обоими фиксами: **10/10 PASS,
+  31 scans, 23 rendered assessments, 0 failures**, 10m31s.
+* Portable-патч `docs/supermax/PORTABLES/logos-reading-outline-end-of-document-fe748b0.patch`
+  (SHA256 `b264a851…c25a61077a5`) проверен **на чистом exact `273ead87`**:
+  `git apply --check` PASS, `tsc -p tsconfig.tests.json` 0, тест **9/9**,
+  мутант A **1/9**, мутант B **1/9**, `next build` OK. Канон-лаборатория
+  откачена в исходное состояние и пересобрана.
 
 Этот дефект виден читателю и не зависит от `:334`: он объясняет, почему
 оглавление может «замереть» на любой прокрутке в фоновой вкладке. Но он **не**

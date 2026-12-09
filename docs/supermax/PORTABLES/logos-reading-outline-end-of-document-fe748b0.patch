@@ -1,33 +1,38 @@
-# LOGOS d01b1231 — reading-outline end-of-document rule (§25)
+# LOGOS d01b1231 — reading-outline: end-of-document rule + frame latch
 #
 # Target: exact candidate 273ead8734f367f7de4ea1370c3a3bd679632f4b.
 # Scope: one component file + one new pure-function module + one new test.
-# It does NOT include docs/ or my other gates; the candidate has no
-# docs/supermax tree and none of my tests, so a whole-branch diff would not
-# apply there.
+# It does NOT include docs/ or my other gates; the candidate has none of them,
+# so a whole-branch diff would not apply there.
 #
-# Registration (do this with the rest of my gate set in
-# logos-gates-for-candidate-97607fa.patch, not as a separate integration):
-#   tsconfig.tests.json            include  "src/lib/reading-outline-position.ts"
-#   scripts/run-regression-tests.mjs  add   buildDir + "/tests/reading-outline-position.test.js"
+# Registration (with the rest of my gate set, not as a separate integration):
+#   tsconfig.tests.json              include  "src/lib/reading-outline-position.ts"
+#   scripts/run-regression-tests.mjs  add      buildDir + "/tests/reading-outline-position.test.js"
 #
-# Verified on a clean 273ead87 worktree: `git apply --check` PASS,
-# `npx tsc -p tsconfig.tests.json` 0, test 5/5, mutant → 1/5 FAIL,
-# browser 900/1952/2000/2600 all PASS, full rendered-contrast audit 10/10 PASS.
+# Verified on a clean 273ead87 worktree: git apply --check PASS, tsc 0,
+# tests 9/9, mutants 1/9 each, next build OK, browser 900/1952/2000/2600 PASS,
+# frozen-frame recovery PASS, full rendered-contrast audit 10/10 PASS.
+#
 
 diff --git a/src/components/film-article/reading-outline.tsx b/src/components/film-article/reading-outline.tsx
-index d61abd4..7d3f696 100644
+index d61abd4..4609440 100644
 --- a/src/components/film-article/reading-outline.tsx
 +++ b/src/components/film-article/reading-outline.tsx
 @@ -3,6 +3,7 @@
  import { createPortal } from "react-dom";
  import { useEffect, useRef, useState, type MouseEvent } from "react";
  import { useHydrated } from "@/lib/use-hydrated";
-+import { currentSectionId, isAtDocumentEnd, readingLine } from "@/lib/reading-outline-position";
++import { createFrameLatch, currentSectionId, isAtDocumentEnd, readingLine } from "@/lib/reading-outline-position";
  
  type ReadingSection = { id: string; number: number; heading: string };
  
-@@ -28,13 +29,18 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
+@@ -22,22 +23,37 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
+     // still identify the last section that crossed the reading line.
+     let frame = 0;
+     const update = () => {
+-      frame = 0;
+       const first = document.getElementById(sections[0]?.id ?? "");
+       const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
        const margin = first ? parseFloat(getComputedStyle(first).scrollMarginBlockStart) || 0 : 0;
        // Native anchors combine scroll-padding and scroll-margin. Honour their
        // real landing line even in a short landscape viewport, not a magic y.
@@ -51,14 +56,39 @@ index d61abd4..7d3f696 100644
 +        isAtDocumentEnd(window.scrollY, window.innerHeight, document.documentElement.scrollHeight),
 +      ));
      };
-     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-     update();
-
+-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+-    update();
++    const schedule = createFrameLatch({
++      requestFrame: (callback) => (frame = requestAnimationFrame(callback)),
++      cancelFrame: (id) => cancelAnimationFrame(id),
++      setTimer: (callback, ms) => window.setTimeout(callback, ms),
++      clearTimer: (id) => window.clearTimeout(id),
++    }, update);
++    // Clear the latch inside the callback, not inside `update`. A browser may
++    // drop an animation-frame callback entirely — a throttled or occluded tab
++    // does — and if `frame` is only reset by the work itself, one dropped frame
++    // wedges every later scroll, resize and ResizeObserver callback forever.
++    // Measured: with callbacks staved off for one scroll, the outline named
++    // "01" at the end of the article and never recovered, even after the frames
++    // came back. Resetting here makes the next event schedule normally.
+     window.addEventListener("scroll", schedule, { passive: true });
+     window.addEventListener("resize", schedule);
+     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+@@ -45,6 +61,9 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
+     // the article itself rather than assuming the control is still its child.
+     const article = document.querySelector(".articleShell");
+     if (article) observer?.observe(article);
++    // First paint of the settled document: the effect runs before the first
++    // frame, so this is the same instant as before, just not latched.
++    update();
+     return () => {
+       cancelAnimationFrame(frame);
+       observer?.disconnect();
 diff --git a/src/lib/reading-outline-position.ts b/src/lib/reading-outline-position.ts
 new file mode 100644
 --- /dev/null
 +++ b/src/lib/reading-outline-position.ts
-@@ -0,0 +1,63 @@
+@@ -0,0 +1,111 @@
 +/**
 + * Which outline entry is "where you are" — the one rule, testable without a DOM.
 + *
@@ -122,15 +152,62 @@ new file mode 100644
 +  for (const section of sections) if (section.top <= line) current = section.id;
 +  return current;
 +}
-
++
++/**
++ * The browser's clocks, structurally, so the scheduler is testable without one.
++ */
++export type LatchClock = {
++  requestFrame: (callback: () => void) => number;
++  cancelFrame: (id: number) => void;
++  setTimer: (callback: () => void, ms: number) => number;
++  clearTimer: (id: number) => void;
++};
++
++/** How long a coalesced update may wait for a frame before the timer rescues it. */
++export const FRAME_RESCUE_MS = 250;
++
++/**
++ * A coalescing scheduler that cannot wedge itself.
++ *
++ * The outline folds scroll/resize/ResizeObserver bursts into one frame. The
++ * latch that does it was also its failure mode: it was cleared by the *work*, so
++ * a frame callback that never arrived — an occluded or throttled tab defers them
++ * indefinitely — left the latch set for good, and every later event scheduled
++ * nothing. Measured on 273ead87: with callbacks staved off for a single scroll,
++ * the outline stayed on "01" at the end of the 48 585px article, and a scroll to
++ * the top, a resize and a scroll back never recovered it.
++ *
++ * Two clocks, one turn: the frame is the normal path, and a timer is the rescue
++ * for a frame that does not come. Whichever arrives first runs the work once and
++ * cancels the other, so the latch is always released by the same code that
++ * acquired it.
++ */
++export function createFrameLatch(clock: LatchClock, work: () => void): () => void {
++  let pending = false;
++  let frame = 0;
++  let timer = 0;
++  const run = (): void => {
++    if (!pending) return;
++    pending = false;
++    if (frame) { clock.cancelFrame(frame); frame = 0; }
++    if (timer) { clock.clearTimer(timer); timer = 0; }
++    work();
++  };
++  return () => {
++    if (pending) return;
++    pending = true;
++    frame = clock.requestFrame(run);
++    timer = clock.setTimer(run, FRAME_RESCUE_MS);
++  };
++}
 diff --git a/tests/reading-outline-position.test.ts b/tests/reading-outline-position.test.ts
 new file mode 100644
 --- /dev/null
 +++ b/tests/reading-outline-position.test.ts
-@@ -0,0 +1,119 @@
+@@ -0,0 +1,224 @@
 +import test from "node:test";
 +import assert from "node:assert/strict";
-+import { currentSectionId, isAtDocumentEnd, readingLine } from "../src/lib/reading-outline-position";
++import { createFrameLatch, currentSectionId, FRAME_RESCUE_MS, isAtDocumentEnd, readingLine, type LatchClock } from "../src/lib/reading-outline-position";
 +
 +// SEXTANT 7535527874: `accessibility-audit.mjs:334` waits for
 +// `aria-current="location"` on the LAST outline link after scrolling the last
@@ -246,4 +323,109 @@ new file mode 100644
 +  // the "read everything" link is absent and the last child is a section.
 +  assert.equal(LAST, "article-verdict", "the canonical article's last section is the verdict");
 +  assert.equal(SECTIONS.length, 11, "11 links in the panel at FULL (measured)");
++});
++
++// A dropped animation-frame callback must not wedge the outline forever.
++// Measured on 273ead87: with callbacks staved off for one scroll, the outline
++// stayed on "01" at the end of the 48 585px article, and a scroll to the top, a
++// resize and a scroll back did not recover it. The latch is the cause: it was
++// cleared by the work, so a lost callback kept it set for good.
++
++type FakeClock = LatchClock & {
++  runFrames: () => void;
++  dropFrames: () => void;
++  runTimers: () => void;
++  pendingFrames: () => number;
++  pendingTimers: () => number;
++  now: () => number;
++};
++
++function fakeClock(): FakeClock {
++  let clock = 0;
++  const frames = new Map<number, () => void>();
++  const timers = new Map<number, { at: number; callback: () => void }>();
++  let next = 1;
++  return {
++    now: () => clock,
++    requestFrame: (callback) => { const id = next++; frames.set(id, callback); return id; },
++    cancelFrame: (id) => { frames.delete(id); },
++    setTimer: (callback, ms) => { const id = next++; timers.set(id, { at: clock + ms, callback }); return id; },
++    clearTimer: (id) => { timers.delete(id); },
++    // A frame is delivered on the next paint; a dropped one is simply deleted.
++    runFrames: () => { const batch = [...frames.entries()]; frames.clear(); batch.forEach(([, callback]) => callback()); },
++    dropFrames: () => { frames.clear(); },
++    // Advance the clock and fire every timer that has come due.
++    runTimers: () => {
++      clock += FRAME_RESCUE_MS;
++      for (const [id, timer] of [...timers.entries()]) {
++        if (timer.at > clock) continue;
++        timers.delete(id);
++        timer.callback();
++      }
++    },
++    pendingFrames: () => frames.size,
++    pendingTimers: () => timers.size,
++  };
++}
++
++test("a dropped frame does not wedge the outline: the timer rescues it", () => {
++  const clock = fakeClock();
++  let updates = 0;
++  const schedule = createFrameLatch(clock, () => { updates++; });
++
++  schedule();                      // a scroll schedules one frame and one rescue
++  clock.dropFrames();              // an occluded tab: the callback never arrives
++  assert.equal(updates, 0, "the work has not run yet");
++
++  clock.runTimers();               // the rescue fires instead of the frame
++  assert.equal(updates, 1, "the rescue delivers the coalesced update");
++  assert.equal(clock.pendingFrames(), 0, "the abandoned frame is cancelled, not left to fire twice");
++  assert.equal(clock.pendingTimers(), 0, "the abandoned timer is cleared");
++
++  schedule();                      // the reader keeps scrolling
++  assert.equal(clock.pendingFrames(), 1, "the latch is open again, so the next scroll schedules");
++  clock.runFrames();
++  assert.equal(updates, 2, "and that frame delivers normally");
++});
++
++test("the frame wins when it arrives: one update, no double work", () => {
++  const clock = fakeClock();
++  let updates = 0;
++  const schedule = createFrameLatch(clock, () => { updates++; });
++  schedule();
++  clock.runFrames();               // the normal path
++  assert.equal(updates, 1, "one update");
++  assert.equal(clock.pendingTimers(), 0, "the rescue timer must not fire a second time");
++  clock.runTimers();               // a late tick of the timers
++  assert.equal(updates, 1, "the cleared timer does nothing");
++});
++
++test("bursts still coalesce into one frame, and later bursts are not swallowed", () => {
++  const clock = fakeClock();
++  let updates = 0;
++  const schedule = createFrameLatch(clock, () => { updates++; });
++  for (let i = 0; i < 20; i++) schedule();     // 20 scroll events in one frame
++  assert.equal(clock.pendingFrames(), 1, "a burst is one frame, not twenty");
++  clock.runFrames();
++  assert.equal(updates, 1, "one update for the burst");
++  schedule();                                  // next frame: must not be swallowed
++  assert.equal(clock.pendingFrames(), 1, "the latch is open again after the callback ran");
++  clock.runFrames();
++  assert.equal(updates, 2, "the second burst is delivered");
++});
++
++test("re-entrant scheduling from inside the work still queues the next frame", () => {
++  const clock = fakeClock();
++  const order: string[] = [];
++  let first = true;
++  const schedule = createFrameLatch(clock, () => {
++    order.push("work");
++    if (first) { first = false; schedule(); order.push("requeued"); }
++  });
++  schedule();
++  clock.runFrames();
++  assert.deepEqual(order, ["work", "requeued"], "work may schedule the next frame");
++  assert.equal(clock.pendingFrames(), 1, "and that next frame is really queued");
++  clock.runFrames();
++  assert.deepEqual(order, ["work", "requeued", "work"], "it runs on the next frame");
 +});
