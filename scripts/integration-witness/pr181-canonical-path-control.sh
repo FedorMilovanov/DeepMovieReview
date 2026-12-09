@@ -18,8 +18,9 @@ JS
 node scripts/assert-static-indexing-routes.mjs > mutant.log 2>&1
 grep -q 'static indexing assertion: PASS' mutant.log
 node --test tests/static-indexing-routes.test.mjs > tests.log 2>&1
-grep -q '# pass 34' tests.log
-echo 'OBSERVED: root canonical /films mutant yields guard PASS and 34/34 tests.'
+grep -Eq '^# pass [1-9][0-9]*$' tests.log
+grep -q '^# fail 0$' tests.log
+echo "OBSERVED: root canonical /films mutant yields guard PASS; $(grep '^# pass ' tests.log) tests."
 node --input-type=module - <<'JS'
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {join,dirname} from 'node:path';

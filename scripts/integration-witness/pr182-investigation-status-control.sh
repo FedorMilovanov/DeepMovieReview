@@ -2,7 +2,7 @@
 # Extract and execute the exact #182 shell loop; no investigation server needed.
 set -euo pipefail
 repo=$(git rev-parse --show-toplevel)
-head=d519e77dadd3f31375f7aef11aaa1a5f8c5ea07d
+head=${PR182_HEAD:-d519e77dadd3f31375f7aef11aaa1a5f8c5ea07d}
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 git -C "$repo" show "$head:.github/workflows/ci.yml" |
