@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { currentSectionId, isAtDocumentEnd, readingLine } from "../src/lib/reading-outline-position";
+import { createFrameLatch, currentSectionId, FRAME_RESCUE_MS, isAtDocumentEnd, readingLine, type LatchClock } from "../src/lib/reading-outline-position";
 
 // SEXTANT 7535527874: `accessibility-audit.mjs:334` waits for
 // `aria-current="location"` on the LAST outline link after scrolling the last
@@ -116,4 +116,109 @@ test("the outline's last entry is the verdict section, not the reveal door", () 
   // the "read everything" link is absent and the last child is a section.
   assert.equal(LAST, "article-verdict", "the canonical article's last section is the verdict");
   assert.equal(SECTIONS.length, 11, "11 links in the panel at FULL (measured)");
+});
+
+// A dropped animation-frame callback must not wedge the outline forever.
+// Measured on 273ead87: with callbacks staved off for one scroll, the outline
+// stayed on "01" at the end of the 48 585px article, and a scroll to the top, a
+// resize and a scroll back did not recover it. The latch is the cause: it was
+// cleared by the work, so a lost callback kept it set for good.
+
+type FakeClock = LatchClock & {
+  runFrames: () => void;
+  dropFrames: () => void;
+  runTimers: () => void;
+  pendingFrames: () => number;
+  pendingTimers: () => number;
+  now: () => number;
+};
+
+function fakeClock(): FakeClock {
+  let clock = 0;
+  const frames = new Map<number, () => void>();
+  const timers = new Map<number, { at: number; callback: () => void }>();
+  let next = 1;
+  return {
+    now: () => clock,
+    requestFrame: (callback) => { const id = next++; frames.set(id, callback); return id; },
+    cancelFrame: (id) => { frames.delete(id); },
+    setTimer: (callback, ms) => { const id = next++; timers.set(id, { at: clock + ms, callback }); return id; },
+    clearTimer: (id) => { timers.delete(id); },
+    // A frame is delivered on the next paint; a dropped one is simply deleted.
+    runFrames: () => { const batch = [...frames.entries()]; frames.clear(); batch.forEach(([, callback]) => callback()); },
+    dropFrames: () => { frames.clear(); },
+    // Advance the clock and fire every timer that has come due.
+    runTimers: () => {
+      clock += FRAME_RESCUE_MS;
+      for (const [id, timer] of [...timers.entries()]) {
+        if (timer.at > clock) continue;
+        timers.delete(id);
+        timer.callback();
+      }
+    },
+    pendingFrames: () => frames.size,
+    pendingTimers: () => timers.size,
+  };
+}
+
+test("a dropped frame does not wedge the outline: the timer rescues it", () => {
+  const clock = fakeClock();
+  let updates = 0;
+  const schedule = createFrameLatch(clock, () => { updates++; });
+
+  schedule();                      // a scroll schedules one frame and one rescue
+  clock.dropFrames();              // an occluded tab: the callback never arrives
+  assert.equal(updates, 0, "the work has not run yet");
+
+  clock.runTimers();               // the rescue fires instead of the frame
+  assert.equal(updates, 1, "the rescue delivers the coalesced update");
+  assert.equal(clock.pendingFrames(), 0, "the abandoned frame is cancelled, not left to fire twice");
+  assert.equal(clock.pendingTimers(), 0, "the abandoned timer is cleared");
+
+  schedule();                      // the reader keeps scrolling
+  assert.equal(clock.pendingFrames(), 1, "the latch is open again, so the next scroll schedules");
+  clock.runFrames();
+  assert.equal(updates, 2, "and that frame delivers normally");
+});
+
+test("the frame wins when it arrives: one update, no double work", () => {
+  const clock = fakeClock();
+  let updates = 0;
+  const schedule = createFrameLatch(clock, () => { updates++; });
+  schedule();
+  clock.runFrames();               // the normal path
+  assert.equal(updates, 1, "one update");
+  assert.equal(clock.pendingTimers(), 0, "the rescue timer must not fire a second time");
+  clock.runTimers();               // a late tick of the timers
+  assert.equal(updates, 1, "the cleared timer does nothing");
+});
+
+test("bursts still coalesce into one frame, and later bursts are not swallowed", () => {
+  const clock = fakeClock();
+  let updates = 0;
+  const schedule = createFrameLatch(clock, () => { updates++; });
+  for (let i = 0; i < 20; i++) schedule();     // 20 scroll events in one frame
+  assert.equal(clock.pendingFrames(), 1, "a burst is one frame, not twenty");
+  clock.runFrames();
+  assert.equal(updates, 1, "one update for the burst");
+  schedule();                                  // next frame: must not be swallowed
+  assert.equal(clock.pendingFrames(), 1, "the latch is open again after the callback ran");
+  clock.runFrames();
+  assert.equal(updates, 2, "the second burst is delivered");
+});
+
+test("re-entrant scheduling from inside the work still queues the next frame", () => {
+  const clock = fakeClock();
+  const order: string[] = [];
+  let first = true;
+  const schedule = createFrameLatch(clock, () => {
+    order.push("work");
+    if (first) { first = false; schedule(); order.push("requeued"); }
+  });
+  schedule();
+  clock.runFrames();
+  assert.deepEqual(order, ["work", "requeued"], "work may schedule the next frame");
+  assert.equal(clock.pendingFrames(), 1, "and that next frame is really queued");
+  clock.runFrames();
+  assert.deepEqual(order, ["work", "requeued", "work"], "it runs on the next frame");
 });

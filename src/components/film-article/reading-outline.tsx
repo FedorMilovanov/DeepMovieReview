@@ -3,7 +3,7 @@
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useHydrated } from "@/lib/use-hydrated";
-import { currentSectionId, isAtDocumentEnd, readingLine } from "@/lib/reading-outline-position";
+import { createFrameLatch, currentSectionId, isAtDocumentEnd, readingLine } from "@/lib/reading-outline-position";
 
 type ReadingSection = { id: string; number: number; heading: string };
 
@@ -23,7 +23,6 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
     // still identify the last section that crossed the reading line.
     let frame = 0;
     const update = () => {
-      frame = 0;
       const first = document.getElementById(sections[0]?.id ?? "");
       const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       const margin = first ? parseFloat(getComputedStyle(first).scrollMarginBlockStart) || 0 : 0;
@@ -42,8 +41,19 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
         isAtDocumentEnd(window.scrollY, window.innerHeight, document.documentElement.scrollHeight),
       ));
     };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
+    const schedule = createFrameLatch({
+      requestFrame: (callback) => (frame = requestAnimationFrame(callback)),
+      cancelFrame: (id) => cancelAnimationFrame(id),
+      setTimer: (callback, ms) => window.setTimeout(callback, ms),
+      clearTimer: (id) => window.clearTimeout(id),
+    }, update);
+    // Clear the latch inside the callback, not inside `update`. A browser may
+    // drop an animation-frame callback entirely — a throttled or occluded tab
+    // does — and if `frame` is only reset by the work itself, one dropped frame
+    // wedges every later scroll, resize and ResizeObserver callback forever.
+    // Measured: with callbacks staved off for one scroll, the outline named
+    // "01" at the end of the article and never recovered, even after the frames
+    // came back. Resetting here makes the next event schedule normally.
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
@@ -51,6 +61,9 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
     // the article itself rather than assuming the control is still its child.
     const article = document.querySelector(".articleShell");
     if (article) observer?.observe(article);
+    // First paint of the settled document: the effect runs before the first
+    // frame, so this is the same instant as before, just not latched.
+    update();
     return () => {
       cancelAnimationFrame(frame);
       observer?.disconnect();

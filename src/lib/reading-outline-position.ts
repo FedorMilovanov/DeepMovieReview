@@ -61,3 +61,51 @@ export function currentSectionId(
   for (const section of sections) if (section.top <= line) current = section.id;
   return current;
 }
+
+/**
+ * The browser's clocks, structurally, so the scheduler is testable without one.
+ */
+export type LatchClock = {
+  requestFrame: (callback: () => void) => number;
+  cancelFrame: (id: number) => void;
+  setTimer: (callback: () => void, ms: number) => number;
+  clearTimer: (id: number) => void;
+};
+
+/** How long a coalesced update may wait for a frame before the timer rescues it. */
+export const FRAME_RESCUE_MS = 250;
+
+/**
+ * A coalescing scheduler that cannot wedge itself.
+ *
+ * The outline folds scroll/resize/ResizeObserver bursts into one frame. The
+ * latch that does it was also its failure mode: it was cleared by the *work*, so
+ * a frame callback that never arrived — an occluded or throttled tab defers them
+ * indefinitely — left the latch set for good, and every later event scheduled
+ * nothing. Measured on 273ead87: with callbacks staved off for a single scroll,
+ * the outline stayed on "01" at the end of the 48 585px article, and a scroll to
+ * the top, a resize and a scroll back never recovered it.
+ *
+ * Two clocks, one turn: the frame is the normal path, and a timer is the rescue
+ * for a frame that does not come. Whichever arrives first runs the work once and
+ * cancels the other, so the latch is always released by the same code that
+ * acquired it.
+ */
+export function createFrameLatch(clock: LatchClock, work: () => void): () => void {
+  let pending = false;
+  let frame = 0;
+  let timer = 0;
+  const run = (): void => {
+    if (!pending) return;
+    pending = false;
+    if (frame) { clock.cancelFrame(frame); frame = 0; }
+    if (timer) { clock.clearTimer(timer); timer = 0; }
+    work();
+  };
+  return () => {
+    if (pending) return;
+    pending = true;
+    frame = clock.requestFrame(run);
+    timer = clock.setTimer(run, FRAME_RESCUE_MS);
+  };
+}
