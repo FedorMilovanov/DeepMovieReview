@@ -806,3 +806,25 @@ hardcoded branch name — `cancel-in-progress: ${{ github.ref !=
 `axiom/d6-indexing-on-main`, so each push here supersedes the previous run instead
 of preserving native evidence. Reported, not changed: workflows are not this
 package's files.
+
+### Third packaging defect: a whole-file copy drags the branch along
+
+`site-header.tsx` was copied from this branch onto the `main` base. The file carries two
+differences from `main`, not one: the same-address guard, and an unrelated emblem poster
+change (`.png` → `.webp`) that belongs to this branch alone, where the WebP exists.
+
+On `main`'s tree that second hunk is two failures at once:
+- `tests/regression.test.ts` ("the page survives paper, anchors and the sticky header")
+  pins `poster="/art/caustics-emblem.png"` in the same component — **app-shell step 11,
+  Domain regression tests, first red on `d5045b9`**;
+- `public/art/caustics-emblem.webp` does not exist on `main`, so every page requested a
+  404 (measured: 74 x 404 in one audit run on the uncorrected tree).
+
+The corrected delivery applies **only the nine added lines** of the guard onto `main`'s
+own file: `git diff` against the base is 9 insertions, 0 deletions. Regression suite
+`284/284` on the corrected tree, and `npm test` 264/265 (the one failure is the known
+ffmpeg-absent case).
+
+Same rule as the first incident, one level finer: a delivery is a set of *changes*, not
+of files. Copying a file because "it is the one I edited" ships whatever else that file
+has learned on a branch the base never saw.
