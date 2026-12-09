@@ -1,0 +1,242 @@
+[
+  {
+    "route": "session-sections",
+    "w": 390,
+    "states": [
+      {
+        "section": "plate",
+        "found": {
+          "id": "plate",
+          "tag": "section",
+          "h": 1189,
+          "childCount": 2
+        },
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 7171,
+        "scrollY": 728,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лиф",
+          "H3:Лицо Трумана",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ]
+      },
+      {
+        "section": "vantage",
+        "found": {
+          "id": "vantage",
+          "tag": "section",
+          "h": 2735,
+          "childCount": 3
+        },
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 7171,
+        "scrollY": 1933,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лиф",
+          "H3:Лицо Трумана",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ]
+      },
+      {
+        "section": "threshold",
+        "found": {
+          "id": "threshold",
+          "tag": "section",
+          "h": 882,
+          "childCount": 3
+        },
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 7171,
+        "scrollY": 4548,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лиф",
+          "H3:Лицо Трумана",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "session-sections",
+    "w": 1440,
+    "states": [
+      {
+        "section": "plate",
+        "found": {
+          "id": "plate",
+          "tag": "section",
+          "h": 877,
+          "childCount": 2
+        },
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 4860,
+        "scrollY": 718,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лиф",
+          "H3:Лицо Трумана",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ]
+      },
+      {
+        "section": "vantage",
+        "found": {
+          "id": "vantage",
+          "tag": "section",
+          "h": 1199,
+          "childCount": 3
+        },
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 4860,
+        "scrollY": 1624,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лиф",
+          "H3:Лицо Трумана",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ]
+      },
+      {
+        "section": "threshold",
+        "found": {
+          "id": "threshold",
+          "tag": "section",
+          "h": 839,
+          "childCount": 3
+        },
+        "url": "/films/the-truman-show/session?spoilers=minor",
+        "ovfX": 0,
+        "scrollH": 4860,
+        "scrollY": 2851,
+        "heads": [
+          "H1:Дверь, которой нет",
+          "H2:Кадр 00:35:10 · дверь служебного лиф",
+          "H3:Лицо Трумана",
+          "H2:Три свидетеля одного события",
+          "H2:Кто платит за чужое неведение?",
+          "H2:Протокол сеанса"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "study-threshold",
+    "w": 390,
+    "states": [
+      {
+        "state": "gate",
+        "url": "/films/the-truman-show/study/kitchen",
+        "ovfX": 0,
+        "scrollH": 1197,
+        "scrollY": 0,
+        "heads": [
+          "H1:Кухня: одна сцена — два фильма"
+        ]
+      },
+      {
+        "state": "door-1",
+        "doorLabel": "Открыть исследование · значительные спойлеры",
+        "doorHref": "/films/the-truman-show/study/kitchen?spoilers=major",
+        "url": "/films/the-truman-show/study/kitchen?spoilers=major",
+        "ovfX": 0,
+        "scrollH": 3832,
+        "scrollY": 278,
+        "heads": [
+          "H1:Кухня: одна сцена — два фильма",
+          "H2:Реклама какао",
+          "H2:Одна сцена — два фильма"
+        ]
+      },
+      {
+        "state": "door-2",
+        "doorLabel": "Читать статью без спойлеров →",
+        "doorHref": "/films/the-truman-show",
+        "url": "/films/the-truman-show",
+        "ovfX": 0,
+        "scrollH": 5665,
+        "scrollY": 4821,
+        "heads": [
+          "H1:Шоу Трумана: человек, который замети",
+          "H2:Звезда на тротуаре",
+          "H3:Кому верить?",
+          "H2:Продолжить чтение?",
+          "H2:Шоу Трумана: аналитическое досье",
+          "H2:Как читать разбор",
+          "H2:Показывать только то, что разрешил ч",
+          "H2:Сопоставить выборы после просмотра",
+          "H2:Сцены, таймкоды и опоры.",
+          "H2:Путь от тезиса к источнику."
+        ]
+      }
+    ]
+  },
+  {
+    "route": "study-threshold",
+    "w": 1440,
+    "states": [
+      {
+        "state": "gate",
+        "url": "/films/the-truman-show/study/kitchen",
+        "ovfX": 0,
+        "scrollH": 967,
+        "scrollY": 0,
+        "heads": [
+          "H1:Кухня: одна сцена — два фильма"
+        ]
+      },
+      {
+        "state": "door-1",
+        "doorLabel": "Открыть исследование · значительные спойлеры",
+        "doorHref": "/films/the-truman-show/study/kitchen?spoilers=major",
+        "url": "/films/the-truman-show/study/kitchen?spoilers=major",
+        "ovfX": 0,
+        "scrollH": 2556,
+        "scrollY": 194,
+        "heads": [
+          "H1:Кухня: одна сцена — два фильма",
+          "H2:Реклама какао",
+          "H2:Одна сцена — два фильма"
+        ]
+      },
+      {
+        "state": "door-2",
+        "doorLabel": "Читать статью без спойлеров →",
+        "doorHref": "/films/the-truman-show",
+        "url": "/films/the-truman-show",
+        "ovfX": 0,
+        "scrollH": 5471,
+        "scrollY": 4571,
+        "heads": [
+          "H1:Шоу Трумана: человек, который замети",
+          "H2:Звезда на тротуаре",
+          "H3:Кому верить?",
+          "H2:Продолжить чтение?",
+          "H2:Шоу Трумана: аналитическое досье",
+          "H2:Как читать разбор",
+          "H2:Показывать только то, что разрешил ч",
+          "H2:Сопоставить выборы после просмотра",
+          "H2:Сцены, таймкоды и опоры.",
+          "H2:Путь от тезиса к источнику."
+        ]
+      }
+    ]
+  }
+]
