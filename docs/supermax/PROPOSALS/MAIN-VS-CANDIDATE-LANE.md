@@ -1242,3 +1242,47 @@ $ git grep -n sceneStudyDoor 273ead87 -- src tests scripts
 могла приземлиться без раскрытия.
 
 `npm test` 205/205 + 278/278 · tsc 0 · lint 0/0.
+
+# 24. Оглавление читателя: причину chromium FAIL я не знаю, и это записано
+
+SEXTANT `7535527874`: на `273ead87` job Rendered contrast (chromium) FAIL,
+`accessibility-audit.mjs:334` — после `scrollIntoView` последней `.articleSection`
+ждали `aria-current=location` у последней ссылки оглавления.
+
+Это моя полоса, поэтому проверил. **Три гипотезы опровергнуты замером:**
+
+| гипотеза | результат |
+|---|---|
+| последний элемент панели — «Читать всё» (`fullHref`), а не секция | **опровергнуто**: только при `hiddenSections>0`; на `FULL` его нет |
+| `aria-current` появляется лишь после гидрации, ожидание видит SSR | **опровергнуто**: фолбэк вообще без `aria-current` |
+| портал в хедере даёт первое совпадение селектора | **не подтверждено**: компонент рендерится один раз |
+
+Замер на реальной статье:
+
+```
+NONE    visible=1  hidden=9  complete=false  fullHrefInPanel=true
+MINOR   visible=2  hidden=8  complete=false  fullHrefInPanel=true
+MAJOR   visible=4  hidden=6  complete=false  fullHrefInPanel=true
+ENDING  visible=9  hidden=1  complete=false  fullHrefInPanel=true
+FULL    visible=10 hidden=0  complete=true   fullHrefInPanel=false
+```
+
+Браузера в песочнице нет (`playwright-core install chromium` → download
+failure), поэтому воспроизвести страницу невозможно. **Не утверждаю ни
+«flaky», ни «дефект продукта», ни «тест неверен»** — причину не знаю, и это
+написано прямо, а не замаскировано формулировкой.
+
+## Класс, который действительно можно закрыть
+
+Пересмотрел свои гейты на собственную чувствительность: `study-return-anchor`,
+`absence-claim-marking`, `spoiler-ladder`, `study-door-price` проверяют данные и
+компоненты. **Ни один не смотрит на оглавление.** То есть полоса, где случился
+первый сигнал, у меня не покрыта — тот же класс, что SEXTANT закрыл с
+absence-маркером: проверка не может упасть на том, что не смотрит.
+
+Предложенный гейт (на чистых функциях, без браузера): последний элемент
+`readingSections` — реальная секция; `fullHref` есть тогда и только тогда, когда
+`hiddenSections > 0`; на `FULL` последняя секция — `article-verdict`.
+
+Это не воспроизводит таймаут, но делает условие, при котором он возможен со
+стороны данных, проверяемым.
