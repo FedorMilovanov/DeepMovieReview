@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Знак MOVIE — живая анимация (параметры ASTRO)</title>
+<style>
+  :root {
+    --bg: #12100e; --panel: #1a1714; --line: #2c2620;
+    --text: #e8e2d6; --muted: #9c917f; --accent: #e6c887; --record: #c98a4b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 22px 48px; background: var(--bg); color: var(--text);
+    font: 15px/1.55 "Segoe UI", Roboto, sans-serif;
+  }
+  h1 { font: 600 22px/1.25 Georgia, serif; margin: 0 0 6px; color: var(--accent); }
+  h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 26px 0 10px; font-weight: 600; }
+  p.lead { color: var(--muted); margin: 0 0 4px; max-width: 760px; }
+  .row { display: flex; align-items: center; gap: 34px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; }
+  .cell { text-align: center; }
+  .cap { display: block; margin-top: 7px; font-size: 11px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  .home {
+    display: inline-flex; text-decoration: none; color: inherit; padding: 6px; border-radius: 6px;
+  }
+  .home:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .note { color: var(--muted); font-size: 13px; max-width: 760px; margin-top: 10px; }
+  code { background: #221e1a; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
+  /* Знак: только CSS-переменные, геометрия — как в передаче ASTRO */
+  .mk .frame { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linejoin: round; }
+  .mk .copper { fill: var(--record); }
+  .mk .beam { fill: var(--record); opacity: .22; transition: opacity .25s; }
+  .mk .reel { transform-box: view-box; transform-origin: 0 0; }
+  .mk .hole { fill: var(--bg); stroke: var(--accent); stroke-width: 1.1; }
+  .home:hover .beam, .home:focus-visible .beam { opacity: .4; }
+  .home:hover .lens-hi, .home:focus-visible .lens-hi { opacity: 1; }
+  .mk .lens-hi { opacity: 0; transition: opacity .25s; }
+
+  /* B: доводка для 30–40 px */
+  .mk-b .frame { stroke-width: 2.2; }
+  .mk-b .hole { stroke-width: 1.3; }
+
+  /* C: премиальная доводка */
+  .mk-c .frame { stroke: url(#brassLive); stroke-width: 1.9; }
+  .mk-c .hole { stroke-width: 1.2; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mk .beam, .mk .lens-hi { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .mk .frame, .mk .hole { stroke: CanvasText; }
+    .mk .copper, .mk .beam { fill: CanvasText; }
+  }
+</style>
+</head>
+<body>
+<h1>Знак MOVIE — живая анимация при наведении</h1>
+<p class="lead">Каждый знак — ссылка «на главную». Наведите мышью (или переходите Tab-ом):
+катушки разгоняются до <b>104/77 °/с</b> с easing <b>5.5</b> и плавно затухают (<b>3.4</b>) — параметры
+передачи ASTRO без изменений (rAF, dt-кламп 0.05 с, стоп 0.008 рад/с). Лампа записи и луч — мягкие.
+На тач-устройствах — обычная ссылка без анимации; <code>prefers-reduced-motion</code> и
+<code>forced-colors</code> обработаны.</p>
+
+<h2>A · переданная геометрия V3 (база)</h2>
+<div class="row" id="rowA"></div>
+
+<h2>B · доводка для 30–40 px (3 перфорации, контур 2.2)</h2>
+<div class="row" id="rowB"></div>
+
+<h2>C · премиальная доводка (латунный градиент, двойная линза)</h2>
+<div class="row" id="rowC"></div>
+
+<p class="note">Размеры — реальные px шапки (30/36/40/48). Подпись в контексте —
+«Кино. Человек. Истина.» внутри границ слова MOVIE (letterforms V2 не тронуты).
+Скрипт анимации ниже — прямая реализация параметров передачи; он вращает только
+внутренние группы катушек, камеру целиком и слово — никогда.</p>
+
+<script>
+(function () {
+  'use strict';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var DEG = Math.PI / 180;
+
+  // ---- геометрия (переданная ASTRO) ----
+  function cameraPaths(variant) {
+    var sw = variant === 'b' ? 2.2 : (variant === 'c' ? 1.9 : 1.7);
+    var body = 'M9 34H45L49 38V56L45 60H9L5 56V38Z';
+    var lens = 'M49 42h5l8-5h3v20h-3l-8-5h-5';
+    return { sw: sw, body: body, lens: lens };
+  }
+  function reelG(cx, cy, r, holes, variant) {
+    // holes: [{a: угол, d: доля радиуса, hr: радиус дырки в долях r}]
+    var g = document.createElementNS(SVG_NS, 'g');
+    g.setAttribute('class', 'reel');
+    g.dataset.cx = cx; g.dataset.cy = cy;
+    var c = document.createElementNS(SVG_NS, 'circle');
+    c.setAttribute('class', 'frame'); c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', r);
+    g.appendChild(c);
+    var axis = document.createElementNS(SVG_NS, 'circle');
+    axis.setAttribute('class', 'copper'); axis.setAttribute('cx', cx); axis.setAttribute('cy', cy);
+    axis.setAttribute('r', Math.max(1, r * 0.1));
+    g.appendChild(axis);
+    holes.forEach(function (h) {
+      var hx = cx + Math.cos(h.a) * r * h.d, hy = cy + Math.sin(h.a) * r * h.d;
+      var e = document.createElementNS(SVG_NS, 'circle');
+      e.setAttribute('class', 'hole'); e.setAttribute('cx', hx.toFixed(2)); e.setAttribute('cy', hy.toFixed(2));
+      e.setAttribute('r', (r * h.hr).toFixed(2));
+      g.appendChild(e);
+    });
+    return g;
+  }
+  function holeSet(count, d, hr) {
+    var out = [];
+    for (var i = 0; i < count; i++) out.push({ a: (i / count) * Math.PI * 2 - Math.PI / 2, d: d, hr: hr });
+    return out;
+  }
+
+  function buildMark(variant, size, withWord) {
+    var a = document.createElement('a');
+    a.className = 'home'; a.href = '#'; a.setAttribute('aria-label', 'MOVIE — Кино. Человек. Истина.');
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'mk mk-' + variant);
+    svg.setAttribute('aria-hidden', 'true');
+    var p = cameraPaths(variant);
+    var scale = size / 72;
+    var w = withWord ? (size * 3.4 + 14) : 76 * scale, h = size;
+    svg.setAttribute('width', w); svg.setAttribute('height', h);
+    var vbW = withWord ? (w / scale) : 76;
+    svg.setAttribute('viewBox', '0 0 ' + vbW + ' ' + 72);
+    svg.style.display = 'block';
+
+    if (withWord) {
+      var defs = document.createElementNS(SVG_NS, 'defs');
+      defs.innerHTML = '<linearGradient id="brassLive" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="#e8d3a6"/><stop offset="1" stop-color="#a98d5c"/></linearGradient>';
+      svg.appendChild(defs);
+    } else if (variant === 'c') {
+      var defs2 = document.createElementNS(SVG_NS, 'defs');
+      defs2.innerHTML = '<linearGradient id="brassLive" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="#e8d3a6"/><stop offset="1" stop-color="#a98d5c"/></linearGradient>';
+      svg.appendChild(defs2);
+    }
+
+    var cam = document.createElementNS(SVG_NS, 'g');
+    // корпус
+    var body = document.createElementNS(SVG_NS, 'path');
+    body.setAttribute('class', 'frame'); body.setAttribute('d', p.body);
+    cam.appendChild(body);
+    if (variant === 'c') {
+      var bevel = document.createElementNS(SVG_NS, 'path');
+      bevel.setAttribute('class', 'frame');
+      bevel.setAttribute('d', 'M8 38v15l3 3h33l3-3V38');
+      bevel.style.opacity = '.5';
+      cam.appendChild(bevel);
+    }
+    // объектив
+    var lens = document.createElementNS(SVG_NS, 'path');
+    lens.setAttribute('class', 'frame'); lens.setAttribute('d', p.lens);
+    cam.appendChild(lens);
+    if (variant === 'c') {
+      var lens2 = document.createElementNS(SVG_NS, 'path');
+      lens2.setAttribute('class', 'frame');
+      lens2.setAttribute('d', 'M52 45h3l6-3.5h1.6v13H61l-6-3.5h-3');
+      lens2.style.opacity = '.7';
+      cam.appendChild(lens2);
+    }
+    // подсветка линзы при наведении
+    var glow = document.createElementNS(SVG_NS, 'ellipse');
+    glow.setAttribute('class', 'lens-hi'); glow.setAttribute('cx', 61); glow.setAttribute('cy', 52);
+    glow.setAttribute('rx', 7); glow.setAttribute('ry', 8);
+    glow.setAttribute('fill', 'var(--accent)'); glow.style.opacity = '0';
+    cam.appendChild(glow);
+    // катушки
+    var holes = variant === 'b' ? holeSet(3, 0.55, 0.30) : holeSet(5, 0.58, 0.222);
+    var r1 = reelG(16, 19, 10.7, holes, variant);
+    var r2 = reelG(41, 15, 13.3, holes, variant);
+    cam.appendChild(r1); cam.appendChild(r2);
+    // лампа записи
+    var dot = document.createElementNS(SVG_NS, 'circle');
+    dot.setAttribute('class', 'copper'); dot.setAttribute('cx', 38); dot.setAttribute('cy', 40); dot.setAttribute('r', 2.1);
+    cam.appendChild(dot);
+    // луч
+    var beam = document.createElementNS(SVG_NS, 'path');
+    beam.setAttribute('class', 'beam'); beam.setAttribute('d', 'M61 44 72 40v20L61 56Z');
+    cam.appendChild(beam);
+    svg.appendChild(cam);
+
+    if (withWord) {
+      var word = document.createElementNS(SVG_NS, 'g');
+      word.setAttribute('transform', 'translate(82,8)');
+      word.innerHTML =
+        '<text x="0" y="38" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="38" letter-spacing="2" fill="var(--accent)">MOVIE</text>' +
+        '<text x="2" y="58" font-family="Arial, Helvetica, sans-serif" font-size="10.5" letter-spacing="1.2" fill="var(--muted)">Кино. Человек. Истина.</text>';
+      svg.appendChild(word);
+    }
+    a.appendChild(svg);
+
+    // ---- анимация: параметры передачи ASTRO ----
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var target = [104, 77];           // °/с
+    var speed = [0, 0];               // °/с
+    var angle = [0, 0];               // °
+    var running = false, last = 0, active = false;
+
+    function frame(t) {
+      if (!last) last = t;
+      var dt = Math.min(0.05, (t - last) / 1000); last = t;
+      var alive = false;
+      for (var i = 0; i < 2; i++) {
+        var tgt = active ? target[i] : 0;
+        // speed += (target - speed) * (1 - exp(-dt * (target ? 5.5 : 3.4)))
+        var k = 1 - Math.exp(-dt * (tgt ? 5.5 : 3.4));
+        speed[i] += (tgt - speed[i]) * k;
+        if (Math.abs(speed[i]) * DEG < 0.008 && !active) speed[i] = 0;
+        if (speed[i] !== 0) {
+          angle[i] = (angle[i] + speed[i] * dt) % 360;
+          alive = true;
+          var g = i === 0 ? r1 : r2;
+          g.setAttribute('transform', 'rotate(' + angle[i].toFixed(2) + ' ' + g.dataset.cx + ' ' + g.dataset.cy + ')');
+        }
+      }
+      if (alive || active) { requestAnimationFrame(frame); } else { running = false; last = 0; }
+    }
+    function start() {
+      if (reduce.matches || !fine.matches) return;
+      active = true;
+      if (!running) { running = true; last = 0; requestAnimationFrame(frame); }
+    }
+    function stop() { active = false; if (!running) { running = true; last = 0; requestAnimationFrame(frame); } }
+    a.addEventListener('mouseenter', start);
+    a.addEventListener('mouseleave', stop);
+    a.addEventListener('focus', start);
+    a.addEventListener('blur', stop);
+    return a;
+  }
+
+  var sizes = [30, 36, 40, 48];
+  [['rowA', 'a'], ['rowB', 'b'], ['rowC', 'c']].forEach(function (row) {
+    var host = document.getElementById(row[0]);
+    sizes.forEach(function (s) {
+      var cell = document.createElement('div'); cell.className = 'cell';
+      cell.appendChild(buildMark(row[1], s, false));
+      var cap = document.createElement('span'); cap.className = 'cap'; cap.textContent = s + ' px';
+      cell.appendChild(cap); host.appendChild(cell);
+    });
+    // живой контекст: знак + слово + подпись (вариант строки, 30 px камера)
+    var ctx = document.createElement('div'); ctx.className = 'cell';
+    ctx.appendChild(buildMark(row[1], 30, true));
+    var cap2 = document.createElement('span'); cap2.className = 'cap'; cap2.textContent = 'в шапке (наведите)';
+    ctx.appendChild(cap2); host.appendChild(ctx);
+  });
+})();
+</script>
+</body>
+</html>
