@@ -585,3 +585,22 @@ wrong, not the old code being blind.
 
 Nine holes: five weak rules, four that could not fire at all (route groups, protocol
 routes, segment layouts, sitemap templates). Every one is now a test.
+
+## Tenth and eleventh holes — both false FAILURES, not false passes
+
+Every earlier hole let a defect through. These accredit innocent code, which is worse in
+one specific way: a false pass ships a defect once, a false failure gets the check
+switched off.
+
+**Ten — bounded ISR flagged as frozen.** `revalidate = 60` re-renders, so the answer
+becomes correct within a minute; the defect this guard exists for never changes without a
+rebuild. Now a separate UNVERIFIED line (`stale up to 60s`), not a violation.
+
+**Eleven — the guard rejected its own recommended fix.** Its error text says "give that
+route (or its segment layout) its own explicit robots", but the `dynamic` read looked at
+the page file only, so `force-dynamic` in `methodology/layout.tsx` was reported as
+`frozen-answer`. Layout declarations are now inherited down the segment chain in both
+directions — `force-dynamic` counts for, `force-static` counts against — verified both.
+
+Eleven holes: nine the guard missed, two it accused wrongly. Both directions only became
+visible after I stopped exclusively attacking it.
