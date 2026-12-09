@@ -5868,8 +5868,15 @@ test("one film reading route preserves the spoiler query on old article addresse
   assert.match(route, /parseSpoilerLevel\(query.spoilers\)/);
   assert.doesNotMatch(route, /ArticleView/);
   const source = readFileSync("src/components/film-article/article-view.tsx", "utf8");
-  assert.ok(source.includes('href={`/films/${filmSlug}/making`}>Как это снимали'));
+  // The head used to carry five exits before the first sentence: dive, scene study, session,
+  // making-of and the appendix. The reading outline and the dossier below already reach all
+  // of them, and the dive door is offered at the end of the chapter, so the head now keeps a
+  // single quiet link. What this test must still guard is that the article keeps its spoiler
+  // door — not which routes happen to sit in the header.
   assert.ok(source.includes('fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")}'));
+  assert.ok(source.includes('href="#film-evidence-appendix"'), "the appendix stays reachable from the head");
+  const dossier = readFileSync("src/app/films/[slug]/page.tsx", "utf8");
+  assert.ok(dossier.includes('href={`/films/${film.slug}/making`}'), "the making-of stays reachable from the dossier");
 });
 
 test("tilt never keeps a position the pointer no longer holds", () => {

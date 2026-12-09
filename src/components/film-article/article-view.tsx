@@ -8,7 +8,6 @@ import { SessionInvitation, type SessionInvite } from "@/components/film-session
 import { ArticleTable } from "./article-table";
 import { ArticleContextSources } from "./article-context-sources";
 import { ArticleCorrectionTable } from "./article-correction-table";
-import Link from "next/link";
 import type {
   ArticleBlock,
   ArticleSection,
@@ -56,6 +55,11 @@ type ArticleViewProps = {
   evidenceById?: ReadonlyMap<string, EvidenceRecord>;
   contextSourcesById?: ReadonlyMap<string, ProductionSource>;
   /** Cinematic opening image carried down from the journal index. */
+  /**
+   * Kept for routes that still show the "how to read" screen. The article itself no longer
+   * stacks it above the headline: the reader has already passed through that choice, and
+   * repeating it put the first sentence two screens down.
+   */
   entryPlate?: ReactNode;
   /** Optional scene-study invitation placed next to the paragraph that argues it. */
   /**
@@ -447,7 +451,7 @@ function TrumanArticleBlock(props: Parameters<typeof ArticleBlockView>[0]) {
     <>
       <ArticleBlockView {...props} />
       {props.block.id === "truman-article-method-3" && props.filmSlug === "the-truman-show" ? <OpeningKnowledgeDiagram /> : null}
-      {props.block.id === "truman-article-method-4" && props.filmSlug === "the-truman-show" && props.evidenceById?.has("truman-ev-light") && props.evidenceById.has("truman-ev-light-explanation") ? (
+      {props.block.id === "truman-article-method-close" && props.filmSlug === "the-truman-show" && props.evidenceById?.has("truman-ev-light") && props.evidenceById.has("truman-ev-light-explanation") ? (
         <DiveEntry observation={props.evidenceById.get("truman-ev-light")!.observation}
           report={props.evidenceById.get("truman-ev-light-explanation")!.observation} />
       ) : null}
@@ -473,7 +477,6 @@ export function ArticleView({
   contextSourcesById,
   formatTimecode,
   moduleHeadings,
-  entryPlate,
   sceneStudyEntry,
   doorLevelNotice,
   sessionInvite,
@@ -481,9 +484,6 @@ export function ArticleView({
 }: ArticleViewProps) {
   const { visibleSections, hiddenSections, nextHiddenLevel } = projection;
   const pathname = `/films/${filmSlug}`;
-  const diveHref = spoilerLevel === "NONE"
-    ? `${pathname}/dive`
-    : withSpoilerQuery(`${pathname}/dive?act=sirius`, spoilerLevel);
   const nextSection = article.sections[visibleSections.length];
   const readingMinutes = articleReadingMinutes(article, projection);
   const complete = hiddenSections === 0;
@@ -494,7 +494,6 @@ export function ArticleView({
 
   return (
     <article className="articleShell">
-      {entryPlate}
       <header className="sectionShell articleHeader" id="article-top">
         <Breadcrumbs
           trail={[
@@ -510,12 +509,7 @@ export function ArticleView({
           <span>{article.byline.author}</span>
           <span>≈ {readingMinutes} мин {complete ? "чтения" : "открытого текста"}</span>
         </div>
-        <p className="articleReadingNote">{complete ? "Открыт весь текст, включая финал." : spoilerLevel === "NONE" ? "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»." : "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."}</p>
         <div className="articleHeaderLinks">
-          {filmSlug === "the-truman-show" && evidenceById?.has("truman-ev-light") && evidenceById.has("truman-ev-light-explanation") ? <Link className="buttonPrimary" href={diveHref}>Начать погружение →</Link> : null}
-          {sceneStudyEntry ? <Link className="microLabel" href={sceneStudyEntry.href}>Исследовать сцену →</Link> : null}
-          {sessionInvite ? <Link className="microLabel" href={sessionInvite.href}>Сеанс наблюдения →</Link> : null}
-          <Link className="microLabel" href={`/films/${filmSlug}/making`}>Как это снимали →</Link>
           <a className="microLabel" href="#film-evidence-appendix">Сцены и источники ↓</a>
         </div>
         {doorLevelNotice ? (
