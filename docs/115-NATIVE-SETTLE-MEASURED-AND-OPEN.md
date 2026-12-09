@@ -217,6 +217,20 @@ disjoint classes: mutation asks whether a guard is load-bearing; differential as
 whether it tells the truth. `tests/native-safari-receipt-truth.test.mjs` is the
 second kind.
 
+**A killed mutant is not proof that the property is pinned.** Four mutants of the
+settle line — counting samples instead of repeats, dropping the reset on a changed
+key, resetting to 1 instead of 0, and settling at `stable >= 3` — were each killed by
+the five tests that shipped with the diagnostics, and each time by the same single
+test, about *observation counts*: the mutant stops settling on the read that test
+counts, so an assertion that says nothing about repeats fails. A mutant is only
+evidence about a property if you know which assertion killed it. Two tests
+were added to kill all four on the settle sequence itself: one asserts the loop
+settles on the fifth read of ready/a, ready/a, ready/b, ready/b, ready/b, and one
+asserts every sample of a never-repeating ready target reports `stableMatches: 0`.
+This is the same failure mode as the guards above, from the other end: there, an
+assertion passed for the wrong reason; here, it fails for the wrong reason, and a
+green mutation run hides it.
+
 Applying the differential check to the other diagnostics found them faithful:
 `captureSimulatorScreenshot` agrees with an independent count of runs and files in
 four scenarios — including that a command which succeeds but writes no file fails
