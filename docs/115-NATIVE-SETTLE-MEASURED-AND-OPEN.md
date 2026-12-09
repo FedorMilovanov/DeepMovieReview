@@ -115,10 +115,13 @@ samples in a row identical. The failure is the read that came after it.
    `JSON.stringify(target)` includes six unrounded floats from
    `getBoundingClientRect()` (`menuRect`), `documentElement.scrollWidth`, and
    `pending`/`pendingCount` derived from the resource-timing buffer. Any of them
-   differing between two reads makes `stable` reset while every condition is true —
-   which is the shape of jobs `148008331743` and `147991444749`.
-   **Not measured which field moves**; `differingKeys` (`6a06ea6`) names it on the
-   next occurrence. No fix has been attempted, because rounding geometry or
+   differing between two reads makes `stable` reset while every condition is true.
+   The same key is on `main` (see *Delivery* below), so this is a property of the
+   shipped gate and predates this branch.
+   **Not measured which field moves** on this branch's runs — the receipts that
+   show a ready-but-unstable target come from other branches (see the note at the
+   top) and cannot be used as evidence here. `differingKeys` (`6a06ea6`) names it on
+   the next occurrence. No fix has been attempted, because rounding geometry or
    narrowing the compare set on a hypothesis would loosen a gate.
 
 ## Ruled out
@@ -144,9 +147,11 @@ samples in a row identical. The failure is the read that came after it.
 
 ## Open
 
-- **Which field moves between two ready samples** in the `obs=28, ready=true,
-  stable=1` runs. `differingKeys` answers it on the next occurrence; until then the
-  candidates are any geometry value in the returned object.
+- **Which field moves between two ready samples**, when this branch produces such a
+  run. The `obs=28, ready=true, stable=1` receipts belong to other branches, so the
+  candidates here are structural rather than observed: any value in the returned
+  object that `getBoundingClientRect()`, `scrollWidth` or the resource-timing buffer
+  can change. `differingKeys` answers it on the next occurrence of this branch.
 - **What blocked the event loop** for long enough to delay a 60 s abort timer past
   110 s (item 5), or whether the receipt's read boundary is not where the timer
   starts. That belongs to the run analysed above, which is a *different* failure
