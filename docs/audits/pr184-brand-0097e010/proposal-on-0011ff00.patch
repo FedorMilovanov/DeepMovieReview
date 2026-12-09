@@ -1,0 +1,46 @@
+--- a/src/styles/shell/header.css	2026-12-09 17:22:03.000000000 +0000
++++ b/src/styles/shell/header.css	2026-12-09 18:06:19.382734410 +0000
+@@ -197,17 +197,39 @@
+   .movieCamera { width:32px; }
+   .movieWordmark { width:126px; }
+ }
++/* Below 421px the wordmark, the outline control and the menu no longer fit on
++   one line at the wordmark's real size: at 320 the control overlapped the menu
++   button by 22px and its section counter by 14px, with no scrollWidth overflow,
++   so an overflow guard never saw it. The wordmark keeps its size — the brand
++   word and tagline stay readable — and the outline control takes its compact
++   form: glyph plus counter. Its accessible name is unchanged and the visible
++   number stays part of it. */
++@media (max-width:420px) {
++  .siteHeader .readingOutlineGlyph { display:block; }
++  .siteHeader .readingOutlineWord,
++  .siteHeader .readingOutlineRail { display:none; }
++  .siteHeader .readingOutlineTrigger { padding:.5rem .35rem; gap:.2rem; min-width:44px; min-height:44px; }
++}
++/* Reduced motion and forced colours win by order and specificity, not by
++   force: the style contract keeps `!important` out of shared sheets, and each
++   selector below is written at the weight of the rule it has to beat. */
+ @media (prefers-reduced-motion:reduce),(forced-colors:active) {
+-  .movieBrandMark * { animation:none!important; transition:none!important; }
+-  .movieBrandMark :is(.movieExposure,.movieBeam,.movieLensHalo,.movieRecord,.movieLens,.movieLetterWarm) { opacity:0!important; }
+-  .movieLetter { transform:none!important; }
++  .movieBrandMark,
++  .movieBrandMark[data-active] :is(.movieLetter,.movieExposure,.movieBeam,.movieLensHalo,.movieRecord,.movieLens,
++    .movieLetterWarm,.movieGlass,.movieLensReflection,.movieLetterDepth,.movieLetterRim,.movieLetterFace,.movieTag) {
++    animation:none;
++    transition:none;
++    transition-delay:0s;
++  }
++  .movieBrandMark[data-active] :is(.movieExposure,.movieBeam,.movieLensHalo,.movieRecord,.movieLens,.movieLetterWarm) { opacity:0; }
++  .movieBrandMark[data-active] .movieLetter { transform:none; }
+ }
+ @media (forced-colors:active) {
+   .movieCamera { color:CanvasText; }
+   .movieCamera [stroke]:not([stroke="none"]) { stroke:CanvasText; }
+   .movieCamera :is(path,circle)[fill]:not([fill="none"]) { fill:Canvas; }
+   .movieCamera .movieReel circle { fill:CanvasText; }
+-  .movieLetterFace,.movieTag { fill:CanvasText!important; }
++  .movieBrandMark[data-active] :is(.movieLetterFace,.movieTag),.movieLetterFace,.movieTag { fill:CanvasText; }
+   .movieLetterDepth,.movieLetterRim { display:none; }
+ }
+ .menuButton,.siteMenuFallback summary { border-radius:5px; background:var(--instrument-base); border-color:var(--instrument-line-strong); color:var(--instrument-text); }

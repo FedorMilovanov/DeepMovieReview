@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium, firefox, webkit } from "playwright-core";
+import { isDeliveredStatic } from "./lib/settled-requests.mjs";
 
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3212").replace(/\/$/, "");
 const name = process.env.READING_BROWSER ?? "chromium";
@@ -15,7 +16,8 @@ const engine = { chromium, firefox, webkit }[name];
 assert.ok(engine, `Unknown reading audit browser: ${name}`);
 const dir = resolve(process.env.READING_AUDIT_DIR ?? `browser-audit/reading-${name}`);
 mkdirSync(dir, { recursive: true });
-const article = "/films/the-truman-show/article";
+const article = "/films/the-truman-show";
+const legacyArticle = `${article}/article`;
 const levels = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"];
 const viewports = [
   { label: "phone", width: 390, height: 844 },
@@ -28,10 +30,28 @@ const report = {
   base,
   revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   worktreeDirty: Boolean(execFileSync("git", ["status", "--porcelain"], { encoding: "utf8" }).trim()),
-  results: [], failures: [], console: [], expectedConsole: [], pageErrors: [], pageErrorContexts: [], requests: [], httpErrors: [],
+  results: [], failures: [], console: [], expectedConsole: [], pageErrors: [], expectedPageErrors: [], pageErrorContexts: [], requests: [], httpErrors: [],
   inProgress: null, completed: false,
 };
 const pdfManifest = { browser: name, files: [], fullSections: [] };
+
+// Actual rendered interface surfaces, not cinematic media and not token text.
+// Check the resolved cascade after navigation on the same journey.
+async function assertNeutralSurface(locator, label) {
+  await locator.waitFor({ state: "visible" });
+  const appearance = await locator.evaluate(element => {
+    const css = getComputedStyle(element);
+    return { background: css.backgroundColor, image: css.backgroundImage };
+  });
+  const match = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(appearance.background);
+  assert.ok(match, `${label}: expected an opaque interface surface, got ${appearance.background}`);
+  const channels = match.slice(1).map(Number);
+  assert.ok(Math.max(...channels) <= 40 && Math.max(...channels) - Math.min(...channels) <= 2,
+    `${label}: black palette drift: ${appearance.background}`);
+  assert.equal(appearance.image, "none", `${label}: unexpected interface background image`);
+  return appearance;
+}
+
 function save() {
   writeFileSync(`${dir}/results.json`, `${JSON.stringify(report, null, 2)}\n`);
   writeFileSync(`${dir}/pdf-manifest.json`, `${JSON.stringify(pdfManifest, null, 2)}\n`);
@@ -61,6 +81,17 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
   });
   page.on("pageerror", error => {
     const message = String(error);
+    // Next answers an RSC prefetch carrying an unknown cache key with a 307 to the
+    // canonical one; when the reader navigates before that redirect resolves, webkit
+    // reports the discarded speculative fetch as "Fetch API cannot load … due to
+    // access control checks" — same origin, no data the reader asked for, and the
+    // link itself still works through a normal navigation. It is recorded, not
+    // hidden, and only this shape is excused: anything else stays a page error.
+    if (/due to access control checks/i.test(message) && message.includes("_rsc=") &&
+      message.includes(new URL(base).host)) {
+      report.expectedPageErrors.push({ label, phase: lifecycle.phase, page: page.url(), message });
+      return;
+    }
     const rsc = /[?&]_rsc=([^&\s]+)/.exec(message)?.[1];
     const relatedRsc = rsc ? [...rscRequests.values()].filter(entry => new URL(entry.url).searchParams.get("_rsc") === rsc).slice(-10) : [];
     report.pageErrors.push(message);
@@ -89,14 +120,50 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
     else if (aborted) kind = "cancelled-navigation";
     report.requests.push({ kind, url: request.url(), error, prefetch });
   });
+  // A response that arrived is not a request still in flight. On a cold runner
+  // Playwright can lose the "requestfinished" bookkeeping for a static chunk
+  // whose response was already delivered, and the quiet gate used to report
+  // that as "requests did not settle" while the page was complete. The URL is
+  // still recorded below, so a chunk whose response never arrives still fails.
+  const responded = new Set();
   page.on("response", response => {
+    responded.add(response.url());
     if (response.status() >= 400 && new URL(response.url()).origin === new URL(base).origin) {
       report.httpErrors.push({ status: response.status(), url: response.url() });
     }
   });
+  // Speculative router prefetches are not part of what the reader loaded: when
+  // a navigation cancels them they can stay pending for the whole drain window.
+  // They are still recorded in the report (and still fail on 4xx/5xx); only the
+  // quiet-period gate ignores them.
+  const isPrefetch = request => {
+    try {
+      const headers = request.headers();
+      return headers["next-router-prefetch"] === "1" || headers.purpose === "prefetch";
+    } catch { return false; }
+  };
+  // Lazy stills and artwork can stay queued by the browser for the whole life
+  // of the page; their arrival is asserted explicitly where they matter (every
+  // still decodes, responsive artwork is chosen). A broken image still fails
+  // through the 4xx/5xx response gate above.
+  // The document icon is fetched by the browser chrome, not by the reader. Next
+  // serves it from a hashed route (/icon.svg?icon.<hash>.svg) that Playwright
+  // reports as resourceType "other", and on a cold runner the renderer can leave
+  // it pending for the whole drain window without ever emitting finished or
+  // failed — observed as "reader journey phone: requests did not settle:
+  // /icon.svg?icon…" while the same route answers 200 in 37 ms. A missing or
+  // broken icon still fails through the 4xx/5xx response gate.
+  const isDocumentIcon = request => {
+    try {
+      return /^\/(?:favicon\.ico|icon\.svg|icon\.png|apple-icon\.png|icon)$/.test(new URL(request.url()).pathname);
+    } catch { return false; }
+  };
+  const stillLoading = () => [...pending].filter(request =>
+    !isPrefetch(request) && !isDocumentIcon(request) && request.resourceType() !== "image" &&
+    !isDeliveredStatic(request, responded));
   return () => new Promise((resolveQuiet, rejectQuiet) => {
     let quietTimer;
-    const deadline = setTimeout(() => finish(new Error(`${label}: requests did not settle: ${[...pending].map(request => request.url()).join(", ")}`)), 10000);
+    const deadline = setTimeout(() => finish(new Error(`${label}: requests did not settle: ${stillLoading().map(request => request.url()).join(", ")}`)), 10000);
     function finish(error) {
       clearTimeout(quietTimer);
       clearTimeout(deadline);
@@ -107,7 +174,7 @@ function observe(page, label, lifecycle, blockedScripts = false, javascriptDisab
     }
     function update() {
       clearTimeout(quietTimer);
-      if (!pending.size) quietTimer = setTimeout(() => finish(), 500);
+      if (!stillLoading().length) quietTimer = setTimeout(() => finish(), 500);
     }
     page.on("request", update);
     page.on("requestfinished", update);
@@ -324,7 +391,7 @@ async function testOutline(page, viewport) {
   assert.equal(await trigger.getAttribute("aria-expanded"), "false");
   assert.ok(await trigger.evaluate(element => document.activeElement === element), "Escape did not return focus to outline trigger");
 
-  const hashes = await panel.locator("a").evaluateAll(links => links.map(link => link.hash));
+  const hashes = await panel.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.hash));
   const sectionIds = await page.locator(".articleSection").evaluateAll(sections => sections.map(section => `#${section.id}`));
   assert.deepEqual(hashes, sectionIds, "outline must expose exactly the projected sections");
   const reached = [];
@@ -364,29 +431,29 @@ async function menuNavigation(page, source, input) {
   if (input === "keyboard") {
     await tabTo(page, ".menuButton");
     await page.keyboard.press("Enter");
-    await tabTo(page, '#site-menu a[href="/#lenses"]');
+    await tabTo(page, '#site-menu a[href="/#films"]');
     await page.keyboard.press("Enter");
   } else {
     await page.locator(".menuButton").click();
-    await page.locator('#site-menu a[href="/#lenses"]').click();
+    await page.locator('#site-menu a[href="/#films"]').click();
   }
-  await page.waitForFunction(() => location.pathname === "/" && location.hash === "#lenses" && document.activeElement?.id === "lenses");
+  await page.waitForFunction(() => location.pathname === "/" && location.hash === "#films" && document.activeElement?.id === "films");
   const landing = await page.evaluate(() => ({
     hash: location.hash, active: document.activeElement.id, y: scrollY,
-    top: document.querySelector("#lenses").getBoundingClientRect().top,
+    top: document.querySelector("#films").getBoundingClientRect().top,
     headerBottom: document.querySelector(".siteHeader").getBoundingClientRect().bottom,
     height: innerHeight, expanded: document.querySelector(".menuButton").getAttribute("aria-expanded"),
   }));
   assert.equal(landing.expanded, "false");
   assert.ok(landing.top >= landing.headerBottom - 1 && landing.top < landing.height, `anchor is obscured: ${JSON.stringify(landing)}`);
   await page.keyboard.press("Tab");
-  const next = await page.evaluate(() => ({ id: document.activeElement.id, inside: Boolean(document.activeElement.closest("#lenses")), y: scrollY }));
+  const next = await page.evaluate(() => ({ id: document.activeElement.id, inside: Boolean(document.activeElement.closest("#films")), y: scrollY }));
   assert.ok(next.inside, `next Tab left the selected section: ${JSON.stringify(next)}`);
   assert.ok(next.y > landing.y - 200, "next Tab jumped to the hero");
   await page.goBack({ waitUntil: "load" });
   await page.waitForURL(`${base}${source}`);
   await page.goForward({ waitUntil: "load" });
-  await page.waitForURL(`${base}/#lenses`);
+  await page.waitForURL(`${base}/#films`);
   return { landing, next, back: source, forward: new URL(page.url()).hash };
 }
 
@@ -413,6 +480,344 @@ async function pdf(page, file, metadata, background) {
 }
 
 try {
+
+  for (const viewport of viewports.filter(item => item.label === "phone" || item.label === "desktop")) {
+    await check(`DIVE Sirius ${viewport.label}: inspect, branch, classify, reconsider, return`, () =>
+      withPage({ viewport: { width: viewport.width, height: viewport.height } }, `dive-${viewport.label}`, async page => {
+        await page.goto(base + article, { waitUntil: "load" });
+        const entry = page.locator(".diveEntryAction");
+        await entry.click();
+        const dialog = page.locator(".diveDialog");
+        await dialog.getByRole("button", { name: "Рассмотреть маркировку" }).click();
+        await dialog.getByRole("button", { name: "Сформулировать гипотезу" }).click();
+        await dialog.getByRole("button", { name: "Обычная случайность" }).click();
+        await dialog.getByRole("button", { name: "Выбрать способ проверки" }).click();
+        await dialog.getByRole("button", { name: "Сообщение", exact: true }).click();
+        await dialog.getByRole("button", { name: "Как сообщение", exact: true }).click();
+        await dialog.getByRole("button", { name: "Такое объяснение присутствует в тексте." }).click();
+        await dialog.getByRole("button", { name: "Независимая проверка", exact: true }).click();
+        await dialog.getByRole("button", { name: "Разные первоисточники", exact: true }).click();
+        assert.equal(await dialog.locator(".diveExperiment svg").getAttribute("aria-label"), "Три сообщения из трёх условно независимых источников");
+        await dialog.getByRole("button", { name: "Независимо проверяемая запись происхождения предмета." }).click();
+        await dialog.getByRole("button", { name: "Сообщение", exact: true }).click();
+        assert.equal(await dialog.getByRole("button", { name: "Такое объяснение присутствует в тексте." }).getAttribute("aria-pressed"), "true");
+        assert.equal(await dialog.getByRole("button", { name: "Как сообщение", exact: true }).getAttribute("aria-pressed"), "true");
+        await page.screenshot({ path: `${dir}/dive-${viewport.label}-branch.png` });
+        await dialog.getByRole("button", { name: "Соединить сведения" }).click();
+        for (const [i, label] of ["Наблюдение", "Сообщение", "Гипотеза"].entries()) {
+          await dialog.locator(".diveSort").nth(i).getByRole("button", {name: label, exact: true}).click();
+        }
+        await dialog.getByRole("button", {name:"Вернуться к первому выводу"}).click();
+        await dialog.getByRole("button", {name:"Недостаточно сведений",exact:true}).click();
+        await dialog.getByRole("button", {name:"Открыть итог"}).click();
+        await dialog.getByRole("heading",{name:"Вы открыли различие"}).waitFor();
+        await page.screenshot({path:`${dir}/dive-${viewport.label}-synthesis.png`});
+        await dialog.getByRole("button",{name:"Продолжить статью"}).click();
+        assert.equal(await dialog.evaluate(el => el.open), false);
+        assert.equal(await entry.evaluate(el => document.activeElement === el), true);
+        await entry.click();
+        await dialog.getByRole("heading",{name:"Вы открыли различие"}).waitFor();
+        await page.keyboard.press("Escape");
+        assert.equal(await dialog.evaluate(el => el.open), false);
+        return {viewport:viewport.label, resumed:true};
+      }));
+  }
+  // #152: follow the reader journey on both viewport classes, not an isolated
+  // component fixture. Screenshots are taken only after the actual actions.
+  for (const viewport of viewports.filter(item => item.label === "phone" || item.label === "desktop")) {
+    await check(`full article and SIRIUS round trip on ${viewport.label}`, () =>
+      withPage({ viewport: { width: viewport.width, height: viewport.height } }, `reader-dive-${viewport.label}`, async page => {
+        await page.goto(`${base}${article}?spoilers=full`);
+        await page.getByRole("link", { name: "Начать погружение" }).click();
+        await page.waitForURL(url => url.pathname === article + "/dive" && url.searchParams.get("spoilers") === "full" && url.searchParams.get("act") === "sirius");
+        // #152: the default dive is the investigation engine. The SIRIUS act
+        // announces itself and the return link carries the level back.
+        // The act rail collapses below its own disclosure, so the current act is
+        // asserted as attached; what the reader sees is the investigation body.
+        const currentAct = page.locator('[aria-current="step"]', { hasText: "01 / SIRIUS" });
+        await currentAct.waitFor({ state: "attached" });
+        assert.equal(await currentAct.textContent(), "01 / SIRIUS");
+        await page.locator("#investigation-title").waitFor({ state: "visible" });
+        await page.getByRole("link", { name: /Вернуться к чтению/ }).click();
+        await page.waitForURL(url => url.pathname === article && url.searchParams.get("spoilers") === "full");
+        await page.locator("#article-verdict").waitFor({ state: "attached" });
+        // The standalone room experience is still shipped behind ?legacy=1.
+        await page.goto(`${base}${article}/dive?legacy=1&act=sirius&spoilers=full`);
+        await page.locator('.diveStandalone[data-room="sirius"]').waitFor();
+      }));
+
+    await check(`reader journey ${viewport.label}: entry, opening, evidence, full text and legacy links`, () =>
+      withPage({ viewport: { width: viewport.width, height: viewport.height } }, `reader-${viewport.label}`, async page => {
+        await page.goto(base, { waitUntil: "load" });
+        const entry = page.locator('a.observatoryCta[href="#films"]').filter({ hasText: "Выбрать фильм" });
+        assert.equal(await entry.count(), 1, "one primary immersive entry");
+        // РЕД.49: the owner asked for no trailing period on the headline.
+        assert.equal(await page.locator(".observatoryHero h1").innerText().then(s=>s.replace(/\s+/g," ").trim()),"Look beyond the frame");
+        assert.equal(await page.locator(".observatoryPromise").textContent(),"Здесь кино становится исследованием.");
+        assert.equal(await page.locator(".observatoryHero").getAttribute("data-art"),"observatory","the final hero art is present");
+        await page.locator(".observatoryPicture img").evaluate(img=>img.decode());
+        const artSrc=await page.locator(".observatoryPicture img").evaluate(img=>img.currentSrc);
+        assert.ok(viewport.width<=760 ? /-mobile\.webp/.test(artSrc) : /kling-hypnotic\.webp/.test(artSrc),
+          `responsive artwork selected: ${artSrc}`);
+        assert.ok(await entry.evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),"primary CTA remains above fold");
+        // The owner's contract (РЕД.40): both hero designs play the owner's own
+        // films — the Gemini arch and the Kling depth — through the seamless
+        // crossfade loop. The still plate underneath never drifts, and no
+        // programmatic light layers substitute for the owner's footage.
+        assert.equal(await page.locator(".observatoryVideo").count(),0,"no legacy background video");
+        const plateAnim=await page.locator(".observatoryPicture img").evaluate(img=>getComputedStyle(img).animationName);
+        assert.equal(plateAnim,"none","the artwork plate is never animated");
+        assert.equal(await page.locator(".observatoryCaustics").count(),0,"no programmatic caustic substitute: the owner's film is the motion");
+        assert.equal(await page.locator(".heroDepthVideo").count(),2,"depth plays the owner's Kling film as a seamless two-copy loop");
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true,"hero fits viewport");
+        await assertNeutralSurface(page.locator(".siteHeader"), "observatory header");
+        await assertNeutralSurface(entry, "observatory primary action");
+        await page.screenshot({path:`${dir}/observatory-${viewport.label}.png`});
+        assert.equal(await page.locator(".siteHeader a[href$='/dive']").count(), 0, "global navigation must not pick a film");
+        assert.equal(await page.locator(".lensStageSection, .characterGrid, .articleSection").count(),0,"journal does not embed a selected film's analysis");
+        await entry.click();
+        await page.waitForURL(url => url.pathname === "/" && url.hash === "#films");
+        await page.waitForFunction(() => document.activeElement?.id === "films");
+        const sectionFocus = await page.locator("#films").evaluate(el=>({ outline:getComputedStyle(el).outlineStyle, marker:getComputedStyle(el.querySelector("h2"),"::before").borderInlineStartWidth, keyboard:el.matches(":focus-visible") }));
+        assert.equal(sectionFocus.outline,"none","fragment focus must not frame the whole journal");
+        if(sectionFocus.keyboard) assert.ok(parseFloat(sectionFocus.marker)>=3,"visible focus marker at journal heading");
+        const selectedFilm = page.locator(`#films a.filmRow[href="${article}"]`);
+        await selectedFilm.scrollIntoViewIfNeeded();
+        await selectedFilm.locator("img").evaluate(img=>img.decode());
+        await assertNeutralSurface(selectedFilm, "journal film card");
+        await page.screenshot({path:`${dir}/journal-${viewport.label}-selection.png`});
+        await selectedFilm.click();
+        await page.waitForURL(url => url.pathname === article && !url.search);
+        await page.locator(".articleSection").first().waitFor({state:"visible"});
+        assert.equal(await page.locator(".articleSection").count(),1,"first reading stays spoiler-free");
+        await page.screenshot({path:`${dir}/journal-${viewport.label}-first-reading.png`});
+        await page.goBack({waitUntil:"load"});
+        await page.waitForURL(url => url.pathname === "/" && url.hash === "#films");
+        assert.ok(await selectedFilm.evaluate(el=>{const box=el.getBoundingClientRect();return box.bottom>0&&box.top<innerHeight;}),"Back returns to the selected card");
+        await selectedFilm.click();
+        await page.waitForURL(url => url.pathname === article && !url.search);
+        await page.locator(`.articleHeaderLinks a[href^="${article}/dive"]`).click();
+        await page.waitForURL(url => url.pathname === article + "/dive");
+        await page.locator('[aria-current="step"]', { hasText: "01 / SIRIUS" }).waitFor({ state: "attached" });
+        await page.locator("#investigation-title").waitFor({ state: "visible" });
+        assert.equal(await page.locator("h1").count(), 1);
+        assert.equal(await page.locator("#article-verdict").count(), 0);
+        // The engine paints nothing itself: the act sits on the page surface, so
+        // every painted surface inside <main> must stay neutral and imageless.
+        // A colour read while a transition is still interpolating is not the palette
+        // the reader ends up with: firefox once reported rgb(34, 33, 40) on a run
+        // whose successor, with the same invariant and the same product, was clean.
+        // Sample until two reads a beat apart agree, then judge that settled set.
+        const painted = await page.evaluate(async () => {
+          const snapshot = () => {
+            const main = document.querySelector("main");
+            if (!main) return [];
+            const seen = [];
+            for (const element of [main, ...main.querySelectorAll("*")]) {
+              const css = getComputedStyle(element);
+              if (css.backgroundColor === "rgba(0, 0, 0, 0)") continue;
+              if (css.backgroundColor === "transparent") continue;
+              const kind = element.tagName.toLowerCase()
+                + (element.id ? "#" + element.id : "")
+                + (typeof element.className === "string" && element.className.trim()
+                  ? "." + element.className.trim().split(/\s+/)[0] : "")
+                + (element.getAttribute("type") ? "[type=" + element.getAttribute("type") + "]" : "");
+              const same = seen.find(item => item.background === css.backgroundColor && item.image === css.image);
+              if (same) { same.owners.add(kind); continue; }
+              seen.push({ background: css.backgroundColor, image: css.backgroundImage, owners: new Set([kind]) });
+            }
+            return seen;
+          };
+          const signature = list => list.map(item => item.background + "|" + item.image).sort().join(";");
+          let settled = snapshot();
+          let stable = false;
+          for (let attempt = 0; attempt < 20; attempt += 1) {
+            await new Promise(resolve => setTimeout(resolve, 150));
+            const current = snapshot();
+            if (signature(current) === signature(settled)) { settled = current; stable = true; break; }
+            settled = current;
+          }
+          return {
+            painted: settled.map(item => ({ background: item.background, image: item.image, owners: [...item.owners] })),
+            stable,
+          };
+        });
+        // If three seconds of sampling never agreed, the report must say so: a verdict
+        // read off a moving surface is a weaker claim, and the next reader of this
+        // failure should not have to guess which one it was.
+        const colourNote = painted.stable ? "" : " (the surface set was still changing after 3 s)";
+        assert.ok(painted.painted.length > 0, "SIRIUS act: expected the investigation to paint a surface");
+        for (const surface of painted.painted) {
+          const match = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(surface.background);
+          assert.ok(match, `SIRIUS act: expected an opaque interface surface, got ${surface.background} on ${surface.owners.join(", ")}${colourNote}`);
+          const channels = match.slice(1).map(Number);
+          assert.ok(Math.max(...channels) <= 40 && Math.max(...channels) - Math.min(...channels) <= 2,
+            `SIRIUS act: black palette drift: ${surface.background} on ${surface.owners.join(", ")}${colourNote}`);
+          assert.equal(surface.image, "none", "SIRIUS act: unexpected interface background image");
+        }
+        await page.screenshot({path:`${dir}/dive-${viewport.label}-standalone.png`});
+        // The three-room SIRIUS → FEAR → MEMORY walk below is the standalone
+        // experience, shipped behind ?legacy=1 since #152; enter it explicitly
+        // and at the level the reader actually carries from the journal.
+        // The walk needs two rooms in one session, and at NONE the standalone
+        // experience has no FEAR room — so it starts with early spoilers, which
+        // is exactly what «Продолжить в FEAR» announces to the reader.
+        await page.goto(`${base}${article}/dive?legacy=1&act=sirius&spoilers=minor`);
+        await page.locator(".diveStandalone .diveJourney").waitFor({ state: "visible" });
+        // The next room stays mounted but hidden until SIRIUS is finished: the
+        // invariant is what the reader can see, not what exists in the DOM.
+        assert.equal(await page.locator(".fearJourney").isVisible(),false,"fear is not shown before consent");
+        const sirius = page.locator(".diveStandalone .diveJourney");
+        await sirius.getByRole("button",{name:"Рассмотреть маркировку"}).click();
+        await sirius.getByRole("button",{name:"Сформулировать гипотезу"}).click();
+        await sirius.getByRole("button",{name:"Недостаточно сведений",exact:true}).click();
+        await sirius.getByRole("button",{name:"Выбрать способ проверки"}).click();
+        await sirius.getByRole("button",{name:"Предмет",exact:true}).click();
+        await sirius.getByRole("button",{name:"На приборе видна надпись.",exact:true}).click();
+        await sirius.getByRole("button",{name:"Соединить сведения"}).click();
+        for (const [i,label] of ["Наблюдение","Сообщение","Гипотеза"].entries()) {
+          await sirius.locator(".diveSort").nth(i).getByRole("button",{name:label,exact:true}).click();
+        }
+        await sirius.getByRole("button",{name:"Вернуться к первому выводу"}).click();
+        await sirius.getByRole("button",{name:"Недостаточно сведений",exact:true}).click();
+        await sirius.getByRole("button",{name:"Открыть итог"}).click();
+        await sirius.getByRole("button",{name:"Продолжить в FEAR"}).click();
+        const fear = page.locator(".fearJourney");
+        await fear.waitFor({ state: "visible" });
+        await fear.getByRole("button",{name:"Отложить переправу",exact:true}).click();
+        await fear.getByRole("button",{name:"Открыть прошлое героя"}).click();
+        await fear.getByRole("button",{name:"Изменить условия"}).click();
+        await fear.getByRole("button",{name:"Приемлемые по проверке",exact:true}).click();
+        await fear.getByRole("button",{name:"Есть независимая проверка",exact:true}).click();
+        await fear.getByRole("button",{name:"Проверить условия и попросить помощи",exact:true}).click();
+        await assertNeutralSurface(page.locator(".diveStandalone"), "FEAR room");
+        await page.screenshot({path:`${dir}/dive-${viewport.label}-fear.png`});
+        await fear.getByRole("button",{name:"Сопоставить решения"}).click();
+        await fear.getByRole("button",{name:"Завершить второе погружение"}).click();
+        assert.equal(await page.locator(".diveRoomRail").getByText("Исследовано",{exact:true}).count(),2);
+        await fear.getByRole("button",{name:"Вернуться в SIRIUS"}).click();
+        assert.equal(await sirius.getByRole("heading",{name:"Вы открыли различие"}).isVisible(),true);
+        await page.locator(".diveRoomRail").getByRole("button",{name:/FEAR/}).click();
+        assert.equal(await fear.getByRole("heading",{name:"Страх и свобода"}).isVisible(),true);
+        assert.equal(await fear.getByText("Вы изменили решение.",{exact:false}).isVisible(),true);
+        await page.locator(".diveRoomContinue").click();
+        const memory = page.locator(".memoryJourney");
+        await memory.getByRole("button",{name:"Семейный альбом",exact:true}).click();
+        await memory.getByRole("button",{name:"Фрагменты журналов",exact:true}).click();
+        const albumToggle=memory.locator(".memoryFragmentToggle").filter({hasText:"Семейный альбом"});
+        assert.equal(await albumToggle.getAttribute("aria-expanded"),"true");
+        await albumToggle.click();
+        assert.equal(await albumToggle.getAttribute("aria-expanded"),"false");
+        assert.equal(await albumToggle.getByText("Изучено",{exact:true}).count(),1,"closing does not erase the read mark");
+        assert.equal(await memory.locator(".diveInstrumentReadout").getByText("2 / 2 изучено",{exact:true}).count(),1);
+        assert.equal(await memory.getByRole("button",{name:"Собрать два фрагмента"}).isEnabled(),true,"read history survives disclosure closing");
+        await memory.getByRole("button",{name:"Собрать два фрагмента"}).click();
+        await memory.getByRole("button",{name:"Фрагменты журналов",exact:true}).click();
+        await memory.getByRole("button",{name:"Семейная преемственность",exact:true}).click();
+        await memory.getByRole("button",{name:"Право на собственную историю",exact:true}).click();
+        await assertNeutralSurface(page.locator(".diveStandalone"), "MEMORY room");
+        await page.screenshot({path:`${dir}/dive-${viewport.label}-memory.png`});
+        await memory.getByRole("button",{name:"Сопоставить прочтения"}).click();
+        await memory.getByRole("button",{name:"Завершить третье погружение"}).click();
+        await page.getByRole("button",{name:"Мои открытия"}).click();
+        assert.equal(await page.locator(".diveJournalItem").count(),3);
+        assert.equal(await page.locator(".diveJournalSynthesis").count(),1);
+        await assertNeutralSurface(page.locator(".diveAtlasJournal"), "opened discovery journal");
+        await page.screenshot({path:`${dir}/dive-${viewport.label}-atlas.png`});
+        await memory.getByRole("button",{name:"Предыдущий слой"}).click();
+        assert.equal(await page.locator(".diveJournalItem").count(),2,"revising a completed room invalidates its old journal entry");
+        await memory.getByRole("button",{name:"Семейная преемственность",exact:true}).click();
+        await memory.getByRole("button",{name:"Сопоставить прочтения"}).click();
+        await memory.getByRole("button",{name:"Завершить третье погружение"}).click();
+        assert.equal(await page.locator(".diveJournalItem").count(),3,"the revised discovery replaces the old result");
+        await page.goto(base + article + "/dive", {waitUntil:"load"});
+        // The modern dive returns through its own link; the legacy room's
+        // ".diveStandaloneRead" is covered by the round-trip check.
+        await page.getByRole("link", { name: /Вернуться к чтению/ }).click();
+        await page.waitForURL(url => url.pathname === article && !url.search);
+        await page.locator(".readingOutlineTrigger").waitFor({ state: "visible" });
+        assert.equal(await page.locator("h1").count(), 1);
+        assert.equal(await page.locator(".articleSection").count(), 1, "opening is the only projected chapter");
+        assert.ok(await page.locator("#truman-article-method-title").isVisible());
+        assert.equal(await page.locator("#article-verdict").count(), 0);
+        assert.equal(await page.locator(".filmReadingAppendix").evaluate(el => el.open), false);
+        await page.screenshot({ path: `${dir}/reader-${viewport.label}-entry.png` });
+
+        const paragraph = page.locator("#truman-article-method-2");
+        const support = paragraph.locator("xpath=following-sibling::details[1]");
+        await support.locator("summary").click();
+        assert.equal(await support.evaluate(el => el.open), true);
+        assert.ok(await support.locator("a[href*='#evidence-']").first().isVisible());
+        assert.equal(new URL(page.url()).pathname, article);
+        await assertNeutralSurface(support.locator("summary"), "opened evidence disclosure");
+        await page.screenshot({ path: `${dir}/reader-${viewport.label}-evidence.png` });
+        await support.locator("summary").click();
+
+        const next = page.locator(".articleReveal a.buttonPrimary");
+        const nextUrl = new URL(await next.getAttribute("href"), base);
+        await next.click();
+        await page.waitForURL(url => url.searchParams.get("spoilers") === nextUrl.searchParams.get("spoilers") && url.hash === nextUrl.hash);
+        assert.ok(await page.locator(".articleSection").count() > 1);
+        assert.equal(await page.locator("#article-verdict").count(), 0);
+
+        await paragraph.evaluate(el => el.scrollIntoView({ block: "start" }));
+        await page.locator(".readingOutlineTrigger").click();
+        const activeParagraph = await page.evaluate(() => [...document.querySelectorAll("[data-reading-block]")].filter(el => el.getBoundingClientRect().top <= innerHeight * 0.28).at(-1)?.id);
+        assert.ok(activeParagraph, "a paragraph is in the reading position");
+        await page.locator(".readingOutlinePanel .readingOutlineFull").click();
+        await page.waitForURL(url => url.searchParams.get("spoilers") === "full" && url.hash === "#" + activeParagraph);
+        await page.locator("#article-verdict").waitFor({ state: "attached" });
+        await page.waitForFunction(id => {
+          const el = document.getElementById(id);
+          const rect = el?.getBoundingClientRect();
+          return rect && rect.top < innerHeight && rect.bottom > 0;
+        }, activeParagraph);
+        await page.screenshot({ path: `${dir}/reader-${viewport.label}-full-resumed.png` });
+
+        const promise = page.locator("#truman-article-duel-promise");
+        const sides = promise.locator(".articleDuelSide");
+        assert.equal(await sides.count(), 3);
+        for (const side of await sides.all()) {
+          await side.locator("summary").click();
+          assert.equal(await side.evaluate(el => el.open), true);
+          assert.ok(await side.locator("p").isVisible());
+        }
+        await page.screenshot({ path: `${dir}/reader-${viewport.label}-perspectives.png` });
+        assert.equal(await page.locator(".articleSceneStill").count(), 17);
+        const duplicateIds = await page.locator(".articleShell [id]").evaluateAll(elements => {
+          const seen = new Set(); return elements.map(el => el.id).filter(id => seen.has(id) || !seen.add(id));
+        });
+        assert.deepEqual(duplicateIds, []);
+        // #152 inserted the claim ledger between the argument and its frames, so
+        // the invariant is the section and the document order, not adjacency.
+        const argumentOrder = await page.evaluate(() => {
+          const argument = document.getElementById("truman-article-machine-rain");
+          const still = document.getElementById("truman-article-anchor-rain");
+          if (!argument || !still) return null;
+          return {
+            argumentSection: argument.closest("section")?.id ?? null,
+            stillSection: still.closest("section")?.id ?? null,
+            stillFollows: Boolean(argument.compareDocumentPosition(still) & Node.DOCUMENT_POSITION_FOLLOWING),
+          };
+        });
+        assert.equal(argumentOrder?.stillSection, "truman-article-machine", "rain sits in the machine section");
+        assert.equal(argumentOrder?.argumentSection, argumentOrder?.stillSection, "rain and its argument share a section");
+        assert.ok(argumentOrder?.stillFollows, "rain follows its own argument");
+
+        for (const id of ["truman-article-craft-windows","truman-article-corrections"]) {
+          await page.goto(`${base}${article}?spoilers=full#${id}`, {waitUntil:"load"});
+          await page.waitForFunction(target=>document.getElementById(target)?.open===true,id);
+          assert.ok(await page.locator(`#${id} table`).isVisible(),"a real evidence deep link reveals its native table");
+          await assertNeutralSurface(page.locator(`#${id} .articleTableViewport`), "evidence table frame");
+        }
+        await page.goto(`${base}${legacyArticle}?spoilers=FULL#truman-article-method-2`, { waitUntil: "load" });
+        await page.waitForURL(url => url.pathname === article && url.searchParams.get("spoilers") === "full" && url.hash === "#truman-article-method-2");
+        await page.goto(`${base}${article}#evidence-truman-ev-light`, { waitUntil: "load" });
+        await page.waitForFunction(() => document.getElementById("film-evidence-appendix")?.open === true);
+        assert.ok(await page.locator("#evidence-truman-ev-light").isVisible());
+        return { resumed: activeParagraph, legacy: true, viewport: viewport.label };
+      }));
+  }
   for (const viewport of viewports) {
     await check(`outline ${viewport.label}: real wheel, panel, Escape, every link`, () =>
       withPage({ viewport: { width: viewport.width, height: viewport.height } }, `outline-${viewport.label}`, page => testOutline(page, viewport)));
@@ -446,27 +851,115 @@ try {
     }
     return measured;
   });
-  await check("homepage: single character card fills its desktop grid", () =>
-    withPage({ viewport: { width: 1440, height: 900 } }, "character-grid", async page => {
-      await page.goto(`${base}/`, { waitUntil: "load" });
-      const grid = page.locator(".characterGridSingle");
-      assert.equal(await grid.locator(".characterCard").count(), 1, "fixture must contain one character card");
-      // Next/Image marks this below-the-fold editorial image loading="lazy".
-      // A screenshot does not guarantee image decode completed in Chromium;
-      // scroll the real element into view and require native image decoding.
-      // Broken URLs/decode still reject rather than passing a placeholder.
-      const characterImage = grid.locator(".characterCard img");
-      await characterImage.scrollIntoViewIfNeeded();
-      await characterImage.evaluate(image => image.decode());
-      await grid.screenshot({ path: `${dir}/single-character-card.png` });
-      const sizes = await grid.evaluate(element => ({
-        grid: element.getBoundingClientRect().width,
-        card: element.querySelector(".characterCard").getBoundingClientRect().width,
-        imageWidth: element.querySelector("img")?.naturalWidth,
-      }));
-      assert.ok(sizes.card / sizes.grid > 0.98, `single card leaves an empty column: ${JSON.stringify(sizes)}`);
-      assert.ok(sizes.imageWidth > 0, "character image did not load");
-      return sizes;
+  await check("journal card stays spoiler-free while the catalogue carries the jacket", () =>
+    withPage({ viewport: { width: 1440, height: 900 } }, "journal-card-parity", async page => {
+      await page.goto(`${base}/#films`, { waitUntil: "load" });
+      const card = page.locator(`#films a.filmRow[href="${article}"]`);
+      await card.waitFor({state:"visible"});
+      // D03: the home reel states status only — never teaser or analysis.
+      assert.equal(await card.locator(".filmRowTeaser").count(),0,"journal card must not carry jacket copy");
+      assert.equal(await page.locator("#films .filmFilter").count(),0,"one published film needs no search");
+      assert.match(await card.innerText(), /опубликовано/i);
+      await page.goto(`${base}/films`, { waitUntil: "load" });
+      const catalogueCard = page.locator(`a.filmRow[href="${article}"]`);
+      const jacket = await catalogueCard.locator(".filmRowTeaser").innerText();
+      assert.ok(jacket.trim().length > 0, "the catalogue carries the published jacket");
+      assert.ok(await catalogueCard.locator(".filmRowTeaser").isVisible(), "jacket copy is visible in the catalogue");
+      return {jacket};
+    }));
+  // The hero motion contract is proven with motion ON (the reader journey above
+  // runs under reduced motion, where the plate is still by definition). Here the
+  // caustic light must animate while the plate itself never does: a scaling or
+  // translating plate would make the whale swim, the exact regression the owner
+  // rejected. No background video is shipped — motion is lighter than the image.
+  await check("hero motion contract: still plate, owner's films via seamless loop", () =>
+    withPage({ viewport: { width: 1440, height: 900 }, reducedMotion:"no-preference" }, "hero-motion", async page => {
+      await page.goto(base, { waitUntil:"load" });
+      await page.locator(".observatoryHero[data-motion='on']").waitFor();
+      assert.equal(await page.locator(".observatoryVideo").count(),0,"no legacy background video");
+      const plateAnim=await page.locator(".observatoryPicture img").evaluate(img=>getComputedStyle(img).animationName);
+      assert.equal(plateAnim,"none","the artwork plate is never animated");
+      assert.equal(await page.locator(".observatoryCaustics").count(),0,"no programmatic caustic substitute: the owner's film is the motion");
+      // РЕД.49: Depth is the sole start cover — the arch film and its switcher
+      // were removed at the owner's request, so exactly one film ships twice.
+      assert.equal(await page.locator(".heroSceneVideo").count(),0,"no arch film remains");
+      assert.equal(await page.locator(".heroSceneSwitch").count(),0,"no cover switcher remains");
+      assert.equal(await page.locator(".heroDepthVideo").count(),2,"depth plays the owner's Kling film as a seamless two-copy loop");
+      await page.locator(".heroDepthVideo[data-playing]").first().waitFor({timeout:8000});
+      const depthSrc=await page.locator(".heroDepthVideo").first().evaluate(v=>v.getAttribute("src"));
+      assert.match(depthSrc,/^\/covers\/kling-hypnotic-motion\.mp4(\?|$)/,"depth source is the owner's Kling film");
+      return {plateAnim,depthSrc};
+    }));
+  await check("journal emblem is a single frozen video surface with natural playback", () =>
+    withPage({ viewport: { width: 1440, height: 900 }, reducedMotion:"no-preference" }, "emblem-hover", async page => {
+      await page.goto(base, { waitUntil:"load" });
+      const brand=page.locator(".siteHeader .brand");
+      const video=page.locator(".brandEmblemVideo");
+      assert.equal(await video.count(),1,"one surface even before hover");
+      assert.equal(await video.getAttribute("src"),null,"no video requested on cold entry");
+      assert.equal(await video.getAttribute("poster"),"/art/caustics-emblem.png");
+      assert.equal(await brand.locator("img").count(),0,"no mismatched overlaid image");
+      await page.waitForFunction(()=>Boolean(document.documentElement.dataset.experienceMode));
+      const bounds=await video.boundingBox();
+      await brand.hover();
+      await page.waitForFunction(()=>{const v=document.querySelector(".brandEmblemVideo");return v && !v.paused && v.currentTime>.6;});
+      const details=await video.evaluate(v=>({muted:v.muted,loop:v.loop,width:v.videoWidth,height:v.videoHeight,duration:v.duration,opacity:getComputedStyle(v).opacity,transform:getComputedStyle(v).transform,filter:getComputedStyle(v).filter}));
+      assert.ok(details.muted && details.loop && details.width===144 && details.height===144);
+      assert.ok(details.duration >= 10.6 && details.duration <= 10.9,"full motion plus encoded seam");
+      assert.equal(details.opacity,"1");
+      assert.equal(details.transform,"none");
+      assert.equal(details.filter,"none");
+      assert.deepEqual(await video.boundingBox(),bounds,"hover cannot change position or size");
+      await video.screenshot({path:`${dir}/emblem-playing.png`});
+      await page.waitForFunction(()=>{const v=document.querySelector(".brandEmblemVideo");return v && !v.paused && v.currentTime>9.7;},undefined,{timeout:15000});
+      await page.waitForFunction(()=>{const v=document.querySelector(".brandEmblemVideo");return v && !v.paused && v.currentTime<1;});
+      await page.waitForFunction(()=>document.querySelector(".brandEmblemVideo").currentTime>1.5);
+      await page.mouse.move(400,200);
+      await page.waitForFunction(()=>document.querySelector(".brandEmblemVideo").paused);
+      const frozen=await video.evaluate(v=>v.currentTime);
+      await page.waitForTimeout(300);
+      assert.ok(Math.abs((await video.evaluate(v=>v.currentTime))-frozen)<.04,"frame freezes without a seek or substitution");
+      await video.screenshot({path:`${dir}/emblem-frozen.png`});
+      await brand.hover();
+      await page.waitForFunction(t=>{const v=document.querySelector(".brandEmblemVideo");return v && !v.paused && v.currentTime>t+.2;},frozen);
+      await page.mouse.move(400,200);
+      for(let i=0;i<5;i++){await brand.hover();await page.mouse.move(400,200);}
+      await brand.hover();
+      await page.waitForFunction(()=>!document.querySelector(".brandEmblemVideo").paused);
+      await page.emulateMedia({reducedMotion:"reduce"});
+      await page.waitForFunction(()=>document.querySelector(".brandEmblemVideo").paused);
+      await page.emulateMedia({reducedMotion:"no-preference"});
+      await page.waitForFunction(()=>document.documentElement.dataset.reducedMotion==="false");
+      assert.ok(await video.evaluate(v=>v.paused),"restoring motion cannot restart an old hover");
+      await page.mouse.move(400,200);
+      return details;
+    }));
+  await check("touch and reduced-motion entry keep the emblem as its poster", () =>
+    withPage({ viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce" },"emblem-static-mobile",async page=>{
+      await page.goto(base,{waitUntil:"load"});
+      const brand=page.locator(".siteHeader .brand"), video=page.locator(".brandEmblemVideo");
+      await brand.hover();
+      assert.equal(await video.getAttribute("src"),null);
+      assert.ok(await video.evaluate(v=>v.paused));
+      const rect=await brand.boundingBox();
+      assert.ok(rect.width>=44 && rect.height>=44,"mobile link remains a usable target");
+      await video.screenshot({path:`${dir}/emblem-mobile.png`});
+    }));
+  await check("desktop navigation reselects the journal fragment with keyboard focus", () =>
+    withPage({ viewport: { width: 1440, height: 900 } }, "journal-desktop-navigation", async page => {
+      await page.goto(`${base}/#films`, { waitUntil: "load" });
+      await page.evaluate(()=>window.scrollTo(0,0));
+      const link=page.locator('.siteNav a[href="/#films"]');
+      await link.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForFunction(()=>document.activeElement?.id==="films");
+      const focus=await page.locator("#films").evaluate(el=>({top:el.getBoundingClientRect().top, header:document.querySelector(".siteHeader").getBoundingClientRect().bottom, keyboard:el.matches(":focus-visible"), outline:getComputedStyle(el).outlineStyle, marker:getComputedStyle(el.querySelector("h2"),"::before").borderInlineStartWidth}));
+      assert.ok(focus.top>=focus.header-1 && focus.top<900,"journal destination stays below header");
+      assert.equal(focus.outline,"none");
+      assert.ok(focus.keyboard && parseFloat(focus.marker)>=3,"keyboard destination remains visible");
+      await page.keyboard.press("Tab");
+      assert.ok(await page.evaluate(()=>document.activeElement?.matches("#films .filmRow")),"next Tab reaches the first film");
+      return focus;
     }));
   await check("footer: settings panel is opaque over underlying text", () =>
     withPage({ viewport: { width: 390, height: 844 } }, "footer-settings", async page => {
@@ -474,14 +967,16 @@ try {
       await page.locator(".experienceControls summary").click();
       const panel = page.locator(".experienceControlsPanel");
       await panel.waitFor({ state: "visible" });
-      const background = await panel.evaluate(element => getComputedStyle(element).backgroundColor);
-      assert.equal(background, "rgb(5, 5, 5)");
+      const { background } = await assertNeutralSurface(panel, "quality settings panel");
+      assert.match(background, /^rgb\(\d+,\s*\d+,\s*\d+\)$/, "settings must remain opaque, independently of the editorial palette");
+      const summary=page.locator(".experienceControls summary");
+      assert.ok(await summary.getByText("Авто",{exact:true}).isVisible(),"normal settings show a human-readable mode");
       await page.screenshot({ path: `${dir}/footer-settings.png` });
       return { background };
     }));
   await check("menu: Escape returns focus; a repeated same-hash link scrolls back to the section", () =>
     withPage({ viewport: { width: 390, height: 844 } }, "menu-repeat", async page => {
-      await page.goto(`${base}/#lenses`, { waitUntil: "load" });
+      await page.goto(`${base}/#films`, { waitUntil: "load" });
       const trigger = page.locator(".menuButton");
       await trigger.waitFor({ state: "visible" });
       await trigger.focus();
@@ -494,12 +989,12 @@ try {
       await page.mouse.wheel(0, -900);
       await page.waitForTimeout(150);
       await trigger.click();
-      await page.locator('#site-menu a[href="/#lenses"]').click();
-      await page.waitForFunction(() => document.activeElement?.id === "lenses" && document.querySelector("#lenses").getBoundingClientRect().top < innerHeight);
-      const result = await page.evaluate(() => ({ top: document.querySelector("#lenses").getBoundingClientRect().top, header: document.querySelector(".siteHeader").getBoundingClientRect().bottom }));
+      await page.locator('#site-menu a[href="/#films"]').click();
+      await page.waitForFunction(() => document.activeElement?.id === "films" && document.querySelector("#films").getBoundingClientRect().top < innerHeight);
+      const result = await page.evaluate(() => ({ top: document.querySelector("#films").getBoundingClientRect().top, header: document.querySelector(".siteHeader").getBoundingClientRect().bottom }));
       assert.ok(result.top >= result.header - 1);
       await page.keyboard.press("Tab");
-      assert.ok(await page.evaluate(() => Boolean(document.activeElement.closest("#lenses"))));
+      assert.ok(await page.evaluate(() => Boolean(document.activeElement.closest("#films"))));
       return result;
     }));
 
@@ -508,7 +1003,7 @@ try {
       await openArticle(page);
       await observeOutlineEvents(page);
       const trigger = page.locator(".readingOutlineTrigger");
-      const links = page.locator(".readingOutlinePanel a");
+      const links = page.locator('.readingOutlinePanel a[href^="#"]');
       const first = await links.first().getAttribute("href");
       const last = await links.last().getAttribute("href");
       const historyBefore = await page.evaluate(() => history.length);
@@ -547,7 +1042,7 @@ try {
         await observeOutlineEvents(page);
         const trigger = page.locator(".readingOutlineTrigger");
         const panel = page.locator(".readingOutlinePanel");
-        const hashes = await panel.locator("a").evaluateAll(links => links.map(link => link.hash));
+        const hashes = await panel.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.hash));
         const sectionIds = await page.locator(".articleSection").evaluateAll(sections => sections.map(section => `#${section.id}`));
         assert.ok(hashes.length > 0, `${level}: projected outline is empty`);
         assert.deepEqual(hashes, sectionIds, `${level}: outline includes a section outside the projection`);
@@ -570,10 +1065,10 @@ try {
       withPage({ viewport: { width: 390, height: 844 } }, "outline-modified-click", async (page, context) => {
         await openArticle(page, "NONE");
         await page.locator(".readingOutlineTrigger").click();
-        const hash = await page.locator(".readingOutlinePanel a").first().getAttribute("href");
+        const hash = await page.locator('.readingOutlinePanel a[href^="#"]').first().getAttribute("href");
         const [newPage] = await Promise.all([
           context.waitForEvent("page"),
-          page.locator(".readingOutlinePanel a").first().click({ modifiers: ["Control"] }),
+          page.locator('.readingOutlinePanel a[href^="#"]').first().click({ modifiers: ["Control"] }),
         ]);
         await newPage.waitForLoadState("domcontentloaded");
         const original = new URL(page.url());
@@ -602,7 +1097,7 @@ try {
       await openArticle(page);
       await observeOutlineEvents(page);
       const trigger = page.locator(".readingOutlineTrigger");
-      const hash = await page.locator(".readingOutlinePanel a").first().getAttribute("href");
+      const hash = await page.locator('.readingOutlinePanel a[href^="#"]').first().getAttribute("href");
       const headingId = await page.locator(`[id="${hash.slice(1)}"]`).getAttribute("aria-labelledby");
       await trigger.focus();
       await page.keyboard.press("Enter");
@@ -623,9 +1118,9 @@ try {
     withPage({ viewport: { width: 390, height: 844 }, reducedMotion: "no-preference" }, "outline-motion", async page => {
       await openArticle(page);
       await observeOutlineEvents(page);
-      await page.locator(".articleTableFigure").first().evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
+      await page.locator(".articleVerdictContext").last().locator("summary").scrollIntoViewIfNeeded();
       const trigger = page.locator(".readingOutlineTrigger");
-      const first = page.locator(".readingOutlinePanel a").first();
+      const first = page.locator('.readingOutlinePanel a[href^="#"]').first();
       const hash = await first.getAttribute("href");
       for (let attempt = 0; attempt < 2; attempt += 1) {
         if (attempt) {
@@ -650,9 +1145,10 @@ try {
       const before = await details.evaluateAll(items => items.map(item => item.open));
       assert.ok(before.length > 2 && before.every(open => !open));
       await page.emulateMedia({ media: "print" });
-      for (const selector of [".siteHeader", ".siteFooter", ".skipLink", ".articleVerdictCore"]) {
+      for (const selector of [".siteHeader", ".siteFooter", ".skipLink"]) {
         assert.equal(await page.locator(selector).first().evaluate(element => getComputedStyle(element).display), "none", `${selector} must not print`);
       }
+      assert.equal(await page.locator(".articleVerdictCore").count(), 0, "decorative verdict renderer is not part of the article");
       assert.ok(await page.locator(".articleVerdictGrid").isVisible(), "textual verdict must print");
       assert.equal(await page.locator(".articleClosing").evaluate(element => getComputedStyle(element).breakInside), "avoid",
         "the editorial kicker, heading and note must stay together when possible");
@@ -663,7 +1159,7 @@ try {
       assert.ok(contents.length > 10 && contents.every(item => item.visible), JSON.stringify(contents.filter(item => !item.visible)));
       assert.deepEqual(await details.evaluateAll(items => items.map(item => item.open)), before);
       await page.emulateMedia({ media: "screen" });
-      assert.ok(!(await page.locator(".articleVerdictContext").last().locator("li").first().isVisible()));
+      assert.ok(!(await page.locator(".articleQualifications li").first().isVisible()));
       return { closedDetails: before.length, printVisibleItems: contents.length };
     }));
 
@@ -726,7 +1222,7 @@ try {
             const file = `${theme}-${background ? "backgrounds" : "no-backgrounds"}-${opened ? "open" : "closed"}.pdf`;
             await withPage({ viewport: { width: 390, height: 844 }, colorScheme: theme }, `pdf-${file}`, async page => {
               await openArticle(page);
-              if (opened) await page.locator(".articleVerdictContext").last().locator("summary").click();
+              if (opened) await page.locator(".articleQualifications summary").click();
               const item = { level: "FULL", javascript: true, theme, opened };
               await pdf(page, file, item, background);
               if (!pdfManifest.fullSections.length) pdfManifest.fullSections = (await manifest(page)).sections;
@@ -746,10 +1242,10 @@ try {
             else {
               const fallback = page.locator('nav[aria-label="Разделы статьи без JavaScript"]');
               assert.ok(await fallback.isVisible());
-              const hashes = await fallback.locator("a").evaluateAll(links => links.map(link => link.hash));
+              const hashes = await fallback.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.hash));
               const ids = await page.locator(".articleSection").evaluateAll(sections => sections.map(section => `#${section.id}`));
               assert.deepEqual(hashes, ids);
-              await fallback.locator("a").last().click();
+              await fallback.locator('a[href^="#"]').last().click();
               assert.equal(new URL(page.url()).hash, ids.at(-1));
             }
             await pdf(page, `level-${level.toLowerCase()}-${javascript ? "js" : "nojs"}.pdf`, { level, javascript, theme: "dark", opened: false }, false);
@@ -766,10 +1262,10 @@ try {
       await page.goto(`${base}${article}?spoilers=FULL`, { waitUntil: "domcontentloaded" });
       const fallback = page.locator('nav[aria-label="Разделы статьи без JavaScript"]');
       assert.ok(await fallback.isVisible());
-      const hashes = await fallback.locator("a").evaluateAll(links => links.map(link => link.hash));
+      const hashes = await fallback.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.hash));
       const ids = await page.locator(".articleSection").evaluateAll(sections => sections.map(section => `#${section.id}`));
       assert.deepEqual(hashes, ids);
-      await fallback.locator("a").last().click();
+      await fallback.locator('a[href^="#"]').last().click();
       assert.equal(new URL(page.url()).hash, ids.at(-1));
       return { links: hashes.length };
     }));
@@ -784,5 +1280,9 @@ if (report.pageErrors.length || report.console.length || report.httpErrors.lengt
   save();
 }
 console.log(JSON.stringify({ browser: name, version: report.version, passed: report.results.length, failures: report.failures.length,
-  network: Object.groupBy(report.requests, request => request.kind), output: dir }, null, 2));
+  network: Object.groupBy(report.requests, request => request.kind),
+  // Excused noise is reported, not swallowed: a run that quietly accumulated
+  // skipped console lines or page errors would look cleaner than it was.
+  excused: { console: report.expectedConsole.length, pageErrors: report.expectedPageErrors.length },
+  output: dir }, null, 2));
 if (report.failures.length) process.exitCode = 1;

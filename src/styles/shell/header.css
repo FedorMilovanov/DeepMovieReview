@@ -24,9 +24,14 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  /* Centre inside both safe edges even when the insets are asymmetric. */
-  width: min(calc(100% - 2 * max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))), var(--container-max));
-  margin-inline: auto;
+  /* Full-bleed bar: the surface spans the whole viewport so the opaque scrolled
+     background never leaves a gap at the edges (the owner saw the page texture
+     show through beside the bar). The content stays centred within the container
+     via symmetric padding instead of a narrowed, centred box. */
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px), calc((100% - var(--container-max)) / 2));
   padding-block-start: env(safe-area-inset-top, 0px);
   display: flex;
   align-items: center;
@@ -61,10 +66,9 @@
   letter-spacing: 0.08em;
 }
 
-/* Drawn rather than typed: the letters are a monogram, not a word, and a text
-   node here would either join the link's accessible name or contradict it. */
+/* The emblem is decorative; visible and accessible names are textual. */
 .brandMark::before {
-  content: "DW";
+  content: none;
 }
 
 .brandText {
@@ -74,11 +78,14 @@
 .siteNav {
   display: flex;
   margin-inline-start: auto;
-  gap: clamp(0.9rem, 2vw, 2rem);
-  font-size: 0.78rem;
+  gap: clamp(1.1rem, 2.2vw, 2.2rem);
+  font-family: var(--font-meta);
+  font-weight: 500;
+  font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
 }
+.siteNav a { transition: color 0.25s ease; }
 
 .readingOutlineSlot:empty { display: none; }
 .readingOutlineSlot:not(:empty) { margin-inline-start: 1.25rem; }
@@ -97,9 +104,10 @@
   border: 1px solid var(--stroke-default);
   background: transparent;
   color: var(--ink-1);
-  font-size: 0.72rem;
+  font-family: var(--font-meta);
+  font-size: 0.66rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   cursor: pointer;
 }
 
@@ -144,3 +152,76 @@
     outline-offset: 2px;
   }
 }
+
+/* MOVIE V7 — stable header geometry, no old hover-video surface. */
+.siteHeader .brand.movieBrand { min-width:44px; min-height:44px; justify-content:center; flex-shrink:0; }
+.movieBrandMark { display:flex; align-items:center; gap:9px; flex:none; }
+.movieCamera { display:block; width:48px; height:auto; flex:none; color:#d2ba8c; overflow:visible; pointer-events:none; }
+.movieWordmark { display:block; width:170px; height:auto; flex:none; overflow:visible; pointer-events:none; }
+.movieTag { font-family:var(--font-body), Arial, sans-serif; font-weight:600; fill:#91b9d1; transition:fill .55s ease; }
+.movieBrandMark[data-active] .movieTag { fill:#b1d1e4; transition-delay:.30s; }
+.movieReel { transform-origin:0 0; transform-box:view-box; }
+.movieRecord,.movieLens,.movieBeam,.movieLensHalo { opacity:0; transition:opacity .42s ease; }
+.movieBrandMark[data-active] :is(.movieRecord,.movieLens,.movieBeam,.movieLensHalo) { opacity:1; transition-delay:.09s; }
+.movieGlass { opacity:.86; transition:opacity .42s ease; }
+.movieLensReflection { transition:opacity .45s ease; }
+.movieBrandMark[data-active] :is(.movieGlass,.movieLensReflection) { opacity:1; }
+.movieLetterDepth { opacity:.42; transition:opacity .5s ease; }
+.movieLetterRim { opacity:.38; transition:opacity .45s ease; }
+.movieLetterWarm { opacity:0; transition:opacity .65s ease; }
+.movieBrandMark[data-active] .movieLetterDepth { opacity:.7; }
+.movieBrandMark[data-active] .movieLetterRim { opacity:.64; }
+.movieBrandMark[data-active] .movieLetterWarm { opacity:.20; transition-delay:.22s; }
+.movieExposure { opacity:0; pointer-events:none; }
+.movieBrandMark[data-active] .movieLetter { animation:movieLetterArrival .56s cubic-bezier(.22,.7,.25,1) var(--movie-delay) both; }
+.movieBrandMark[data-active] .movieExposure { animation:movieExposurePass 1.38s linear .22s both; }
+.movieLetter:nth-child(1) { --movie-delay:.30s; }
+.movieLetter:nth-child(2) { --movie-delay:.55s; }
+.movieLetter:nth-child(3) { --movie-delay:.79s; }
+.movieLetter:nth-child(4) { --movie-delay:.95s; }
+.movieLetter:nth-child(5) { --movie-delay:1.08s; }
+@keyframes movieLetterArrival { 0%,100% { transform:translateY(0); } 35% { transform:translateY(-1px); } 72% { transform:translateY(-.22px); } }
+@keyframes movieExposurePass { 0% { transform:translateX(0); opacity:0; } 9% { opacity:.94; } 84% { opacity:.91; } 100% { transform:translateX(348px); opacity:0; } }
+.siteHeader .movieBrand:focus-visible { outline:2px solid var(--focus-color); outline-offset:3px; border-radius:4px; }
+@media (min-width:721px) and (max-width:1020px) {
+  .siteHeader:not([data-observatory]) .movieWordmark { width:144px; }
+  .siteHeader:not([data-observatory]) .movieCamera { width:40px; }
+}
+@media (max-width:720px) {
+  .movieBrandMark { gap:7px; }
+  .movieCamera { width:37px; }
+  .movieWordmark { width:144px; }
+}
+@media (max-width:360px) {
+  .movieBrandMark { gap:5px; }
+  .movieCamera { width:32px; }
+  .movieWordmark { width:126px; }
+}
+@media (prefers-reduced-motion:reduce),(forced-colors:active) {
+  .movieBrandMark * { animation:none!important; transition:none!important; }
+  .movieBrandMark :is(.movieExposure,.movieBeam,.movieLensHalo,.movieRecord,.movieLens,.movieLetterWarm) { opacity:0!important; }
+  .movieLetter { transform:none!important; }
+}
+@media (forced-colors:active) {
+  .movieCamera { color:CanvasText; }
+  .movieCamera [stroke]:not([stroke="none"]) { stroke:CanvasText; }
+  .movieCamera :is(path,circle)[fill]:not([fill="none"]) { fill:Canvas; }
+  .movieCamera .movieReel circle { fill:CanvasText; }
+  .movieLetterFace,.movieTag { fill:CanvasText!important; }
+  .movieLetterDepth,.movieLetterRim { display:none; }
+}
+.menuButton,.siteMenuFallback summary { border-radius:5px; background:var(--instrument-base); border-color:var(--instrument-line-strong); color:var(--instrument-text); }
+.menuButton svg { width:18px; height:18px; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; flex:none; }
+.menuButton[aria-expanded="true"] { border-color:var(--instrument-gold); background:var(--instrument-selected); color:var(--ink-1); }
+.siteMenu a[aria-current="page"],.siteMenuFallback a[aria-current="page"] { color:var(--instrument-gold); box-shadow:inset 2px 0 var(--instrument-gold); }
+.siteMenu a:hover,.siteMenuFallback a:hover { background:var(--instrument-raised); }
+@media (max-width:720px) {
+ .siteHeader .menuButton { display:inline-flex; align-items:center; gap:.4rem; padding:.55rem .65rem; }
+ .siteHeader .readingOutlineSlot:not(:empty) { min-width:0; }
+ .siteMenuFallback nav { background:var(--instrument-base); }
+}
+@media (max-width:360px) {
+ .siteHeader .menuButton { font-size:.66rem; padding:.5rem; gap:.25rem; }
+ .siteHeader .menuButton svg { width:14px; }
+}
+@media (forced-colors:active) { .menuButton[aria-expanded="true"],.siteMenu a[aria-current="page"] { outline:2px solid Highlight; outline-offset:-2px; } }

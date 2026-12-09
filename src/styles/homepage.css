@@ -5,3 +5,8 @@
 @import "./home/craft.css";
 @import "./home/discovery.css";
 @import "./home/responsive.css";
+
+@import "./home/observatory.css";
+@import "./home/cover-reel.css";
+@import "./home/lenses.css";
+@import "./home/plaque.css";

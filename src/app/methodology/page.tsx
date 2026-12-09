@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { getMainCover } from "@/data/observatory-artwork";
 
 export const metadata: Metadata = {
   title: "Методология",
   description:
-    "Как «Глубокие воды» разделяют мастерство фильма, историю, психологию, отношения, нарративный смысл, моральный анализ и библейский синтез.",
+    "Как MOVIE разделяет мастерство фильма, историю, психологию, отношения, нарративный смысл, моральный анализ и библейский синтез.",
   alternates: { canonical: "/methodology" },
 };
 
@@ -16,7 +17,7 @@ const lenses = [
   ["Нарративное разрешение", "Что история осуждает, делает дорогостоящим, ставит под вопрос, оставляет без осмысления, нормализует, вознаграждает или прославляет."],
   ["Форма и мастерство", "Как камера, монтаж, музыка, актёрская игра, жанр, юмор и точка зрения формируют давление эмпатии и подражания."],
   ["Моральная форенсика", "Действия, мотивы, знание, свобода, давление, ответственность, последствия, раскаяние и искупительное движение."],
-  ["Библейский взгляд", "Основанные на Писании принципы, тщательное применение, оговорки и итоговый синтез — прежде всего прозой."],
+  ["Библейский взгляд", "Основанные на Писании принципы, применение к конкретной сцене и итоговый синтез — прежде всего прозой."],
 ] as const;
 
 const axioms = [
@@ -63,7 +64,7 @@ export default function MethodologyPage() {
         <div className="sectionIndex">Методология / рабочая основа</div>
         <h1 id="methodology-title">Сначала понять фильм. Потом судить по доказательствам.</h1>
         <p className="sectionIntro">
-          «Глубокие воды» — не счётчик грехов и не один моральный балл. Метод разделяет: чем фильм является, что он
+          MOVIE — не счётчик грехов и не один моральный балл. Метод разделяет: чем фильм является, что он
           изображает, как он подаёт изображённое, что его герои знают и выбирают — и как всё это следует оценить в
           итоге.
         </p>
@@ -71,6 +72,18 @@ export default function MethodologyPage() {
           Публичная методология продолжает калиброваться. Текущие определения — открытая рабочая основа; они будут
           получать новые версии по мере того, как разборы реальных фильмов вскроют слабые места.
         </p>
+      </section>
+
+      {/* РЕД.49: the Arch cover left the homepage (Depth is the one start
+          screen) and found a home here — a gateway plate opening the method.
+          Static on purpose: this is a reading page, the image sets the tone
+          without competing with the text. It is a drawn illustration, not a
+          film still; the caption says so. */}
+      <section className="sectionShell methodologyArch" aria-label="Арка — вход в метод">
+        <figure className="methodologyArchPlate">
+          <picture><img src={getMainCover().poster} alt="" width={1280} height={720} loading="lazy" decoding="async" /></picture>
+          <figcaption>Арка — вход в метод. Рисунок: свет проходит сквозь форму, прежде чем стать смыслом.</figcaption>
+        </figure>
       </section>
 
       <section className="sectionShell sectionRule" aria-labelledby="axioms-title">
@@ -97,6 +110,28 @@ export default function MethodologyPage() {
               <p>{copy}</p>
             </article>
           ))}
+        </div>
+        {/* РЕД.54 / docs/118 §4: the position lives here once — a short paragraph,
+            the three questions under it, and the ordinary-scope rule as an
+            editor-facing frame. No verse, no banner, no defensive caveats. */}
+        <div className="methodologyBiblical">
+          <h3>Библейский взгляд</h3>
+          <p className="methodologyBiblicalText">
+            Мы не скрываем библейскую оценку. Смотрим, что фильм говорит о человеке и что
+            называет добром и злом, и судим по Писанию, а не по настроению. Принцип называем
+            прямо, показываем его на конкретной сцене, а двусмысленное называем двусмысленным,
+            не выбирая удобное прочтение. Оценка требует не громкости, а внимания: сначала то,
+            что видно в кадре, потом суждение.
+          </p>
+          <ol className="methodologyBiblicalQuestions">
+            <li>Что фильм называет добром и злом — и держится ли это различение до конца?</li>
+            <li>Кого он щадит, а кого делает виновным — не подменяет ли жалость суд?</li>
+            <li>Что он оставляет зрителю: вопрос, оправдание или привычку?</li>
+          </ol>
+          <p className="methodologyBiblicalScope">
+            Рамка для редакторов: обычное входит в разбор наравне с крайним — нормализованное,
+            социально бесконфликтное поведение проходит те же семь шагов, что и открытое зло.
+          </p>
         </div>
       </section>
 
