@@ -97,3 +97,42 @@ the `test` script, beside `tests/static-preview-assertion.test.mjs`.
 
 My branch does carry a `package.json` edit (two additive lines). Saying so
 plainly because D5 v1 was caught doing exactly that and hiding it.
+
+## D6-v2 — regenerated against the real candidate `8900dfce`
+
+The owner's critique was correct: D6 was measured on `34daf42a`, which is no
+longer the candidate. D6-v2 (`docs/123-AXIOM/D6-v2-on-8900dfce.patch`, 566 lines)
+is a diff from `8900dfce` to this branch and applies clean to exactly that head.
+
+**Measured on `8900dfce` itself, one build, two runtimes:**
+
+| | runtime ON | runtime OFF |
+|---|---|---|
+| `/robots.txt` | `Disallow: /` | `Disallow: /` |
+| `/sitemap.xml` | 0 URLs | 0 URLs |
+| `/` | `noindex` | `noindex` |
+| `/methodology` | `noindex` | `noindex` |
+| `/films` | **`index, follow`** | `noindex` |
+
+Two defects on the candidate, both frozen at build time: `robots.txt` and
+`sitemap.xml` are prerendered, so a production build made with indexing on serves
+`Disallow: /` and an empty sitemap forever; and `/films` contradicts `robots.txt`
+in the same response — `index, follow` on a page whose robots.txt disallows it.
+
+**With D6-v2 applied, same build:** ON → `Allow: /`, 5 sitemap URLs, `/methodology`
+`index, follow`, `/`, `/films`, `/` unmarked; OFF → `Disallow: /`, 0 URLs, every
+page `noindex`. No indexable route remains prerendered (`prerender-manifest.json`:
+only `_global-error`, `_not-found`, `icon.svg`, `apple-icon.png`).
+
+Guard PASS, 13/13 guard tests, runner 284/284 on the patched candidate tree.
+
+Files: `src/app/page.tsx` (force-dynamic; this also carries the frozen
+draft-card fix, so it must keep its comment — it is not SEO-only),
+`src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`,
+`src/app/methodology/page.tsx` (force-dynamic + generateMetadata reading the one
+switch), `scripts/assert-static-indexing-routes.mjs`,
+`tests/static-indexing-routes.test.mjs` — **no `package.json`**.
+
+MAX adds two tokens, deliberately not in the patch: `node
+scripts/assert-static-indexing-routes.mjs &&` into `build`, and
+`tests/static-indexing-routes.test.mjs` into `test`.
