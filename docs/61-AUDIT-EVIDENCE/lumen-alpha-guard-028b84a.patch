@@ -1,0 +1,42 @@
+diff --git a/scripts/lib/contrast-pixels.mjs b/scripts/lib/contrast-pixels.mjs
+index d4a4966..1ec3dc5 100644
+--- a/scripts/lib/contrast-pixels.mjs
++++ b/scripts/lib/contrast-pixels.mjs
+@@ -35,7 +35,10 @@ export function rectangleContrast(image, rectangle, foreground) {
+     // (254 !== 255 redlined run 48133385647's `/` on webkit alone while
+     // chromium and firefox passed the same route); the guard's purpose is to
+     // reject genuinely TRANSLUCENT backgrounds, whose captures land at <= 253.
+-    assert.ok(image.data[offset + 3] >= 254, "Background PNG must be opaque");
++    // The rejection still names the alpha it saw: "254 !== 255" is the evidence the
++    // capture manifest, its inspector and the run reports quote.
++    const backgroundAlpha = image.data[offset + 3];
++    assert.ok(backgroundAlpha >= 254, `Background PNG must be opaque\n\n${backgroundAlpha} !== 255`);
+     const rgb = [...image.data.subarray(offset, offset + 3)];
+     const key = rgb[0] * 65536 + rgb[1] * 256 + rgb[2];
+     let ratio = colors.get(key);
+diff --git a/tests/style-contract.test.mjs b/tests/style-contract.test.mjs
+index 5e488de..0cc1448 100644
+--- a/tests/style-contract.test.mjs
++++ b/tests/style-contract.test.mjs
+@@ -675,6 +675,21 @@ test("rendered contrast bounds use every background pixel, not averages or round
+   assert.throws(() => rectangleContrast(image, { x: 0, y: 0, width: 2, height: 1 }, [255, 255, 255, 0]));
+ });
+ 
++test("the opaque-background guard accepts the 1-LSB WebKit capture and names the alpha it rejects", async () => {
++  const { rectangleContrast } = await import("../scripts/lib/contrast-pixels.mjs");
++  const rectangle = { x: 0, y: 0, width: 2, height: 1 };
++  const capture = alpha => ({ width: 2, height: 1, data: Buffer.from([10, 20, 30, alpha, 10, 20, 30, alpha]) });
++  // 254 is the documented WebKit round-trip of a fully opaque pixel (254 !== 255
++  // redlined run 48133385647 on webkit alone); it must measure exactly like 255.
++  const opaque = rectangleContrast(capture(255), rectangle, [255, 255, 255, 1]);
++  assert.equal(rectangleContrast(capture(254), rectangle, [255, 255, 255, 1]).minimum, opaque.minimum);
++  // A genuinely translucent background is still refused, and the message carries
++  // the alpha: the capture manifest and its inspector read it.
++  for (const alpha of [253, 200, 0]) {
++    assert.throws(() => rectangleContrast(capture(alpha), rectangle, [255, 255, 255, 1]), new RegExp(`${alpha} !== 255`));
++  }
++});
++
+ test("contrast background isolation preserves color/currentColor paint and restores inline style", async () => {
+   const { maskTextPaint, restoreTextPaint } = await import("../scripts/lib/rendered-contrast.mjs");
+   const values = new Map([["color", "rgb(200, 200, 200)"], ["background-color", "currentColor"], ["-webkit-text-fill-color", "rgb(200, 200, 200)"]]);
