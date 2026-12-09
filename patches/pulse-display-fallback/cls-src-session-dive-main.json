@@ -1,0 +1,452 @@
+[
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session",
+  "width": 390,
+  "run": 0,
+  "cls": 0.0142,
+  "shifts": [
+   {
+    "t": 305,
+    "v": 0.0142,
+    "src": [
+     "DIV.aPnXNa_gateInner|149→152|h669→663",
+     "STRONG|16→15|h20→20",
+     "NULLNODE|[158,40,6,1]→[155,40,6,1]"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session",
+  "width": 390,
+  "run": 1,
+  "cls": 0.0142,
+  "shifts": [
+   {
+    "t": 163,
+    "v": 0.0142,
+    "src": [
+     "DIV.aPnXNa_gateInner|149→152|h669→663",
+     "STRONG|16→15|h20→20",
+     "NULLNODE|[158,40,6,1]→[155,40,6,1]"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session",
+  "width": 390,
+  "run": 2,
+  "cls": 0.0142,
+  "shifts": [
+   {
+    "t": 155,
+    "v": 0.0142,
+    "src": [
+     "DIV.aPnXNa_gateInner|149→152|h669→663",
+     "STRONG|16→15|h20→20",
+     "NULLNODE|[158,40,6,1]→[155,40,6,1]"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0013,
+  "shifts": [
+   {
+    "t": 187,
+    "v": 0.0013,
+    "src": [
+     "P.aPnXNa_gateStandfirst|324→328|h80→80",
+     "P.aPnXNa_gateNotice|458→460|h65→65",
+     "A.aPnXNa_secondaryAction|682→680|h48→48",
+     "P.aPnXNa_eyebrow|213→216|h14→14"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0013,
+  "shifts": [
+   {
+    "t": 199,
+    "v": 0.0013,
+    "src": [
+     "P.aPnXNa_gateStandfirst|324→328|h80→80",
+     "P.aPnXNa_gateNotice|458→460|h65→65",
+     "A.aPnXNa_secondaryAction|682→680|h48→48",
+     "P.aPnXNa_eyebrow|213→216|h14→14"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0013,
+  "shifts": [
+   {
+    "t": 160,
+    "v": 0.0013,
+    "src": [
+     "P.aPnXNa_gateStandfirst|324→328|h80→80",
+     "P.aPnXNa_gateNotice|458→460|h65→65",
+     "A.aPnXNa_secondaryAction|682→680|h48→48",
+     "P.aPnXNa_eyebrow|213→216|h14→14"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session?spoilers=minor",
+  "width": 390,
+  "run": 0,
+  "cls": 0.0083,
+  "shifts": [
+   {
+    "t": 311,
+    "v": 0.0083,
+    "src": [
+     "NAV.aPnXNa_movements|653→628|h98→98",
+     "P.aPnXNa_durationLine|766→741|h55→55",
+     "P.aPnXNa_durationLine|835→810|h44→44",
+     "SECTION.aPnXNa_movement|0→880|h0→20"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session?spoilers=minor",
+  "width": 390,
+  "run": 1,
+  "cls": 0.0083,
+  "shifts": [
+   {
+    "t": 406,
+    "v": 0.0083,
+    "src": [
+     "NAV.aPnXNa_movements|653→628|h98→98",
+     "P.aPnXNa_durationLine|766→741|h55→55",
+     "P.aPnXNa_durationLine|835→810|h44→44",
+     "SECTION.aPnXNa_movement|0→880|h0→20"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session?spoilers=minor",
+  "width": 390,
+  "run": 2,
+  "cls": 0.0083,
+  "shifts": [
+   {
+    "t": 357,
+    "v": 0.0083,
+    "src": [
+     "NAV.aPnXNa_movements|653→628|h98→98",
+     "P.aPnXNa_durationLine|766→741|h55→55",
+     "P.aPnXNa_durationLine|835→810|h44→44",
+     "SECTION.aPnXNa_movement|0→880|h0→20"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session?spoilers=minor",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0014,
+  "shifts": [
+   {
+    "t": 228,
+    "v": 0.0014,
+    "src": [
+     "P.aPnXNa_durationLine|810→789|h44→44",
+     "SECTION.aPnXNa_movement|0→884|h0→16",
+     "A|669→668|h44→44",
+     "NAV.siteNav|25→26|h26→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session?spoilers=minor",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0014,
+  "shifts": [
+   {
+    "t": 226,
+    "v": 0.0014,
+    "src": [
+     "P.aPnXNa_durationLine|810→789|h44→44",
+     "SECTION.aPnXNa_movement|0→884|h0→16",
+     "A|669→668|h44→44",
+     "NAV.siteNav|25→26|h26→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session?spoilers=minor",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0014,
+  "shifts": [
+   {
+    "t": 257,
+    "v": 0.0014,
+    "src": [
+     "P.aPnXNa_durationLine|810→789|h44→44",
+     "SECTION.aPnXNa_movement|0→884|h0→16",
+     "A|669→668|h44→44",
+     "NAV.siteNav|25→26|h26→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session/truman-session-02",
+  "width": 390,
+  "run": 0,
+  "cls": 0.0142,
+  "shifts": [
+   {
+    "t": 150,
+    "v": 0.0142,
+    "src": [
+     "DIV.aPnXNa_gateInner|149→152|h669→663",
+     "STRONG|16→15|h20→20",
+     "NULLNODE|[158,40,6,1]→[155,40,6,1]"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session/truman-session-02",
+  "width": 390,
+  "run": 1,
+  "cls": 0.0142,
+  "shifts": [
+   {
+    "t": 156,
+    "v": 0.0142,
+    "src": [
+     "DIV.aPnXNa_gateInner|149→152|h669→663",
+     "STRONG|16→15|h20→20",
+     "NULLNODE|[158,40,6,1]→[155,40,6,1]"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session/truman-session-02",
+  "width": 390,
+  "run": 2,
+  "cls": 0.0142,
+  "shifts": [
+   {
+    "t": 147,
+    "v": 0.0142,
+    "src": [
+     "DIV.aPnXNa_gateInner|149→152|h669→663",
+     "STRONG|16→15|h20→20",
+     "NULLNODE|[158,40,6,1]→[155,40,6,1]"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session/truman-session-02",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0009,
+  "shifts": [
+   {
+    "t": 183,
+    "v": 0.0009,
+    "src": [
+     "P.aPnXNa_gateStandfirst|324→328|h80→80",
+     "A.aPnXNa_secondaryAction|682→680|h48→48",
+     "P.aPnXNa_eyebrow|213→216|h14→14",
+     "NAV.siteNav|25→26|h26→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session/truman-session-02",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0009,
+  "shifts": [
+   {
+    "t": 185,
+    "v": 0.0009,
+    "src": [
+     "P.aPnXNa_gateStandfirst|324→328|h80→80",
+     "A.aPnXNa_secondaryAction|682→680|h48→48",
+     "P.aPnXNa_eyebrow|213→216|h14→14",
+     "NAV.siteNav|25→26|h26→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/session/truman-session-02",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0009,
+  "shifts": [
+   {
+    "t": 151,
+    "v": 0.0009,
+    "src": [
+     "P.aPnXNa_gateStandfirst|324→328|h80→80",
+     "A.aPnXNa_secondaryAction|682→680|h48→48",
+     "P.aPnXNa_eyebrow|213→216|h14→14",
+     "NAV.siteNav|25→26|h26→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/dive",
+  "width": 390,
+  "run": 0,
+  "cls": 0.0165,
+  "shifts": [
+   {
+    "t": 195,
+    "v": 0.0165,
+    "src": [
+     "P|684→702|h158→158",
+     "P|537→555|h132→132",
+     "H2|458→476|h65→65",
+     "P.B6x6uG_eyebrow|414→415|h51→51"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/dive",
+  "width": 390,
+  "run": 1,
+  "cls": 0.0165,
+  "shifts": [
+   {
+    "t": 163,
+    "v": 0.0165,
+    "src": [
+     "P|684→702|h158→158",
+     "P|537→555|h132→132",
+     "H2|458→476|h65→65",
+     "P.B6x6uG_eyebrow|414→415|h51→51"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/dive",
+  "width": 390,
+  "run": 2,
+  "cls": 0.0165,
+  "shifts": [
+   {
+    "t": 184,
+    "v": 0.0165,
+    "src": [
+     "P|684→702|h158→158",
+     "P|537→555|h132→132",
+     "H2|458→476|h65→65",
+     "P.B6x6uG_eyebrow|414→415|h51→51"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/dive",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0006,
+  "shifts": [
+   {
+    "t": 172,
+    "v": 0.0006,
+    "src": [
+     "P.B6x6uG_eyebrow|493→494|h32→32",
+     "SUMMARY|505→506|h19→19",
+     "NAV.siteNav|25→26|h26→25",
+     "STRONG|20→19|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/dive",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0006,
+  "shifts": [
+   {
+    "t": 177,
+    "v": 0.0006,
+    "src": [
+     "P.B6x6uG_eyebrow|493→494|h32→32",
+     "SUMMARY|505→506|h19→19",
+     "NAV.siteNav|25→26|h26→25",
+     "STRONG|20→19|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "main-session",
+  "route": "/films/the-truman-show/dive",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0006,
+  "shifts": [
+   {
+    "t": 202,
+    "v": 0.0006,
+    "src": [
+     "P.B6x6uG_eyebrow|493→494|h32→32",
+     "SUMMARY|505→506|h19→19",
+     "NAV.siteNav|25→26|h26→25",
+     "STRONG|20→19|h25→25"
+    ]
+   }
+  ]
+ }
+]

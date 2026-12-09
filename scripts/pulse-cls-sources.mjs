@@ -1,7 +1,7 @@
 import { chromium } from "playwright-core";
 const base = process.env.BASE_URL; const label = process.env.LABEL || "x";
 const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, args: ["--no-sandbox","--no-zygote","--disable-gpu","--disable-dev-shm-usage"] });
-const routes = ["/films/the-truman-show", "/films/the-truman-show/article"];
+const routes = (process.env.ROUTES || "/films/the-truman-show/session,/films/the-truman-show/session?spoilers=minor,/films/the-truman-show/session/truman-session-02,/films/the-truman-show/dive").split(",");
 const out = [];
 for (const route of routes) for (const width of [390, 1440]) for (let run = 0; run < 3; run++) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 } });

@@ -42,3 +42,15 @@ film 1440@300 **0.0008 ×3** (main: 0.0144). Combined tree: tsc 0, lint 0, regre
 Rendering with Oswald loaded is pixel-identical in width (540 / 264 px) — checked by `pulse-plate-lines-probe.mjs`.
 Not measured: real Arial Narrow / Aptos Narrow devices (they are ahead of the fallback face in the stack and were already
 close to Oswald), WebKit.
+
+## Addendum: session / dive routes (never measured before; PRISM W06/W07 covered them visually)
+`scripts/pulse-cls-sources.mjs` now takes `ROUTES=` (comma-separated). On `main` `c54249a5`, 3 runs each, all deterministic (3/3 identical):
+
+| route | 390 | source | 1440 | source |
+|---|---|---|---|---|
+| `/session` (gate) | 0.0142 | `gateInner` h669→663 | 0.0013 | `gateStandfirst` |
+| `/session?spoilers=minor` | 0.0083 | `nav.movements` 653→628 | 0.0014 | `durationLine` |
+| `/session/truman-session-02` | 0.0142 | `gateInner` | 0.0009 | `gateStandfirst` |
+| `/dive` | 0.0165 | `P` 684→702 | 0.0006 | `eyebrow` |
+
+All in the font-swap window (150–400 ms). With `pulse-fonts` + this patch applied: **0 on all 24 rows** (`cls-src-session-dive-both-patches.json`).
