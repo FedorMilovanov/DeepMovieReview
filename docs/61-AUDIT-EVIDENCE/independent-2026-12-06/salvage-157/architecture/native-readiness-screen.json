@@ -1,0 +1,22 @@
+{
+  "revision": "a1ad3b618654eacea798222a8cba8ce2feea3ac8",
+  "extraction": "unmodified helper from exact Git object; isolated vm lexical server state",
+  "rows": [
+    {
+      "case": "live-response",
+      "status": 200,
+      "control": "ordinary success"
+    },
+    {
+      "case": "preexisting-exit",
+      "result": "rejects as expected"
+    },
+    {
+      "case": "exit-during-fetch",
+      "status": 200,
+      "ownedExitCodeAtReturn": 1,
+      "observation": "Helper accepts response even when supplied server state changed to exited during await."
+    }
+  ],
+  "limits": "Real local HTTP, synthetic mutable server.exitCode state, no Next process/iOS/full audit. Demonstrates missing post-fetch recheck; does not establish production port collision, child-exit timing or original hosted failure cause."
+}
