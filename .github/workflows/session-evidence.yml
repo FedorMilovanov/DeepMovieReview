@@ -1,0 +1,96 @@
+name: Session evidence (GM-04)
+
+# The GM-04 branch shipped 27 commits with no machine check at all: ci.yml only
+# watches main and the ENGINEERING branch. This workflow is the branch's own
+# gate — it type-checks, lints, runs the audits and the domain tests, builds the
+# production bundle, then drives the running build in Chromium and publishes the
+# screenshots as artifacts, so the evidence survives the sandbox.
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/b698036e-deepmoviereview]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: session-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  session-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      DMR_PREVIEW_CONTENT_ENABLED: "true"
+      DMR_SITE_INDEXING_ENABLED: "false"
+      DMR_SITE_URL: "https://deepwaters.example.test"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Style contract, film and homepage audits
+        run: |
+          npm run audit:styles
+          npm run audit:film001
+          npm run audit:homepage
+
+      - name: Domain regression tests
+        run: node scripts/run-regression-tests.mjs
+
+      - name: Build
+        run: npm run build
+
+      - name: Install chromium for the session walk
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Walk the sessions in a real browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start -- -p 3210 > /tmp/session-next.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for _ in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3210/ > /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          if [[ "$ready" != "true" ]]; then echo "server not ready"; cat /tmp/session-next.log; exit 1; fi
+          BASE_URL=http://127.0.0.1:3210 EVIDENCE_DIR=session-evidence node scripts/session-evidence.mjs
+          BASE_URL=http://127.0.0.1:3210 node scripts/reader-manual-scroll-regression.mjs
+
+      - name: Record the patch against the wave base
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p session-evidence
+          git log --oneline -12 > session-evidence/commits.txt || true
+          git show --format=fuller --stat HEAD > session-evidence/head-summary.txt
+          git rev-parse HEAD > session-evidence/revision.txt
+
+      - name: Upload session evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gm04-session-evidence-${{ github.sha }}
+          path: session-evidence/
+          if-no-files-found: warn
+          retention-days: 14

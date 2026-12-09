@@ -1,0 +1,82 @@
+/* First-screen cover reel: the owner's animated film covers, 2.39:1 scope.
+   Posters are the static face; loops fade in only while motion is allowed.
+   The reel sits on its own dark plane BELOW the start cover, so the cover art
+   stays a clean standalone screen and the cards never overlap it. */
+.coverReelSection { --obs-edge:clamp(1rem,5.6vw,6.6rem); position:relative; background:#0a0a0a; padding-block:clamp(2rem,5vh,3.6rem) clamp(2.4rem,6vh,4.2rem); }
+/* A soft gold hairline seams the cover plane into the reel plane, fading at the
+   edges instead of a hard rule — a quieter, more cinematic transition. */
+.coverReelSection::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(232,203,161,.32) 18%,rgba(232,203,161,.32) 82%,transparent); pointer-events:none; }
+/* The reel is the #films fragment target; programmatic focus from the CTA is a
+   landmark move, not a framed control, so it carries no outline. */
+.coverReelSection:focus, .journalFilms:focus, .journalFilms:focus-visible { outline:none; }
+.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:.85rem; }
+.coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.coverReelKicker { position:relative; margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
+.coverReelKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
+.coverReelNav { display:flex; gap:.5rem; }
+.coverReelNav button { width:40px; height:40px; display:grid; place-items:center; border:1px solid rgba(232,203,161,.35); border-radius:50%; background:rgba(6,16,24,.55); color:#e8cba1; cursor:pointer; transition:border-color .25s ease,background .25s ease,opacity .25s ease; }
+.coverReelNav button svg { width:18px; height:18px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.coverReelNav button:is(:hover,:focus-visible) { border-color:#e8cba1; background:rgba(232,203,161,.14); }
+.coverReelNav button:disabled { opacity:.32; cursor:default; }
+/* A 12px top buffer (negative margin + equal padding) keeps the hover lift
+   inside the scroll container, so the rising card's top edge is never clipped
+   by overflow-x. */
+.coverReelTrack { list-style:none; margin:-12px 0 0; padding:12px 0 1rem; display:grid; grid-auto-flow:column; grid-auto-columns:min(680px,86%); gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:rgba(232,203,161,.4) transparent; }
+/* РЕД.84 (MAX SOLO W11) — room for the card's focus ring, but only while a
+   keyboard focus is inside the reel: 5px = 2px outline + 3px offset. The negative
+   inline margin cancels the padding, so the card's own coordinate does not move.
+   Scope of the guarantee, measured: with no keyboard focus inside the reel the
+   gutter is absent (padding 0) and neighbour slivers are 0.00 px, including
+   after pointer scrolling and after blur. While focus IS inside and the track
+   is scrolled, up to 5 px of the neighbouring card can show — the same peek the
+   permanent gutter has, and the price of giving the ring room inside a clipping
+   container. Ring: 0 gold pixels on the left contour in 9/9 contexts before,
+   416–2204 after; card left, scroll offset and document height unchanged. */
+.coverReelTrack:has(.coverReelLink:focus-visible) { margin-inline:-5px; padding-inline:5px; scroll-padding-inline:5px; }
+.coverReelTrack:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:4px; border-radius:16px; }
+.coverReelCard { scroll-snap-align:start; }
+/* The card outline is an inset box-shadow, not a physical border: it is
+   composited with the card on the GPU and cannot flicker or round away at
+   sub-pixel positions. translate3d + backface-visibility promote the card to
+   its own layer so the rounded clip never re-rasterises mid-animation. */
+.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
+.coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
+.coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#f2eee6; padding:.3em .55em; border:1px solid rgba(232,203,161,.5); border-radius:5px; background:#03080e; pointer-events:none; }
+.coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }
+.coverReelPoster { position:absolute; inset:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:transform .6s cubic-bezier(.16,1,.3,1); will-change:transform; }
+.coverReelPoster img { display:block; width:100%; height:100%; object-fit:cover; }
+.coverReelLink:hover .coverReelPoster { transform:scale3d(1.02,1.02,1); }
+.coverReelVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:opacity .8s ease; pointer-events:none; }
+.coverReelVideo[data-playing] { opacity:1; }
+.coverReelScrim { position:absolute; inset:0; background:linear-gradient(180deg,transparent 20%,rgba(3,8,14,.72) 48%,rgba(3,8,14,.96) 75%,#03080e 95%); pointer-events:none; }
+.coverReelCaption { position:absolute; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); }
+.coverReelTitle { display:grid; gap:.3rem; min-width:0; }
+.coverReelTitle strong { font:500 clamp(.95rem,1.6vw,1.2rem)/1.1 var(--font-display); letter-spacing:.12em; text-transform:uppercase; color:#f2eee6; }
+.coverReelTitle small { font:400 .62rem var(--font-meta); letter-spacing:.16em; color:#e8cba1; }
+.coverReelTitle .filmRowTeaser { font-size:clamp(.72rem,1.1vw,.82rem); line-height:1.35; color:#f2eee6; max-width:48ch; }
+.coverReelCta { display:inline-flex; align-items:center; gap:.45rem; flex:none; font:500 .66rem var(--font-meta); letter-spacing:.14em; text-transform:uppercase; color:#f2eee6; }
+.coverReelCta svg { width:16px; height:16px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:transform .3s var(--ease-standard); }
+.coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:translateX(3px); }
+.coverReelMeta { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem .7rem; min-width:0; }
+.coverReelAvailability { display:inline-flex; align-items:center; gap:.45em; font:500 .58rem var(--font-meta); letter-spacing:.16em; text-transform:uppercase; }
+.coverReelAvailability::before { content:""; width:.42em; height:.42em; border-radius:50%; flex:none; background:currentColor; }
+.coverReelAvailability[data-state="published"] { color:#e8cba1; }
+.coverReelAvailability[data-state="draft"] { color:#9aa1a9; }
+.coverReelStatus { flex:none; padding:.42em .8em; border:1px solid rgba(232,203,161,.55); border-radius:999px; font:500 .6rem var(--font-meta); letter-spacing:.18em; text-transform:uppercase; color:#f2eee6; background:rgba(6,16,24,.85); }
+@media (max-width:760px) {
+  .coverReelTrack { grid-auto-columns:min(420px, 90%); }
+  /* РЕД.86 (GM-02, W13 batch) — no fixed min-height here: with aspect-ratio
+     16/11 a 220px floor forces a 320px width, wider than the grid column below
+     ~390px. Measured on 4497db4 at 320: the card overlapped the next by 31.53px,
+     ran 17.92px past the viewport and left «next» stuck at 288 of 305. Letting
+     the column drive the width gives 272.47x187.31, a 16px gap, the card fully
+     on screen, «next» reaching its end and disabling, and the right focus
+     contour back inside the track. Widths >=430 and desktop are unchanged. */
+  .coverReelLink { aspect-ratio:16/11; }
+  .coverReelCaption { flex-wrap:wrap; gap:.6rem; }
+  .coverReelScrim { background:linear-gradient(180deg,transparent 10%,rgba(3,8,14,.75) 38%,rgba(3,8,14,.96) 66%,#03080e 95%); }
+}
+@media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); } }
+/* Without box-shadow support (forced colors) the card still needs a visible
+   edge, so a plain system border returns — no animation runs there anyway. */
+@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }

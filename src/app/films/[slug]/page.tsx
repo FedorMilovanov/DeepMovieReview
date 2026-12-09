@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FilmMediaFrame } from "@/components/film-media-frame";
+import { FilmArticleReading } from "@/components/film-article/film-article-reading";
 import { FilmEvidenceMap } from "@/components/film-modules/evidence-map";
 import { FilmModuleList, getVisibleFilmModules } from "@/components/film-modules/film-module-renderer";
 import { FilmSceneTable } from "@/components/film-modules/scene-table";
@@ -10,15 +11,15 @@ import { projectFilmComparison } from "@/lib/film-module-projection";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SpoilerDeepLinkGuard } from "@/components/spoiler-deep-link-guard";
 import { SpoilerLevelControl } from "@/components/spoiler-level-control";
-import { filmPackages, getFilmPackageBySlug } from "@/data/film-registry";
+import { filmPackages, getFilmPackageBySlug, getFilmSessionDefinition } from "@/data/film-registry";
 import { isPreviewContentEnabled } from "@/data/site-config";
 import { getFilmShareAsset } from "@/data/film-share-assets";
 import { getProductionDossier } from "@/data/films/production-dossiers";
 import { pluralRu } from "@/lib/plural-ru";
 import { formatTimecode } from "@/lib/timecode";
-import { filmPageMetadata, shareImageFromAsset } from "@/lib/page-metadata";
+import { articlePageMetadata, filmPageMetadata, shareImageFromAsset } from "@/lib/page-metadata";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
-import { canRevealSpoiler, parseSpoilerLevel, withSpoilerQuery } from "@/lib/spoilers";
+import { canRevealSpoiler, parseSpoilerLevel, spoilerLevelName, withSpoilerQuery } from "@/lib/spoilers";
 
 type FilmPageProps = {
   params: Promise<{ slug: string }>;
@@ -40,16 +41,14 @@ export function generateStaticParams() {
     .map((filmPackage) => ({ slug: filmPackage.film.slug }));
 }
 
-export async function generateMetadata({ params }: FilmPageProps): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({ params, searchParams }: FilmPageProps): Promise<Metadata> {
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
   const filmPackage = getFilmPackageBySlug(slug);
   if (!filmPackage || (filmPackage.film.status !== "published" && !isPreviewContentEnabled())) return {};
   const { film } = filmPackage;
   const shareAsset = getFilmShareAsset(film.slug);
-  const page = filmPageMetadata(
-    filmPackage,
-    shareAsset ? shareImageFromAsset(shareAsset) : undefined,
-  );
+  const share = shareAsset ? shareImageFromAsset(shareAsset) : undefined;
+  const page = articlePageMetadata(filmPackage, share) ?? filmPageMetadata(filmPackage, share);
   return {
     title: page.title,
     description: page.description,
@@ -60,7 +59,7 @@ export async function generateMetadata({ params }: FilmPageProps): Promise<Metad
     // deployment the layout's noindex must not be dropped by this route.
     robots:
       film.status === "published" && siteIndexingEnabled()
-        ? undefined
+        ? (parseSpoilerLevel(query.spoilers) === "NONE" ? undefined : { index: false, follow: true })
         : { index: false, follow: false },
   };
 }
@@ -74,6 +73,38 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
   const researchDraft = filmPackage.research?.state === "SECONDARY_SOURCES";
   const spoilerLevel = parseSpoilerLevel(query.spoilers);
   const pathname = `/films/${film.slug}`;
+  const sessionDefinition = getFilmSessionDefinition(film.slug);
+  // The invitation is content, not a plugin: it is derived from the validated
+  // session definition and carries the reader's spoiler level into the link.
+  const sessionInvite = sessionDefinition ? {
+    href: withSpoilerQuery(`${pathname}/session`, spoilerLevel),
+    number: sessionDefinition.number,
+    title: sessionDefinition.title,
+    line: "Один кадр. Пять предметов. Три свидетеля одного события.",
+    note: "Около десяти минут · материал ранних поворотов",
+    timecode: formatTimecode(sessionDefinition.opening.timecodeSeconds),
+  } : undefined;
+  const kitchenDefinition = getFilmSessionDefinition(film.slug, "truman-session-02");
+  // The kitchen chapter carries the second instrument: the reader meets the
+  // same question where the gesture is described, not in a catalogue.
+  // The door follows the reader, not the session: a FULL reader who walks into
+  // session 02 must not be walked back to the middle of the film by the link.
+  const kitchenOpen = kitchenDefinition
+    ? canRevealSpoiler(spoilerLevel, kitchenDefinition.minSpoilerLevel)
+    : false;
+  const bondsInvite = kitchenDefinition ? {
+    href: withSpoilerQuery(
+      `${pathname}/session/${kitchenDefinition.id}`,
+      kitchenOpen ? spoilerLevel : kitchenDefinition.minSpoilerLevel,
+    ),
+    number: kitchenDefinition.number,
+    title: kitchenDefinition.title,
+    line: "Один жест. Три адресата. Версия, возражение и предел вывода.",
+    note: kitchenOpen
+      ? "Около десяти минут · материал середины фильма"
+      : `Откроется на уровне «${spoilerLevelName(kitchenDefinition.minSpoilerLevel)}» — это ваш выбор`,
+    timecode: formatTimecode(kitchenDefinition.opening.timecodeSeconds),
+  } : undefined;
   const visibleModules = getVisibleFilmModules(modules, spoilerLevel);
   const sourceRecords = visibleModules.flatMap((module) => module.kind === "sources-method" ? module.sources : []);
   const comparison = projectFilmComparison(filmPackage.comparison, spoilerLevel);
@@ -96,17 +127,17 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
     sourcesById: new Map(sourceRecords.map((source) => [source.id, source])),
   };
 
-  return (
+  const dossier = (
     <>
-      <SpoilerDeepLinkGuard spoilerLevel={spoilerLevel} />
-
       <section className="sectionShell filmPageHero" aria-labelledby="film-title">
-        <Breadcrumbs
-          trail={[{ label: "Фильмы", href: "/films" }, { label: film.title }]}
-        />
+        {!filmPackage.article ? (
+          <Breadcrumbs
+            trail={[{ label: "Фильмы", href: "/films" }, { label: film.title }]}
+          />
+        ) : null}
         <FilmMediaFrame slug={film.slug} variant="hero" />
         <div className="sectionIndex">Фильм / {researchDraft ? "исследовательский черновик" : statusLabels[film.status]} / Схема {filmPackage.schemaVersion}</div>
-        <h1 id="film-title">{film.title}</h1>
+        {filmPackage.article ? <h2 id="film-title">{film.title}: аналитическое досье</h2> : <h1 id="film-title">{film.title}</h1>}
         <p className="sectionIntro">{film.premise}</p>
         <div className="meaningGrid">
           <div><span>Год</span><strong>{film.year}</strong></div>
@@ -117,9 +148,9 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
         {filmPackage.article ? (
           <Link
             className="articleEntryLink"
-            href={withSpoilerQuery(`/films/${film.slug}/article`, spoilerLevel)}
+            href={withSpoilerQuery(`/films/${film.slug}#article-top`, spoilerLevel)}
           >
-            <span>Читать разбор целиком</span>
+            <span>Вернуться к статье</span>
             <strong>{filmPackage.article.title}</strong>
             <small>{filmPackage.article.standfirst}</small>
           </Link>
@@ -151,7 +182,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
           {filmPackage.article || characters || decision || hasVisibleScenes || hasVisibleEvidence ? (
             <nav className="filmReadingPaths" aria-label="Быстрые маршруты чтения">
               <p>Начать с интересующего</p>
-              {filmPackage.article ? <Link href={withSpoilerQuery(`/films/${film.slug}/article`, spoilerLevel)}>Текст целиком</Link> : null}
+              {filmPackage.article ? <Link href={withSpoilerQuery(`/films/${film.slug}#article-top`, spoilerLevel)}>К статье</Link> : null}
               {characters ? <Link href={`${outlineBase}#${characters.id}`}>По героям</Link> : null}
               {decision ? <Link href={`${outlineBase}#${decision.id}`}>По решениям</Link> : null}
               {hasVisibleScenes ? <Link href={`${outlineBase}#film-scene-table-title`}>По сценам</Link> : null}
@@ -178,7 +209,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
             <h2 id="spoiler-title">Показывать только то, что разрешил читатель.</h2>
             <p className="sectionIntro">Видимость модулей и их пунктов вычисляется из того же уровня спойлеров — до рендера аналитического содержимого.</p>
           </div>
-          <SpoilerLevelControl pathname={pathname} current={spoilerLevel} />
+          <SpoilerLevelControl pathname={pathname} current={spoilerLevel} ariaLabel={filmPackage.article ? "Уровень спойлеров в досье" : undefined} />
         </div>
         {hiddenModuleCount > 0 ? (
           <p className="spoilerOmissionNotice" aria-live="polite">По текущему уровню спойлеров скрыт{pluralRu(hiddenModuleCount, "", "ы", "о")} {hiddenModuleCount} {pluralRu(hiddenModuleCount, "аналитический", "аналитических", "аналитических")} {pluralRu(hiddenModuleCount, "модуль", "модуля", "модулей")}.</p>
@@ -215,6 +246,21 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
       />
 
       <FilmModuleList context={moduleContext} modules={visibleModules} />
+    </>
+  );
+
+  return (
+    <>
+      <SpoilerDeepLinkGuard spoilerLevel={spoilerLevel} />
+      {filmPackage.article ? (
+        <>
+          <FilmArticleReading filmPackage={filmPackage} spoilerLevel={spoilerLevel} sessionInvite={sessionInvite} bondsInvite={bondsInvite} />
+          <details className="sectionShell filmReadingAppendix" id="film-evidence-appendix">
+            <summary>Приложение: сцены, источники и аналитическое досье</summary>
+            {dossier}
+          </details>
+        </>
+      ) : dossier}
     </>
   );
 }

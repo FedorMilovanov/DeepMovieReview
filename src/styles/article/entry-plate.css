@@ -1,0 +1,128 @@
+/* The film's opening plate: a cinematic image that carries the reader down from
+   the journal Observatory into the film's world. Bronze porthole grammar,
+   obsidian shade, thesis question set in the display face. */
+
+.filmEntryPlate {
+  position: relative;
+  width: min(calc(100% - 2 * max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))), var(--container-max));
+  margin: var(--space-5) auto 0;
+  aspect-ratio: 16 / 7;
+  min-height: 18rem;
+  overflow: hidden;
+  border: 1px solid var(--stroke-warm);
+  border-radius: var(--radius-panel);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-dmr-depth, 0 34px 110px rgb(0 0 0 / 0.58));
+}
+
+.filmEntryPlateMedia { position: absolute; inset: 0; }
+
+.filmEntryPlateMedia img { object-fit: cover; object-position: 62% 42%; }
+
+.filmEntryPlateShade {
+  position: absolute;
+  inset: 0;
+  /* The copy sits in the lower half, so that half carries a dense scrim of its
+     own: the question is 20,8 px body text and needs 4,5:1 against whatever the
+     illustration does there (measured 1,31:1 with the old 0.55 stop). The top of
+     the plate keeps the picture — the feather ends before the ring. */
+  background:
+    linear-gradient(to top, rgb(3 3 3 / 0.92) 0%, rgb(3 3 3 / 0.55) 34%, rgb(3 3 3 / 0.12) 62%, rgb(3 3 3 / 0.28) 100%),
+    radial-gradient(120% 90% at 50% 0%, transparent 55%, rgb(3 3 3 / 0.5) 100%);
+}
+
+/* A thin bronze porthole hairline inside the plate edge. The inner radius is
+   the outer radius minus the inset, so the two frames stay parallel and the
+   hairline gap is uniform — concentric rounded rects with a mismatched radius
+   bulge at the corners and read as crooked. */
+.filmEntryPlateRing {
+  position: absolute;
+  inset: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--accent-restoration-soft) 42%, transparent);
+  border-radius: calc(var(--radius-panel) - 0.5rem);
+  pointer-events: none;
+}
+
+.filmEntryPlateCopy {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: grid;
+  gap: var(--space-2);
+  padding: clamp(var(--space-4), 4vw, var(--space-6));
+  isolation: isolate;
+}
+
+/* The words need 4,5:1 against whatever the illustration does underneath: the
+   question is 20,8 px body text and met a bright seam at 1,31:1. The scrim
+   belongs to the copy block itself, so it always covers the kicker line at the
+   top as well as the last meta line, and feathers out above the block instead of
+   flattening the whole picture. */
+.filmEntryPlateCopy::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * clamp(var(--space-4), 4vw, var(--space-6))) 0 0 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgb(3 3 3 / 0.72) 0%,
+    rgb(3 3 3 / 0.70) 80%,
+    rgb(3 3 3 / 0) 100%
+  );
+  pointer-events: none;
+}
+
+.filmEntryPlateKicker {
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--instrument-gold);
+}
+
+.filmEntryPlateQuestion {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.6vw, 2.2rem);
+  line-height: 1.16;
+  letter-spacing: var(--tracking-display);
+  color: var(--ink-1);
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+.filmEntryPlateMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-family: var(--font-meta);
+  font-size: var(--type-meta);
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+/* Arrival choreography: the words rise into the frame. The image itself is
+   owned by the shared-element transition when navigating from the index. */
+.filmEntryPlateCopy > * {
+  animation: film-plate-rise var(--duration-slow) var(--ease-quiet) backwards;
+}
+
+.filmEntryPlateCopy > *:nth-child(2) { animation-delay: 90ms; }
+.filmEntryPlateCopy > *:nth-child(3) { animation-delay: 180ms; }
+
+@keyframes film-plate-rise {
+  from { opacity: 0; transform: translateY(0.9rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* A phone plate is 263px tall at 390px wide while its copy needs 323px, and the
+   frame clips what does not fit: the kicker ("Разбор · 1998 · Питер Уир") was
+   painted above the frame's top edge and never reached the screen. The frame now
+   follows its copy, so the words the plate carries are all on the plate. */
+@media (max-width: 720px) {
+  .filmEntryPlate { aspect-ratio: auto; min-height: 16rem; }
+  .filmEntryPlateCopy { position: relative; inset: auto; }
+  .filmEntryPlateQuestion { max-width: 24ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filmEntryPlateCopy > * { animation: none; }
+}

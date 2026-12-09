@@ -7,7 +7,7 @@ import { arch, platform, release } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright-core";
 import { nvda, voiceOver, macOSActivate, MacOSApplications } from "@guidepup/guidepup";
-import { firstTableCellSpoken, firstTableHeaderSpoken, libraryDetectionRowSpeech, macKeyboardShortcut, nativeTableRoleSpeech, needsNamedTableRead, needsTableRowRead, observeNativeSpeechDuring, sceneSupportDisclosureCollapsed, sceneSupportDisclosureRole, sceneSupportDisclosureSpeech, settleNativeSpeech, validateVoiceOverSkipLink, voiceOverChooserSpeech, warmVoiceOver } from "./lib/assistive-commands.mjs";
+import { firstTableCellSpoken, firstTableHeaderSpoken, isBareKeystrokeEcho, libraryDetectionRowSpeech, macKeyboardShortcut, nativeTableRoleSpeech, needsNamedTableRead, needsTableRowRead, observeNativeSpeechDuring, sceneSupportDisclosureCollapsed, sceneSupportDisclosureRole, sceneSupportDisclosureSpeech, settleNativeSpeech, typeVoiceOverQuery, validateVoiceOverSkipLink, voiceOverChooserSpeech, warmVoiceOver } from "./lib/assistive-commands.mjs";
 import { safariDesktop } from "./lib/safari-desktop.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
 
@@ -21,24 +21,34 @@ const report = { revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding
   os: { platform: platform(), release: release(), arch: arch() }, results: [], failures: [] };
 const evidence = { violations: [], incomplete: [], actions: [], screenshots: [] };
 let browser, safari, page;
+const scenarioStarted = performance.now();
 let phase = "initializing";
 function checkpoint(next, announce = false) {
   phase = next;
   report.phase = phase;
+  report.elapsedMs = Math.round(performance.now() - scenarioStarted);
+  if (report.activeAction) report.activeAction.elapsedMs = report.elapsedMs - report.activeAction.startedElapsedMs;
   writeFileSync(`${directory}/actual-at.json`, JSON.stringify(evidence, null, 2));
   writeFileSync(`${directory}/summary.json`, JSON.stringify(report, null, 2));
   if (announce) console.log(`::notice title=Actual AT phase::${name}: ${phase}`);
 }
+// The deadline only stops a scenario that never finishes; it is not an
+// assertion. On this repository the VoiceOver scenario needs almost all of the
+// old eight minutes — 423 s in a passing run (47626315928) against a 480 s
+// deadline — so a slightly slower runner failed at "mobile evidence outcome",
+// the last phase, with a real 481 s (47663388562). Twelve minutes keeps a hard
+// stop and stops charging the job for the runner's variance; every spoken
+// assertion below is unchanged, and the job timeout rises with it.
 const deadline = setTimeout(() => {
-  const message = `${name}: eight-minute scenario deadline at ${phase}`;
+  const message = `${name}: twelve-minute scenario deadline at ${phase}`;
   report.failures.push(message);
   report.results = [{ browser: name, version: report.browser?.version ?? "not-started", width: 0,
-    route: "/films/the-truman-show/article?spoilers=full", state: "timeout", scope: "actual desktop OS", file: "actual-at.json" }];
+    route: "/films/the-truman-show?spoilers=full", state: "timeout", scope: "actual desktop OS", file: "actual-at.json" }];
   checkpoint(phase);
   console.error(workflowError(message));
   server.kill();
   process.exit(1);
-}, 480000);
+}, 720000);
 // Guidepup counts total attempts here: 0 never invokes the macOS delegate.
 // One attempt avoids replaying mutating navigation while actually issuing it.
 const speechOptions = { capture: "initial", timeout: 20000, retries: 1 };
@@ -58,6 +68,8 @@ const perform = (command, options) => mac
   ? reader.press(macKeyboardShortcut(command), options)
   : reader.perform(command, options);
 async function action(label, run, expected, { required = true, observeDuring = false } = {}) {
+  const startedElapsedMs = Math.round(performance.now() - scenarioStarted);
+  report.activeAction = { label, startedElapsedMs, elapsedMs: 0 };
   checkpoint(label);
   await reader.clearSpokenPhraseLog();
   const concurrent = { speech: [], readErrors: [] };
@@ -73,8 +85,11 @@ async function action(label, run, expected, { required = true, observeDuring = f
       const settled = await settleNativeSpeech(speech, expected);
       speech = settled.speech; liveReadErrors = settled.readErrors;
     }
-    evidence.actions.push({ label, speech, ...(mac && observeDuring ? { concurrent, guidepupSpeech } : {}),
+    evidence.actions.push({ label, speech, startedElapsedMs,
+      durationMs: Math.round(performance.now() - scenarioStarted) - startedElapsedMs,
+      ...(mac && observeDuring ? { concurrent, guidepupSpeech } : {}),
       ...(liveReadErrors?.length ? { liveReadErrors } : {}) });
+    report.activeAction = null;
     checkpoint(`${label}: recorded`);
     console.log(label, JSON.stringify(speech));
   }
@@ -82,6 +97,29 @@ async function action(label, run, expected, { required = true, observeDuring = f
     assert.match(speech.join(" "), pattern, `${label}: actual spoken output`);
   }
   return speech;
+}
+// Opening the Item Chooser is setup, not the assertion. VoiceOver on macOS 15
+// sometimes speaks only the bare item name ("On item Перейти к содержимому",
+// without the page-menu suffix) and the documented phrase never arrives
+// (observed on 662d287, run 47576042975). Dismiss whatever is open, re-open the
+// chooser once and STILL require the full phrase: the retry absorbs the timing
+// flake without accepting a chooser that never opened. Selecting and entering
+// web content, and the skip-link speech, remain mandatory and unchanged.
+async function openItemChooser(label, pattern = voiceOverChooserSpeech) {
+  for (let attempt = 1; ; attempt++) {
+    const speech = await action(attempt > 1 ? `${label} (re-open ${attempt - 1})` : label,
+      () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions), null);
+    const matched = pattern.test(speech.join(" "));
+    report.itemChooser = { label, attempt, matched };
+    checkpoint(`${label}: chooser ${matched ? "announced" : "not announced"} on attempt ${attempt}`);
+    if (matched) return speech;
+    if (attempt >= 2) {
+      throw new Error(`${label}: the actual Item Chooser never spoke its open phrase; last speech ${JSON.stringify(speech.join(" "))}`);
+    }
+    await reader.press("Escape", navigationOptions);
+    await delay(800);
+    await macOSActivate(MacOSApplications.Safari);
+  }
 }
 // Guidepup can retain a delayed generic table-help hint instead of the first
 // caption. Request the current VoiceOver item's description once, read-only,
@@ -176,6 +214,37 @@ async function screenshot(label) {
 async function geometry() {
   return mac ? safari.geometry() : execute("({width:innerWidth,outer:outerWidth,dpr:devicePixelRatio,scroll:document.documentElement.scrollWidth})");
 }
+// Navigation uses the actual public deep link, never setting the DOM's open
+// property in the harness. Read-only state proves the product revealed the
+// requested apparatus; spoken native table semantics remain mandatory.
+async function assertEvidenceDisclosure(id) {
+  const ids = ["truman-article-craft-windows","truman-article-corrections","film-evidence-appendix"];
+  assert.ok(ids.includes(id), "known editorial disclosure");
+  for (let attempt=0;attempt<40;attempt++) {
+    const state=mac ? await safari.articleDisclosures() : await execute("Object.fromEntries(['truman-article-craft-windows','truman-article-corrections','film-evidence-appendix'].map(id=>[id,document.getElementById(id)?.open ?? null]))");
+    if (state[id]===true) {
+      evidence.actions.push({label:"public deep link opens requested disclosure",id,state});
+      return;
+    }
+    await delay(100);
+  }
+  throw new Error(`The actual article deep link did not reveal ${id}`);
+}
+async function positionAtDocumentStart(prefix, probe) {
+  if (mac) {
+    await macOSActivate(MacOSApplications.Safari);
+    // The rotor may also announce the article title as the selected item.
+    await openItemChooser(`${prefix} Item Chooser`,
+      /item chooser|VoiceOver Menu|On item\s+(?:Перейти к содержимому\.\s*Page Menu|Шоу Трумана: человек, который заметил камеру)/i);
+    await action(`${prefix} web content selection`, () => typeVoiceOverQuery(reader, "web content", navigationOptions), /web content/i, { observeDuring: true });
+    await action(`${prefix} web content chosen`, () => reader.press("Enter", navigationOptions), /web content/i);
+    await enterVoiceOverWebArea(prefix, probe);
+  } else {
+    await page.bringToFront();
+    await perform(reader.keyboardCommands.exitFocusMode, { capture: false });
+    await reader.press("Control+Home");
+  }
+}
 try {
   let ready = false;
   for (let i = 0; i < 60; i++) {
@@ -211,14 +280,14 @@ try {
     report.browser = { name: "Chrome", version: browser.version() };
   }
   checkpoint("opening article", true);
-  await go("/films/the-truman-show/article?spoilers=full");
+  await go("/films/the-truman-show?spoilers=full");
   checkpoint("article loaded; positioning real AT cursor", true);
   if (mac) {
     await macOSActivate(MacOSApplications.Safari);
     // Initial-only capture can return while Item Chooser is still dismissing;
     // the following interact then lands outside, not inside, the web area.
-    await action("VoiceOver Item Chooser", () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions), voiceOverChooserSpeech);
-    await action("VoiceOver web content selection", () => reader.type("web content", navigationOptions), /web content/i);
+    await openItemChooser("VoiceOver Item Chooser");
+    await action("VoiceOver web content selection", () => typeVoiceOverQuery(reader, "web content", navigationOptions), /web content/i, { observeDuring: true });
     await action("VoiceOver web content chosen", () => reader.press("Enter", navigationOptions), /web content/i);
     // With the real page (no injected marker), interact reaches its skip link.
     // An extra next would move into the banner instead of finding h1.
@@ -231,19 +300,34 @@ try {
   await action("structural heading navigation", async () => {
     if (!mac) {
       // NVDA can announce only the host window when Chrome lost foreground focus
-      // after page load. Heading navigation is read-only: re-assert document
-      // focus and repeat once, recording the condition instead of accepting the
-      // window title as a heading.
+      // after page load, and left in focus mode it types the keystroke instead of
+      // navigating ("h", never a heading name). Heading navigation is read-only:
+      // re-assert document focus and repeat once, recording which condition was
+      // seen instead of accepting a window title or a typed letter as a heading.
+      const refocusReasons = [];
       for (let attempt = 1; ; attempt++) {
         await reader.nextHeading(navigationOptions);
         const speech = (await reader.spokenPhraseLog()).join(" ");
-        if (attempt > 1 || !/\bwindow\b/i.test(speech)) {
-          report.headingNavigation = { attempts: attempt, refocused: attempt > 1 };
+        const reason = /\bwindow\b/i.test(speech) ? "window-title"
+          : isBareKeystrokeEcho(speech) ? "bare-keystroke-echo" : null;
+        if (attempt > 1 || !reason) {
+          report.headingNavigation = { attempts: attempt, refocused: refocusReasons.length > 0, refocusReasons };
           return;
         }
+        refocusReasons.push(reason);
+        evidence.actions.push({ label: "heading navigation needed refocus", reason, speech });
+        checkpoint(`heading navigation: refocus after ${reason}`);
         await page.bringToFront();
-        await perform(reader.keyboardCommands.exitFocusMode, { capture: false });
+        // `exitFocusMode` is only Escape — a soft "leave automatic focus mode".
+        // A bare keystroke echo means NVDA really believes it is typing, i.e. it
+        // has no browse document at all (47665857406: two presses, "h   h").
+        // Reload the buffer, then use the real NVDA+Space toggle: a bare echo
+        // cannot come from browse mode, where h navigates headings.
+        await perform(reader.keyboardCommands.refreshBrowseDocument, { capture: false });
+        await delay(150);
+        await perform(reader.keyboardCommands.toggleBetweenBrowseAndFocusMode, { capture: false });
         await reader.press("Control+Home");
+        await delay(400);
       }
     }
     // VoiceOver rotor speech is cumulative. In particular, "No items in
@@ -275,6 +359,9 @@ try {
     }
     await perform(reader.keyboardCommands.describeItem, navigationOptions);
   }, [/шоу трумана/i, /heading|заголовок/i], { observeDuring: true });
+  await go("/films/the-truman-show?spoilers=full#truman-article-craft-windows");
+  await assertEvidenceDisclosure("truman-article-craft-windows");
+  await positionAtDocumentStart("measurement table", "measurementFocusProbe");
   await findNamedTable("native table navigation", /четыре окна/i);
   if (mac) await perform(reader.keyboardCommands.interactWithItem, navigationOptions);
   await action("table column header", () => perform(reader.keyboardCommands.moveToNextColumn, navigationOptions), /переходы/i);
@@ -295,12 +382,25 @@ try {
         // actual row. Read both cells using native table-column commands;
         // their real spoken words must jointly name the row and exact value.
         // No DOM read, replayed tap or synthetic speech can satisfy this gate.
-        const heading = await action("table row header via native column",
-          () => perform(reader.keyboardCommands.moveToPreviousColumn, navigationOptions),
-          /библиотека/i, { observeDuring: true });
-        const count = await action("table row detected count via native column",
-          () => perform(reader.keyboardCommands.moveToNextColumn, navigationOptions),
-          /\b0 обнаруженных переходов/i, { observeDuring: true });
+        // The current native cursor may be on either side of the detector cell.
+        // Traverse at most the table width, requiring fresh native speech at
+        // every step; the exact header and exact value are still mandatory.
+        async function seekColumn(label, command, expected) {
+          let spoken = [];
+          for (let step=0;step<3;step++) {
+            const phrase = await action(`${label} ${step+1}`,
+              () => perform(command, navigationOptions), expected,
+              {required:false,observeDuring:true});
+            if (expected.test(phrase.join(" "))) return phrase;
+            spoken.push(...phrase);
+          }
+          assert.match(spoken.join(" "),expected,`${label}: native cursor did not reach expected cell`);
+          return spoken;
+        }
+        const heading = await seekColumn("table row header via native column",
+          reader.keyboardCommands.moveToPreviousColumn, /библиотека/i);
+        const count = await seekColumn("table row detected count via native column",
+          reader.keyboardCommands.moveToNextColumn, /\b0 обнаруженных переходов/i);
         assert.match([...heading, ...count].join(" "), libraryDetectionRowSpeech,
           "Real VoiceOver must speak the named row and exact detector count");
       }
@@ -310,6 +410,11 @@ try {
   }
   await screenshot("table-reading");
   if (mac) await action("leave first table interaction", () => perform(reader.keyboardCommands.stopInteractingWithItem, navigationOptions), /out of[\s\S]*table|(?:вне|выход)[\s\S]*таблиц/i);
+  // A fresh document (same FULL projection) opens only the second disclosure.
+  // This avoids relying on the previous virtual cursor inside the first table.
+  await go("/films/the-truman-show?spoilers=FULL#truman-article-corrections");
+  await assertEvidenceDisclosure("truman-article-corrections");
+  await positionAtDocumentStart("corrections table", "correctionsFocusProbe");
   await findNamedTable("corrections table name", /пять утверждений/i);
   if (mac) await perform(reader.keyboardCommands.interactWithItem, navigationOptions);
   await action("corrections column header", () => perform(reader.keyboardCommands.moveToNextColumn, navigationOptions), /что удалось проверить/i);
@@ -330,7 +435,7 @@ try {
   assert.ok(Math.abs(original.width / zoom.width - 2) < 0.04, `Native zoom200: ${JSON.stringify({ original, zoom })}`);
   assert.ok(Math.abs(original.outer - zoom.outer) < 4, "Zoom must not resize the physical window");
   evidence.actions.push({ label: "native browser zoom200", original, zoom });
-  for (const route of ["/", "/films", "/films/the-truman-show/article?spoilers=full", "/films/the-truman-show/making"]) {
+  for (const route of ["/", "/films", "/films/the-truman-show?spoilers=full", "/films/the-truman-show/making"]) {
     checkpoint(`native zoom: navigating ${route}`);
     await go(route);
     checkpoint(`native zoom: measuring ${route}`);
@@ -345,7 +450,7 @@ try {
     zoom = await geometry();
   }
   assert.ok(zoom.width >= 300 && zoom.width <= 321, `Native reflow320: ${JSON.stringify(zoom)}`);
-  for (const route of ["/", "/films", "/films/the-truman-show/article?spoilers=full", "/films/the-truman-show/making", "/films/the-truman-show?spoilers=none"]) {
+  for (const route of ["/", "/films", "/films/the-truman-show?spoilers=full", "/films/the-truman-show/making", "/films/the-truman-show?spoilers=none#film-evidence-appendix"]) {
     checkpoint(`native zoom: navigating ${route}`);
     await go(route);
     checkpoint(`native zoom: measuring ${route}`);
@@ -353,12 +458,13 @@ try {
     assert.ok(box.scroll <= box.width + 1, `${route}: reflow320 overflow`);
     evidence.actions.push({ label: "native zoom reflow320", route, box });
   }
+  await assertEvidenceDisclosure("film-evidence-appendix");
   // Read the actual responsive film tables using native screen-reader commands
   // at the measured ~320 CSS-pixel browser UI zoom, not a simulated AT tree.
   if (mac) {
     await macOSActivate(MacOSApplications.Safari);
-    await action("mobile VoiceOver Item Chooser", () => reader.perform(reader.commanderCommands.ITEM_CHOOSER, navigationOptions), voiceOverChooserSpeech);
-    await action("mobile VoiceOver web content selection", () => reader.type("web content", navigationOptions), /web content/i);
+    await openItemChooser("mobile VoiceOver Item Chooser");
+    await action("mobile VoiceOver web content selection", () => typeVoiceOverQuery(reader, "web content", navigationOptions), /web content/i, { observeDuring: true });
     await action("mobile VoiceOver web content chosen", () => reader.press("Enter", navigationOptions), /web content/i);
     await enterVoiceOverWebArea("mobile VoiceOver", "mobileFocusProbe");
   } else {
@@ -384,8 +490,32 @@ try {
   assert.equal(supportState, true, "The real screen reader must open the named scene disclosure");
   // Navigate by the real link command: VoiceOver can otherwise read the
   // summary name one word at a time and falsely stop on its day number.
-  await action("mobile evidence link in scene", () => perform(mac ? reader.keyboardCommands.findNextLink : reader.keyboardCommands.moveToNextLink, navigationOptions),
-    [/день\s*10\s*909/i, /link|ссылк/i]);
+  const evidenceLinkSpeech = [/день\s*10\s*909/i, /link|ссылк/i];
+  if (mac) {
+    // The product assertion comes first and is never retried: the opened scene
+    // disclosure must publish real evidence links.
+    const hrefs = await safari.sceneEvidenceLinks();
+    evidence.actions.push({ label: "mobile evidence links present in the product", hrefs });
+    assert.ok(hrefs.length > 0, "The scene disclosure must expose real evidence links");
+    // VoiceOver standing on the summary inside a table cell may answer
+    // "Link not found" before the revealed list is in its navigation scope
+    // (427298f, d5726fa4). Only with the links proven present may the same
+    // read-only command be repeated once; the final assertion still requires the
+    // real day and the link role, and any other first answer fails as it did.
+    const first = await action("mobile evidence link in scene",
+      () => perform(reader.keyboardCommands.findNextLink, navigationOptions), null);
+    if (!evidenceLinkSpeech.every(pattern => pattern.test(first.join(" ")))) {
+      assert.match(first.join(" "), /link not found|ссылка не найдена/i,
+        `mobile evidence link in scene: unexpected answer ${JSON.stringify(first.join(" "))}`);
+      checkpoint("mobile evidence link in scene: repeating after Link not found");
+      await delay(800);
+      await action("mobile evidence link in scene (repeat)",
+        () => perform(reader.keyboardCommands.findNextLink, navigationOptions), evidenceLinkSpeech);
+    }
+  } else {
+    await action("mobile evidence link in scene",
+      () => perform(reader.keyboardCommands.moveToNextLink, navigationOptions), evidenceLinkSpeech);
+  }
   if (mac) {
     // The evidence link sits inside a disclosure list inside a scene table.
     // One VO-Shift-Up may exit only the inner group, leaving the table as the
@@ -416,15 +546,21 @@ try {
   await screenshot("reflow320-film-tables");
   await reader.press(mac ? "Meta+0" : "Control+0", { capture: false });
   report.results.push({ browser: name, version: report.browser.version, width: original.width,
-    route: "/films/the-truman-show/article?spoilers=full", state: "real-AT-native-zoom", scope: "desktop OS", file: "actual-at.json" });
+    route: "/films/the-truman-show?spoilers=full", state: "real-AT-native-zoom", scope: "desktop OS", file: "actual-at.json" });
 } catch (error) {
   report.failedPhase = phase;
   const message = inspect(error, { depth: 8, maxStringLength: 16000 });
   report.failures.push(message);
   console.error(workflowError(`${name}: ${message}`));
+  // Preserve the original failure and spoken output. This observes DOM only
+  // after failure; it never moves the AT cursor, retries input or accepts a link.
+  if (safari && report.failedPhase.startsWith("mobile evidence link in scene")) {
+    try { report.failedSceneSupport = await safari.sceneSupportDiagnostics(); }
+    catch (diagnosticError) { report.failedSceneSupport = { diagnosticError: diagnosticError.message }; }
+  }
   if (safari || page) await screenshot("failure").catch(() => {});
   report.results.push({ browser: name, version: report.browser?.version ?? "not-started", width: 0,
-    route: "/films/the-truman-show/article?spoilers=full", state: "failure", scope: "desktop OS", file: "actual-at.json" });
+    route: "/films/the-truman-show?spoilers=full", state: "failure", scope: "desktop OS", file: "actual-at.json" });
 } finally {
   clearTimeout(deadline);
   await reader.stop().catch(() => {});

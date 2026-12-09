@@ -60,3 +60,6 @@ a11y-report/
 
 # Actual desktop screen-reader transcripts and screenshots
 at-report/
+
+# Generated review captures are CI artifacts, not source assets
+/assets/previews/

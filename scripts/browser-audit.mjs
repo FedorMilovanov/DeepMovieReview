@@ -1,18 +1,21 @@
+import { assertOwnedDevToolsVersion, parseDevToolsActivePort } from "./lib/audit-devtools.mjs";
+import { hiddenInteractiveNodes } from "./lib/hidden-interactive.mjs";
 import { expectedDocument404Log } from "./lib/browser-audit-exceptions.mjs";
 import { failureMessage, workflowError } from "./lib/audit-report.mjs";
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:3212";
 const outDir = resolve(process.env.BROWSER_AUDIT_DIR ?? "browser-audit");
-const debuggingPort = 9222;
-const debuggingBase = "http://127.0.0.1:" + debuggingPort;
-const profileDir = resolve(process.env.BROWSER_AUDIT_PROFILE_DIR ?? join(tmpdir(), "dmr-chrome-profile"));
+const chromeBinary = findChrome();
+const profileRoot = resolve(process.env.BROWSER_AUDIT_PROFILE_DIR ?? tmpdir());
+mkdirSync(profileRoot, { recursive: true });
+const profileDir = mkdtempSync(join(profileRoot, "dmr-chrome-profile-"));
+let ownedEndpoint;
 
 mkdirSync(outDir, { recursive: true });
-rmSync(profileDir, { recursive: true, force: true });
 
 function sleep(ms) {
   return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
@@ -49,20 +52,26 @@ function findChrome() {
   throw new Error("No Chrome/Chromium binary is available on this runner.");
 }
 
-async function waitForJson(url, attempts = 160) {
-  for (let attempt = 0; attempt < attempts; attempt += 1) {
-    try {
-      const response = await fetch(url);
-      if (response.ok) return await response.json();
-    } catch {
-      // Chrome is still starting.
+async function waitForOwnedEndpoint() {
+  const deadline = Date.now() + 40000;
+  let lastError;
+  while (Date.now() < deadline) {
+    if (chromeSpawnError) throw chromeSpawnError;
+    if (chrome.exitCode !== null || chrome.signalCode !== null) {
+      throw new Error(`Owned Chrome exited before debugger readiness: ${chrome.exitCode}/${chrome.signalCode}; ${chromeStderr}`);
     }
+    try {
+      const endpoint = parseDevToolsActivePort(readFileSync(join(profileDir, "DevToolsActivePort"), "utf8"));
+      const response = await fetch(endpoint.base + "/json/version", { signal: AbortSignal.timeout(1500) });
+      if (!response.ok) throw new Error(`Chrome version status ${response.status}`);
+      assertOwnedDevToolsVersion(await response.json(), endpoint);
+      return endpoint;
+    } catch (error) { lastError = error; }
     await sleep(250);
   }
-  throw new Error("Chrome DevTools endpoint did not become ready: " + url);
+  throw new Error(`Owned Chrome DevTools did not become ready: ${lastError?.message}`);
 }
 
-const chromeBinary = findChrome();
 const chrome = spawn(
   chromeBinary,
   [
@@ -71,7 +80,7 @@ const chrome = spawn(
     "--disable-dev-shm-usage",
     "--disable-background-networking",
     "--remote-debugging-address=127.0.0.1",
-    "--remote-debugging-port=" + debuggingPort,
+    "--remote-debugging-port=0",
     "--user-data-dir=" + profileDir,
     "--window-size=1440,1000",
     "about:blank",
@@ -79,12 +88,18 @@ const chrome = spawn(
   { stdio: ["ignore", "ignore", "pipe"] },
 );
 
-let chromeStderr = "";
+let chromeStderr = "", chromeSpawnError;
+chrome.on("error", error => { chromeSpawnError = error; });
 chrome.stderr.on("data", (chunk) => {
-  chromeStderr += String(chunk);
+  chromeStderr = (chromeStderr + String(chunk)).slice(-12000);
 });
 
 const checks = [];
+// Every optional-video (.mp4) request the page makes, tagged with the Save-Data
+// scenario that was active when it was sent. Ambient media is a courtesy: a
+// reader who asked to save data must get posters and zero media requests.
+const ambientMediaRequests = [];
+let ambientMediaScenario = "untagged";
 const browserErrors = [];
 const networkErrors = [];
 const expectedNetworkErrors = [];
@@ -101,7 +116,8 @@ function assertCheck(name, condition, details = undefined) {
 }
 
 try {
-  await waitForJson(debuggingBase + "/json/version");
+  ownedEndpoint = await waitForOwnedEndpoint();
+  const debuggingBase = ownedEndpoint.base;
   const targetResponse = await fetch(debuggingBase + "/json/new?about:blank", { method: "PUT" });
   if (!targetResponse.ok) throw new Error("Could not create a browser target.");
   const target = await targetResponse.json();
@@ -125,6 +141,9 @@ try {
       return;
     }
 
+    if (message.method === "Network.requestWillBeSent" && /\.mp4(\?|$)/.test(message.params?.request?.url ?? "")) {
+      ambientMediaRequests.push({ url: message.params.request.url, scenario: ambientMediaScenario });
+    }
     if (message.method === "Network.responseReceived" && message.params?.response?.status >= 400) {
       networkErrors.push({
         status: message.params.response.status,
@@ -369,7 +388,7 @@ try {
         "bodyLength: document.body.innerText.trim().length," +
         "h1Count: document.querySelectorAll('h1').length," +
         "duplicateIds: (() => { const ids=[...document.querySelectorAll('[id]')].map(n=>n.id); return ids.filter((id,i)=>ids.indexOf(id)!==i); })()," +
-        "hiddenInteractive: document.querySelectorAll('[aria-hidden=\"true\"] a, [aria-hidden=\"true\"] button, [aria-hidden=\"true\"] input, [aria-hidden=\"true\"] select, [aria-hidden=\"true\"] textarea, [aria-hidden=\"true\"] [tabindex]').length," +
+        "hiddenInteractive: (" + hiddenInteractiveNodes.toString() + ")(document).length," +
         "errorOverlay: Boolean(document.querySelector('[data-nextjs-dialog], nextjs-portal [data-nextjs-dialog]'))" +
       "})"
     ));
@@ -555,29 +574,44 @@ try {
     assertCheck("home workbench: Knowledge Fog reveal exposes later facts", revealAfter.expanded === "true" && revealAfter.later, revealAfter);
     await capture("home-workbench", true);
   } else {
+    // #152 replaced the intermediate film-hero home with the observatory: the
+    // hero states the journal's thesis, sends the reader to the journal, and the
+    // analysed material (six lenses) follows it.
     const publishedHome = JSON.parse(await evaluate(
       "JSON.stringify((() => {" +
-        "const hero=document.querySelector('.heroSection');" +
+        "const hero=document.querySelector('.observatoryHero');" +
         "const title=document.querySelector('#hero-title')?.textContent?.trim() ?? '';" +
-        "const links=[...document.querySelectorAll('.heroActions a')].map(a=>a.getAttribute('href'));" +
-        "const stand=document.querySelector('#structural-stand');" +
-        "return {hero:Boolean(hero),title,links,stand:Boolean(stand)};" +
+        "const cta=document.querySelector('.observatoryCta');" +
+        "const journal=document.querySelector('#films');" +
+        "const card=document.querySelector('#films a.filmRow[href^=\"/films/\"]');" +
+        "const lenses=document.querySelector('.sixLenses');" +
+        "return {hero:Boolean(hero),title,cta:cta?.getAttribute('href') ?? null,journal:Boolean(journal)," +
+        "cardHref:card?.getAttribute('href') ?? null,cardCopy:card?.innerText?.trim() ?? '',lenses:Boolean(lenses)," +
+        "lensesAfterHero:Boolean(hero&&lenses&&(hero.compareDocumentPosition(lenses)&Node.DOCUMENT_POSITION_FOLLOWING))};" +
       "})())"
     ));
-    assertCheck("published home: the film hero replaces the prelaunch workbench", publishedHome.hero && !workbenchState.exists, publishedHome);
-    assertCheck("published home: the hero names the featured film", publishedHome.title.length > 0, publishedHome);
+    assertCheck("published home: the observatory hero replaces the prelaunch workbench", publishedHome.hero && !workbenchState.exists, publishedHome);
+    assertCheck("published home: the hero states the journal thesis", publishedHome.title.length > 0, publishedHome);
+    assertCheck("published home: the hero sends the reader to the journal", publishedHome.cta === "#films" && publishedHome.journal, publishedHome);
     assertCheck(
-      "published home: the hero opens the film page",
-      publishedHome.links.some((href) => typeof href === "string" && /^\/films\/[a-z0-9-]+$/.test(href)),
+      "published home: the journal opens the film page",
+      /^\/films\/[a-z0-9-]+$/.test(publishedHome.cardHref ?? "") && /опубликовано/i.test(publishedHome.cardCopy),
       publishedHome,
     );
-    assertCheck("published home: the analysed material follows the hero", publishedHome.stand, publishedHome);
+    assertCheck("published home: the analysed material follows the hero", publishedHome.lensesAfterHero, publishedHome);
   }
 
-  const lensTransition = JSON.parse(await evaluate(
-    "JSON.stringify((() => { const n=document.querySelector('.lensReading[data-lens=story]'); const s=n?getComputedStyle(n):null; return s ? {display:s.display,opacity:s.opacity,transition:s.transitionProperty} : null; })())"
+  // The lens stage that snapped with display:none is gone: the home renders the
+  // six lenses as static cards, so every one must be laid out and readable.
+  const lensBoard = JSON.parse(await evaluate(
+    "JSON.stringify((() => {" +
+      "const cards=[...document.querySelectorAll('.sixLenses .sixLensCard')];" +
+      "return {count:cards.length," +
+      "titled:cards.filter(card=>card.querySelector('.sixLensTitle')?.textContent?.trim() && card.querySelector('.sixLensQuestion')?.textContent?.trim()).length," +
+      "laidOut:cards.filter(card=>{const rect=card.getBoundingClientRect();return rect.width>0&&rect.height>0;}).length};" +
+    "})())"
   ));
-  assertCheck("home lenses: active reading uses opacity transition instead of display snapping", lensTransition?.display === "block" && lensTransition?.opacity === "1" && lensTransition?.transition.includes("opacity"), lensTransition);
+  assertCheck("home lenses: six static lens cards, each with a title and a question", lensBoard.count === 6 && lensBoard.titled === 6 && lensBoard.laidOut === 6, lensBoard);
   if (workbenchState.exists) await capture("home-workbench", true);
   await capture("home-desktop", true);
 
@@ -595,16 +629,18 @@ try {
     mobileMenuOpened.expanded === "true" && mobileMenuOpened.inert === false && mobileMenuOpened.open === "true",
     mobileMenuOpened,
   );
-  await evaluate("document.querySelector('#site-menu a[href=\"/#lenses\"]')?.click()");
-  await waitForExpression("window.location.hash === '#lenses'");
+  // The menu's in-page destination is the journal anchor (/#films); the old
+  // #lenses shortcut disappeared with the lens-stage home.
+  await evaluate("document.querySelector('#site-menu a[href=\"/#films\"]')?.click()");
+  await waitForExpression("window.location.hash === '#films'");
   await waitForExpression("document.querySelector('.menuButton')?.getAttribute('aria-expanded') === 'false'");
-  await waitForExpression("document.activeElement === document.getElementById('lenses')");
+  await waitForExpression("document.activeElement === document.getElementById('films')");
   const mobileMenuAfterHashNavigation = JSON.parse(await evaluate(
-    "JSON.stringify((() => { const button=document.querySelector('.menuButton'); const menu=document.querySelector('#site-menu'); return {hash:location.hash,expanded:button?.getAttribute('aria-expanded'),inert:menu?.inert??null,open:menu?.dataset.open??null,focusAtTarget:document.activeElement===document.getElementById('lenses')}; })())"
+    "JSON.stringify((() => { const button=document.querySelector('.menuButton'); const menu=document.querySelector('#site-menu'); return {hash:location.hash,expanded:button?.getAttribute('aria-expanded'),inert:menu?.inert??null,open:menu?.dataset.open??null,focusAtTarget:document.activeElement===document.getElementById('films')}; })())"
   ));
   assertCheck(
     "home mobile menu: same-route hash navigation closes the disclosure and focuses the target",
-    mobileMenuAfterHashNavigation.hash === "#lenses" &&
+    mobileMenuAfterHashNavigation.hash === "#films" &&
       mobileMenuAfterHashNavigation.expanded === "false" &&
       mobileMenuAfterHashNavigation.inert === true &&
       mobileMenuAfterHashNavigation.open === null &&
@@ -646,25 +682,19 @@ try {
 
   await navigate("/", 1280, 900, true);
   await inspectBasic("home reduced motion");
-  const homeReducedState = JSON.parse(await evaluate(
-    "JSON.stringify((() => {" +
-      "const lens=document.querySelector('.lensReading[data-lens=story]');" +
-      "const media=matchMedia('(prefers-reduced-motion: reduce)').matches;" +
-      "const durations=lens?getComputedStyle(lens).transitionDuration.split(',').map((value)=>parseFloat(value)||0):[];" +
-      "return {media,dataset:document.documentElement.dataset.reducedMotion,lensDurations:durations};" +
-    "})())"
-  ));
   // The runtime applies the OS preference after hydration; read the settled
   // attribute instead of the provider's initial false.
   await waitForExpression("document.documentElement.dataset.reducedMotion === 'true'");
   const homeReducedSettled = JSON.parse(await evaluate(
     "JSON.stringify((() => { const media=matchMedia('(prefers-reduced-motion: reduce)').matches;" +
-      "const lens=document.querySelector('.lensReading') || document.querySelector('[data-lens-reading]');" +
+      "const lens=document.querySelector('.sixLenses .sixLensCard');" +
       "const durations=lens?getComputedStyle(lens).transitionDuration.split(',').map((value)=>parseFloat(value)||0):[];" +
       "return {media,dataset:document.documentElement.dataset.reducedMotion,lensDurations:durations};})())"
   ));
   assertCheck("home reduced motion: media preference is active", homeReducedSettled.media && homeReducedSettled.dataset === "true", homeReducedSettled);
-  assertCheck("home reduced motion: lens reading transition is disabled", homeReducedState.lensDurations.length > 0 && homeReducedState.lensDurations.every((value) => value <= 0.00001), homeReducedState);
+  // The lens stage became six static cards; their hover transitions must still
+  // collapse to nothing when the OS asks for reduced motion.
+  assertCheck("home reduced motion: lens card transitions are disabled", homeReducedSettled.lensDurations.length > 0 && homeReducedSettled.lensDurations.every((value) => value <= 0.00001), homeReducedSettled);
   if (workbenchState.exists) {
     await evaluate("document.querySelectorAll('[data-analysis-workbench] [role=tab]')[2]?.click()");
     await waitForExpression("Boolean(document.querySelector('[data-analysis-workbench] [data-knowledge-veil]'))");
@@ -674,6 +704,63 @@ try {
     assertCheck("home reduced motion: Knowledge Fog transition is disabled", veilDurations.length > 0 && veilDurations.every((value) => value <= 0.00001), veilDurations);
   }
   await capture("home-reduced-motion", false);
+
+  // Save-Data: the experience provider owns one decision for every ambient
+  // loop (hero depth video, cover reel, brand emblem). With the Network
+  // Information API reporting saveData the homepage must attach no video
+  // source and send no .mp4 request, even with the reel scrolled into view;
+  // the same page without the flag is the positive control, so a silently
+  // broken loop cannot pass as "saved data".
+  const saveDataScript = await send("Page.addScriptToEvaluateOnNewDocument", {
+    source: "Object.defineProperty(navigator,'connection',{configurable:true,value:Object.assign(new EventTarget(),{saveData:true,effectiveType:'4g',downlink:10,rtt:50})});",
+  });
+  ambientMediaScenario = "save-data";
+  await navigate("/", 1280, 900);
+  // Settle without throwing: an older build never writes the attribute, and
+  // that must surface as failed checks below, not as an aborted audit.
+  const saveDataSettled = await waitForExpression("document.documentElement.dataset.dataSaver === 'true'", 60).catch(() => false);
+  await evaluate("document.getElementById('films')?.scrollIntoView({block:'start',behavior:'instant'})");
+  await sleep(1500);
+  const saveDataHome = JSON.parse(await evaluate(
+    "JSON.stringify((() => ({dataSaver:document.documentElement.dataset.dataSaver,heroMotion:document.querySelector('.observatoryHero')?.getAttribute('data-motion') ?? null," +
+      "videos:document.querySelectorAll('video').length,videosWithSource:[...document.querySelectorAll('video')].filter((video)=>video.getAttribute('src')).length," +
+      "posters:document.querySelectorAll('.observatoryPicture img, .coverReelPoster img').length}))())"
+  ));
+  const saveDataRequests = ambientMediaRequests.filter((entry) => entry.scenario === "save-data");
+  assertCheck("home save-data: the provider reads the connection and reports data saver", Boolean(saveDataSettled) && saveDataHome.dataSaver === "true", saveDataHome);
+  assertCheck("home save-data: no video element carries a source", saveDataHome.videos > 0 && saveDataHome.videosWithSource === 0, saveDataHome);
+  assertCheck("home save-data: the hero stays on its still plate", saveDataHome.heroMotion === "off" && saveDataHome.posters > 0, saveDataHome);
+  assertCheck("home save-data: zero .mp4 requests with the reel in view", saveDataRequests.length === 0, saveDataRequests);
+  await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: saveDataScript.identifier });
+
+  // Hydrated draft layer (shape-(1) preview fix): the reel's nav edges must be
+  // recomputed when cards arrive after hydration. With two cards on a 1280px
+  // track the reel overflows, so "next" must be enabled without any resize or
+  // scroll event; a disabled arrow over an overflowing track is the regression.
+  const reelEdges = JSON.parse(await evaluate(
+    "JSON.stringify((() => {const t=document.querySelector('.coverReelTrack');const n=document.querySelector('.coverReelNav button[aria-label=\"Следующая обложка\"]');" +
+      "return {cards:t?t.querySelectorAll('li').length:0,clientWidth:t?.clientWidth,scrollWidth:t?.scrollWidth,nextDisabled:n?n.disabled:null};})())"
+  ));
+  const reelOverflows = reelEdges.cards >= 2 && reelEdges.scrollWidth > reelEdges.clientWidth + 4;
+  assertCheck("home cover reel: next arrow is enabled once the hydrated track overflows", !reelOverflows || reelEdges.nextDisabled === false, reelEdges);
+
+  // Positive control: the same homepage without Save-Data still attaches the
+  // hero loop, otherwise the zero above would also hold for a dead feature.
+  ambientMediaScenario = "full-data";
+  await navigate("/", 1280, 900);
+  // The control deliberately does not read the data-saver attribute: it must
+  // pass on any build whose hero loop works, so that the four checks above
+  // are the only ones that distinguish a fixed build from a leaking one.
+  const fullDataSettled = await waitForExpression(
+    "[...document.querySelectorAll('video.heroDepthVideo')].some((video)=>video.getAttribute('src'))", 80,
+  ).catch(() => false);
+  const fullDataHome = JSON.parse(await evaluate(
+    "JSON.stringify((() => ({dataSaver:document.documentElement.dataset.dataSaver,heroMotion:document.querySelector('.observatoryHero')?.getAttribute('data-motion') ?? null," +
+      "heroWithSource:[...document.querySelectorAll('video.heroDepthVideo')].filter((video)=>video.getAttribute('src')).length}))())"
+  ));
+  const fullDataRequests = ambientMediaRequests.filter((entry) => entry.scenario === "full-data");
+  assertCheck("home full data (control): the hero loop attaches its source and requests media", Boolean(fullDataSettled) && fullDataHome.heroMotion === "on" && fullDataHome.heroWithSource > 0 && fullDataRequests.length > 0, { ...fullDataHome, requests: fullDataRequests.length });
+  ambientMediaScenario = "untagged";
 
   await navigate("/labs/living-frame", 1280, 900);
   await inspectBasic("living frame desktop");
@@ -840,7 +927,9 @@ try {
       const failures = rows.flatMap(row => {
         const media = row.querySelector('.filmMediaFrameIndex');
         const texts = [row.querySelector('.filmRowTitle'), row.querySelector('.filmRowMeta')];
-        if (!media || texts.some(node => !node)) return ['missing media/title/status'];
+        // A film without cover art renders no media frame; nothing to separate.
+        if (!media) return texts.some(node => !node) ? ['missing title/status'] : [];
+        if (texts.some(node => !node)) return ['missing title/status'];
         const box = media.getBoundingClientRect();
         return texts.filter(node => overlaps(box, node.getBoundingClientRect()))
           .map(node => ({title: row.querySelector('.filmRowTitle').textContent, part: node.className,
@@ -885,7 +974,7 @@ try {
       "value: document.querySelector('#film-filter')?.value," +
       "focused: document.activeElement?.id === 'film-filter'," +
       "rows: document.querySelectorAll('.filmRow').length," +
-      "title: document.querySelector('.filmRowTitle')?.textContent?.trim()," +
+      "title: document.querySelector('.filmRowTitle strong')?.textContent?.trim()," +
       "href: document.querySelector('.filmRow')?.getAttribute('href')," +
       "count: document.querySelector('.filmFilterCount')?.textContent?.trim()" +
     "})"
@@ -951,24 +1040,28 @@ try {
   await inspectIndexMediaSeparation("film index zoom 200");
   await capture("film-index-zoom-200", true);
 
+  // docs/90: FilmIndexFilter navigates with a plain Next Link, so the shared
+  // media key lives on the film hero only and no route transition lifecycle
+  // runs from the index. The audit asserts what the product does, not the
+  // removed wiring: the row is a real link and the hero carries the key.
   await navigate("/films", 1280, 900);
-  const transitionSource = await evaluate("Boolean(document.querySelector('[data-film-transition-media=\"pilot-film\"]'))");
-  const nativeViewTransitionSupported = await evaluate("typeof document.startViewTransition === 'function'");
-  assertCheck("film navigation: shared media source exists", transitionSource);
-  assertCheck("film navigation: native View Transition API is available in audit Chrome", nativeViewTransitionSupported);
+  const indexRow = JSON.parse(await evaluate(
+    "JSON.stringify((() => { const row=document.querySelector('.filmRow');" +
+    "return {href:row?.getAttribute('href') ?? null,tag:row?.tagName ?? null," +
+    "transitionKey:Boolean(row?.querySelector('[data-film-transition-media]'))};})())"
+  ));
+  assertCheck(
+    "film navigation: the index row is a plain link to its film page",
+    /^\/films\/[a-z0-9-]+$/.test(indexRow.href ?? "") && indexRow.transitionKey === false,
+    indexRow,
+  );
   await evaluate("document.querySelector('.filmRow')?.click()");
-  await sleep(80);
-  const routeTransitionActive = await evaluate("document.documentElement.dataset.routeTransition === 'active'");
-  assertCheck("film navigation: transition lifecycle activates", routeTransitionActive);
   await waitForPath("/films/pilot-film");
   await waitForSelector('[data-film-transition-media="pilot-film"].filmMediaFrameHero');
   const transitionTarget = await evaluate("Boolean(document.querySelector('[data-film-transition-media=\"pilot-film\"].filmMediaFrameHero'))");
-  assertCheck("film navigation: shared media target exists after route commit", transitionTarget);
-  await inspectBasic("film shared transition target");
+  assertCheck("film navigation: the film hero carries the shared media key", transitionTarget);
+  await inspectBasic("film shared media target");
   await capture("film-shared-transition-target", false);
-  await sleep(600);
-  const routeTransitionSettled = await evaluate("document.documentElement.dataset.routeTransition !== 'active'");
-  assertCheck("film navigation: transition lifecycle settles", routeTransitionSettled);
 
   await navigate("/films", 1280, 900, true);
   await sleep(300);
@@ -1423,6 +1516,16 @@ try {
     await send("Input.dispatchMouseEvent", { type, x: 1, y: 100, button: "left", clickCount: 1 });
   }
 
+  // The measurement tables sit inside a native disclosure (#152); open the
+  // containing <details> through its summary before stressing the columns.
+  await evaluate(`(() => {
+    for (const figure of document.querySelectorAll('.articleTableFigure')) {
+      const details = figure.closest('details');
+      if (details && !details.open) details.querySelector(':scope > summary')?.click();
+    }
+  })()`);
+  await sleep(150);
+
   // Input stress, not CSS manipulation: a future caption with an unbroken token
   // and a long numeric cell must stay inside the article's reading column.
   await evaluate(`(() => {
@@ -1473,7 +1576,9 @@ try {
   await evaluate("document.documentElement.offsetHeight");
   await sleep(300);
   const printState = JSON.parse(await evaluate(
-    "JSON.stringify([...document.querySelectorAll('main .sectionRule')].slice(0, 12).map((el) => ({ cls: el.className, opacity: getComputedStyle(el).opacity, animation: getComputedStyle(el).animationName })))"
+    "JSON.stringify([...new Set([...document.querySelectorAll('main .sectionRule, main > section, main > div[id]')])]" +
+      ".filter((el) => el.getBoundingClientRect().height > 0).slice(0, 12)" +
+      ".map((el) => ({ cls: el.className, opacity: getComputedStyle(el).opacity, animation: getComputedStyle(el).animationName })))"
   ));
   assertCheck(
     "print: every section renders at full opacity",
@@ -1508,7 +1613,18 @@ try {
         "    if (el.tagName === 'LEGEND') return false;" +
         "    if (cs.clipPath && cs.clipPath.includes('inset(50%')) return false;" +
         "    if (el.getBoundingClientRect().width <= 1) return false;" +
-        "    return el.scrollWidth - el.clientWidth > 2;" +
+        "    if (el.scrollWidth - el.clientWidth <= 2) return false;" +
+        // Reachable-by-keyboard is not clipped: focus the last focusable child and
+        // require the container to scroll it into view (native, no JS scrolling).
+        "    const focusables = [...el.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex=\"-1\"])')]" +
+        "      .filter((node) => node.getBoundingClientRect().width > 0);" +
+        "    if (focusables.length) {" +
+        "      const last = focusables[focusables.length - 1];" +
+        "      last.focus();" +
+        "      const item = last.getBoundingClientRect(), box = el.getBoundingClientRect();" +
+        "      if (item.left >= box.left - 2 && item.right <= box.right + 2 && item.top >= box.top - 2) return false;" +
+        "    }" +
+        "    return true;" +
         "  })" +
         "  .slice(0, 5)" +
         "  .map((el) => ({ tag: el.tagName, cls: String(el.className), over: el.scrollWidth - el.clientWidth, text: (el.textContent || '').slice(0, 40) }));" +
@@ -1542,19 +1658,19 @@ try {
 
   // A jump link must not park its target under the sticky header.
   await navigate("/", 1440, 1000);
-  await send("Page.navigate", { url: baseUrl + "/#lenses" });
+  await send("Page.navigate", { url: baseUrl + "/#films" });
   await waitForDocumentReady();
   await sleep(1200);
   const anchorState = JSON.parse(await evaluate(
     "JSON.stringify((() => {" +
-      "const target = document.querySelector('#lenses');" +
+      "const target = document.querySelector('#films');" +
       "const header = document.querySelector('.siteHeader');" +
       "if (!target || !header) return { missing: true };" +
       "return { top: Math.round(target.getBoundingClientRect().top), headerHeight: Math.round(header.getBoundingClientRect().height) };" +
     "})())"
   ));
   assertCheck(
-    "anchor: #lenses lands below the sticky header",
+    "anchor: #films lands below the sticky header",
     !anchorState.missing && anchorState.top >= anchorState.headerHeight,
     anchorState,
   );
@@ -1567,6 +1683,7 @@ try {
   const report = {
     baseUrl,
     chromeBinary,
+    browserProcess: { pid: chrome.pid, profileDir, endpoint: ownedEndpoint },
     passed: checks.every((check) => check.passed),
     checks,
     browserErrors,
@@ -1585,7 +1702,14 @@ try {
   }
   chrome.kill("SIGTERM");
   await sleep(200);
-  if (!chrome.killed) chrome.kill("SIGKILL");
+  if (chrome.exitCode === null && chrome.signalCode === null) {
+    chrome.kill("SIGKILL");
+    await sleep(200);
+  }
+  // Remove only our generated child profile, never the caller's parent.
+  if (chrome.exitCode !== null || chrome.signalCode !== null) {
+    rmSync(profileDir, { recursive: true, force: true });
+  }
 
   const failed = checks.filter((check) => !check.passed);
   for (const check of checks) {
