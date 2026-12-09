@@ -65,6 +65,20 @@ samples in a row identical. The failure is the read that came after it.
    So "the abort signal was ignored" is not supported as a general property of the
    client. Whatever made the read long is specific to that run.
 
+4. **The budget buys one clamped attempt, not three** (measured with a counter):
+
+   | budget | reads started | `expiredReads` | `observations` |
+   |---|---|---|---|
+   | 150 ms | 1 | 1 | 0 |
+   | 300 ms | 1 | 1 | 0 |
+   | 600 ms | 1 | 1 | 0 |
+
+   The per-read clamp is `deadline - readStarted`, so a stalled read consumes what
+   is left and the loop breaks. `SETTLE_BUDGET_MS = SETTLE_SAMPLES × perRead` holds
+   when reads answer; on the stall path it is one allowance. A read that answers is
+   **not** clamped, so `elapsedMs` can exceed `timeoutMs` by up to one read plus the
+   pause — printed in the receipt, not hidden.
+
 4. **A smaller allowance does not change the settle outcome.** Replaying the run's
    own samples through the real `waitForStableNativeTarget` (injected clock, pause
    disabled):
