@@ -1,0 +1,68 @@
+{
+  "base": "http://127.0.0.1:3215",
+  "mode": "ref",
+  "results": [
+    {
+      "route": "study",
+      "path": "/films/the-truman-show/study/kitchen",
+      "width": 390,
+      "status": 404,
+      "docOverflowX": 0,
+      "title": "Глубокие воды — исследование кино через библейскую картину м",
+      "h1": {
+        "text": "В этом кадре пусто.",
+        "fontSize": "40.95px",
+        "lineHeight": "37.674px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.4095px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Запрошенная страница не существует или н",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 925
+    },
+    {
+      "route": "study",
+      "path": "/films/the-truman-show/study/kitchen",
+      "width": 1440,
+      "status": 404,
+      "docOverflowX": 0,
+      "title": "Глубокие воды — исследование кино через библейскую картину м",
+      "h1": {
+        "text": "В этом кадре пусто.",
+        "fontSize": "80.64px",
+        "lineHeight": "74.1888px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.8064px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Запрошенная страница не существует или н",
+        "fontSize": "21.6px",
+        "lineHeight": "33.48px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 900
+    }
+  ]
+}

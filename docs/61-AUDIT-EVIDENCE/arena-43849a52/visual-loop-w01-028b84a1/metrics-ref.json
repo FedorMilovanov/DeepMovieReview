@@ -1,0 +1,510 @@
+{
+  "base": "http://127.0.0.1:3215",
+  "mode": "ref",
+  "results": [
+    {
+      "route": "home",
+      "path": "/",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Глубокие воды — исследование кино через библейскую картину м",
+      "h1": {
+        "text": "Шоу Трумана",
+        "fontSize": "40.95px",
+        "lineHeight": "37.674px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.4095px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Выберите, с чего начать.",
+        "fontSize": "26.4px",
+        "lineHeight": "25.872px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.264px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "1998 · Питер Уир · драма, комедия, антиу",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.5232px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 7384
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Глубокие воды — исследование кино через библейскую картину м",
+      "h1": {
+        "text": "Шоу Трумана",
+        "fontSize": "80.64px",
+        "lineHeight": "74.1888px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.8064px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Выберите, с чего начать.",
+        "fontSize": "43.2px",
+        "lineHeight": "42.336px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.432px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "1998 · Питер Уир · драма, комедия, антиу",
+        "fontSize": "10.88px",
+        "lineHeight": "18.2784px",
+        "fontFamily": "\"JetBrains Mono Variable\"",
+        "letterSpacing": "1.5232px",
+        "textTransform": "uppercase"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 6419
+    },
+    {
+      "route": "films",
+      "path": "/films",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Фильмы · Глубокие воды",
+      "h1": {
+        "text": "Фильмы",
+        "fontSize": "40.95px",
+        "lineHeight": "37.674px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.4095px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Опубликованные разборы связывают историю",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1152
+    },
+    {
+      "route": "films",
+      "path": "/films",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Фильмы · Глубокие воды",
+      "h1": {
+        "text": "Фильмы",
+        "fontSize": "80.64px",
+        "lineHeight": "74.1888px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.8064px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Опубликованные разборы связывают историю",
+        "fontSize": "21.6px",
+        "lineHeight": "33.48px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1057
+    },
+    {
+      "route": "film",
+      "path": "/films/the-truman-show",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Шоу Трумана · Глубокие воды",
+      "h1": {
+        "text": "Шоу Трумана",
+        "fontSize": "40.95px",
+        "lineHeight": "37.674px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.4095px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Как читать разбор",
+        "fontSize": "31.2px",
+        "lineHeight": "30.576px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.312px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "Труман живёт в тихом Сихейвене и не знае",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 19414
+    },
+    {
+      "route": "film",
+      "path": "/films/the-truman-show",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Шоу Трумана · Глубокие воды",
+      "h1": {
+        "text": "Шоу Трумана",
+        "fontSize": "80.64px",
+        "lineHeight": "74.1888px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.8064px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Как читать разбор",
+        "fontSize": "57.6px",
+        "lineHeight": "56.448px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.576px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "Труман живёт в тихом Сихейвене и не знае",
+        "fontSize": "21.6px",
+        "lineHeight": "33.48px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 14983
+    },
+    {
+      "route": "reader",
+      "path": "/films/the-truman-show/article",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Шоу Трумана: человек, который заметил камеру · Глубокие воды",
+      "h1": {
+        "text": "Шоу Трумана: человек, который заметил ка",
+        "fontSize": "40.95px",
+        "lineHeight": "48.321px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.4095px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Что мы на самом деле смотрели",
+        "fontSize": "31.2px",
+        "lineHeight": "30.576px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.312px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "Первый разбор «Глубоких вод» опирается н",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 4259
+    },
+    {
+      "route": "reader",
+      "path": "/films/the-truman-show/article",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Шоу Трумана: человек, который заметил камеру · Глубокие воды",
+      "h1": {
+        "text": "Шоу Трумана: человек, который заметил ка",
+        "fontSize": "80.64px",
+        "lineHeight": "95.1552px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.8064px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Что мы на самом деле смотрели",
+        "fontSize": "57.6px",
+        "lineHeight": "56.448px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.576px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "Первый разбор «Глубоких вод» опирается н",
+        "fontSize": "21.6px",
+        "lineHeight": "33.48px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 3735
+    },
+    {
+      "route": "study",
+      "path": "/films/the-truman-show/study",
+      "width": 390,
+      "status": 404,
+      "docOverflowX": 0,
+      "title": "Глубокие воды — исследование кино через библейскую картину м",
+      "h1": {
+        "text": "В этом кадре пусто.",
+        "fontSize": "40.95px",
+        "lineHeight": "37.674px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.4095px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Запрошенная страница не существует или н",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 925
+    },
+    {
+      "route": "study",
+      "path": "/films/the-truman-show/study",
+      "width": 1440,
+      "status": 404,
+      "docOverflowX": 0,
+      "title": "Глубокие воды — исследование кино через библейскую картину м",
+      "h1": {
+        "text": "В этом кадре пусто.",
+        "fontSize": "80.64px",
+        "lineHeight": "74.1888px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.8064px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Запрошенная страница не существует или н",
+        "fontSize": "21.6px",
+        "lineHeight": "33.48px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 900
+    },
+    {
+      "route": "making",
+      "path": "/films/the-truman-show/making",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Как снимали «Шоу Трумана»: история создания · Глубокие воды",
+      "h1": {
+        "text": "Как снимали «Шоу Трумана»: поиск режиссё",
+        "fontSize": "40.95px",
+        "lineHeight": "48.321px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.4095px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Фильм, которого не должно было быть",
+        "fontSize": "31.2px",
+        "lineHeight": "30.576px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.312px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "Paramount заключила сделку на полтора ми",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 85566
+    },
+    {
+      "route": "making",
+      "path": "/films/the-truman-show/making",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Как снимали «Шоу Трумана»: история создания · Глубокие воды",
+      "h1": {
+        "text": "Как снимали «Шоу Трумана»: поиск режиссё",
+        "fontSize": "80.64px",
+        "lineHeight": "95.1552px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.8064px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Фильм, которого не должно было быть",
+        "fontSize": "57.6px",
+        "lineHeight": "56.448px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.576px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "Paramount заключила сделку на полтора ми",
+        "fontSize": "21.6px",
+        "lineHeight": "33.48px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 57630
+    },
+    {
+      "route": "methodology",
+      "path": "/methodology",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Методология · Глубокие воды",
+      "h1": {
+        "text": "Сначала понять фильм. Потом судить по до",
+        "fontSize": "40.95px",
+        "lineHeight": "37.674px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.4095px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Не сводить разные вопросы к одному верди",
+        "fontSize": "31.2px",
+        "lineHeight": "30.576px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.312px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "«Глубокие воды» — не счётчик грехов и не",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 7778
+    },
+    {
+      "route": "methodology",
+      "path": "/methodology",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Методология · Глубокие воды",
+      "h1": {
+        "text": "Сначала понять фильм. Потом судить по до",
+        "fontSize": "80.64px",
+        "lineHeight": "74.1888px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.8064px",
+        "textTransform": "uppercase"
+      },
+      "h2": {
+        "text": "Не сводить разные вопросы к одному верди",
+        "fontSize": "57.6px",
+        "lineHeight": "56.448px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.576px",
+        "textTransform": "uppercase"
+      },
+      "p": {
+        "text": "«Глубокие воды» — не счётчик грехов и не",
+        "fontSize": "21.6px",
+        "lineHeight": "33.48px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 6628
+    }
+  ]
+}

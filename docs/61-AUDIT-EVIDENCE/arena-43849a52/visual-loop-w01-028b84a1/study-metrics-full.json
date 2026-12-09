@@ -1,0 +1,182 @@
+{
+  "base": "http://127.0.0.1:3214",
+  "mode": "full",
+  "results": [
+    {
+      "route": "study",
+      "path": "/films/the-truman-show/study/kitchen",
+      "width": 320,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Кухня: одна сцена — два фильма — Шоу Трумана · CAUSTICS",
+      "h1": {
+        "text": "Кухня: одна сцена — два фильма",
+        "fontSize": "27.2px",
+        "lineHeight": "29.92px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.272px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Это исследование разбирает сцену, котора",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1244
+    },
+    {
+      "route": "study",
+      "path": "/films/the-truman-show/study/kitchen",
+      "width": 390,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Кухня: одна сцена — два фильма — Шоу Трумана · CAUSTICS",
+      "h1": {
+        "text": "Кухня: одна сцена — два фильма",
+        "fontSize": "31.2px",
+        "lineHeight": "34.32px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.312px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Это исследование разбирает сцену, котора",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1197
+    },
+    {
+      "route": "study",
+      "path": "/films/the-truman-show/study/kitchen",
+      "width": 768,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Кухня: одна сцена — два фильма — Шоу Трумана · CAUSTICS",
+      "h1": {
+        "text": "Кухня: одна сцена — два фильма",
+        "fontSize": "32px",
+        "lineHeight": "35.2px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.32px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Это исследование разбирает сцену, котора",
+        "fontSize": "16.8px",
+        "lineHeight": "26.04px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 1024
+    },
+    {
+      "route": "study",
+      "path": "/films/the-truman-show/study/kitchen",
+      "width": 1440,
+      "status": 200,
+      "docOverflowX": 0,
+      "title": "Кухня: одна сцена — два фильма — Шоу Трумана · CAUSTICS",
+      "h1": {
+        "text": "Кухня: одна сцена — два фильма",
+        "fontSize": "57.6px",
+        "lineHeight": "63.36px",
+        "fontFamily": "\"Oswald Variable\"",
+        "letterSpacing": "0.576px",
+        "textTransform": "uppercase"
+      },
+      "h2": null,
+      "p": {
+        "text": "Это исследование разбирает сцену, котора",
+        "fontSize": "21.6px",
+        "lineHeight": "33.48px",
+        "fontFamily": "\"Inter Variable\"",
+        "letterSpacing": "normal",
+        "textTransform": "none"
+      },
+      "bodyBg": "rgb(3, 3, 3)",
+      "bodyColor": "rgb(242, 238, 230)",
+      "bodyFont": "\"Inter Variable\"",
+      "clipped": [],
+      "brokenImgs": [],
+      "scrollHeight": 967
+    },
+    {
+      "route": "focus-walk",
+      "width": 390,
+      "focusTrail": [
+        {
+          "tag": "A",
+          "label": "Перейти к содержимому"
+        },
+        {
+          "tag": "A",
+          "label": "CAUSTICS Beyond the frame — на"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Меню"
+        },
+        {
+          "tag": "A",
+          "label": "Выбрать фильмEXPLORE THE JOURN"
+        },
+        {
+          "tag": "A",
+          "label": "О журнале"
+        }
+      ]
+    },
+    {
+      "route": "focus-walk",
+      "width": 1440,
+      "focusTrail": [
+        {
+          "tag": "A",
+          "label": "Перейти к содержимому"
+        },
+        {
+          "tag": "A",
+          "label": "CAUSTICS Beyond the frame — на"
+        },
+        {
+          "tag": "A",
+          "label": "Фильмы"
+        },
+        {
+          "tag": "A",
+          "label": "О журнале"
+        },
+        {
+          "tag": "A",
+          "label": "Выбрать фильмEXPLORE THE JOURN"
+        }
+      ]
+    }
+  ]
+}
