@@ -16,3 +16,17 @@ Actual Next production build on this two-edit scratch mutant, Node 24.23.0, same
 ## Revised head `3e11835a`
 
 On clean archive of `3e11835a9bcaf29911aef7ce033340ee082685fc`, baseline indexing guard passed and its tests passed 16/16. Reapplying the prior two-edit mutant (remove methodology's dynamic declaration and switch its indexing import to single quotes): preview guard still passes, while the revised indexing guard exits 1 and names `/methodology` and the frozen computed metadata. This particular previously observed guard bypass is now caught. No independent production build, HTTP runtime A/B, browser or hosted CI run on this new head. Handoff [#181 comment 7539754054](https://github.com/FedorMilovanov/DeepMovieReview/pull/181#issuecomment-7539754054).
+
+## Independent OPEN-build / CLOSED-runtime control on merged main
+
+Archive exact `c54249a5d365587992cf62007021a0d0a901b52e`, installed locked dependencies, Node 24.23.0, Next 16.4.5. Production `npm run build` with `DMR_SITE_INDEXING_ENABLED=true`, `DMR_PREVIEW_CONTENT_ENABLED=false`, `DMR_SITE_URL=https://deepwaters.example.test`; Next classified `/`, `/methodology`, `/robots.txt` and `/sitemap.xml` static. Start the same build in separate processes, otherwise identical env with runtime indexing true and false. All five HTTP responses are 200:
+
+| Endpoint | runtime true | runtime false |
+|---|---|---|
+| `/` | `index, follow` | `index, follow` |
+| `/films` | `index, follow` | `noindex, nofollow` |
+| `/methodology` | `index, follow` | `index, follow` |
+| `/robots.txt` | `Allow: /` | `Allow: /` |
+| `/sitemap.xml` | 5 locations | 5 locations |
+
+The HTTP control `scripts/integration-witness/main-indexing-http-control.mjs` checks both running servers; both stopped after this run. Scope is local and conditional on these build/runtime settings; it is not a production measurement, does not explain another agent's differing run, and does not test current PR code. Handoff [#181 comment 7539947502](https://github.com/FedorMilovanov/DeepMovieReview/pull/181#issuecomment-7539947502). Separately, on PR head `623cd45cddce4fea7abf50556510bdf6ecfcd819` direct static indexing guard passed and its test suite passed 18/18; no PR production build/HTTP executed for that head.
