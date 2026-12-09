@@ -360,3 +360,75 @@ export default function P() { return null; }
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("a route group cannot hide an advertised route from the sitemap check", () => {
+  // Fourth hole, structural: `(marketing)` does not appear in the URL, but the guard
+  // kept it in the computed route, so `advertised.has(route)` was always false for a
+  // page inside a group and every sitemap-keyed rule was unreachable there. This is
+  // the exact contradiction the previous test pins, hidden one directory up.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/(marketing)/methodology/page.tsx": `export const dynamic = "force-dynamic";
+export const metadata = { robots: { index: false } };
+export default function M() { return null; }
+`,
+      "src/app/(marketing)/about/page.tsx": `export const dynamic = "force-dynamic";
+export function generateMetadata() { return { robots: { index: true } }; }
+export default function A() { return null; }
+`,
+    });
+    const violations = findFrozenRobots(
+      ["src/app/(marketing)/methodology/page.tsx", "src/app/(marketing)/about/page.tsx"],
+      root,
+      new Set(["/methodology"]),
+    );
+    assert.deepEqual(violations.map((v) => v.route), ["/methodology"],
+      "the group must be stripped so the advertised route is recognised; /about is unadvertised and stays green");
+    assert.equal(violations[0].reason, "closed-but-advertised");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a route group at the app root maps to /", () => {
+  // Guards against stripping producing "" instead of "/" — a route the sitemap
+  // advertises as "/" must still be recognised after group removal.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/(marketing)/page.tsx": `export const metadata = { robots: { index: false } };
+export default function H() { return null; }
+`,
+    });
+    const violations = findFrozenRobots(["src/app/(marketing)/page.tsx"], root, new Set(["/"]));
+    assert.deepEqual(violations.map((v) => v.route), ["/"], "group removal must not turn the root into an empty path");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("private folders and parallel slots are not routes and must not be reported", () => {
+  // A guard that invents violations is as wrong as one that misses them. Next.js
+  // excludes `_private` and `@slot` from routing, so a page under either cannot be
+  // served and cannot contradict anything. Reporting it is noise that trains people
+  // to ignore the guard.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/_components/page.tsx": `export default function P() { return null; }\n`,
+      "src/app/@modal/page.tsx": `export default function P() { return null; }\n`,
+      "src/app/labs/_internal/page.tsx": `export default function P() { return null; }\n`,
+    });
+    const violations = findFrozenRobots(
+      ["src/app/_components/page.tsx", "src/app/@modal/page.tsx", "src/app/labs/_internal/page.tsx"],
+      root,
+      new Set(),
+    );
+    assert.deepEqual(violations, [], "unroutable files are not the guard's business");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

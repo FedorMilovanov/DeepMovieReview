@@ -168,6 +168,20 @@ export function findFrozenRobots(pages, root = process.cwd(), advertised = new S
     // level down. The test suite caught it with a synthetic tree.
     const page = resolve(root, given);
     let route = "/" + relative(appDir, page).split("\\").join("/").replace(/\/page\.tsx$/, "").replace(/^page\.tsx$/, "");
+    // Route groups — `(marketing)` — do not appear in the URL. Leaving them in the
+    // computed route meant the sitemap lookup never matched, so every rule keyed on
+    // "is this route advertised?" was silently unreachable for any page inside a
+    // group. Fourth false PASS, and the first one that is structural rather than an
+    // ordering mistake: the guard was inspecting a route that does not exist.
+    // Next.js route groups `(g)` vanish from the URL; private folders `_p` and
+    // parallel slots `@s` are not routes at all. A private folder reported as a
+    // violation is a guard inventing work — the mirror image of a false PASS, and
+    // still wrong. Skipped rather than renamed, so the guard stays silent on files
+    // that cannot be served.
+    const rawSegments = route.split("/").filter(Boolean);
+    if (rawSegments.some((seg) => /^[_@]/.test(seg))) continue;
+    route = "/" + rawSegments.filter((seg) => !/^\(.*\)$/.test(seg)).join("/");
+    if (route !== "/") route = route.replace(/\/+$/, "");
     if (route.includes("../")) route = "/";
     if (/\[[^\]]+\]/.test(route)) continue; // dynamic segment: request-rendered here
     const source = readFileSync(page, "utf8");
