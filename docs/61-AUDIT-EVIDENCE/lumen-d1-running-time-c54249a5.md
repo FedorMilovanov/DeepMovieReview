@@ -98,3 +98,17 @@ if (typeof measured !== "number" || !Number.isFinite(measured)) {
 - Полный `npm test` (JS-сьюты), сборка, hosted CI на `main` — не запускались.
 - Патч не применён ни к одной ветке и ни к одному PR; он только кандидат.
 - Поведение правила на реальных статьях не проверялось: строк с `running-time` в данных нет.
+
+## 7. Вариант (б), проверенный исполнением
+
+На `c54249a5` вариант (б) (`const measured = edition?.state === "LOCKED" ? edition.measuredRuntimeSeconds : undefined;` поверх кандидата) даёт 282/285. Красные:
+
+- `a frame sweep cannot prove that sound is absent` (существующий; положительный контроль `run({ absenceOf: "sound", absenceBasis: "running-time" })` → `[]` на синтетическом `MASTER_IDENTIFIED`);
+- `a running-time absence is resolved against the measured runtime, not taken on its word` (существующий; `context()` собирает `MASTER_IDENTIFIED`);
+- новый тест кандидата — он утверждает, что `MASTER_IDENTIFIED` остаётся принятым.
+
+Вариант (а) — 285/285. То есть (б) требует переписать фикстуры двух существующих тестов и снять одно утверждение нового.
+
+## 8. Других правил того же класса в валидаторе статьи нет
+
+На `main` состояние издания читается в `src/lib/film-article-integrity.ts` ещё только в двух местах: `:490` (`context.edition?.state !== "LOCKED"` для frames — согласовано с требованием статьи) и `:631` (само требование `LOCKED`). В `src/lib/film-package-integrity.ts` проверки состояния согласованы между собой (`TARGET_ONLY` против остальных, `LOCKED` для публикации). D1 — единственное правило, где пересечение состояний пустое.
