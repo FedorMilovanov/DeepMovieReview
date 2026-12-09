@@ -1,0 +1,35 @@
+{
+  "heads": {
+    "178": "a1ad3b618654eacea798222a8cba8ce2feea3ac8",
+    "181": "80c8101f876073118608e2fa84b8bba7e8873063"
+  },
+  "mergeTree": "d580d35f2b98a496e74896d270f26a6d766f6521",
+  "mergeExit": 1,
+  "conflicts": [
+    "package.json"
+  ],
+  "scratchResolution": "178 manifest +181 build command +single static-indexing test token before existing TS runner; all178test tokens preserved",
+  "tests": {
+    "selectedSuites": 6,
+    "pass": 64,
+    "fail": 0,
+    "indexingGuard": 30,
+    "nativeReadinessSourceContracts": 2,
+    "outlineSourceContracts": 3,
+    "ownedContracts": 29
+  },
+  "guardCLI": {
+    "exit": 0,
+    "unverified": [
+      "/films/[slug]/making"
+    ],
+    "meaning": "Source guard PASS includes explicit UNVERIFIED dynamic film route; not full runtime-indexing acceptance"
+  },
+  "scope": "Node24, exact combined partial archive and fixture cwd; detached metadata at178head for synthetic CLI revision fixtures. No actual combined commit exists.",
+  "notRepeated": [
+    "NEXUS/resource overlays not rerun on this pair",
+    "Full npm/build/browser/audit-module/hosted checks not executed",
+    "No current SARIF rerun or CI retry"
+  ],
+  "openDecisions": "SCANNER/MAX existing ownership/alpha/cancellation/completeness/full-CodeQL findings remain separate. Adoption of NEXUS/resource remains explicit integrator decision."
+}

@@ -1,0 +1,2 @@
+static indexing assertion: UNVERIFIED /films/[slug]/making — no force-dynamic, no revalidate = 0, no searchParams (<combined-fixture>/src/app/films/[slug]/making/page.tsx)
+static indexing assertion: PASS — every prerendered route decides its own indexing
