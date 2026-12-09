@@ -39,3 +39,10 @@ Evidence on exact `8900dfc`: ON **573/573 exit 0** (`audit-8900dfc-on-with-0002.
 forcing `{entries:[]}` on the API only, gate open) → **exit 1**, exactly the two new checks FAIL (`audit-8900dfc-mutant-empty-api.txt`);
 OFF runtime → the 4 reel checks PASS with the closed-gate expectations (`audit-8900dfc-off-reel-checks.txt`; the rest of the audit is
 not designed for OFF — pre-existing `film index filter` expectations need ≥2 films — CI runs the audit ON only).
+
+## Final-point control on exact `273ead8` (MAX #7535068760)
+
+Delta `8900dfc..273ead8` = `scripts/accessibility-audit.mjs` budgets only (no runtime surface). On exact `273ead8`: 0002 applies clean,
+fonts `0001-…-a97a53a` `--check` clean; regression **284/284**; browser-audit with 0002 **573/573, exit 0**
+(`browser-audit-final-273ead8-with-0002.txt`); `/` **1283 RPS @20, p50 13.3 ms**, `x-nextjs-cache: HIT` (`home-load-final-273ead8.json`).
+PULSE sign-off for merge from the runtime/performance lane: no open runtime regression on this head. Fonts (#168) stays post-merge.

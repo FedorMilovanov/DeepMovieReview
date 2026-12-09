@@ -1,0 +1,573 @@
+PASS home desktop: meaningful content
+PASS home desktop: exactly one H1
+PASS home desktop: html lang
+PASS home desktop: no duplicate IDs
+PASS home desktop: no interactive descendants hidden from AT
+PASS home desktop: no Next error overlay
+PASS home desktop: accessibility tree root
+PASS home desktop: accessibility headings
+PASS home desktop: accessibility links
+PASS home moral lens: fine pointer unavailable in audit browser
+PASS published home: the observatory hero replaces the prelaunch workbench
+PASS published home: the hero states the journal thesis
+PASS published home: the hero sends the reader to the journal
+PASS published home: the journal opens the film page
+PASS published home: the analysed material follows the hero
+PASS home lenses: six static lens cards, each with a title and a question
+PASS home mobile: meaningful content
+PASS home mobile: exactly one H1
+PASS home mobile: html lang
+PASS home mobile: no duplicate IDs
+PASS home mobile: no interactive descendants hidden from AT
+PASS home mobile: no Next error overlay
+PASS home mobile: accessibility tree root
+PASS home mobile: accessibility headings
+PASS home mobile: accessibility links
+PASS home mobile: no horizontal overflow
+PASS home mobile menu: disclosure opens and becomes interactive
+PASS home mobile menu: same-route hash navigation closes the disclosure and focuses the target
+PASS home forced colors: meaningful content
+PASS home forced colors: exactly one H1
+PASS home forced colors: html lang
+PASS home forced colors: no duplicate IDs
+PASS home forced colors: no interactive descendants hidden from AT
+PASS home forced colors: no Next error overlay
+PASS home forced colors: accessibility tree root
+PASS home forced colors: accessibility headings
+PASS home forced colors: accessibility links
+PASS forced colors: browser media emulation active
+PASS home zoom 200: meaningful content
+PASS home zoom 200: exactly one H1
+PASS home zoom 200: html lang
+PASS home zoom 200: no duplicate IDs
+PASS home zoom 200: no interactive descendants hidden from AT
+PASS home zoom 200: no Next error overlay
+PASS home zoom 200: accessibility tree root
+PASS home zoom 200: accessibility headings
+PASS home zoom 200: accessibility links
+PASS home zoom 200: no horizontal overflow
+PASS home reduced motion: meaningful content
+PASS home reduced motion: exactly one H1
+PASS home reduced motion: html lang
+PASS home reduced motion: no duplicate IDs
+PASS home reduced motion: no interactive descendants hidden from AT
+PASS home reduced motion: no Next error overlay
+PASS home reduced motion: accessibility tree root
+PASS home reduced motion: accessibility headings
+PASS home reduced motion: accessibility links
+PASS home reduced motion: media preference is active
+PASS home reduced motion: lens card transitions are disabled
+PASS home save-data: the provider reads the connection and reports data saver
+PASS home save-data: no video element carries a source
+PASS home save-data: the hero stays on its still plate
+PASS home save-data: zero .mp4 requests with the reel in view
+PASS home cover reel: the draft API answers per request with no-store
+PASS home cover reel: the draft API lists the draft layer while the gate is open
+PASS home cover reel: the hydrated draft card is in the DOM and the track overflows
+PASS home cover reel: next arrow is enabled once the hydrated track overflows
+PASS home full data (control): the hero loop attaches its source and requests media
+PASS living frame desktop: meaningful content
+PASS living frame desktop: exactly one H1
+PASS living frame desktop: html lang
+PASS living frame desktop: no duplicate IDs
+PASS living frame desktop: no interactive descendants hidden from AT
+PASS living frame desktop: no Next error overlay
+PASS living frame desktop: accessibility tree root
+PASS living frame desktop: accessibility headings
+PASS living frame desktop: accessibility links
+PASS living frame desktop: robots noindex
+PASS living frame: three comparison variants exist
+PASS living frame: segmented planes are the default comparison path
+PASS living frame: comparison frame has measurable geometry
+PASS living frame B: active benchmark produced frame samples
+PASS living frame B: pointer-to-render latency was measured
+PASS living frame B: segmented planes require no GPU texture working set
+PASS living frame B: a new run clears the previous frame measurement
+PASS living frame B: a new run records its own frame samples
+PASS living frame A: GPU depth-mesh path initializes in audit Chrome
+PASS living frame A: active benchmark produced frame samples
+PASS living frame A: pointer-to-render latency was measured
+PASS living frame A: modeled procedural texture working set is bounded
+PASS living frame A: depth inspection control is available
+PASS living frame C: Lite path has no canvas
+PASS living frame C: static path reports zero animation frame cost
+PASS living frame C: static path reports zero pointer animation latency
+PASS living frame mobile: meaningful content
+PASS living frame mobile: exactly one H1
+PASS living frame mobile: html lang
+PASS living frame mobile: no duplicate IDs
+PASS living frame mobile: no interactive descendants hidden from AT
+PASS living frame mobile: no Next error overlay
+PASS living frame mobile: accessibility tree root
+PASS living frame mobile: accessibility headings
+PASS living frame mobile: accessibility links
+PASS living frame mobile: no horizontal overflow
+PASS living frame mobile: frame recomposes taller than desktop cinema ratio
+PASS living frame reduced motion: A may remain selected but effective path is C
+PASS living frame reduced motion: no GPU canvas remains active
+PASS film index desktop: meaningful content
+PASS film index desktop: exactly one H1
+PASS film index desktop: html lang
+PASS film index desktop: no duplicate IDs
+PASS film index desktop: no interactive descendants hidden from AT
+PASS film index desktop: no Next error overlay
+PASS film index desktop: accessibility tree root
+PASS film index desktop: accessibility headings
+PASS film index desktop: accessibility links
+PASS film index desktop: no horizontal overflow
+PASS film index desktop: cover never overlaps title or status
+PASS film index filter: labelled search control exists
+PASS film index filter: result count is a polite live region
+PASS film index filter: initial SSR list is populated
+PASS film index filter: keyboard input reaches the search control
+PASS film index filter: typing narrows the rendered list without losing focus
+PASS film index filter: unmatched query exposes the empty state and zero count
+PASS film index filter: clearing the query restores the complete list
+PASS film index mobile: meaningful content
+PASS film index mobile: exactly one H1
+PASS film index mobile: html lang
+PASS film index mobile: no duplicate IDs
+PASS film index mobile: no interactive descendants hidden from AT
+PASS film index mobile: no Next error overlay
+PASS film index mobile: accessibility tree root
+PASS film index mobile: accessibility headings
+PASS film index mobile: accessibility links
+PASS film index mobile: no horizontal overflow
+PASS film index mobile: cover never overlaps title or status
+PASS film index zoom 200: meaningful content
+PASS film index zoom 200: exactly one H1
+PASS film index zoom 200: html lang
+PASS film index zoom 200: no duplicate IDs
+PASS film index zoom 200: no interactive descendants hidden from AT
+PASS film index zoom 200: no Next error overlay
+PASS film index zoom 200: accessibility tree root
+PASS film index zoom 200: accessibility headings
+PASS film index zoom 200: accessibility links
+PASS film index zoom 200: no horizontal overflow
+PASS film index zoom 200: cover never overlaps title or status
+PASS film navigation: the index row is a plain link to its film page
+PASS film navigation: the film hero carries the shared media key
+PASS film shared media target: meaningful content
+PASS film shared media target: exactly one H1
+PASS film shared media target: html lang
+PASS film shared media target: no duplicate IDs
+PASS film shared media target: no interactive descendants hidden from AT
+PASS film shared media target: no Next error overlay
+PASS film shared media target: accessibility tree root
+PASS film shared media target: accessibility headings
+PASS film shared media target: accessibility links
+PASS film navigation reduced motion: system preference is active
+PASS film navigation reduced motion: shared transition is bypassed
+PASS methodology desktop: meaningful content
+PASS methodology desktop: exactly one H1
+PASS methodology desktop: html lang
+PASS methodology desktop: no duplicate IDs
+PASS methodology desktop: no interactive descendants hidden from AT
+PASS methodology desktop: no Next error overlay
+PASS methodology desktop: accessibility tree root
+PASS methodology desktop: accessibility headings
+PASS methodology desktop: accessibility links
+PASS methodology desktop: no horizontal overflow
+PASS methodology mobile: meaningful content
+PASS methodology mobile: exactly one H1
+PASS methodology mobile: html lang
+PASS methodology mobile: no duplicate IDs
+PASS methodology mobile: no interactive descendants hidden from AT
+PASS methodology mobile: no Next error overlay
+PASS methodology mobile: accessibility tree root
+PASS methodology mobile: accessibility headings
+PASS methodology mobile: accessibility links
+PASS methodology mobile: no horizontal overflow
+PASS methodology zoom 200: meaningful content
+PASS methodology zoom 200: exactly one H1
+PASS methodology zoom 200: html lang
+PASS methodology zoom 200: no duplicate IDs
+PASS methodology zoom 200: no interactive descendants hidden from AT
+PASS methodology zoom 200: no Next error overlay
+PASS methodology zoom 200: accessibility tree root
+PASS methodology zoom 200: accessibility headings
+PASS methodology zoom 200: accessibility links
+PASS methodology zoom 200: no horizontal overflow
+PASS moral lens lab desktop: meaningful content
+PASS moral lens lab desktop: exactly one H1
+PASS moral lens lab desktop: html lang
+PASS moral lens lab desktop: no duplicate IDs
+PASS moral lens lab desktop: no interactive descendants hidden from AT
+PASS moral lens lab desktop: no Next error overlay
+PASS moral lens lab desktop: accessibility tree root
+PASS moral lens lab desktop: accessibility headings
+PASS moral lens lab desktop: accessibility links
+PASS moral lens lab desktop: robots noindex
+PASS moral lens lab desktop: no horizontal overflow
+PASS moral lens lab: four semantic targets
+PASS moral lens lab: exactly one selected target
+PASS moral lens lab: controls meet 24px minimum target size
+PASS moral lens lab: click updates selected semantic mode
+PASS moral lens lab: WEIGH target has measurable geometry
+PASS moral lens lab: pointer handler exposes WEIGH instrument state
+PASS moral lens lab mobile: meaningful content
+PASS moral lens lab mobile: exactly one H1
+PASS moral lens lab mobile: html lang
+PASS moral lens lab mobile: no duplicate IDs
+PASS moral lens lab mobile: no interactive descendants hidden from AT
+PASS moral lens lab mobile: no Next error overlay
+PASS moral lens lab mobile: accessibility tree root
+PASS moral lens lab mobile: accessibility headings
+PASS moral lens lab mobile: accessibility links
+PASS moral lens lab mobile: no horizontal overflow
+PASS moral lens lab mobile: controls meet 24px minimum target size
+PASS moral lens lab zoom 200: meaningful content
+PASS moral lens lab zoom 200: exactly one H1
+PASS moral lens lab zoom 200: html lang
+PASS moral lens lab zoom 200: no duplicate IDs
+PASS moral lens lab zoom 200: no interactive descendants hidden from AT
+PASS moral lens lab zoom 200: no Next error overlay
+PASS moral lens lab zoom 200: accessibility tree root
+PASS moral lens lab zoom 200: accessibility headings
+PASS moral lens lab zoom 200: accessibility links
+PASS moral lens lab zoom 200: no horizontal overflow
+PASS moral lens lab reduced motion: meaningful content
+PASS moral lens lab reduced motion: exactly one H1
+PASS moral lens lab reduced motion: html lang
+PASS moral lens lab reduced motion: no duplicate IDs
+PASS moral lens lab reduced motion: no interactive descendants hidden from AT
+PASS moral lens lab reduced motion: no Next error overlay
+PASS moral lens lab reduced motion: accessibility tree root
+PASS moral lens lab reduced motion: accessibility headings
+PASS moral lens lab reduced motion: accessibility links
+PASS moral lens lab reduced motion: robots noindex
+PASS moral lens lab reduced motion: target geometry is measurable
+PASS moral lens lab reduced motion: media emulation is active
+PASS moral lens lab reduced motion: cursor tracks target without inertia
+PASS narrative permission lab desktop: meaningful content
+PASS narrative permission lab desktop: exactly one H1
+PASS narrative permission lab desktop: html lang
+PASS narrative permission lab desktop: no duplicate IDs
+PASS narrative permission lab desktop: no interactive descendants hidden from AT
+PASS narrative permission lab desktop: no Next error overlay
+PASS narrative permission lab desktop: accessibility tree root
+PASS narrative permission lab desktop: accessibility headings
+PASS narrative permission lab desktop: accessibility links
+PASS narrative permission lab desktop: robots noindex
+PASS narrative permission lab desktop: no horizontal overflow
+PASS narrative permission lab: five fixture behaviors
+PASS narrative permission lab: exactly one selected behavior
+PASS narrative permission lab: controls meet 24px minimum target size
+PASS narrative permission lab: selection updates inspector and state
+PASS narrative permission lab mobile: meaningful content
+PASS narrative permission lab mobile: exactly one H1
+PASS narrative permission lab mobile: html lang
+PASS narrative permission lab mobile: no duplicate IDs
+PASS narrative permission lab mobile: no interactive descendants hidden from AT
+PASS narrative permission lab mobile: no Next error overlay
+PASS narrative permission lab mobile: accessibility tree root
+PASS narrative permission lab mobile: accessibility headings
+PASS narrative permission lab mobile: accessibility links
+PASS narrative permission lab mobile: no horizontal overflow
+PASS narrative permission lab mobile: controls meet 24px minimum target size
+PASS narrative permission lab zoom 200: meaningful content
+PASS narrative permission lab zoom 200: exactly one H1
+PASS narrative permission lab zoom 200: html lang
+PASS narrative permission lab zoom 200: no duplicate IDs
+PASS narrative permission lab zoom 200: no interactive descendants hidden from AT
+PASS narrative permission lab zoom 200: no Next error overlay
+PASS narrative permission lab zoom 200: accessibility tree root
+PASS narrative permission lab zoom 200: accessibility headings
+PASS narrative permission lab zoom 200: accessibility links
+PASS narrative permission lab zoom 200: no horizontal overflow
+PASS relationship observatory lab desktop: meaningful content
+PASS relationship observatory lab desktop: exactly one H1
+PASS relationship observatory lab desktop: html lang
+PASS relationship observatory lab desktop: no duplicate IDs
+PASS relationship observatory lab desktop: no interactive descendants hidden from AT
+PASS relationship observatory lab desktop: no Next error overlay
+PASS relationship observatory lab desktop: accessibility tree root
+PASS relationship observatory lab desktop: accessibility headings
+PASS relationship observatory lab desktop: accessibility links
+PASS relationship observatory lab desktop: robots noindex
+PASS relationship observatory lab desktop: no horizontal overflow
+PASS relationship observatory lab: five relationship events
+PASS relationship observatory lab: exactly one selected event
+PASS relationship observatory lab: semantic change table is complete
+PASS relationship observatory lab: controls meet 24px minimum target size
+PASS relationship observatory lab: selection updates event and table
+PASS relationship observatory lab mobile: meaningful content
+PASS relationship observatory lab mobile: exactly one H1
+PASS relationship observatory lab mobile: html lang
+PASS relationship observatory lab mobile: no duplicate IDs
+PASS relationship observatory lab mobile: no interactive descendants hidden from AT
+PASS relationship observatory lab mobile: no Next error overlay
+PASS relationship observatory lab mobile: accessibility tree root
+PASS relationship observatory lab mobile: accessibility headings
+PASS relationship observatory lab mobile: accessibility links
+PASS relationship observatory lab mobile: no horizontal overflow
+PASS relationship observatory lab mobile: controls meet 24px minimum target size
+PASS relationship observatory lab zoom 200: meaningful content
+PASS relationship observatory lab zoom 200: exactly one H1
+PASS relationship observatory lab zoom 200: html lang
+PASS relationship observatory lab zoom 200: no duplicate IDs
+PASS relationship observatory lab zoom 200: no interactive descendants hidden from AT
+PASS relationship observatory lab zoom 200: no Next error overlay
+PASS relationship observatory lab zoom 200: accessibility tree root
+PASS relationship observatory lab zoom 200: accessibility headings
+PASS relationship observatory lab zoom 200: accessibility links
+PASS relationship observatory lab zoom 200: no horizontal overflow
+PASS six lenses: meaningful content
+PASS six lenses: exactly one H1
+PASS six lenses: html lang
+PASS six lenses: no duplicate IDs
+PASS six lenses: no interactive descendants hidden from AT
+PASS six lenses: no Next error overlay
+PASS six lenses: accessibility tree root
+PASS six lenses: accessibility headings
+PASS six lenses: accessibility links
+PASS six lenses: robots noindex
+PASS six lenses: no horizontal overflow
+PASS six lenses: one tablist
+PASS six lenses: six tabs
+PASS six lenses: one selected tab
+PASS six lenses: roving tabindex
+PASS six lenses: tabpanel labelled by selected tab
+PASS six lenses: tabs in AX tree
+PASS six lenses: controls meet 24px minimum target size
+PASS six lenses: ArrowRight activates and focuses next tab
+PASS six lenses mobile: meaningful content
+PASS six lenses mobile: exactly one H1
+PASS six lenses mobile: html lang
+PASS six lenses mobile: no duplicate IDs
+PASS six lenses mobile: no interactive descendants hidden from AT
+PASS six lenses mobile: no Next error overlay
+PASS six lenses mobile: accessibility tree root
+PASS six lenses mobile: accessibility headings
+PASS six lenses mobile: accessibility links
+PASS six lenses mobile: no horizontal overflow
+PASS six lenses mobile: controls meet 24px minimum target size
+PASS six lenses mobile: End exposes and activates the last lens
+PASS six lenses zoom 200: meaningful content
+PASS six lenses zoom 200: exactly one H1
+PASS six lenses zoom 200: html lang
+PASS six lenses zoom 200: no duplicate IDs
+PASS six lenses zoom 200: no interactive descendants hidden from AT
+PASS six lenses zoom 200: no Next error overlay
+PASS six lenses zoom 200: accessibility tree root
+PASS six lenses zoom 200: accessibility headings
+PASS six lenses zoom 200: accessibility links
+PASS six lenses zoom 200: no horizontal overflow
+PASS six lenses zoom 200: controls meet 24px minimum target size
+PASS six lenses zoom 200: End exposes and activates the last lens
+PASS scene autopsy: meaningful content
+PASS scene autopsy: exactly one H1
+PASS scene autopsy: html lang
+PASS scene autopsy: no duplicate IDs
+PASS scene autopsy: no interactive descendants hidden from AT
+PASS scene autopsy: no Next error overlay
+PASS scene autopsy: accessibility tree root
+PASS scene autopsy: accessibility headings
+PASS scene autopsy: accessibility links
+PASS scene autopsy: robots noindex
+PASS scene autopsy: canonical evidence buttons present
+PASS scene autopsy: one pressed evidence control
+PASS scene autopsy: no hidden duplicate buttons
+PASS scene autopsy: controls meet 24px minimum target size
+PASS scene autopsy: keyboard activates and preserves focus
+PASS scene autopsy mobile: meaningful content
+PASS scene autopsy mobile: exactly one H1
+PASS scene autopsy mobile: html lang
+PASS scene autopsy mobile: no duplicate IDs
+PASS scene autopsy mobile: no interactive descendants hidden from AT
+PASS scene autopsy mobile: no Next error overlay
+PASS scene autopsy mobile: accessibility tree root
+PASS scene autopsy mobile: accessibility headings
+PASS scene autopsy mobile: accessibility links
+PASS scene autopsy mobile: no horizontal overflow
+PASS scene autopsy mobile: controls meet 24px minimum target size
+PASS scene autopsy mobile: canonical controls and inspector survive reflow
+PASS scene autopsy zoom 200: meaningful content
+PASS scene autopsy zoom 200: exactly one H1
+PASS scene autopsy zoom 200: html lang
+PASS scene autopsy zoom 200: no duplicate IDs
+PASS scene autopsy zoom 200: no interactive descendants hidden from AT
+PASS scene autopsy zoom 200: no Next error overlay
+PASS scene autopsy zoom 200: accessibility tree root
+PASS scene autopsy zoom 200: accessibility headings
+PASS scene autopsy zoom 200: accessibility links
+PASS scene autopsy zoom 200: no horizontal overflow
+PASS scene autopsy zoom 200: controls meet 24px minimum target size
+PASS film NONE: meaningful content
+PASS film NONE: exactly one H1
+PASS film NONE: html lang
+PASS film NONE: no duplicate IDs
+PASS film NONE: no interactive descendants hidden from AT
+PASS film NONE: no Next error overlay
+PASS film NONE: accessibility tree root
+PASS film NONE: accessibility headings
+PASS film NONE: accessibility links
+PASS film NONE: MAJOR autopsy stays projected out
+PASS film FULL: meaningful content
+PASS film FULL: exactly one H1
+PASS film FULL: html lang
+PASS film FULL: no duplicate IDs
+PASS film FULL: no interactive descendants hidden from AT
+PASS film FULL: no Next error overlay
+PASS film FULL: accessibility tree root
+PASS film FULL: accessibility headings
+PASS film FULL: accessibility links
+PASS film FULL: MAJOR autopsy is visible
+PASS film zoom 200: meaningful content
+PASS film zoom 200: exactly one H1
+PASS film zoom 200: html lang
+PASS film zoom 200: no duplicate IDs
+PASS film zoom 200: no interactive descendants hidden from AT
+PASS film zoom 200: no Next error overlay
+PASS film zoom 200: accessibility tree root
+PASS film zoom 200: accessibility headings
+PASS film zoom 200: accessibility links
+PASS film zoom 200: no horizontal overflow
+PASS reduced motion: browser media emulation active
+PASS reduced motion: experience runtime reflects system preference
+PASS not found desktop: meaningful content
+PASS not found desktop: exactly one H1
+PASS not found desktop: html lang
+PASS not found desktop: no duplicate IDs
+PASS not found desktop: no interactive descendants hidden from AT
+PASS not found desktop: no Next error overlay
+PASS not found desktop: accessibility tree root
+PASS not found desktop: accessibility headings
+PASS not found desktop: accessibility links
+PASS not found desktop: robots noindex
+PASS not found desktop: no horizontal overflow
+PASS not found desktop: controls meet 24px minimum target size
+PASS not found desktop: canonical 404 marker is visible
+PASS not found desktop: recovery links target home and film index
+PASS not found desktop: no film content leaks through the boundary
+PASS not found desktop: only the expected 404 document may fail HTTP
+PASS not found desktop: no console/runtime errors
+PASS not found mobile: meaningful content
+PASS not found mobile: exactly one H1
+PASS not found mobile: html lang
+PASS not found mobile: no duplicate IDs
+PASS not found mobile: no interactive descendants hidden from AT
+PASS not found mobile: no Next error overlay
+PASS not found mobile: accessibility tree root
+PASS not found mobile: accessibility headings
+PASS not found mobile: accessibility links
+PASS not found mobile: robots noindex
+PASS not found mobile: no horizontal overflow
+PASS not found mobile: controls meet 24px minimum target size
+PASS not found mobile: canonical 404 marker is visible
+PASS not found mobile: recovery links target home and film index
+PASS not found mobile: no film content leaks through the boundary
+PASS not found mobile: only the expected 404 document may fail HTTP
+PASS not found mobile: no console/runtime errors
+PASS not found zoom 200: meaningful content
+PASS not found zoom 200: exactly one H1
+PASS not found zoom 200: html lang
+PASS not found zoom 200: no duplicate IDs
+PASS not found zoom 200: no interactive descendants hidden from AT
+PASS not found zoom 200: no Next error overlay
+PASS not found zoom 200: accessibility tree root
+PASS not found zoom 200: accessibility headings
+PASS not found zoom 200: accessibility links
+PASS not found zoom 200: robots noindex
+PASS not found zoom 200: no horizontal overflow
+PASS not found zoom 200: controls meet 24px minimum target size
+PASS not found zoom 200: canonical 404 marker is visible
+PASS not found zoom 200: recovery links target home and film index
+PASS not found zoom 200: no film content leaks through the boundary
+PASS not found zoom 200: only the expected 404 document may fail HTTP
+PASS not found zoom 200: no console/runtime errors
+PASS article tables desktop: meaningful content
+PASS article tables desktop: exactly one H1
+PASS article tables desktop: html lang
+PASS article tables desktop: no duplicate IDs
+PASS article tables desktop: no interactive descendants hidden from AT
+PASS article tables desktop: no Next error overlay
+PASS article tables desktop: accessibility tree root
+PASS article tables desktop: accessibility headings
+PASS article tables desktop: accessibility links
+PASS article tables desktop: no horizontal overflow
+PASS article tables desktop: native headers, one external caption and named keyboard viewport
+PASS article aside desktop: labelled inline note, not a nested landmark
+PASS article navigation desktop: every outline link names a rendered section
+PASS article navigation desktop: Enter reaches heading below sticky header
+PASS article long text desktop: .articleOutline strong stays readable inside its column
+PASS article long text desktop: .articleModuleLink stays readable inside its column
+PASS article long text desktop: .articleAside p:last-child stays readable inside its column
+PASS article long text desktop: .articleMeasurement figcaption stays readable inside its column
+PASS article long text desktop: .articleSectionHead h2 stays readable inside its column
+PASS article long text desktop: .articleParagraph stays readable inside its column
+PASS article tables mobile: meaningful content
+PASS article tables mobile: exactly one H1
+PASS article tables mobile: html lang
+PASS article tables mobile: no duplicate IDs
+PASS article tables mobile: no interactive descendants hidden from AT
+PASS article tables mobile: no Next error overlay
+PASS article tables mobile: accessibility tree root
+PASS article tables mobile: accessibility headings
+PASS article tables mobile: accessibility links
+PASS article tables mobile: no horizontal overflow
+PASS article tables mobile: native headers, one external caption and named keyboard viewport
+PASS article aside mobile: labelled inline note, not a nested landmark
+PASS article navigation mobile: every outline link names a rendered section
+PASS article navigation mobile: Enter reaches heading below sticky header
+PASS article long text mobile: .articleOutline strong stays readable inside its column
+PASS article long text mobile: .articleModuleLink stays readable inside its column
+PASS article long text mobile: .articleAside p:last-child stays readable inside its column
+PASS article long text mobile: .articleMeasurement figcaption stays readable inside its column
+PASS article long text mobile: .articleSectionHead h2 stays readable inside its column
+PASS article long text mobile: .articleParagraph stays readable inside its column
+PASS article tables zoom-200: meaningful content
+PASS article tables zoom-200: exactly one H1
+PASS article tables zoom-200: html lang
+PASS article tables zoom-200: no duplicate IDs
+PASS article tables zoom-200: no interactive descendants hidden from AT
+PASS article tables zoom-200: no Next error overlay
+PASS article tables zoom-200: accessibility tree root
+PASS article tables zoom-200: accessibility headings
+PASS article tables zoom-200: accessibility links
+PASS article tables zoom-200: no horizontal overflow
+PASS article tables zoom-200: native headers, one external caption and named keyboard viewport
+PASS article aside zoom-200: labelled inline note, not a nested landmark
+PASS article navigation zoom-200: every outline link names a rendered section
+PASS article navigation zoom-200: Enter reaches heading below sticky header
+PASS article long text zoom-200: .articleOutline strong stays readable inside its column
+PASS article long text zoom-200: .articleModuleLink stays readable inside its column
+PASS article long text zoom-200: .articleAside p:last-child stays readable inside its column
+PASS article long text zoom-200: .articleMeasurement figcaption stays readable inside its column
+PASS article long text zoom-200: .articleSectionHead h2 stays readable inside its column
+PASS article long text zoom-200: .articleParagraph stays readable inside its column
+PASS article tables reduced-motion: meaningful content
+PASS article tables reduced-motion: exactly one H1
+PASS article tables reduced-motion: html lang
+PASS article tables reduced-motion: no duplicate IDs
+PASS article tables reduced-motion: no interactive descendants hidden from AT
+PASS article tables reduced-motion: no Next error overlay
+PASS article tables reduced-motion: accessibility tree root
+PASS article tables reduced-motion: accessibility headings
+PASS article tables reduced-motion: accessibility links
+PASS article tables reduced-motion: no horizontal overflow
+PASS article tables reduced-motion: native headers, one external caption and named keyboard viewport
+PASS article aside reduced-motion: labelled inline note, not a nested landmark
+PASS article navigation reduced-motion: every outline link names a rendered section
+PASS article navigation reduced-motion: Enter reaches heading below sticky header
+PASS article long text reduced-motion: .articleOutline strong stays readable inside its column
+PASS article long text reduced-motion: .articleModuleLink stays readable inside its column
+PASS article long text reduced-motion: .articleAside p:last-child stays readable inside its column
+PASS article long text reduced-motion: .articleMeasurement figcaption stays readable inside its column
+PASS article long text reduced-motion: .articleSectionHead h2 stays readable inside its column
+PASS article long text reduced-motion: .articleParagraph stays readable inside its column
+PASS article tables stress: native Tab reaches viewport from preceding control
+PASS article tables stress: long caption wraps and numeric cell scrolls locally
+PASS article tables stress: keyboard focus is visible
+PASS article tables synthetic long input: no horizontal overflow
+PASS article tables stress: native ArrowRight scrolls focused viewport
+PASS article tables print: viewport unclipped and long cells wrap
+PASS print: every section renders at full opacity
+PASS home mobile: nothing is clipped inside its own box
+PASS film mobile: nothing is clipped inside its own box
+PASS film tablet: nothing is clipped inside its own box
+PASS no javascript: the page is served complete
+PASS no javascript: no loading placeholder is left behind
+PASS anchor: #films lands below the sticky header
+PASS browser network: no unexpected failed HTTP resources
+PASS browser console/runtime: no errors

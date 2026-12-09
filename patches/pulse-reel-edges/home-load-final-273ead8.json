@@ -1,0 +1,1 @@
+{"label":"final-273ead8","cold_ms":34.3,"status":200,"bytes":38761,"cache":"HIT","warm_seq_median_ms":1.78,"warm_seq_p95_ms":3.08,"load":{"conc":20,"seconds":10,"requests":12833,"rps":1283.3,"errors":0,"p50_ms":13.3,"p95_ms":29.6,"p99_ms":42.8}}
