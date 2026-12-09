@@ -1531,7 +1531,7 @@ export const trumanProductionClaims: ProductionClaim[] = [
   },
   {
     id: "claim-rosenbaum",
-    text: "Розенбаум в Chicago Reader был самым громким диссидентом: «концепт и умный, и глупый», фильм «притворяется дерзким, повторяя то, что индустрия и так думает о себе и о зрителе». Рядом с ним стоит не враждебная, но сдержанная рецензия Мэслин в The New York Times: «delectably clever», однако «восторги и кульбиты чрезмерны».",
+    text: "Розенбаум в Chicago Reader был самым громким диссидентом: концепт «и умный, и глупый» (clever and dumb), и «концепт начинает рассыпаться, стоит о нём задуматься» (the concept starts to fall apart as soon as you stop to think about it). Рядом с ним стоит не враждебная, но сдержанная рецензия Мэслин в The New York Times: «delectably clever», однако «восторги и кульбиты чрезмерны».",
     sourceIds: ["src-rosenbaum", "src-imdb-criticreviews", "src-nytimes"],
     status: "CONFIRMED",
   },
@@ -1579,7 +1579,7 @@ export const trumanProductionClaims: ProductionClaim[] = [
   },
   {
     id: "claim-reception-split",
-    text: "Критика была в основном восторженной — Metacritic 90, четыре звезды у Эберта, «gemlike» у Variety, — но не единодушной: Розенбаум в Chicago Reader назвал концепт «и умным, и глупым», и эта формула стала стандартной претензией к фильму.",
+    text: "Критика была в основном восторженной — Metacritic 90, четыре звезды у Эберта, «gemlike» у Variety, — но не единодушной: Розенбаум в Chicago Reader назвал концепт «и умным, и глупым» (clever and dumb), и эта формула стала стандартной претензией к фильму.",
     sourceIds: ["src-imdb-criticreviews", "src-rosenbaum", "src-ebert", "src-opensiuc", "src-wikipedia-truman"],
     status: "CONFIRMED",
   },

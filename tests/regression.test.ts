@@ -5621,7 +5621,18 @@ test("the verdict quotes the critic it names, and does not claim the critic agre
   const weakness = verdict.blocks.find((block) => block.id === "truman-article-verdict-weakness");
   assert.ok(weakness && weakness.kind === "paragraph");
   assert.match(weakness.text, /Розенбаум/);
-  assert.match(weakness.text, /притворяется дерзким/, "his actual objection is quoted, not only his label");
+  // The first version of this check asserted a sentence the review does not
+  // contain — «притворяется дерзким, повторяя то, что индустрия и так думает о
+  // себе и о зрителе». It was written from memory, and the test locked the
+  // invention in place. The review's own words, read on 2026-12-09: «the concept
+  // starts to fall apart as soon as you stop to think about it». A quote asserted
+  // from memory is the same defect as one quoted from memory in the article.
+  assert.match(weakness.text, /начинает выглядеть глупым/, "his actual objection is quoted, not only his label");
+  assert.equal(
+    /притворяется дерзким/.test(weakness.text),
+    false,
+    "a sentence the review does not contain may not stand in quotation marks",
+  );
   assert.equal(
     /и в этом он прав/.test(weakness.text),
     false,
@@ -5630,7 +5641,13 @@ test("the verdict quotes the critic it names, and does not claim the critic agre
 
   // And the quote is the source register's wording, not a paraphrase.
   const dossierText = JSON.stringify(productionDossiers) + JSON.stringify(theTrumanShowProductionDossier);
-  assert.match(dossierText, /притворяется дерзким/, "the source register records this sentence");
+  assert.match(dossierText, /starts to fall apart as soon as you stop to think about it/, "the source register records the review's sentence");
+  assert.equal(
+    /притворяется дерзким/.test(dossierText),
+    false,
+    "the register no longer carries the invented wording",
+  );
+  assert.match(dossierText, /clever and dumb/, "the label is carried with its original wording too");
 });
 
 test("a line the article puts in quotation marks is the line the evidence register recorded", () => {
