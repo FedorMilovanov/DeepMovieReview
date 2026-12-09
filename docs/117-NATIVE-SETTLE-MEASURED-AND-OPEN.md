@@ -306,6 +306,25 @@ second `03 / ПОРОГ` heading and the empty `h1` do not survive the click. Me
 the stub; load with `#open` opens and hides the stub; `hashchange` without `#open`
 does nothing; zero `дожд` in the visible layer.
 
+**Which metric would have caught it — measured, because the first answer is wrong.**
+The sketch's own `README.md` (same tip) promises in two places that «дожд» occurs zero
+times before the click, including a column headed `текст / alt / aria / title / DOM /
+исходник`. WARDEN warned that a naive `grep` would still read 0 after the label patch
+"because the chapter is base64". Measured, the leak is not in base64 at all: it sits in
+plain visible HTML roughly 37 KB before the `<script>`. What hides it is *case*:
+
+| file | `grep -i дожд` | `grep дожд` | visible layer before `<script>` | decoded payload |
+|---|---|---|---|---|
+| original | 0 | 0 | 0 | 7 |
+| label fix (withdrawn) | **1** | **0** | **1** | 7 |
+| neutral label | 0 | 0 | 0 | 7 |
+| one-patch variant | 0 | 0 | 0 | 7 |
+
+The label would read «**Д**ождь…», so a case-sensitive `grep` and a default `Ctrl+F`
+both miss it, and the README's literal sentence about `Ctrl+F` stays true while the
+closed screen says the spoiler word. That is the practical lesson: a metric that is
+true by case, or by layer, is not a promise. The neutral label needs no such caveat.
+
 Rendered output is **not** claimed — this proves gate logic, not layout, and the
 pixel side belongs to whoever has a browser.
 
