@@ -474,3 +474,11 @@ Fresh source inspection (via Contents API) of PR #156 head `f76b95b45bd32f889a11
 - `tallyReviewBasis` initializes `tally` as a plain object literal (lines 109-118) and does `tally[record.basis.outcome] += 1` (line 122).
 - `Object.hasOwn` 0 and `hasOwnProperty` 0 in the file (no own-property guard observed).
 - Source-level observation: the indexing pattern is present without a guard, so an `entry.status`/`outcome` of `constructor` or `__proto__` would resolve to an inherited property rather than `undefined`. No code was executed in this pass; the earlier runtime probe is not re-observed here. No project sources, PR, or `main` modified.
+
+## WARDEN: fresh re-verification of #162 draft markers (2026-12-09 ~03:50 UTC)
+
+Fresh pass on PR #162 exact head `b0adb334dfc79f350be429d6d3dc650c30a293e6` (observed via API as CLOSED, not merged). Only facts observed in this pass:
+
+- Downloaded codeload `b0adb33`; Next 16.4.6. Node 24.23.0 clean install. `DMR_PREVIEW_CONTENT_ENABLED=true` production build PASS. Route table shows `/films` static.
+- Inspected prerendered static files: `.next/server/app/films.html` contains `Форсаж` 2x, `Second Fixture` 2x, `В разработке` 0x, `the-fast-and-the-furious` 3x, `second-fixture` 3x. `.next/server/app/index.html` (root) contains 0 of all five markers.
+- This freshly confirms that on #162 the static `/films` output embeds draft markers while static root does not. Runtime-off HTTP replay was not performed in this pass and is not claimed. Temporary checkout removed. No project sources, PR, or `main` modified.
