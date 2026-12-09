@@ -498,11 +498,11 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
       id: "truman-mod-relationship",
       kind: "relationship",
       eyebrow: "03 / Отношения",
-      heading: "Труман и Мэрил: брак как контракт",
+      heading: "Труман и Мэрил: брак внутри шоу",
       spoilerLevel: "MAJOR",
-      label: "Брак по сценарию",
+      label: "Семейная жизнь в эфире",
       summary:
-        "Брак Трумана и Мэрил — центральная ложь фильма: интимность, поставленная на поток рекламодателей. Фильм показывает, что делает ложь с обеими сторонами: тот, кого обманывают, теряет реальность; та, что обманывает, — себя.",
+        "Семейная жизнь Трумана и Мэрил устроена внутри шоу: интимность соседствует с рекламой. Фильм делает это видимым; вопрос, какую цену платит обманывающая сторона, остаётся открытым — доступа к её внутренней жизни кадры не дают.",
       summarySupport: { evidenceIds: ["truman-ev-fingers", "truman-ev-mococoa"] },
       participantCharacterIds: ["truman-ch-truman", "truman-ch-meryl"],
       events: [
