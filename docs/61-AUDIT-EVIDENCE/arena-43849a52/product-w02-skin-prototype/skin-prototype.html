@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISM skin prototype · «Один день, который не сошёлся» (кожа пилота, не рабочая страница)</title>
+<style>
+  :root{
+    --bg:#0c1017; --bg2:#111826; --panel:#151d2b; --ink:#e9e2d2; --muted:#9a927f;
+    --gold:#d8a24a; --gold-soft:#b98c3e; --teal:#0f3b38; --line:#2a3346;
+    --serif:Georgia,'Times New Roman',serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.75;font-size:19px}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  .proto-bar{background:#1b2230;border-bottom:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:9px 20px}
+  .proto-bar b{color:var(--gold)}
+  main{max-width:1080px;margin:0 auto;padding:0 28px}
+  .screen{padding:110px 0 90px;border-bottom:1px solid var(--line);position:relative}
+  .screen::before{content:"";position:absolute;left:-14px;top:120px;bottom:40px;width:1px;background:linear-gradient(180deg,var(--gold) 0%,transparent 85%);opacity:.5}
+  .screen::after{content:"";position:absolute;left:-18px;top:112px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px 3px rgba(216,162,74,.55)}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 22px}
+  h1{font-size:clamp(30px,4.6vw,52px);line-height:1.18;font-weight:500;margin:0 0 34px;max-width:22em}
+  h2{font-size:clamp(26px,3.4vw,38px);line-height:1.22;font-weight:500;margin:0 0 26px}
+  p{margin:0 0 1.35em;max-width:36em}
+  .lead p{font-size:1.12em}
+  .hero-glow{position:relative;height:300px;margin:40px 0 10px;border:1px solid var(--line);background:
+    radial-gradient(600px 240px at 68% 30%,rgba(216,162,74,.28),transparent 65%),
+    linear-gradient(180deg,#0a0e15 0%,#0d1420 100%);overflow:hidden}
+  .hero-glow .lamp{position:absolute;left:67%;top:26%;width:12px;height:12px;border-radius:50%;background:#ffe9b8;box-shadow:0 0 26px 10px rgba(255,214,140,.55)}
+  .hero-glow .pole{position:absolute;left:calc(67% + 5px);top:calc(26% + 12px);width:2px;height:96px;background:linear-gradient(180deg,#3b4356,#1a2230)}
+  .hero-glow .ground{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(216,162,74,.10),transparent 70%);border-top:1px solid rgba(216,162,74,.18)}
+  figure{margin:44px 0;max-width:860px}
+  figcaption{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:var(--muted);margin-top:12px}
+  .frame-label{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--gold);border:1px solid rgba(216,162,74,.45);padding:6px 12px;margin:0 0 18px}
+  .caveat{border-left:2px solid var(--gold);background:rgba(216,162,74,.07);padding:22px 26px;margin:36px 0;max-width:40em}
+  .caveat .tag{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:10px}
+  .caveat p{margin:0}
+  .optic-wrap{margin:38px 0}
+  .optic-btns{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+  .optic-btns button{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--line);padding:12px 20px;cursor:pointer}
+  .optic-btns button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+  .optic-btns button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .optic-panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:760px){.optic-panels{grid-template-columns:1fr}}
+  .optic{background:var(--panel);border:1px solid var(--line);padding:26px 26px 20px;transition:border-color .25s,opacity .25s}
+  .optic h3{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);font-weight:400;margin:0 0 14px}
+  .optic p{font-size:.98em;margin:0}
+  .optic.deemph{opacity:.55}
+  .optic.emph{border-color:var(--gold)}
+  .optic-common{margin-top:18px;padding:16px 22px;border:1px dashed var(--line);color:var(--muted);font-size:.95em;max-width:none}
+  .threshold{background:var(--bg2);border:1px solid var(--line);padding:30px 32px;margin:40px 0 10px;max-width:44em}
+  .threshold .warn{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 18px}
+  .cta{display:inline-block;font-family:var(--mono);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#0c1017;background:var(--gold);border:1px solid var(--gold);padding:15px 26px;text-decoration:none}
+  .cta:hover{background:#e7b45e}
+  .cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .chapter-slot{opacity:.95}
+  .chapter-slot .slot-note{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted);border:1px dashed var(--line);padding:18px 22px;max-width:36em}
+  .museum-label{max-width:30em;border:1px solid var(--line);background:#10161f;padding:16px 20px;font-family:var(--mono);font-size:11.5px;line-height:1.9;color:var(--muted)}
+  .museum-label b{color:var(--ink);font-weight:600}
+  .reveal{animation:rise .9s ease both}
+  .reveal.d1{animation-delay:.15s}.reveal.d2{animation-delay:.35s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="proto-bar"><b>PRISM skin prototype</b> — «кожа» пилота «Один день, который не сошёлся». <b>Не рабочая страница продукта.</b> Конструкция: MAX <b>7551446759</b> · текст: LOGOS W01 <b>7551358911</b> (writer, дословно) · иллюстрации: авторские векторные схемы, не кадры фильма.</div>
+
+<main>
+
+  <!-- ЭКРАН 1 · ВХОД (текст LOGOS W01) -->
+  <section class="screen" aria-label="Экран 1. Вход">
+    <p class="kicker reveal">Шоу Трумана · иллюстрированный разбор</p>
+    <h1 class="reveal d1">Шоу Трумана: человек, который не знал, что его смотрят</h1>
+    <div class="hero-glow reveal d2" role="img" aria-label="Редакционная иллюстрация: одинокий фонарь светит над тёмной мостовой. Не кадр фильма.">
+      <div class="lamp"></div><div class="pole"></div><div class="ground"></div>
+    </div>
+    <div class="lead">
+      <p>Труман Бёрбанк продаёт страховки в маленьком городе у моря. У него есть дом, газон, жена и соседи, которые здороваются каждое утро одинаковыми словами. Это ровное, добротное счастье, и Питер Уир показывает его так, что вы начинаете ему верить.</p>
+      <p>Потому что дальше всё держится на одном: вы поверите в этот день, как верит в него Труман.</p>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 2 · SIRIUS (текст LOGOS W01) -->
+  <section class="screen" aria-label="Экран 2. Первое наблюдение: Sirius">
+    <p class="kicker">00:03:30 · Sirius</p>
+    <p>Утром на его улицу падает вещь, которой в этом городе быть не может: тяжёлый синий прибор с наклейкой <b>Sirius</b>.</p>
+    <p>Труман наклоняется. Он не знает, что это. Он знает только, что это не отсюда.</p>
+    <p>По субтитрам соседи объяснят: деталь от самолёта. Объяснение придёт быстро, будет звучать разумно — и не объяснит самое главное.</p>
+    <figure>
+      <svg viewBox="0 0 860 380" width="100%" role="img" aria-label="Схематичная редакционная иллюстрация: тяжёлый синий прибор Sirius лежит на потрескавшейся мостовой; надпись на приборе частично закрыта силуэтом человека. Не кадр фильма.">
+        <rect width="860" height="380" fill="#0a0e15"/>
+        <line x1="0" y1="250" x2="860" y2="250" stroke="#232c3d" stroke-width="2"/>
+        <path d="M60 300 q90 -22 190 -8 t210 -4 260 10" stroke="#232c3d" fill="none" stroke-width="1.6"/>
+        <path d="M120 330 q140 -18 260 -2 t320 6" stroke="#1d2636" fill="none" stroke-width="1.2"/>
+        <g transform="translate(415,222)">
+          <ellipse cx="0" cy="46" rx="92" ry="12" fill="#05080c" opacity=".8"/>
+          <path d="M-70 30 q-8 -60 34 -84 q40 -22 86 -6 q42 16 44 62 q2 26 -12 32 l-136 0 q-12 -2 -16 -4z" fill="#1c3a63" stroke="#33567f" stroke-width="2"/>
+          <path d="M-42 -32 q34 -16 76 -2" stroke="#4a74a3" stroke-width="2" fill="none"/>
+          <rect x="-26" y="-16" width="52" height="16" rx="3" fill="#c9b98c"/>
+          <text x="0" y="-4" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#2b2418">SIRI..</text>
+          <circle cx="26" cy="-26" r="10" fill="#0a0e15"/>
+        </g>
+        <path d="M470 130 q30 -46 74 -46 q44 0 58 44 q6 18 -6 24 l-12 0 l0 28 q0 12 -12 12 l-72 0 q-12 0 -12 -12 l0 -28 l-14 0 q-10 -8 -4 -22z" fill="#070b11"/>
+        <g stroke="#d8a24a" stroke-width="1.4" fill="none">
+          <path d="M300 120 l120 84"/><circle cx="300" cy="120" r="4" fill="#d8a24a"/>
+          <path d="M560 96 l-66 66"/><circle cx="560" cy="96" r="4" fill="#d8a24a"/>
+        </g>
+        <text x="240" y="112" font-family="monospace" font-size="13" fill="#d8a24a">надпись Sirius — частично закрыта</text>
+        <text x="576" y="92" font-family="monospace" font-size="13" fill="#d8a24a">«не отсюда»</text>
+      </svg>
+      <figcaption>Редакционная векторная схема (не кадр фильма): прибор Sirius на мостовой, надпись частично закрыта силуэтом.</figcaption>
+    </figure>
+    <div class="museum-label" aria-label="Музейная этикетка кадра">
+      <b>ПРЕДМЕТ №1 · ПЛАФОН SIRIUS</b><br>
+      основа проверки: fact f_000003 · точный PTS исходного мастера не установлен<br>
+      подпись: «ОПОРА / НЕ ВЕРДИКТ»
+    </div>
+    <div class="caveat">
+      <span class="tag">мы тоже видим не всё</span>
+      <p>На кадре надпись частично закрыта головой Трумана, а номинальная отметка кадра приблизительна. Это не оговорка мелким шрифтом — это часть мысли: и наше знание здесь неполно.</p>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3 · ДВОЙНАЯ ОПТИКА (текст LOGOS W01) -->
+  <section class="screen" aria-label="Экран 3. Двойная оптика">
+    <p class="kicker">Один предмет. Два взгляда</p>
+    <h2>Что видит Труман — и что уже видим мы</h2>
+    <div class="optic-wrap">
+      <div class="optic-btns" role="group" aria-label="Подсветить взгляд (оба взгляда видны и без кнопок)">
+        <button type="button" id="btn-t" aria-pressed="false">Что видит Труман</button>
+        <button type="button" id="btn-m" aria-pressed="false">Что уже видим мы</button>
+      </div>
+      <div class="optic-panels">
+        <div class="optic" id="pan-t">
+          <h3>Труман</h3>
+          <p>Прибор упал с неба. Странно, но объяснимо — детали самолёта.</p>
+        </div>
+        <div class="optic" id="pan-m">
+          <h3>Мы</h3>
+          <p>Прибор называется Sirius, а Sirius — это звезда. Небо над этим городом не то, чем кажется.</p>
+        </div>
+      </div>
+      <p class="optic-common">Общее, чего не отменить: оба объяснения неполны, и Труман этого ещё не знает. Кнопки необязательны — оба взгляда читаются и без них.</p>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 4 · ПЕРЕХОД К ДОЖДЮ (текст LOGOS W01) -->
+  <section class="screen" aria-label="Экран 4. Переход к дождю">
+    <p class="kicker">Вторая странность</p>
+    <p>Одна странность ещё может быть случайностью.</p>
+    <p>Но Труман уже начал замечать. И вот на него, стоящего посреди улицы, обрушивается узкая струя дождя — только на него, только в этом месте.</p>
+    <p>Дождь, который выбирает, на кого литься, — это уже не совпадение. Это ответ.</p>
+    <figure>
+      <svg viewBox="0 0 860 300" width="100%" role="img" aria-label="Схематичное сравнение, не кадр фильма: слева узкий дождь льётся только на одного человека, справа обычный дождь идёт на всю улицу.">
+        <rect width="860" height="300" fill="#0a0e15"/>
+        <line x1="0" y1="220" x2="860" y2="220" stroke="#232c3d" stroke-width="2"/>
+        <g stroke="#4a74a3" stroke-width="1.5">
+          <line x1="190" y1="40" x2="176" y2="216"/><line x1="205" y1="30" x2="191" y2="216"/><line x1="220" y1="40" x2="206" y2="216"/><line x1="175" y1="34" x2="161" y2="216"/><line x1="235" y1="34" x2="221" y2="216"/>
+        </g>
+        <g fill="#070b11"><path d="M192 176 q12 -18 24 0 l0 42 l-24 0z"/><circle cx="204" cy="162" r="11"/></g>
+        <g stroke="#39445a" stroke-width="1.2">
+          <line x1="560" y1="40" x2="548" y2="216"/><line x1="600" y1="30" x2="588" y2="216"/><line x1="640" y1="36" x2="628" y2="216"/><line x1="680" y1="30" x2="668" y2="216"/><line x1="720" y1="40" x2="708" y2="216"/><line x1="760" y1="34" x2="748" y2="216"/>
+        </g>
+        <g fill="#070b11"><path d="M622 176 q12 -18 24 0 l0 42 l-24 0z"/><circle cx="634" cy="162" r="11"/></g>
+        <text x="120" y="262" font-family="monospace" font-size="13" fill="#d8a24a">узкий дождь · только на него</text>
+        <text x="540" y="262" font-family="monospace" font-size="13" fill="#9a927f">обычное ожидание · на всю улицу</text>
+        <g stroke="#d8a24a" stroke-width="1.2" fill="none"><path d="M258 90 l60 -30"/><circle cx="258" cy="90" r="3.6" fill="#d8a24a"/></g>
+        <text x="322" y="56" font-family="monospace" font-size="12" fill="#d8a24a">место сходится с ним</text>
+      </svg>
+      <figcaption>Схематичное сравнение (не кадры фильма): узкая струя дождя на одном человеке против обычного дождя.</figcaption>
+    </figure>
+    <div class="threshold">
+      <p class="warn">Дальше — сцена, которая объясняет механизм этой жизни</p>
+      <a class="cta" href="#chapter-rain">Дождь, который знает, где ты →</a>
+    </div>
+  </section>
+
+  <!-- НАЧАЛО ГЛАВЫ (слот writer'а) -->
+  <section class="screen chapter-slot" id="chapter-rain" aria-label="Глава. Дождь, который знает, где ты">
+    <p class="kicker">Глава</p>
+    <h2>Дождь, который знает, где ты</h2>
+    <p class="slot-note">[Слот writer'а: LOGOS. Кожа показывает ритм главы — крупный серифный заголовок, спокойный столбец текста, одна схема по случаю вопроса (§26.1.1). Тело главы пишет writer; PRISM не выдумывает текст.]</p>
+  </section>
+
+</main>
+
+<script>
+  (function(){
+    var bt=document.getElementById('btn-t'), bm=document.getElementById('btn-m');
+    var pt=document.getElementById('pan-t'), pm=document.getElementById('pan-m');
+    function set(which){
+      var t=which==='t', m=which==='m';
+      bt.setAttribute('aria-pressed',String(t)); bm.setAttribute('aria-pressed',String(m));
+      pt.classList.toggle('emph',t); pt.classList.toggle('deemph',m);
+      pm.classList.toggle('emph',m); pm.classList.toggle('deemph',t);
+    }
+    bt.addEventListener('click',function(){set(bt.getAttribute('aria-pressed')==='true'?null:'t');});
+    bm.addEventListener('click',function(){set(bm.getAttribute('aria-pressed')==='true'?null:'m');});
+  })();
+</script>
+</body>
+</html>
