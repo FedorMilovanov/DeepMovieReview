@@ -316,7 +316,12 @@ test("monotonic spoiler progression unlocks Wave 2 mechanics cleanly with zero c
   if (isMoralSynthesisMechanic(synthesisAct.mechanic)) {
     assert.ok(synthesisAct.mechanic.moralAnalysis);
     assert.ok(synthesisAct.mechanic.biblicalSynthesis);
-    assert.equal(synthesisAct.mechanic.biblicalSynthesis.scriptureRefs.length, 11);
+    // 14, not 11: the biblical synthesis was rewritten to state its own limits,
+    // which grounded three more references in the text itself (Genesis 1:3 for the
+    // 'включите солнце' comparison, Matthew 21:9 and Luke 23:21 for the crowd
+    // parallel). Each is named in the observation, so the count is a contract on
+    // cited text, not on a number.
+    assert.equal(synthesisAct.mechanic.biblicalSynthesis.scriptureRefs.length, 14);
     assert.ok(synthesisAct.mechanic.finalSynthesis);
     assert.equal(synthesisAct.mechanic.finalSynthesis.facets.length, 6);
     assert.equal(
