@@ -392,3 +392,35 @@ NOT intaken — recorded as concrete owner-choice material; the (b) assertion is
 shape-agnostic and recommended whichever shape is chosen. PULSE post-
 integration browser audit on the landed tree: 569/569 (`06f4184`). Wave-6 PR
 comment `7527285379`.
+
+## §15 Closing record: intakes through merge (2026-12-09)
+
+The rehearsal's candidate (`a97a53a`) took five more portables and five
+escalations before it merged as main `c54249a5` (PR #160, squash per repo
+policy, 2026-12-09T01:35Z):
+
+- Intakes (all SHA256-verified, gates green per step, one commit each):
+  LOGOS study-anchor `9722d0df` (SEXTANT defect 9: return links carry the
+  reader's level and the offer anchor); Gitleaks allowlist disposition
+  `36fdebc2` (the historical FP of `85959ef62961…` suppressed via Paths
+  Allowlist in `.gitleaks.toml`, GHA note authoritative); NEXUS route/audit
+  bounds `914d8695`; D3-(b) static assertion `1af7809e` (shape-agnostic);
+  homepage reel shape (1) `a3508770` (cost proof: 1278 RPS vs 169-236);
+  witness wiring `ac189843` (both legs PASS locally).
+- Escalations (each a proven defect, one commit, PR record):
+  `97607faf`/`273ead87`/`1cac012b`/`028b84a1` = the a11y-harness calibration
+  ladder (route budget 20s→60s→180s→600s / audit 15→45→120→330 min, the NEXUS
+  8s interaction ceiling restored to 30s, webkit 1-LSB alpha tolerance in the
+  pixel opacity guard) and `8900dfce` = the reel-edges fix (PULSE portable
+  `046f089b…`, SEXTANT `7532251178` condition for preview screen pass).
+- The step-19 app-shell failure (investigation/canonical-reader scripts) was
+  queue-congestion flake: green on the same code once the queue drained.
+- Final battery on `028b84a1`: 33 pass / 1 fail (Native iOS Safari — runner
+  transport, 8th data point) / 1 skip. Documented exceptions: iOS (env),
+  safari-voiceover scenario flake → LUMEN, Vercel account build-rate-limit →
+  owner touchpoint for production deploy.
+- Absorbed PRs closed: #156, #157, #162, #172, #174. Unique research lives in
+  the renamed delivery docs `docs/115-PREVIEW-RUNTIME-GATE-AUDIT.md` and
+  `docs/116-INTEGRATION-REHEARSAL-26be2cde.md` (this file's content, §1-14)
+  plus the PR #160 comment record (waves `7509249353`…`7527285379`, delivery
+  `7535068760`/`7536376313`, final `7537233604`).
