@@ -6184,7 +6184,11 @@ test("Film 001 comparison panels refuse a verdict, an unsupported side and a clo
   assert.deepEqual(validateFilmArticle(base, trumanArticleContext()), []);
 
   const duels = base.sections.flatMap((section) => section.blocks).filter((block) => block.kind === "duel");
-  assert.equal(duels.length, 3, "the article carries three comparison panels");
+  // A floor, not a census. The number of comparison panels is content: it rose to four
+  // when the entry gained the Sirius panel about whom the aeroplane explanation is really
+  // addressed to. What this test protects is the *shape* of every panel — a question, two
+  // or more supported sides, and a declared open end — never a client-facing tally.
+  assert.ok(duels.length >= 3, `the article carries at least three comparison panels; found ${duels.length}`);
 
   const noOpen = structuredClone(theTrumanShowArticle);
   const openless = noOpen.sections
