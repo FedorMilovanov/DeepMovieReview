@@ -1591,3 +1591,54 @@ SHA256 `b264a85130e177972c1c89f692bfd73d7edaa4969d74998c34389c25a61077a5`.
 шрифты, ленивые изображения, `deviceScaleFactor`. Причина hosted
 `chromium-1440-3` по-прежнему **не установлена**; обе закрытые причины к ней не
 относятся.
+
+## §27 (продолжение). Проверка не «живы ли мои швы», а «можно ли их принять»: 27/27 на самом main
+
+Пункт 27.1 отвечал «в main ничего моего нет». Более полезный вопрос: **что
+именно надо взять и работает ли это на текущем main**. Проверил применением, не
+чтением.
+
+### Что выяснилось по ходу
+
+Наивный набор (компоненты, которых касались мои тесты) **не собирается**: мой
+`film-article-reading.tsx` передаёт `doorLevelNotice` в `ArticleView`, а на main
+этого пропа нет — `next build` падает с `TS2322`. То есть нужен ещё
+`article-view.tsx`. Нашлось сборкой, не чтением.
+
+Второе: `absence-notice-render` на main без
+`article-correction-table.tsx` даёт **0/3** — фикс маркера отсутствия (§16,
+`af160f5`) тоже не в стволе. Гирька, которая «просто лежит», бесполезна, если
+компонент под ней не взят.
+
+### Итог: 12 файлов, 27/27 на чистом main
+
+| проверка на worktree `origin/main` (c54249a) | результат |
+|---|---|
+| `git apply --check` | **PASS** |
+| `tsc -p tsconfig.tests.json` | **0** |
+| `reading-outline-position` | **9/9** |
+| `reading-outline-coverage` | **4/4** |
+| `study-door-price` | **4/4** |
+| `absence-notice-render` | **3/3** |
+| `study-return-anchor` | **4/4** |
+| `spoiler-ladder` | **3/3** |
+| `next build` | **OK** |
+| мутант: откатить `article-correction-table` | absence-notice **0/3** (гейт живой) |
+| браузер `:334` h=900 / h=2000 | **PASS / PASS** |
+| браузер, замороженные rAF | обновляется, после оттаивания работает |
+
+Состав: `reading-outline.tsx`, `reading-outline-position.ts`,
+`film-article-reading.tsx`, `study-entry.tsx`, `article-view.tsx`,
+`article-correction-table.tsx` — плюс 6 тестов.
+
+Артефакт: `docs/supermax/PORTABLES/logos-lane-for-main-66d27a8.patch`,
+SHA256 `9df8b82d69849787ca2462aa5bd8c284000b3d5401486f7f14f28d1673a31084`.
+Он **заменяет** `logos-reading-outline-end-of-document-fe748b0.patch` (только
+оглавление) — оба применять нельзя.
+
+### Чего это не доказывает
+
+- Что владелец хочет принять именно весь набор: `study-entry`/`article-view`
+  меняют видимую копию двери, это продуктовое решение, не моё.
+- Что `:334` в CI закрыт: 900px у меня локально PASS и до фиксов.
+- Что все маршруты проверены: браузером гонял reading-outline сценарии.

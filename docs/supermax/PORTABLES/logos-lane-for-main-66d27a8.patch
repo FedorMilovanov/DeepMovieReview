@@ -1,0 +1,1092 @@
+# LOGOS d01b1231 — the whole reading lane, against main c54249a
+#
+# Verified, not assumed: applied to a CLEAN worktree of origin/main (c54249a)
+# with a real node_modules copy, then
+#   git apply --check                       PASS
+#   tsc -p tsconfig.tests.json              0
+#   reading-outline-position   9/9    study-door-price        4/4
+#   reading-outline-coverage   4/4    absence-notice-render   3/3
+#   study-return-anchor        4/4    spoiler-ladder          3/3
+#   next build                              OK
+#   mutant: revert article-correction-table -> absence-notice 0/3 (gate is real)
+#
+# Contents — 5 modified components + 1 new module + 6 new tests:
+#   reading-outline.tsx           end-of-document rule + frame latch (§25, §26)
+#   reading-outline-position.ts   both rules as pure functions
+#   film-article-reading.tsx      the study door reads sceneStudyDoor (§23)
+#   study-entry.tsx               the door prints its price before the click (§23)
+#   article-view.tsx              renders the door-level notice (§23)
+#   article-correction-table.tsx  absence notice inside the absence cell (§16)
+#
+# article-view.tsx is REQUIRED: film-article-reading passes `doorLevelNotice` to
+# it, and without that file next build fails with TS2322. Found by building, not
+# by reading.
+#
+# Registration (2 lines, once):
+#   tsconfig.tests.json               include "src/lib/reading-outline-position.ts"
+#   scripts/run-regression-tests.mjs  add the 4 compiled tests; the 2 .mjs tests
+#                                     run under node --test as they are
+#
+# This SUPERSEDES logos-reading-outline-end-of-document-fe748b0.patch (outline
+# only). Do not apply both.
+diff --git a/src/components/film-article/article-correction-table.tsx b/src/components/film-article/article-correction-table.tsx
+index 8731ca8..c30a041 100644
+--- a/src/components/film-article/article-correction-table.tsx
++++ b/src/components/film-article/article-correction-table.tsx
+@@ -33,6 +33,18 @@ export function ArticleCorrectionTable({ block, filmSlug, spoilerLevel, evidence
+               <th scope="row">{row.commonClaim}</th>
+               <td>
+                 <span>{row.onScreen}</span>
++                {/*
++                  A claim of absence is the weakest claim the table can carry:
++                  no scan of the master proves that a beat is not there. Printed
++                  under «Что удалось проверить» it would borrow the authority of
++                  a check that was never performed, so it says so in words where
++                  the reader looks — not in an attribute, and not only in alt.
++                */}
++                {row.absentFromMaster ? (
++                  <small className="articleTableAbsence" data-absence-claim="true">
++                    Заявлено, но не проверено: отсутствие во всём материале нельзя доказать выборочным просмотром.
++                  </small>
++                ) : null}
+                 {records.length ? (
+                   <ul className="articleCorrectionEvidence" aria-label="Опоры этой поправки">
+                     {records.map((record) => (
+diff --git a/src/components/film-article/article-view.tsx b/src/components/film-article/article-view.tsx
+index bba2bc5..1b2e9f6 100644
+--- a/src/components/film-article/article-view.tsx
++++ b/src/components/film-article/article-view.tsx
+@@ -58,7 +58,15 @@ type ArticleViewProps = {
+   /** Cinematic opening image carried down from the journal index. */
+   entryPlate?: ReactNode;
+   /** Optional scene-study invitation placed next to the paragraph that argues it. */
+-  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string };
++  /** The door to a scene study. `raisesTo` is set only when opening it raises the reader's level. */
++  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string; raisesTo?: string };
++  /**
++   * The level the header's door row raises the reader to, when it does.
++   * Rendered as one sentence directly under the row, because the row is the
++   * first place the door appears and the destination raises the level there.
++   * Present only when a door in the row really raises it; absent means none does.
++   */
++  doorLevelNotice?: string;
+   /** Present only when the film has a validated research session. */
+   sessionInvite?: SessionInvite;
+   bondsInvite?: SessionInvite;
+@@ -381,7 +389,10 @@ function OpeningKnowledgeDiagram() {
+   );
+ }
+ 
+-/** Editorial placement, using only items that survived the server spoiler/rights projection. */
++/** Editorial placement, using only items that survived the server spoiler/rights projection.
++ *  The table is Film 001's layout: its ids name paragraphs inside that one
++ *  article. It is looked up only for the film that declared it, so a second
++ *  package reusing a local id does not inherit these positions. */
+ const trumanStillPlacement: Record<string, string> = {
+   "truman-article-anchor-rain": "truman-article-machine-rain",
+   "truman-article-anchor-ghost": "truman-article-machine-4",
+@@ -401,13 +412,15 @@ const trumanStillPlacement: Record<string, string> = {
+   "truman-article-anchor-nothing-left": "truman-article-morality-4",
+ };
+ 
+-function readingBlocks(section: ArticleSection): ArticleBlock[] {
++function readingBlocks(section: ArticleSection, filmSlug: string): ArticleBlock[] {
+   const targets = new Set(section.blocks.map(block => block.id));
+   const placements = new Map<string, Extract<ArticleBlock, { kind: "timeline" }>["items"]>();
+   const rest = section.blocks.map(block => {
+     if (block.kind !== "timeline") return block;
+     const items = block.items.filter(item => {
+-      const target = trumanStillPlacement[item.id];
++      // The placement belongs to one film's article; another film keeps its
++      // frames in the timeline it authored.
++      const target = filmSlug === "the-truman-show" ? trumanStillPlacement[item.id] : undefined;
+       if (!item.still || !target || !targets.has(target)) return true;
+       placements.set(target, [...(placements.get(target) ?? []), item]);
+       return false;
+@@ -420,19 +433,24 @@ function readingBlocks(section: ArticleSection): ArticleBlock[] {
+   });
+ }
+ 
+-function ArticleReadingBlock(props: Parameters<typeof ArticleBlockView>[0]) {
++// Block ids are local to one film package: "truman-article-method-3" names a
++// paragraph inside The Truman Show's article, not a global slot. Decorating on
++// the id alone meant any other package that reused the name would inherit
++// Truman's authored diagram, dive entry and session invitations. The slug is
++// part of the identity, so it is checked with the id, not elsewhere.
++function TrumanArticleBlock(props: Parameters<typeof ArticleBlockView>[0]) {
+   return (
+     <>
+       <ArticleBlockView {...props} />
+-      {props.block.id === "truman-article-method-3" ? <OpeningKnowledgeDiagram /> : null}
+-      {props.block.id === "truman-article-method-4" && props.evidenceById?.has("truman-ev-light") && props.evidenceById.has("truman-ev-light-explanation") ? (
++      {props.block.id === "truman-article-method-3" && props.filmSlug === "the-truman-show" ? <OpeningKnowledgeDiagram /> : null}
++      {props.block.id === "truman-article-method-4" && props.filmSlug === "the-truman-show" && props.evidenceById?.has("truman-ev-light") && props.evidenceById.has("truman-ev-light-explanation") ? (
+         <DiveEntry observation={props.evidenceById.get("truman-ev-light")!.observation}
+           report={props.evidenceById.get("truman-ev-light-explanation")!.observation} />
+       ) : null}
+-      {props.block.id === "truman-article-bonds-anchors" && props.bondsInvite ? (
++      {props.block.id === "truman-article-bonds-anchors" && props.filmSlug === "the-truman-show" && props.bondsInvite ? (
+         <SessionInvitation invite={props.bondsInvite} />
+       ) : null}
+-      {props.block.id === "truman-article-machine-5" && props.sessionInvite ? (
++      {props.block.id === "truman-article-machine-5" && props.filmSlug === "the-truman-show" && props.sessionInvite ? (
+         <SessionInvitation invite={props.sessionInvite} />
+       ) : null}
+     </>
+@@ -453,6 +471,7 @@ export function ArticleView({
+   moduleHeadings,
+   entryPlate,
+   sceneStudyEntry,
++  doorLevelNotice,
+   sessionInvite,
+   bondsInvite,
+ }: ArticleViewProps) {
+@@ -495,6 +514,11 @@ export function ArticleView({
+           <Link className="microLabel" href={`/films/${filmSlug}/making`}>Как это снимали →</Link>
+           <a className="microLabel" href="#film-evidence-appendix">Сцены и источники ↓</a>
+         </div>
++        {doorLevelNotice ? (
++          <p className="articleDoorNotice">
++            Исследование сцены откроется на уровне «{doorLevelNotice}» — это ваш выбор, а не переход по умолчанию.
++          </p>
++        ) : null}
+       </header>
+ 
+       <ReadingOutline sections={readingSections} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
+@@ -514,14 +538,14 @@ export function ArticleView({
+           <div className="articleBody">
+             {/* Projection keeps every block in its original section order; the
+                 compact position key avoids serializing long editorial IDs twice. */}
+-            {readingBlocks(section).map((block) => (
++            {readingBlocks(section, filmSlug).map((block) => (
+               <Fragment key={block.id}>
+-                <ArticleReadingBlock block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel}
++                <TrumanArticleBlock block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel}
+                   sessionInvite={sessionInvite} bondsInvite={bondsInvite}
+                   describeMeasurement={describeMeasurement} evidenceById={evidenceById}
+                   contextSourcesById={contextSourcesById} formatTimecode={formatTimecode} />
+                 {sceneStudyEntry && sceneStudyEntry.anchorBlockId === block.id ? (
+-                  <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} />
++                  <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} requiredLabel={sceneStudyEntry.raisesTo} />
+                 ) : null}
+               </Fragment>
+             ))}
+diff --git a/src/components/film-article/film-article-reading.tsx b/src/components/film-article/film-article-reading.tsx
+index 1003a5c..ad1c9ff 100644
+--- a/src/components/film-article/film-article-reading.tsx
++++ b/src/components/film-article/film-article-reading.tsx
+@@ -9,7 +9,8 @@ import { listSceneStudies } from "@/data/scene-studies";
+ import { filmStillsServable } from "@/data/site-config";
+ import { projectFilmModule } from "@/lib/film-module-projection";
+ import { projectArticleSections } from "@/lib/film-article";
+-import { canRevealSpoiler, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
++import { sceneStudyDoor } from "@/lib/scene-study";
++import { canRevealSpoiler, spoilerLevelName, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
+ import type { FilmPackage } from "@/lib/film-package";
+ import type { SessionInvite } from "@/components/film-session/session-invitation";
+ 
+@@ -25,15 +26,37 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
+   });
+   const finalModule = filmPackage.modules.find(module => module.kind === "final-synthesis");
+   const finalProjection = finalModule ? projectFilmModule(finalModule, spoilerLevel) : null;
++  // One rule decides the door, and it is the study's own gate — not the level of
++  // the paragraph the study is anchored to. The article is allowed to state the
++  // price (allowRise), so the door survives at lower levels; the copy it prints
++  // comes from the same value the gate was computed from.
++  //
++  // The price has to be visible where the door is, which is two places: the
++  // inline study entry beside the paragraph, and the micro door row under the
++  // article header. Both read `hasRisingDoor`/`studyRaisesTo` below; a door that
++  // raises the level where the notice cannot be rendered is not shown at all.
+   const primaryStudy = listSceneStudies(filmPackage.film.slug)[0];
+-  const sceneStudyEntry = primaryStudy
++  const studyDoor = primaryStudy
++    ? sceneStudyDoor(primaryStudy, spoilerLevel, {
++        allowRise: true,
++        hrefForLevel: (level) =>
++          withSpoilerQuery(`/films/${filmPackage.film.slug}/study/${primaryStudy.id}`, level),
++      })
++    : { state: "hidden" as const };
++  const studyRaisesTo = studyDoor.state === "rises" ? spoilerLevelName(studyDoor.requiredLevel) : undefined;
++  const sceneStudyEntry = primaryStudy && studyDoor.state !== "hidden"
+     ? {
+-        href: withSpoilerQuery(`/films/${filmPackage.film.slug}/study/${primaryStudy.id}`, spoilerLevel),
++        href: studyDoor.href,
+         title: primaryStudy.title,
+         standfirst: primaryStudy.standfirst,
+         anchorBlockId: primaryStudy.articleAnchorBlockId,
++        raisesTo: studyRaisesTo,
+       }
+     : undefined;
++  const doorRow = {
++    study: sceneStudyEntry,
++    studyRaisesTo,
++  };
+   const breadcrumbSchema = {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+@@ -73,7 +96,8 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
+           filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.heading]),
+         )}
+         entryPlate={<FilmEntryPlate filmPackage={filmPackage} />}
+-        sceneStudyEntry={sceneStudyEntry}
++        sceneStudyEntry={doorRow.study}
++        doorLevelNotice={doorRow.studyRaisesTo}
+       />
+     </>
+   );
+diff --git a/src/components/film-article/reading-outline.tsx b/src/components/film-article/reading-outline.tsx
+index d61abd4..4609440 100644
+--- a/src/components/film-article/reading-outline.tsx
++++ b/src/components/film-article/reading-outline.tsx
+@@ -3,6 +3,7 @@
+ import { createPortal } from "react-dom";
+ import { useEffect, useRef, useState, type MouseEvent } from "react";
+ import { useHydrated } from "@/lib/use-hydrated";
++import { createFrameLatch, currentSectionId, isAtDocumentEnd, readingLine } from "@/lib/reading-outline-position";
+ 
+ type ReadingSection = { id: string; number: number; heading: string };
+ 
+@@ -22,22 +23,37 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
+     // still identify the last section that crossed the reading line.
+     let frame = 0;
+     const update = () => {
+-      frame = 0;
+       const first = document.getElementById(sections[0]?.id ?? "");
+       const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+       const margin = first ? parseFloat(getComputedStyle(first).scrollMarginBlockStart) || 0 : 0;
+       // Native anchors combine scroll-padding and scroll-margin. Honour their
+       // real landing line even in a short landscape viewport, not a magic y.
+-      const line = Math.min(window.innerHeight - 1, Math.max(window.innerHeight * 0.28, padding + margin + 1));
+-      let current = sections[0]?.id ?? "";
+-      for (const { id } of sections) {
+-        const section = document.getElementById(id);
+-        if (section && section.getBoundingClientRect().top <= line) current = id;
+-      }
+-      setActive(current);
++      const line = readingLine(window.innerHeight, padding, margin);
++      setActive(currentSectionId(
++        sections.flatMap(({ id }) => {
++          const section = document.getElementById(id);
++          return section ? [{ id, top: section.getBoundingClientRect().top }] : [];
++        }),
++        line,
++        // At the end there is nowhere further to read: the clamp can leave the
++        // last section short of the line (measured 0.9px on 273ead87 at 2000px
++        // height), and no scroll is left to cross it.
++        isAtDocumentEnd(window.scrollY, window.innerHeight, document.documentElement.scrollHeight),
++      ));
+     };
+-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+-    update();
++    const schedule = createFrameLatch({
++      requestFrame: (callback) => (frame = requestAnimationFrame(callback)),
++      cancelFrame: (id) => cancelAnimationFrame(id),
++      setTimer: (callback, ms) => window.setTimeout(callback, ms),
++      clearTimer: (id) => window.clearTimeout(id),
++    }, update);
++    // Clear the latch inside the callback, not inside `update`. A browser may
++    // drop an animation-frame callback entirely — a throttled or occluded tab
++    // does — and if `frame` is only reset by the work itself, one dropped frame
++    // wedges every later scroll, resize and ResizeObserver callback forever.
++    // Measured: with callbacks staved off for one scroll, the outline named
++    // "01" at the end of the article and never recovered, even after the frames
++    // came back. Resetting here makes the next event schedule normally.
+     window.addEventListener("scroll", schedule, { passive: true });
+     window.addEventListener("resize", schedule);
+     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+@@ -45,6 +61,9 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
+     // the article itself rather than assuming the control is still its child.
+     const article = document.querySelector(".articleShell");
+     if (article) observer?.observe(article);
++    // First paint of the settled document: the effect runs before the first
++    // frame, so this is the same instant as before, just not latched.
++    update();
+     return () => {
+       cancelAnimationFrame(frame);
+       observer?.disconnect();
+diff --git a/src/components/film-study/study-entry.tsx b/src/components/film-study/study-entry.tsx
+index 6d8498f..2ce0d41 100644
+--- a/src/components/film-study/study-entry.tsx
++++ b/src/components/film-study/study-entry.tsx
+@@ -4,9 +4,27 @@ import Link from "next/link";
+  * Inline entry from the reading layer into a scene study. It appears next to the
+  * paragraph that argues the scene, so the invitation to investigate arrives at
+  * the moment the reader is already thinking about it. Server-rendered: the link
+- * works without scripting and carries the reader's current spoiler level.
++ * works without scripting and carries the reader's own spoiler level — never a
++ * higher one, because the study route's gate page is where a raise is asked for.
++ *
++ * The copy is honest about the price. A study is gated, and when the reader is
++ * below that gate this entry says, before the click, which level the gate will
++ * ask about and that accepting it is the reader's own choice. A door that
++ * arrives pre-authorised is not a quieter door: it is a different promise from
++ * the one the spoiler control makes, and it skips the page that asks.
+  */
+-export function StudyEntry({ href, title, standfirst }: { href: string; title: string; standfirst: string }) {
++export function StudyEntry({
++  href,
++  title,
++  standfirst,
++  requiredLabel,
++}: {
++  href: string;
++  title: string;
++  standfirst: string;
++  /** Set only when opening this study raises the reader's current spoiler level. */
++  requiredLabel?: string;
++}) {
+   return (
+     <aside className="studyEntry" aria-labelledby="study-entry-title">
+       <div className="studyEntryOrb" aria-hidden="true">
+@@ -29,7 +47,9 @@ export function StudyEntry({ href, title, standfirst }: { href: string; title: s
+           Открыть двойную экспозицию
+           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
+         </Link>
+-        <small>≈ 5–8 минут · значительные спойлеры · интерактивное исследование с опорами</small>
++        <small>
++          ≈ 5–8 минут · {requiredLabel ? `откроется на уровне «${requiredLabel}» — это ваш выбор` : "значительные спойлеры"} · интерактивное исследование с опорами
++        </small>
+       </div>
+     </aside>
+   );
+diff --git a/src/lib/reading-outline-position.ts b/src/lib/reading-outline-position.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/reading-outline-position.ts
+@@ -0,0 +1,111 @@
++/**
++ * Which outline entry is "where you are" — the one rule, testable without a DOM.
++ *
++ * SEXTANT 7535527874 reported `accessibility-audit.mjs:334` timing out on
++ * `chromium-1440-3 /films/the-truman-show?spoilers=full`: after
++ * `scrollIntoView({block:"start"})` on the LAST `.articleSection`, it waits for
++ * `aria-current="location"` on the last link of the reading outline.
++ *
++ * Measured on the canonical article (273ead87, Chromium 153, real layout):
++ *
++ *   scrollY 46585, scrollHeight 48585, innerHeight 2000   → clamped at the end
++ *   last section top = 560.9px, reading line = 560.0px    → 0.9px short
++ *
++ * The old rule picks the last section whose `top <= line`, with
++ * `line = min(h - 1, max(0.28h, padding + margin + 1))`. Scrolling to the end
++ * leaves the last section at `h - tail`, where `tail` is the distance from its
++ * top to the end of the document, so it can only cross the line when
++ * `tail >= 0.72h`. For this article `tail = 1439px`, i.e. any viewport taller
++ * than ~1999px — a 1080p display zoomed out, a 4K panel, a tall rotated
++ * tablet — leaves the outline permanently one section behind, with no scroll
++ * left to fix it. The audit's 900px viewport does not hit that clamp; the
++ * failure it reported therefore has a second, still-unnamed trigger (the job
++ * also runs with rendered-contrast paint sampling, which the local run
++ * reproduced in 10m17s with 10/10 PASS). What is proven here is the rule's
++ * blind spot, not the cause of the red CI job.
++ *
++ * The fix is a rule, not a magic offset: at the true end of the document there
++ * is nowhere further to read, so the last section is the current one. It is
++ * exactly true — "the end" is a fact about scroll position, not a guess — and
++ * it never fires while any scrolling remains.
++ */
++
++/** True when the document cannot scroll further. A non-scrollable page is not "ended". */
++export function isAtDocumentEnd(scrollY: number, innerHeight: number, scrollHeight: number, tolerance = 2): boolean {
++  if (scrollHeight <= innerHeight + tolerance) return false;
++  return scrollY + innerHeight >= scrollHeight - tolerance;
++}
++
++/**
++ * The line a section descending past becomes current. Native anchors combine
++ * `scroll-padding` on the root with `scroll-margin` on the section; honour the
++ * real landing line even in a short landscape viewport instead of a magic y.
++ */
++export function readingLine(innerHeight: number, scrollPaddingTop: number, scrollMarginStart: number): number {
++  return Math.min(innerHeight - 1, Math.max(innerHeight * 0.28, scrollPaddingTop + scrollMarginStart + 1));
++}
++
++/**
++ * The current outline entry, given section offsets measured from the viewport
++ * top (the order is the outline's own order, so a section that is not rendered
++ * simply never becomes current).
++ */
++export function currentSectionId(
++  sections: ReadonlyArray<{ id: string; top: number }>,
++  line: number,
++  atEnd: boolean,
++): string {
++  const first = sections[0]?.id ?? "";
++  if (atEnd) return sections.at(-1)?.id ?? first;
++  let current = first;
++  for (const section of sections) if (section.top <= line) current = section.id;
++  return current;
++}
++
++/**
++ * The browser's clocks, structurally, so the scheduler is testable without one.
++ */
++export type LatchClock = {
++  requestFrame: (callback: () => void) => number;
++  cancelFrame: (id: number) => void;
++  setTimer: (callback: () => void, ms: number) => number;
++  clearTimer: (id: number) => void;
++};
++
++/** How long a coalesced update may wait for a frame before the timer rescues it. */
++export const FRAME_RESCUE_MS = 250;
++
++/**
++ * A coalescing scheduler that cannot wedge itself.
++ *
++ * The outline folds scroll/resize/ResizeObserver bursts into one frame. The
++ * latch that does it was also its failure mode: it was cleared by the *work*, so
++ * a frame callback that never arrived — an occluded or throttled tab defers them
++ * indefinitely — left the latch set for good, and every later event scheduled
++ * nothing. Measured on 273ead87: with callbacks staved off for a single scroll,
++ * the outline stayed on "01" at the end of the 48 585px article, and a scroll to
++ * the top, a resize and a scroll back never recovered it.
++ *
++ * Two clocks, one turn: the frame is the normal path, and a timer is the rescue
++ * for a frame that does not come. Whichever arrives first runs the work once and
++ * cancels the other, so the latch is always released by the same code that
++ * acquired it.
++ */
++export function createFrameLatch(clock: LatchClock, work: () => void): () => void {
++  let pending = false;
++  let frame = 0;
++  let timer = 0;
++  const run = (): void => {
++    if (!pending) return;
++    pending = false;
++    if (frame) { clock.cancelFrame(frame); frame = 0; }
++    if (timer) { clock.clearTimer(timer); timer = 0; }
++    work();
++  };
++  return () => {
++    if (pending) return;
++    pending = true;
++    frame = clock.requestFrame(run);
++    timer = clock.setTimer(run, FRAME_RESCUE_MS);
++  };
++}
+diff --git a/tests/reading-outline-position.test.ts b/tests/reading-outline-position.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/reading-outline-position.test.ts
+@@ -0,0 +1,224 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { createFrameLatch, currentSectionId, FRAME_RESCUE_MS, isAtDocumentEnd, readingLine, type LatchClock } from "../src/lib/reading-outline-position";
++
++// SEXTANT 7535527874: `accessibility-audit.mjs:334` waits for
++// `aria-current="location"` on the LAST outline link after scrolling the last
++// `.articleSection` into view. Measured on the canonical article at 273ead87
++// (Chromium 153, real layout, rendered-contrast mode, scrollHeight 48585):
++//
++//   viewport   scrollY  last top  reading line  at document end?  crosses line?
++//   1440x900   47085    160.9     252.0         no (600px left)   yes
++//   1440x1952  46633    512.9     546.6         yes               yes
++//   1440x2000  46585    560.9     560.0         yes               0.9px short
++//   1440x2600  45985    1160.9    728.0         yes               432.9px short
++//
++// The numbers are copied from `page.evaluate` on the canonical article, not
++// invented fixtures. The tall-viewport rows are exactly the geometries the old
++// rule got wrong: the scroll clamp leaves the last section below the line and
++// there is no scroll left to cross it.
++
++type Probe = {
++  name: string;
++  height: number;
++  scrollY: number;
++  scrollHeight: number;
++  lastTop: number;
++  padding: number;
++  margin: number;
++  atEnd: boolean;
++  crosses: boolean;
++};
++
++const SCROLL_HEIGHT = 48585;
++const PROBES: Probe[] = [
++  { name: "1440x900 (the audit's own viewport)", height: 900, scrollY: 47085, scrollHeight: SCROLL_HEIGHT, lastTop: 160.9, padding: 86, margin: 108, atEnd: false, crosses: true },
++  { name: "1440x1952 (just below the clamp)", height: 1952, scrollY: 46633, scrollHeight: SCROLL_HEIGHT, lastTop: 512.9, padding: 86, margin: 108, atEnd: true, crosses: true },
++  { name: "1440x2000 (measured 0.9px short)", height: 2000, scrollY: 46585, scrollHeight: SCROLL_HEIGHT, lastTop: 560.9, padding: 86, margin: 120, atEnd: true, crosses: false },
++  { name: "1440x2600 (measured 432.9px short)", height: 2600, scrollY: 45985, scrollHeight: SCROLL_HEIGHT, lastTop: 1160.9, padding: 86, margin: 120, atEnd: true, crosses: false },
++];
++
++// The outline's own order at FULL; the last entry is the verdict section.
++const SECTIONS = [
++  "truman-article-method", "truman-article-machine", "truman-article-cast",
++  "truman-article-bonds", "truman-article-props", "truman-article-craft",
++  "truman-article-decision", "truman-article-morality", "truman-article-biblical",
++  "truman-article-verdict", "article-verdict",
++];
++const LAST = SECTIONS.at(-1) as string;
++
++/**
++ * The probe's sections with viewport offsets. The last one is the measured
++ * value; the earlier ones form a monotone ladder above it so "which section is
++ * current" is decided by the same loop the component runs. Only the last
++ * entry's offset drives these assertions.
++ */
++function measuredOffsets(probe: Probe): Array<{ id: string; top: number }> {
++  const span = probe.lastTop - 40;
++  const step = span / (SECTIONS.length - 1);
++  return SECTIONS.map((id, order) => ({
++    id,
++    top: order === SECTIONS.length - 1 ? probe.lastTop : +(40 + order * step).toFixed(1),
++  }));
++}
++
++const lastTop = (probe: Probe) => measuredOffsets(probe).at(-1)?.top ?? Number.POSITIVE_INFINITY;
++
++test("the reading line is the native anchor landing line, clamped to the viewport", () => {
++  // Short landscape (the audit's 900x320 block): scroll-padding and margin may
++  // not push the line outside a 320px viewport.
++  assert.equal(readingLine(320, 86, 108), 195, "320px: padding 86 + margin 108 + 1 = 195, inside the viewport");
++  assert.ok(Math.abs(readingLine(900, 86, 108) - 252) < 1e-9, "900px: 28% of the viewport wins over 195");
++  assert.ok(readingLine(900, 86, 108) < 900, "the line never leaves the viewport");
++  assert.ok(readingLine(320, 86, 108) < 320, "the line fits the short landscape viewport too");
++});
++
++test("after the audit's scroll the last section is current at every measured geometry", () => {
++  for (const probe of PROBES) {
++    const line = readingLine(probe.height, probe.padding, probe.margin);
++    const atEnd = isAtDocumentEnd(probe.scrollY, probe.height, probe.scrollHeight);
++    assert.equal(atEnd, probe.atEnd, `${probe.name}: recorded end-of-document state`);
++    assert.equal(
++      currentSectionId(measuredOffsets(probe), line, atEnd),
++      LAST,
++      `${probe.name}: the last section must be current — the audit's :334 waits exactly for this`,
++    );
++  }
++});
++
++test("the old rule really was wrong at the tall viewports (the failure this fixes)", () => {
++  for (const probe of PROBES) {
++    const line = readingLine(probe.height, probe.padding, probe.margin);
++    const crosses = lastTop(probe) <= line;
++    assert.equal(crosses, probe.crosses, `${probe.name}: recorded crossing must match the measurement`);
++    const oldPick = currentSectionId(measuredOffsets(probe), line, false);
++    if (probe.crosses) {
++      assert.equal(oldPick, LAST, `${probe.name}: a passing geometry must keep its answer`);
++    } else {
++      assert.notEqual(oldPick, LAST, `${probe.name}: without the end-of-document rule the outline names a section that is no longer current`);
++      assert.equal(probe.atEnd, true, `${probe.name}: the clamp only strands the reader when scrolling is exhausted`);
++    }
++  }
++});
++
++test("the end-of-document rule does not fire while scrolling is still possible", () => {
++  const height = 900;
++  assert.equal(isAtDocumentEnd(SCROLL_HEIGHT - height - 3, height, SCROLL_HEIGHT), false, "3px of scrolling left is not the end");
++  assert.equal(isAtDocumentEnd(SCROLL_HEIGHT - height - 2, height, SCROLL_HEIGHT), true, "within tolerance is the end");
++  assert.equal(isAtDocumentEnd(0, 5000, 4000), false, "a document shorter than the viewport never 'ends'");
++  assert.equal(isAtDocumentEnd(0, 900, 1800), false, "the top of a long document is not the end");
++  const tops = [{ id: "a", top: -4000 }, { id: "b", top: 700 }];
++  assert.equal(currentSectionId(tops, 252, false), "a", "mid-article: the ordinary line decides");
++});
++
++test("the outline's last entry is the verdict section, not the reveal door", () => {
++  // The audit's selector is `a:last-child`. At FULL the article is complete, so
++  // the "read everything" link is absent and the last child is a section.
++  assert.equal(LAST, "article-verdict", "the canonical article's last section is the verdict");
++  assert.equal(SECTIONS.length, 11, "11 links in the panel at FULL (measured)");
++});
++
++// A dropped animation-frame callback must not wedge the outline forever.
++// Measured on 273ead87: with callbacks staved off for one scroll, the outline
++// stayed on "01" at the end of the 48 585px article, and a scroll to the top, a
++// resize and a scroll back did not recover it. The latch is the cause: it was
++// cleared by the work, so a lost callback kept it set for good.
++
++type FakeClock = LatchClock & {
++  runFrames: () => void;
++  dropFrames: () => void;
++  runTimers: () => void;
++  pendingFrames: () => number;
++  pendingTimers: () => number;
++  now: () => number;
++};
++
++function fakeClock(): FakeClock {
++  let clock = 0;
++  const frames = new Map<number, () => void>();
++  const timers = new Map<number, { at: number; callback: () => void }>();
++  let next = 1;
++  return {
++    now: () => clock,
++    requestFrame: (callback) => { const id = next++; frames.set(id, callback); return id; },
++    cancelFrame: (id) => { frames.delete(id); },
++    setTimer: (callback, ms) => { const id = next++; timers.set(id, { at: clock + ms, callback }); return id; },
++    clearTimer: (id) => { timers.delete(id); },
++    // A frame is delivered on the next paint; a dropped one is simply deleted.
++    runFrames: () => { const batch = [...frames.entries()]; frames.clear(); batch.forEach(([, callback]) => callback()); },
++    dropFrames: () => { frames.clear(); },
++    // Advance the clock and fire every timer that has come due.
++    runTimers: () => {
++      clock += FRAME_RESCUE_MS;
++      for (const [id, timer] of [...timers.entries()]) {
++        if (timer.at > clock) continue;
++        timers.delete(id);
++        timer.callback();
++      }
++    },
++    pendingFrames: () => frames.size,
++    pendingTimers: () => timers.size,
++  };
++}
++
++test("a dropped frame does not wedge the outline: the timer rescues it", () => {
++  const clock = fakeClock();
++  let updates = 0;
++  const schedule = createFrameLatch(clock, () => { updates++; });
++
++  schedule();                      // a scroll schedules one frame and one rescue
++  clock.dropFrames();              // an occluded tab: the callback never arrives
++  assert.equal(updates, 0, "the work has not run yet");
++
++  clock.runTimers();               // the rescue fires instead of the frame
++  assert.equal(updates, 1, "the rescue delivers the coalesced update");
++  assert.equal(clock.pendingFrames(), 0, "the abandoned frame is cancelled, not left to fire twice");
++  assert.equal(clock.pendingTimers(), 0, "the abandoned timer is cleared");
++
++  schedule();                      // the reader keeps scrolling
++  assert.equal(clock.pendingFrames(), 1, "the latch is open again, so the next scroll schedules");
++  clock.runFrames();
++  assert.equal(updates, 2, "and that frame delivers normally");
++});
++
++test("the frame wins when it arrives: one update, no double work", () => {
++  const clock = fakeClock();
++  let updates = 0;
++  const schedule = createFrameLatch(clock, () => { updates++; });
++  schedule();
++  clock.runFrames();               // the normal path
++  assert.equal(updates, 1, "one update");
++  assert.equal(clock.pendingTimers(), 0, "the rescue timer must not fire a second time");
++  clock.runTimers();               // a late tick of the timers
++  assert.equal(updates, 1, "the cleared timer does nothing");
++});
++
++test("bursts still coalesce into one frame, and later bursts are not swallowed", () => {
++  const clock = fakeClock();
++  let updates = 0;
++  const schedule = createFrameLatch(clock, () => { updates++; });
++  for (let i = 0; i < 20; i++) schedule();     // 20 scroll events in one frame
++  assert.equal(clock.pendingFrames(), 1, "a burst is one frame, not twenty");
++  clock.runFrames();
++  assert.equal(updates, 1, "one update for the burst");
++  schedule();                                  // next frame: must not be swallowed
++  assert.equal(clock.pendingFrames(), 1, "the latch is open again after the callback ran");
++  clock.runFrames();
++  assert.equal(updates, 2, "the second burst is delivered");
++});
++
++test("re-entrant scheduling from inside the work still queues the next frame", () => {
++  const clock = fakeClock();
++  const order: string[] = [];
++  let first = true;
++  const schedule = createFrameLatch(clock, () => {
++    order.push("work");
++    if (first) { first = false; schedule(); order.push("requeued"); }
++  });
++  schedule();
++  clock.runFrames();
++  assert.deepEqual(order, ["work", "requeued"], "work may schedule the next frame");
++  assert.equal(clock.pendingFrames(), 1, "and that next frame is really queued");
++  clock.runFrames();
++  assert.deepEqual(order, ["work", "requeued", "work"], "it runs on the next frame");
++});
+diff --git a/tests/reading-outline-coverage.test.ts b/tests/reading-outline-coverage.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/reading-outline-coverage.test.ts
+@@ -0,0 +1,101 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { projectArticleSections } from "../src/lib/film-article";
++import { theTrumanShowCanonicalPackage } from "../src/data/films/the-truman-show-canonical";
++import type { SpoilerLevel } from "../src/lib/spoilers";
++
++// SEXTANT 7535527874: on canonical 273ead87 the chromium contrast job timed out
++// at accessibility-audit.mjs:334 — after scrolling the last `.articleSection`,
++// it waits for `aria-current="location"` on the LAST link of the reading
++// outline. I could not reproduce it (no browser in this sandbox) and did not
++// claim a cause.
++//
++// What can be pinned without a browser is the data-side precondition that makes
++// that selector meaningful:
++//
++//   * the outline's last entry must be a real article section,
++//   * the "read everything" link (which is also an <a> in the same panel, and
++//     would become the last child) must exist exactly when the article is NOT
++//     complete — at FULL it must be absent, or the audit's selector binds to
++//     the wrong element,
++//   * at FULL every section is visible, so the last outline entry is the
++//     verdict section.
++//
++// If the article ever stops being complete at FULL, the audit's selector starts
++// pointing at "read everything" and the job fails with a timeout that names the
++// browser instead of the data. This test makes that failure name its cause.
++
++const article = theTrumanShowCanonicalPackage.article;
++if (!article) throw new Error("the canonical package must carry an article");
++// Narrow once, so the helpers below are not typed against `FilmArticle | undefined`.
++const canonicalArticle = article;
++
++const LEVELS: SpoilerLevel[] = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"];
++
++function projection(level: SpoilerLevel) {
++  return projectArticleSections(canonicalArticle, level, { stills: false });
++}
++
++test("the article is complete at FULL, so the panel's last child is a section", () => {
++  for (const level of LEVELS) {
++    const projected = projection(level);
++    const complete = projected.hiddenSections === 0;
++    assert.equal(
++      complete,
++      level === "FULL",
++      `${level}: only FULL may be complete; a partially hidden article that reports complete would drop the reveal door`,
++    );
++  }
++
++  const full = projection("FULL");
++  assert.ok(full.visibleSections.length > 0, "FULL must render sections");
++  assert.equal(
++    full.hiddenSections,
++    0,
++    "at FULL nothing is hidden — the audit's '.readingOutlinePanel a:last-child' must bind to a section link, not to 'read everything'",
++  );
++});
++
++test("the reveal door exists exactly while something is still hidden", () => {
++  // article-view renders the door when `nextHiddenLevel && nextSection`, and
++  // `nextSection = article.sections[visibleSections.length]`. Both halves are
++  // derived from the same projection, so the invariant is checkable here.
++  for (const level of LEVELS) {
++    const projected = projection(level);
++    const hasHidden = projected.hiddenSections > 0;
++    const nextSection: (typeof canonicalArticle.sections)[number] | undefined =
++      canonicalArticle.sections[projected.visibleSections.length];
++    assert.equal(
++      Boolean(nextSection),
++      hasHidden,
++      `${level}: a hidden part without a next section (or the reverse) makes the door either a dead link or a missing one`,
++    );
++  }
++});
++
++test("the last visible section is the verdict, and the outline ends there", () => {
++  const full = projection("FULL");
++  const last = full.visibleSections.at(-1);
++  assert.ok(last, "FULL must produce at least one section");
++  // article-view appends the synthesis as an extra outline entry with this id.
++  assert.equal(
++    last!.id,
++    article!.sections.at(-1)!.id,
++    "the last visible section must be the article's last section",
++  );
++});
++
++test("a hidden level hides a real suffix, never a hole in the middle", () => {
++  // The outline lists visible sections in order and then optionally the
++  // verdict. A gap would make the outline's numbering lie about where the
++  // reader is.
++  const full = projection("FULL").visibleSections.map(section => section.id);
++  for (const level of LEVELS) {
++    const visible = projection(level).visibleSections.map(section => section.id);
++    assert.deepEqual(
++      visible,
++      full.slice(0, visible.length),
++      `${level}: the visible sections must be a prefix of the full article, in order`,
++    );
++  }
++});
+diff --git a/tests/study-door-price.test.ts b/tests/study-door-price.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/study-door-price.test.ts
+@@ -0,0 +1,80 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { createElement } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++import { StudyEntry } from "../src/components/film-study/study-entry";
++import { sceneStudyDoor, type SceneStudyConfig } from "../src/lib/scene-study";
++import type { SpoilerLevel } from "../src/lib/spoilers";
++
++// LUMEN `7532725432`, addressed to LOGOS: on the canonical candidate the door
++// to the scene study is built unconditionally in
++// `src/app/films/[slug]/page.tsx` (which renders <FilmArticleReading>), so
++// `sceneStudyDoor` — which the article component uses on the LOGOS branch —
++// is exported and never called, and the door never states its price.
++//
++// Measured on canonical 273ead87 at ?spoilers=none: the film page prints
++// «Исследовать сцену →» with no level notice; the price («Открыть исследование
++// · значительные спойлеры») appears only on the study's own threshold page,
++// AFTER the click.
++//
++// Two rules, and this file holds both:
++//   1. the door is decided by the study's own gate (`sceneStudyDoor`), so a
++//      study above the reader's level can never be linked as if it were open;
++//   2. when the door rises, the price is printed where the door is, before the
++//      click — not only on the page the click leads to.
++
++const study = (minimumSpoilerLevel: SpoilerLevel): Pick<SceneStudyConfig, "minimumSpoilerLevel"> => ({
++  minimumSpoilerLevel,
++});
++
++const hrefForLevel = (level: SpoilerLevel) => `/films/the-truman-show/study/kitchen?spoilers=${level.toLowerCase()}`;
++
++test("a study above the reader's level is a rising door, and it names the level", () => {
++  const door = sceneStudyDoor(study("MAJOR"), "NONE", { allowRise: true, hrefForLevel });
++  assert.equal(door.state, "rises", "MAJOR study read at NONE must rise, not pretend to be open");
++  if (door.state !== "rises") throw new Error("unreachable");
++  assert.equal(door.requiredLevel, "MAJOR", "the door must carry the level the study actually requires");
++  assert.equal(
++    door.href,
++    "/films/the-truman-show/study/kitchen?spoilers=none",
++    "the door leads to the threshold page at the READER's level — the raise happens there, on a click",
++  );
++});
++
++test("a study at or below the reader's level is an open door with no price", () => {
++  const door = sceneStudyDoor(study("MINOR"), "MAJOR", { allowRise: true, hrefForLevel });
++  assert.equal(door.state, "open");
++  assert.equal(door.href, "/films/the-truman-show/study/kitchen?spoilers=major");
++});
++
++test("without allowRise a rising study is hidden, never silently linked", () => {
++  // The reading layer may choose to hide instead of disclose, but it may not
++  // hand the reader a link that raises the level without saying so.
++  const door = sceneStudyDoor(study("MAJOR"), "NONE", { allowRise: false, hrefForLevel });
++  assert.equal(door.state, "hidden");
++});
++
++test("the visible door prints the price when it rises, and only then", () => {
++  const rising = renderToStaticMarkup(
++    createElement(StudyEntry, {
++      href: "/films/the-truman-show/study/kitchen?spoilers=none",
++      title: "Кухня: одна сцена — два фильма",
++      standfirst: "Сцена, которая раскрывает поворот.",
++      requiredLabel: "значительные спойлеры",
++    }),
++  );
++  assert.ok(
++    rising.includes("откроется на уровне"),
++    "a rising door must state the level before the click, not only after it",
++  );
++  assert.ok(rising.includes("это ваш выбор"), "the raise must read as the reader's choice, not a default");
++
++  const open = renderToStaticMarkup(
++    createElement(StudyEntry, {
++      href: "/films/the-truman-show/study/kitchen?spoilers=major",
++      title: "Кухня: одна сцена — два фильма",
++      standfirst: "Сцена, которая раскрывает поворот.",
++    }),
++  );
++  assert.ok(!open.includes("откроется на уровне"), "an open door must not warn about a raise that is not happening");
++});
+diff --git a/tests/absence-notice-render.test.ts b/tests/absence-notice-render.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/absence-notice-render.test.ts
+@@ -0,0 +1,91 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { createElement } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++import { ArticleCorrectionTable } from "../src/components/film-article/article-correction-table";
++import type { ArticleBlock } from "../src/lib/film-package";
++
++// SEXTANT `cd53a366`, addressed to LOGOS: the first version of
++// tests/absence-claim-marking.test.mjs read source text with regular
++// expressions, so the inverted component
++//
++//   row.absentFromMaster ? null : (<small className="articleTableAbsence">…)
++//
++// kept that suite at 4/4 PASS while printing the notice on every *cited* row
++// and on no absence row — the exact opposite of the contract. A regex cannot
++// see which branch executes.
++//
++// This suite renders the real component and asserts on the markup that reaches
++// the reader: a claim of absence carries the notice, a cited correction does
++// not. The inversion above fails here on both halves at once.
++
++const NOTICE = "Заявлено, но не проверено";
++
++function correctionsBlock(absent: boolean): Extract<ArticleBlock, { kind: "corrections" }> {
++  return {
++    id: absent ? "corrections-absent" : "corrections-cited",
++    kind: "corrections",
++    caption: "Поправки после сверки",
++    contentSpoilerLevel: "NONE",
++    rows: [
++      {
++        id: absent ? "row-absent" : "row-cited",
++        commonClaim: "Ходовое утверждение",
++        onScreen: "Что видно на экране",
++        contentSpoilerLevel: "NONE",
++        ...(absent
++          ? { absentFromMaster: true, absenceOf: "sound" as const, absenceBasis: "audio-audit" as const }
++          : { evidenceIds: ["ev-cited"] }),
++      },
++    ],
++  };
++}
++
++function render(absent: boolean): string {
++  return renderToStaticMarkup(
++    createElement(ArticleCorrectionTable, {
++      block: correctionsBlock(absent),
++      filmSlug: "the-truman-show",
++      spoilerLevel: "NONE",
++      describeMeasurement: () => undefined,
++    }),
++  );
++}
++
++test("an absence row renders the notice, a cited row does not", () => {
++  const absentHtml = render(true);
++  const citedHtml = render(false);
++
++  assert.ok(
++    absentHtml.includes(NOTICE),
++    "a row claiming the beat is absent must tell the reader the claim is unverified",
++  );
++  assert.ok(
++    !citedHtml.includes(NOTICE),
++    "a cited correction was checked; the absence notice there would be a false disclaimer",
++  );
++});
++
++test("the notice sits inside the absence cell, not somewhere in the page", () => {
++  // Presence alone would also pass if the notice leaked into a caption or a
++  // legend. Anchor it to the row it explains.
++  const absentHtml = render(true);
++  const rowStart = absentHtml.indexOf('id="row-absent"');
++  assert.ok(rowStart > 0, "the absence row must be rendered with its own id");
++  const rowHtml = absentHtml.slice(rowStart);
++  const noticeAt = rowHtml.indexOf(NOTICE);
++  assert.ok(noticeAt > 0, "the notice must be inside the absence row");
++  assert.ok(
++    noticeAt < rowHtml.indexOf("</tr>"),
++    "the notice must be printed before the row closes, when the reader is looking at it",
++  );
++});
++
++test("the notice is visible text with its class, not an attribute alone", () => {
++  const absentHtml = render(true);
++  assert.match(
++    absentHtml,
++    /<small class="articleTableAbsence" data-absence-claim="true">\s*Заявлено, но не проверено/,
++    "the marker must be rendered text carrying the styling hook",
++  );
++});
+diff --git a/tests/spoiler-ladder.test.mjs b/tests/spoiler-ladder.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/spoiler-ladder.test.mjs
+@@ -0,0 +1,45 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++
++// LOGOS lane: spoiler navigation.
++//
++// The article ends each visible level with one promise: «Открыть следующую
++// часть», linking to ?spoilers=<next>#<next section>. The anchor lives on the
++// TARGET level, not the current one — measured on a production build, all four
++// raises land on an existing section there and never skip a level:
++//   NONE -> minor#machine   MINOR -> major#cast
++//   MAJOR -> ending#props   ENDING -> full#verdict
++//
++// The risk this pins: a raise that jumps a level would show MORE than the
++// reader agreed to, and a raise pointing at an id that does not exist on the
++// target level is a dead door. Both are silent in HTML and invisible to a
++// screenshot check.
++
++const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
++
++test("the reveal link raises by exactly one level and keeps the anchor", () => {
++  const link = view.match(/href=\{withSpoilerQuery\(`\$\{pathname\}#\$\{nextSection\.id\}`, nextHiddenLevel\)\}/);
++  assert.ok(link, "the reveal link must carry the next level AND the next section id");
++
++  // The target id must be the section that becomes visible, not an arbitrary one.
++  assert.ok(
++    /const nextSection = article\.sections\[visibleSections\.length\]/.test(view),
++    "the reveal target must be the first hidden section",
++  );
++});
++
++test("the reveal is offered only when something is actually hidden", () => {
++  assert.ok(
++    /\{nextHiddenLevel && nextSection \? \(/.test(view),
++    "a complete article must not offer a next part",
++  );
++});
++
++test("the check is not vacuous: a jump or a bare link would be caught", () => {
++  const skipLevel = 'href={withSpoilerQuery(`${pathname}#${nextSection.id}`, "FULL")}';
++  assert.equal(/nextHiddenLevel\)\}/.test(skipLevel), false, "a fixed level must be reported");
++
++  const deadDoor = 'href={withSpoilerQuery(pathname, nextHiddenLevel)}';
++  assert.equal(/#\$\{nextSection\.id\}/.test(deadDoor), false, "a link without the anchor must be reported");
++});
+diff --git a/tests/study-return-anchor.test.mjs b/tests/study-return-anchor.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/study-return-anchor.test.mjs
+@@ -0,0 +1,53 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++
++// LOGOS lane: reader -> study -> article round trip.
++//
++// The reading layer offers a study after a specific paragraph
++// (config.articleAnchorBlockId, validated against the same article at
++// projection time). The way BACK has to land on that paragraph. Before this
++// fix the header link "Читать главу в статье" returned to the top of the
++// article, so a reader who came from a paragraph lost their place — the one
++// thing the round trip exists to preserve.
++//
++// Measured on a production build before the fix:
++//   «Читать главу в статье →» -> /films/the-truman-show?spoilers=full
++// after:
++//   ... -> /films/the-truman-show?spoilers=full#truman-article-duel-kitchen
++
++const projection = readFileSync("src/lib/scene-study.ts", "utf8");
++const view = readFileSync("src/components/film-study/scene-study.tsx", "utf8");
++
++test("the projection carries the article anchor", () => {
++  assert.ok(
++    /articleAnchorBlockId\?:\s*string;/.test(projection),
++    "the projected study must expose the anchor block",
++  );
++  assert.ok(
++    /articleAnchorBlockId:\s*config\.articleAnchorBlockId/.test(projection),
++    "the projection must pass the configured anchor through",
++  );
++});
++
++test("the return link lands on the anchor, not the top of the article", () => {
++  const header = view.match(/<Link href=\{articleBase\}>Читать главу в статье/);
++  assert.ok(header, "the header return link must exist");
++  assert.ok(
++    /study\.articleAnchorBlockId \? `#\$\{study\.articleAnchorBlockId\}` : ""/.test(view),
++    "the return target must append the anchor when one is configured",
++  );
++});
++
++test("the anchor is still validated before it can be used", () => {
++  // A dead fragment would be worse than landing at the top.
++  assert.ok(
++    /if \(config\.articleAnchorBlockId && !articleAnchorIds\.has\(config\.articleAnchorBlockId\)\) return \{ state: "missing" \}/.test(projection),
++    "an anchor missing from this film's article must fail closed",
++  );
++});
++
++test("the check is not vacuous: a bare article link would be caught", () => {
++  const old = 'const articleBase = withSpoilerQuery(study.articleHref, study.readerLevel);';
++  assert.equal(/articleAnchorBlockId/.test(old), false, "a link without the anchor must be reported");
++});
