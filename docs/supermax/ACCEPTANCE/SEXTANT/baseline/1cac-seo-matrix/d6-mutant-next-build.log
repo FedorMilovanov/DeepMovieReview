@@ -1,0 +1,46 @@
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 42ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1275ms
+  Running TypeScript ...
+  Finished TypeScript in 3.6s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/19) ...
+  Generating static pages using 1 worker (4/19) 
+  Generating static pages using 1 worker (9/19) 
+  Generating static pages using 1 worker (14/19) 
+✓ Generating static pages using 1 worker (19/19) in 777ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /api/preview-cover-reel
+├ ○ /apple-icon.png
+├ ƒ /film-stills/[file]
+├ ƒ /films
+├ ƒ /films/[slug]
+├ ƒ /films/[slug]/article
+├ ƒ /films/[slug]/dive
+├   /films/[slug]/making
+│ └ ● /films/the-truman-show/making
+├ ƒ /films/[slug]/session
+├ ƒ /films/[slug]/session/[sessionId]
+├ ƒ /films/[slug]/study/[studyId]
+├ ○ /icon.svg
+├ ○ /labs/living-frame
+├ ○ /labs/moral-lens
+├ ○ /labs/narrative-permission
+├ ○ /labs/relationship-observatory
+├ ○ /labs/scene-autopsy
+├ ○ /labs/six-lenses
+├ ○ /methodology
+├ ƒ /robots.txt
+└ ƒ /sitemap.xml
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

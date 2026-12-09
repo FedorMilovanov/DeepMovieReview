@@ -1,0 +1,16 @@
+{
+  "scope": "exact 1cac open-build and preview-runtime synthetic environment; Chromium only; not real crawler/index or live site",
+  "browser": "153.0.8010.0",
+  "result": {
+    "meta": [
+      "index, follow"
+    ],
+    "titles": [
+      "Шоу Трумана",
+      "Форсаж"
+    ],
+    "groups": [
+      "Форсаж (2001) — в разработке"
+    ]
+  }
+}

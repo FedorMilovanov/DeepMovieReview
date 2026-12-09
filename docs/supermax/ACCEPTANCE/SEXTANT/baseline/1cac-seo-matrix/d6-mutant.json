@@ -1,0 +1,71 @@
+{
+  "scope": "diagnostic mutant only: normal npm build blocked by existing preview guard; no claim full build passes; no live site",
+  "rows": [
+    {
+      "index": false,
+      "port": 3216,
+      "routes": {
+        "/robots.txt": {
+          "status": 200,
+          "sha256": "d17b641665bc0d4e8b0836dc3b4539a0cddbfceb72ccfb01a0b733683238dcd5",
+          "text": "User-Agent: *\nDisallow: /"
+        },
+        "/sitemap.xml": {
+          "status": 200,
+          "sha256": "1214c52cace28c40b45da48b46ef96fe9ad1bb0584cde1ba6f66c9a70a5ed5df",
+          "urls": []
+        },
+        "/methodology": {
+          "status": 200,
+          "sha256": "de6b6b87e26b42cd6ef493dc6abeda2933ec908e3addaf09b16503f97f71ede1",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "index": true,
+      "port": 3217,
+      "routes": {
+        "/robots.txt": {
+          "status": 200,
+          "sha256": "0dc84a7fcdd77fc1b3e2fa823102e4b79fad89f1a4cb6ec6425b7cd04f5f6cea",
+          "text": "User-Agent: *\nAllow: /\nDisallow: /labs/\n\nHost: https://deepwaters.example.test\nSitemap: https://deepwaters.example.test/sitemap.xml"
+        },
+        "/sitemap.xml": {
+          "status": 200,
+          "sha256": "9ef826090fa1ed5ef555a24074355eea12cec32b1d9988d501ff33c2602cdd78",
+          "urls": [
+            "https://deepwaters.example.test/",
+            "https://deepwaters.example.test/films",
+            "https://deepwaters.example.test/methodology",
+            "https://deepwaters.example.test/films/the-truman-show",
+            "https://deepwaters.example.test/films/the-truman-show/making"
+          ]
+        },
+        "/methodology": {
+          "status": 200,
+          "sha256": "de6b6b87e26b42cd6ef493dc6abeda2933ec908e3addaf09b16503f97f71ede1",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

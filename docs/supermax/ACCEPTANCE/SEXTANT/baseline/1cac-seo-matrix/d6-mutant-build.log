@@ -1,0 +1,8 @@
+
+> deep-movie-review@0.1.0 build
+> node scripts/assert-static-preview-routes.mjs && next build
+
+static preview-flag assertion: /methodology is statically prerendered and reads the preview flag (src/app/methodology/page.tsx).
+  A runtime flag read at build time freezes the build value into the served bytes.
+  Either mark the route `export const dynamic = "force-dynamic"`, or render the
+  published projection statically and hydrate gated content at runtime.

@@ -1,0 +1,401 @@
+{
+  "scope": "exact 1cac local synthetic deploy config; not live site; indexing directives are not access control",
+  "rows": [
+    {
+      "build": "open-build",
+      "preview": false,
+      "index": false,
+      "port": 3216,
+      "endpoints": {
+        "/robots.txt": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "0dc84a7fcdd77fc1b3e2fa823102e4b79fad89f1a4cb6ec6425b7cd04f5f6cea",
+          "robots": "User-Agent: *\nAllow: /\nDisallow: /labs/\n\nHost: https://deepwaters.example.test\nSitemap: https://deepwaters.example.test/sitemap.xml"
+        },
+        "/sitemap.xml": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "9ef826090fa1ed5ef555a24074355eea12cec32b1d9988d501ff33c2602cdd78",
+          "urls": [
+            "https://deepwaters.example.test/",
+            "https://deepwaters.example.test/films",
+            "https://deepwaters.example.test/methodology",
+            "https://deepwaters.example.test/films/the-truman-show",
+            "https://deepwaters.example.test/films/the-truman-show/making"
+          ]
+        },
+        "/": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "b44c49072cd36f90bc66a6bac59e71b72b541eb1e87ac2f99ac74cdf83de29c6",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "index, follow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/methodology": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "6caf725455b9812e1577b90266e7329492749c5c48badec18648ebf58aab9ec5",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "index, follow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "1f0242ddad47642244d04b2e3f878a361400a090f1390c6efc0b7f2d365f2cf5",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films/the-truman-show": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "35d903648782e0277db3de6ba3a59bdbdb47da1d683fb78ce4d8d689954b84da",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films/the-fast-and-the-furious": {
+          "status": 404,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "a7172b73e7913c35d5590331896dafa8c5c9cc9d3e32f85a0a6daba17139c155",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex"
+            },
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/api/preview-cover-reel": {
+          "status": 200,
+          "cacheControl": "no-store",
+          "sha256": "d801aa1fb7ddcc330a5e3173372ea6af4a3d08ec58074478e85aa5603e926658",
+          "entries": []
+        }
+      }
+    },
+    {
+      "build": "open-build",
+      "preview": false,
+      "index": true,
+      "port": 3217,
+      "endpoints": {
+        "/robots.txt": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "0dc84a7fcdd77fc1b3e2fa823102e4b79fad89f1a4cb6ec6425b7cd04f5f6cea",
+          "robots": "User-Agent: *\nAllow: /\nDisallow: /labs/\n\nHost: https://deepwaters.example.test\nSitemap: https://deepwaters.example.test/sitemap.xml"
+        },
+        "/sitemap.xml": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "9ef826090fa1ed5ef555a24074355eea12cec32b1d9988d501ff33c2602cdd78",
+          "urls": [
+            "https://deepwaters.example.test/",
+            "https://deepwaters.example.test/films",
+            "https://deepwaters.example.test/methodology",
+            "https://deepwaters.example.test/films/the-truman-show",
+            "https://deepwaters.example.test/films/the-truman-show/making"
+          ]
+        },
+        "/": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "b44c49072cd36f90bc66a6bac59e71b72b541eb1e87ac2f99ac74cdf83de29c6",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "index, follow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/methodology": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "6caf725455b9812e1577b90266e7329492749c5c48badec18648ebf58aab9ec5",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "index, follow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "97d1e458fd7c73cce31200ae5b7ed49acd5a8600cacbd4bac6d3aa13e8421aaf",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "index, follow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films/the-truman-show": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "9d5c09ea393a1b16c4ff71ec8d6670581f626817bc9ac4644e277c1c2f52194a",
+          "hasDraftTitle": false
+        },
+        "/films/the-fast-and-the-furious": {
+          "status": 404,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "0b90b21c19de3a84459f39c1cc1d2e97956b5e3f70251ab9dc91247e1d3fe78b",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex"
+            },
+            {
+              "name": "robots",
+              "content": "index, follow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/api/preview-cover-reel": {
+          "status": 200,
+          "cacheControl": "no-store",
+          "sha256": "d801aa1fb7ddcc330a5e3173372ea6af4a3d08ec58074478e85aa5603e926658",
+          "entries": []
+        }
+      }
+    },
+    {
+      "build": "open-build",
+      "preview": true,
+      "index": false,
+      "port": 3218,
+      "endpoints": {
+        "/robots.txt": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "0dc84a7fcdd77fc1b3e2fa823102e4b79fad89f1a4cb6ec6425b7cd04f5f6cea",
+          "robots": "User-Agent: *\nAllow: /\nDisallow: /labs/\n\nHost: https://deepwaters.example.test\nSitemap: https://deepwaters.example.test/sitemap.xml"
+        },
+        "/sitemap.xml": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "9ef826090fa1ed5ef555a24074355eea12cec32b1d9988d501ff33c2602cdd78",
+          "urls": [
+            "https://deepwaters.example.test/",
+            "https://deepwaters.example.test/films",
+            "https://deepwaters.example.test/methodology",
+            "https://deepwaters.example.test/films/the-truman-show",
+            "https://deepwaters.example.test/films/the-truman-show/making"
+          ]
+        },
+        "/": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "b44c49072cd36f90bc66a6bac59e71b72b541eb1e87ac2f99ac74cdf83de29c6",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "index, follow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/methodology": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "6caf725455b9812e1577b90266e7329492749c5c48badec18648ebf58aab9ec5",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "index, follow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "19c9139f9ce448f2cfe014fd38e0add148b1a971bd9dfa0e0b303fcb1abd9051",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": true
+        },
+        "/films/the-truman-show": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "35d903648782e0277db3de6ba3a59bdbdb47da1d683fb78ce4d8d689954b84da",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films/the-fast-and-the-furious": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "19e8ed1372de6dbb2254621b5ec5163a04cf46f05ac1a49d99bb5e2e020930d1",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": true
+        },
+        "/api/preview-cover-reel": {
+          "status": 200,
+          "cacheControl": "no-store",
+          "sha256": "1834be75c57c26ed558f26cc0c4426f8845ee8a8ab9d04696f861d24e4529ddd",
+          "entries": [
+            {
+              "slug": "the-fast-and-the-furious",
+              "title": "Форсаж"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "build": "open-build",
+      "preview": true,
+      "index": true,
+      "port": 3219,
+      "endpoints": {
+        "/robots.txt": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "0dc84a7fcdd77fc1b3e2fa823102e4b79fad89f1a4cb6ec6425b7cd04f5f6cea",
+          "robots": "User-Agent: *\nAllow: /\nDisallow: /labs/\n\nHost: https://deepwaters.example.test\nSitemap: https://deepwaters.example.test/sitemap.xml"
+        },
+        "/sitemap.xml": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "9ef826090fa1ed5ef555a24074355eea12cec32b1d9988d501ff33c2602cdd78",
+          "urls": [
+            "https://deepwaters.example.test/",
+            "https://deepwaters.example.test/films",
+            "https://deepwaters.example.test/methodology",
+            "https://deepwaters.example.test/films/the-truman-show",
+            "https://deepwaters.example.test/films/the-truman-show/making"
+          ]
+        },
+        "/": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "b44c49072cd36f90bc66a6bac59e71b72b541eb1e87ac2f99ac74cdf83de29c6",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "index, follow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/methodology": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "6caf725455b9812e1577b90266e7329492749c5c48badec18648ebf58aab9ec5",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "index, follow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "19c9139f9ce448f2cfe014fd38e0add148b1a971bd9dfa0e0b303fcb1abd9051",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": true
+        },
+        "/films/the-truman-show": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "35d903648782e0277db3de6ba3a59bdbdb47da1d683fb78ce4d8d689954b84da",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films/the-fast-and-the-furious": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "19e8ed1372de6dbb2254621b5ec5163a04cf46f05ac1a49d99bb5e2e020930d1",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": true
+        },
+        "/api/preview-cover-reel": {
+          "status": 200,
+          "cacheControl": "no-store",
+          "sha256": "1834be75c57c26ed558f26cc0c4426f8845ee8a8ab9d04696f861d24e4529ddd",
+          "entries": [
+            {
+              "slug": "the-fast-and-the-furious",
+              "title": "Форсаж"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

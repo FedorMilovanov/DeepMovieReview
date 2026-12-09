@@ -1,0 +1,21 @@
+✔ a prerendered route with no robots of its own is a violation, named by route (4.1163ms)
+✔ force-dynamic on the route clears it, because the layout is then read per request (2.039729ms)
+✔ an explicit robots in the route's own metadata clears it too (0.713446ms)
+✔ a segment layout answering for its subtree counts; the ROOT layout never does (1.19327ms)
+✔ dynamic segments are excluded — their params make them request-rendered in this tree (0.726606ms)
+✔ the sitemap the guard cross-references lists every hand-written route it should (0.494686ms)
+✔ the real tree passes, and the tree the guard walks is not empty (3.916953ms)
+✔ a reverted fix fails the real tree by name — the mutation that proved the walk was blind (1.204334ms)
+✔ the root layout really does compute robots at module evaluation, which is why this exists (0.683443ms)
+✔ robots.txt and sitemap.xml stay per-request, so only pages can disagree with them (0.522359ms)
+✔ every route a prerendered page could inherit is reachable from the root layout (0.289126ms)
+✔ a hardcoded positive robots is the mirrored defect, and the guard catches it by name (1.10777ms)
+✔ the real tree has no hardcoded positive robots claim (2.215705ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.982838

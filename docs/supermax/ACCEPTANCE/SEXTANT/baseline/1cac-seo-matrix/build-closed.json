@@ -1,0 +1,409 @@
+{
+  "scope": "exact 1cac local synthetic deploy config; not live site; indexing directives are not access control",
+  "rows": [
+    {
+      "build": "closed-build",
+      "preview": false,
+      "index": false,
+      "port": 3216,
+      "endpoints": {
+        "/robots.txt": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "d17b641665bc0d4e8b0836dc3b4539a0cddbfceb72ccfb01a0b733683238dcd5",
+          "robots": "User-Agent: *\nDisallow: /"
+        },
+        "/sitemap.xml": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "1214c52cace28c40b45da48b46ef96fe9ad1bb0584cde1ba6f66c9a70a5ed5df",
+          "urls": []
+        },
+        "/": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "55c27e9dcba3b47c4d7bc509b7003209b3576c86fa26696c93cf4833344b294e",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/methodology": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "f85fec0293ff24660c98d903738ba60e09e974053a8aa028de1a5861978cf50c",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "e13ef688dff90d5b546702506e71d500df08dc9c6eaf2b702eec393952cd6e61",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films/the-truman-show": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "33140e9a140e88058cd6e32aa969a79d5fddbb22d819d4b79f66df64414ab163",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films/the-fast-and-the-furious": {
+          "status": 404,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "78b650cabd6acb6f37fa4805c55a7e372f2ce2c9c8c3c5dbc6d3449dbe9644f0",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex"
+            },
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/api/preview-cover-reel": {
+          "status": 200,
+          "cacheControl": "no-store",
+          "sha256": "d801aa1fb7ddcc330a5e3173372ea6af4a3d08ec58074478e85aa5603e926658",
+          "entries": []
+        }
+      }
+    },
+    {
+      "build": "closed-build",
+      "preview": false,
+      "index": true,
+      "port": 3217,
+      "endpoints": {
+        "/robots.txt": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "d17b641665bc0d4e8b0836dc3b4539a0cddbfceb72ccfb01a0b733683238dcd5",
+          "robots": "User-Agent: *\nDisallow: /"
+        },
+        "/sitemap.xml": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "1214c52cace28c40b45da48b46ef96fe9ad1bb0584cde1ba6f66c9a70a5ed5df",
+          "urls": []
+        },
+        "/": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "55c27e9dcba3b47c4d7bc509b7003209b3576c86fa26696c93cf4833344b294e",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/methodology": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "f85fec0293ff24660c98d903738ba60e09e974053a8aa028de1a5861978cf50c",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "b4f57e1a8130ab0ec8e8d591a1e0a0c0c5ecaf26755f7f08fdff64f85b27818b",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "index, follow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films/the-truman-show": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "e38830c901e4897934db4fe2869d1264b8f43472c133170178f7f0a00e02f315",
+          "hasDraftTitle": false
+        },
+        "/films/the-fast-and-the-furious": {
+          "status": 404,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "fb425b9ad7dd00647f3c10bf4d1d74294f0174d9a7373febd074872acd13db15",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex"
+            },
+            {
+              "name": "robots",
+              "content": "index, follow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/api/preview-cover-reel": {
+          "status": 200,
+          "cacheControl": "no-store",
+          "sha256": "d801aa1fb7ddcc330a5e3173372ea6af4a3d08ec58074478e85aa5603e926658",
+          "entries": []
+        }
+      }
+    },
+    {
+      "build": "closed-build",
+      "preview": true,
+      "index": false,
+      "port": 3218,
+      "endpoints": {
+        "/robots.txt": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "d17b641665bc0d4e8b0836dc3b4539a0cddbfceb72ccfb01a0b733683238dcd5",
+          "robots": "User-Agent: *\nDisallow: /"
+        },
+        "/sitemap.xml": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "1214c52cace28c40b45da48b46ef96fe9ad1bb0584cde1ba6f66c9a70a5ed5df",
+          "urls": []
+        },
+        "/": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "55c27e9dcba3b47c4d7bc509b7003209b3576c86fa26696c93cf4833344b294e",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/methodology": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "f85fec0293ff24660c98d903738ba60e09e974053a8aa028de1a5861978cf50c",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "4fe497aa61f25869dc21809db0fcd6a8c28bfd1c621108d6439bd1770d3bff2e",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": true
+        },
+        "/films/the-truman-show": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "33140e9a140e88058cd6e32aa969a79d5fddbb22d819d4b79f66df64414ab163",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films/the-fast-and-the-furious": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "3adcc8c1dcf592b79febb21e56d9a7ba5b018f2fd85ce4538b288428fa1b1d9e",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": true
+        },
+        "/api/preview-cover-reel": {
+          "status": 200,
+          "cacheControl": "no-store",
+          "sha256": "1834be75c57c26ed558f26cc0c4426f8845ee8a8ab9d04696f861d24e4529ddd",
+          "entries": [
+            {
+              "slug": "the-fast-and-the-furious",
+              "title": "Форсаж"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "build": "closed-build",
+      "preview": true,
+      "index": true,
+      "port": 3219,
+      "endpoints": {
+        "/robots.txt": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "d17b641665bc0d4e8b0836dc3b4539a0cddbfceb72ccfb01a0b733683238dcd5",
+          "robots": "User-Agent: *\nDisallow: /"
+        },
+        "/sitemap.xml": {
+          "status": 200,
+          "cacheControl": "public, max-age=0, must-revalidate",
+          "sha256": "1214c52cace28c40b45da48b46ef96fe9ad1bb0584cde1ba6f66c9a70a5ed5df",
+          "urls": []
+        },
+        "/": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "55c27e9dcba3b47c4d7bc509b7003209b3576c86fa26696c93cf4833344b294e",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/methodology": {
+          "status": 200,
+          "cacheControl": "s-maxage=31536000",
+          "sha256": "f85fec0293ff24660c98d903738ba60e09e974053a8aa028de1a5861978cf50c",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "4fe497aa61f25869dc21809db0fcd6a8c28bfd1c621108d6439bd1770d3bff2e",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            },
+            {
+              "name": "googlebot",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": true
+        },
+        "/films/the-truman-show": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "33140e9a140e88058cd6e32aa969a79d5fddbb22d819d4b79f66df64414ab163",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": false
+        },
+        "/films/the-fast-and-the-furious": {
+          "status": 200,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "sha256": "3adcc8c1dcf592b79febb21e56d9a7ba5b018f2fd85ce4538b288428fa1b1d9e",
+          "metas": [
+            {
+              "name": "robots",
+              "content": "noindex, nofollow"
+            }
+          ],
+          "hasDraftTitle": true
+        },
+        "/api/preview-cover-reel": {
+          "status": 200,
+          "cacheControl": "no-store",
+          "sha256": "1834be75c57c26ed558f26cc0c4426f8845ee8a8ab9d04696f861d24e4529ddd",
+          "entries": [
+            {
+              "slug": "the-fast-and-the-furious",
+              "title": "Форсаж"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
