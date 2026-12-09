@@ -358,7 +358,17 @@ test("Safari bootstrap observes host-launched foreground and closes only real na
   assert.match(swift, /View Bookmarks, Share Menu, and Open Tabs/);
   assert.match(swift, /safari\.staticTexts\.matching\(/);
   assert.match(swift, /closeSafariOnboarding\.tap\(\)/);
-  assert.match(swift, /XCTAssertFalse\(safariOnboarding\.exists/);
+  // The dismissal must be waited for. This used to pin
+  // `XCTAssertFalse(safariOnboarding.exists` - the statement immediately after
+  // tap() - which is the race that aborted run 48305716252 at t=20 s and, with
+  // continueAfterFailure = false, ended the run before any evidence existed.
+  // The invariant is "the onboarding goes away", so that is what is pinned now.
+  assert.match(swift, /XCTNSPredicateExpectation\(predicate: \w+/,
+    "the onboarding dismissal must be an expectation, not a single sample");
+  assert.match(swift, /NSPredicate\(format: "exists == false"\)/,
+    "the waited condition must be that the onboarding no longer exists");
+  assert.match(swift, /XCTWaiter\(\)\.wait\(for: \[gone\], timeout: \d+\)/,
+    "the expectation must be waited for with a bounded timeout");
   assert.match(swift, /waitForBarrier\("menu-home"\)/,
     "Site-level native gesture verification must remain in the test");
 });
