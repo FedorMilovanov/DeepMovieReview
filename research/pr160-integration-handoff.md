@@ -430,3 +430,11 @@ Fresh pass, started over on current `main` (`c54249a5d365587992cf62007021a0d0a90
 - Rebuilt same checkout preview-off/stills-off (PASS, image-cache file preserved); runtime off: gate audit `--expect=off` PASS 9/9. Direct still 404 (private no-store); warmed optimizer URL 200/HIT with same public header; uncached width 750 404.
 - Negative control: deleted only disposable `.next/cache/images`, restarted both false; direct still and warmed optimizer URL both 404.
 - Servers stopped; temporary checkout removed. Gitleaks differential was not re-run in this pass and is not claimed here. No project sources, PR, or `main` modified.
+
+## WARDEN: Gitleaks re-run attempt on `main` — binary unavailable (2026-12-09 ~03:00 UTC)
+
+Fresh attempt to re-run the Gitleaks differential on current `main`, recorded honestly:
+
+- Fetched `main` (`c54249a`) into a disposable repo: 166 reachable commits. `.gitleaks.toml` SHA-256 `80be666dd26a6e4f8995637031978890894411ef92cfef30e6846b51e91b916f` (matches the value recorded for the merged config). These two facts were directly observed.
+- Could not obtain a Gitleaks binary: `npm install gitleaks@8.30.1` failed (no matching version; npm `gitleaks` only has 1.0.0), and the GitHub release asset host `release-assets.githubusercontent.com` is not reachable from this environment (SSL connect error). No scanner was run, so no fresh Gitleaks counts are claimed in this pass.
+- The earlier differential results remain in this handoff as previously recorded observations; they were not re-observed here. Temporary repo removed. No project sources, PR, or `main` modified.
