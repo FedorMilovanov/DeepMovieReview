@@ -7,23 +7,37 @@ import Link from "next/link";
  * works without scripting and carries the reader's own spoiler level — never a
  * higher one, because the study route's gate page is where a raise is asked for.
  *
- * The copy is honest about the price. A study is gated, and when the reader is
- * below that gate this entry says, before the click, which level the gate will
- * ask about and that accepting it is the reader's own choice. A door that
- * arrives pre-authorised is not a quieter door: it is a different promise from
- * the one the spoiler control makes, and it skips the page that asks.
+ * The copy is honest about the price, in both directions. Below the gate it says
+ * which level will be asked about and that accepting it is the reader's own
+ * choice. At or above the gate it says there is no raise, and names the gate so
+ * the sentence is checkable rather than reassuring. A hardcoded "significant
+ * spoilers" did neither: it overstated the cost for a reader who had already
+ * paid it, and it never warned the reader who had not.
  */
 export function StudyEntry({
   href,
   title,
   standfirst,
   requiredLabel,
+  gateLabel,
 }: {
   href: string;
   title: string;
   standfirst: string;
   /** Set only when opening this study raises the reader's current spoiler level. */
   requiredLabel?: string;
+  /**
+   * The level the study is gated at, named in the reader's terms.
+   *
+   * The previous copy printed "значительные спойлеры" unconditionally, and it is
+   * wrong wherever the gate is not MAJOR: the one canonical study is gated at
+   * MAJOR, so a reader at MAJOR, ENDING or FULL is inside the gate and the entry
+   * claimed a cost they had already paid — while a reader at NONE was told the
+   * same thing with no mention that the level would rise. Measured on
+   * `c54249a`: door falls `rises` at NONE/MINOR and `open` at MAJOR/ENDING/FULL,
+   * and the copy said "значительные спойлеры" in all five.
+   */
+  gateLabel: string;
 }) {
   return (
     <aside className="studyEntry" aria-labelledby="study-entry-title">
@@ -48,7 +62,11 @@ export function StudyEntry({
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
         </Link>
         <small>
-          ≈ 5–8 минут · {requiredLabel ? `откроется на уровне «${requiredLabel}» — это ваш выбор` : "значительные спойлеры"} · интерактивное исследование с опорами
+          ≈ 5–8 минут ·{" "}
+          {requiredLabel
+            ? `откроется на уровне «${requiredLabel}» — это ваш выбор`
+            : `без подъёма уровня: он у вас уже не ниже «${gateLabel}»`}{" "}
+          · интерактивное исследование с опорами
         </small>
       </div>
     </aside>

@@ -58,8 +58,12 @@ type ArticleViewProps = {
   /** Cinematic opening image carried down from the journal index. */
   entryPlate?: ReactNode;
   /** Optional scene-study invitation placed next to the paragraph that argues it. */
-  /** The door to a scene study. `raisesTo` is set only when opening it raises the reader's level. */
-  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string; raisesTo?: string };
+  /**
+   * The door to a scene study. `raisesTo` is set only when opening it raises the
+   * reader's level; `gateLabel` always names the study's own gate, so the entry
+   * can state the price exactly instead of guessing it.
+   */
+  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string; raisesTo?: string; gateLabel: string };
   /**
    * The level the header's door row raises the reader to, when it does.
    * Rendered as one sentence directly under the row, because the row is the
@@ -545,7 +549,7 @@ export function ArticleView({
                   describeMeasurement={describeMeasurement} evidenceById={evidenceById}
                   contextSourcesById={contextSourcesById} formatTimecode={formatTimecode} />
                 {sceneStudyEntry && sceneStudyEntry.anchorBlockId === block.id ? (
-                  <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} requiredLabel={sceneStudyEntry.raisesTo} />
+                  <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} requiredLabel={sceneStudyEntry.raisesTo} gateLabel={sceneStudyEntry.gateLabel} />
                 ) : null}
               </Fragment>
             ))}

@@ -1,7 +1,6 @@
-import { auditPreviewGate, PUBLISHED_ANCHOR, TITLE_MARKERS } from "../../scripts/preview-runtime-gate-audit.mjs";
+import { auditPreviewGate, PUBLISHED_ANCHOR } from "../../scripts/preview-runtime-gate-audit.mjs";
 import { createServer } from "node:http";
 import { once } from "node:events";
-import { readFileSync } from "node:fs";
 
 const CLEAN = (x="") => `<html><body><p>${PUBLISHED_ANCHOR}</p>${x}</body></html>`;
 // A realistic API body for the ONE draft on main, built from what the route returns:
@@ -29,7 +28,6 @@ const rows = {
 };
 for (const [name, inv] of Object.entries(rows)) {
   const off = await run("off", inv);
-  const marker = "Форсаж";
   // simulate a LEAKY off-side: the API returns the draft while the flag is off
   const leakyOff = await (async () => {
     const saved = pages.off["/api/preview-cover-reel"];

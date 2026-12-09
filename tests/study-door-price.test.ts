@@ -60,7 +60,8 @@ test("the visible door prints the price when it rises, and only then", () => {
       href: "/films/the-truman-show/study/kitchen?spoilers=none",
       title: "Кухня: одна сцена — два фильма",
       standfirst: "Сцена, которая раскрывает поворот.",
-      requiredLabel: "значительные спойлеры",
+      requiredLabel: "середина фильма",
+      gateLabel: "середина фильма",
     }),
   );
   assert.ok(
@@ -74,7 +75,34 @@ test("the visible door prints the price when it rises, and only then", () => {
       href: "/films/the-truman-show/study/kitchen?spoilers=major",
       title: "Кухня: одна сцена — два фильма",
       standfirst: "Сцена, которая раскрывает поворот.",
+      gateLabel: "середина фильма",
     }),
   );
   assert.ok(!open.includes("откроется на уровне"), "an open door must not warn about a raise that is not happening");
+  // And it must not claim a cost the reader has already paid either. Measured on
+  // c54249a: the copy said "значительные спойлеры" at every level, which is wrong
+  // at MAJOR, ENDING and FULL, where the door is `open` and raises nothing.
+  assert.ok(!open.includes("значительные спойлеры"), "an open door must not describe a cost the reader already paid");
+  assert.ok(open.includes("середина фильма"), "the exact gate must still be named, so the sentence is checkable");
+});
+
+test("the entry names the study's own gate, not a hardcoded phrase, in both states", () => {
+  // A second gate at a different level: if the copy is hardcoded, the label
+  // cannot follow the data.
+  const entry = (gateLabel: string, requiredLabel?: string) => renderToStaticMarkup(
+    createElement(StudyEntry, {
+      href: "/films/the-truman-show/study/kitchen?spoilers=none",
+      title: "Кухня: одна сцена — два фильма",
+      standfirst: "Сцена, которая раскрывает поворот.",
+      gateLabel,
+      requiredLabel,
+    }),
+  );
+  const majorGate = entry("середина фильма", "середина фильма");
+  assert.ok(majorGate.includes("середина фильма"), "the gate's own name must appear");
+  assert.ok(!majorGate.includes("финал"), "no unrelated level may leak into the sentence");
+
+  const endingGate = entry("финал", "финал");
+  assert.ok(endingGate.includes("финал"), "a differently gated study must name its own level");
+  assert.ok(!endingGate.includes("значительные спойлеры"), "the hardcoded phrase must be gone");
 });

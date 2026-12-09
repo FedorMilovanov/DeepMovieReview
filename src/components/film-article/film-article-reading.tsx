@@ -51,6 +51,9 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
         standfirst: primaryStudy.standfirst,
         anchorBlockId: primaryStudy.articleAnchorBlockId,
         raisesTo: studyRaisesTo,
+        // The gate itself, not the reader's level: the entry has to be able to
+        // name the price exactly whether the door is open or rising.
+        gateLabel: spoilerLevelName(primaryStudy.minimumSpoilerLevel),
       }
     : undefined;
   const doorRow = {
