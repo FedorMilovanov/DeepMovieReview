@@ -224,6 +224,14 @@
 .filmReadingAppendix > .sectionShell { width: 100%; }
 .readingOutlineFull { color: var(--ink-1); }
 @media print { .filmReadingAppendix, .articleReveal { display: none; } }
+/* The "Подробнее в аналитическом досье" disclosure exists only to carry a link
+   into the interactive dossier, and .articleModuleLinks is already hidden on
+   paper. Without this rule print leaves a summary with nothing underneath it:
+   a control a reader cannot press, naming a destination that is not there, and
+   - when the block lands last - a stranded near-empty final page (caught by
+   inspect-reading-pdf.py on level-ending at 28 characters). The disclosure is
+   an on-screen affordance, so it goes with the links it introduces. */
+@media print { .articleSupport:has(.articleModuleLinks) { display: none; } }
 
 .articleReveal { max-width: 67.5rem; }
 .articleReveal .articleSectionHead { max-width: 62ch; }
