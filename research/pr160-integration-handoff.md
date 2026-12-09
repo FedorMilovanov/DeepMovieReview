@@ -508,3 +508,13 @@ Run B — rebuild with `DMR_PREVIEW_CONTENT_ENABLED=false`, server started with 
 - `/` 200 24,697 bytes, all markers 0; `/films` 200 20,727 bytes, all markers 0; draft routes still 404; public control `/films/the-truman-show` 200 (231,790 bytes).
 
 Observed conclusion: for `/films` the flag is a build-time switch (the page is prerendered and served with `x-nextjs-prerender: 1`); setting the env var false on a running server built with `true` does not remove the draft markup. Draft film routes 404 in both runs. Runtime-off HTTP replay for this head is now performed; temporary checkout removed. No project sources, PR, or `main` modified.
+
+## WARDEN: main `c54249a` — preview flag is runtime-evaluated on /films (2026-12-09 ~04:35 UTC)
+
+Follow-up to the #153 observation. Fresh pass on `main` exact `c54249a5d365587992cf62007021a0d0a901b52e` (Next 16.4.5, Node 24.23.0, clean install):
+
+- Source: `src/data/site-config.ts:31` same flag expression; `src/app/films/page.tsx:10` has `export const dynamic = "force-dynamic"`. Build route table shows `/films` as dynamic (ƒ).
+- Build with `DMR_PREVIEW_CONTENT_ENABLED=true`, then serve the SAME build with `false`: `/films` 200, 22,015 bytes, `Форсаж` 0, `Second Fixture` 0, `В разработке` 0, `second-fixture` 0; `/films/second-fixture` 404; `/films/the-fast-and-the-furious` 404; `/films/the-truman-show` 200 (241,387 bytes); `/films` Cache-Control `private, no-cache, no-store, max-age=0, must-revalidate`.
+- Same build served with `true` (positive control): `/films` 200, 25,168 bytes, `Форсаж` 2, `Second Fixture` 2, `second-fixture` 2, `В разработке` 0; `/films/the-fast-and-the-furious` 200 (171,349 bytes); same `no-store` Cache-Control.
+
+Observed conclusion: unlike #153's prerendered `/films`, on merged `main` the same build honours the flag at request time (force-dynamic + no-store), so the draft index is not servable while the flag is off. This is a behaviour difference between #153 head and merged `main`, not a defect claim for either. Servers stopped, temporary checkout removed. No project sources, PR, or `main` modified.
