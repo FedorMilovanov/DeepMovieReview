@@ -36,6 +36,7 @@ try {
       buildDir + "/tests/docs-numbering.test.js",
       buildDir + "/tests/preview-cover-reel-gate.test.js",
       buildDir + "/tests/reader-place.test.js",
+      buildDir + "/tests/module-projection-leaks-no-higher-level.test.js",
     ]);
   }
 } finally {
