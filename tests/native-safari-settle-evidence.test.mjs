@@ -112,3 +112,41 @@ test("only the three standard readyState values can enter the receipt", async ()
   assert.equal(error.nativeTargetDiagnostics.recent.at(-1).readinessState, undefined);
   assert.ok(!JSON.stringify(error.nativeTargetDiagnostics).includes("untrustedPageText"));
 });
+
+test("a page stuck before load names the resources still outstanding", async () => {
+  // Measured on 48170173796: readinessState "interactive", documentComplete
+  // false, the other four conditions true, for the whole 71 s the reads were
+  // being aborted. The receipt could not say whether an image, font, stylesheet
+  // or same-origin fetch was holding the load event — which is the difference
+  // between a product defect and a transport one.
+  const stuck = { ready: false, state: "interactive", pendingCount: 2,
+    pending: ["/covers/truman-show-poster.webp", "/_next/static/chunk.css"],
+    conditions: { documentComplete: false, fontsLoaded: true, elementPresent: true, visibleRect: true, hitContained: true } };
+  const error = await waitForStableNativeTarget(() => Promise.resolve(stuck),
+    { timeout: 200, pause: () => new Promise((r) => setTimeout(r, 10)) }).then(() => null, (e) => e);
+  assert.ok(error);
+  assert.match(error.message, /readyState=interactive/);
+  assert.match(error.message, /pending=2:\/covers\/truman-show-poster\.webp/);
+  assert.deepEqual(error.nativeTargetDiagnostics.recent.at(-1).pending,
+    ["/covers/truman-show-poster.webp", "/_next/static/chunk.css"]);
+});
+
+test("outstanding-resource evidence cannot carry absolute or page-controlled URLs", async () => {
+  // The receipt is published. A resource name is bounded evidence; a full URL can
+  // carry a query string, a third-party origin, or page-supplied text.
+  const hostile = { ready: false, state: "interactive", pendingCount: 1,
+    pending: ["https://evil.example/secret?token=abc"], conditions: { documentComplete: false } };
+  const error = await waitForStableNativeTarget(() => Promise.resolve(hostile),
+    { timeout: 150, pause: () => new Promise((r) => setTimeout(r, 10)) }).then(() => null, (e) => e);
+  assert.ok(error);
+  const receipt = JSON.stringify(error.nativeTargetDiagnostics);
+  assert.ok(!receipt.includes("evil.example"), "an absolute URL must not enter the receipt");
+  assert.ok(!receipt.includes("token=abc"), "a query string must not enter the receipt");
+});
+
+test("a load that did complete reports no outstanding resources", async () => {
+  const settled = { ready: true, state: "complete", pendingCount: 0, pending: [],
+    conditions: { documentComplete: true, fontsLoaded: true, elementPresent: true, visibleRect: true, hitContained: true } };
+  const box = await waitForStableNativeTarget(() => Promise.resolve(settled), { timeout: 2000 });
+  assert.equal(box.ready, true);
+});

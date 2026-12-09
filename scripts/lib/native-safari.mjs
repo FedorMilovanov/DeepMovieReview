@@ -111,7 +111,17 @@ export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_
     // stuck page from a slow one, and the sandbox cannot download the artifact
     // that holds the rest.
     const readinessState = ["loading", "interactive", "complete"].includes(target?.state) ? target.state : undefined;
-    recent.push({ ready: target?.ready === true, ...(readinessState ? { readinessState } : {}), stableMatches: stable, conditions, geometry,
+    // Which subresources are still outstanding when load has not fired. Measured
+    // on 48170173796: the target sat at "interactive" with documentComplete false
+    // for 71 s and the receipt could not say whether an image, a font, a stylesheet
+    // or a same-origin fetch was holding the load event. Bounded to five entries,
+    // path only (origin stripped), and only while loading — never page text.
+    const pending = Array.isArray(target?.pending)
+      ? target.pending.filter((name) => typeof name === "string" && name.startsWith("/")).slice(0, 5)
+      : undefined;
+    const pendingCount = Number.isInteger(target?.pendingCount) && target.pendingCount >= 0 ? target.pendingCount : undefined;
+    recent.push({ ready: target?.ready === true, ...(readinessState ? { readinessState } : {}),
+      ...(pendingCount ? { pendingCount, pending } : {}), stableMatches: stable, conditions, geometry,
       readMs: Math.max(0, now() - readStarted), elapsedMs: Math.max(0, now() - started) });
     if (recent.length > 3) recent.shift();
     if (stable >= 2) return target;
@@ -133,6 +143,8 @@ export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_
     `elapsedMs=${detail.elapsedMs}/${detail.timeoutMs}`,
     ...(unmet.length ? [`unmet=${unmet.join(",")}`] : []),
     ...(last?.geometry?.innerWidth !== undefined ? [`innerWidth=${last.geometry.innerWidth}`] : []),
+    ...(last?.readinessState ? [`readyState=${last.readinessState}`] : []),
+    ...(last?.pendingCount ? [`pending=${last.pendingCount}:${(last.pending ?? []).join(",")}`] : []),
   ].join(" ");
   const error = new Error(`Native target did not settle or remained occluded (${summary})`);
   error.nativeTargetDiagnostics = detail;

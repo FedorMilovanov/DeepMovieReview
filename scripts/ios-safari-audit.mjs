@@ -302,7 +302,15 @@ try {
       const conditions={documentComplete:document.readyState==='complete',fontsLoaded:document.fonts.status==='loaded',
         elementPresent:!!el,visibleRect:!!r&&r.width>0&&r.height>0&&r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,
         hitContained:!!hit&&!!el&&el.contains(hit)};
+      // When load has not fired, name what is still outstanding. Measured on
+      // 48170173796: readinessState was "interactive" with documentComplete false
+      // and the other four conditions true, for the whole 71 s the reads were
+      // being aborted — the page never finished loading, and nothing said why.
+      // Resource timing is the honest witness; it is local to the page.
+      const pending=[...performance.getEntriesByType('resource')]
+        .filter(e=>e.responseEnd===0).map(e=>e.name.replace(location.origin,''));
       return {ready:Object.values(conditions).every(Boolean),state:document.readyState,conditions,
+        pending:document.readyState==='complete'?[]:pending.slice(0,5),pendingCount:pending.length,
         width:innerWidth,height:innerHeight,scroll:document.documentElement.scrollWidth,lang:document.documentElement.lang,
         h1:document.querySelectorAll('main h1').length,expanded:el?.getAttribute('aria-expanded'),inert:nav?.inert,
         visible:nav?getComputedStyle(nav).display!=='none':null,
