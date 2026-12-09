@@ -120,10 +120,10 @@ main-section-style-probe.mjs   section transform before/after scrolling
 main-focus-call-probe.mjs      locator.focus() vs DOM focus(), smooth vs instant
 The traces (4 MB each) were kept in /tmp only; the scroll extracts are above.
 
-Click at :364 after the copy's instant scroll (main-two-change-click-probe.mjs)
+Click at :365 after the copy's instant scroll (main-two-change-click-probe.mjs)
 -----------------------------------------------------------------------------
-The copy's :334-335 is an instant scroll; the audit's next mouse click is :364, a
-real click on the contents trigger. The probe repeats the audit's steps :292-369
+The copy's :334-335 is an instant scroll; the audit's next mouse click is :365, a
+real click on the contents trigger. The probe repeats the audit's steps :292-367
 with the copy's two lines (the product's smooth scrolling stays on) 15 times per
 width and records the mouse events.
 

@@ -1,0 +1,145 @@
+The 60 s ceiling of main 8abd563 (audit blob 267e12a6) on the unchanged product
+================================================================================
+
+Question
+--------
+main 8abd5639faca8289bf1d18cb00c1a136688fd5a9 (PR #182, merged 11:23:46Z) is one
+commit over c54249a5. Its only change to scripts/accessibility-audit.mjs is
+INTERACTION_TIMEOUT_MS 30000 -> 60000 (:36-44). The comment there says:
+
+  "Interaction waits: 60 s. The reading-outline scroll-spy on the full-article
+   route twice outgrew its ceiling under hosted load (8 s then 30 s -
+   waitForFunction for aria-current=location after scrolling to the last
+   section; runs 48190382927 and 48237682419). The ceiling names hangs; it must
+   sit above the healthy tail like every other bound in this audit. Residual
+   suspicion if it fires again at 60 s: the observer-latch class LOGOS §25-26
+   audited elsewhere in the tree (bottom-of-page scroll can't reach the target),
+   which would be a product fix in reading-outline, not a bound."
+
+Does the higher ceiling fix the final outline wait? No. In the sandbox the wait
+does not run out of time because the ceiling is low: when the run lands on
+scrollY 46498 the last section's top (272.58 px) is below the scroll-spy line
+(252 px), the last contents link never receives aria-current="location", and the
+wait is still pending after 65 s. One of six runs of the unmodified 60 s script
+failed exactly there with "Timeout 60000ms exceeded".
+
+Tree, scripts, method
+---------------------
+product   /tmp/wt-main = c54249a5; `git diff --stat c54249a5 origin/main -- src
+          public next.config.* package*.json` is empty (the served files are the
+          ones 8abd563 ships). Preview: next start -H 0.0.0.0 -p 3215.
+original  /tmp/wt-main/scripts/accessibility-audit.main-8abd563.mjs
+          = `git show origin/main:scripts/accessibility-audit.mjs`, blob 267e12a6.
+          INTERACTION_TIMEOUT_MS = 60000; :314 outline.focus(); :342 summary
+          focus; :349 final scrollIntoView (instant); :350 final outline wait.
+one-line  /tmp/wt-main/scripts/accessibility-audit.one-line.8abd563.diagnostic.mjs
+          `diff` = 314c314:
+            <   await outline.focus(); await page.keyboard.press('Enter');
+            >   await outline.evaluate(el => el.focus({ preventScroll: true })); await page.keyboard.press('Enter');
+          Nothing else differs.
+(also present, not run in this batch: .two-change.8abd563.diagnostic.mjs, 314c314
+and 342c342,343, as in main-two-change-audit-runs.txt.)
+loop      docs/115-AUDIT-EVIDENCE/main-8abd563-runs.sh
+preload   docs/115-AUDIT-EVIDENCE/main-trace-preload.mjs (TRACE=0: state only)
+All runs: A11Y_BROWSERS=chromium A11Y_RENDERED_CONTRAST=true,
+BASE_URL=http://127.0.0.1:3215, Chromium 158.0.8127.0 headless, 2 cores / 3939 MB.
+"Partial" = stopped right after the chromium-1440-3 verdict; the state is the
+scroll position at that moment. Times below are when the loop recorded the run.
+Sandbox results; they are not CI results.
+
+Ceiling probe (docs/115-AUDIT-EVIDENCE/main-ceiling-probe.mjs)
+-------------------------------------------------------------
+1440x900, /films/the-truman-show?spoilers=full, no style injection, no audit
+code: window.scrollTo(top, instant), three animation frames, then watch the last
+contents link for up to N ms. Run 3, 12:49:33Z-12:50:45Z:
+
+| scrollY | last section top | watched ms | marked after ms | aria-current link       |
+|---------|------------------|------------|-----------------|-------------------------|
+| 46498   | 272.578125       | 65006      | never           | #truman-article-verdict |
+| 46577   | 193.578125       | 0          | 0               | #article-verdict        |
+| 46611   | 159.578125       | 0          | 0               | #article-verdict        |
+| 46498   | 272.578125       | 5017       | never           | #truman-article-verdict |
+
+(Run 1 watched from the frame of the scroll and saw the previous position's mark
+for one frame; the probe now waits three frames first. Run 2: 65009 ms unmarked
+at 46498.)
+
+65 s is longer than the new ceiling. At 46498 the wait is not slow, it is
+unsatisfiable: the spy line (252 px) is above the last section's top. At 46498
+the link the spy marks is #truman-article-verdict, the section before the last
+one - the spy did update, it marked what the geometry gives.
+
+Runs (main-8abd563-runs.sh; 6 + 6 partial, 1 full)
+--------------------------------------------------
+
+| tag               | script   | time (UTC) | verdict      | scrollY | last section top | aria-current link       |
+|-------------------|----------|------------|--------------|---------|------------------|-------------------------|
+| main8-orig-1      | original | 11:49:02Z  | PASS         | 46611   | 159.578125       | #article-verdict        |
+| main8-orig-2      | original | 11:53:24Z  | PASS         | 46611   | 159.578125       | #article-verdict        |
+| main8-orig-3      | original | 11:57:51Z  | PASS         | 46611   | 159.578125       | #article-verdict        |
+| main8-orig-4      | original | 12:02:24Z  | PASS         | 46543   | 227.578125       | #article-verdict        |
+| main8-orig-5      | original | 12:06:49Z  | PASS         | 46650   | 120.578125       | #article-verdict        |
+| main8-orig-6      | original | 12:11:59Z  | FAIL         | 46498   | 272.578125       | #truman-article-verdict |
+| main8-one-1       | one-line | 12:16:22Z  | PASS         | 46611   | 159.578125       | #article-verdict        |
+| main8-one-2       | one-line | 12:20:48Z  | PASS         | 46611   | 159.578125       | #article-verdict        |
+| main8-one-3       | one-line | 12:25:13Z  | PASS         | 46710   | 60.578125        | #article-verdict        |
+| main8-one-4       | one-line | 12:29:40Z  | PASS         | 46611   | 159.578125       | #article-verdict        |
+| main8-one-5       | one-line | 12:34:06Z  | PASS         | 46962   | -191.421875      | #article-verdict        |
+| main8-one-6       | one-line | 12:38:31Z  | PASS         | 46611   | 159.578125       | #article-verdict        |
+| full main8-one-1 | one-line | 12:49:04Z  | exit 0, 10/10| 46623   | 147.578125       | #article-verdict        |
+
+main8-orig-6: "chromium-1440-3 /films/the-truman-show?spoilers=full:
+page.waitForFunction: Timeout 60000ms exceeded.
+    at /tmp/wt-main/scripts/accessibility-audit.main-8abd563.mjs:350:24"
+(the final outline wait, with the 60 s ceiling).
+Full run: "31 scans; 23 separate rendered assessments; 0 failures."
+
+Counts on this product (sandbox Chromium 158, partial runs unless noted)
+-----------------------------------------------------------------------
+| script                        | ceiling | runs       | failures |
+|-------------------------------|---------|------------|----------|
+| original, blob ec9c5759 (:306)| 30 s    | 9 + 1 full | 3        |
+| original, blob 267e12a6 (:314)| 60 s    | 6          | 1        |
+| one-line, :306 preventScroll  | 30 s    | 8 + 1 full | 0        |
+| one-line, :314 preventScroll  | 60 s    | 6 + 1 full | 0        |
+| two-change, :306 + :334-335   | 30 s    | 4 + 1 full | 0        |
+
+original: 4 failures in 15 runs, all at scrollY 46498 (30 s: 3 of 9, 60 s: 1 of 6).
+one-line: 0 failures in 14 runs. two-change: 0 failures in 4 runs.
+Full runs: original 1 of 1, one-line 2 of 2, two-change 1 of 1, all 10/10.
+Sources: main-reading-outline-audit-runs.txt, main-two-change-audit-runs.txt,
+this file. The style-injection runs are not counted (a different variant).
+
+Hosted runs named in the comment and on the merge commit (GitHub API, 12:5xZ)
+----------------------------------------------------------------------------
+| run         | event        | head     | conclusion | Rendered contrast (chromium) |
+|-------------|--------------|----------|------------|------------------------------|
+| 48190382927 | pull_request | 273ead87 | cancelled  | job 147916339843 failure 23:56:24Z-00:07:46Z: "chromium-1440-3 /films/the-truman-show?spoilers=full: page.waitForFunction: Timeout 8000ms exceeded. at .../scripts/accessibility-audit.mjs:334:24" |
+| 48237682419 | pull_request | 5e810505 | failure    | job 148076744854 failure: "chromium-1440-3 /films/the-truman-show?spoilers=full: page.waitForFunction: Timeout 30000ms exceeded. at .../scripts/accessibility-audit.mjs:342:24" |
+| 48290943073 | push (main)  | 8abd5639 | failure    | job 148257939725 success 11:59:15Z-12:10:10Z, no annotations |
+
+In 273ead8's script (blob 34b7376b) :334 is the final outline wait; in the
+5e810505 script :342 is the same wait. So the comment's two runs did fail at
+this wait. The scroll position of the hosted failures is not known (hosted logs
+are not downloadable and no state was recorded), so the sandbox position 46498
+is not attributed to them.
+On 8abd5639 the chromium job passed once; the run failed only in "Native iOS
+Safari" (job 148257939735: "Native target did not settle or remained occluded
+(obs=23, ready=true, stable=0, ...)" at scripts/lib/native-safari.mjs:62:17 and
+"Fresh Simulator test and cleanup both failed" at
+scripts/lib/ios-fresh-simulator.mjs:71:43). One pass does not separate the two
+scripts: the unmodified script passes 11 of 15 sandbox runs.
+
+Answer
+------
+The ceiling cannot rescue the 46498 position: the probe holds it unmarked for
+65 s, and the unmodified 60 s script failed there with "Timeout 60000ms
+exceeded". What decides the outcome is the scroll position, which the audit
+itself produces: `outline.focus()` (:314) on the sticky trigger starts a smooth
+scroll (html { scroll-behavior: smooth }), the audit's instant scroll to the last
+section (:349) lands while that animation is still running, and the animation's
+next delta moves the page to 46498. `focus({ preventScroll: true })` on :314
+removes that scroll: 0 failures in 14 sandbox runs, full runs 10/10.
+The recorded state at the 60 s timeout is the 46498 position with the previous
+section marked; that is what the spy's geometry gives, no latch is needed to
+explain it. Whether the hosted failures had the same position is unknown.

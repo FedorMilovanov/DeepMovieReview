@@ -11,7 +11,7 @@ ships as it is.
 ---------------------------
 The audit's article block runs only on ?spoilers=full (accessibility-audit.mjs:277).
 Its last step scrolls the last .articleSection into view and waits for the last
-<a> of the contents panel to carry aria-current="location" (:340-341). The probe
+<a> of the contents panel to carry aria-current="location" (:341-342). The probe
 runs that step on every level with the contents panel open.
 
 | level  | .articleSection | in panel | panel <a> | last section            | last panel <a>                                                     | wait resolves | aria-current after     |
@@ -23,13 +23,13 @@ runs that step on every level with the contents panel open.
 | full   | 11              | 11       | 11        | article-verdict         | #article-verdict ("11 Вердикт")                                    | yes           | #article-verdict |
 
 On every level but full the last <a> of the panel is the "Читать всё, включая
-финал" link to ?spoilers=full; it never carries aria-current, so the wait at :341
+финал" link to ?spoilers=full; it never carries aria-current, so the wait at :342
 could only end in its 30 s timeout. The scroll itself lands as intended on every
 level (last section top 159.5-160.1 px). The last .articleSection is a panel item
 on every level, so "last section = last contents item" holds; what breaks is
 `a:last-child`.
 The audited routes are not affected: the block runs on ?spoilers=full only. If it
-is ever run on another level, :341 has to wait for the last section link (for
+is ever run on another level, :342 has to wait for the last section link (for
 example the link whose href is the last section's id) instead of a:last-child.
 
 2. The contents trigger after the two-change copy's instant scroll
@@ -47,7 +47,7 @@ and samples three boxes for ten animation frames.
                 (the 34 px reveal)
   summary       top 469.13 right after the scroll, 456.13 from the next frame
 The trigger lives in the sticky header and its position does not depend on the
-section reveal; the audit's next mouse click after :334 is on that trigger (:364).
+section reveal; the audit's next mouse click after :334 is on that trigger (:365).
 
 3. The same late delta, seen from a different angle
 ---------------------------------------------------

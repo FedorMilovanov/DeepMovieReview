@@ -1,6 +1,6 @@
 // Probe: the two-change copy's instant scroll at :334 and the audit's next mouse
-// click (:364, a real mouse click on the contents trigger) at both widths.
-// It repeats the audit's own steps from :292 to :369 with the copy's :334-335
+// click (:365, a real mouse click on the contents trigger) at both widths.
+// It repeats the audit's own steps from :292 to :367 with the copy's :334-335
 // (scrollIntoView({ block: 'center', behavior: 'instant' }) and
 // focus({ preventScroll: true })) and the product's smooth scrolling left on,
 // and records whether the click opens the contents panel, whether the trigger

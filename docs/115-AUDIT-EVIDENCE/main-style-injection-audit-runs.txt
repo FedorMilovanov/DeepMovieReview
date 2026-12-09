@@ -8,8 +8,8 @@ main = c54249a5d365587992cf62007021a0d0a901b52e, /tmp/wt-main, preview on 3215
 (the same tree as in main-reading-outline-audit-runs.txt and
 main-two-change-audit-runs.txt).
 audit    scripts/accessibility-audit.mjs (untouched, blob ec9c5759):
-         :306 outline.focus(), :334 summary focus, :340 final scrollIntoView
-         ({ block: 'start', behavior: 'instant' }), :341 final outline wait,
+         :306 outline.focus(), :334 summary focus, :341 final scrollIntoView
+         ({ block: 'start', behavior: 'instant' }), :342 final outline wait,
          :447 click on the first spoiler option, :448 wait for the .articleSection
          count to drop.
 preload  docs/115-AUDIT-EVIDENCE/main-style-preload.mjs (Node --import): adds
@@ -46,12 +46,12 @@ Runs
 All runs: A11Y_BROWSERS=chromium A11Y_RENDERED_CONTRAST=true,
 BASE_URL=http://127.0.0.1:3215, Chromium 158.0.8127.0 headless.
 "Partial" = stopped right after the chromium-1440-3 verdict; the state is the
-scroll position when the audit's final outline wait (:341) settled.
+scroll position when the audit's final outline wait (:342) settled.
 
 | tag            | mode            | time (UTC)        | verdict                     | scrollY | last section top | trace bytes |
 |----------------|-----------------|-------------------|-----------------------------|---------|------------------|-------------|
 | style-1        | partial         | 10:25:40-10:30:02 | PASS                        | 46577   | 193.578125       | -           |
-| style-2        | partial         | 10:30:02-10:34:49 | FAIL at :448 (not at :341)  | 46577   | 193.578125       | -           |
+| style-2        | partial         | 10:30:02-10:34:49 | FAIL at :448 (not at :342)  | 46577   | 193.578125       | -           |
 | style-3        | partial         | 10:34:49-10:39:10 | PASS                        | 46577   | 193.578125       | -           |
 | style-4        | partial         | 10:39:10-10:43:29 | PASS                        | 46577   | 193.578125       | -           |
 | traced-style-1 | partial, traced | 10:43:29-10:47:50 | PASS                        | 46577   | 193.578125       | 4,669,799   |

@@ -1,7 +1,7 @@
 // Probe: the audit's final outline step is written for ?spoilers=full
 // (accessibility-audit.mjs:277 runs the block only there). The step scrolls the
 // last .articleSection into view and waits for the last <a> of the contents
-// panel to carry aria-current="location" (:340-341). This probe runs that step
+// panel to carry aria-current="location" (:341-342). This probe runs that step
 // on every spoiler level and records what the last section and the last panel
 // link are. It then samples the contents trigger's box for ten frames after the
 // two-change copy's instant scroll (:334) to see whether the trigger's position
