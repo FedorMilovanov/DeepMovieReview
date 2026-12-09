@@ -518,3 +518,24 @@ plainly: the branch is safe **because of an unrelated feature**, not because the
 fixed it. If spoiler support were ever dropped from that route, it would silently return
 to main's behaviour, and the guard would then say so — that is what the UNVERIFIED line
 is for.
+
+## Seventh hole — the guard never looked at `robots.ts` or `sitemap.ts`
+
+I had been attacking from inside pages ("what can I write in a page that it misses").
+The other question found a wider hole: it walks `page.tsx` only. Switching
+`src/app/robots.ts` to `force-static` printed PASS — a complete bypass of the half of the
+fix those two files implement.
+
+`findFrozenProtocolRoutes` requires `force-dynamic` / `revalidate = 0` on either file
+when it reads `siteIndexingEnabled()`; a static robots.txt that ignores the switch is
+correctly not reported. Two mutants exit 1, real tree PASS, **25/25**.
+
+Same class as the route-group hole: a rule that could not fire, not a rule that was weak.
+
+## Process error in the same block
+
+Rebuilding the PR from the worktree produced **134 files changed** — it swept in
+unrelated integration content from my arena branch. Caught by reading the diff stat
+before pushing; rebuilt from `c54249a5` + exactly my twelve files. Every earlier PR head
+was built that way; this one briefly was not. A 134-file "one commit" is exactly what
+gets rubber-stamped, so it is recorded rather than quietly fixed.
