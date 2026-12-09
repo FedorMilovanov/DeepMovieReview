@@ -24,14 +24,14 @@ test("no list record inside a module survives above its own gate", () => {
   const offenders: string[] = [];
   for (const pkg of filmPackages) {
     for (const level of SPOILER_LEVELS) {
-      for (const module of projectFilmModules(pkg.modules, level)) {
+      for (const projected of projectFilmModules(pkg.modules, level)) {
         for (const field of LISTS) {
-          const list = (module as unknown as Record<string, unknown>)[field];
+          const list = (projected as unknown as Record<string, unknown>)[field];
           if (!Array.isArray(list)) continue;
           for (const item of list) {
             const record = item as { id?: string; spoilerLevel?: SpoilerLevel };
             if (record.spoilerLevel && !canRevealSpoiler(level, record.spoilerLevel)) {
-              offenders.push(`${pkg.film.slug}@${level}: ${module.kind}.${field}[${record.id}] = ${record.spoilerLevel}`);
+              offenders.push(`${pkg.film.slug}@${level}: ${projected.kind}.${field}[${record.id}] = ${record.spoilerLevel}`);
             }
           }
         }
@@ -49,10 +49,10 @@ test("a character's interpretation text never survives below its own interpretiv
   const offenders: string[] = [];
   for (const pkg of filmPackages) {
     for (const level of SPOILER_LEVELS) {
-      for (const module of projectFilmModules(pkg.modules, level)) {
-        if (module.kind !== "characters") continue;
-        for (const character of module.characters) {
-          const gate = character.interpretiveSpoilerLevel ?? character.profileSpoilerLevel ?? module.spoilerLevel;
+      for (const projected of projectFilmModules(pkg.modules, level)) {
+        if (projected.kind !== "characters") continue;
+        for (const character of projected.characters) {
+          const gate = character.interpretiveSpoilerLevel ?? character.profileSpoilerLevel ?? projected.spoilerLevel;
           if (canRevealSpoiler(level, gate)) continue;
           for (const field of INTERPRETIVE) {
             if (character[field]) offenders.push(`${pkg.film.slug}@${level}: ${character.id}.${field} (gate ${gate})`);
@@ -72,10 +72,10 @@ test("a character card's printed thesis is allowed at the reader's level", () =>
   const offenders: string[] = [];
   for (const pkg of filmPackages) {
     for (const level of SPOILER_LEVELS) {
-      for (const module of projectFilmModules(pkg.modules, level)) {
-        if (module.kind !== "characters") continue;
-        for (const character of module.characters) {
-          const gate = character.interpretiveSpoilerLevel ?? character.profileSpoilerLevel ?? module.spoilerLevel;
+      for (const projected of projectFilmModules(pkg.modules, level)) {
+        if (projected.kind !== "characters") continue;
+        for (const character of projected.characters) {
+          const gate = character.interpretiveSpoilerLevel ?? character.profileSpoilerLevel ?? projected.spoilerLevel;
           if (!character.contradiction) continue;
           // Allowed at the profile level, and the thesis is shown; that is fine.
           if (RANK[level] >= RANK[gate]) continue;
