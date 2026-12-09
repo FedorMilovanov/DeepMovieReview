@@ -121,6 +121,12 @@ samples in a row identical. The failure is the read that came after it.
 
 ## Ruled out
 
+- **`visible` churning per frame.** `getComputedStyle(nav).display` would churn if
+  `display` were animated. It is not: `src/styles/shell/header.css` has `.siteNav
+  { display: flex }` with no `display` transition, and `.siteHeader`'s transition
+  covers background-color and border-color only. `expanded`/`inert` are set by the
+  hydration component rather than by CSS and remain possible.
+
 - **The page is not stuck.** Item 1.
 - **Layout, occlusion, hydration and fonts are not the blocker.** All four were
   `true` from the first read.
