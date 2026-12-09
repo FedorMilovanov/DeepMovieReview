@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { boundedExecFileSync } from "./bounded-child.mjs";
 
 const PNG_HEADER = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const DEVICE_ID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -30,7 +31,10 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
     let commandError;
     const startedAt = now();
     try {
-      run("xcrun", ["simctl", "io", udid, "screenshot", file], { timeout });
+      // The 45 s allowance is unchanged; what changes is that it now bounds the
+      // process. Measured on CI 48205202712: a command reported ETIMEDOUT while
+      // the clock said it had run well past the value it was given.
+      boundedExecFileSync(run, "xcrun", ["simctl", "io", udid, "screenshot", file], { timeout });
     } catch (error) {
       commandError = error;
       lastError = error;
@@ -51,6 +55,9 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
         ? `timeout, ${bytes ? "file present" : "no file"}`
         : bytes ? "ok" : "no file",
       commandError: commandError?.code ?? null,
+      // A declared timeout that the child outlived is a different fact from a
+      // timeout that fired on time; say which one this was.
+      ...(commandError ? { overranAllowanceMs: Math.max(0, (now() - startedAt) - timeout) } : {}),
       producedFile: Boolean(bytes),
       bytes: Buffer.isBuffer(bytes) ? bytes.length : 0,
       pngHeader: isPng,

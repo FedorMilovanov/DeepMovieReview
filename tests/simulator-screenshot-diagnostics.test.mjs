@@ -85,6 +85,60 @@ test("a non-timeout command failure is not wrapped into capture diagnostics", ()
   assert.equal(error.captureDiagnostics, undefined, "only transport stalls get capture state");
 });
 
+test("a timeout that outlived its own allowance is reported as an overrun", () => {
+  // Two ETIMEDOUTs are not the same fact: one fired on time, the other ran past
+  // the value it was given. CI 48205202712 had the second kind — 110499 ms for a
+  // 60 s allowance — and the receipt could not say so.
+  let clock = 0;
+  const error = (() => {
+    try {
+      return captureSimulatorScreenshot({
+        run: () => { clock += 61000; throw Object.assign(new Error("spawnSync xcrun ETIMEDOUT"), { code: "ETIMEDOUT" }); },
+        read: () => { throw Object.assign(new Error("no file"), { code: "ENOENT" }); },
+        udid: UDID, file: "screen.png", timeout: 45000, now: () => clock,
+      });
+    } catch (thrown) { return thrown; }
+  })();
+  assert.equal(error.message, "spawnSync xcrun ETIMEDOUT", "the original error text is unchanged");
+  const attempts = error.captureDiagnostics.perAttempt;
+  assert.equal(attempts.length, 2);
+  assert.deepEqual(attempts.map((entry) => entry.overranAllowanceMs), [16000, 16000],
+    "a 61 s attempt against a 45 s allowance overran by 16 s, and the receipt says so");
+});
+
+test("a prompt timeout reports no overrun, so the field stays meaningful", () => {
+  // A timeout that fired when it should leaves nothing to explain.
+  let clock = 0;
+  const error = (() => {
+    try {
+      return captureSimulatorScreenshot({
+        run: () => { clock += 45000; throw Object.assign(new Error("spawnSync xcrun ETIMEDOUT"), { code: "ETIMEDOUT" }); },
+        read: () => { throw Object.assign(new Error("no file"), { code: "ENOENT" }); },
+        udid: UDID, file: "screen.png", timeout: 45000, now: () => clock,
+      });
+    } catch (thrown) { return thrown; }
+  })();
+  assert.ok(error.captureDiagnostics, "the failure still carries its state");
+  assert.deepEqual(error.captureDiagnostics.perAttempt.map((entry) => entry.overranAllowanceMs), [0, 0]);
+});
+
+test("the capture actually bounds the simctl process, not just its own patience", () => {
+  // A fake `run` accepts any options, so every other test here would pass even if
+  // the production call went back to an unbounded exec. Assert at the boundary:
+  // the options the real call hands to execFileSync must make the deadline
+  // enforced, or a simctl that ignores SIGTERM outlives the 45 s allowance.
+  const seen = [];
+  const capture = captureSimulatorScreenshot({
+    run: (_command, _args, options) => { seen.push(options); },
+    read: () => PNG,
+    udid: UDID, file: "screen.png", timeout: 45000,
+  });
+  assert.equal(capture.attempts, 1);
+  assert.equal(seen[0].killSignal, "SIGKILL", "SIGTERM can be trapped, and the bound must not be");
+  assert.ok(seen[0].timeout > 45000 && seen[0].timeout <= 47000,
+    `the 45 s allowance must be preserved, got ${seen[0].timeout}`);
+});
+
 test("a working capture reports how long each attempt took", () => {
   // 45 s is the allowance, but nothing recorded how close a healthy cold
   // Simulator comes to it — so the budget could be argued in either direction by

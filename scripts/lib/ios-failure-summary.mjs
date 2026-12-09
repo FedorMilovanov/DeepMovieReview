@@ -14,7 +14,11 @@ export function screenshotTransportSummary(transport) {
       .filter((entry) => entry && typeof entry === "object")
       .map((entry) => `attempt ${entry.attempt}: ${entry.outcome ?? "unknown"}` +
         `/${entry.commandError ?? "no error"}/${Number.isFinite(entry.bytes) ? entry.bytes : 0}B` +
-        `/png=${entry.pngHeader === true}/${Number.isFinite(entry.elapsedMs) ? entry.elapsedMs : 0}ms`)
+        `/png=${entry.pngHeader === true}/${Number.isFinite(entry.elapsedMs) ? entry.elapsedMs : 0}ms` +
+        // Only when there is something to say: a timeout that fired on time
+        // overran nothing, and printing 0 for it would be noise.
+        (Number.isFinite(entry.overranAllowanceMs) && entry.overranAllowanceMs > 0
+          ? `/overran=${entry.overranAllowanceMs}ms` : ""))
       .join("; ")
     : "";
   const parts = [route.replace(/^; /, ""), attempts].filter(Boolean);
