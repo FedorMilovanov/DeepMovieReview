@@ -1,0 +1,60 @@
+diff --git a/src/styles/article/entry-plate.css b/src/styles/article/entry-plate.css
+index a8dc5c4..bb1fc48 100644
+--- a/src/styles/article/entry-plate.css
++++ b/src/styles/article/entry-plate.css
+@@ -85,7 +85,12 @@
+   line-height: 1.16;
+   letter-spacing: var(--tracking-display);
+   color: var(--ink-1);
+-  max-width: 30ch;
++  /* 30ch of Oswald as rendered (540px at 35.2px), written in em so the measure
++     does not change with the face: ch is read from whichever font is painting,
++     and the metric-adjusted fallback face has a narrower "0" than Oswald, which
++     shrank the box and added lines before the swap. em holds the same width in
++     both faces, so the question keeps its line count across the swap. */
++  max-width: 15.34em;
+   text-wrap: balance;
+ }
+ 
+@@ -120,7 +125,7 @@
+ @media (max-width: 720px) {
+   .filmEntryPlate { aspect-ratio: auto; min-height: 16rem; }
+   .filmEntryPlateCopy { position: relative; inset: auto; }
+-  .filmEntryPlateQuestion { max-width: 24ch; }
++  .filmEntryPlateQuestion { max-width: 12.69em; } /* = 24ch of Oswald at 20.8px */
+ }
+ 
+ @media (prefers-reduced-motion: reduce) {
+diff --git a/src/styles/tokens.css b/src/styles/tokens.css
+index 8481ea6..af561b8 100644
+--- a/src/styles/tokens.css
++++ b/src/styles/tokens.css
+@@ -1,3 +1,19 @@
++/* Metric-compatible stand-in for Oswald while the webfont is in flight. Oswald is
++   condensed: the same display line set in Arial / Helvetica is about 1.20× wider
++   (the Truman entry-plate question at 35.2 px: Oswald 1652 px, Arial-metric Arimo 2002 px, Roboto 1961 px, Open Sans 1977 px — ratios 0.825–0.842; 80% keeps every one of them at or under Oswald's measure, so a line is never added before the swap), so
++   on a system without a narrow sans the question wraps to one extra line before
++   the swap and loses it after — the bottom-anchored plate copy then drops by a
++   full line across the plate width (CLS 0.029 at 1440). size-adjust scales the
++   wide local face to Oswald's advance widths, so the line count holds through
++   the swap. Systems that have Arial Narrow / Aptos Narrow keep using them.
++   local() matches the face's full name, not its family: "Roboto Regular" and
++   "Arimo Regular" resolve, "Roboto" and "Arimo" do not. */
++@font-face {
++  font-family: "Oswald Fallback";
++  src: local("Helvetica Neue"), local("Arial"), local("Liberation Sans"), local("Arimo Regular"), local("Roboto Regular");
++  size-adjust: 80%;
++}
++
+ :root {
+   /* Surfaces */
+   --surface-canvas: #030303;
+@@ -53,7 +69,7 @@
+   --amber: var(--accent-restoration);
+ 
+   /* Typography roles */
+-  --font-display: "Oswald Variable", "Arial Narrow", "Aptos Narrow", "Helvetica Neue", Arial, sans-serif;
++  --font-display: "Oswald Variable", "Arial Narrow", "Aptos Narrow", "Oswald Fallback", "Helvetica Neue", Arial, sans-serif;
+   --font-body: "Inter Variable", Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+   --font-meta: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", "Segoe UI Mono", Roboto Mono, monospace;
+   --display: var(--font-display);

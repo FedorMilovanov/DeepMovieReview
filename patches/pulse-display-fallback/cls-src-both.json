@@ -1,0 +1,146 @@
+[
+ {
+  "label": "both",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "run": 0,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "both",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "run": 1,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "both",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "run": 2,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "both",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0007,
+  "shifts": [
+   {
+    "t": 309,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "both",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0007,
+  "shifts": [
+   {
+    "t": 302,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "both",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0007,
+  "shifts": [
+   {
+    "t": 358,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "both",
+  "route": "/films/the-truman-show/article",
+  "width": 390,
+  "run": 0,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "both",
+  "route": "/films/the-truman-show/article",
+  "width": 390,
+  "run": 1,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "both",
+  "route": "/films/the-truman-show/article",
+  "width": 390,
+  "run": 2,
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "label": "both",
+  "route": "/films/the-truman-show/article",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0007,
+  "shifts": [
+   {
+    "t": 320,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "both",
+  "route": "/films/the-truman-show/article",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0007,
+  "shifts": [
+   {
+    "t": 304,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "both",
+  "route": "/films/the-truman-show/article",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0007,
+  "shifts": [
+   {
+    "t": 327,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,1729 @@
+[
+ {
+  "label": "main-both",
+  "route": "/",
+  "width": 390,
+  "delay": 0,
+  "run": 0,
+  "loadMs": 217,
+  "cls": 0,
+  "lcp": 208,
+  "shifts": [],
+  "fontsReady": 51,
+  "fontsStatus": "loaded",
+  "loadEvent": 215,
+  "domContentLoaded": 118,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 40,
+    "end": 61,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 40,
+    "end": 93,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 41,
+    "end": 107,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 41,
+    "end": 114,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 41,
+    "end": 114,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 41,
+    "end": 114,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "main-both",
+  "route": "/",
+  "width": 390,
+  "delay": 0,
+  "run": 1,
+  "loadMs": 199,
+  "cls": 0,
+  "lcp": 164,
+  "shifts": [],
+  "fontsReady": 23,
+  "fontsStatus": "loaded",
+  "loadEvent": 197,
+  "domContentLoaded": 58,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 15,
+    "end": 61,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 15,
+    "end": 70,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 15,
+    "end": 70,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 16,
+    "end": 72,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 16,
+    "end": 78,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 16,
+    "end": 78,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 7
+ },
+ {
+  "label": "main-both",
+  "route": "/",
+  "width": 390,
+  "delay": 0,
+  "run": 2,
+  "loadMs": 177,
+  "cls": 0,
+  "lcp": 156,
+  "shifts": [],
+  "fontsReady": 18,
+  "fontsStatus": "loaded",
+  "loadEvent": 176,
+  "domContentLoaded": 123,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 12,
+    "end": 25,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 13,
+    "end": 31,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 13,
+    "end": 32,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 13,
+    "end": 39,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 13,
+    "end": 39,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 13,
+    "end": 51,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "main-both",
+  "route": "/",
+  "width": 390,
+  "delay": 300,
+  "run": 0,
+  "loadMs": 370,
+  "cls": 0.0001,
+  "lcp": 236,
+  "shifts": [
+   {
+    "t": 365,
+    "v": 0.0001
+   }
+  ],
+  "fontsReady": 21,
+  "fontsStatus": "loaded",
+  "loadEvent": 368,
+  "domContentLoaded": 58,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 13,
+    "end": 329,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 14,
+    "end": 332,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 14,
+    "end": 332,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 14,
+    "end": 335,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 14,
+    "end": 335,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 15,
+    "end": 337,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 7
+ },
+ {
+  "label": "main-both",
+  "route": "/",
+  "width": 390,
+  "delay": 300,
+  "run": 1,
+  "loadMs": 355,
+  "cls": 0.0002,
+  "lcp": 228,
+  "shifts": [
+   {
+    "t": 370,
+    "v": 0.0002
+   }
+  ],
+  "fontsReady": 23,
+  "fontsStatus": "loaded",
+  "loadEvent": 351,
+  "domContentLoaded": 60,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 17,
+    "end": 327,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 17,
+    "end": 336,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 17,
+    "end": 336,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 17,
+    "end": 343,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 18,
+    "end": 344,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 18,
+    "end": 344,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 7
+ },
+ {
+  "label": "main-both",
+  "route": "/",
+  "width": 390,
+  "delay": 300,
+  "run": 2,
+  "loadMs": 343,
+  "cls": 0.0001,
+  "lcp": 220,
+  "shifts": [
+   {
+    "t": 352,
+    "v": 0.0001
+   }
+  ],
+  "fontsReady": 21,
+  "fontsStatus": "loaded",
+  "loadEvent": 340,
+  "domContentLoaded": 60,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 15,
+    "end": 332,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 15,
+    "end": 332,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 15,
+    "end": 332,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 15,
+    "end": 332,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 15,
+    "end": 337,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 15,
+    "end": 337,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 7
+ },
+ {
+  "label": "main-both",
+  "route": "/",
+  "width": 1440,
+  "delay": 0,
+  "run": 0,
+  "loadMs": 214,
+  "cls": 0,
+  "lcp": 176,
+  "shifts": [],
+  "fontsReady": 18,
+  "fontsStatus": "loaded",
+  "loadEvent": 212,
+  "domContentLoaded": 57,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 13,
+    "end": 33,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 14,
+    "end": 35,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 14,
+    "end": 35,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 14,
+    "end": 45,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 14,
+    "end": 48,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 14,
+    "end": 59,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "main-both",
+  "route": "/",
+  "width": 1440,
+  "delay": 0,
+  "run": 1,
+  "loadMs": 235,
+  "cls": 0,
+  "lcp": 196,
+  "shifts": [],
+  "fontsReady": 20,
+  "fontsStatus": "loaded",
+  "loadEvent": 233,
+  "domContentLoaded": 136,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 12,
+    "end": 38,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 13,
+    "end": 40,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 14,
+    "end": 40,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 14,
+    "end": 44,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 15,
+    "end": 55,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 15,
+    "end": 55,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "main-both",
+  "route": "/",
+  "width": 1440,
+  "delay": 0,
+  "run": 2,
+  "loadMs": 276,
+  "cls": 0,
+  "lcp": 240,
+  "shifts": [],
+  "fontsReady": 23,
+  "fontsStatus": "loaded",
+  "loadEvent": 274,
+  "domContentLoaded": 98,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 16,
+    "end": 43,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 17,
+    "end": 43,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 17,
+    "end": 43,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 17,
+    "end": 43,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 17,
+    "end": 43,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 18,
+    "end": 85,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "main-both",
+  "route": "/",
+  "width": 1440,
+  "delay": 300,
+  "run": 0,
+  "loadMs": 360,
+  "cls": 0.0001,
+  "lcp": 364,
+  "shifts": [
+   {
+    "t": 367,
+    "v": 0.0001
+   }
+  ],
+  "fontsReady": 20,
+  "fontsStatus": "loaded",
+  "loadEvent": 356,
+  "domContentLoaded": 63,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 14,
+    "end": 336,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 15,
+    "end": 343,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 15,
+    "end": 343,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 15,
+    "end": 343,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 15,
+    "end": 350,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 15,
+    "end": 354,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 7
+ },
+ {
+  "label": "main-both",
+  "route": "/",
+  "width": 1440,
+  "delay": 300,
+  "run": 1,
+  "loadMs": 441,
+  "cls": 0.0001,
+  "lcp": 328,
+  "shifts": [
+   {
+    "t": 417,
+    "v": 0.0001
+   }
+  ],
+  "fontsReady": 26,
+  "fontsStatus": "loaded",
+  "loadEvent": 439,
+  "domContentLoaded": 74,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 16,
+    "end": 365,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 16,
+    "end": 368,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 17,
+    "end": 368,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 17,
+    "end": 369,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 18,
+    "end": 369,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 18,
+    "end": 373,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 7
+ },
+ {
+  "label": "main-both",
+  "route": "/",
+  "width": 1440,
+  "delay": 300,
+  "run": 2,
+  "loadMs": 445,
+  "cls": 0.0001,
+  "lcp": 300,
+  "shifts": [
+   {
+    "t": 382,
+    "v": 0.0001
+   }
+  ],
+  "fontsReady": 21,
+  "fontsStatus": "loaded",
+  "loadEvent": 443,
+  "domContentLoaded": 72,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 16,
+    "end": 334,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 17,
+    "end": 338,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 17,
+    "end": 339,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 17,
+    "end": 342,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 17,
+    "end": 346,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 17,
+    "end": 357,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 7
+ },
+ {
+  "label": "main-both",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "delay": 0,
+  "run": 0,
+  "loadMs": 285,
+  "cls": 0,
+  "lcp": 240,
+  "shifts": [],
+  "fontsReady": 41,
+  "fontsStatus": "loaded",
+  "loadEvent": 283,
+  "domContentLoaded": 211,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 32,
+    "end": 63,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 36,
+    "end": 68,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 36,
+    "end": 72,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 36,
+    "end": 80,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 36,
+    "end": 80,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 37,
+    "end": 89,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "main-both",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "delay": 0,
+  "run": 1,
+  "loadMs": 247,
+  "cls": 0,
+  "lcp": 208,
+  "shifts": [],
+  "fontsReady": 37,
+  "fontsStatus": "loaded",
+  "loadEvent": 246,
+  "domContentLoaded": 90,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 28,
+    "end": 45,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 29,
+    "end": 49,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 29,
+    "end": 54,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 30,
+    "end": 65,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 30,
+    "end": 73,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 30,
+    "end": 76,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "main-both",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "delay": 0,
+  "run": 2,
+  "loadMs": 276,
+  "cls": 0,
+  "lcp": 240,
+  "shifts": [],
+  "fontsReady": 35,
+  "fontsStatus": "loaded",
+  "loadEvent": 274,
+  "domContentLoaded": 95,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 27,
+    "end": 48,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 28,
+    "end": 59,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 28,
+    "end": 67,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 28,
+    "end": 75,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 29,
+    "end": 76,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 29,
+    "end": 76,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "main-both",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "delay": 300,
+  "run": 0,
+  "loadMs": 409,
+  "cls": 0.0011,
+  "lcp": 288,
+  "shifts": [
+   {
+    "t": 385,
+    "v": 0
+   },
+   {
+    "t": 434,
+    "v": 0.0011
+   }
+  ],
+  "fontsReady": 43,
+  "fontsStatus": "loaded",
+  "loadEvent": 407,
+  "domContentLoaded": 177,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 34,
+    "end": 359,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 34,
+    "end": 363,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 34,
+    "end": 363,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 35,
+    "end": 363,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 35,
+    "end": 372,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 35,
+    "end": 383,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 7
+ },
+ {
+  "label": "main-both",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "delay": 300,
+  "run": 1,
+  "loadMs": 420,
+  "cls": 0.0011,
+  "lcp": 260,
+  "shifts": [
+   {
+    "t": 394,
+    "v": 0
+   },
+   {
+    "t": 436,
+    "v": 0.0011
+   }
+  ],
+  "fontsReady": 38,
+  "fontsStatus": "loaded",
+  "loadEvent": 417,
+  "domContentLoaded": 77,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 29,
+    "end": 379,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 30,
+    "end": 380,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 30,
+    "end": 380,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 30,
+    "end": 408,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 30,
+    "end": 411,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 30,
+    "end": 411,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 7
+ },
+ {
+  "label": "main-both",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "delay": 300,
+  "run": 2,
+  "loadMs": 397,
+  "cls": 0.0004,
+  "lcp": 284,
+  "shifts": [
+   {
+    "t": 385,
+    "v": 0.0004
+   }
+  ],
+  "fontsReady": 45,
+  "fontsStatus": "loaded",
+  "loadEvent": 395,
+  "domContentLoaded": 102,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 36,
+    "end": 357,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 36,
+    "end": 358,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 36,
+    "end": 362,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 37,
+    "end": 363,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 37,
+    "end": 368,
+    "initiator": "link",
+    "size": 12408
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 37,
+    "end": 366,
+    "initiator": "link",
+    "size": 40704
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 7
+ },
+ {
+  "label": "main-both",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "delay": 0,
+  "run": 0,
+  "loadMs": 265,
+  "cls": 0.0007,
+  "lcp": 228,
+  "shifts": [
+   {
+    "t": 318,
+    "v": 0.0007
+   }
+  ],
+  "fontsReady": 41,
+  "fontsStatus": "loaded",
+  "loadEvent": 262,
+  "domContentLoaded": 91,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 32,
+    "end": 58,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 33,
+    "end": 65,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 33,
+    "end": 65,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 33,
+    "end": 78,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 33,
+    "end": 78,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 33,
+    "end": 79,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "main-both",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "delay": 0,
+  "run": 1,
+  "loadMs": 345,
+  "cls": 0.0007,
+  "lcp": 392,
+  "shifts": [
+   {
+    "t": 409,
+    "v": 0.0007
+   }
+  ],
+  "fontsReady": 31,
+  "fontsStatus": "loaded",
+  "loadEvent": 344,
+  "domContentLoaded": 337,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 26,
+    "end": 40,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 26,
+    "end": 48,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 26,
+    "end": 51,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 26,
+    "end": 55,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 26,
+    "end": 60,
+    "initiator": "link",
+    "size": 12408
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 26,
+    "end": 60,
+    "initiator": "link",
+    "size": 40704
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "main-both",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "delay": 0,
+  "run": 2,
+  "loadMs": 306,
+  "cls": 0.0007,
+  "lcp": 312,
+  "shifts": [
+   {
+    "t": 359,
+    "v": 0.0007
+   }
+  ],
+  "fontsReady": 46,
+  "fontsStatus": "loaded",
+  "loadEvent": 305,
+  "domContentLoaded": 197,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 32,
+    "end": 63,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 32,
+    "end": 68,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 32,
+    "end": 71,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 32,
+    "end": 72,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 33,
+    "end": 79,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 33,
+    "end": 85,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 6
+ },
+ {
+  "label": "main-both",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "delay": 300,
+  "run": 0,
+  "loadMs": 373,
+  "cls": 0.0008,
+  "lcp": 316,
+  "shifts": [
+   {
+    "t": 361,
+    "v": 0.0007
+   },
+   {
+    "t": 385,
+    "v": 0.0001
+   }
+  ],
+  "fontsReady": 49,
+  "fontsStatus": "loaded",
+  "loadEvent": 371,
+  "domContentLoaded": 182,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 34,
+    "end": 356,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 35,
+    "end": 356,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 36,
+    "end": 356,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 37,
+    "end": 356,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 37,
+    "end": 356,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 38,
+    "end": 356,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 7
+ },
+ {
+  "label": "main-both",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "delay": 300,
+  "run": 1,
+  "loadMs": 375,
+  "cls": 0.0008,
+  "lcp": 360,
+  "shifts": [
+   {
+    "t": 297,
+    "v": 0.0007
+   },
+   {
+    "t": 417,
+    "v": 0.0001
+   }
+  ],
+  "fontsReady": 36,
+  "fontsStatus": "loaded",
+  "loadEvent": 373,
+  "domContentLoaded": 134,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 29,
+    "end": 344,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 29,
+    "end": 347,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 29,
+    "end": 347,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 30,
+    "end": 347,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 30,
+    "end": 347,
+    "initiator": "link",
+    "size": 12408
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 30,
+    "end": 347,
+    "initiator": "link",
+    "size": 40704
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 7
+ },
+ {
+  "label": "main-both",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "delay": 300,
+  "run": 2,
+  "loadMs": 365,
+  "cls": 0.0008,
+  "lcp": 300,
+  "shifts": [
+   {
+    "t": 351,
+    "v": 0.0007
+   },
+   {
+    "t": 376,
+    "v": 0.0001
+   }
+  ],
+  "fontsReady": 38,
+  "fontsStatus": "loaded",
+  "loadEvent": 363,
+  "domContentLoaded": 99,
+  "fonts": [
+   {
+    "name": "inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+    "start": 29,
+    "end": 347,
+    "initiator": "link",
+    "size": 48556
+   },
+   {
+    "name": "inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+    "start": 30,
+    "end": 347,
+    "initiator": "link",
+    "size": 19048
+   },
+   {
+    "name": "oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+    "start": 30,
+    "end": 347,
+    "initiator": "link",
+    "size": 28788
+   },
+   {
+    "name": "oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+    "start": 30,
+    "end": 348,
+    "initiator": "link",
+    "size": 15988
+   },
+   {
+    "name": "jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+    "start": 30,
+    "end": 352,
+    "initiator": "link",
+    "size": 40704
+   },
+   {
+    "name": "jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2",
+    "start": 31,
+    "end": 354,
+    "initiator": "link",
+    "size": 12408
+   }
+  ],
+  "preloads": [
+   "/_next/static/media/inter-latin-wght-normal.0gsaq8ukbf34m.woff2",
+   "/_next/static/media/inter-cyrillic-wght-normal.2cxlyxah-fd35.woff2",
+   "/_next/static/media/oswald-latin-wght-normal.01c2-di5e_1xz.woff2",
+   "/_next/static/media/oswald-cyrillic-wght-normal.0hrvobmxxmrlj.woff2",
+   "/_next/static/media/jetbrains-mono-latin-wght-normal.2rmhnsrc80fag.woff2",
+   "/_next/static/media/jetbrains-mono-cyrillic-wght-normal.0x7cg5h5x34js.woff2"
+  ],
+  "loadedFaces": 7
+ }
+]

@@ -1,0 +1,200 @@
+[
+ {
+  "label": "oswald-fallback-80",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "run": 0,
+  "cls": 0.0114,
+  "shifts": [
+   {
+    "t": 260,
+    "v": 0.0114,
+    "src": [
+     "HEADER.sectionShell.articleHeader|399→417|h501→483",
+     "DIV.articleByline|880→0|h20→0",
+     "STRONG|19→15|h20→20",
+     "NULLNODE|[158,40,6,1]→[155,40,6,1]"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-80",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "run": 1,
+  "cls": 0.0102,
+  "shifts": [
+   {
+    "t": 328,
+    "v": 0.0102,
+    "src": [
+     "HEADER.sectionShell.articleHeader|399→417|h501→483"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-80",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "run": 2,
+  "cls": 0.0102,
+  "shifts": [
+   {
+    "t": 327,
+    "v": 0.0102,
+    "src": [
+     "HEADER.sectionShell.articleHeader|399→417|h501→483"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-80",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0008,
+  "shifts": [
+   {
+    "t": 378,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-80",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0008,
+  "shifts": [
+   {
+    "t": 396,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-80",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0008,
+  "shifts": [
+   {
+    "t": 373,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-80",
+  "route": "/films/the-truman-show/article",
+  "width": 390,
+  "run": 0,
+  "cls": 0.0102,
+  "shifts": [
+   {
+    "t": 327,
+    "v": 0.0102,
+    "src": [
+     "HEADER.sectionShell.articleHeader|399→417|h501→483"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-80",
+  "route": "/films/the-truman-show/article",
+  "width": 390,
+  "run": 1,
+  "cls": 0.0114,
+  "shifts": [
+   {
+    "t": 221,
+    "v": 0.0114,
+    "src": [
+     "HEADER.sectionShell.articleHeader|399→417|h501→483",
+     "DIV.articleByline|880→0|h20→0",
+     "STRONG|19→15|h20→20",
+     "NULLNODE|[158,40,6,1]→[155,40,6,1]"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-80",
+  "route": "/films/the-truman-show/article",
+  "width": 390,
+  "run": 2,
+  "cls": 0.0102,
+  "shifts": [
+   {
+    "t": 314,
+    "v": 0.0102,
+    "src": [
+     "HEADER.sectionShell.articleHeader|399→417|h501→483"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-80",
+  "route": "/films/the-truman-show/article",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0008,
+  "shifts": [
+   {
+    "t": 449,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-80",
+  "route": "/films/the-truman-show/article",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0008,
+  "shifts": [
+   {
+    "t": 479,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-80",
+  "route": "/films/the-truman-show/article",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0008,
+  "shifts": [
+   {
+    "t": 428,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ }
+]

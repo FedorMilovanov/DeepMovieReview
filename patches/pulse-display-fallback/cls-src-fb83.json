@@ -1,0 +1,247 @@
+[
+ {
+  "label": "oswald-fallback-83",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "run": 0,
+  "cls": 0.0049,
+  "shifts": [
+   {
+    "t": 347,
+    "v": 0.0048,
+    "src": [
+     "HEADER.sectionShell.articleHeader|423→417|h477→483"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-83",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "run": 1,
+  "cls": 0.0049,
+  "shifts": [
+   {
+    "t": 239,
+    "v": 0.0048,
+    "src": [
+     "HEADER.sectionShell.articleHeader|423→417|h477→483",
+     "NULLNODE|[158,40,6,1]→[155,40,6,1]"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-83",
+  "route": "/films/the-truman-show",
+  "width": 390,
+  "run": 2,
+  "cls": 0.0049,
+  "shifts": [
+   {
+    "t": 249,
+    "v": 0.0049,
+    "src": [
+     "HEADER.sectionShell.articleHeader|423→417|h477→483",
+     "STRONG|17→15|h20→20",
+     "NULLNODE|[158,40,6,1]→[155,40,6,1]"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-83",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0143,
+  "shifts": [
+   {
+    "t": 295,
+    "v": 0.0136,
+    "src": [
+     "NULLNODE|[44,244,1352,453]→[44,285,1352,412]",
+     "NAV.siteNav|26→26|h24→25",
+     "STRONG|22→19|h25→25",
+     "LI|778→778|h13→14"
+    ]
+   },
+   {
+    "t": 370,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-83",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0142,
+  "shifts": [
+   {
+    "t": 282,
+    "v": 0.0134,
+    "src": [
+     "NULLNODE|[44,244,1352,453]→[44,285,1352,412]"
+    ]
+   },
+   {
+    "t": 383,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-83",
+  "route": "/films/the-truman-show",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0142,
+  "shifts": [
+   {
+    "t": 236,
+    "v": 0.0134,
+    "src": [
+     "NULLNODE|[44,244,1352,453]→[44,285,1352,412]"
+    ]
+   },
+   {
+    "t": 355,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-83",
+  "route": "/films/the-truman-show/article",
+  "width": 390,
+  "run": 0,
+  "cls": 0.0049,
+  "shifts": [
+   {
+    "t": 317,
+    "v": 0.0048,
+    "src": [
+     "HEADER.sectionShell.articleHeader|423→417|h477→483"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-83",
+  "route": "/films/the-truman-show/article",
+  "width": 390,
+  "run": 1,
+  "cls": 0.0049,
+  "shifts": [
+   {
+    "t": 289,
+    "v": 0.0049,
+    "src": [
+     "HEADER.sectionShell.articleHeader|423→417|h477→483",
+     "STRONG|17→15|h20→20",
+     "NULLNODE|[158,40,6,1]→[155,40,6,1]"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-83",
+  "route": "/films/the-truman-show/article",
+  "width": 390,
+  "run": 2,
+  "cls": 0.0049,
+  "shifts": [
+   {
+    "t": 324,
+    "v": 0.0048,
+    "src": [
+     "HEADER.sectionShell.articleHeader|423→417|h477→483"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-83",
+  "route": "/films/the-truman-show/article",
+  "width": 1440,
+  "run": 0,
+  "cls": 0.0142,
+  "shifts": [
+   {
+    "t": 308,
+    "v": 0.0134,
+    "src": [
+     "NULLNODE|[44,244,1352,453]→[44,285,1352,412]"
+    ]
+   },
+   {
+    "t": 406,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-83",
+  "route": "/films/the-truman-show/article",
+  "width": 1440,
+  "run": 1,
+  "cls": 0.0142,
+  "shifts": [
+   {
+    "t": 268,
+    "v": 0.0134,
+    "src": [
+     "NULLNODE|[44,244,1352,453]→[44,285,1352,412]"
+    ]
+   },
+   {
+    "t": 349,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "oswald-fallback-83",
+  "route": "/films/the-truman-show/article",
+  "width": 1440,
+  "run": 2,
+  "cls": 0.0143,
+  "shifts": [
+   {
+    "t": 316,
+    "v": 0.0136,
+    "src": [
+     "NULLNODE|[44,244,1352,453]→[44,285,1352,412]",
+     "NAV.siteNav|26→26|h24→25",
+     "STRONG|22→19|h25→25",
+     "LI|778→778|h13→14"
+    ]
+   },
+   {
+    "t": 419,
+    "v": 0.0007,
+    "src": [
+     "NAV.siteNav|26→26|h25→25"
+    ]
+   }
+  ]
+ }
+]
