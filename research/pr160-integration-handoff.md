@@ -566,3 +566,17 @@ Mutant (one line added to `src/data/films/production-dossiers.ts`: dossier also 
 - `the-truman-show/making` stayed 200/800,448 bytes (published, expected).
 
 Interpretation kept strict: this is a synthetic mutant, not main's data. It shows the failure mode is real (build-time flag frozen into a prerendered subpage that runtime-off cannot remove) and that the guard's PASS does not cover that route class. Fixing it would need either a guard over prerendered output/generateStaticParams or a runtime gate in the subpage. Mutant reverted in the disposable copy, copy deleted. No project sources, PR, or `main` modified.
+
+## WARDEN: main `c54249a` — non-canonical kill-switch values (2026-12-09 ~05:45 UTC)
+
+Fresh pass on `main` exact `c54249a` (Next 16.4.5, Node 24.23.0, clean install, build with `DMR_PREVIEW_CONTENT_ENABLED=true`). Facts observed:
+
+Source: `src/data/site-config.ts:20-23` — `filmStillsServable()` returns `publishedFilmStillsEnabled && override !== "false"`, where `override` is trimmed and lowercased. So only the literal `false` disables; any other value (`0`, `off`, `no`, `disabled`, empty string) leaves stills on. Route `src/app/film-stills/[file]/route.ts` gates on `filmStillsServable()`, matches `^[a-z0-9-]+\.(?:jpg|avif)$`, reads from `assets/film-stills`, and always sends `private, no-cache, no-store, must-revalidate` + `X-Robots-Tag: noindex, nofollow`. Asset folder observed: 34 entries.
+
+Existing test `tests/regression.test.ts:6398` only asserts disable for `false`, `FALSE`, `False`, `" false "`, `"\tFaLsE\n"` — i.e. case/whitespace variants, not other falsy-looking spellings.
+
+Runtime observation, same build served with `DMR_FILM_STILLS_ENABLED=0`:
+- `GET /film-stills/truman-light-210.jpg` → 200, 53,959 bytes, `content-type: image/jpeg`, `cache-control: private, no-cache, no-store, must-revalidate`, `x-robots-tag: noindex, nofollow`.
+- `GET /_next/image?url=%2Ffilm-stills%2Ftruman-light-210.jpg&w=640&q=75` → 200, 29,132 bytes.
+
+Meaning kept strict: the documented opt-out is the literal `false` (docs/66 and the source comment say so), and that path was verified 404 earlier. This pass shows only that a plausible wrong spelling (`0`) serves bytes instead of failing closed — not a documented-contract violation and not a leak claim. Server stopped, checkout removed. No project sources, PR, or `main` modified.
