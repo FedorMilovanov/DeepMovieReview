@@ -2141,3 +2141,56 @@ note: `Около десяти минут · ${spoilerLevelName(kitchenDefinitio
 
 Гейты §30/§32/§33 читают реальные файлы, поэтому нарушение вернётся красным
 тестом, а не тихим текстом в интерфейсе.
+
+---
+
+# 34. Проверка, которую я не делал: публичная индексация и preview-контент исключают друг друга
+
+Не дефект. Замер, чтобы закрыть дыру в собственной доказательной базе.
+
+## 34.1 Почему это стоило проверить
+
+Все мои визуальные замеры шли в двух конфигурациях: preview-режим
+(`DMR_PREVIEW_CONTENT_ENABLED=true`) и чистая публичная. **Комбинацию обоих
+флагов я не проверял ни разу**, и по коду она не очевидна: `page.tsx` решает
+`robots` через `siteIndexingEnabled()`, а тот — через `canIndexSite(...)`, куда
+`previewContentEnabled` входит отдельным аргументом. Легко вообразить
+развёртывание, где оба флага включены и страница с непубликованным контентом
+уходит в индекс.
+
+## 34.2 Замер (main `c54249a`, сборка и запуск с обоими флагами)
+
+```
+DMR_SITE_INDEXING_ENABLED=true DMR_SITE_URL=… DMR_PREVIEW_CONTENT_ENABLED=true
+
+/                              → noindex, nofollow
+/films                         → noindex, nofollow
+/films/the-truman-show         → noindex, nofollow
+/films/the-truman-show?spoilers=full → noindex, nofollow
+/films/the-truman-show/study/kitchen → noindex, nofollow
+```
+
+Правило в коде, которое это даёт (`site-publication-policy.ts:19`):
+
+```ts
+return siteIndexingRequested && !previewContentEnabled && homepageStatus === "published";
+```
+
+То есть preview-контент — **жёсткий запрет** на индексацию, а не ещё одно
+условие. Совпадает с докблоком: «A build that enables preview content is also
+closed by `canIndexSite`».
+
+## 34.3 Гейт это уже утверждает — полностью
+
+`tests/regression.test.ts:149` перебирает **все 12 комбинаций** трёх входов
+(`homepageStatus` × `siteIndexingRequested` × `previewContentEnabled`) и
+сверяет с независимо записанной формулой. Мой замер не находит пробела — он
+подтверждает существующий гейт снаружи, из собранного сайта, чего раньше не
+делал никто.
+
+## 34.4 Побочный вывод, полезный для приёмки
+
+Комбинация «индексируется + preview-контент» **невозможна по конструкции**,
+поэтому браузерные замеры §30/§32/§33, сделанные в preview-режиме, не могут
+описывать индексируемое состояние. Это надо помнить при чтении любых
+визуальных утверждений — моих и чужих.
