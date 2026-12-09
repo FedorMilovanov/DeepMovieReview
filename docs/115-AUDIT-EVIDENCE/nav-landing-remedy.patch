@@ -1,0 +1,11 @@
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -98,7 +98,7 @@
+ 
+ export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+   return (
+-    <html lang="ru">
++    <html lang="ru" data-scroll-behavior="smooth">
+       <body>
+         {/* A deep link must finish on its target on every route, not near it. */}
+         <ReaderInitialAnchor />

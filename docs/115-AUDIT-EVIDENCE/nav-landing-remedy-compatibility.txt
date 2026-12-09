@@ -1,0 +1,13 @@
+Navigation remedy patch compatibility (not runtime validation)
+
+Patch generated against origin/main 8abd5639faca8289bf1d18cb00c1a136688fd5a9
+Only change: data-scroll-behavior="smooth" on root html.
+Product working tree is not changed.
+
+main 8abd5639faca8289bf1d18cb00c1a136688fd5a9: git apply --cached --check exit 0
+PR181 7e280d28b9e87ddf41c076e6e461b5ff6900f892: git apply --cached --check exit 0
+PR183 d871615f5607afe7a702d26c3c168dc3ab0e98da: git apply --cached --check exit 0
+
+Temporary indexes only; no checkout, branch switch or product edit.
+A clean application does not establish behavioral compatibility, a green build,
+or exact-head browser acceptance. PR heads may move after this check.
