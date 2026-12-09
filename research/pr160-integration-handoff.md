@@ -401,3 +401,9 @@ All work remained read-only with respect to project sources, PRs and remote refs
 ## WARDEN evidence preservation (2026-12-09 continuation)
 
 - The evidence files in `research/` are being committed to the designated personal branch `arena/034cb2e8-deepmoviereview` for preservation, as permitted by the owner decision. This does not modify PR #160, `main`, or any project source file.
+
+## WARDEN: #160 head advanced to `028b84a` (snapshot 2026-12-09 ~01:09 UTC)
+
+- PR #160 is OPEN/BLOCKED at `028b84a1e767afef3801af060cf0a6187a0fbeba`, one commit ahead of `1cac012`. Compare shows only `scripts/accessibility-audit.mjs` and `scripts/lib/contrast-pixels.mjs` changed (WebKit alpha/visit-envelope fix). No preview, stills, image-optimizer, `next.config.ts`, or site-config files changed, so the Next Image cache finding above carries over by file identity; I did not rerun a production build for `028b84a`.
+- Check snapshot at ~01:09 UTC: 16 completed success, 6 in progress, 1 queued, 1 neutral. No final CI verdict inferred.
+- Local checkout had been reset to base `6edf0d4` with untracked `research/`; remote evidence at `acef4e9` was intact and sizes matched. Local branch was realigned to `origin/arena/034cb2e8-deepmoviereview` (`acef4e9`) before recording this note. No project sources, PR, or `main` modified.
