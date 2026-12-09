@@ -55,6 +55,27 @@ test("the step still fails, but only after the rest of the audit has run", () =>
   assert.match(step.slice(deferred), /exit 1/, "a collected failure must still fail the step");
 });
 
+test("the mobile and reading timeouts are collected too, not fatal", () => {
+  // Measured on PR #181 (`a9fa72fe`): webkit reading-quality hit its `timeout 6m`
+  // bound mid-PASS under the honest dynamic homepage — exit 124 under `set -e`
+  // killed the whole step and cancelled the browser audit that follows the loop,
+  // exactly the loss the fan-out above exists to prevent. Every timeout-guarded
+  // command in the loop must report into engine_failures, not exit.
+  const step = browserAuditStep();
+  const loopStart = step.indexOf("for engine in chromium firefox webkit");
+  const loopEnd = step.indexOf("\n          done", loopStart);
+  const loop = step.slice(loopStart, loopEnd);
+  for (const guard of ["mobile $engine", "reading $engine"]) {
+    assert.ok(loop.includes(`engine_failures+=("${guard}`),
+      `${guard} must collect its failure`);
+  }
+  // The reading bound is a hang detector and must sit above the honest tail of
+  // the slowest engine on the heaviest surface (the current measured tail is
+  // ~6-8 min on webkit after `/` became request-time).
+  assert.match(loop, /timeout 10m env BASE_URL=http:\/\/127\.0\.0\.1:3212 READING_BROWSER/,
+    "the reading bound must leave headroom above the measured healthy tail");
+});
+
 test("all three engines remain in the fan-out", () => {
   const step = browserAuditStep();
   assert.match(step, /for engine in chromium firefox webkit; do/,
