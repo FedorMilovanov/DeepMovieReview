@@ -846,3 +846,19 @@ behind:
   unfixed tree); with `app-shell` green on the corrected head, the observable state is
   consistent with the flaky/environmental explanation and inconsistent with a product
   defect introduced by this package. It is still not proven, and is recorded as such.
+
+## Merged, and what the merge proves (09.12, 21:25Z)
+
+PR #181 was squash-merged by the owner as `3fe10a7` while the iOS job was still queued.
+The merged tree hash `796ac373` is **identical** to the delivered head `41651ef` — so the
+content measured above is the content on `main`, not a similar version of it. The emblem
+poster on `main` is still `.png`: the stray change that caused the first red never landed.
+
+Re-measured on `3fe10a7` in a fresh worktree: regression 284/284, guard 38/38, the new
+test 3/3, `tsc` 0, lint 0, build 0 — with `/` still `ƒ`, i.e. the fix did not roll back
+the SEO decision that motivated it — and `npm test` 264/265 (ffmpeg).
+
+Open, and deliberately not claimed as solved:
+- `reading-quality-audit.mjs:955` in webkit was never reproduced; no cause found;
+- a reader already holding `/#films#films` is still not repaired, because the guard
+  cannot fire on a differing fragment.
