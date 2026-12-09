@@ -50,7 +50,7 @@ PULSE sign-off for merge from the runtime/performance lane: no open runtime regr
 ## 0002v2 — supersedes 0002: adds identity controls (SEXTANT #7535520547), exact base `1cac012`
 
 SEXTANT's next boundary: a well-formed but wrong payload (`title=SYNTHETIC WRONG DRAFT`) passes 0002 because only count/no-store/
-overflow/enabled are checked. 0002v2 (`scripts/browser-audit.mjs` only, +52 vs base) adds, gate open:
+overflow/enabled are checked. 0002v2 (`scripts/browser-audit.mjs` only, +45 vs base) adds, gate open:
 - `the hydrated cards are exactly the entries the gate handed out` — appended (`data-upcoming`) cards vs API entries, title (`.coverReelTitle strong`) + poster, in order;
 - `every draft the gate hands out is a film the index lists` — API titles must appear in request-rendered `/films` (same registry, same gate, different route) — this is the control that sees a wrong-film payload, since DOM↔API alone are consistent by construction.
 
