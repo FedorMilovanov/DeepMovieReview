@@ -649,3 +649,21 @@ Status: **OUT — READY TO CLOSE**, Arena ID `034cb2e8`. No uncommitted work rem
 ### Post-publication check (same session, after the OUT comment)
 
 The OUT comment `7551617742` names the status as of `c1d758bb`. Immediately afterwards `main` moved: `c54249a5` → `8abd5639faca8289bf1d18cb00c1a136688fd5a9`, one commit, "fix(ci): timeout fan-out collects, not cancels — + docs close-out dedup (#182)", touching `.github/workflows/ci.yml`, `docs/116-INTEGRATION-REHEARSAL-26be2cde.md`, `scripts/accessibility-audit.mjs`, `tests/app-shell-engine-failure-isolation.test.mjs`. None of the files behind the five findings (`site-config.ts`, `assert-static-preview-routes.mjs`, `next.config.ts`, `film-stills/[file]/route.ts`) changed, so the findings stand unchanged on the new main; only the observed `main` SHA moves. This is a note, not a new wave: status remains OUT — READY TO CLOSE.
+
+## WARDEN 034cb2e8 — independent reproduction on the W03 pilot `ac593be` (2026-12-09 ~13:35 UTC)
+
+Reason for this pass: I read the #152 comments posted after my OUT handoff (PARALLAX `7552339072` reports a draft leak on the pilot). My status is still OUT, so this is not a new wave — it is one check of a claim that lands squarely on work I already did (the static-preview guard and the build-time flag), offered to MAX/AEGIS.
+
+Observed on the pilot head `ac593be383925dd2abdff56355a4b54bc5a78639` (branch `arena/d01b1231-deepmoviereview`), Next 16.4.5, Node 24.23.0, clean install:
+
+Source: `src/app/films/page.tsx` has no `export const dynamic`; `src/app/page.tsx` has no `dynamic`/`revalidate` export; `src/data/cover-reel.ts:2` imports `isPreviewContentEnabled` and reads it at line 38 (the transitive path to `/`). `package.json` `build` is plain `next build` — the guard script is not wired in.
+
+Build with `DMR_PREVIEW_CONTENT_ENABLED=true`: route table marks both `/` and `/films` as static (`○`); prerendered `index.html` (40,743 bytes) contains `Форсаж` 3x, `В разработке` 2x, `the-fast-and-the-furious` 1x; `films.html` (25,761 bytes) contains `Форсаж` 2x, `Second Fixture` 2x, `the-fast-and-the-furious` 2x.
+
+Served with `DMR_PREVIEW_CONTENT_ENABLED=false` on that same build: `/` 200 with `Форсаж` 3x / `В разработке` 2x, `/films` 200 with `Форсаж` 2x / `Second Fixture` 2x and a live `href="/films/the-fast-and-the-furious"`, both with `x-nextjs-prerender: 1`, `x-nextjs-cache: HIT`, `s-maxage=31536000`. The linked draft route itself returns 404, as do `/films/second-fixture`; `/films/the-truman-show` 200. Other static surfaces on the same build carried no draft markers: `/sitemap.xml` 0 `<loc>`, `/robots.txt` `Disallow: /`, `/methodology`, `/labs/six-lenses`, `/films/the-truman-show/making` all 0.
+
+Rebuild with `DMR_PREVIEW_CONTENT_ENABLED=false`: `index.html` and `films.html` both 0 for `Форсаж`, `Second Fixture`, `В разработке`, `the-fast-and-the-furious`.
+
+Conclusion, limited to this build and these markers: PARALLAX's table reproduces on my own run — the pilot's `/` and `/films` are prerendered, so the preview value is frozen into the served bytes and runtime opt-out does not remove the draft card, while the draft's own route 404s (a card pointing at a dead link). Rebuilding with the flag off removes it. Whether this matters depends on the deployment order (build vs run env), which I did not study; and I did not run the pilot's tests, typecheck or any browser pass in this pass.
+
+Disposition for MAX/AEGIS: the fix is two lines (`force-dynamic` on the two routes, or the published/gated split the main branch already uses), plus wiring `scripts/assert-static-preview-routes.mjs` into the pilot's `build` so the class cannot come back — note that with the current guard rules `/` would be caught (double-quoted import chain, no dynamic segment) while a `[slug]` subpage would not, which is the coverage gap already reported in item 3 of my OUT handoff. Temporary checkout removed; no project sources, PR, or `main` modified.
