@@ -1,0 +1,47 @@
+Built candidate: main 8abd5639faca8289bf1d18cb00c1a136688fd5a9 plus nav-landing-remedy.patch
+Compared 667 tracked source files to base blobs; only changed path: src/app/layout.tsx
+Dependencies copied from /tmp/wt-main/node_modules; no new locked install.
+Build mode: DMR_SITE_INDEXING_ENABLED=true DMR_PREVIEW_CONTENT_ENABLED=true
+DMR_SITE_URL=https://deepwaters.example.test
+
+Initial build with symlinked dependencies failed: Turbopack external-root loader.
+After copying dependencies, cached failure persisted; removed candidate .next.
+Clean candidate build: exit 0. Next 16.4.5.
+Nested checkout warning: workspace root inferred as repository root.
+This environment warning limits claims of isolation.
+
+DIVE return gate (3217, Chromium 158):
+PASS 1: /films/the-truman-show y=0/46665, attribute=smooth, client-side=true, expected=top
+PASS 2: /films/the-truman-show y=0/46665, attribute=smooth, client-side=true, expected=top
+PASS 3: /films/the-truman-show y=0/46665, attribute=smooth, client-side=true, expected=top
+DIVE return: 3/3 matched top; failures=0
+
+Canonical reader first run:
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: cold paragraph landing 1440px: {"top":-113.515625,"expected":194}
+    at file:///home/user/DeepMovieReview/browser-audit/nav-remedy-build/scripts/canonical-reader-audit.mjs:143:16 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+
+Canonical reader second run:
+Canonical reader: 91 level/viewport/mode journeys passed. Native AT not tested.
+
+First report: completed=false, 12 results, cold paragraph assertion at 1440px.
+Second report: completed=true, 91 results, errors=0, knownDefects=0.
+Mixed result: NOT a stable canonical-reader pass. No causal attribution to patch.
+No same-time clean baseline rebuild was run.
+No Firefox/WebKit/native Safari/hosted CI. Product working tree unchanged.
+
+Cleanup: candidate server stopped. Root npm test initially failed because the
+inventory scanner traversed the ignored nested candidate sources. Candidate moved
+to /tmp/nav-remedy-built-candidate before rerunning root tests; no product fix.
