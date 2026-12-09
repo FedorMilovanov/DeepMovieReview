@@ -786,3 +786,23 @@ silently removed seven assets and six gates from `main`. Checking the staged fil
 (17) against the expected file count, and picking a base whose tree is complete, caught
 it. Both incidents point at the same rule: verify the delivered tree by its file
 inventory, not by a clean `git status` inside it.
+
+## Queue state when this was written (17:00–18:35Z, 09.12)
+
+Nothing in the repo started a job after 14:23Z: five CI runs — including this head
+(`d5045b9`), PR #184 and an `arena/…` branch — sat `queued` for two to four hours,
+and `in_progress` was empty repo-wide. This is not slow execution and not this
+branch's concurrency group; it is the runner pool.
+
+Consequence for this package, stated plainly: the local gates are green (guard PASS
++ 1 warning, 38/38 + 3/3, lint 0, tsc 0, build 0, test 264/265 with the known
+ffmpeg case), the browser audit passes 33/33 on the corrected tree in the engine
+this sandbox has, and **the webkit check that made `app-shell` red on `7e280d28`
+has not been re-run**. It stays unexplained, and no green is claimed for it.
+
+Also noticed while reading `ci.yml`: the concurrency opt-out is written as a
+hardcoded branch name — `cancel-in-progress: ${{ github.ref !=
+'refs/heads/arena/b698036e-deepmoviereview' }}`. It does not cover
+`axiom/d6-indexing-on-main`, so each push here supersedes the previous run instead
+of preserving native evidence. Reported, not changed: workflows are not this
+package's files.
