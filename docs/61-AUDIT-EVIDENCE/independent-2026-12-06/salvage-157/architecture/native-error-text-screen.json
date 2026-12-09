@@ -1,0 +1,26 @@
+{
+  "before": "a1ad3b618654eacea798222a8cba8ce2feea3ac8",
+  "after": "eeeb9eba3fc4b24b18fc3310d694205bd843aa77",
+  "rows": [
+    {
+      "name": "injected-fetch-error",
+      "beforeIncludesMarker": true,
+      "afterIncludesMarker": false,
+      "afterMessage": "The preview server never served http://synthetic.invalid/films within 1 ms: no HTTP response (connection refused or timed out); at least one attempt was refused"
+    },
+    {
+      "name": "real-http-503",
+      "message": "The preview server never served http://127.0.0.1:34163/films within 1 ms: last HTTP status 503",
+      "responseBodyMarkerReturned": false
+    },
+    {
+      "name": "real-http-200",
+      "status": 200
+    },
+    {
+      "name": "preexisting-dead-server-state",
+      "message": "The preview server exited (code 1) before it served http://127.0.0.1:34163/ok"
+    }
+  ],
+  "limits": "Unmodified helper extraction with isolated lexical server state. Fetch-error injection synthetic; HTTP controls real local TCP. No full audit/report sink, Next/iOS, CodeQL scan or exploitability verdict. Does not close server ownership race."
+}

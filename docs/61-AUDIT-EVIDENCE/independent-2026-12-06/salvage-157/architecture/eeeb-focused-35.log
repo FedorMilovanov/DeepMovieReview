@@ -1,0 +1,47 @@
+✔ multipart evidence publishes and reads back a lossless receipt over 1,000 chunks (94.718397ms)
+✔ security evidence uses a distinct check and preserves a failed source verdict (1.12852ms)
+✔ eventually visible Checks annotations are verified without appending duplicates (3.399563ms)
+✔ permanently invisible annotations fail closed after a finite read-back budget (0.750024ms)
+✔ new GitHub checks reconcile a 404 whether the first PATCH committed or not (1.02693ms)
+✔ a transient annotation append is reconciled before any retry, including partial or complete writes (5.579545ms)
+✔ reconciliation covers previous pages and a transient read without duplicating a later batch (6.781152ms)
+✔ ambiguous or persistent annotation errors fail closed and retain the original source verdict (1.734777ms)
+✔ corrupt multipart read-back marks every created check failed (15.048875ms)
+✔ publisher and reader CLIs round-trip multipart evidence through a simulated Checks API (1135.949441ms)
+✔ historical iOS diagnostics keep only bounded transport errors from that step (4.315648ms)
+✔ historical app-shell diagnostics identify the step without copying arbitrary logs (1.979521ms)
+✔ optional recovery does not fail when no previous successful CI run exists (53.043318ms)
+✔ historical diagnostic reports only an earlier failed publication, never the current head (170.12615ms)
+✔ interrupted reading diagnostics expose the engine, revision and original failure (37.988547ms)
+✔ publisher errors before check creation are visible in workflow annotations (44.868128ms)
+✔ transport ECONNRESET reconciles none/partial/all accepted chunks before retry (2.047041ms)
+✔ transport ETIMEDOUT reconciles none/partial/all accepted chunks before retry (1.355284ms)
+✔ transport EAI_AGAIN reconciles none/partial/all accepted chunks before retry (1.086333ms)
+✔ transport annotation reads are bounded and non-transport exceptions never retry (1.091452ms)
+✔ transport reconciliation preserves duplicate, changed, unstable and persistent failure guards (1.50157ms)
+✔ transport retries never replay check creation or final status updates (0.48287ms)
+✔ canonical checkpoint preserves errors, identity and recent rows (33.09744ms)
+✔ investigation array reports do not collapse to empty objects (68.947498ms)
+✔ explicit failures take precedence over auxiliary errors (31.447729ms)
+✔ incomplete JSON remains bounded and command-escaped (32.2422ms)
+(node:2488) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file://<exact-eeeb-fixture>/src/lib/evidence-review.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <exact-eeeb-fixture>/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unknown and inherited ledger statuses reject before observation derivation (1.33859ms)
+✔ all four recorded ledger statuses preserve distinct material and outcome (0.277642ms)
+✔ valid ledger basis retains unsigned metadata rather than inventing a signature (0.60532ms)
+✔ the preview server readiness is awaited before the first fetch (1.170796ms)
+✔ no network-derived text reaches the written evidence (1.044253ms)
+✔ negative control: the gate is not satisfied by an unawaited call (0.366829ms)
+✔ the spy assertion does not target a link that cannot carry aria-current (1.942318ms)
+✔ the component really does put the full-read link last (0.363698ms)
+✔ the expectation is computed from reading-line geometry, not from position (0.403577ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2205.244835
