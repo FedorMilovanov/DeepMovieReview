@@ -67,14 +67,19 @@
 
 ## Deep-pass (следующая волна — вопросы сформулированы)
 
-| Файл | Уникальных строк | Что проверить |
-|---|---:|---|
-| `src/components/home/observatory-hero.tsx` (b698 62, m152 65) | 127 | Класс `observatoryHero` (34) и CTA «Открыть разбор» есть в базе; сравнить поведение (hover-видео, Save-Data, эмблема) на дрейф функций |
-| `src/styles/home/observatory.css` (99) | 99 | Стили GM-02-героя против старых observatory-стилей: нет ли потерянных состояний/`:focus` |
-| `scripts/reader-regression.mjs` (b698 70) | 70 | Состав сценариев регрессии чтения: нет ли выпавших сценариев |
-| `src/styles/article/reading.css` (f834 191) | 191 | ~60 строк — breadcrumbs (поглощены переездом в `reading-apparatus.css`); остаток: `--stroke-strong`, `.filmDecisionJudgment > p:not(.filmCounterevidence)`, мобильный интерлиньяж заголовков (`body.css`, комментарий про коллизию Oswald) — глазная приёмка |
-| `src/components/film-article/article-view.tsx` (f834 186) | 186 | Символы (`articleTimelineBasis` 7, `articleVerdictCore` 3, `sessionInvite` 11, `contextSourcesById` 7, `describeMeasurement` 12) в базе; сверить форму блоков + вопрос `formatSignatureDate` (см. перенос №4) |
-| `package-lock.json` (143 ×2) | 286 | mechanical: база владеет зависимостями (`npm ci --engine-strict` → 0 vulnerabilities); расхождение транзитивных версий не переносить |
+**Итог deep-pass 2026-12-09 (волна 3): все 9 позиций закрыты вердиктами.**
+
+| Файл | Уникальных строк | Вердикт | Доказательства |
+|---|---:|---|---|
+| `src/components/home/observatory-hero.tsx` (b698 62, m152 65) | 127 | superseded, паритет функций подтверждён | в GM-02-герое базы есть `saveData`/`constrained` (5), `reducedMotion` (4), `SeamlessLoop` (3), `onError` (3), pause (6), `dataSaver` (3); уникальное — классы старого героя (`observatoryVideo/Pause/Water/Suspension`) |
+| `src/styles/home/observatory.css` (99 ×2) | 198 | superseded без потерь состояний | селекторы уникальных строк — лексика старого героя; выжившие классы стилизованы в базе: `.observatoryPicture img` (16/32/90), `.observatoryHero h1/em` (43–45), `.observatoryCta/.observatoryRead` (34 строки, включая `:hover`); forced-colors решён базой удалением эффекта (стр. 69) |
+| `scripts/reader-regression.mjs` (b698 70) | 70 | absorbed; 2 формы сценариев superseded архитектурой; 1 заметка | блок подсчёта кадров жив (17 фигур, эволюция подписей), disclosures/evidence-basis/corrections/FilmPlotHub в базе (3–7 вхождений); проверки `/article`-возвратов и порядка spoiler-bar устарели (статья слита в страницу фильма); сценарий `articleSupportSingle` исчез вместе с UI (класс не рендерится ни в базе, ни в b698 — в стилях остался мёртвый CSS) |
+| `src/styles/article/reading.css` (f834 191) | 191 | absorbed (переезд + эволюция) | breadcrumbs-блок переехал в `reading-apparatus.css` **со всеми состояниями** (`:focus-visible` стр. 36, `[aria-current]` стр. 41); `articleVerdict/Context/Grid`, `articleSupport`, `articleSceneStill`, `articleContextSources` — рендерятся и стилизуются в базе; `articleSupportSingle`/`articleAnalysis` — не рендерятся (мёртвый CSS в обеих версиях) |
+| `src/components/film-article/article-view.tsx` (f834 186) | 186 | absorbed; 1 перенос выполнен | символы (`articleTimelineBasis` 7, `articleVerdictCore` 3, `sessionInvite` 11, `contextSourcesById` 7, `describeMeasurement` 12) в базе; `formatSignatureDate` перенесён (`985c7897`); обратные ссылки — см. перенос №2 (superseded архитектурой) |
+| `src/styles/article/body.css` (4 ×2) | 8 | superseded | фикс коллизии Oswald-строк на телефонах невостребован: заголовки базы — Georgia (`reading-apparatus.css:244`, `line-height:1.16`, `text-wrap:balance`), ведущий дисплейного шрифта токенизирован (`--leading-display`, `body.css:122`) |
+| `package-lock.json` (143 ×2) | 286 | mechanical | база владеет зависимостями (`npm ci --engine-strict` → 0 vulnerabilities) |
+
+*Граница: runtime-приёмка внешнего вида (SEXTANT) остаётся за владельцем — здесь только статические/кодовые доказательства.*
 
 ## Проверено и отвергнуто (кратко)
 
