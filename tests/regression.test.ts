@@ -5609,6 +5609,28 @@ test("Metadata fits the places it is shown: tabs truncate at 60, snippets at 160
   );
 });
 
+test("a line the article puts in quotation marks is the line the evidence register recorded", () => {
+  // «Ты был настоящим» stood in the article while the register recorded
+  // «Настоящим был ты» — the same two words in the other order, an audible
+  // change in emphasis in the film's closing exchange. Nothing compared the two,
+  // because a quote inside prose is just text to every other check here.
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  const evidenceText = (pkg.evidence ?? []).map((record) => `${record.label} ${record.observation}`).join(" ");
+  assert.match(evidenceText, /Настоящим был ты/, "the register still records this line");
+  const blocks = pkg.article!.sections.flatMap((section) => section.blocks);
+  const morality = blocks.find((block) => block.id === "truman-article-morality-christof");
+  assert.ok(morality && morality.kind === "paragraph");
+  assert.ok(
+    morality.text.includes("«Настоящим был ты»"),
+    "the article quotes the register's wording, not a paraphrase in quotation marks",
+  );
+  assert.equal(
+    morality.text.includes("«Ты был настоящим»"),
+    false,
+    "the inverted form reads as a different emphasis and is not what the register recorded",
+  );
+});
+
 test("An aside may speak for the site's conviction, but never as a reading of the film", () => {
   const biblical = theTrumanShowArticle.sections.find(
     (section) => section.id === "truman-article-biblical",
