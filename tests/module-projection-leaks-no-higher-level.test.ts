@@ -17,6 +17,13 @@ import { canRevealSpoiler, SPOILER_LEVELS, type SpoilerLevel } from "../src/lib/
 
 const RANK: Record<SpoilerLevel, number> = { NONE: 0, MINOR: 1, MAJOR: 2, ENDING: 3, FULL: 4 };
 
+// HONEST SCOPE (§40): run on bare origin/main c54249a this file is GREEN — the 16
+// records below are data my patch does not touch, so nothing here fails without
+// it. What it does catch was measured on that same bare tree: removing the
+// interpretation gate in film-module-projection.ts makes the second test fail.
+// So this is protection against code changes plus a pin on the known data, not
+// proof of a fix. The fix is an editorial decision (SS38.6).
+
 // A field may survive a projection only if its own gate allows it. This is the
 // general rule; the specific defect is just one record that breaks it.
 test("no list record inside a module survives above its own gate", () => {

@@ -1322,7 +1322,7 @@ diff --git a/tests/module-projection-leaks-no-higher-level.test.ts b/tests/modul
 new file mode 100644
 --- /dev/null
 +++ b/tests/module-projection-leaks-no-higher-level.test.ts
-@@ -0,0 +1,113 @@
+@@ -0,0 +1,120 @@
 +import test from "node:test";
 +import assert from "node:assert/strict";
 +import { filmPackages } from "../src/data/film-registry";
@@ -1341,6 +1341,13 @@ new file mode 100644
 +// "not yet knowable" — and contradiction alone names the premise.
 +
 +const RANK: Record<SpoilerLevel, number> = { NONE: 0, MINOR: 1, MAJOR: 2, ENDING: 3, FULL: 4 };
++
++// HONEST SCOPE (§40): run on bare origin/main c54249a this file is GREEN — the 16
++// records below are data my patch does not touch, so nothing here fails without
++// it. What it does catch was measured on that same bare tree: removing the
++// interpretation gate in film-module-projection.ts makes the second test fail.
++// So this is protection against code changes plus a pin on the known data, not
++// proof of a fix. The fix is an editorial decision (SS38.6).
 +
 +// A field may survive a projection only if its own gate allows it. This is the
 +// general rule; the specific defect is just one record that breaks it.
@@ -1440,7 +1447,7 @@ diff --git a/tests/every-module-kind-is-projected.test.ts b/tests/every-module-k
 new file mode 100644
 --- /dev/null
 +++ b/tests/every-module-kind-is-projected.test.ts
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,75 @@
 +import test from "node:test";
 +import assert from "node:assert/strict";
 +import { filmPackages } from "../src/data/film-registry";
@@ -1457,6 +1464,11 @@ new file mode 100644
 +// characters.contradiction case pinned in
 +// module-projection-leaks-no-higher-level.test.ts. The other 13 kinds exist in
 +// the type only — declared for films that are not written yet.
++
++// HONEST SCOPE (§40): on bare origin/main c54249a this file is GREEN, because the
++// projector is already exhaustive and the data already uses handled kinds. It is
++// protection against a future kind arriving unprojected, not evidence of a fix.
++// The compiler covers the same case more strongly (TS2678/TS2366, measured).
 +
 +const kindsInRealData = () => {
 +  const kinds = new Set<string>();

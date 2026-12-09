@@ -15,6 +15,11 @@ import { canRevealSpoiler, SPOILER_LEVELS } from "../src/lib/spoilers";
 // module-projection-leaks-no-higher-level.test.ts. The other 13 kinds exist in
 // the type only — declared for films that are not written yet.
 
+// HONEST SCOPE (§40): on bare origin/main c54249a this file is GREEN, because the
+// projector is already exhaustive and the data already uses handled kinds. It is
+// protection against a future kind arriving unprojected, not evidence of a fix.
+// The compiler covers the same case more strongly (TS2678/TS2366, measured).
+
 const kindsInRealData = () => {
   const kinds = new Set<string>();
   for (const pkg of filmPackages) for (const entry of pkg.modules) kinds.add(entry.kind);
