@@ -58,12 +58,12 @@
 | `film-article-reading.tsx` b698 (3) | `readerInitialAnchorScript` → компонент `<ReaderInitialAnchor />` | база: 0/5 вхождений старого/нового имени |
 | `tests/regression.test.ts` m152 (13) и др. бренд-ассерты | новая идентичность | имя `deep-waters-emblem` в тестах базы отсутствует (0) |
 
-## Кандидаты на перенос (point-фиксы)
+## Кандидаты на перенос (point-фиксы) — статусы после волны 2026-12-09
 
-1. **Тест «early reader anchor bootstrap runs after load and fonts, but never overrides reader input» (b698 `tests/regression.test.ts`)** — уникальное имя теста, покрывающее семантику раннего якоря чтения (после load+шрифтов; никогда не перетаскивать ввод читателя). В базе эквивалента нет; тема напрямую связана с дефектом #174 (`ReaderInitialAnchor` без `mutations.disconnect()`). Перенести как тест для новой реализации `ReaderInitialAnchor.tsx`.
-2. **Тест «both article return links use the selected spoiler level; making is separate» (f834 `tests/regression.test.ts`)** — в базе имени нет; проверить покрытие «обратных ссылок» другими тестами; если нет — перенести.
-3. **`videoAvailable`-защита (b698/m152 `observatory-artwork.ts`)** — база возвращает `video:{src:"/covers/kling-hypnotic-motion.mp4?v=b5c33165"}` без проверки существования файла (пластины проверяются, видео — нет). Адаптировать паттерн `video: videoAvailable ? video : undefined` под модель GM-02 (малое укрепление).
-4. **`formatSignatureDate` (f834 `article-view.tsx`)** — в базе имени нет (0), хотя сигнатурные тесты есть. Проверить, переименована ли функция форматирования даты подписи; если форматирование даты подписи действительно отсутствует — перенести.
+1. **Тест «early reader anchor bootstrap runs after load and fonts, but never overrides reader input» (b698 `tests/regression.test.ts`)** — ✅ **перенесён адаптированно** (коммит `8bf031a4`): старый харнесс гонял инлайн-скрипт `readerInitialAnchorScript`, которого больше нет; его намерение (шрифты → тишина → посадка; ввод читателя побеждает; посадка не трогает фокус) закрыто причинными тестами реальной логики `installReaderInitialAnchor`/`installHashTarget` в `tests/regression.test.ts`.
+2. **Тест «both article return links use the selected spoiler level; making is separate» (f834 `tests/regression.test.ts`)** — ❌ **отклонён как superseded**: база слила статью в страницу фильма (роут `/films/[slug]/article` исчез из аудит-роутов), отдельных «обратных ссылок» статьи больше нет; `withSpoilerQuery` сохраняется в живых ссылках (якори опор), making — отдельный роут (его проверка в тесте была про то же, что делает база).
+3. **`videoAvailable`-защита (b698/m152 `observatory-artwork.ts`)** — ✅ **перенесён** (коммит `388bca9c`): guard адаптирован под модель GM-02 (проверка существования mp4-цикла); причинный тест гоняет реальную функцию во временном дереве; мутант без guard краснеет.
+4. **`formatSignatureDate` (f834 `article-view.tsx`)** — ✅ **перенесён** (коммит `985c7897`): вопрос «переименована ли функция» закрыт — в базе эквивалента не было (production-view `formatDate` — только страница making); строка подписи «редакция REV · дата / черновик · REV» возвращена в byline статьи; форматтер живёт в `src/lib/presentation-labels.ts`.
 
 ## Deep-pass (следующая волна — вопросы сформулированы)
 
