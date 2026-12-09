@@ -8,7 +8,7 @@ const DEVICE_ID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
  * simctl transport stall; retry that command once, but never accept a missing or
  * corrupt PNG, and never retry a different command failure.
  */
-export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45000 }) {
+export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45000, now = Date.now }) {
   assert.equal(typeof run, "function");
   assert.equal(typeof read, "function");
   assert.match(udid ?? "", DEVICE_ID);
@@ -28,7 +28,7 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
   const perAttempt = [];
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     let commandError;
-    const startedAt = Date.now();
+    const startedAt = now();
     try {
       run("xcrun", ["simctl", "io", udid, "screenshot", file], { timeout });
     } catch (error) {
@@ -54,14 +54,18 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
       producedFile: Boolean(bytes),
       bytes: Buffer.isBuffer(bytes) ? bytes.length : 0,
       pngHeader: isPng,
-      elapsedMs: Date.now() - startedAt,
+      elapsedMs: now() - startedAt,
     });
 
     if (commandError && commandError.code !== "ETIMEDOUT") throw commandError;
     if (commandError) timedOut = true;
     if (bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length &&
       bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)) {
-      return { bytes, attempts: attempt, recoveredFromTimeout: timedOut };
+      // The per-attempt timing is only useful as a measurement of a working
+      // capture if it survives the success path too: 45 s is the allowance here,
+      // but nothing recorded how close a healthy cold Simulator comes to it, so
+      // the budget could be argued in either direction. Hand it back.
+      return { bytes, attempts: attempt, recoveredFromTimeout: timedOut, elapsedMs: perAttempt.map((entry) => entry.elapsedMs) };
     }
 
     if (!commandError) {

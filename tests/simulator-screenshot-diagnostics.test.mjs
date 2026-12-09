@@ -85,6 +85,43 @@ test("a non-timeout command failure is not wrapped into capture diagnostics", ()
   assert.equal(error.captureDiagnostics, undefined, "only transport stalls get capture state");
 });
 
+test("a working capture reports how long each attempt took", () => {
+  // 45 s is the allowance, but nothing recorded how close a healthy cold
+  // Simulator comes to it — so the budget could be argued in either direction by
+  // guesswork. The success path must hand the timings back for the report.
+  let clock = 0;
+  const capture = captureSimulatorScreenshot({
+    run: () => { clock += 1200; },
+    read: () => PNG,
+    udid: UDID,
+    file: "screen.png",
+    timeout: 45000,
+    now: () => clock,
+  });
+  assert.equal(capture.attempts, 1);
+  assert.deepEqual(capture.elapsedMs, [1200], "one attempt, with its measured duration");
+  // A recovered capture keeps BOTH attempts' timings, so the slow attempt that
+  // failed is recorded rather than erased by the retry that replaced it.
+  let calls = 0;
+  const recovered = captureSimulatorScreenshot({
+    run: () => {
+      calls += 1;
+      if (calls === 1) throw Object.assign(new Error("spawnSync xcrun ETIMEDOUT"), { code: "ETIMEDOUT" });
+    },
+    read: () => {
+      if (calls === 1) throw Object.assign(new Error("no file"), { code: "ENOENT" });
+      return PNG;
+    },
+    udid: UDID,
+    file: "screen.png",
+    timeout: 45000,
+    now: () => clock,
+  });
+  assert.equal(recovered.attempts, 2);
+  assert.equal(recovered.recoveredFromTimeout, true);
+  assert.equal(recovered.elapsedMs.length, 2, "both attempts are timed, not just the one that worked");
+});
+
 test("the audit prints the capture state, and does not swallow the failure", () => {
   // The helper knowing is not enough: summary.json lives in an artifact that a
   // restricted sandbox cannot download, which is how the settle diagnostics were

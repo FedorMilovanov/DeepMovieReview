@@ -53,7 +53,7 @@ function captureNativeSimulatorScreenshot() {
     throw error;
   }
   report.nativeScreenshotTransport = { command: "simctl io screenshot", count: capturedSimulatorScreenshots,
-    attempts: capture.attempts, recoveredFromTimeout: capture.recoveredFromTimeout };
+    attempts: capture.attempts, recoveredFromTimeout: capture.recoveredFromTimeout, elapsedMs: capture.elapsedMs };
   return capture.bytes.toString("base64");
 }
 
