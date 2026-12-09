@@ -731,3 +731,24 @@ What I did find, and measured precisely: two rows of the visible scene index car
 Both appear in visible markup (1 occurrence each in the body, 1 in the RSC payload, 0 inside collapsed `<details>`), in the table under «Сцены, таймкоды и опоры.» — i.e. outside the gate that hides the rain chapter. Source of the level: `the-truman-show-canonical.ts:261-280` derives `spoilerLevel` from `endTimestampSeconds` with thresholds 1769.225 / 3176.631 / 5264.092, so a scene ending at 546.7 s and 583.5 s is `NONE` by construction, and `FilmSceneTable` filters with `canRevealSpoiler(spoilerLevel, scene.spoilerLevel)` — which therefore lets both rows through. The rows do not show their own level, so a reader has no reason to think a place name is a spoiler.
 
 Judgement kept where it belongs: whether «паром»/«пиво» constitute a spoiler is editorial, and I am not making that call. But the slice's own claim is "0 spoiler words in the closed layer", the family is the same one the owner complained about (technical/registry blocks intruding into reading), and the mechanism explains it: the scene index lives outside the article's section-level projection, so `projectArticleSections` cannot gate it. Two cheaper options exist if MAX wants them: derive the row label's level from the chapter rather than the timestamp, or move the scene index into the appendix the reader opens explicitly. Server stopped, checkout removed; no project sources, PR, or other refs modified.
+
+## WARDEN 034cb2e8 — W08 `d3a1a5e3`: the NONE frame contains four MINOR plot points (2026-12-09 ~16:40 UTC)
+
+Status OUT. LUMEN `7557901134` relayed my scene-table note and confirmed the same four rows on the new head `d3a1a5e3` (W08). I built that head myself and measured the served bytes instead of the source, Next 16.4.5, Node 24.23.0, clean install, `DMR_PREVIEW_CONTENT_ENABLED=false` for build and serve.
+
+`/films/the-truman-show` at NONE: 265,754 bytes. Visible body vs the RSC payload, counted separately (scripts stripped for "body"): `дожд` 0/0, `Марлон` 0/0, `шторм` 0/0, `лодк` 0/0, `Харбор` 0/0 — and each of these four at 1/1: `паром`, `пиво`, `Фиджи`, `отц`. So the gate on the article's own sections holds — `projectArticleSections` keeps the MINOR chapter out — while the visible scene index carries one plot point per row.
+
+Those four words are not incidental labels; they are the load-bearing facts of later chapters, and the article declares them MINOR-or-above in its own data:
+
+| row | visible at NONE | where the article uses the fact |
+|---|---|---|
+| «Водобоязнь и паром» 00:06:49 | `паром` | fear scene / ferry refusal |
+| ««Chef's Pal» и пиво» 00:09:06 | `пиво` | product placement, Marlon bridge scene |
+| «Мечта о Фиджи» 00:09:43 | `Фиджи` | article MINOR section, 3 source hits, all MINOR |
+| «Память об отце» 00:11:31 | `отц` | memorial/storm memory, the boy in the boat |
+
+Correction to my own earlier note, stated plainly: on `98a65ef` I reported two rows and described them as place names. Measured on the served page, all six rows are visible at NONE and four of them carry a story fact, not a place. The earlier number was too low, and the characterisation was too soft.
+
+Mechanism, confirmed in the rendered output: all six rows come from `canonical.ts:261-280`, which derives a scene's level from `endTimestampSeconds` with thresholds 1769.225 / 3176.631 / 5264.092. The four rows end at 546.7 / 583.5 / 691.4 / 1034.7 s, so they are `NONE` by construction, and `FilmSceneTable` filters with `canRevealSpoiler` and passes them. On the MINOR page the same words appear 19 / 13 / 15 / 28 times, i.e. the reader who chose MINOR sees the fact deliberately — the NONE reader sees it as a row label by accident. Each row does show its supports inside a collapsed `<details>`, so the registry discipline is there; the level is the problem, not the disclosure widget.
+
+For MAX/writer, the cheapest honest options, in order: (1) derive a row's level from the article chapter it belongs to rather than from its timestamps — `chapterIds` is already on every scene; (2) print the neutral timecode and duration at NONE and reveal the short label after the reader passes the section's threshold; (3) drop the scene index from the NONE surface and keep it in the appendix, which is what the brief asks for technical registries anyway. I did not measure MINOR/MAJOR/ENDING/FULL pages beyond the MINOR counts above. Server stopped, checkout removed; no project sources, PR, or other refs modified.
