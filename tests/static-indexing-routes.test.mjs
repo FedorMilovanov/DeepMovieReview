@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync, mkdtempSync, mkdirSync, writeFileS
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { test } from "node:test";
-import { findFrozenRobots, findUnswitchedRobots, findUnswitchedLayouts, findFrozenProtocolRoutes, findCanonicalMismatches, sitemapRoutes } from "../scripts/assert-static-indexing-routes.mjs";
+import { findFrozenRobots, findUnswitchedRobots, findUnswitchedLayouts, findFrozenProtocolRoutes, findCanonicalMismatches, findUnmarkedRedirects, sitemapRoutes } from "../scripts/assert-static-indexing-routes.mjs";
 
 /**
  * The root layout computes `robots` inside `export const metadata`, which is
@@ -732,6 +732,61 @@ export default function A() { return null; }
 `,
     });
     assert.deepEqual(findCanonicalMismatches(root), []);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a redirect-only route without robots is reported as a warning, not silently passed", () => {
+  // Thirteenth hole, and the first one that found something pre-existing in the tree
+  // rather than a hypothetical: /films/[slug]/article is a legacy address that always
+  // permanentRedirects, is prerendered via generateStaticParams, and declares no robots
+  // — while the same repo sets X-Robots-Tag on film-stills. The intent exists; this
+  // route was missed.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/films/[slug]/article/page.tsx": `export const dynamicParams = false;
+export function generateStaticParams() { return [{ slug: "a" }]; }
+export default async function A({ params }) { permanentRedirect("/films/a"); }
+`,
+      "src/app/old/page.tsx": `export const metadata = { robots: { index: false, follow: false } };
+export default function O() { permanentRedirect("/new"); }
+`,
+    });
+    const found = findUnmarkedRedirects(root);
+    assert.deepEqual(found.map((f) => f.route), ["/films/[slug]/article"],
+      "a redirect that declares robots is not reported; the unmarked one is");
+    assert.equal(found[0].prerendered, true);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("the sitemap's * matches exactly one segment — it does not swallow a subtree", () => {
+  // My own first comparison script used substring matching and reported every
+  // /films/<slug>/... route as advertised. The guard was right; the script was wrong.
+  // Pinned here so the distinction cannot quietly regress.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/sitemap.ts": `export default function s() { return [{ url: \`\${origin}/films/\${slug}\` }]; }\n`,
+      "src/app/films/[slug]/page.tsx": `export const dynamic = "force-dynamic";
+export const metadata = { robots: { index: false, follow: false } };
+export default function F() { return null; }
+`,
+      "src/app/films/[slug]/article/page.tsx": `export const dynamic = "force-dynamic";
+export const metadata = { robots: { index: false, follow: false } };
+export default function A() { return null; }
+`,
+    });
+    const advertised = new Set(["/films/*"]);
+    const parent = findFrozenRobots(["src/app/films/[slug]/page.tsx"], root, advertised);
+    const child = findFrozenRobots(["src/app/films/[slug]/article/page.tsx"], root, advertised);
+    assert.equal(parent[0]?.reason, "closed-but-advertised", "one segment matches");
+    assert.deepEqual(child, [], "two segments must not match a single *");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

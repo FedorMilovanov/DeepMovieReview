@@ -254,6 +254,30 @@ export function findCanonicalMismatches(root = process.cwd()) {
   return violations;
 }
 
+/**
+ * A route that only redirects is a crawl surface too: a permanent redirect is itself a
+ * stable URL that a crawler may have already recorded, and its 308 carries no metadata
+ * of its own. This tree proves the intent exists elsewhere — `film-stills/[file]/route.ts`
+ * sets `X-Robots-Tag: noindex, nofollow` — but `/films/[slug]/article` redirects with
+ * neither `robots` nor a header, while still being prerendered via generateStaticParams.
+ *
+ * Reported as UNVERIFIED rather than fatal: whether a 308 alone is enough depends on the
+ * crawler and on whether the address was ever published, and I have not measured that.
+ * Silence would be the wrong answer either way.
+ */
+export function findUnmarkedRedirects(root = process.cwd()) {
+  const appDir = resolve(root, APP_DIR);
+  const found = [];
+  for (const page of walk(appDir)) {
+    const source = stripComments(readFileSync(page, "utf8"));
+    if (!/permanentRedirect\s*\(|(^|[^.\w])redirect\s*\(/.test(source)) continue;
+    if (/robots\s*:/.test(source)) continue;
+    const prerendered = /export\s+function\s+generateStaticParams\s*\(/.test(source);
+    found.push({ route: routeOf(appDir, page), page, prerendered });
+  }
+  return found;
+}
+
 export function findFrozenRobots(pages, root = process.cwd(), advertised = new Set(sitemapRoutes(root))) {
   const appDir = resolve(root, APP_DIR);
   const violations = [];
@@ -437,6 +461,7 @@ if (invokedDirectly) {
   const protocol = findFrozenProtocolRoutes();
   const layoutClaims = findUnswitchedLayouts();
   const canonical = findCanonicalMismatches();
+  const redirects = findUnmarkedRedirects();
   const advertised = new Set(sitemapRoutes());
   for (const { route, page } of unswitched) {
     console.error(
@@ -467,6 +492,14 @@ if (invokedDirectly) {
       `static indexing assertion: ${route} advertises \`${target}\` as its canonical (${page}).\n` +
         `  The sitemap lists this route; a canonical naming a different path tells crawlers the\n` +
         `  two disagree about which URL is the page. Point it at the route's own path.`,
+    );
+  }
+  for (const { route, page, prerendered } of redirects) {
+    console.warn(
+      `static indexing assertion: UNMARKED REDIRECT ${route}${prerendered ? " (prerendered)" : ""} redirects without declaring \`robots\` (${page}).\n` +
+        `  A permanent redirect is a stable address with no metadata of its own. Either give it\n` +
+        `  \`robots: { index: false }\` or set X-Robots-Tag on the response. Warning, not fatal:\n` +
+        `  whether a bare 308 is enough depends on the crawler, which is not measured here.`,
     );
   }
   if (canonical.length > 0) process.exitCode = 1;
