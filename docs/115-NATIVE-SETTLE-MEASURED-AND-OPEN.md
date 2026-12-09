@@ -203,6 +203,21 @@ disjoint classes: mutation asks whether a guard is load-bearing; differential as
 whether it tells the truth. `tests/native-safari-receipt-truth.test.mjs` is the
 second kind.
 
+Applying the differential check to the other diagnostics found them faithful:
+`captureSimulatorScreenshot` agrees with an independent count of runs and files in
+four scenarios — including that a command which succeeds but writes no file fails
+on the **first** attempt without a retry, which is correct, because the retry exists
+for a transport stall; `iosFailureLine` preserves the phase and invents nothing;
+`xctestFailureExcerpt` selects only failure-bearing lines.
+
+One path is still checked only at source level: the audit's
+`console.error(workflowError("iOS Safari settle diagnostics: …"))` is asserted by
+reading the file, because it only executes on a hosted Simulator. That proves the
+call exists, not that the payload reaches stderr. Extracting it into a pure function
+would fix that, and is deliberately not done here: `ios-safari-audit.mjs` is one of
+the four files that must be resolved by hand during delivery, and adding a refactor
+to it now makes that resolution harder.
+
 ## Delivery
 
 The instrumentation in this document is on
