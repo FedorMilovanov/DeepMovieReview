@@ -1,0 +1,36 @@
+{
+  "revision": "a1ad3b618654eacea798222a8cba8ce2feea3ac8",
+  "checkId": 148167760361,
+  "readOnly": true,
+  "controls": [
+    {
+      "name": "exact-source-validator",
+      "result": "rejects original SARIF at finding assertion",
+      "expectedSources": 305
+    },
+    {
+      "name": "synthetic-result-removal",
+      "result": "passes other complete-scan assertions",
+      "summary": {
+        "language": "javascript",
+        "rules": 101,
+        "extracted": 305,
+        "findings": 0,
+        "problematicNotifications": 0
+      }
+    },
+    {
+      "name": "wrong-revision",
+      "result": "rejected"
+    },
+    {
+      "name": "missing-real-chunk",
+      "result": "rejected"
+    },
+    {
+      "name": "altered-real-chunk",
+      "result": "rejected before payload accepted"
+    }
+  ],
+  "limits": "Original published evidence readback + local validator, no new scan/CI/publication. Result-removal control is deliberately synthetic, does not establish false positive or justify suppression. No exploitability assessment."
+}
