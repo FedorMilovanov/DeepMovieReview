@@ -316,12 +316,15 @@ test("monotonic spoiler progression unlocks Wave 2 mechanics cleanly with zero c
   if (isMoralSynthesisMechanic(synthesisAct.mechanic)) {
     assert.ok(synthesisAct.mechanic.moralAnalysis);
     assert.ok(synthesisAct.mechanic.biblicalSynthesis);
-    // 14, not 11: the biblical synthesis was rewritten to state its own limits,
-    // which grounded three more references in the text itself (Genesis 1:3 for the
-    // 'включите солнце' comparison, Matthew 21:9 and Luke 23:21 for the crowd
-    // parallel). Each is named in the observation, so the count is a contract on
-    // cited text, not on a number.
-    assert.equal(synthesisAct.mechanic.biblicalSynthesis.scriptureRefs.length, 14);
+    // 18, not 11 or 14. The earlier 14 came from the biblical synthesis stating
+    // its own limits (Genesis 1:3 for 'включите солнце', Matthew 21:9 and Luke
+    // 23:21 for the crowd parallel). Four more carry the humility and grace
+    // register that §26.1.1 of the build rules makes normative: Matthew 7:1-5,
+    // Romans 2:1-4, Romans 3:23-26 and Galatians 6:1-2. They are cited by
+    // guardrail-viewer-not-judge, whose correction now addresses the reader
+    // instead of only the film's world, so the count remains a contract on cited
+    // text rather than on a number.
+    assert.equal(synthesisAct.mechanic.biblicalSynthesis.scriptureRefs.length, 18);
     assert.ok(synthesisAct.mechanic.finalSynthesis);
     assert.equal(synthesisAct.mechanic.finalSynthesis.facets.length, 6);
     assert.equal(
