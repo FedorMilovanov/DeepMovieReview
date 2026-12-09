@@ -30,7 +30,12 @@ export function rectangleContrast(image, rectangle, foreground) {
   const colors = new Map();
   for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) {
     const offset = (y * image.width + x) * 4;
-    assert.equal(image.data[offset + 3], 255, "Background PNG must be opaque");
+    // Opaque within one LSB. WebKit's capture composites through premultiplied
+    // alpha and nondeterministically emits 254 for a fully opaque background
+    // (254 !== 255 redlined run 48133385647's `/` on webkit alone while
+    // chromium and firefox passed the same route); the guard's purpose is to
+    // reject genuinely TRANSLUCENT backgrounds, whose captures land at <= 253.
+    assert.ok(image.data[offset + 3] >= 254, "Background PNG must be opaque");
     const rgb = [...image.data.subarray(offset, offset + 3)];
     const key = rgb[0] * 65536 + rgb[1] * 256 + rgb[2];
     let ratio = colors.get(key);

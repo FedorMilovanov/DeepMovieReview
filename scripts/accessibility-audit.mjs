@@ -50,16 +50,18 @@ const CONTEXT_BUDGET_MS = 150000;
 // FINISHES with evidence: it writes whatever it has, names the route it was on,
 // and exits non-zero. Exiting is not passing — the job stays red — but the next
 // run will say which engine, width and route was in flight.
-const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? 120 * 60 * 1000);
-// A route may not exceed this. Recalibrated twice against hosted reality
-// (48164999538 redlined at 20 s; 48175895286 still redlined the two heavy
-// projections at 60 s in rendered-contrast mode, where scans screenshot and
-// measure pixels on top of the axe pass): healthy heavy scans average up to
-// ~80 s per scan in this repo's own history (16-min sweeps / ~12 scans), so a
-// hang detector must sit above the healthy tail. 180 s names a genuine hang
-// within three minutes instead of ending the audit. 30 routes x 180 s stays
+const AUDIT_BUDGET_MS = Number(process.env.A11Y_BUDGET_MS ?? 330 * 60 * 1000);
+// A route may not exceed this. The calibration ladder against hosted truth:
+// 20 s redlined healthy routes (48164999538); 60 s redlined the heavy
+// projections in rendered-contrast mode (48175895286); 180 s still redlined
+// the full-article visit on webkit, the slowest engine (48190382927 and the
+// 1cac012b sweep: webkit's healthy contrast sweep measures ~20 min where
+// chromium's and firefox's measure ~10, implying a ~300-400 s heaviest visit).
+// A route VISIT here is goto + settle + ~10 state scans + interaction asserts,
+// not one scan. 600 s sits ~2x above the healthy envelope and names a genuine
+// hang within ten minutes instead of ending the audit. 30 routes x 600 s stays
 // under the audit budget (the axe-audit-budget test pins that arithmetic).
-const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? 180000);
+const ROUTE_BUDGET_MS = Number(process.env.A11Y_ROUTE_BUDGET_MS ?? 600000);
 
 /** Reject if `work` outlives its budget. The work keeps running and is abandoned. */
 function withRouteBudget(label, work, budgetMs) {
