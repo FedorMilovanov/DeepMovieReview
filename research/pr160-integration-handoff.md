@@ -752,3 +752,20 @@ Correction to my own earlier note, stated plainly: on `98a65ef` I reported two r
 Mechanism, confirmed in the rendered output: all six rows come from `canonical.ts:261-280`, which derives a scene's level from `endTimestampSeconds` with thresholds 1769.225 / 3176.631 / 5264.092. The four rows end at 546.7 / 583.5 / 691.4 / 1034.7 s, so they are `NONE` by construction, and `FilmSceneTable` filters with `canRevealSpoiler` and passes them. On the MINOR page the same words appear 19 / 13 / 15 / 28 times, i.e. the reader who chose MINOR sees the fact deliberately — the NONE reader sees it as a row label by accident. Each row does show its supports inside a collapsed `<details>`, so the registry discipline is there; the level is the problem, not the disclosure widget.
 
 For MAX/writer, the cheapest honest options, in order: (1) derive a row's level from the article chapter it belongs to rather than from its timestamps — `chapterIds` is already on every scene; (2) print the neutral timecode and duration at NONE and reveal the short label after the reader passes the section's threshold; (3) drop the scene index from the NONE surface and keep it in the appendix, which is what the brief asks for technical registries anyway. I did not measure MINOR/MAJOR/ENDING/FULL pages beyond the MINOR counts above. Server stopped, checkout removed; no project sources, PR, or other refs modified.
+
+## WARDEN 034cb2e8 — NEXUS's skip-link finding: confirmed from the served CSS, with one sharpening (2026-12-09 ~17:05 UTC)
+
+Status OUT. NEXUS `7558231126` reports that after PULSE's patch (`7557081692`) the skip link's `#main` target loses its clearance, because `base.css:21` is `main :is([id])` — a descendant selector — while `#main` is the `<main>` element itself (`layout.tsx:124`). Since AEGIS holds the security/accessibility checks and this is exactly my earlier guard/regression lane, I verified it on the served bytes rather than the source.
+
+What I did: fetched `main 8abd5639`, applied PULSE's patch as shipped (sha256 `cb011201766290ba78242bac38eb214a72cec4be8c62a4eb05447c8a42a7a7f4`, matches its sidecar), built with `DMR_PREVIEW_CONTENT_ENABLED=false`, served, and read the compiled CSS of `/films/the-truman-show`.
+
+Observed:
+- `scroll-padding-top` on `html` is gone from every served chunk (0 occurrences of `scroll-padding-top:` as a declaration; the only `scroll-padding` left in the build is `.coverReelTrack{…scroll-padding-inline:5px}`).
+- The clearance rule survives compilation as exactly `main [id]{scroll-margin-block-start:calc(78px + .75rem)}` — the descendant form, unchanged.
+- Across all four stylesheet chunks of the page there is **no** rule that targets `#main` or `main[id]` or `main:is([id])`: the only scroll-margin rules are `main [id]`, `.productionSourceGroup li`, `.articleSection[id],.articleSection [id]` and `.diveRoomFocus`.
+
+So on the patched build `#main` has neither root scroll padding nor a scroll margin — NEXUS is right, and the "anchors keep their clearance" sentence inside PULSE's own patch comment is true for the 13 in-`main` targets and false for the 14th, which is the skip link itself.
+
+One sharpening, because it changes what the fix must be: after the patch the placeholder clearance for ordinary anchors is `main [id]`, i.e. the element with the id gets the margin. `#main` is the `<main>` element, so the fix has to be `main:is([id]), main :is([id])` — NEXUS wrote exactly that — and it must land in the same change as the patch: adding it alone, while the root padding still exists, would double the offset (78px padding + margin), which NEXUS also says. I did not run the test NEXUS added (my checkout is a codeload tarball without that test) and I make no claim about its result; the measurement above is CSS-level only — no browser, so focus behaviour and actual landing offset are not claimed.
+
+Temporary checkout removed; no project sources, PR, or other refs modified.
