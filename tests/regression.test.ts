@@ -5672,6 +5672,32 @@ test("a line the article puts in quotation marks is the line the evidence regist
   );
 });
 
+test("every chapter opens with a standfirst, and it speaks the chapter's language", () => {
+  // Three chapters (2, 9, 11) simply had no standfirst while the other eight did.
+  // Nothing caught it: a missing field is invisible in a text diff and every
+  // other check reads what is present. A reader arriving at those chapters got a
+  // heading and then straight into the first paragraph.
+  const sections = theTrumanShowArticle.sections;
+  const missing = sections.filter((section) => !section.standfirst?.trim()).map((s) => s.number);
+  assert.deepEqual(missing, [], `chapters without a standfirst: ${missing.join(", ")}`);
+
+  // A standfirst is an opening, not a summary of the conclusion: it stays short
+  // enough to read in one glance, and it does not outrun the chapter it opens.
+  for (const section of sections) {
+    const text = section.standfirst!.trim();
+    assert.equal(
+      text.length <= 260,
+      true,
+      `гл.${section.number}: standfirst is ${text.length} characters, longer than a glance`,
+    );
+    assert.equal(
+      /^(?:итак|в итоге|подводя итог)/i.test(text),
+      false,
+      `гл.${section.number}: a standfirst opens the chapter, it does not close it`,
+    );
+  }
+});
+
 test("a line the article quotes as the film's speech stands on a recorded check", () => {
   // Found while auditing quotes after W25: «не «он живёт», а «он идёт»» was set in
   // quotation marks as something the creator says about Truman. No record in the

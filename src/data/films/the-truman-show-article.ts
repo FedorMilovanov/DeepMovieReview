@@ -170,6 +170,8 @@ export const theTrumanShowArticle: FilmArticle = {
       number: 2,
       eyebrow: "02 / История",
       heading: "Когда привычный мир начинает противоречить себе",
+      standfirst:
+        "Повтор делает город уютным и выдаёт его устройство сразу: жизнь по расписанию, удобные объяснения, забота вместо запрета.",
       spoilerLevel: "MINOR",
       moduleIds: ["truman-mod-story"],
       blocks: [
@@ -1030,6 +1032,8 @@ export const theTrumanShowArticle: FilmArticle = {
       number: 9,
       eyebrow: "09 / Нравственный счёт",
       heading: "Кто виноват и в чём",
+      standfirst:
+        "Обман распределён между создателем, сотрудниками и зрителями, но не поровну. Разные роли дают разное знание — и разный счёт.",
       spoilerLevel: "ENDING",
       moduleIds: ["truman-mod-moral"],
       blocks: [
@@ -1415,6 +1419,8 @@ export const theTrumanShowArticle: FilmArticle = {
       number: 11,
       eyebrow: "11 / Вердикт",
       heading: "Вопрос остаётся",
+      standfirst:
+        "Вопрос из первой главы возвращается и обращается к нам: мы тоже смотрели на чужую жизнь и ждали развязки. Цена удобства теперь известна.",
       spoilerLevel: "FULL",
       moduleIds: ["truman-mod-final"],
       blocks: [
