@@ -1033,14 +1033,14 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
         },
         {
           id: "truman-fact-weather",
-          text: "Кристоф управляет даже погодой и уже пытался убить его штормом.",
+          text: "Кристоф управляет погодой, и шторм, посланный им, поставил жизнь Трумана под угрозу. Умысел убить по выборке не установлен.",
           knowledgeState: "KNOWN_TO_CHARACTER",
           support: { evidenceIds: ["truman-ev-storm"] },
           spoilerLevel: "ENDING",
         },
         {
           id: "truman-fact-sylvia",
-          text: "Где-то в настоящем мире есть Сильвия — единственная, кто сказал ему правду.",
+          text: "Где-то в настоящем мире есть Сильвия: её предупреждение — один из немногих голосов правды в его жизни.",
           knowledgeState: "REVEALED_LATER",
           support: { evidenceIds: ["truman-ev-sylvia", "truman-ev-fiji"] },
           spoilerLevel: "MINOR",
@@ -1057,7 +1057,7 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
         {
           id: "truman-pr-threat",
           kind: "THREAT",
-          summary: "Только что шторм едва не убил: система уже показала, на что готова ради рейтинга.",
+          summary: "Только что шторм поставил жизнь героя под угрозу: система уже показала, на что способна, удерживая его в шоу.",
           support: { evidenceIds: ["truman-ev-storm"] },
           spoilerLevel: "ENDING",
         },
@@ -1101,7 +1101,7 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
         {
           id: "truman-duty-love",
           label: "Любовь к Сильвии",
-          summary: "Единственное настоящее чувство — ориентир, оставшийся от подлинного мира.",
+          summary: "Чувство к Сильвии — ориентир, оставшийся от подлинного мира; его силу и взаимность по выборке не измерить.",
           support: { evidenceIds: ["truman-ev-fiji"] },
           spoilerLevel: "MINOR",
         },
@@ -1114,7 +1114,7 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
         },
       ],
       editorialJudgment: {
-        claim: "Уход Трумана — морально оправдан и единственно возможен для целостного человека: когда выбор — между правдой и комфортом, личность выбирает правду или перестаёт быть личностью.",
+        claim: "Уход Трумана морально оправдан: когда выбор стоит между правдой и комфортом, достоинство человека требует не соглашаться на ложь. Это оценка, а не утверждение, что иной выбор для героя был невозможен.",
         qualification:
           "Фильм не отменяет цену решения: снаружи Трумана не ждёт гарантированного счастья. Но достоинство не измеряется комфортом — и в этом «Шоу Трумана» солидарно с очень старой этической традицией.",
         confidence: "HIGH",
