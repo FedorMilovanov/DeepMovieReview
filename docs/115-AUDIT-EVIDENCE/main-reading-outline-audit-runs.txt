@@ -1,0 +1,129 @@
+Reading-outline check on the exact main tree (c54249a5), sandbox Chromium 158
+==============================================================================
+
+Tree
+----
+main = c54249a5d365587992cf62007021a0d0a901b52e (squash of PR #160, 01:35:21Z).
+/tmp/wt-main is that tree (git archive + object alternates); `npm ci` exit 0
+(04:04:57-04:05:10Z); preview build exit 0 (04:05:13-04:05:41Z); `next start -p 3215`.
+`git diff 1cac012b..main --stat`: scripts/accessibility-audit.mjs (budgets only:
+AUDIT_BUDGET_MS 120 -> 330 min, ROUTE_BUDGET_MS 180 -> 600 s) and
+scripts/lib/contrast-pixels.mjs (7 lines). Product files are identical.
+The line under test is still on main:
+  :306  await outline.focus(); await page.keyboard.press('Enter');
+  :342  the final wait for aria-current="location" on the last outline link
+  :347  await outline.evaluate(el => el.focus({ preventScroll: true }));
+
+Scripts
+-------
+original  scripts/accessibility-audit.mjs (untouched)
+copy      scripts/accessibility-audit.prevent-scroll.diagnostic.mjs
+          one line: :306 uses focus({ preventScroll: true }); the original
+          file was not modified
+
+Method
+------
+All runs: A11Y_BROWSERS=chromium A11Y_RENDERED_CONTRAST=true,
+BASE_URL=http://127.0.0.1:3215, Chromium 158.0.8127.0 headless, sandbox with
+2 cores and 3939 MB.
+"Partial" = the audit is stopped right after its chromium-1440-3 verdict; the
+state is the scroll position at that moment, recorded by the diagnostic preload
+(main-trace-preload.mjs; the audit's own files are untouched). "Traced" = the
+same with a Chromium trace. "Full" = all 10 states, no preload.
+The check passes for any final position from about 46519 to the bottom of the
+page: the last section's top is at 159.58 px on 46611 and the scroll-spy line
+is at 252 px.
+
+A. Untraced partial runs, original and copy alternating (04:11:06-05:04:00Z)
+
+| run     | script   | verdict                 | scrollY | last section top | aria-current           |
+|---------|----------|-------------------------|---------|------------------|------------------------|
+| orig-1  | original | PASS                    | 46623   | 147.58           | #article-verdict       |
+| fix-1   | copy     | PASS                    | 46611   | 159.58           | #article-verdict       |
+| orig-2  | original | PASS                    | 46623   | 147.58           | #article-verdict       |
+| fix-2   | copy     | PASS                    | 46623   | 147.58           | #article-verdict       |
+| orig-3  | original | PASS                    | 46611   | 159.58           | #article-verdict       |
+| fix-3   | copy     | PASS                    | 46611   | 159.58           | #article-verdict       |
+| orig-4  | original | FAIL (Timeout 30000ms)  | 46498   | 272.58           | #truman-article-verdict |
+| fix-4   | copy     | PASS                    | 46649   | 121.58           | #article-verdict       |
+| orig-5  | original | PASS                    | 46678   | 92.58            | #article-verdict       |
+| fix-5   | copy     | PASS                    | 46611   | 159.58           | #article-verdict       |
+| orig-6  | original | FAIL (Timeout 30000ms)  | 46498   | 272.58           | #truman-article-verdict |
+| fix-6   | copy     | PASS                    | 46611   | 159.58           | #article-verdict       |
+
+original: 2 failures / 6 runs. copy: 0 failures / 6 runs.
+Every failure is "page.waitForFunction: Timeout 30000ms exceeded" at
+scripts/accessibility-audit.mjs:342.
+
+B. Traced partial runs
+
+| tag              | script   | time (UTC)        | verdict                | scrollY | top    | trace bytes |
+|------------------|----------|-------------------|------------------------|---------|--------|-------------|
+| traced-orig-1    | original | 04:06:31-04:10:52 | PASS                   | 46583   | 187.58 | 4,244,548   |
+| traced-orig-1-1  | original | 05:04:03-05:08:42 | FAIL (Timeout 30000ms) | 46498   | 272.58 | 87,351,971  |
+| traced-fix-1     | copy     | 05:08:43-05:13:01 | PASS                   | 46623   | 147.58 | 4,408,413   |
+
+C. Full runs, no preload
+
+| tag    | script   | time (UTC)        | exit | states | axe summary                                              |
+|--------|----------|-------------------|------|--------|----------------------------------------------------------|
+| orig-1 | original | 05:13:02-05:23:15 | 0    | 10/10  | 31 scans; 23 separate rendered assessments; 0 failures   |
+| fix-1  | copy     | 05:23:16-05:33:36 | 0    | 10/10  | 31 scans; 23 separate rendered assessments; 0 failures   |
+
+D. Traces (ms from the start of the landscape step; trace-scroll-extract.py)
+
+D1. Failing traced original run on main (476,873 events) - the same offsets
+    and deltas as the failing trace on 1cac012b:
+
+    661.38   first section scrollIntoView: 1007.41
+    712.70   outline.focus() (:306): main thread 1007.41 -> 838.5
+    733.52   compositor 1004.33; main thread receives -3 (733.64)
+    750.22   compositor 991.75; main thread receives -12 (750.36)
+    766.85   compositor 951.81; main thread receives -40 (767.36) and stays at 952
+    858.87   resize event (back to 1440x900)
+    981.94   the animation reaches 838.5 on the compositor
+    1030.89  summary focus (:334): 46969.9
+    1107.18  final scrollIntoView of the last section: 46610.6 (46611)
+    1121.99  CollectScrollDeltas -113
+    1124.78  NotifyDidScroll cur_y 46611 delta -113 -> 46498
+
+D2. Passing traced original run on main (22,093 events) - the same mechanism,
+    a smaller leftover:
+
+    625.38   outline.focus() (:306): main thread 1007.41 -> 838.5
+    656.85 / 678.12 / 683.73 / 703.04 / 726.33 / 798.82
+             main thread receives -3, -12, -40, -45, -25, -15 and stays at 867
+    805.51   resize event
+    929.05   the animation reaches 838.5 on the compositor
+    994.45   summary focus: 46969.9
+    1047.11  final scrollIntoView: 46610.6 (46611)
+    1054.79  CollectScrollDeltas -28
+    1057.22  NotifyDidScroll cur_y 46611 delta -28 -> 46583
+
+    The check passes: last section top 187.58 px, spy line 252 px. The main
+    thread had learned more of the animation before the final scroll.
+
+D3. Traced copy run on main (22,959 events) - no scroll to 838.5 at all:
+
+    614.68   the audit's own first-section scroll: 1007.41
+    949.25   summary focus: 46969.9
+    1055.19  final scrollIntoView: 46610.6 (46611)
+    1067.27  CollectScrollDeltas +12
+    1068.19  NotifyDidScroll cur_y 46611 delta +12 -> 46623
+
+    The only late delta is positive and comes from the summary focus animation.
+
+E. Result
+
+original: 3 failures in 9 runs (2 of 6 untraced partial, 1 of 2 traced, 0 of 1 full)
+copy:     0 failures in 8 runs (0 of 6 untraced partial, 0 of 1 traced, 0 of 1 full)
+Every failure ends at 46498 (last section top 272.58 px, spy line 252 px), the
+same position as on 1cac012b.
+The one-line change carries over to main unchanged; main does not have it.
+
+Files
+-----
+main-trace-preload.mjs    the diagnostic preload used for every partial run
+trace-scroll-extract.py   trace reader (the same file as for the 1cac012b traces)
+The traces themselves (87 MB and 4 MB) were kept in /tmp only; the scroll
+extracts are reproduced above.
