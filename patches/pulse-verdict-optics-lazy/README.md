@@ -35,3 +35,19 @@ A plain `next/dynamic()` in the server component did **not** help (chunk still i
 
 Not measured: WebGPU path on real GPUs (headless swiftshader only), the `/labs/living-frame` route (same chunk; its own page,
 untouched). Also the reading page still has a 229 KB + 166 KB + 148 KB trio of chunks shared with `/` — not analysed here.
+
+## Addendum (main `8abd563`, `src/` identical to c54249a5): what the remaining 522 KB are
+Patch re-checked clean on `8abd563`. Per-chunk breakdown of the film page with the patch (`pulse-bundle-breakdown.mjs`):
+
+| chunk | KB raw / gz | content |
+|---|---|---|
+| `2qwy2m6rn-eon` | 229 / 72 | React DOM runtime (shared with `/`) |
+| `2b23rnl5a4r7f` | 166 / 45 | Next app-router client runtime (shared with `/`) |
+| film-page app chunk | **37 / 13** (was 148 / 50 on main) | reading outline, comparison, transition link… |
+| rest | ~90 | small shared chunks, turbopack runtime |
+
+The 148 KB "film components" chunk on `main` was carrying `motion`/drei layout machinery (`layoutId` ×24, `PresenceContext`)
+that came in through `verdict-core`; with the async boundary it moves into the lazy chunk and the page's own code is 37 KB.
+What is left (≈395 KB) is the React + Next framework floor — the same floor `/` pays (485 KB total there). Nothing further to
+cut on the film page without framework-level changes. The 109 KB `0cz1d0mv5g_q7` is Next's `nomodule` core-js polyfill; modern
+browsers do not download it (it never appeared in the measured transfers).
