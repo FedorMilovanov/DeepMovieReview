@@ -1,0 +1,817 @@
+{
+  "base": "http://127.0.0.1:3214",
+  "runs": [
+    {
+      "level": "none",
+      "w": 390,
+      "milestones": [
+        {
+          "frac": 0,
+          "scrollY": 0,
+          "scrollMax": 4821,
+          "ariaCurrentText": "01Звезда на тротуаре",
+          "ariaCurrentHref": "#truman-article-method",
+          "geometryActiveId": null,
+          "targetTop": null,
+          "readingLine": 236,
+          "h2Count": 8
+        },
+        {
+          "frac": 0.25,
+          "scrollY": 1205,
+          "scrollMax": 4821,
+          "ariaCurrentText": "01Звезда на тротуаре",
+          "ariaCurrentHref": "#truman-article-method",
+          "geometryActiveId": null,
+          "targetTop": null,
+          "readingLine": 236,
+          "h2Count": 8
+        },
+        {
+          "frac": 0.5,
+          "scrollY": 2411,
+          "scrollMax": 4821,
+          "ariaCurrentText": "01Звезда на тротуаре",
+          "ariaCurrentHref": "#truman-article-method",
+          "geometryActiveId": "truman-article-method-title",
+          "targetTop": -946,
+          "readingLine": 236,
+          "h2Count": 8
+        },
+        {
+          "frac": 0.75,
+          "scrollY": 3616,
+          "scrollMax": 4821,
+          "ariaCurrentText": "01Звезда на тротуаре",
+          "ariaCurrentHref": "#truman-article-method",
+          "geometryActiveId": "truman-article-method-title",
+          "targetTop": -2151,
+          "readingLine": 236,
+          "h2Count": 8
+        },
+        {
+          "frac": 1,
+          "scrollY": 4821,
+          "scrollMax": 4821,
+          "ariaCurrentText": "01Звезда на тротуаре",
+          "ariaCurrentHref": "#truman-article-method",
+          "geometryActiveId": "article-reveal-title",
+          "targetTop": -33,
+          "readingLine": 236,
+          "h2Count": 8
+        }
+      ],
+      "preState": {
+        "scrollY": 0,
+        "scrollMax": 4821,
+        "scrollHeight": 5665,
+        "scrollPaddingTop": "72px",
+        "headerHeight": 64,
+        "docOverflowX": 0
+      },
+      "triggerFound": true,
+      "clickToCaptureMs": 566,
+      "panel": {
+        "classNames": [
+          "readingOutlineSlot",
+          "readingOutline",
+          "readingOutlineTrigger",
+          {},
+          "readingOutlineWord",
+          "readingOutlineRail"
+        ],
+        "visibleLinks": [
+          {
+            "i": 0,
+            "text": "01Звезда на тротуаре",
+            "cls": "",
+            "ariaCurrent": "location",
+            "href": "#truman-article-method",
+            "rect": [
+              21,
+              147,
+              348,
+              52
+            ]
+          },
+          {
+            "i": 1,
+            "text": "Читать всё, включая финал",
+            "cls": "readingOutlineFull",
+            "ariaCurrent": null,
+            "href": "/films/the-truman-show?spoilers=full",
+            "rect": [
+              21,
+              208,
+              348,
+              49
+            ]
+          }
+        ],
+        "containerAnchorOrder": [
+          {
+            "text": "01Звезда на тротуаре",
+            "cls": "",
+            "ariaCurrent": "location"
+          },
+          {
+            "text": "Читать всё, включая финал",
+            "cls": "readingOutlineFull",
+            "ariaCurrent": null
+          }
+        ]
+      },
+      "elapsedMs": 7504
+    },
+    {
+      "level": "none",
+      "w": 1440,
+      "milestones": [
+        {
+          "frac": 0,
+          "scrollY": 0,
+          "scrollMax": 4571,
+          "ariaCurrentText": "01Звезда на тротуаре",
+          "ariaCurrentHref": "#truman-article-method",
+          "geometryActiveId": null,
+          "targetTop": null,
+          "readingLine": 252,
+          "h2Count": 8
+        },
+        {
+          "frac": 0.25,
+          "scrollY": 1143,
+          "scrollMax": 4571,
+          "ariaCurrentText": "01Звезда на тротуаре",
+          "ariaCurrentHref": "#truman-article-method",
+          "geometryActiveId": null,
+          "targetTop": null,
+          "readingLine": 252,
+          "h2Count": 8
+        },
+        {
+          "frac": 0.5,
+          "scrollY": 2286,
+          "scrollMax": 4571,
+          "ariaCurrentText": "01Звезда на тротуаре",
+          "ariaCurrentHref": "#truman-article-method",
+          "geometryActiveId": "truman-article-method-title",
+          "targetTop": -480,
+          "readingLine": 252,
+          "h2Count": 8
+        },
+        {
+          "frac": 0.75,
+          "scrollY": 3428,
+          "scrollMax": 4571,
+          "ariaCurrentText": "01Звезда на тротуаре",
+          "ariaCurrentHref": "#truman-article-method",
+          "geometryActiveId": "truman-article-method-title",
+          "targetTop": -1622,
+          "readingLine": 252,
+          "h2Count": 8
+        },
+        {
+          "frac": 1,
+          "scrollY": 4571,
+          "scrollMax": 4571,
+          "ariaCurrentText": "01Звезда на тротуаре",
+          "ariaCurrentHref": "#truman-article-method",
+          "geometryActiveId": "truman-article-method-title",
+          "targetTop": -2765,
+          "readingLine": 252,
+          "h2Count": 8
+        }
+      ],
+      "preState": {
+        "scrollY": 0,
+        "scrollMax": 4571,
+        "scrollHeight": 5471,
+        "scrollPaddingTop": "86px",
+        "headerHeight": 78,
+        "docOverflowX": 0
+      },
+      "triggerFound": true,
+      "clickToCaptureMs": 574,
+      "panel": {
+        "classNames": [
+          "readingOutlineSlot",
+          "readingOutline",
+          "readingOutlineTrigger",
+          {},
+          "readingOutlineWord",
+          "readingOutlineRail"
+        ],
+        "visibleLinks": [
+          {
+            "i": 0,
+            "text": "01Звезда на тротуаре",
+            "cls": "",
+            "ariaCurrent": "location",
+            "href": "#truman-article-method",
+            "rect": [
+              1081,
+              161,
+              338,
+              52
+            ]
+          },
+          {
+            "i": 1,
+            "text": "Читать всё, включая финал",
+            "cls": "readingOutlineFull",
+            "ariaCurrent": null,
+            "href": "/films/the-truman-show?spoilers=full",
+            "rect": [
+              1081,
+              222,
+              338,
+              49
+            ]
+          }
+        ],
+        "containerAnchorOrder": [
+          {
+            "text": "01Звезда на тротуаре",
+            "cls": "",
+            "ariaCurrent": "location"
+          },
+          {
+            "text": "Читать всё, включая финал",
+            "cls": "readingOutlineFull",
+            "ariaCurrent": null
+          }
+        ]
+      },
+      "elapsedMs": 7609
+    },
+    {
+      "level": "full",
+      "w": 390,
+      "milestones": [
+        {
+          "frac": 0,
+          "scrollY": 0,
+          "scrollMax": 55193,
+          "ariaCurrentText": "01Звезда на тротуаре",
+          "ariaCurrentHref": "#truman-article-method",
+          "geometryActiveId": null,
+          "targetTop": null,
+          "readingLine": 236,
+          "h2Count": 17
+        },
+        {
+          "frac": 0.25,
+          "scrollY": 10875,
+          "scrollMax": 55193,
+          "ariaCurrentText": "03Мечта, страх и люди, котор",
+          "ariaCurrentHref": "#truman-article-cast",
+          "geometryActiveId": "truman-article-cast-title",
+          "targetTop": 54,
+          "readingLine": 236,
+          "h2Count": 17
+        },
+        {
+          "frac": 0.5,
+          "scrollY": 24125,
+          "scrollMax": 55193,
+          "ariaCurrentText": "04Любовь и дружба, в которых",
+          "ariaCurrentHref": "#truman-article-bonds",
+          "geometryActiveId": "truman-article-bonds-title",
+          "targetTop": -8756,
+          "readingLine": 236,
+          "h2Count": 17
+        },
+        {
+          "frac": 0.75,
+          "scrollY": 37780,
+          "scrollMax": 55193,
+          "ariaCurrentText": "08Кто виноват и в чём",
+          "ariaCurrentHref": "#truman-article-morality",
+          "geometryActiveId": "truman-article-morality-title",
+          "targetTop": -1864,
+          "readingLine": 236,
+          "h2Count": 17
+        },
+        {
+          "frac": 1,
+          "scrollY": 51763,
+          "scrollMax": 55193,
+          "ariaCurrentText": "10Вопрос остаётся",
+          "ariaCurrentHref": "#truman-article-verdict",
+          "geometryActiveId": "truman-article-verdict-title",
+          "targetTop": -44,
+          "readingLine": 236,
+          "h2Count": 17
+        }
+      ],
+      "preState": {
+        "scrollY": 0,
+        "scrollMax": 55193,
+        "scrollHeight": 56037,
+        "scrollPaddingTop": "72px",
+        "headerHeight": 64,
+        "docOverflowX": 0
+      },
+      "triggerFound": true,
+      "clickToCaptureMs": 556,
+      "panel": {
+        "classNames": [
+          "readingOutlineSlot",
+          "readingOutline",
+          "readingOutlineTrigger",
+          {},
+          "readingOutlineWord",
+          "readingOutlineRail"
+        ],
+        "visibleLinks": [
+          {
+            "i": 0,
+            "text": "01Звезда на тротуаре",
+            "cls": "",
+            "ariaCurrent": "location",
+            "href": "#truman-article-method",
+            "rect": [
+              21,
+              147,
+              348,
+              52
+            ]
+          },
+          {
+            "i": 1,
+            "text": "02Когда привычный мир начинает п",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-machine",
+            "rect": [
+              21,
+              208,
+              348,
+              73
+            ]
+          },
+          {
+            "i": 2,
+            "text": "03Мечта, страх и люди, которым в",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-cast",
+            "rect": [
+              21,
+              291,
+              348,
+              52
+            ]
+          },
+          {
+            "i": 3,
+            "text": "04Любовь и дружба, в которых нел",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-bonds",
+            "rect": [
+              21,
+              352,
+              348,
+              73
+            ]
+          },
+          {
+            "i": 4,
+            "text": "05Мир как реквизит: три предмета",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-props",
+            "rect": [
+              21,
+              435,
+              348,
+              73
+            ]
+          },
+          {
+            "i": 5,
+            "text": "06Как кино заставляет нас смотре",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-craft",
+            "rect": [
+              21,
+              518,
+              348,
+              73
+            ]
+          },
+          {
+            "i": 6,
+            "text": "07Дверь, море и поклон",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-decision",
+            "rect": [
+              21,
+              601,
+              348,
+              52
+            ]
+          },
+          {
+            "i": 7,
+            "text": "08Кто виноват и в чём",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-morality",
+            "rect": [
+              21,
+              662,
+              348,
+              52
+            ]
+          },
+          {
+            "i": 8,
+            "text": "09Подмена, а не аллегория",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-biblical",
+            "rect": [
+              21,
+              724,
+              348,
+              52
+            ]
+          },
+          {
+            "i": 9,
+            "text": "10Вопрос остаётся",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-verdict",
+            "rect": [
+              21,
+              785,
+              348,
+              52
+            ]
+          },
+          {
+            "i": 10,
+            "text": "11Вердикт",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#article-verdict",
+            "rect": [
+              21,
+              846,
+              348,
+              52
+            ]
+          }
+        ],
+        "containerAnchorOrder": [
+          {
+            "text": "01Звезда на тротуаре",
+            "cls": "",
+            "ariaCurrent": "location"
+          },
+          {
+            "text": "02Когда привычный мир начина",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "03Мечта, страх и люди, котор",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "04Любовь и дружба, в которых",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "05Мир как реквизит: три пред",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "06Как кино заставляет нас см",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "07Дверь, море и поклон",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "08Кто виноват и в чём",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "09Подмена, а не аллегория",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "10Вопрос остаётся",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "11Вердикт",
+            "cls": "",
+            "ariaCurrent": null
+          }
+        ]
+      },
+      "elapsedMs": 7731
+    },
+    {
+      "level": "full",
+      "w": 1440,
+      "milestones": [
+        {
+          "frac": 0,
+          "scrollY": 0,
+          "scrollMax": 47359,
+          "ariaCurrentText": "01Звезда на тротуаре",
+          "ariaCurrentHref": "#truman-article-method",
+          "geometryActiveId": null,
+          "targetTop": null,
+          "readingLine": 252,
+          "h2Count": 17
+        },
+        {
+          "frac": 0.25,
+          "scrollY": 9332,
+          "scrollMax": 47359,
+          "ariaCurrentText": "02Когда привычный мир начина",
+          "ariaCurrentHref": "#truman-article-machine",
+          "geometryActiveId": "truman-article-machine-title",
+          "targetTop": -4432,
+          "readingLine": 252,
+          "h2Count": 17
+        },
+        {
+          "frac": 0.5,
+          "scrollY": 20672,
+          "scrollMax": 47359,
+          "ariaCurrentText": "04Любовь и дружба, в которых",
+          "ariaCurrentHref": "#truman-article-bonds",
+          "geometryActiveId": "truman-article-bonds-title",
+          "targetTop": -6322,
+          "readingLine": 252,
+          "h2Count": 17
+        },
+        {
+          "frac": 0.75,
+          "scrollY": 32593,
+          "scrollMax": 47359,
+          "ariaCurrentText": "08Кто виноват и в чём",
+          "ariaCurrentHref": "#truman-article-morality",
+          "geometryActiveId": "truman-article-decision-title",
+          "targetTop": -4068,
+          "readingLine": 252,
+          "h2Count": 17
+        },
+        {
+          "frac": 1,
+          "scrollY": 44268,
+          "scrollMax": 47359,
+          "ariaCurrentText": "09Подмена, а не аллегория",
+          "ariaCurrentHref": "#truman-article-biblical",
+          "geometryActiveId": "truman-article-biblical-title",
+          "targetTop": -1957,
+          "readingLine": 252,
+          "h2Count": 17
+        }
+      ],
+      "preState": {
+        "scrollY": 0,
+        "scrollMax": 47359,
+        "scrollHeight": 48259,
+        "scrollPaddingTop": "86px",
+        "headerHeight": 78,
+        "docOverflowX": 0
+      },
+      "triggerFound": true,
+      "clickToCaptureMs": 568,
+      "panel": {
+        "classNames": [
+          "readingOutlineSlot",
+          "readingOutline",
+          "readingOutlineTrigger",
+          {},
+          "readingOutlineWord",
+          "readingOutlineRail"
+        ],
+        "visibleLinks": [
+          {
+            "i": 0,
+            "text": "01Звезда на тротуаре",
+            "cls": "",
+            "ariaCurrent": "location",
+            "href": "#truman-article-method",
+            "rect": [
+              1081,
+              161,
+              338,
+              52
+            ]
+          },
+          {
+            "i": 1,
+            "text": "02Когда привычный мир начинает п",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-machine",
+            "rect": [
+              1081,
+              222,
+              338,
+              73
+            ]
+          },
+          {
+            "i": 2,
+            "text": "03Мечта, страх и люди, которым в",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-cast",
+            "rect": [
+              1081,
+              305,
+              338,
+              73
+            ]
+          },
+          {
+            "i": 3,
+            "text": "04Любовь и дружба, в которых нел",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-bonds",
+            "rect": [
+              1081,
+              388,
+              338,
+              73
+            ]
+          },
+          {
+            "i": 4,
+            "text": "05Мир как реквизит: три предмета",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-props",
+            "rect": [
+              1081,
+              471,
+              338,
+              73
+            ]
+          },
+          {
+            "i": 5,
+            "text": "06Как кино заставляет нас смотре",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-craft",
+            "rect": [
+              1081,
+              554,
+              338,
+              73
+            ]
+          },
+          {
+            "i": 6,
+            "text": "07Дверь, море и поклон",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-decision",
+            "rect": [
+              1081,
+              637,
+              338,
+              52
+            ]
+          },
+          {
+            "i": 7,
+            "text": "08Кто виноват и в чём",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-morality",
+            "rect": [
+              1081,
+              698,
+              338,
+              52
+            ]
+          },
+          {
+            "i": 8,
+            "text": "09Подмена, а не аллегория",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-biblical",
+            "rect": [
+              1081,
+              759,
+              338,
+              52
+            ]
+          },
+          {
+            "i": 9,
+            "text": "10Вопрос остаётся",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#truman-article-verdict",
+            "rect": [
+              1081,
+              821,
+              338,
+              52
+            ]
+          },
+          {
+            "i": 10,
+            "text": "11Вердикт",
+            "cls": "",
+            "ariaCurrent": null,
+            "href": "#article-verdict",
+            "rect": [
+              1081,
+              882,
+              338,
+              52
+            ]
+          }
+        ],
+        "containerAnchorOrder": [
+          {
+            "text": "01Звезда на тротуаре",
+            "cls": "",
+            "ariaCurrent": "location"
+          },
+          {
+            "text": "02Когда привычный мир начина",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "03Мечта, страх и люди, котор",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "04Любовь и дружба, в которых",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "05Мир как реквизит: три пред",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "06Как кино заставляет нас см",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "07Дверь, море и поклон",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "08Кто виноват и в чём",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "09Подмена, а не аллегория",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "10Вопрос остаётся",
+            "cls": "",
+            "ariaCurrent": null
+          },
+          {
+            "text": "11Вердикт",
+            "cls": "",
+            "ariaCurrent": null
+          }
+        ]
+      },
+      "elapsedMs": 7854
+    }
+  ]
+}

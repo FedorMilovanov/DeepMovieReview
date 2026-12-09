@@ -1,0 +1,34 @@
+[
+  {
+    "level": "none",
+    "w": 390,
+    "iters": 3,
+    "scrollY": 4821,
+    "scrollMax": 4821,
+    "active": "01Звезда на тротуаре"
+  },
+  {
+    "level": "none",
+    "w": 1440,
+    "iters": 3,
+    "scrollY": 4571,
+    "scrollMax": 4571,
+    "active": "01Звезда на тротуаре"
+  },
+  {
+    "level": "full",
+    "w": 390,
+    "iters": 3,
+    "scrollY": 55193,
+    "scrollMax": 55193,
+    "active": "11Вердикт"
+  },
+  {
+    "level": "full",
+    "w": 1440,
+    "iters": 3,
+    "scrollY": 47359,
+    "scrollMax": 47359,
+    "active": "11Вердикт"
+  }
+]
