@@ -19,10 +19,10 @@ const LABELS: Record<SpoilerLevel, string> = {
 // names the level with; a second wording here would be a second promise.
 const WARNINGS: Record<SpoilerLevel, string | undefined> = {
   NONE: undefined,
-  MINOR: "откроет ранние повороты",
-  MAJOR: "откроет середину фильма",
-  ENDING: "раскроет финал",
-  FULL: "раскроет весь разбор",
+  MINOR: "ранние повороты",
+  MAJOR: "середина фильма",
+  ENDING: "развязка и финал",
+  FULL: "весь разбор целиком",
 };
 
 // Use ordinary document navigation for a spoiler boundary: the next view is the
