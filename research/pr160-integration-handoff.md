@@ -438,3 +438,11 @@ Fresh attempt to re-run the Gitleaks differential on current `main`, recorded ho
 - Fetched `main` (`c54249a`) into a disposable repo: 166 reachable commits. `.gitleaks.toml` SHA-256 `80be666dd26a6e4f8995637031978890894411ef92cfef30e6846b51e91b916f` (matches the value recorded for the merged config). These two facts were directly observed.
 - Could not obtain a Gitleaks binary: `npm install gitleaks@8.30.1` failed (no matching version; npm `gitleaks` only has 1.0.0), and the GitHub release asset host `release-assets.githubusercontent.com` is not reachable from this environment (SSL connect error). No scanner was run, so no fresh Gitleaks counts are claimed in this pass.
 - The earlier differential results remain in this handoff as previously recorded observations; they were not re-observed here. Temporary repo removed. No project sources, PR, or `main` modified.
+
+## WARDEN: fresh re-verification of #153 draft markers (2026-12-09 ~03:10 UTC)
+
+Fresh pass on still-open PR #153 exact head `06c699adcee45154031607ea92bf3fc832252693` (observed via API as OPEN at start of pass). Only facts observed in this pass:
+
+- Downloaded codeload `06c699a`; Next 16.4.5. Node 24.23.0 clean install. `DMR_PREVIEW_CONTENT_ENABLED=true` production build PASS. Route table shows `/films` static.
+- Inspected prerendered static files: `.next/server/app/films.html` contains `Форсаж` 2x, `Second Fixture` 2x, `the-fast-and-the-furious` 2x, `second-fixture` 2x, `В разработке` 0x. `.next/server/app/index.html` (root) contains 0 of all five markers.
+- This freshly confirms that on #153 the static `/films` output embeds draft markers while static root does not. Runtime-off HTTP replay was not performed in this pass and is not claimed. Temporary checkout removed. No project sources, PR, or `main` modified.
