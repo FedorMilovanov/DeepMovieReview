@@ -1,3 +1,24 @@
+diff --git a/src/app/films/[slug]/page.tsx b/src/app/films/[slug]/page.tsx
+index f5d2168..178cb55 100644
+--- a/src/app/films/[slug]/page.tsx
++++ b/src/app/films/[slug]/page.tsx
+@@ -100,9 +100,13 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps)
+     number: kitchenDefinition.number,
+     title: kitchenDefinition.title,
+     line: "Один жест. Три адресата. Версия, возражение и предел вывода.",
+-    note: kitchenOpen
+-      ? "Около десяти минут · материал середины фильма"
+-      : `Откроется на уровне «${spoilerLevelName(kitchenDefinition.minSpoilerLevel)}» — это ваш выбор`,
++    // The invitation lives inside a MAJOR-gated article section, so it is only
++    // ever visible at or above MAJOR, and this session's gate is MAJOR: whoever
++    // sees it has already paid. "материал середины фильма" was a level name
++    // hardcoded as if it described this chapter — it would stay "середина"
++    // whatever the definition says. Measured on main c54249a: the invite renders
++    // at MAJOR and FULL only, both saying "материал середины фильма".
++    note: `Около десяти минут · ${spoilerLevelName(kitchenDefinition.minSpoilerLevel)}`,
+     timecode: formatTimecode(kitchenDefinition.opening.timecodeSeconds),
+   } : undefined;
+   const visibleModules = getVisibleFilmModules(modules, spoilerLevel);
 diff --git a/src/app/films/[slug]/study/[studyId]/page.tsx b/src/app/films/[slug]/study/[studyId]/page.tsx
 index b468e83..d50707c 100644
 --- a/src/app/films/[slug]/study/[studyId]/page.tsx
@@ -826,7 +847,7 @@ diff --git a/tests/study-door-price.test.ts b/tests/study-door-price.test.ts
 new file mode 100644
 --- /dev/null
 +++ b/tests/study-door-price.test.ts
-@@ -0,0 +1,143 @@
+@@ -0,0 +1,194 @@
 +import test from "node:test";
 +import assert from "node:assert/strict";
 +import { createElement } from "react";
@@ -969,6 +990,57 @@ new file mode 100644
 +  const source = studyRouteSource();
 +  assert.ok(source.includes("откроется на уровне"), "the threshold page must say which level opens the study");
 +  assert.ok(source.includes("на вашем сейчас закрыто"), "and that it is closed at the reader's own level");
++});
++
++// §32-bis, third instance of the same class: the kitchen-session invitation on
++// the film page. Measured on main `c54249a` in the browser (preview build,
++// Chromium 153): the invite renders only at MAJOR and FULL, because its host
++// block sits inside a MAJOR article section, and at both levels it printed
++// "Около десяти минут · материал середины фильма". So its `kitchenOpen ? … : …`
++// branch could never be false — and "материал середины фильма" is a level name
++// (MAJOR's own name) written as if it described the chapter.
++// Comments are stripped: the file legitimately quotes the old phrase to explain
++// why it was wrong, and a gate that fails on its own explanation is useless.
++const filmPageSource = () =>
++  readFileSync("src/app/films/[slug]/page.tsx", "utf8")
++    .split("\n")
++    .filter((line) => !line.trim().startsWith("//"))
++    .join("\n");
++
++test("the session invitation describes its price from the session's own level", () => {
++  const source = filmPageSource();
++  assert.ok(
++    !source.includes("материал середины фильма"),
++    "the invitation may not hardcode MAJOR's level name as a description of the chapter",
++  );
++  assert.ok(
++    source.includes("note: `Около десяти минут · ${spoilerLevelName(kitchenDefinition.minSpoilerLevel)}`"),
++    "the note must derive the level from the session definition",
++  );
++});
++
++test("the invitation's host block is never gated below the session it invites to", () => {
++  // Why the branch above was dead: the block lives in a MAJOR section and the
++  // session's gate is MAJOR, so the invite can only render at or above MAJOR.
++  // If either side moves, this test says so instead of leaving a silent dead
++  // branch behind.
++  const article = readFileSync("src/data/films/the-truman-show-article.ts", "utf8").split("\n");
++  const session = readFileSync("src/data/films/the-truman-show-kitchen-session.ts", "utf8");
++  const blockLine = article.findIndex((line) => line.includes('"truman-article-bonds-anchors"'));
++  assert.ok(blockLine > 0, "the host block must still exist in the article");
++  const rank: Record<string, number> = { NONE: 0, MINOR: 1, MAJOR: 2, ENDING: 3, FULL: 4 };
++  const sectionLevel = article
++    .slice(0, blockLine)
++    .map((line) => /spoilerLevel: "(\w+)"/.exec(line)?.[1])
++    .filter((level): level is string => Boolean(level))
++    .pop();
++  const sessionLevel = /minSpoilerLevel: "(\w+)"/.exec(session)?.[1];
++  assert.ok(sectionLevel && sessionLevel, "both levels must be readable");
++  assert.ok(
++    rank[sectionLevel] >= rank[sessionLevel],
++    `the host block (${sectionLevel}) must not open below the session gate (${sessionLevel}), ` +
++      "or the invitation is a door that raises the level without saying so",
++  );
 +});
 diff --git a/tests/absence-notice-render.test.ts b/tests/absence-notice-render.test.ts
 new file mode 100644
