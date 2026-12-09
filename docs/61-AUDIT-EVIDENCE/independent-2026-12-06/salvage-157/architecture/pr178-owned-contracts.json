@@ -1,0 +1,59 @@
+{
+  "pr": 178,
+  "candidate": "205e11e57aa812094fd5a524031f2baee02df504",
+  "base": "c54249a5d365587992cf62007021a0d0a901b52e",
+  "selectedSuites": [
+    "tests/evidence-transfer.test.mjs",
+    "tests/interrupted-reader-diagnostics.test.mjs",
+    "tests/ledger-status-contract.test.mjs"
+  ],
+  "results": {
+    "tests": 29,
+    "pass": 29,
+    "fail": 0
+  },
+  "acceptedPackagePaths": [
+    {
+      "path": "scripts/lib/native-safari.mjs",
+      "byteEqualMain": true,
+      "sha256": "4985e289debacae291b0d7147d14c8874ad193920d31ab8d68295f1b06efb0e2"
+    },
+    {
+      "path": "scripts/lib/evidence-publisher.mjs",
+      "byteEqualMain": true,
+      "sha256": "c039c372874de76765ced84b899c0205b2a098fb3d7b2d5a5612c2e71f302c6c"
+    },
+    {
+      "path": "tests/evidence-transfer.test.mjs",
+      "byteEqualMain": true,
+      "sha256": "0cd44be61bd6c25ac7bd93e2aab328bc5bc3d959c43b4b640fbfc2ec6d1e7a11"
+    },
+    {
+      "path": "package.json",
+      "byteEqualMain": true,
+      "sha256": "ef5ce8702962185ed49fffeb0a6655ac1a5d20ebf3e0464f4c92d35d67dbe72e"
+    },
+    {
+      "path": "scripts/report-interrupted-reader.mjs",
+      "byteEqualMain": true,
+      "sha256": "11555895bda359023cae5752a000c041aa3be6a579ec7b15681fef2eea382e26"
+    },
+    {
+      "path": "tests/interrupted-reader-diagnostics.test.mjs",
+      "byteEqualMain": true,
+      "sha256": "8b8b242069808108544fed6189b2c5ccbf2dabea504932f1979accb3dbad7bcd"
+    },
+    {
+      "path": "src/lib/evidence-review.ts",
+      "byteEqualMain": true,
+      "sha256": "2482151852b609311815d09fa314f3f9335a52f61ee2681fa5fcdb0a14f49a11"
+    },
+    {
+      "path": "tests/ledger-status-contract.test.mjs",
+      "byteEqualMain": true,
+      "sha256": "a42640d5eed3ed6f99d40b4b6477171bca86f8b56869717510005d80e2918734"
+    }
+  ],
+  "context": "Partial exact PR178 archive, fixture cwd, isolated detached git metadata points at exact candidate, existing object alternates, no new branch",
+  "limits": "No npm install/full npm test/build/browser/audit fault-injection/real GitHub publish/deploy; tests use their own simulated Checks API. Does not certify the changed accessibility or contrast implementation."
+}
