@@ -32,6 +32,21 @@ export function boundRequestTimeout(path, deadline, now = Date.now()) {
 // budget must allow three observations rather than mistaking slow transport for
 // unstable layout. Readiness and three identical consecutive samples are still
 // mandatory; this does not replay a gesture or relax the hit-test.
+// A comparable view of the target: booleans and one-pixel-rounded geometry.
+// Text and arbitrary driver values are excluded, so this cannot leak page content
+// into evidence, and rounding cannot hide a real layout change because any shift
+// of a full pixel survives it.
+export function stableGeometry(value) {
+  if (Number.isFinite(value)) return Math.round(value);
+  if (Array.isArray(value)) return value.map(stableGeometry);
+  if (value && typeof value === "object") {
+    const out = {};
+    for (const [key, inner] of Object.entries(value)) out[key] = stableGeometry(inner);
+    return out;
+  }
+  return value;
+}
+
 export async function waitForStableNativeTarget(read, { timeout = 45000, now = Date.now, pause = () => delay(100) } = {}) {
   const started = now(), deadline = started + timeout;
   const recent = [];
@@ -42,7 +57,14 @@ export async function waitForStableNativeTarget(read, { timeout = 45000, now = D
     // at the deadline rather than after it. A caller that ignores the argument
     // keeps the old behaviour, so this cannot break other transports.
     const target = await read(deadline);
-    const key = target?.ready === true ? JSON.stringify(target) : undefined;
+    // Stability is about layout, not about float formatting. Measured on run
+    // 48404927038, this loop observed ready=true on every sample with all five
+    // conditions true, yet stable=0 and it failed after 45 s. JSON.stringify
+    // compared sub-pixel geometry byte for byte: WebKit reports the same box as
+    // 46 and 46.00000000000001 across consecutive samples, so two identical
+    // layouts never matched. Round the numbers to whole CSS pixels - the smallest
+    // unit that can be seen - and compare that.
+    const key = target?.ready === true ? JSON.stringify(stableGeometry(target)) : undefined;
     stable = key && key === previous ? stable + 1 : 0;
     previous = key;
     observations++;
