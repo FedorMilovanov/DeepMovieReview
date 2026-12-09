@@ -299,6 +299,18 @@ and false of the file: `дожд` occurs 5 times in the payload at `ac593be` and
 before the click — stands; the wording does not, and the next audit would look in the
 wrong place.
 
+**Accepted, and re-proved on a newer head before saying so.** MAX ruled the two fixes
+in "as is" (`7555076092`, item 2). By then the pilot branch had moved again, to
+`3e9f685`, so "applies as is" was measured rather than assumed: both anchors still
+occur exactly once there, neither defect is fixed there, and the patch applied to that
+file scores 3/3 on the same probe while the unpatched file fails on the label.
+
+The third edit MAX took (PRISM's, hide the whole stub `section.chap` instead of only
+`.gate`) was checked for interference rather than assumed compatible: `#openSlot` is a
+separate `<section id="openSlot" hidden>` outside that section, and the added code
+touches only `.gate` and the slot. Both edits applied together still score 3/3, and
+the order between them does not matter.
+
 Worth stating plainly for whoever owns that gate: the payload is 44 084 base64
 characters (**18,9 %** of the page) carrying a **170-word** chapter. Base64 keeps the
 chapter out of Ctrl+F and out of the visible text; it does not keep it out of the
