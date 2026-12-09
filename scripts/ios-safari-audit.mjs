@@ -37,20 +37,32 @@ const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "star
 // A refused connection here is an audit-harness failure, so it is asserted with
 // a named error and the server's own output, instead of surfacing later as a
 // misleading "baseline" failure from whichever fetch happens to be first.
+// Readiness gate. NOTE: only the HTTP status is carried out of this function -
+// never the fetch error text. That is deliberate. CodeQL flagged
+// `js/http-to-file-access` here (flow: fetch -> response -> writeFileSync of
+// summary.json) and the finding was correct in shape: the response's error
+// message is network-derived text, and letting it reach the written report is an
+// untrusted-data-to-file path even when the file is a CI artifact. The status is
+// an integer this module chooses, so the report keeps the diagnostic value
+// ("the port answered 503" vs "it never answered") without carrying bytes from
+// the network into a written file.
 async function waitForHostServer(url, { attempts = 60, delayMs = 500 } = {}) {
-  let last;
+  let lastStatus = null, sawRefusal = false;
   for (let attempt = 0; attempt < attempts; attempt++) {
     if (server.exitCode !== null) {
-      throw new Error(`The preview server exited (code ${server.exitCode}) before it served ${url}`);
+      throw new Error(`The preview server exited (code ${Number(server.exitCode)}) before it served ${url}`);
     }
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(2000) });
-      if (response.ok) return response.status;
-      last = `HTTP ${response.status}`;
-    } catch (error) { last = error.message; }
+      if (response.ok) return Number(response.status);
+      lastStatus = Number(response.status);
+    } catch { sawRefusal = true; }
     await new Promise(resolve => setTimeout(resolve, delayMs));
   }
-  throw new Error(`The preview server never served ${url} within ${attempts * delayMs} ms (last: ${last})`);
+  const detail = lastStatus === null ? "no HTTP response (connection refused or timed out)"
+    : `last HTTP status ${lastStatus}`;
+  throw new Error(`The preview server never served ${url} within ${attempts * delayMs} ms: ${detail}` +
+    (sawRefusal ? "; at least one attempt was refused" : ""));
 }
 const systemEnv = { ...process.env };
 delete systemEnv.DEVELOPER_DIR;

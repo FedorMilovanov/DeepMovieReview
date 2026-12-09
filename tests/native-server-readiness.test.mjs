@@ -32,8 +32,28 @@ test("the preview server readiness is awaited before the first fetch", () => {
   assert.ok(gate !== -1 && firstRoute !== -1, "both anchors must exist");
   assert.ok(gate < firstRoute, "readiness must be proven before the first native navigation");
   // A dead server must be a named error, not a mystery baseline failure later.
-  assert.match(source, /exited \(code \$\{server\.exitCode\}\) before it served/,
+  assert.match(source, /exited \(code \$\{Number\(server\.exitCode\)\}\) before it served/,
     "a dead preview server must be reported as itself");
+});
+
+test("no network-derived text reaches the written evidence", () => {
+  // CodeQL flagged js/http-to-file-access on the first version of this gate:
+  // `catch (error) { last = error.message }` put a fetch error's text into a
+  // value that ends up in summary.json. The finding was right in shape - it is
+  // an untrusted-data-to-file path even though the file is a CI artifact - so
+  // the gate now carries only an integer status and its own booleans.
+  const source = readFileSync(AUDIT, "utf8");
+  const gate = source.slice(source.indexOf("async function waitForHostServer"),
+    source.indexOf("const systemEnv"));
+  assert.ok(gate.length > 0, "the gate must be findable");
+  assert.doesNotMatch(gate, /error\.message/,
+    "a fetch error's text must not be carried out of the gate");
+  assert.doesNotMatch(gate, /last = /,
+    "the gate must not accumulate network-derived strings");
+  assert.match(gate, /catch \{ sawRefusal = true; \}/,
+    "a refusal is recorded as a boolean, not as text");
+  assert.match(gate, /lastStatus = Number\(response\.status\)/,
+    "an HTTP status is carried as a number");
 });
 
 test("negative control: the gate is not satisfied by an unawaited call", () => {
