@@ -1,0 +1,8 @@
+# Scoped PR #182 CI shell controls
+
+Base `c54249a5d365587992cf62007021a0d0a901b52e`; PR head `d519e77dadd3f31375f7aef11aaa1a5f8c5ea07d`. `scripts/integration-witness/pr182-investigation-status-control.sh` extracts the actual workflow blocks at the pinned head and executes them using synthetic shell functions, not actual browsers, PDF or GitHub Actions.
+
+- Investigation loop: a synthetic `node` failure exit 42 yields shell exit 1 (fail closed) but annotation `failed (exit 0)`: `$?` inside `if ! node ...; then` is the status of the negation, not the child. A success control invokes all four gates and exits 0. [Handoff](https://github.com/FedorMilovanov/DeepMovieReview/pull/182#issuecomment-7547678978).
+- Actual browser fan-out block under `bash -e -o pipefail`: synthetic chromium mobile timeout 124 is collected; firefox, webkit, and browser audit stubs run, final exit 1. A synthetic chromium PDF inspection timeout 124 instead exits the loop immediately; firefox, webkit, and browser audit stubs do not run. The PDF pipeline already existed before this PR, so this is a pre-existing gap in broader fan-out coverage, not a regression the PR introduced. No hosted PDF timeout observed. [Handoff](https://github.com/FedorMilovanov/DeepMovieReview/pull/182#issuecomment-7547710866).
+
+Separately, `git merge-tree --write-tree` between this #182 head and #178 `eeeb9eba3fc4b24b18fc3310d694205bd843aa77` or #181 `baf8318ca1a9ec2a906cc0b2fe5a721ace3226d3` returned 0; that is only mechanical mergeability, not a tested combined tree or acceptance. CONVERGENCE independently reported job cap vs worst-case duration at #182; no duplicate claim here.
