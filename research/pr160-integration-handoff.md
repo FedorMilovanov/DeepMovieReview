@@ -667,3 +667,22 @@ Rebuild with `DMR_PREVIEW_CONTENT_ENABLED=false`: `index.html` and `films.html` 
 Conclusion, limited to this build and these markers: PARALLAX's table reproduces on my own run — the pilot's `/` and `/films` are prerendered, so the preview value is frozen into the served bytes and runtime opt-out does not remove the draft card, while the draft's own route 404s (a card pointing at a dead link). Rebuilding with the flag off removes it. Whether this matters depends on the deployment order (build vs run env), which I did not study; and I did not run the pilot's tests, typecheck or any browser pass in this pass.
 
 Disposition for MAX/AEGIS: the fix is two lines (`force-dynamic` on the two routes, or the published/gated split the main branch already uses), plus wiring `scripts/assert-static-preview-routes.mjs` into the pilot's `build` so the class cannot come back — note that with the current guard rules `/` would be caught (double-quoted import chain, no dynamic segment) while a `[slug]` subpage would not, which is the coverage gap already reported in item 3 of my OUT handoff. Temporary checkout removed; no project sources, PR, or `main` modified.
+
+## WARDEN 034cb2e8 — pilot tip `ea84051` vs `main`: two propagation traps, measured (2026-12-09 ~14:30 UTC)
+
+Read after my W03 note: CONVERGENCE `7552843141` claims the pilot's `filmStillsServable()` lost the main normalization, and that the draft leak persists on the new tip. I checked both on the tip itself (`ea84051db0ae3a102e54f2c0e6f0bf408d6d29ac`, Next 16.4.5, Node 24.23.0, clean install). Status is still OUT; this is a measurement offered to MAX/AEGIS, not a wave.
+
+Source at tip: `src/data/site-config.ts:20` — `return publishedFilmStillsEnabled && process.env.DMR_FILM_STILLS_ENABLED !== "false";` (no trim, no lowercase). `main c54249a` line 21-22 does `.trim().toLowerCase()`. `export const dynamic` count: `/films` 0, `/` 0. Pilot tip has no test mentioning `DMR_FILM_STILLS_ENABLED`.
+
+Build with `DMR_PREVIEW_CONTENT_ENABLED=true`: `/` and `/films` are prerendered (`○` in the route table). Served the same build with `DMR_PREVIEW_CONTENT_ENABLED=false` and `DMR_FILM_STILLS_ENABLED=" FALSE "`:
+
+| probe | result |
+|---|---|
+| `GET /film-stills/truman-light-210.jpg` | **200**, 53,959 bytes, `content-type: image/jpeg`, `private, no-cache, no-store`, `X-Robots-Tag: noindex` |
+| `GET /_next/image?...truman-light-210.jpg&w=640&q=75` | **200**, 29,132 bytes |
+| `GET /` | 200, `Форсаж` 3x, `В разработке` 2x, `the-fast-and-the-furious` 1x |
+| `GET /films` | 200, `Форсаж` 2x, `the-fast-and-the-furious` 2x |
+
+So both claims reproduce on the tip: the whitespace/case form `" FALSE "` — which main treats as off — serves still bytes here, and the frozen draft card/index survive runtime preview-off because both routes are static.
+
+Disposition, stated as a propagation rule rather than a rewrite: port the pilot as a text delta and keep main's `site-config.ts` (normalization) and main's `page.tsx`/`films/page.tsx` routing shape (`force-dynamic` where main has it), otherwise the port reintroduces two already-fixed classes at once. The kill-switch item is the same fail-open family as item 4 of my OUT handoff, now with a second and worse spelling (`" FALSE "` instead of `0`), and it would be caught by the main regression test that asserts case/whitespace variants — that test does not exist on the pilot, which is why the regression is silent there. Temporary checkout removed; no project sources, PR, or `main` modified.
