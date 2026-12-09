@@ -71,3 +71,23 @@ test("the XCTest ceiling fits inside the job budget with room to report", () => 
   assert.ok(everythingElse + 2 * ceilingMinutes + publishingAfter <= cap,
     `${ceilingMinutes} min ceiling counted twice does not fit the ${cap} min job cap`);
 });
+
+test("the XCTest ceiling is above every ceiling measured to be insufficient", () => {
+  // The check above is an upper bound only: it is satisfied by 8, 11 and 15
+  // minutes alike, so by itself it silently permits shrinking the ceiling until
+  // the test can never pass. Verified by mutation: setting 15 -> 8 minutes keeps
+  // all three tests green.
+  //
+  // The lower bound is evidence, not taste. docs/90 records a ceiling of
+  // 660000 ms (11 min) ending in BUILD INTERRUPTED while still preparing the
+  // UI-test runner frameworks - the suite had not begun. docs/92 records 660000
+  // ms interrupting the suite after testNativeScrollAndRail. A ceiling that has
+  // measurably killed the run before completion twice cannot be the ceiling.
+  const source = readFileSync(GESTURE, "utf8");
+  const ceilingMinutes = Number(source.match(/const timeoutMs = (\d+) \* 60 \* 1000;/)?.[1]);
+  assert.ok(Number.isFinite(ceilingMinutes), "the XCTest ceiling must be readable as whole minutes");
+  const MEASURED_INSUFFICIENT_MINUTES = 11; // 660000 ms, docs/90 and docs/92
+  assert.ok(ceilingMinutes > MEASURED_INSUFFICIENT_MINUTES,
+    `a ${ceilingMinutes} min ceiling is not above the ${MEASURED_INSUFFICIENT_MINUTES} min ` +
+    "ceiling that already killed the run twice before the suite finished");
+});
