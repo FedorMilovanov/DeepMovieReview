@@ -37,6 +37,7 @@ try {
       buildDir + "/tests/absence-notice-render.test.js",
       buildDir + "/tests/study-door-price.test.js",
       buildDir + "/tests/reading-outline-coverage.test.js",
+      buildDir + "/tests/reading-outline-position.test.js",
     ]);
   }
 } finally {

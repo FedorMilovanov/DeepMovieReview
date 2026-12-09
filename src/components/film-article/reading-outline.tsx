@@ -3,6 +3,7 @@
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useHydrated } from "@/lib/use-hydrated";
+import { currentSectionId, isAtDocumentEnd, readingLine } from "@/lib/reading-outline-position";
 
 type ReadingSection = { id: string; number: number; heading: string };
 
@@ -28,13 +29,18 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
       const margin = first ? parseFloat(getComputedStyle(first).scrollMarginBlockStart) || 0 : 0;
       // Native anchors combine scroll-padding and scroll-margin. Honour their
       // real landing line even in a short landscape viewport, not a magic y.
-      const line = Math.min(window.innerHeight - 1, Math.max(window.innerHeight * 0.28, padding + margin + 1));
-      let current = sections[0]?.id ?? "";
-      for (const { id } of sections) {
-        const section = document.getElementById(id);
-        if (section && section.getBoundingClientRect().top <= line) current = id;
-      }
-      setActive(current);
+      const line = readingLine(window.innerHeight, padding, margin);
+      setActive(currentSectionId(
+        sections.flatMap(({ id }) => {
+          const section = document.getElementById(id);
+          return section ? [{ id, top: section.getBoundingClientRect().top }] : [];
+        }),
+        line,
+        // At the end there is nowhere further to read: the clamp can leave the
+        // last section short of the line (measured 0.9px on 273ead87 at 2000px
+        // height), and no scroll is left to cross it.
+        isAtDocumentEnd(window.scrollY, window.innerHeight, document.documentElement.scrollHeight),
+      ));
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
