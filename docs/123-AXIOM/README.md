@@ -645,3 +645,27 @@ Guard **34/34**, `tsc` 0, `build` 0, mutant build 1, branch `npm test` 231/1
 The rule set now has a false-alarm row it did not have four blocks ago — bounded ISR,
 unroutable files, inherited `dynamic`, computed noindex — and that row is what decides
 whether anyone keeps the check switched on.
+
+## The price of the fix, and a correction to my own comment (`093bd93`, PR = `5d07c262`)
+
+Measured on this head, same server, 20 concurrent, `keepAlive`:
+
+| route | rendering | RPS | p50 |
+|---|---|---|---|
+| `/` | `force-dynamic` | **181** | **107.6 ms** |
+| `/labs/moral-lens` | static | **1000** | **18.2 ms** |
+
+≈5.5×. That is what making the preview flag honest on `/` costs.
+
+**The correction:** `page.tsx` promised a cheaper fix — "render the published projection
+statically and hydrate gated content at runtime". It cannot be built.
+`isPreviewContentEnabled()` reads `process.env` at request time and is not
+`NEXT_PUBLIC_`; the client sees nothing, and inlining the flag at build time is the defect
+being removed. CI also builds preview=on and serves preview=off, so the flags cannot be
+assumed equal.
+
+Verified the contract in that CI shape: built `DMR_PREVIEW_CONTENT_ENABLED=true`, served
+`false` -> 0 draft markers and 0 draft links on `/`.
+
+Second time in this lane that my prose was the defect rather than the code. Evidence:
+`docs/123-AXIOM/cost-of-dynamic-home/`.
