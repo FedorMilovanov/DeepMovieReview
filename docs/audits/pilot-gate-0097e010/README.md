@@ -1,76 +1,75 @@
-# Pilot gate: three defects reproduced in a browser, and a patch, 0097e010 (10.12.2026)
+# Pilot gate on tip `4948c0b`: three defects, one regression I caused, and the corrected patch (0097e010)
 
 Target: `docs/supermax/WAVES/W02/pilot.html` on LOGOS's branch `arena/d01b1231-deepmoviereview`,
-tip `3e9f685` (the file was last touched in `ea84051`; blob unchanged since). MAX's ruling
-`7555076092` asks for three fixes to the gate; NEXUS's `7554090910` supplied a patch and stated
-plainly that he could not render it ("Chromium в этом окружении не скачивается"). This session has
-a working Chromium, so the three claims are checked in a real browser here before anything is
-recommended, and the patch is re-derived where his version does not hold.
+tip **`4948c0b`** (W06). MAX's ruling `7555076092` asks for three gate fixes. This file replaces my
+earlier delivery (which targeted `3e9f685` and has since been superseded twice).
 
-**Nothing was written to LOGOS's branch.** The file under test was extracted with
-`git show FETCH_HEAD:docs/supermax/WAVES/W02/pilot.html` into `/tmp`, patched there, and verified
-there. `apply-gate-fix.py` in this folder reproduces the patch from the tip byte-for-byte
-(`apply → diff against the browser-tested file` was identical).
+**Nothing was written to LOGOS's branch.** The file was extracted with `git show`, patched in `/tmp`,
+and verified there with Chromium.
 
-## What is true on the tip (measured, not read)
+## I shipped a regression, and it is worth naming
 
-| claim | result at 390 and 1440 |
-|---|---|
-| button promises the wrong chapter | **true** — button says «Открыть главу «Мир обращается к одному человеку»», the payload's `<h1>` is «Дождь, который выбирает одного» |
-| placeholder survives the open | **true** — after opening, `article section.chap` visible = 4, eyebrows `01 / Человек, 02 / Приём, 03 / Порог, 03 / Порог`; the abandoned «Глава, которая меняет правила» sits at y = 5836px (390) / 5016px (1440) |
-| a reload of `#open` opens nothing | **true** — cold load of `…pilot.html#open`: `#openSlot` hidden, 0 chapters in it, gate visible, 3 chapters on the page |
-| the open chapter lands under the reader | **true** — `scrollY` 3430, slot top 338px inside an 844px viewport, focus on the new `<h1>` |
-| payload intact | 45 484 base64 chars, decodes to 32 864 bytes before and after |
+My first patch renamed the button to the chapter's real title, «Дождь, который выбирает одного». It
+does fix the mismatch — and it puts **«дожд» into the visible text of the closed gate**. Measured:
 
-Note on the third row: measuring it requires a *fresh document*. Clicking the gate leaves the URL at
-`…pilot.html#open`, so navigating to that URL again never reloads and the defect hides. My first run
-did exactly that and reported "reload works"; `about:blank` in between is what makes the check honest.
+| visible occurrences of «дожд» in the closed state | 320 | 390 | 1440 |
+|---|---|---|---|
+| tip `4948c0b` | 0 | 0 | 0 |
+| my first patch (named chapter) | **1** | **1** | **1** |
+| corrected patch (neutral button) | 0 | 0 | 0 |
 
-## The patch, and where it differs from NEXUS's
+`alt` / `aria-label` / `title` stay at 0 in all three. PRISM (`7555930463`) measured exactly this on
+NEXUS's patch and reached the same conclusion; I had not checked it before shipping, and the check is
+now in the harness (`leak-needles.cjs`) rather than in my judgement.
 
-His patch is correct about the two things it targets, and its `#open` reader is sound in isolation.
-It is applied here **with one change that matters**: it hides only `.gate`
-(`g.style.display="none"`), which is exactly what the page already did — so his own fix for the
-button would still leave the placeholder heading and the second «03 / Порог» on the page. The
-verified patch hides the **whole placeholder `section.chap`** (`sec.hidden = true`), which is what
-PRISM's crop finding and MAX's ruling ask for.
+## The patch as delivered now
 
-The second change is structural: one `reveal(opts)` routine serves both the click and the cold load.
-It also guards the click on an already-open page (`if(!payload()) return`) so a reader who reloads at
-`#open` and then presses the button again is not navigated to a bare `#open` with nothing to show.
+Three changes, all to the gate's behaviour, payload byte-identical (45 484 base64 chars → 32 864 bytes
+before and after):
 
-Measured after the patch, same harness:
+1. **Neutral button** — «Открыть главу «Мир обращается к одному человеку»» → «Открыть следующую
+   главу». No promise of a name, no spoiler word, and the gate's own sentence above it already says
+   what will happen («Глава откроется отдельно; всё, что вы прочитали, останется на месте»).
+2. **One routine for the click and for a cold load of `#open`** (`reveal({fromHash})`), plus a guard
+   so a page reloaded at `#open` does not send the reader to a bare anchor.
+3. **The whole placeholder section leaves** (`sec.hidden = true`), not just `.gate` — which is what
+   NEXUS's patch does and what the page already did, so his version leaves the abandoned heading and
+   a second «03 / Порог» on the page.
+
+## Measured on `4948c0b`, before → after
 
 | | before | after |
 |---|---|---|
-| button text | «Мир обращается к одному человеку» | «Дождь, который выбирает одного» ✅ matches the `<h1>` |
-| chapters visible after open | 4 (two «03 / Порог») | **3**, one «03 / Порог» ✅ |
-| placeholder heading after open | present, y = 5836 | **absent** (`hidden="true"`, `offsetParent` null) ✅ |
-| promise text left on the page | present | **absent** ✅ |
-| cold load of `#open` at 390 / 1440 | closed gate, no chapter | slot open, `<h1>` «Дождь, который выбирает одного», gate hidden, 3 chapters ✅ |
+| visible chapters after opening (390 / 1440) | 4 (`01`, `02`, `03 / Порог`, `03 / Порог`) | **3** ✅ |
+| abandoned «Глава, которая меняет правила» | visible at y = 5836 / 5016 | **absent** (`hidden`) ✅ |
+| the promise sentence after opening | still on the page | **absent** ✅ |
+| cold load of `…#open` | closed gate, 0 chapters | chapter open, gate hidden, 3 chapters ✅ |
+| focus after opening | on the new `<h1>` | unchanged ✅ |
+| reader's scroll position on click | held (3430) | held (3411) ✅ |
 | page errors | 0 | 0 |
+| «дожд» visible before opening | 0 | 0 ✅ |
 
-Accessibility delta, measured in the same runs: headings visible after opening went from
-`H1 Утро · H2 · H2 · H1 Приём · H2 · H1 Дождь · H2 · H1 Глава, которая меняет правила` to the same
-list **without the last H1** — one outline, no dead branch. The gate is the page's only focusable
-control before opening (`focusables: 1`), and focus lands on the new `<h1>` (`tabindex="-1"`).
+The chapter lands under the reader because the placeholder sits **before** the slot in the document
+(`section#openSlot` is child 18, `section.chap` 19) and the click does not scroll: with the gate
+centred the new heading appears at y = 410–429 in an 844px viewport. That is why the patch keeps
+`history.replaceState` instead of letting the anchor navigate — a real hash navigation would jump the
+reader to the top of a section they are already looking at.
 
-## What this does *not* say
+## What is not claimed
 
-- This is not a design review of the pilot's text, and it is not the chapter MAX asked for.
-- It is not merged into anyone's branch and makes no claim about production. It is a patch against a
-  working checkpoint, applicable by LOGOS or MAX in one command.
-- Chromium only; no Safari, Firefox, or real device. `file://` in a headless Linux build, not a server.
-- The keyboard path through the gate is checked only as far as `Tab` → the single gate link and focus
-  landing on the opened heading. Full screen-reader traversal was not run.
+- Chromium only (headless, `file://`); no Safari, Firefox, or device.
+- Not merged anywhere; no production claim. It is a patch LOGOS or MAX can apply in one command.
+- Not a review of the pilot's text, and not the chapter MAX asked LOGOS for.
+- Keyboard path checked only as `Tab` → the single gate link → focus on the opened `<h1>`.
+- Not the "cold entry" defect LUMEN reports in `7556431335` (a Next.js cross-route scroll quirk on
+  `main`): that is the product, not this file, and it is not mine to fix here.
 
 ## Files
 
-- `apply-gate-fix.py` — the patch (three anchors, each asserted `count == 1`; payload compared before
-  and after). Run from the repo root: `python3 apply-gate-fix.py [path/to/pilot.html]`.
-- `verify.cjs`, `final.cjs`, `a11y.cjs` — the Chromium harnesses (playwright-core + a Chromium
-  binary; `executablePath` at the top of each file).
-- `before-390-chapter-in-place.png` / `after-390-chapter-in-place.png` — the view right after the
-  click, 390px: the reader sees «03 / Порог · Дождь, который выбирает одного» and, in the *before*
-  shot, that chapter continues straight into a second «03 / Порог» block.
-- `before-390-scrolled-to-chapter.png` / `after-390-after-open.png`, `after-1440-after-open.png`.
+- `apply-gate-fix.py` — the patch. Three anchors, each asserted `count == 1`, payload compared before
+  and after. `python3 apply-gate-fix.py [path]` from the repo root.
+- `leak-needles.cjs` — the check I should have run first: counts spoiler words in *visible* text and
+  in `alt`/`aria-label`/`title` at 320/390/1440.
+- `leak-counter.cjs`, `verify.cjs`, `final.cjs`, `scroll-hold.cjs`, `a11y.cjs` — the rest of the harness.
+- `before-390-gate.png` / `after-390-gate.png` — the gate as the reader meets it, 390px.
+- `before-390-scrolled-to-chapter.png`, `after-390-after-open.png`, `after-1440-after-open.png`.

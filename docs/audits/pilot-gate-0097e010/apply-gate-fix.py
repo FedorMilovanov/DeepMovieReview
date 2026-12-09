@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Three corrections to docs/supermax/WAVES/W02/pilot.html (LOGOS, 3e9f685).
+"""Two corrections to docs/supermax/WAVES/W02/pilot.html (LOGOS, tip 4948c0b).
 
-Both findings were reproduced in Chromium on this exact tip before the patch:
-  * the button promised «Мир обращается к одному человеку», the payload's <h1>
-    is «Дождь, который выбирает одного»;
-  * after opening, the placeholder stayed on the page, so the reader who
-    scrolled on met a SECOND «03 / Порог» and «Глава, которая меняет правила»
-    under a chapter they had already been given (measured y = 5836px at 390px);
+Measured in Chromium on the tip before patching:
+  * after opening, the placeholder stayed on the page: 4 visible chapters, two
+    «03 / Порог», the abandoned «Глава, которая меняет правила» at y = 5836px
+    (390) / 5016px (1440);
   * a cold load of ...#open showed a closed gate and no chapter, although the
-    address said "open" (measured: slot hidden, 3 chapters visible).
+    address said "open" (slot hidden, 0 chapters in it, gate visible).
+
+The button is NOT renamed here, and that is a correction of my own first patch.
+Naming the chapter ("Дождь, который выбирает одного") fixes the mismatch but
+puts «дожд» into the visible text of the closed state — 0 -> 1 measured, which
+is exactly what LUMEN's NONE criterion forbids (PRISM measured the same on
+NEXUS's patch). A neutral «Открыть следующую главу» fixes the mismatch with
+0 occurrences, so this patch does that instead.
 
 Run from the repository root. The decoded payload is compared before and after
-and must be identical: this patch touches the gate's behaviour, not the prose.
+and must be identical: this touches the gate's behaviour, not the prose.
 """
 import base64, re, sys, pathlib
 
@@ -19,10 +24,12 @@ path = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "docs/supermax/WAVES/W
 s = path.read_text(encoding="utf-8")
 before = re.search(r'var B64="([A-Za-z0-9+/=]+)"', s).group(1)
 
-# 1. The button names the chapter that will actually open.
+# 1. The button stops promising a chapter that is not the one that opens.
+#    Neutral on purpose: the honest name of this chapter carries the film's
+#    spoiler word, and the gate exists to keep that word off the page.
 a = "Открыть главу «Мир обращается к одному человеку»"
 assert s.count(a) == 1, f"button anchor: {s.count(a)}"
-s = s.replace(a, "Открыть главу «Дождь, который выбирает одного»")
+s = s.replace(a, "Открыть следующую главу")
 
 # 2 + 3. One routine for the click and for a cold load of #open; the whole
 # placeholder section leaves, not only its gate.
