@@ -21,7 +21,9 @@ const { readStylesheet } = createRequire(`${process.cwd()}/package.json`)(
 ) as { readStylesheet: (path: string) => string };
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { projectFilmComparison, projectFilmModule } from "../src/lib/film-module-projection";
 import { filmStillsServable, publishedFilmStillsEnabled } from "../src/data/site-config";
 import { trumanArticleStills } from "../src/data/films/the-truman-show-stills";
@@ -6343,6 +6345,194 @@ test("Homepage projection keeps the spoiler budget instead of filling the page",
   for (const beat of projection.storyBeats) {
     assert.equal(beat.spoilerSafe, true, `${beat.label}: homepage beats must be spoiler-safe`);
   }
+});
+
+test("film-stills kill switch treats an explicit false value case-insensitively", async () => {
+  const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
+  try {
+    for (const value of ["false", "FALSE", "False", " false ", "\tFaLsE\n"]) {
+      process.env.DMR_FILM_STILLS_ENABLED = value;
+      assert.equal(filmStillsServable(), false, `value=${JSON.stringify(value)} must disable stills`);
+      const response = await getFilmStill(new Request("https://example.test/film-stills/truman-light-210.jpg"), {
+        params: Promise.resolve({ file: "truman-light-210.jpg" }),
+      });
+      assert.equal(response.status, 404, `value=${JSON.stringify(value)} must not serve still bytes`);
+      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+      assert.equal(response.headers.get("x-robots-tag"), null, "the denial must not change robots policy");
+      assert.equal(await response.text(), "Not found");
+    }
+  } finally {
+    if (previousSwitch === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
+    else process.env.DMR_FILM_STILLS_ENABLED = previousSwitch;
+  }
+});
+
+test("film-stills route serves allowed image formats with private no-store headers", async () => {
+  const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
+  try {
+    delete process.env.DMR_FILM_STILLS_ENABLED;
+    assert.equal(filmStillsServable(), true);
+
+    for (const [file, contentType] of [
+      ["truman-light-210.jpg", "image/jpeg"],
+      ["truman-light-210.avif", "image/avif"],
+    ] as const) {
+      const response = await getFilmStill(new Request(`https://example.test/film-stills/${file}`), {
+        params: Promise.resolve({ file }),
+      });
+      assert.equal(response.status, 200, `${file} should be served when the switch is enabled`);
+      assert.equal(response.headers.get("content-type"), contentType);
+      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+      assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+      assert.deepEqual(
+        Buffer.from(await response.arrayBuffer()),
+        readFileSync(`assets/film-stills/${file}`),
+        `${file} response must match the local, validated asset`,
+      );
+    }
+
+    for (const file of ["truman-light-210.svg", "../private.jpg", "not-a-real-still.jpg"]) {
+      const response = await getFilmStill(new Request(`https://example.test/film-stills/${file}`), {
+        params: Promise.resolve({ file }),
+      });
+      assert.equal(response.status, 404, `${file} must not be served`);
+      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+      assert.equal(response.headers.get("x-robots-tag"), null, "a missing asset must not change robots policy");
+      assert.equal(await response.text(), "Not found");
+    }
+  } finally {
+    if (previousSwitch === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
+    else process.env.DMR_FILM_STILLS_ENABLED = previousSwitch;
+  }
+});
+
+test("production preview content is available only after an exact opt-in", async () => {
+  const previousNodeEnv = process.env.NODE_ENV;
+  const previousPreview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
+  const { isPreviewContentEnabled } = await import("../src/data/site-config.js");
+  const setNodeEnv = (value: string | undefined) => {
+    const updated = value === undefined
+      ? Reflect.deleteProperty(process.env, "NODE_ENV")
+      : Reflect.set(process.env, "NODE_ENV", value);
+    assert.equal(updated, true, "test must be able to set and restore NODE_ENV");
+  };
+  try {
+    setNodeEnv("production");
+    for (const value of [undefined, "", "false", "TRUE", " true "]) {
+      if (value === undefined) delete process.env.DMR_PREVIEW_CONTENT_ENABLED;
+      else process.env.DMR_PREVIEW_CONTENT_ENABLED = value;
+      assert.equal(
+        isPreviewContentEnabled(),
+        false,
+        `production preview override ${JSON.stringify(value)} must fail closed`,
+      );
+    }
+    process.env.DMR_PREVIEW_CONTENT_ENABLED = "true";
+    assert.equal(isPreviewContentEnabled(), true, "production preview requires an explicit true");
+
+    setNodeEnv("development");
+    process.env.DMR_PREVIEW_CONTENT_ENABLED = "false";
+    assert.equal(isPreviewContentEnabled(), true, "local development remains available without production opt-in");
+  } finally {
+    setNodeEnv(previousNodeEnv);
+    if (previousPreview === undefined) delete process.env.DMR_PREVIEW_CONTENT_ENABLED;
+    else process.env.DMR_PREVIEW_CONTENT_ENABLED = previousPreview;
+  }
+});
+
+test("film index evaluates the preview gate at request time, not during prerendering", () => {
+  const source = readFileSync("src/app/films/page.tsx", "utf8");
+  assert.match(
+    source,
+    /export const dynamic\s*=\s*["']force-dynamic["']\s*;/,
+    "a build-time static index can expose draft rows when runtime preview access is disabled",
+  );
+});
+
+test("homepage evaluates the preview gate at request time, not during prerendering", () => {
+  const source = readFileSync("src/app/page.tsx", "utf8");
+  assert.match(
+    source,
+    /export const dynamic\s*=\s*["']force-dynamic["']\s*;/,
+    "a preview-built homepage can otherwise freeze preview-only projections into public HTML/RSC",
+  );
+});
+
+test("build guard rejects statically prerendered pages whose import graph reads preview access", () => {
+  const scratch = mkdtempSync(join(tmpdir(), "dmr-preview-route-guard-"));
+  const appRoot = join(scratch, "src", "app");
+  const pageDirectory = join(appRoot, "films", "[slug]", "making");
+  const helperDirectory = join(scratch, "src", "lib");
+  const dataDirectory = join(scratch, "src", "data");
+  const manifestPath = join(scratch, ".next", "prerender-manifest.json");
+  mkdirSync(pageDirectory, { recursive: true });
+  mkdirSync(helperDirectory, { recursive: true });
+  mkdirSync(dataDirectory, { recursive: true });
+  mkdirSync(join(scratch, ".next"), { recursive: true });
+  writeFileSync(
+    join(pageDirectory, "page.tsx"),
+    'import { previewAllowed } from "@/lib/preview-gate"; export default function Page() { return previewAllowed() ? null : null; }',
+  );
+  writeFileSync(
+    join(helperDirectory, "preview-gate.ts"),
+    'import { isPreviewContentEnabled } from "@/data/site-config"; export function previewAllowed() { return isPreviewContentEnabled(); }',
+  );
+  writeFileSync(
+    join(dataDirectory, "site-config.ts"),
+    'export function isPreviewContentEnabled() { return process.env.DMR_PREVIEW_CONTENT_ENABLED === "true"; }',
+  );
+
+  const runGuard = (routes: Record<string, unknown>) => {
+    writeFileSync(manifestPath, JSON.stringify({ routes, dynamicRoutes: {} }));
+    return spawnSync(process.execPath, [resolve("scripts/assert-preview-route-build.mjs")], {
+      cwd: process.cwd(),
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        DMR_PREVIEW_ROUTE_APP_DIR: appRoot,
+        DMR_PREVIEW_ROUTE_MANIFEST: manifestPath,
+      },
+    });
+  };
+
+  try {
+    const rejected = runGuard({ "/films/the-fast-and-the-furious/making": {} });
+    assert.equal(rejected.status, 1, rejected.stdout ?? "guard must reject a static preview-dependent route");
+    assert.match(rejected.stderr ?? "", /src\/app\/films\/\[slug\]\/making\/page\.tsx/);
+    assert.match(rejected.stderr ?? "", /the-fast-and-the-furious\/making/);
+
+    const accepted = runGuard({});
+    assert.equal(accepted.status, 0, accepted.stderr ?? "guard must allow a request-time preview-dependent route");
+    assert.match(accepted.stdout ?? "", /Preview-route build guard passed/);
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+});
+
+test("runtime preview CI smoke rejects bad statuses and has an opt-in positive control", () => {
+  const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
+  const offStart = workflow.indexOf("      - name: Preview-built surfaces honor runtime preview and stills opt-out");
+  const onStart = workflow.indexOf("      - name: Preview-built routes and stills pass runtime opt-in controls");
+  const nextStep = workflow.indexOf("      - name: Install portable accessibility browsers", onStart);
+  assert.ok(offStart >= 0 && onStart > offStart && nextStep > onStart, "both runtime smoke steps must remain in CI");
+  const offStep = workflow.slice(offStart, onStart);
+  const onStep = workflow.slice(onStart, nextStep);
+
+  assert.match(offStep, /--write-out '%\{http_code\}'/);
+  assert.match(offStep, /Expected HTTP 200/);
+  assert.match(offStep, /Expected HTTP HEAD 200/);
+  assert.match(offStep, /draft_status/);
+  assert.match(offStep, /canonical not-found UI/);
+  assert.match(offStep, /still_get_status.*!= "404"/);
+  assert.match(offStep, /still_head_status.*!= "404"/);
+  assert.match(offStep, /must not weaken its existing noindex directive/);
+  assert.match(onStep, /DMR_PREVIEW_CONTENT_ENABLED: "true"/);
+  assert.match(onStep, /DMR_FILM_STILLS_ENABLED: "true"/);
+  assert.match(onStep, /films\/the-fast-and-the-furious/);
+  assert.match(onStep, /getCoverReel/);
+  assert.match(onStep, /the-fast-and-the-furious.*runtime-preview-home\.html/);
+  assert.match(onStep, /still_get_status.*!= "200"/);
+  assert.match(onStep, /still_head_status.*!= "200"/);
 });
 
 test("the stills off switch cannot be bypassed by preview content", async () => {

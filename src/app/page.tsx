@@ -20,6 +20,10 @@ import discoveryMaster from "../../public/art/discovery-master.jpg";
 import heroMaster from "../../public/art/hero-master.jpg";
 import lensMaster from "../../public/art/lens-master.jpg";
 
+// Preview availability is a request-time access gate. Never freeze preview-only
+// homepage projections into static HTML/RSC when a later runtime opts out.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };

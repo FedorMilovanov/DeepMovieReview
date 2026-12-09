@@ -25,6 +25,10 @@ type MakingPageProps = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
+// This page's membership depends on the preview flag. Render it at request time
+// so a preview-enabled build cannot freeze draft dossier pages into public output.
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   const previewContentEnabled = isPreviewContentEnabled();
   return filmPackages

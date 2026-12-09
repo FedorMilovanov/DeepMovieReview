@@ -286,6 +286,264 @@ jobs:
             exit 1
           fi
 
+      - name: Preview-built surfaces honor runtime preview and stills opt-out
+        env:
+          # This build was made with preview enabled above. Turning preview and
+          # stills off only in the server proves no prerendered page or media
+          # response bypasses the runtime access switches.
+          DMR_PREVIEW_CONTENT_ENABLED: "false"
+          DMR_FILM_STILLS_ENABLED: "false"
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_url="http://127.0.0.1:3213"
+          server_log="/tmp/deep-movie-review-runtime-preview-next.log"
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3213 > "$server_log" 2>&1 &
+          server_pid=$!
+          cleanup() {
+            kill "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          request_200() {
+            local url="$1" headers="$2" body="$3" status
+            if ! status=$(curl --silent --show-error --dump-header "$headers" \
+              --output "$body" --write-out '%{http_code}' "$url"); then
+              echo "HTTP request failed: $url"
+              exit 1
+            fi
+            if [[ "$status" != "200" ]]; then
+              echo "Expected HTTP 200, got $status: $url"
+              cat "$headers" 2>/dev/null || true
+              exit 1
+            fi
+          }
+          request_head_200() {
+            local url="$1" headers="$2" status
+            if ! status=$(curl --silent --show-error --head --dump-header "$headers" \
+              --output /dev/null --write-out '%{http_code}' "$url"); then
+              echo "HTTP HEAD request failed: $url"
+              exit 1
+            fi
+            if [[ "$status" != "200" ]]; then
+              echo "Expected HTTP HEAD 200, got $status: $url"
+              cat "$headers" 2>/dev/null || true
+              exit 1
+            fi
+          }
+
+          ready=false
+          ready_status=000
+          for _ in $(seq 1 30); do
+            if ready_status=$(curl --silent --output /tmp/runtime-public-ready.html \
+              --write-out '%{http_code}' "$base_url/films"); then
+              if [[ "$ready_status" == "200" ]]; then
+                ready=true
+                break
+              fi
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [[ "$ready" != "true" ]]; then
+            echo "Preview-built app did not return HTTP 200 with runtime preview access disabled; last status $ready_status."
+            cat "$server_log"
+            exit 1
+          fi
+
+          request_200 "$base_url/" /tmp/runtime-public-home.headers /tmp/runtime-public-home.html
+          request_200 "$base_url/films" /tmp/runtime-public-films.headers /tmp/runtime-public-films.html
+          request_head_200 "$base_url/" /tmp/runtime-public-home-head.headers
+          request_head_200 "$base_url/films" /tmp/runtime-public-films-head.headers
+          request_200 "$base_url/films/the-truman-show?spoilers=FULL" \
+            /tmp/runtime-public-truman.headers /tmp/runtime-public-truman.html
+          grep -Fq 'Шоу Трумана' /tmp/runtime-public-home.html
+          grep -Fq 'Шоу Трумана' /tmp/runtime-public-films.html
+          grep -Fq 'Шоу Трумана' /tmp/runtime-public-truman.html
+
+          for headers in /tmp/runtime-public-home.headers /tmp/runtime-public-films.headers \
+            /tmp/runtime-public-home-head.headers /tmp/runtime-public-films-head.headers; do
+            if ! grep -Eiq '^cache-control:[[:space:]]*private,[[:space:]]*no-cache,[[:space:]]*no-store' "$headers"; then
+              echo "Runtime-gated preview surface must be private/no-store: $headers"
+              cat "$headers"
+              exit 1
+            fi
+          done
+
+          for public_page in /tmp/runtime-public-home.html /tmp/runtime-public-films.html /tmp/runtime-public-truman.html; do
+            for preview_marker in 'Форсаж' 'The Fast and the Furious' 'the-fast-and-the-furious' 'Доминик Торетто'; do
+              if grep -Fq "$preview_marker" "$public_page"; then
+                echo "Runtime preview opt-out leaked draft marker from HTML/RSC: $preview_marker ($public_page)"
+                exit 1
+              fi
+            done
+            if grep -Fq '/film-stills/' "$public_page"; then
+              echo "Runtime stills opt-out left a still URL in public HTML/RSC: $public_page"
+              exit 1
+            fi
+            if ! grep -Eiq 'name="robots"[^>]*content="noindex, nofollow"|content="noindex, nofollow"[^>]*name="robots"' "$public_page"; then
+              echo "Preview build's existing noindex metadata changed unexpectedly: $public_page"
+              exit 1
+            fi
+          done
+
+          # A preview-built article route that is intentionally unavailable must
+          # fail with a semantic not-found response, not a page containing draft data.
+          draft_status=$(curl --silent --show-error --output /tmp/runtime-public-draft.html \
+            --write-out '%{http_code}' "$base_url/films/the-fast-and-the-furious")
+          if [[ "$draft_status" != "404" && "$draft_status" != "200" ]]; then
+            echo "Draft film route returned unexpected HTTP $draft_status with preview disabled."
+            exit 1
+          fi
+          if [[ "$draft_status" == "200" ]] && ! grep -Fq '404 / Не найдено' /tmp/runtime-public-draft.html; then
+            echo "A soft-404 draft route must render the canonical not-found UI."
+            exit 1
+          fi
+          for preview_marker in 'Форсаж' 'The Fast and the Furious' 'Доминик Торетто'; do
+            if grep -Fq "$preview_marker" /tmp/runtime-public-draft.html; then
+              echo "Preview-disabled draft route leaked marker: $preview_marker"
+              exit 1
+            fi
+          done
+
+          still_url="$base_url/film-stills/truman-light-210.jpg"
+          still_get_status=$(curl --silent --show-error --dump-header /tmp/runtime-public-still-get.headers \
+            --output /tmp/runtime-public-still-get.body --write-out '%{http_code}' "$still_url")
+          if [[ "$still_get_status" != "404" ]] || ! grep -Fxq 'Not found' /tmp/runtime-public-still-get.body; then
+            echo "Runtime stills opt-out must deny a direct GET; got HTTP $still_get_status."
+            exit 1
+          fi
+          still_head_status=$(curl --silent --show-error --head --dump-header /tmp/runtime-public-still-head.headers \
+            --output /dev/null --write-out '%{http_code}' "$still_url")
+          if [[ "$still_head_status" != "404" ]]; then
+            echo "Runtime stills opt-out must deny a direct HEAD; got HTTP $still_head_status."
+            exit 1
+          fi
+          for headers in /tmp/runtime-public-still-get.headers /tmp/runtime-public-still-head.headers; do
+            if ! grep -Eiq '^cache-control:[[:space:]]*private,[[:space:]]*no-cache,[[:space:]]*no-store,[[:space:]]*must-revalidate' "$headers"; then
+              echo "Denied still response must be private/no-store: $headers"
+              cat "$headers"
+              exit 1
+            fi
+            if grep -Eiq '^x-robots-tag:' "$headers" && ! grep -Eiq '^x-robots-tag:[[:space:]]*noindex,[[:space:]]*nofollow' "$headers"; then
+              echo "Denied still response must not weaken its existing noindex directive: $headers"
+              cat "$headers"
+              exit 1
+            fi
+          done
+
+      - name: Preview-built routes and stills pass runtime opt-in controls
+        env:
+          DMR_PREVIEW_CONTENT_ENABLED: "true"
+          DMR_FILM_STILLS_ENABLED: "true"
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_url="http://127.0.0.1:3214"
+          server_log="/tmp/deep-movie-review-runtime-opt-in-next.log"
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3214 > "$server_log" 2>&1 &
+          server_pid=$!
+          cleanup() {
+            kill "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          request_200() {
+            local url="$1" headers="$2" body="$3" status
+            if ! status=$(curl --silent --show-error --dump-header "$headers" \
+              --output "$body" --write-out '%{http_code}' "$url"); then
+              echo "HTTP request failed: $url"
+              exit 1
+            fi
+            if [[ "$status" != "200" ]]; then
+              echo "Expected HTTP 200, got $status: $url"
+              cat "$headers" 2>/dev/null || true
+              exit 1
+            fi
+          }
+          request_head_200() {
+            local url="$1" headers="$2" status
+            if ! status=$(curl --silent --show-error --head --dump-header "$headers" \
+              --output /dev/null --write-out '%{http_code}' "$url"); then
+              echo "HTTP HEAD request failed: $url"
+              exit 1
+            fi
+            if [[ "$status" != "200" ]]; then
+              echo "Expected HTTP HEAD 200, got $status: $url"
+              cat "$headers" 2>/dev/null || true
+              exit 1
+            fi
+          }
+
+          ready=false
+          ready_status=000
+          for _ in $(seq 1 30); do
+            if ready_status=$(curl --silent --output /tmp/runtime-preview-ready.html \
+              --write-out '%{http_code}' "$base_url/films"); then
+              if [[ "$ready_status" == "200" ]]; then
+                ready=true
+                break
+              fi
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [[ "$ready" != "true" ]]; then
+            echo "Preview-built app did not return HTTP 200 with runtime preview access enabled; last status $ready_status."
+            cat "$server_log"
+            exit 1
+          fi
+
+          request_200 "$base_url/" /tmp/runtime-preview-home.headers /tmp/runtime-preview-home.html
+          request_200 "$base_url/films" /tmp/runtime-preview-films.headers /tmp/runtime-preview-films.html
+          request_head_200 "$base_url/" /tmp/runtime-preview-home-head.headers
+          request_head_200 "$base_url/films" /tmp/runtime-preview-films-head.headers
+          request_200 "$base_url/films/the-fast-and-the-furious" \
+            /tmp/runtime-preview-draft.headers /tmp/runtime-preview-draft.html
+          grep -Fq 'Шоу Трумана' /tmp/runtime-preview-home.html
+          grep -Fq 'Форсаж' /tmp/runtime-preview-films.html
+          grep -Fq 'the-fast-and-the-furious' /tmp/runtime-preview-films.html
+          grep -Fq 'Форсаж' /tmp/runtime-preview-draft.html
+          # The current reconciled candidate uses a draft-aware cover reel on
+          # the homepage. Require its opt-in card whenever that feature exists.
+          if grep -Fq 'getCoverReel' src/app/page.tsx; then
+            grep -Fq 'Форсаж' /tmp/runtime-preview-home.html
+            grep -Fq 'the-fast-and-the-furious' /tmp/runtime-preview-home.html
+          fi
+
+          still_url="$base_url/film-stills/truman-light-210.jpg"
+          still_get_status=$(curl --silent --show-error --dump-header /tmp/runtime-preview-still-get.headers \
+            --output /tmp/runtime-preview-still-get.body --write-out '%{http_code}' "$still_url")
+          if [[ "$still_get_status" != "200" ]] || [[ ! -s /tmp/runtime-preview-still-get.body ]]; then
+            echo "Runtime stills opt-in must serve image bytes on GET; got HTTP $still_get_status."
+            exit 1
+          fi
+          still_head_status=$(curl --silent --show-error --head --dump-header /tmp/runtime-preview-still-head.headers \
+            --output /dev/null --write-out '%{http_code}' "$still_url")
+          if [[ "$still_head_status" != "200" ]]; then
+            echo "Runtime stills opt-in must serve HEAD metadata; got HTTP $still_head_status."
+            exit 1
+          fi
+          for headers in /tmp/runtime-preview-still-get.headers /tmp/runtime-preview-still-head.headers; do
+            if ! grep -Eiq '^content-type:[[:space:]]*image/jpeg' "$headers"; then
+              echo "Successful still response must retain image/jpeg content type: $headers"
+              cat "$headers"
+              exit 1
+            fi
+            if ! grep -Eiq '^cache-control:[[:space:]]*private,[[:space:]]*no-cache,[[:space:]]*no-store,[[:space:]]*must-revalidate' "$headers"; then
+              echo "Successful still response must remain private/no-store: $headers"
+              cat "$headers"
+              exit 1
+            fi
+            if ! grep -Eiq '^x-robots-tag:[[:space:]]*noindex,[[:space:]]*nofollow' "$headers"; then
+              echo "Successful still response must preserve its existing noindex metadata: $headers"
+              cat "$headers"
+              exit 1
+            fi
+          done
+
       - name: Install portable accessibility browsers
         run: npx playwright-core install --with-deps chromium firefox webkit
 
