@@ -433,3 +433,9 @@ Quality should adapt; meaning should not.
 ## 22. Primary references
 
 See `docs/08-REFERENCE-AUDIT.md` for the research bank and what to borrow from each source.
+
+## 23. Continuous visual craft — owner direction, 2026-12-02
+
+This constitution is a living art direction, not a freeze of historical layouts. Section 26 of [Agent Build Rules](09-AGENT-BUILD-RULES.md) is the governing acceptance and delivery process. The goal is a premium cinematic editorial experience with intellectually meaningful interaction, not a dashboard of uniform rectangles. Refine typography, spacing, hierarchy, imagery, optical framing, hover and motion by inspecting the real pages and comparing iterations. Keep the approved intent, but improve incidental implementation. A passing test is not a visual verdict.
+
+Use the existing DMR-art-pool-v1 material (art-library/, or PR #158 before integration): selective optical engraved corners, caustic web, arc and lens marks, cinematic plates, restrained textures and semantic icons. Use each where it advances the narrative or composition, not everywhere indiscriminately. Review full-size originals, provenance, crop, contrast and actual rendered placement; only approved material belongs in public delivery. Prioritize readable and varied compositions over additional decorative systems. The visual reviewer must see native-size screenshots and interactive states, including small defects at edges and corners. See §26 for the full review and integration contract.

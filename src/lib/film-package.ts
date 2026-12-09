@@ -1,4 +1,5 @@
 import type { LensKey, NarrativePermissionState, ShellFilm } from "@/lib/content";
+import type { FilmInvestigation } from "@/lib/film-investigation";
 import type { SpoilerLevel } from "@/lib/spoilers";
 
 export type Confidence = "HIGH" | "MEDIUM" | "LOW";
@@ -17,14 +18,45 @@ export type Confidence = "HIGH" | "MEDIUM" | "LOW";
  * evidence record instead of taking the word for it.
  */
 export type EvidenceReviewBasis = {
-  /** The material that was actually examined. */
-  material: "frames" | "clip-frames" | "subtitle-track";
+  /**
+   * The material that was actually examined.
+   *
+   * The first three values are the film itself; the last three are records
+   * *about* the film. Both kinds can stand behind a claim, but they are not the
+   * same kind of knowing, and the registry must not flatten a press interview
+   * and a sampled frame into one word. `evidenceReliability` in
+   * `src/lib/evidence-reliability.ts` reads this field as the source axis.
+   */
+  material:
+    /** Frames sampled from the locked master itself. */
+    | "frames"
+    /** Frames of a supplied derived clip, mapped onto master time approximately. */
+    | "clip-frames"
+    /** The edition's embedded subtitle text: words, neither picture nor sound. */
+    | "subtitle-track"
+    /** A participant's own account — interview, commentary track, recorded Q&A. */
+    | "interview"
+    /** Somebody else's writing about the film: criticism, reference entry, retelling. */
+    | "secondary"
+    /** Production paperwork: script draft, call sheet, press kit, archival document. */
+    | "production-doc";
   /**
    * Seconds of the master the examination covered: the first and the last
    * observation in the ledger. Absent when the ledger records no times.
    */
   window?: { from: number; to: number };
-  /** A derived clip's manifest supplies an approximate master-time mapping. */
+  /**
+   * The examined second is approximate, and not only for derived clips: a
+   * clip manifest's master-time mapping is one source of it, a nominal grid
+   * second of the master whose exact PTS was never established is another,
+   * and records of both kinds carry this flag today.
+   *
+   * It costs something. `evidenceReliability` caps such a record at `LOW`,
+   * because a second that may not be the cited second cannot support
+   * `MEDIUM`, and the reader is told so at the claim. State the reason in
+   * `note`: `auditEvidenceBasis` reports an approximate anchor with no
+   * recorded reason.
+   */
   windowApproximate?: boolean;
   /** Individual nominal frame times in the ledger, not a continuous viewing. */
   observationTimes?: number[];
@@ -41,10 +73,27 @@ export type EvidenceReviewBasis = {
    */
   outcome: "seen" | "subtitle" | "refused" | "pending";
   /**
-   * Fields the ledger does not record. Reported, not guessed: an empty list means
-   * the basis is complete, and a non-empty one is shown to the reader as-is.
+   * Fields the ledger does not record. Derived from the fields below, not
+   * assumed: an absent list means the basis is complete, and whatever is listed
+   * is shown to the reader as-is. The derivation is what lets this notice
+   * disappear when a ledger starts signing its records.
    */
   unrecorded?: ("reviewer" | "date")[];
+  /**
+   * Who performed the check, when the ledger records a name. Today's film-001
+   * ledger records nobody, which is why `unrecorded` lists the reviewer — but a
+   * type that cannot express a signature would make that notice permanent.
+   */
+  reviewedBy?: string;
+  /** When the check happened (ISO calendar date), when the ledger records it. */
+  reviewedAt?: string;
+  /**
+   * When the observation itself was dated, if the ledger dates observations.
+   * Today it does not; a signature earlier than the thing it signs is a
+   * contradiction rather than a detail, and this is the field that lets the
+   * auditor say so instead of trusting the ordering.
+   */
+  observedAt?: string;
   /**
    * Research record this one was split from. The check was performed once, on the
    * compound record. A parent window describes only the observed endpoints, not
@@ -646,8 +695,40 @@ export type ArticleCorrectionRow = {
   /**
    * True only for a correction whose point is that the beat does not exist.
    * Such a row must not cite evidence for something it claims is absent.
+   *
+   * The assertion needs its own record: how the absence was established, and —
+   * necessarily — in which modality:
+   *
+   *   `master-audit`  a recorded account of the master covering the span
+   *   `frame-sweep`   a systematic pass over the *picture*
+   *   `audio-audit`   a systematic pass over the *sound*
+   *   `running-time`  the beat does not fit the measured duration
+   *
+   * The modality is the point. A frame sweep cannot establish that a line of
+   * dialogue is absent: it watches pictures and never hears the track. Music,
+   * a voice-over or an off-screen line leave the frames unchanged, so
+   * `frame-sweep` is not evidence about sound and must not be accepted as it.
+   * `absentFromMaster` therefore also has to say *what* is claimed missing.
    */
   absentFromMaster?: boolean;
+  /** What kind of thing the row claims is absent. */
+  absenceOf?: "picture" | "sound";
+  absenceBasis?: "master-audit" | "frame-sweep" | "audio-audit" | "running-time";
+  /**
+   * Where the absence was established, for the two bases that can name a
+   * committed record: `measurement` for a dataset entry that covers the span,
+   * `master-audit-record` for an audit recorded against the locked edition.
+   *
+   * This is deliberately not required for `frame-sweep` and `audio-audit`: the
+   * ledger does not register sweeps as addressable records, and demanding a
+   * reference nobody can produce would either stop the build on honest rows or
+   * teach people to cite the wrong thing. The validator states which bases are
+   * resolvable and which are only declared — it does not let a declaration read
+   * as a proof.
+   */
+  absenceSource?:
+    | { kind: "measurement"; measurement: ArticleMeasurementRef }
+    | { kind: "master-audit-record"; recordId: string };
 };
 
 export type ArticleDuelSide = {
@@ -1014,6 +1095,11 @@ export type FilmPackage = {
   evidence?: EvidenceRecord[];
   /** Optional, server-projected comparison of decisions; never an automatic verdict. */
   comparison?: FilmComparison;
+  /**
+   * Optional declarative interactive investigation layer over this package's
+   * canonical scenes, evidence, modules, stills, illustrations and dossier.
+   */
+  investigation?: FilmInvestigation;
   modules: FilmModule[];
 };
 

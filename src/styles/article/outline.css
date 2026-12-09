@@ -3,6 +3,17 @@
    list remains available even when JavaScript is disabled or blocked. */
 .articleShell > .readingOutline { display: none; }
 
+/* A reader whose scripts really execute gets the header control, so the plain
+   list leaves the flow *before* the first paint instead of being painted and
+   then removed by hydration. The marker is set by an executed script and is
+   withdrawn when a script fails or the control never arrives — see
+   src/lib/reading-outline-handover.ts. Screen only: paper keeps the list.
+   The selector is the exact accessible name, never a shared class: /making has
+   its own "Разделы материала" list that must stay visible on every device. */
+@media screen {
+  html[data-scripting-reader="1"] nav[aria-label="Разделы статьи без JavaScript"] { display: none; }
+}
+
 .readingOutline {
   /* The sticky header is the panel's containing block at every breakpoint. */
   position: static;
@@ -15,8 +26,9 @@
   min-height: 2.75rem;
   padding: 0.7rem 0.8rem;
   border: 1px solid var(--stroke-default);
+  border-radius:5px;
   background: var(--surface-canvas);
-  color: var(--ink-2);
+  color: var(--ink-1);
   cursor: pointer;
 }
 
@@ -27,20 +39,33 @@
   text-transform: uppercase;
 }
 
-.readingOutlineRail { display: none; }
+.readingOutlineGlyph { width:18px; height:18px; flex:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; }
+.readingOutlineRail { display:flex; gap:2px; align-items:center; }
+.readingOutlineRail i { display:block; height:13px; width:3px; border-radius:1px; background:var(--stroke-strong); }
+.readingOutlineRail i[data-read="true"] { background:var(--accent-restoration-soft); }
+.readingOutlineRail i[data-active="true"] { background:var(--accent-restoration); height:19px; }
+@media (max-width:1020px) { .readingOutlineRail { display:none; } }
+/* РЕД.66 (VERNIER 7299204248, перенесено интегратором): компактный триггер должен
+   держаться до 480px — на 375/390 полноразмерный триггер заезжал на «Меню» до 18px
+   без переполнения scrollWidth, поэтому стражи переполнения этого не ловили. */
+@media (max-width:480px) { .readingOutlineGlyph { display:none; } }
+@media (forced-colors:active) { .readingOutlineRail i { background:GrayText; } .readingOutlineRail i[data-active="true"] { background:Highlight; } }
 
 .readingOutlinePosition {
   font-family: var(--font-meta);
   font-size: var(--type-meta);
   font-variant-numeric: tabular-nums;
-  color: var(--ink-2);
+  color: var(--ink-1);
 }
 
 .readingOutlinePanel {
   position: absolute;
-  inset-inline-end: 0;
+  /* The containing header is full-bleed; its padding does not constrain an
+     absolutely positioned panel. Safe-area insets are physical screen edges. */
+  right: env(safe-area-inset-right, 0px);
   top: calc(100% + var(--space-2));
   width: min(380px, calc(100vw - 2 * var(--gutter)));
+  max-width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
   max-height: min(68dvh, calc(100dvh - 7rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
   overflow-y: auto;
   overflow-wrap: anywhere;
@@ -58,7 +83,8 @@
   /* Span the safe header, not the button immediately left of «Меню»: a
      button-anchored wide panel starts off-screen on phones. */
   .readingOutlinePanel {
-    inset-inline: 0;
+    left: env(safe-area-inset-left, 0px);
+    right: env(safe-area-inset-right, 0px);
     top: calc(100% + var(--space-2));
     width: auto;
   }
@@ -109,6 +135,8 @@
 
 .readingOutlinePanel a[aria-current="location"],
 .readingOutlinePanel a:hover { color: var(--ink-1); background: var(--surface-2); }
+.readingOutlinePanel a[aria-current="location"] { box-shadow:inset 2px 0 var(--accent-restoration); }
+.readingOutlinePanel a[aria-current="location"] > span { color:var(--accent-restoration); }
 
 .readingOutlineTrigger:focus-visible,
 .readingOutlinePanel a:focus-visible { outline: 2px solid var(--ink-1); outline-offset: calc(-1 * var(--focus-offset)); }
@@ -118,3 +146,29 @@
 }
 
 @media print { .readingOutline { display: none; } }
+
+/* Unlike chapter rows, the complete-reading command is a single text action. */
+.articleOutline a.readingOutlineFull { display: block; min-height: 2.75rem; padding: .8rem .65rem; color: var(--ink-1); border: 1px solid var(--stroke-strong); font-weight: 600; }
+
+/* The header outline is a compact navigational instrument, not a second menu. */
+.readingOutlineTrigger { color:var(--ink-1); background:var(--instrument-base); border-color:var(--instrument-line-strong); }
+.readingOutlineTrigger[aria-expanded="true"] { border-color:var(--instrument-gold); background:var(--instrument-selected); color:var(--ink-1); }
+.readingOutlineWord { text-transform:none; letter-spacing:0; font:500 .8rem var(--font-body); color:var(--ink-1); }
+.readingOutlinePosition { color:var(--instrument-gold); }
+.readingOutlinePanel { background:var(--instrument-base); border-color:var(--instrument-line-strong); border-radius:6px; max-height:min(68vh, max(5rem,calc(100vh - 7rem))); max-height:min(68dvh,max(5rem,calc(100dvh - 7rem - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))); }
+.readingOutlineHeading { background:var(--instrument-base); color:var(--instrument-gold); text-transform:none; letter-spacing:.03em; z-index:1; }
+.readingOutlinePanel a { color:var(--instrument-muted); border-radius:3px; }
+.readingOutlinePanel a[aria-current="location"],.readingOutlinePanel a:hover { color:var(--instrument-text); background:var(--instrument-raised); }
+.readingOutlinePanel a[aria-current="location"] { background:var(--instrument-selected); box-shadow:inset 2px 0 var(--instrument-gold); }
+.readingOutlinePanel a[aria-current="location"] > span { color:var(--instrument-gold); }
+@media (max-width:480px) {
+ .readingOutlineTrigger { padding:.5rem .55rem; gap:.3rem; }
+ .readingOutlineWord { font-size:.75rem; }
+}
+/* РЕД.66: на 320px и компактный триггер заезжал на «Меню» на 1.5px (бренд 133,3px).
+   Ещё один шаг плотнее; высота касания 44px сохраняется. */
+@media (max-width:360px) {
+ .readingOutlineTrigger { padding:.5rem .4rem; gap:.2rem; }
+ .readingOutlineWord { font-size:.7rem; }
+}
+@media (forced-colors:active) { .readingOutlineTrigger[aria-expanded="true"],.readingOutlinePanel a[aria-current="location"] { outline:2px solid Highlight; outline-offset:-2px; } }

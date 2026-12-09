@@ -33,19 +33,33 @@ export async function waitForStableNativeTarget(read, { timeout = 45000, now = D
     stable = key && key === previous ? stable + 1 : 0;
     previous = key;
     observations++;
-    // Store only whitelisted boolean conditions and timings, not unbounded
-    // page or driver content, in a failure receipt.
+    // Store only whitelisted booleans, finite geometry and timings, not page
+    // text or arbitrary driver content. Geometry distinguishes offscreen from
+    // occluded targets without scrolling or changing the readiness predicate.
+    const geometry = {};
+    for (const name of ["innerWidth", "innerHeight", "scrollLeft", "scrollY"]) {
+      if (Number.isFinite(target?.[name])) geometry[name] = target[name];
+    }
+    for (const name of ["rect", "wrap", "menuRect"]) {
+      const rect = {};
+      for (const key of ["x", "y", "top", "right", "bottom", "left", "width", "height"]) {
+        if (Number.isFinite(target?.[name]?.[key])) rect[key] = target[name][key];
+      }
+      if (Object.keys(rect).length) geometry[name] = rect;
+    }
     const conditions = {};
     for (const name of ["documentComplete", "fontsLoaded", "elementPresent", "visibleRect", "hitContained"]) {
       if (typeof target?.conditions?.[name] === "boolean") conditions[name] = target.conditions[name];
     }
-    recent.push({ ready: target?.ready === true, stableMatches: stable, conditions,
+    recent.push({ ready: target?.ready === true, stableMatches: stable, conditions, geometry,
       readMs: Math.max(0, now() - readStarted), elapsedMs: Math.max(0, now() - started) });
     if (recent.length > 3) recent.shift();
     if (stable >= 2) return target;
     await pause();
   }
-  const error = new Error("Native target did not settle or remained occluded");
+  const lastDiag = recent.at(-1);
+  const diagSummary = lastDiag ? ` (obs=${observations}, ready=${lastDiag.ready}, stable=${lastDiag.stableMatches}, conditions=${JSON.stringify(lastDiag.conditions)})` : "";
+  const error = new Error(`Native target did not settle or remained occluded${diagSummary}`);
   error.nativeTargetDiagnostics = { timeoutMs: timeout, elapsedMs: Math.max(0, now() - started), observations, recent };
   throw error;
 }

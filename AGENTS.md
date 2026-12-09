@@ -11,6 +11,7 @@ Before changing product behavior, data contracts or visual language, read:
 7. `docs/28-PILOT-FILM-SELECTION.md`
 8. `docs/29-FILM-001-INGEST-STATUS.md`
 9. `docs/30-FILM-001-SECONDARY-RESEARCH.md`
+10. `docs/01-VISUAL-CONSTITUTION.md` and the owner directive in `docs/09-AGENT-BUILD-RULES.md` §26 (continuous visual craft, actual visual acceptance, asset reuse and delivery).
 
 ## Current implementation phase
 
@@ -53,6 +54,27 @@ Before calling a branch merge-ready, the exact PR head must pass locked install,
 
 Any new dependency with an install lifecycle script requires explicit review and a version-pinned `allowScripts` entry; `.npmrc` keeps unreviewed install scripts fail-closed.
 
+## Running browser audits in restricted sandboxes
+
+Use the exact CI build mode before comparing results: the app-shell preview uses
+`DMR_PREVIEW_CONTENT_ENABLED=true DMR_SITE_INDEXING_ENABLED=true DMR_SITE_URL=https://deepwaters.example.test`
+for `npm run build` and the same mode when starting production. The public build is a separate gate;
+a single-entry published index is not the preview fixture catalogue.
+
+`browser-audit.mjs`, `reader-regression.mjs`, `mobile-path-audit.mjs` and `reading-quality-audit.mjs`
+read `BASE_URL` from the environment, not positional arguments. Select engines/output directories with
+the corresponding `READER_*`, `MOBILE_*` and `READING_*` variables. Other scripts (for example
+`canonical-reader-audit.mjs`) do accept a URL argument: inspect the actual entrypoint rather than assuming.
+
+The sandbox cannot reach the Playwright browser CDN. Use an available Chromium through `CHROME_BIN`;
+unless Firefox/WebKit binaries are already installed, their local execution is unavailable. Never
+report a Chromium-only run as three-engine or native Safari evidence. These operational clarifications
+were independently identified in MAX2's `4435d25deadef930f638810b24a2ccf9feea73d9`.
+
 ## Next.js specifics
 
 Route `params` and `searchParams` are asynchronous. Keep client boundaries narrow and serializable. Film slugs are generated from the validated registry; unknown slugs are not valid dynamic content. Remember that Next.js streamed `notFound()` responses can carry HTTP 200 while rendering the canonical not-found boundary, so tests must verify the semantic not-found result rather than assuming status alone.
+
+## Owner-directed delivery and visual craft
+
+Follow the mandatory owner directive in `docs/09-AGENT-BUILD-RULES.md` §26. Inspect real pages and interactive screenshots, continually improve weak visual decisions, protect explicit owner feedback, reuse the visual library with provenance, and deliver actual accepted improvements through the one integration candidate. Tests protect invariants, not every historical aesthetic choice. Do not substitute counts of audits, screenshots or commits for product quality. Existing release gates and approval rules remain in force.

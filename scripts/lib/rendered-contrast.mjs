@@ -240,6 +240,18 @@ export function changedTextGeometry(s) {
 // hidden/clip container that a reader could not use as a horizontal viewport.
 // A line wider than its viewport or otherwise still clipped remains uncovered.
 export function revealHorizontalScroll({ s, id, line }) {
+  // Declared inside the probe on purpose: Playwright serialises this function
+  // into the page, where module-scope helpers do not exist. A mandatory snap
+  // point pulls a partial scroll back, so the line is never reached and reads
+  // as "missing owner" — an incompleteness of the measurement, not a defect.
+  const suspendSnap = ancestor => {
+    const computed = getComputedStyle(ancestor).scrollSnapType;
+    if (!computed || computed === "none") return null;
+    const previous = ancestor.style.scrollSnapType;
+    if (!s.snapSuspended.has(ancestor)) s.snapSuspended.set(ancestor, previous);
+    ancestor.style.scrollSnapType = "none";
+    return previous;
+  };
   const record = s.records[id], moves = [];
   if (!record?.element.isConnected) return moves;
   for (let ancestor = record.element; ancestor; ancestor = ancestor.parentElement) {
@@ -275,11 +287,16 @@ export function revealHorizontalScroll({ s, id, line }) {
     }
     if (!delta) continue;
     const before = ancestor.scrollLeft;
+    // Suspend snapping for the measurement only; the reader's CSS is restored.
+    const snap = suspendSnap(ancestor);
     ancestor.scrollTo({ left: before + delta, behavior: "instant" });
     const after = ancestor.scrollLeft;
     if (after !== before) {
       if (!s.horizontalScroll.has(ancestor)) s.horizontalScroll.set(ancestor, before);
       moves.push({ element: ancestor.tagName, className: String(ancestor.className || "").slice(0, 80), before, after });
+    } else if (snap !== null) {
+      ancestor.style.scrollSnapType = snap;
+      s.snapSuspended.delete(ancestor);
     }
   }
   return moves;
@@ -289,6 +306,18 @@ export function revealHorizontalScroll({ s, id, line }) {
 // sticky panel heading can cover an otherwise in-bounds line, so center it
 // when a hit test shows such an overlay. Hidden/clip regions remain missing.
 export function revealVerticalScroll({ s, id, line }) {
+  // Declared inside the probe on purpose: Playwright serialises this function
+  // into the page, where module-scope helpers do not exist. A mandatory snap
+  // point pulls a partial scroll back, so the line is never reached and reads
+  // as "missing owner" — an incompleteness of the measurement, not a defect.
+  const suspendSnap = ancestor => {
+    const computed = getComputedStyle(ancestor).scrollSnapType;
+    if (!computed || computed === "none") return null;
+    const previous = ancestor.style.scrollSnapType;
+    if (!s.snapSuspended.has(ancestor)) s.snapSuspended.set(ancestor, previous);
+    ancestor.style.scrollSnapType = "none";
+    return previous;
+  };
   const record = s.records[id], moves = [];
   if (!record?.element.isConnected) return moves;
   for (let ancestor = record.element; ancestor; ancestor = ancestor.parentElement) {
@@ -312,11 +341,15 @@ export function revealVerticalScroll({ s, id, line }) {
     }
     if (!covered || rect.height > ancestor.clientHeight) continue;
     const before = ancestor.scrollTop;
+    const snap = suspendSnap(ancestor);
     ancestor.scrollTo({ top: before + rect.top - (top + (ancestor.clientHeight - rect.height) / 2), behavior: "instant" });
     const after = ancestor.scrollTop;
     if (after !== before) {
       if (!s.verticalScroll.has(ancestor)) s.verticalScroll.set(ancestor, before);
       moves.push({ element: ancestor.tagName, className: String(ancestor.className || "").slice(0, 80), before, after });
+    } else if (snap !== null) {
+      ancestor.style.scrollSnapType = snap;
+      s.snapSuspended.delete(ancestor);
     }
   }
   return moves;
@@ -346,7 +379,7 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
       if (!owner.ids.length) owner.error = "No rendered DOM text range";
     }
     const canvas = document.createElement("canvas"); canvas.width = canvas.height = 1;
-    return { records, owners, saved: [], textChanges: [], horizontalScroll: new Map(), verticalScroll: new Map(), ctx: canvas.getContext("2d", { willReadFrequently: true }) };
+    return { records, owners, saved: [], textChanges: [], horizontalScroll: new Map(), verticalScroll: new Map(), snapSuspended: new Map(), ctx: canvas.getContext("2d", { willReadFrequently: true }) };
   }, nodes.map(node => node.target));
   const previousScroll = await page.evaluate(() => scrollY);
   const measurements = new Map(), frames = [], deferred = [], maskEscalations = [], verifications = [], maskValidation = [], geometryWaits = [], screenshotWarmups = [], captureTrace = [], horizontalRevisits = [], verticalRevisits = [];
@@ -714,6 +747,9 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
     await page.evaluate(s => {
       for (const [element, left] of s.horizontalScroll) if (element.isConnected) element.scrollTo({ left, behavior: "instant" });
       for (const [element, top] of s.verticalScroll) if (element.isConnected) element.scrollTo({ top, behavior: "instant" });
+      // Restore the reader's snapping only after the positions are back, so the
+      // restore itself is not snapped away from where the page started.
+      for (const [element, value] of s.snapSuspended) if (element.isConnected) element.style.scrollSnapType = value;
     }, state);
     await page.evaluate(y => scrollTo({ top: y, behavior: "instant" }), previousScroll);
     await state.dispose();

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { inspect } from "node:util";
 import { spawn, execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createWriteStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -21,11 +22,21 @@ export const nativeRouteMarkers = Object.freeze({
 export function validateNativeRouteMarker(html, marker) {
   assert.ok(normaliseSpace(stripTags(stripScripts(html))).includes(marker), `Native route marker is absent from rendered HTML: ${marker}`);
 }
+// Preserve the exact failing baseline and nested fetch cause. Never retry or
+// accept cached/synthetic HTML when an independent production response fails.
+export const NATIVE_BASELINE_TIMEOUT_MS = 60000;
+export async function nativeBaselineHtml(url, { request = fetch } = {}) {
+  try {
+    const response = await request(url, { signal: AbortSignal.timeout(NATIVE_BASELINE_TIMEOUT_MS) });
+    assert.equal(response.status, 200, `Native baseline must be a real response: ${url}`);
+    assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
+    return await response.text();
+  } catch (cause) {
+    throw new Error(`Native HTML baseline failed: ${url}`, { cause });
+  }
+}
 async function routeMarkerBaseline(base, route, marker) {
-  const response = await fetch(`${base}${route}`, { signal: AbortSignal.timeout(30000) });
-  assert.equal(response.status, 200, `Native route marker baseline failed: ${route}`);
-  assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
-  validateNativeRouteMarker(await response.text(), marker);
+  validateNativeRouteMarker(await nativeBaselineHtml(`${base}${route}`), marker);
 }
 
 // Wait for the observer to see the actual new menu document before XCTest taps.
@@ -154,10 +165,7 @@ export function validateSpoilerNavigationOutcome({ error, events, baseUrl, basel
 }
 
 async function articleSectionBaseline(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
-  assert.equal(response.status, 200, `Article baseline must be a real response: ${url}`);
-  assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
-  return parseArticleSectionIds(await response.text());
+  return parseArticleSectionIds(await nativeBaselineHtml(url));
 }
 
 async function runXcodebuild(args, logFile, deadlineMs = 660000, testEnvironment = {}) {
@@ -198,6 +206,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     // These are fresh responses from the same build, not hard-coded section
     // counts. The native FULL document and the reached NONE document must each
     // match their respective baseline exactly.
+    report.phase = "fetching independent FULL and NONE HTML baselines";
     const base = `http://127.0.0.1:3213${nativeArticlePath}`;
     const [fullSectionIds, expectedSectionIds] = await Promise.all([
       articleSectionBaseline(`${base}?spoilers=full`), articleSectionBaseline(base),
@@ -206,6 +215,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       expectedSectionIds.every((id, index) => id === fullSectionIds[index]) && !expectedSectionIds.includes(fullSectionIds.at(-1)),
     "NONE SSR must be a proper prefix of FULL SSR");
     report.spoilerBaseline = { fullSectionIds, expectedSectionIds, lastSectionId: fullSectionIds.at(-1) };
+    report.phase = "fetching native menu route marker baselines";
     await Promise.all(Object.entries(nativeRouteMarkers).map(([route, marker]) =>
       routeMarkerBaseline("http://127.0.0.1:3213", route, marker)));
     report.routeMarkerBaselines = nativeRouteMarkers;
@@ -274,9 +284,24 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       "-destination", `platform=iOS Simulator,id=${device.udid}`, "-parallel-testing-enabled", "NO",
       "-derivedDataPath", derivedData, "-resultBundlePath", bundle];
     // The hosted runner needed more than eight minutes to start XCTest,
-    // execute its assertions and finish failure teardown on e07dd23. Allow
-    // eleven bounded minutes; this does not retry any input or relax the gate.
-    const timeoutMs = 660000;
+    // execute its assertions and finish failure teardown on e07dd23, so eleven
+    // bounded minutes were allowed. That ceiling was then hit at exactly its own
+    // value three times — docs/90 and docs/92 record `SIGTERM`/`timedOut` at
+    // 660000 ms, and run 48029539334 hit it again. A ceiling reached exactly
+    // every time is not bounding an outlier; it is the measured requirement.
+    //
+    // Fifteen minutes is the largest sensible value that keeps the job's own
+    // declared worst case inside its cap: the audit can take the isolated retry
+    // path, so tests/ci-ios-budget.test.mjs counts TWO attempts — 2 x (480 s
+    // boot + this + 5 s grace) + 900 s overhead = 62 of the job's 75 minutes.
+    // The hard limit is 21.9 min, which would leave no room for the publish
+    // steps that run even when the audit fails.
+    //
+    // This retries no input, asserts nothing less, and still fails closed at the
+    // ceiling. It is a measurement replacing a guess: a nil-touching timeout
+    // handler cannot tell a hung test from a slow one, and the printed tail now
+    // can.
+    const timeoutMs = 15 * 60 * 1000;
     report.xcodebuild = { args, timeoutMs };
     // Xcode strips TEST_RUNNER_ before exposing this loopback-only URL to the
     // XCTest process; it is not passed to the site or printed into the receipt.
@@ -285,7 +310,17 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     report.xcodebuild = { ...report.xcodebuild, ...run };
     // Allow in-flight same-origin beacon requests to reach the loopback proxy.
     await delay(1000);
-    assert.equal(run.code, 0, `XCUITest failed or timed out: ${JSON.stringify({ code: run.code, signal: run.signal, timedOut: run.timedOut })}`);
+    if (run.timedOut || run.code !== 0) {
+      // The tail was captured for exactly this moment and then only stored in
+      // summary.json — an artifact in blob storage that is not always reachable.
+      // It is bounded at 16 KB and it is what distinguishes "the deadline went
+      // to compiling" from "the test itself hung", so print it before asserting.
+      console.error(`::group::xcodebuild tail (${run.timedOut ? `timed out at ${timeoutMs} ms` : `exit ${run.code}`})`);
+      console.error(run.tail || "(no xcodebuild output captured)");
+      console.error("::endgroup::");
+    }
+    assert.equal(run.code, 0,
+      `XCUITest failed or timed out: ${JSON.stringify({ code: run.code, signal: run.signal, timedOut: run.timedOut, timeoutMs })}`);
     assert.equal(menuPromises.length, nativeMenuRoutes.length, "All four native menu traces must trigger their next route");
     assert.ok(sceneNavigation && sceneTriggerPageId, "The observed rail opening must trigger the separate scene navigation");
     assert.ok(spoilerNavigation, "The observed scene evidence must trigger the separate FULL article navigation");
@@ -293,7 +328,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     const summaryText = await exec("xcrun", ["xcresulttool", "get", "test-results", "summary", "--path", bundle], { timeout: 60000, maxBuffer: 4 * 1024 * 1024 });
     report.xctestSummary = JSON.parse(summaryText.stdout);
     validateXCTestSummary(report.xctestSummary, device.udid);
-    assert.deepEqual(proxy.errors, [], "Observer transport must not lose or reject data");
+    assert.deepEqual(proxy.errors, [], "Unexpected observer transport errors must remain fatal; client-aborted requests are recorded separately and full event traces still have to validate");
     report.observedMenus = validateNativeMenuSequence(proxy.events, proxy.baseUrl);
     // Select the new FULL document whose rail opening triggered the scene, not
     // the earlier menu-test or later spoiler-test document.
@@ -339,7 +374,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     report.phase = "native XCUITest and observer verified";
   } catch (error) {
     primaryError = error;
-    report.failures.push(String(error.stack ?? error));
+    report.failures.push(inspect(error, { depth: 8, maxStringLength: 16000 }));
     throw error;
   } finally {
     // Do not leave scheduled simctl commands running after a failure.
@@ -348,7 +383,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       command: simctlCommandOutcome(menuErrors[index]) }));
     if (report.sceneNavigation) report.sceneNavigation.command = simctlCommandOutcome(sceneNavigationError);
     if (report.spoilerNavigation) report.spoilerNavigation.command = simctlCommandOutcome(spoilerNavigationError);
-    report.events = proxy.events; report.observerErrors = proxy.errors;
+    report.events = proxy.events; report.observerErrors = proxy.errors; report.observerCancellations = proxy.cancellations;
     if (primaryError && existsSync(bundle)) {
       // Preserve a narrow OS-log excerpt for a cancelled native touch. This is
       // diagnostic only: it cannot retry input or clear the original failure.
