@@ -52,3 +52,26 @@ grep -q SYNTHETIC_PDF_TIMEOUT "$work/pdf.log"
 ! grep -q 'Starting webkit' "$work/pdf.log"
 ! grep -q SYNTHETIC_BROWSER_AUDIT "$work/pdf.log"
 echo 'OBSERVED: PDF timeout aborts the remaining fan-out (pre-existing path).'
+
+# Real tee write failure, injected into one selected log only. Linux /dev/full
+# returns ENOSPC; the audit itself is a successful synthetic producer.
+test -c /dev/full
+for kind in mobile reading reader; do
+  set +e
+  KIND=$kind bash -e -o pipefail -c '
+    timeout(){ echo synthetic; return 0; }; node(){ echo synthetic-browser; }
+    tee(){ if [[ "$1" == *dmr-${KIND}-chromium.log ]]; then command tee /dev/full; else command tee /dev/null; fi; }
+    source "$1"
+  ' _ "$work/fanout.sh" > "$work/tee-$kind.log" 2>&1
+  status=$?
+  set -e
+  grep -q 'No space left on device' "$work/tee-$kind.log"
+  if [[ "$kind" == reader ]]; then
+    test "$status" -eq 1
+    grep -q 'Reader diagnostics::Could not record chromium output' "$work/tee-$kind.log"
+  else
+    test "$status" -eq 0
+    grep -q 'Browser and reader audits finished' "$work/tee-$kind.log"
+  fi
+done
+echo 'OBSERVED: mobile/reading tee ENOSPC exits 0; reader tee ENOSPC fails closed.'
