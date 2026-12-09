@@ -137,7 +137,6 @@ export function sitemapRoutes(root = process.cwd()) {
  */
 export function findUnswitchedRobots(pages, root = process.cwd()) {
   const violations = [];
-  const unproven = [];
   for (const given of pages) {
     const page = resolve(root, given);
     if (!existsSync(page)) continue;
@@ -470,7 +469,6 @@ if (invokedDirectly) {
   const layoutClaims = findUnswitchedLayouts();
   const canonical = findCanonicalMismatches();
   const redirects = findUnmarkedRedirects();
-  const advertised = new Set(sitemapRoutes());
   for (const { route, page } of unswitched) {
     console.error(
       `static indexing assertion: ${route} declares robots without the site switch (${page}).\n` +
@@ -520,7 +518,6 @@ if (invokedDirectly) {
     );
   } else {
     for (const { route, page, reason } of violations) {
-      const listed = isAdvertised(advertised, route) ? " and is listed in sitemap.xml" : "";
       const because =
         reason === "frozen-answer"
           ? "declares robots but is still prerendered, so that answer is computed once at build"
