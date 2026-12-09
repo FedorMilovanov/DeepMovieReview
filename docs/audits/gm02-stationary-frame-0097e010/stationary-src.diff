@@ -1,0 +1,21 @@
+diff --git a/tmp/base/src/components/home/cover-reel.tsx b/src/components/home/cover-reel.tsx
+index 5060f78..bb767d3 100644
+--- a/tmp/base/src/components/home/cover-reel.tsx
++++ b/src/components/home/cover-reel.tsx
+@@ -24,9 +24,13 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
+         native art direction without a second optimization pass. The cover is
+         decorative inside the labelled link/group: the film title carries the
+         accessible name, so the alt stays empty (WCAG 2.5.3 label-content). */}
+-    <picture className="coverReelPoster"><img src={film.poster} alt="" width={film.width} height={film.height} loading="lazy" decoding="async" /></picture>
+-    <SeamlessLoop className="coverReelVideo" src={film.video} poster={film.poster}
+-      width={film.width} height={film.height} playing={motion && inView} />
++    <span className="coverReelMediaViewport" aria-hidden="true">
++      <span className="coverReelMediaContent">
++        <picture className="coverReelPoster"><img src={film.poster} alt="" width={film.width} height={film.height} loading="lazy" decoding="async" /></picture>
++        <SeamlessLoop className="coverReelVideo" src={film.video} poster={film.poster}
++          width={film.width} height={film.height} playing={motion && inView} />
++      </span>
++    </span>
+     <span className="coverReelScrim" aria-hidden="true" />
+     <span className="coverReelIndex" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+     <span className="coverReelCaption">
