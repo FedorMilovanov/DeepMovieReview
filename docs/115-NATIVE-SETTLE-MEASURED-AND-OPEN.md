@@ -183,3 +183,23 @@ The pattern: a behaviour assertion can be satisfied by something other than the
 behaviour. Assert the **boundary** — the options actually handed to `execFileSync`,
 the block actually executed, the field actually printed — and mutate the code to
 confirm the guard fails first.
+
+## Delivery
+
+The instrumentation in this document is on
+`arena/13dcd5c0-deepmoviereview`, and `main` does not contain it: `differingKeys`,
+`lastReadOverranAllowanceMs`, `boundedExecFileSync`, `iosFailureLine`,
+`xctestFailureExcerpt` and `pendingCount` all have **zero** occurrences there.
+
+Measured with a read-only detached worktree of `main` and `git apply --check`, the
+17 session commits (`fd1f7b6..a1bc85f`) touch 18 files (+1113/−17):
+
+- **14 apply cleanly** to `c54249a`, and their tests pass against `main`'s code as
+  copied;
+- **4 conflict** — `package.json`, `scripts/ios-safari-audit.mjs`,
+  `scripts/lib/native-safari.mjs` (`18+/4−`), `tests/regression.test.ts` — each
+  mechanically.
+
+So delivering this needs one patch and four small resolutions, not a re-litigation
+of the branch. It has not been applied: committing to `main`'s history is a
+decision for the owner of that history.
