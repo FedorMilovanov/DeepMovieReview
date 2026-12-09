@@ -51,7 +51,12 @@ export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_
     const EXPIRED = Symbol("settle-read-expired");
     let target, expiredTimer;
     try {
-      const readPromise = read();
+      // `read` can throw synchronously as well as reject: a caller whose closure
+      // hits a TypeError before it produces a promise would otherwise escape with
+      // "readPromise.catch is not a function" and destroy the diagnostics instead
+      // of failing with them. Found by a differential test that compared the
+      // receipt against an independently counted harness.
+      const readPromise = Promise.resolve().then(() => read());
       // The race loser may settle later; never let that become an unhandled
       // rejection (the aborting fetch rejects after this loop has moved on).
       readPromise.catch(() => {});
@@ -91,6 +96,12 @@ export async function waitForStableNativeTarget(read, { timeout = SETTLE_BUDGET_
       // the stall. Record the pair so the next run can, rather than assert a
       // mechanism here. The elapsed value comes from the same clock the loop
       // already uses, so it is not a second measurement.
+      // An attempt that throws is still an attempt. `observations++` runs after the
+      // try/catch, so a rejecting read used to be absent from the receipt
+      // entirely: a harness that counted calls and a receipt that counted
+      // completions disagreed by one every time, and `observations: 6` on
+      // 48205202712 meant seven reads. Count the attempt here, where it failed.
+      observations++;
       const readElapsedMs = Math.max(0, now() - readStarted);
       const perReadMs = safariRequestTimeout("/execute/sync");
       // The same interval on a monotonic clock. Date.now() can move for reasons
