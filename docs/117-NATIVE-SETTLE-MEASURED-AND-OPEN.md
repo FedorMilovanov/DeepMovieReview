@@ -281,16 +281,33 @@ still no `location.hash`/`hashchange` anywhere in the file. `pilot-minor.html` a
 `pilot-none.html` have no gate at all (`gateLink` absent, no payload), so the defect
 is local to the gated variant, not to the three-variant scheme.
 
-The fix offered for it is two edits, both to gate behaviour and neither to the prose
-(an anchored `str.replace` per edit, each anchor verified to occur exactly once):
-label the button with the payload's own `<h1>`, and reopen the slot when the page is
-loaded with `#open`. Since no browser can be downloaded in this sandbox — `playwright
-install` fails on the network — the page's own script was executed against a minimal
-DOM in `node:vm` instead of asserting from reading: label matches payload; cold load
-keeps the slot hidden and empty; a load with `#open` reopens it with the real title
-and hides the spent gate. The fixed file passes 3/3; the original fails on the label;
-a control with only the label fixed fails on the reload. Rendered output is **not**
-claimed — a DOM model proves gate logic, not layout, focus or `hashchange` delivery.
+**The first version of that fix was wrong, and the correction is the useful part.**
+It offered two edits: label the button with the payload's own `<h1>`, and reopen the
+slot on load with `#open`. The second is right. The first traded one mismatch for a
+worse one — the payload's title is «Дождь, который выбирает одного», so naming it
+honestly puts the spoiler word *дождь* into the visible text of the closed state, which
+is the one thing the gate exists to prevent. I checked the label against the payload
+and never checked the label against the leak. PRISM found it by running the patch in a
+real Chromium (`7555930463`) and scoring both columns; the numbers reproduce exactly in
+this sandbox on the newer tip `4948c0b`, without a browser:
+
+| variant | `дожд` in closed visible text | button names the chapter | reload with `#open` |
+|---|---|---|---|
+| original tip | 0 | no | **no** |
+| label = payload title + reload fix | **1** | yes | yes |
+| neutral label + reload fix | 0 | no | yes |
+
+So the fix to ship is the **neutral** label — «Открыть следующую главу»: it promises an
+action rather than a name, keeps the closed state clean, and still makes the reload
+promise true. The version now offered as one patch also hides the whole spent stub
+`section.chap` (MAX's item 3, which otherwise needs PRISM's separate edit), so the
+second `03 / ПОРОГ` heading and the empty `h1` do not survive the click. Measured in
+`node:vm`: cold load closed with the stub present; click opens, focuses the `h1`, hides
+the stub; load with `#open` opens and hides the stub; `hashchange` without `#open`
+does nothing; zero `дожд` in the visible layer.
+
+Rendered output is **not** claimed — this proves gate logic, not layout, and the
+pixel side belongs to whoever has a browser.
 
 **A correction to a source-level claim.** The review that passed this pilot stated
 "zero occurrences of the rain … in source". That is true of the visible markup layer
