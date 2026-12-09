@@ -276,11 +276,37 @@ export function findFrozenRobots(pages, root = process.cwd(), advertised = new S
   return violations;
 }
 
+/**
+ * `robots.ts` and `sitemap.ts` describe what is indexable NOW, so they must be
+ * evaluated per request. The guard only walked `page.tsx` files, which meant both
+ * could be switched to `force-static` and the guard would still print PASS — a
+ * complete bypass of the fix they are the other half of. Found by asking "what does
+ * this guard not look at?" instead of "what can I write inside a page?".
+ */
+export function findFrozenProtocolRoutes(root = process.cwd()) {
+  const violations = [];
+  for (const file of ["src/app/robots.ts", "src/app/sitemap.ts"]) {
+    const path = resolve(root, file);
+    if (!existsSync(path)) continue;
+    const source = stripComments(readFileSync(path, "utf8"));
+    const value = /export\s+const\s+dynamic\s*=\s*["']([^"']+)["']/.exec(source)?.[1];
+    const noCache = /export\s+const\s+revalidate\s*=\s*0\b/.test(source);
+    const readsSwitch = /siteIndexingEnabled\s*\(/.test(source);
+    // Only routes that read the switch need to be live; a static robots.txt that
+    // ignores indexing state cannot contradict anything.
+    if (!readsSwitch) continue;
+    if (value === "force-dynamic" || noCache) continue;
+    violations.push({ route: "/" + file.split("/").pop().replace(/\.ts$/, ".txt").replace("sitemap.txt", "sitemap.xml"), page: path, reason: value === "force-static" || value === "error" ? "force-static" : "frozen-answer" });
+  }
+  return violations;
+}
+
 const invokedDirectly = process.argv[1]?.endsWith("assert-static-indexing-routes.mjs");
 if (invokedDirectly) {
   const pages = walk(APP_DIR);
   const violations = findFrozenRobots(pages);
   const unswitched = findUnswitchedRobots(pages);
+  const protocol = findFrozenProtocolRoutes();
   const advertised = new Set(sitemapRoutes());
   for (const { route, page } of unswitched) {
     console.error(
@@ -290,6 +316,15 @@ if (invokedDirectly) {
         `  \`siteIndexingEnabled()\` like every other crawlable surface.`,
     );
   }
+  for (const { route, page, reason } of protocol) {
+    console.error(
+      `static indexing assertion: ${route} ${reason === "force-static" ? 'is marked `dynamic = "force-static"`' : "declares no `dynamic`"} but reads the indexing switch (${page}).\n` +
+        `  robots.txt and sitemap.xml describe what is indexable NOW; baked at build time they\n` +
+        `  disagree with every page that reads the same switch per request.` +
+        (reason === "force-static" ? "" : `\n  Add \`export const dynamic = "force-dynamic"\`.`),
+    );
+  }
+  if (protocol.length > 0) process.exitCode = 1;
   if (unswitched.length > 0) process.exitCode = 1;
   if (violations.length === 0) {
     console.log(

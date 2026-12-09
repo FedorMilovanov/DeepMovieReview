@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync, mkdtempSync, mkdirSync, writeFileS
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { test } from "node:test";
-import { findFrozenRobots, findUnswitchedRobots, sitemapRoutes } from "../scripts/assert-static-indexing-routes.mjs";
+import { findFrozenRobots, findUnswitchedRobots, findFrozenProtocolRoutes, sitemapRoutes } from "../scripts/assert-static-indexing-routes.mjs";
 
 /**
  * The root layout computes `robots` inside `export const metadata`, which is
@@ -483,6 +483,44 @@ export default function F({ searchParams }: P) { return null; }
       console.warn = orig;
     }
     assert.deepEqual(warnings, [], "searchParams is a real request-rendering mechanism");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("robots.txt and sitemap.xml must be evaluated per request when they read the switch", () => {
+  // Seventh hole, and the widest: the guard only walked `page.tsx`. Both protocol
+  // routes could be switched to `force-static` and the guard still printed PASS —
+  // a complete bypass of the half of the fix they implement.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/robots.ts": `import { siteIndexingEnabled } from "@/lib/site-indexing";
+export const dynamic = "force-static";
+export default function robots() { return siteIndexingEnabled() ? { rules: { allow: "/" } } : { rules: { disallow: "/" } }; }
+`,
+      "src/app/sitemap.ts": `import { siteIndexingEnabled } from "@/lib/site-indexing";
+export default function sitemap() { return siteIndexingEnabled() ? [{ url: "https://x/" }] : []; }
+`,
+    });
+    const violations = findFrozenProtocolRoutes(root);
+    assert.deepEqual(violations.map((v) => v.route).sort(), ["/robots.txt", "/sitemap.xml"]);
+    assert.equal(violations.find((v) => v.route === "/robots.txt").reason, "force-static");
+    assert.equal(violations.find((v) => v.route === "/sitemap.xml").reason, "frozen-answer");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a static robots.txt that ignores the switch is not reported", () => {
+  // Only routes that READ indexing state need to be live. A hand-written robots.txt
+  // cannot disagree with a switch it does not consult.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/robots.ts": `export default function robots() { return { rules: { disallow: "/" } }; }\n`,
+    });
+    assert.deepEqual(findFrozenProtocolRoutes(root), []);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
