@@ -5915,6 +5915,18 @@ test("the page survives paper, anchors and the sticky header", () => {
     /main :is\(\[id\]\)[\s\S]{0,80}scroll-margin-block-start/,
     "anchored targets need a scroll margin equal to the sticky header",
   );
+  // `#main` is the skip link's own target, and `main :is([id])` selects
+  // descendants only. Its clearance came from the root scroll padding, which the
+  // route-landing fix for #152 removes (PULSE 137d576f): the root padding has to
+  // stay, or `main` has to carry the margin itself, or the skip link lands with
+  // the heading under the sticky header.
+  const rootPadding = readStylesheet("src/styles/primitives.css");
+  const shellBase = readStylesheet("src/styles/shell/base.css");
+  assert.ok(
+    /html\s*\{[^}]*scroll-padding-top/.test(rootPadding) ||
+      /main:is\(\[id\]\)|:is\(main,\s*main \[id\]\)/.test(shellBase),
+    "the skip link's #main target keeps clearance from the root scroll padding or its own scroll margin",
+  );
 
   const header = readFileSync("src/components/site-header.tsx", "utf8");
   const label = /className="brand"[^>]*aria-label="([^"]+)"/.exec(header)?.[1] ?? "";
