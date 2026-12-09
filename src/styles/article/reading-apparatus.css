@@ -225,7 +225,12 @@
 .readingOutlineFull { color: var(--ink-1); }
 @media print { .filmReadingAppendix, .articleReveal { display: none; } }
 
-.articleReveal { max-width: 67.5rem; }
+/* The threshold section inherits the shell's full padding, but it is the one
+   section with no body below its single control: its padding plus the
+   appendix pill's own margin opened a 91px (390) / 137px (1440) void between
+   the button and the appendix. Measured in Chromium, PRISM 7561772518. The top
+   padding stays — the section still needs its breath from the chapter above. */
+.articleReveal { max-width: 67.5rem; padding-block-end: var(--space-4); }
 .articleReveal .articleSectionHead { max-width: 62ch; }
 
 /* Perspectives are ordinary native disclosures, usable with keyboard and without JS. */
