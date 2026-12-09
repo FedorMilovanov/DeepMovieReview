@@ -1,8 +1,8 @@
 # PULSE · intake of PR #181 (`41651ef`, AXIOM — OUT; SEO/performance package) on `main 8abd563`
 
 Head already contains `main` (2 commits on top). Build with CI flags: guard `assert-static-indexing-routes` PASS
-(2 warnings: `/films/[slug]/making` UNVERIFIED, `/films/[slug]/article` UNMARKED REDIRECT); guard tests 13/13;
-regression 285/285; style-contract OK; tsc 0. `/`, `/methodology`, `/robots.txt`, `/sitemap.xml` become `ƒ` (request-rendered).
+(2 warnings: `/films/[slug]/making` UNVERIFIED, `/films/[slug]/article` UNMARKED REDIRECT); guard test file 38/38 (13 guard cases + fixtures);
+regression 284/284 (that is the full count on this head); style-contract OK; tsc 0. `/`, `/methodology`, `/robots.txt`, `/sitemap.xml` become `ƒ` (request-rendered).
 
 ## Cost, same machine, same session, 20 concurrent × 10 s (`scripts/pulse-home-dynamic-cost.mjs`, ROUTE env added)
 
