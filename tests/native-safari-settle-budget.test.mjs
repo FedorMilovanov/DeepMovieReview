@@ -117,3 +117,35 @@ test("a successful settle leaves no timer behind, so the process can exit", asyn
   assert.match(child.stdout, /settled/);
   // If a 45 s timer had survived, this call would have been killed at 10 s.
 });
+
+test("a stalled read gets exactly one attempt, and the elapsed time may pass the budget once", async () => {
+  // Two properties that are easy to mis-state when arguing about the budget:
+  //
+  // 1. A read that never answers is clamped to the remaining budget, recorded as
+  //    expired, and the loop breaks. It is NOT retried within the loop, so
+  //    `expiredReads: 1` always means one stalled read ended the wait — the
+  //    budget buys one clamped attempt, not three.
+  // 2. The loop checks the deadline *before* starting a read, so a read that
+  //    begins just under the deadline runs past it. `elapsedMs` therefore can
+  //    exceed `timeoutMs`, and any assertion that ties them must allow one read's
+  //    duration.
+  const stall = { started: 0, read: () => { stall.started += 1; return new Promise(() => {}); } };
+  const error = await waitForStableNativeTarget(stall.read, { timeout: 150, pause: () => {} })
+    .then(() => null, (e) => e);
+  assert.equal(stall.started, 1, "one attempt, not a retry loop");
+  assert.equal(error.nativeTargetDiagnostics.expiredReads, 1);
+  assert.equal(error.nativeTargetDiagnostics.observations, 0,
+    "an expired read is never counted as a sample");
+
+  let clock = 0, started = 0;
+  const slow = () => { started += 1; clock += 60; return Promise.resolve({ ready: false }); };
+  const overrun = await waitForStableNativeTarget(slow, {
+    timeout: 600, now: () => clock, pause: () => { clock += 50; },
+  }).then(() => null, (e) => e);
+  const d = overrun.nativeTargetDiagnostics;
+  assert.ok(d.elapsedMs > d.timeoutMs,
+    `a read that starts before the deadline finishes after it: ${d.elapsedMs} > ${d.timeoutMs}`);
+  assert.ok(d.elapsedMs <= d.timeoutMs + 110,
+    `the overrun is bounded by one read plus one pause, got ${d.elapsedMs - d.timeoutMs} ms`);
+  assert.equal(d.expiredReads, 0, "no read stalled: every one answered");
+});
