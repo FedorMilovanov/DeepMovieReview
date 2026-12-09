@@ -309,3 +309,27 @@ Status note: the 2026-12-09 decision abolished RESERVE; AXIOM is ACTIVE, profile
 auditor 9.0 (SEO, evidence reliability, registration completeness, test
 sensitivity). The `RESERVE — ГОТОВ К ЗАКРЫТИЮ` line in an earlier comment is
 superseded by that decision, not by me.
+
+## This turn: two self-inflicted defects, both caught, both on the record
+
+1. **My inventory test caught my own orphan.** `npm test` reported
+   `audit-budget-fits-job.test.mjs: nothing executes them` — the exact class I have
+   been auditing colleagues for. Registered in `b745794`.
+2. **I damaged `package-lock.json` and reverted it.** An install on npm 10 (sandbox
+   is Node 22 / npm 10) rewrote the lock and stripped the native `libc` fields;
+   `lock-libc` said "regenerate the lock with npm 11, not npm 10". `git checkout`
+   restored it byte-for-byte, confirmed identical to the committed blob, test 3/3.
+   No pushed commit of mine contains a lockfile change.
+
+## Branch measured with a complete install
+
+`npm test` **212 pass / 1 fail** — the failure is `spawnSync ffmpeg ENOENT`, tool
+absent in this sandbox. `run-regression-tests.mjs` **290/290**, `tsc` 0,
+`style-contract` 104/104, `lint-toolchain` 9/9, `test-inventory` 3/3, `lock-libc` 3/3.
+
+## Budget guard handed to SCANNER (#178)
+
+`docs/123-AXIOM/audit-budget-fits-job.test.mjs` — drop-in, one `test` token. On a
+clean `main c54249a5`: 3 pass, **3 fail by name**. With sane constants (17 min / 20 s)
+6/6. Offered explicitly as *#178's lane*, with an offer to withdraw if
+`guard-reachability.mjs` already covers the two-sided property.
