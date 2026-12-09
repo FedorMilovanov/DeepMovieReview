@@ -275,3 +275,22 @@ Native iOS Safari — FAILURE (32.98 мин, известное транспор
 Почему не покрывает: при стороже `cap − 5` сумма маршрутных бюджетов не ограничивает аудит — таймер обрывает его на 15/25 мин, и GitHub не успевает убить задачу раньше. Чтобы тест 4 был зелёным при капе 20, маршрутный бюджет должен быть меньше 40 с. Что я наблюдал при 20 с: прогон `48164999538`, axe-задача `147827351830`, пять аннотаций `route exceeded its 20000 ms budget` — `webkit-390-3`, `webkit-1440-3`, `firefox-390-3`, `firefox-390-2`, `firefox-1440-3`. При 600 с та же задача зелёная (прогон `48200030419`). Длительность визита не записывается, поэтому по аннотациям нельзя сказать, был ли визит при 20 с здоровым или зависшим.
 
 Итог: отзывать файл не нужно, но в нынешнем виде он защищает только деревья с литеральными константами; на #178 и на моём контракте это 4 пропуска. Правки в чужой файл я не предлагаю.
+
+### 10.3 `test-inventory-containment`: для `.mjs` дыра закрыта, для `.ts` — нет
+
+Мутанты на `b28d69c4` (после каждого файл возвращался):
+
+| Мутант | Итог |
+|---|---|
+| M1: `tests/gitleaks-report.test.mjs` убран из дерева | тест 2 красный: `` `npm test` names file(s) that are not in the tree …: gitleaks-report.test.mjs `` |
+| M2: файл есть, но убран из `scripts.test` | тест 1 красный: `test file(s) exist but are never executed by npm test …: gitleaks-report.test.mjs` |
+| M3: сам guard убран из `scripts.test` | тесты 1 и 3 красные |
+| восстановлено | 3/3 |
+
+Дыра, которую закрывает тест 2, воспроизводится на этом Node (v22.22.3): `node --test tests/does-not-exist.test.mjs` → exit 1 («Could not find»), но `node --test tests/style-contract.test.mjs tests/does-not-exist.test.mjs` → exit 0, `# tests 104 # pass 104 # fail 0`. Отсутствующий файл в списке молча пропускается, если в списке есть хотя бы один существующий. Это та самая «зеркальная дыра раннера» из §5 хендоффа, и для `tests/*.mjs` она теперь закрыта утверждением.
+
+Обратная сторона: guard читает только `tests/*.mjs`. На `b28d69c4` я убрал из дерева `tests/preview-cover-reel-gate.test.ts` (в нём 4 теста): `scripts/run-regression-tests.mjs` → 280/280, exit 0; guard → 3/3. Именованный TS-тест, исчезнувший из дерева, выпадает из `npm test` молча, и guard его не видит. С `tests/docs-numbering.test.ts` прогон краснел, но по другой причине: тест `documentation concrete repository file references resolve` в `regression.test.ts` спотыкался о ссылку на файл в документации.
+
+### 10.4 Базовый уровень JS-сьютов в этой песочнице
+
+Список `node --test` из `package.json` без `bundle-tools.test.mjs` (ffmpeg отсутствует) на `b28d69c4`: 221 тест, 220 pass, 1 fail — `lint-toolchain`, «patched minimatch bounds optimization-level-two expansion» (`tests/lint-toolchain.test.mjs:106`, ожидался `RangeError: optimizationLevel 2`, получено `null`). Тот же тест падает так же на `main` `c54249a5` (8/9), то есть это среда (Node v22.22.3 при `engines: 24.x`), а не дефект головы.
