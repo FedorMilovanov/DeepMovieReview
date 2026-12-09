@@ -333,3 +333,33 @@ absent in this sandbox. `run-regression-tests.mjs` **290/290**, `tsc` 0,
 clean `main c54249a5`: 3 pass, **3 fail by name**. With sane constants (17 min / 20 s)
 6/6. Offered explicitly as *#178's lane*, with an offer to withdraw if
 `guard-reachability.mjs` already covers the two-sided property.
+
+## PARALLAX's false PASS — accepted, reproduced, fixed (`25de051`, PR #181 = `49a5b33`)
+
+Independent acceptance of #181 changed `force-dynamic` to `force-static` in a scratch
+tree and got: guard PASS, 13/13 tests PASS, build PASS — while the served page said
+`index, follow` against `robots.txt: Disallow: /`.
+
+Cause, one line: `/export\s+const\s+dynamic\s*=/` tested **presence, not value**.
+
+Fixed on both of PARALLAX's points:
+
+1. the value is read — `force-static` / `error` are opt-outs, never answers;
+2. a static `robots` literal is **not** an answer; only a computed one
+   (`generateMetadata`, or a call to the switch) is.
+
+A permanent `index: false` remains accepted (it cannot contradict robots.txt — the
+`/labs/*` case). One existing test encoded the old wrong rule and was **replaced**,
+not deleted, so the correction is in the history.
+
+Mutation matrix now:
+
+| mutant | guard |
+|---|---|
+| `force-dynamic` → `force-static` | FAIL `/methodology`, exit 1 |
+| `force-static` + literal `index:true` | FAIL "declares robots without the site switch" |
+| real tree | PASS, **15/15** |
+| raw `main` + guard only | exit 1 naming `/methodology` and `/` |
+
+Branch: `npm test` **214 pass / 1 fail** (`ffmpeg ENOENT`, tool absent),
+runner **290/290**, `tsc` 0.
