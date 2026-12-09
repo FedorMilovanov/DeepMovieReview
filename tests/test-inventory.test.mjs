@@ -1,96 +1,161 @@
-// CONVERGENCE (bbad4e61) — port of tests/test-inventory.test.mjs from
-// arena/b6938c4d-deepmoviereview commit 2b4017ea (author: candidate generation 1),
-// which itself restored a check deleted during an earlier cleanup. That branch's
-// copy is not in main, not in the integration trunk (arena/79915da1), and not in
-// any open PR head — an integration loss this commit closes on the main line.
+// CONVERGENCE (bbad4e61) — causal test-execution inventory, mutation-verified.
 //
-// Every test that ships must be executed by something. On main@6edf0d4 the npm
-// test script silently skipped tests/gitleaks-report.test.mjs and
-// tests/workflow-security-contract.test.mjs (both security contracts). This
-// module makes that class of drift a hard failure.
+// Provenance: first ported from arena/b6938c4d commit 2b4017ea (itself a
+// restored check), then rebuilt after independent review: text-level
+// `includes()` over runner/workflow blobs does not prove execution. The
+// checker lives in scripts/lib/test-inventory.mjs and only counts a test as
+// executed when an actual command names it in a place that runs.
 //
-// Claims, both mechanical:
-//   1. every committed tests/*.test.mjs|ts is invoked by `npm test` or a workflow;
-//   2. every path named by scripts/run-regression-tests.mjs has a source file.
+// This module (1) checks the real tree and (2) feeds negative mutants to the
+// pure evaluator: a name in a comment, a disabled step, a commented-out run
+// line, an unreachable `false &&` command, an empty runner and a substring
+// lookalike must each be reported as NOT executed.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { basename } from "node:path";
+import {
+  evaluateTestInventory,
+  parseRunnerSuites,
+  parseWorkflowInvocations,
+  parseNpmTestScript,
+} from "../scripts/lib/test-inventory.mjs";
 
 const manifest = JSON.parse(readFileSync("package.json", "utf8"));
-const testScript = manifest.scripts.test;
-const runner = readFileSync("scripts/run-regression-tests.mjs", "utf8");
+const runnerText = readFileSync("scripts/run-regression-tests.mjs", "utf8");
+const workflows = existsSync(".github/workflows")
+  ? readdirSync(".github/workflows")
+      .filter((n) => n.endsWith(".yml") || n.endsWith(".yaml"))
+      .map((n) => readFileSync(`.github/workflows/${n}`, "utf8"))
+  : [];
+const testFiles = readdirSync("tests")
+  .filter((n) => /\.test\.(mjs|ts)$/.test(n))
+  .map((n) => `tests/${n}`);
 
-function workflowText() {
-  const dir = ".github/workflows";
-  if (!existsSync(dir)) return "";
-  return readdirSync(dir)
-    .filter((name) => name.endsWith(".yml") || name.endsWith(".yaml"))
-    .map((name) => readFileSync(`${dir}/${name}`, "utf8"))
-    .join("\n");
-}
-
-/** Compiled suites the regression runner is supposed to execute. */
-function registeredSuites() {
-  return [...runner.matchAll(/buildDir \+ "\/tests\/([A-Za-z0-9._-]+)\.js"/g)].map((m) => m[1]);
-}
-
-test("every committed test module is invoked by npm test or a workflow", () => {
-  const workflows = workflowText();
-  const modules = readdirSync("tests").filter((name) => /\.test\.(mjs|ts)$/.test(name));
-  assert.ok(modules.length > 0, "the tests directory must not be empty");
-
-  const orphans = [];
-  for (const testModule of modules) {
-    const namedInScript = testScript.includes(testModule);
-    const namedInRunner = runner.includes(testModule.replace(/\.ts$/, ""));
-    const namedInWorkflow = workflows.includes(testModule);
-    if (!namedInScript && !namedInRunner && !namedInWorkflow) orphans.push(testModule);
-  }
-  assert.deepEqual(orphans, [], "these tests exist but nothing executes them");
-});
-
-test("every path the regression runner registers has a source file", () => {
-  const missing = [];
-  for (const suite of registeredSuites()) {
-    // The runner compiles tests/*.test.ts into .test-build/tests/*.test.js.
-    const candidates = [`tests/${suite}.ts`, `tests/${suite}.mjs`, `tests/${suite}.js`];
-    if (!candidates.some((path) => existsSync(path))) missing.push(suite);
-  }
-  assert.deepEqual(
-    missing,
-    [],
-    "a registered path with no source looks covered while testing nothing",
-  );
-});
-
-test("a suite that calls a route handler is registered, not merely present", () => {
-  // Counterexample this guards against (arena/b6938c4d, D5): a patch swapped an
-  // executing handler suite for a source-reading coverage test and registered a
-  // file that did not exist on the target tree. Existing is not executing.
-  const handlerSuites = readdirSync("tests")
-    .filter((name) => /-gate\.test\.(mjs|ts)$/.test(name))
-    .map((name) => name.replace(/\.(mjs|ts)$/, ""));
-
-  const unregistered = handlerSuites.filter((suite) => {
-    if (testScript.includes(`${suite}.`)) return false;
-    if (runner.includes(suite)) return false;
-    return !workflowText().includes(suite);
+function inventory(overrides = {}) {
+  return evaluateTestInventory({
+    testFiles,
+    npmTestScript: manifest.scripts.test,
+    runnerText,
+    workflowTexts: workflows,
+    ...overrides,
   });
-  assert.deepEqual(
-    unregistered.map((suite) => basename(suite)),
-    [],
-    "a gate suite that runs nowhere is decoration",
-  );
+}
 
-  const registeredHandlerSuites = registeredSuites().filter((suite) => /-gate\.test$/.test(suite));
-  const missingSources = registeredHandlerSuites.filter(
-    (suite) => !existsSync(`tests/${suite}.ts`) && !existsSync(`tests/${suite}.mjs`),
-  );
+test("every committed test module is executed by npm test, the regression runner or a workflow", () => {
+  const { unexecuted, coverage } = inventory();
   assert.deepEqual(
-    missingSources,
+    unexecuted,
     [],
-    "these handler suites are registered but their source file is not on this tree",
+    `these tests exist but no reachable command executes them: ${unexecuted.join(", ")} ` +
+      `(coverage: ${JSON.stringify([...coverage])})`,
   );
+});
+
+test("every suite the regression runner registers has a source file", () => {
+  const suites = parseRunnerSuites(runnerText);
+  const missing = [...suites].filter(
+    (s) =>
+      !existsSync(`tests/${s}.test.ts`) &&
+      !existsSync(`tests/${s}.test.mjs`) &&
+      !existsSync(`tests/${s}.ts`),
+  );
+  assert.deepEqual(missing, [], "a registered path with no source looks covered while testing nothing");
+});
+
+// ---- negative mutants: mention ≠ execution --------------------------------
+
+const MUTANT_FILE = "tests/mutant.test.mjs";
+
+function mutantInventory({ npmTestScript = "node --test tests/other.test.mjs", runnerText = "", workflowTexts = [] } = {}) {
+  return evaluateTestInventory({
+    testFiles: [MUTANT_FILE, "tests/mutant.test.ts"],
+    npmTestScript,
+    runnerText,
+    workflowTexts,
+  });
+}
+
+test("mutant: the name only in a YAML comment is not executed", () => {
+  const { unexecuted } = mutantInventory({
+    workflowTexts: ["jobs:\n  x:\n    steps:\n      # run: node --test tests/mutant.test.mjs\n      - run: node --test tests/other.test.mjs\n"],
+  });
+  assert.ok(unexecuted.includes(MUTANT_FILE), "comment-only mention must not count");
+});
+
+test("mutant: the name only in a runner comment is not executed", () => {
+  const suites = parseRunnerSuites('// buildDir + "/tests/mutant.test.js"\nconst x = 1;');
+  assert.ok(!suites.has("mutant"), "JS comment registration must not count");
+  const { unexecuted } = mutantInventory({
+    runnerText: '// buildDir + "/tests/mutant.test.js"',
+  });
+  assert.ok(unexecuted.includes("tests/mutant.test.ts"));
+});
+
+test("mutant: a disabled step does not execute its run", () => {
+  for (const iff of ["if: false", "if: ${{ false }}"]) {
+    const { unexecuted } = mutantInventory({
+      workflowTexts: [`jobs:\n  x:\n    steps:\n      - ${iff}\n        run: node --test tests/mutant.test.mjs\n`],
+    });
+    assert.ok(unexecuted.includes(MUTANT_FILE), `step with ${iff} must not count`);
+  }
+});
+
+test("mutant: a commented-out run line does not execute", () => {
+  const { unexecuted } = mutantInventory({
+    workflowTexts: ["jobs:\n  x:\n    steps:\n      - name: off\n        # run: node --test tests/mutant.test.mjs\n        run: node scripts/noop.mjs\n"],
+  });
+  assert.ok(unexecuted.includes(MUTANT_FILE));
+});
+
+test("mutant: an unreachable false && command does not execute", () => {
+  const { unexecuted } = mutantInventory({
+    npmTestScript: "false && node --test tests/mutant.test.mjs",
+  });
+  assert.ok(unexecuted.includes(MUTANT_FILE), "short-circuited command must not count");
+});
+
+test("mutant: an empty runner executes no TypeScript suite", () => {
+  const { unexecuted } = mutantInventory({ runnerText: "" });
+  assert.ok(unexecuted.includes("tests/mutant.test.ts"));
+});
+
+test("mutant: a registration in a runner nobody invokes is not executed", () => {
+  const { unexecuted } = mutantInventory({
+    npmTestScript: "node --test tests/mutant.test.mjs", // no run-regression-tests.mjs
+    runnerText: 'buildDir + "/tests/mutant.test.js";',
+  });
+  assert.ok(unexecuted.includes("tests/mutant.test.ts"), "runner registration needs a reachable runner");
+});
+
+test("mutant: a substring lookalike does not cover the real name", () => {
+  // npm script runs tests/support.test.mjs; tests/port.test.mjs is only a
+  // substring of it and must be flagged.
+  const result = evaluateTestInventory({
+    testFiles: ["tests/port.test.mjs"],
+    npmTestScript: "node --test tests/support.test.mjs",
+    runnerText: "",
+    workflowTexts: [],
+  });
+  assert.deepEqual(result.unexecuted, ["tests/port.test.mjs"]);
+  assert.ok(!parseNpmTestScript("node --test tests/support.test.mjs").invoked.has("tests/port.test.mjs"));
+});
+
+test("positive control: the mutants pass when the command really runs", () => {
+  const { unexecuted, coverage } = mutantInventory({
+    npmTestScript: "node --test tests/mutant.test.mjs && node scripts/run-regression-tests.mjs",
+    runnerText: 'const r = ""; r + buildDir + "/tests/mutant.test.js";',
+    workflowTexts: ["jobs:\n  x:\n    steps:\n      - run: node --test tests/mutant.test.mjs\n"],
+  });
+  assert.deepEqual(unexecuted, []);
+  assert.ok(coverage.get(MUTANT_FILE).includes("npm-test"));
+  assert.ok(coverage.get("tests/mutant.test.ts").includes("regression-runner"));
+});
+
+test("workflow parsing ignores disabled and commented runs on the real secret-scan file", () => {
+  const text = workflows.find((w) => w.includes("Gitleaks full-history scan"));
+  if (!text) return;
+  const invoked = parseWorkflowInvocations(text);
+  assert.ok(invoked.has("tests/workflow-security-contract.test.mjs"));
+  assert.ok(invoked.has("tests/gitleaks-report.test.mjs"));
 });
