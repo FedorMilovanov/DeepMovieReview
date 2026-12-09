@@ -453,7 +453,7 @@ export default function F() { return null; }
     const orig = console.warn;
     console.warn = (m) => warnings.push(String(m));
     try {
-      findFrozenRobots(["src/app/films/[slug]/page.tsx"], root, new Set(["/films"]));
+      findFrozenRobots(["src/app/films/[slug]/page.tsx"], root, new Set(["/films/*"]));
     } finally {
       console.warn = orig;
     }
@@ -550,6 +550,71 @@ test("a permanent index:false layout is not reported, and a computed one is not 
       "src/app/labs/layout.tsx": `export const metadata = { robots: { index: false, follow: false } };\nexport default function L({ children }) { return children; }\n`,
     });
     assert.deepEqual(findUnswitchedLayouts(root), [], "a permanent noindex cannot contradict robots.txt");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("sitemap templates are read, and a film page is recognised as advertised", () => {
+  // Ninth hole: sitemapRoutes dropped every entry containing ${...}, so it saw 3 of
+  // the 5 URLs the real sitemap emits and no sitemap-keyed rule could fire for a film
+  // page. Proved by hardcoding robots:{index:false} on the published film page.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/sitemap.ts": `export default function sitemap() {
+  return [
+    { url: \`\${origin}/\` },
+    { url: \`\${origin}/films\` },
+    ...published.map((f) => ({ url: \`\${origin}/films/\${f.slug}\` })),
+  ];
+}
+`,
+    });
+    const routes = sitemapRoutes(root);
+    assert.ok(routes.includes("/"), "literal entries still read");
+    assert.ok(routes.includes("/films/*"), "the template is kept and normalised");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a published film page that hardcodes index:false is a contradiction", () => {
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/films/[slug]/page.tsx": `export function generateStaticParams() { return [{ slug: "a" }]; }
+export const metadata = { robots: { index: false, follow: false } };
+export default function F() { return null; }
+`,
+    });
+    const violations = findFrozenRobots(["src/app/films/[slug]/page.tsx"], root, new Set(["/films/*"]));
+    assert.deepEqual(violations.map((v) => v.reason), ["closed-but-advertised"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a computed noindex on a film page is not a contradiction", () => {
+  // The real tree's spoiler gate returns a computed noindex for some queries; that is
+  // an answer from the switch family, not a hardcoded verdict, and failing it would be
+  // the guard inventing work.
+  const root = mkdtempSync(join(tmpdir(), "indexing-guard-"));
+  try {
+    writeTree(root, {
+      "src/app/layout.tsx": LAYOUT_WITH_ROBOTS,
+      "src/app/films/[slug]/page.tsx": `import { siteIndexingEnabled } from "@/lib/site-indexing";
+export function generateStaticParams() { return [{ slug: "a" }]; }
+export async function generateMetadata({ searchParams }) {
+  const q = await searchParams;
+  return { robots: siteIndexingEnabled() && q.spoilers === "NONE" ? { index: true } : { index: false, follow: true } };
+}
+export default function F() { return null; }
+`,
+    });
+    assert.deepEqual(findFrozenRobots(["src/app/films/[slug]/page.tsx"], root, new Set(["/films/*"])), []);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

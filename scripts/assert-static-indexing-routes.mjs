@@ -117,9 +117,12 @@ export function sitemapRoutes(root = process.cwd()) {
   if (!existsSync(path)) return [];
   const source = readFileSync(path, "utf8");
   const routes = [...source.matchAll(/url:\s*`\$\{origin\}([^`]*)`/g)].map(match => match[1] || "/");
-  // Entries built from the film registry (`/films/${slug}`) are dynamic routes
-  // excluded above; keep the literal ones.
-  return routes.filter(route => !route.includes("${"));
+  // A template like /films/<slug> is not noise to be dropped - it is the shape of an
+  // advertised URL, and dropping it made every sitemap-keyed rule blind to film pages.
+  // Measured: the real sitemap emits 5 URLs, this function saw 3, so
+  // closed-but-advertised could never fire for a film page. Proved by hardcoding
+  // robots: { index: false } on a published film page: guard PASS.
+  return routes.map((route) => (route.includes("${") ? route.replace(/\$\{[^}]*\}/g, "*") : route));
 }
 
 /**
@@ -193,6 +196,26 @@ function routeOf(appDir, page) {
   return "/" + relative(appDir, page).split("\\").join("/").replace(/\/page\.tsx$/, "").replace(/^page\.tsx$/, "");
 }
 
+/**
+ * Does the sitemap advertise this concrete route? A template such as /films/* or
+ * /films/*\/making matches any route of that shape; a literal entry matches only
+ * itself. Without it, keeping the templates would have changed nothing.
+ */
+function isAdvertised(advertised, route) {
+  // A source route says `[slug]`; the sitemap says `*`. Those are the same URL
+  // position, and comparing them literally made the ninth hole invisible: the guard
+  // saw the sitemap correctly and still matched nothing.
+  const target = route.split("/").filter(Boolean).map((seg) => (/^\[.*\]$/.test(seg) ? "*" : seg));
+  for (const entry of advertised) {
+    if (entry === route) return true;
+    const parts = entry.split("/").filter(Boolean);
+    if (!parts.includes("*")) continue;
+    if (parts.length !== target.length) continue;
+    if (parts.every((part, i) => part === "*" || part === target[i])) return true;
+  }
+  return false;
+}
+
 export function findFrozenRobots(pages, root = process.cwd(), advertised = new Set(sitemapRoutes(root))) {
   const appDir = resolve(root, APP_DIR);
   const violations = [];
@@ -231,15 +254,17 @@ export function findFrozenRobots(pages, root = process.cwd(), advertised = new S
     // and this comment records that the guard does NOT verify it — the honest state
     // is "unchecked, verified out of band", not "checked".
     if (/\[[^\]]+\]/.test(route)) {
-      // Dynamic routes can be legitimately request-rendered, but "it has brackets"
-      // is not evidence. A dynamic route whose URL prefix the sitemap advertises
-      // must at least show ONE mechanism that keeps its answer live: force-dynamic,
-      // revalidate = 0, or searchParams/dynamic APIs that force request rendering.
-      // /films/[slug] has none of the first two and flips anyway (measured: OPEN
-      // inherits, CLOSED noindex) — so this is a WARNING, not a violation, and says
-      // so instead of pretending the guard verified it.
-      const prefix = route.replace(/\/\[[^\]]+\].*$/, "");
-      const advertisedUnder = [...advertised].some((a) => a === prefix || a.startsWith(prefix + "/"));
+      // A dynamic segment is not automatically request-rendered, and skipping it on
+      // sight made every sitemap-keyed rule unreachable for /films/<slug> — proved by
+      // hardcoding `robots: { index: false }` on the published film page: guard PASS.
+      // The advertised-closed contradiction is checked FIRST, regardless of how the
+      // route renders; then the live-mechanism question decides only whether to warn.
+      const advertisedUnder = isAdvertised(advertised, route);
+      const declares = declaresOwnRobots(page, root);
+      if (advertisedUnder && declares.declared && declares.permanentlyClosed && !declares.evaluated) {
+        violations.push({ route, page, reason: "closed-but-advertised" });
+        continue;
+      }
       const live =
         /export\s+const\s+dynamic\s*=\s*["']force-dynamic["']/.test(source) ||
         /export\s+const\s+revalidate\s*=\s*0\b/.test(source) ||
@@ -273,7 +298,7 @@ export function findFrozenRobots(pages, root = process.cwd(), advertised = new S
     // passed, because the earlier rule accepted any permanent noindex. A route the
     // sitemap invites crawlers to must derive its answer from the switch, or it is
     // the same contradiction from the other side.
-    const advertisedHere = advertised.has(route);
+    const advertisedHere = isAdvertised(advertised, route);
     const closedButAdvertised = declares.permanentlyClosed && advertisedHere;
     const answersAtRequestTime =
       declares.declared &&
@@ -375,7 +400,7 @@ if (invokedDirectly) {
     );
   } else {
     for (const { route, page, reason } of violations) {
-      const listed = advertised.has(route) ? " and is listed in sitemap.xml" : "";
+      const listed = isAdvertised(advertised, route) ? " and is listed in sitemap.xml" : "";
       const because =
         reason === "frozen-answer"
           ? "declares robots but is still prerendered, so that answer is computed once at build"
