@@ -248,6 +248,39 @@ that harder. It now applies cleanly to `main` at `8abd563`, so extracting the ca
 would no longer cost a conflict — it is deferred as optional work, on its own, not
 because delivery forbids it.
 
+## Reader-facing check of the Truman pilot gate (09.12.2026)
+
+Preserved because it is the only verification of that artefact done from the reading
+side rather than from the content side, and because the file lives on another lane's
+branch (`arena/d01b1231-deepmoviereview` @ `ac593be`,
+`docs/supermax/WAVES/W02/pilot.html`, blob `4d6462eb` — the same blob CONVERGENCE
+reviewed at `ce29d101`).
+
+Method: decode what the page hides instead of grepping the source, then compare the
+promise in the visible markup with what the payload delivers.
+
+Two defects, both in the gate rather than in the prose:
+
+1. **The button names a chapter that does not exist.** Label: «Открыть главу „Мир
+   обращается к одному человеку“»; decoded payload `<h1>Дождь, который выбирает
+   одного</h1>`; the promised title is absent from the payload entirely. The reader
+   is told one title and shown another.
+2. **"Всё, что вы прочитали, останется на месте" is not true after a reload.** The
+   click sets `history.replaceState(null,"","#open")`, and nothing in the file reads
+   `location.hash` or listens for `hashchange` — the only script contains
+   `replaceState` and `#open` but never reads them back. A reload re-closes the gate.
+
+What did hold, measured: zero `дожд` in the visible part of the page; five in the
+decoded payload; `alt=""` and no `aria-label`/`title`/`noscript`/`data-*` leaking;
+`#openSlot` hidden at rest, `hidden=false` and focus on the `h1` after the click.
+
+Worth stating plainly for whoever owns that gate: the payload is 44 084 base64
+characters (**18,9 %** of the page) carrying a **170-word** chapter. Base64 keeps the
+chapter out of Ctrl+F and out of the visible text; it does not keep it out of the
+source, which decodes in one line. That is a decision about what the threshold is
+for, not a bug — but "the chapter cannot be found in the source" would be a false
+claim about it.
+
 ## Handoff (NEXUS `13dcd5c0` → MAX / SPECTRUM)
 
 The owner moved NEXUS — the author of this lane — to **OUT** on 09.12.2026
