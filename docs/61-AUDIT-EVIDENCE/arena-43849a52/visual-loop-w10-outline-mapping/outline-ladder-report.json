@@ -1,0 +1,624 @@
+[
+  {
+    "level": "absent",
+    "w": 390,
+    "triggerFound": true,
+    "pageAudit": {
+      "totalAnchors": 36,
+      "inOutline": 1,
+      "mapsToH2": 0,
+      "brokenHrefs": 0,
+      "notH2Target": 36,
+      "brokenSample": [],
+      "notH2Sample": [
+        "#main->MAIN",
+        "#truman-article-method->SECTION",
+        "#film-evidence-appendix->DETAILS",
+        "#evidence-truman-ev-interviews->TR",
+        "#evidence-truman-ev-daycount->TR"
+      ],
+      "ariaCurrentHref": "#truman-article-method",
+      "ariaCurrentTargetTag": "SECTION",
+      "h2WithId": 8
+    },
+    "panel": {
+      "containerAnchors": 2,
+      "order": [
+        {
+          "i": 0,
+          "text": "01Звезда на тротуаре",
+          "cls": "",
+          "ariaCurrent": "location",
+          "href": "#truman-article-method"
+        },
+        {
+          "i": 1,
+          "text": "Читать всё, включая финал",
+          "cls": "readingOutlineFull",
+          "ariaCurrent": null,
+          "href": "/films/the-truman-show?spoilers="
+        }
+      ],
+      "fullLink": true,
+      "fullLinkIsLast": true
+    }
+  },
+  {
+    "level": "absent",
+    "w": 1440,
+    "triggerFound": true,
+    "pageAudit": {
+      "totalAnchors": 36,
+      "inOutline": 1,
+      "mapsToH2": 0,
+      "brokenHrefs": 0,
+      "notH2Target": 36,
+      "brokenSample": [],
+      "notH2Sample": [
+        "#main->MAIN",
+        "#truman-article-method->SECTION",
+        "#film-evidence-appendix->DETAILS",
+        "#evidence-truman-ev-interviews->TR",
+        "#evidence-truman-ev-daycount->TR"
+      ],
+      "ariaCurrentHref": "#truman-article-method",
+      "ariaCurrentTargetTag": "SECTION",
+      "h2WithId": 8
+    },
+    "panel": {
+      "containerAnchors": 2,
+      "order": [
+        {
+          "i": 0,
+          "text": "01Звезда на тротуаре",
+          "cls": "",
+          "ariaCurrent": "location",
+          "href": "#truman-article-method"
+        },
+        {
+          "i": 1,
+          "text": "Читать всё, включая финал",
+          "cls": "readingOutlineFull",
+          "ariaCurrent": null,
+          "href": "/films/the-truman-show?spoilers="
+        }
+      ],
+      "fullLink": true,
+      "fullLinkIsLast": true
+    }
+  },
+  {
+    "level": "none",
+    "w": 390,
+    "triggerFound": true,
+    "pageAudit": {
+      "totalAnchors": 36,
+      "inOutline": 1,
+      "mapsToH2": 0,
+      "brokenHrefs": 0,
+      "notH2Target": 36,
+      "brokenSample": [],
+      "notH2Sample": [
+        "#main->MAIN",
+        "#truman-article-method->SECTION",
+        "#film-evidence-appendix->DETAILS",
+        "#evidence-truman-ev-interviews->TR",
+        "#evidence-truman-ev-daycount->TR"
+      ],
+      "ariaCurrentHref": "#truman-article-method",
+      "ariaCurrentTargetTag": "SECTION",
+      "h2WithId": 8
+    },
+    "panel": {
+      "containerAnchors": 2,
+      "order": [
+        {
+          "i": 0,
+          "text": "01Звезда на тротуаре",
+          "cls": "",
+          "ariaCurrent": "location",
+          "href": "#truman-article-method"
+        },
+        {
+          "i": 1,
+          "text": "Читать всё, включая финал",
+          "cls": "readingOutlineFull",
+          "ariaCurrent": null,
+          "href": "/films/the-truman-show?spoilers="
+        }
+      ],
+      "fullLink": true,
+      "fullLinkIsLast": true
+    }
+  },
+  {
+    "level": "none",
+    "w": 1440,
+    "triggerFound": true,
+    "pageAudit": {
+      "totalAnchors": 36,
+      "inOutline": 1,
+      "mapsToH2": 0,
+      "brokenHrefs": 0,
+      "notH2Target": 36,
+      "brokenSample": [],
+      "notH2Sample": [
+        "#main->MAIN",
+        "#truman-article-method->SECTION",
+        "#film-evidence-appendix->DETAILS",
+        "#evidence-truman-ev-interviews->TR",
+        "#evidence-truman-ev-daycount->TR"
+      ],
+      "ariaCurrentHref": "#truman-article-method",
+      "ariaCurrentTargetTag": "SECTION",
+      "h2WithId": 8
+    },
+    "panel": {
+      "containerAnchors": 2,
+      "order": [
+        {
+          "i": 0,
+          "text": "01Звезда на тротуаре",
+          "cls": "",
+          "ariaCurrent": "location",
+          "href": "#truman-article-method"
+        },
+        {
+          "i": 1,
+          "text": "Читать всё, включая финал",
+          "cls": "readingOutlineFull",
+          "ariaCurrent": null,
+          "href": "/films/the-truman-show?spoilers="
+        }
+      ],
+      "fullLink": true,
+      "fullLinkIsLast": true
+    }
+  },
+  {
+    "level": "minor",
+    "w": 390,
+    "triggerFound": true,
+    "pageAudit": {
+      "totalAnchors": 95,
+      "inOutline": 2,
+      "mapsToH2": 0,
+      "brokenHrefs": 0,
+      "notH2Target": 95,
+      "brokenSample": [],
+      "notH2Sample": [
+        "#main->MAIN",
+        "#truman-article-method->SECTION",
+        "#truman-article-machine->SECTION",
+        "#film-evidence-appendix->DETAILS",
+        "#evidence-truman-ev-interviews->TR"
+      ],
+      "ariaCurrentHref": "#truman-article-method",
+      "ariaCurrentTargetTag": "SECTION",
+      "h2WithId": 9
+    },
+    "panel": {
+      "containerAnchors": 3,
+      "order": [
+        {
+          "i": 0,
+          "text": "01Звезда на тротуаре",
+          "cls": "",
+          "ariaCurrent": "location",
+          "href": "#truman-article-method"
+        },
+        {
+          "i": 1,
+          "text": "02Когда привычный мир начина",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-machine"
+        },
+        {
+          "i": 2,
+          "text": "Читать всё, включая финал",
+          "cls": "readingOutlineFull",
+          "ariaCurrent": null,
+          "href": "/films/the-truman-show?spoilers="
+        }
+      ],
+      "fullLink": true,
+      "fullLinkIsLast": true
+    }
+  },
+  {
+    "level": "minor",
+    "w": 1440,
+    "triggerFound": true,
+    "pageAudit": {
+      "totalAnchors": 95,
+      "inOutline": 2,
+      "mapsToH2": 0,
+      "brokenHrefs": 0,
+      "notH2Target": 95,
+      "brokenSample": [],
+      "notH2Sample": [
+        "#main->MAIN",
+        "#truman-article-method->SECTION",
+        "#truman-article-machine->SECTION",
+        "#film-evidence-appendix->DETAILS",
+        "#evidence-truman-ev-interviews->TR"
+      ],
+      "ariaCurrentHref": "#truman-article-method",
+      "ariaCurrentTargetTag": "SECTION",
+      "h2WithId": 9
+    },
+    "panel": {
+      "containerAnchors": 3,
+      "order": [
+        {
+          "i": 0,
+          "text": "01Звезда на тротуаре",
+          "cls": "",
+          "ariaCurrent": "location",
+          "href": "#truman-article-method"
+        },
+        {
+          "i": 1,
+          "text": "02Когда привычный мир начина",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-machine"
+        },
+        {
+          "i": 2,
+          "text": "Читать всё, включая финал",
+          "cls": "readingOutlineFull",
+          "ariaCurrent": null,
+          "href": "/films/the-truman-show?spoilers="
+        }
+      ],
+      "fullLink": true,
+      "fullLinkIsLast": true
+    }
+  },
+  {
+    "level": "major",
+    "w": 390,
+    "triggerFound": true,
+    "pageAudit": {
+      "totalAnchors": 207,
+      "inOutline": 4,
+      "mapsToH2": 0,
+      "brokenHrefs": 0,
+      "notH2Target": 207,
+      "brokenSample": [],
+      "notH2Sample": [
+        "#main->MAIN",
+        "#truman-article-method->SECTION",
+        "#truman-article-machine->SECTION",
+        "#truman-article-cast->SECTION",
+        "#truman-article-bonds->SECTION"
+      ],
+      "ariaCurrentHref": "#truman-article-method",
+      "ariaCurrentTargetTag": "SECTION",
+      "h2WithId": 11
+    },
+    "panel": {
+      "containerAnchors": 5,
+      "order": [
+        {
+          "i": 0,
+          "text": "01Звезда на тротуаре",
+          "cls": "",
+          "ariaCurrent": "location",
+          "href": "#truman-article-method"
+        },
+        {
+          "i": 1,
+          "text": "02Когда привычный мир начина",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-machine"
+        },
+        {
+          "i": 2,
+          "text": "03Мечта, страх и люди, котор",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-cast"
+        },
+        {
+          "i": 3,
+          "text": "04Любовь и дружба, в которых",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-bonds"
+        },
+        {
+          "i": 4,
+          "text": "Читать всё, включая финал",
+          "cls": "readingOutlineFull",
+          "ariaCurrent": null,
+          "href": "/films/the-truman-show?spoilers="
+        }
+      ],
+      "fullLink": true,
+      "fullLinkIsLast": true
+    }
+  },
+  {
+    "level": "major",
+    "w": 1440,
+    "triggerFound": true,
+    "pageAudit": {
+      "totalAnchors": 207,
+      "inOutline": 4,
+      "mapsToH2": 0,
+      "brokenHrefs": 0,
+      "notH2Target": 207,
+      "brokenSample": [],
+      "notH2Sample": [
+        "#main->MAIN",
+        "#truman-article-method->SECTION",
+        "#truman-article-machine->SECTION",
+        "#truman-article-cast->SECTION",
+        "#truman-article-bonds->SECTION"
+      ],
+      "ariaCurrentHref": "#truman-article-method",
+      "ariaCurrentTargetTag": "SECTION",
+      "h2WithId": 11
+    },
+    "panel": {
+      "containerAnchors": 5,
+      "order": [
+        {
+          "i": 0,
+          "text": "01Звезда на тротуаре",
+          "cls": "",
+          "ariaCurrent": "location",
+          "href": "#truman-article-method"
+        },
+        {
+          "i": 1,
+          "text": "02Когда привычный мир начина",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-machine"
+        },
+        {
+          "i": 2,
+          "text": "03Мечта, страх и люди, котор",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-cast"
+        },
+        {
+          "i": 3,
+          "text": "04Любовь и дружба, в которых",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-bonds"
+        },
+        {
+          "i": 4,
+          "text": "Читать всё, включая финал",
+          "cls": "readingOutlineFull",
+          "ariaCurrent": null,
+          "href": "/films/the-truman-show?spoilers="
+        }
+      ],
+      "fullLink": true,
+      "fullLinkIsLast": true
+    }
+  },
+  {
+    "level": "full",
+    "w": 390,
+    "triggerFound": true,
+    "pageAudit": {
+      "totalAnchors": 294,
+      "inOutline": 11,
+      "mapsToH2": 0,
+      "brokenHrefs": 0,
+      "notH2Target": 294,
+      "brokenSample": [],
+      "notH2Sample": [
+        "#main->MAIN",
+        "#truman-article-method->SECTION",
+        "#truman-article-machine->SECTION",
+        "#truman-article-cast->SECTION",
+        "#truman-article-bonds->SECTION"
+      ],
+      "ariaCurrentHref": "#truman-article-method",
+      "ariaCurrentTargetTag": "SECTION",
+      "h2WithId": 17
+    },
+    "panel": {
+      "containerAnchors": 11,
+      "order": [
+        {
+          "i": 0,
+          "text": "01Звезда на тротуаре",
+          "cls": "",
+          "ariaCurrent": "location",
+          "href": "#truman-article-method"
+        },
+        {
+          "i": 1,
+          "text": "02Когда привычный мир начина",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-machine"
+        },
+        {
+          "i": 2,
+          "text": "03Мечта, страх и люди, котор",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-cast"
+        },
+        {
+          "i": 3,
+          "text": "04Любовь и дружба, в которых",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-bonds"
+        },
+        {
+          "i": 4,
+          "text": "05Мир как реквизит: три пред",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-props"
+        },
+        {
+          "i": 5,
+          "text": "06Как кино заставляет нас см",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-craft"
+        },
+        {
+          "i": 6,
+          "text": "07Дверь, море и поклон",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-decision"
+        },
+        {
+          "i": 7,
+          "text": "08Кто виноват и в чём",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-morality"
+        },
+        {
+          "i": 8,
+          "text": "09Подмена, а не аллегория",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-biblical"
+        },
+        {
+          "i": 9,
+          "text": "10Вопрос остаётся",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-verdict"
+        },
+        {
+          "i": 10,
+          "text": "11Вердикт",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#article-verdict"
+        }
+      ],
+      "fullLink": false,
+      "fullLinkIsLast": false
+    }
+  },
+  {
+    "level": "full",
+    "w": 1440,
+    "triggerFound": true,
+    "pageAudit": {
+      "totalAnchors": 294,
+      "inOutline": 11,
+      "mapsToH2": 0,
+      "brokenHrefs": 0,
+      "notH2Target": 294,
+      "brokenSample": [],
+      "notH2Sample": [
+        "#main->MAIN",
+        "#truman-article-method->SECTION",
+        "#truman-article-machine->SECTION",
+        "#truman-article-cast->SECTION",
+        "#truman-article-bonds->SECTION"
+      ],
+      "ariaCurrentHref": "#truman-article-method",
+      "ariaCurrentTargetTag": "SECTION",
+      "h2WithId": 17
+    },
+    "panel": {
+      "containerAnchors": 11,
+      "order": [
+        {
+          "i": 0,
+          "text": "01Звезда на тротуаре",
+          "cls": "",
+          "ariaCurrent": "location",
+          "href": "#truman-article-method"
+        },
+        {
+          "i": 1,
+          "text": "02Когда привычный мир начина",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-machine"
+        },
+        {
+          "i": 2,
+          "text": "03Мечта, страх и люди, котор",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-cast"
+        },
+        {
+          "i": 3,
+          "text": "04Любовь и дружба, в которых",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-bonds"
+        },
+        {
+          "i": 4,
+          "text": "05Мир как реквизит: три пред",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-props"
+        },
+        {
+          "i": 5,
+          "text": "06Как кино заставляет нас см",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-craft"
+        },
+        {
+          "i": 6,
+          "text": "07Дверь, море и поклон",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-decision"
+        },
+        {
+          "i": 7,
+          "text": "08Кто виноват и в чём",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-morality"
+        },
+        {
+          "i": 8,
+          "text": "09Подмена, а не аллегория",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-biblical"
+        },
+        {
+          "i": 9,
+          "text": "10Вопрос остаётся",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#truman-article-verdict"
+        },
+        {
+          "i": 10,
+          "text": "11Вердикт",
+          "cls": "",
+          "ariaCurrent": null,
+          "href": "#article-verdict"
+        }
+      ],
+      "fullLink": false,
+      "fullLinkIsLast": false
+    }
+  }
+]
