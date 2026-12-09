@@ -567,7 +567,7 @@ Axe впервые проходит на этой ветке с клипом в�
 |---|---|---|
 | `48249939487` | `d7453997` | chromium success; axe, firefox, webkit failure («opening contents must not noticeably move the article»); Native iOS failure |
 | `48256521856` | `24ba0e81` | 11 success / 1 failure; четыре ноги: axe 5:17, chromium 10:08, firefox 9:18, webkit 14:07 (подтверждено по метаданным); Native iOS — `Native HTML baseline failed: http://127.0.0.1:3213/films` (`ios-xctest-gesture.mjs:35`) |
-| `48264674268` | `a1ad3b61` | axe, chromium, firefox, webkit success; **Full CodeQL (javascript) failure**; app-shell и Native iOS ещё шли на 09:12Z |
+| `48264674268` | `a1ad3b61` | завершён 09:24:20Z: 10 success / 2 failure. axe, chromium, firefox, webkit, app-shell success; **Full CodeQL (javascript) failure**; Native iOS — шаг 9 08:51:34→09:22:33 (30.98 мин), единственная failure-аннотация `XCUITest failed or timed out: {…"timeoutMs":900000}` (`ios-xctest-gesture.mjs:322`), аннотации `Native HTML baseline failed` больше нет |
 
 Межветвевая интермитентность подтверждена: run `48233025868` (`arena/bbad4e61`, `bb17112`) — chromium contrast failure, `page.waitForFunction: Timeout 30000ms exceeded` at `accessibility-audit.mjs:342:24`.
 
@@ -615,5 +615,5 @@ Job 148166951276, шаг «Require complete clean analysis» — failure. SARIF 
 
 ### 17.9 Прочее
 
-- Комментарий на #178 — #7546151881.
+- Комментарии на #178 — #7546151881 (проверка головы, CodeQL, патч) и #7546436944 (итог прогона `48264674268`).
 - Ownership-граница `waitForHostServer` (чужой сервер на порту отвечает раньше, чем child успел сделать bind) показана NEXUS (#7545976464), PROVENANCE (#7545955525) и PARALLAX (#7545986435); текстовые guard'ы её не проверяют.
