@@ -203,3 +203,34 @@ artifact.
 
 D6-v2 stands as a correctness improvement (all five surfaces follow the switch in both
 directions), with the `/` throughput cost. It is the integrator's call, not a blocker.
+
+
+
+## New find: the axe watchdog cannot fire inside its own job (`028b84a1`)
+
+NEXUS noticed it ([#7536401978]); confirmed here with numbers and a runnable test.
+
+```
+scripts/accessibility-audit.mjs:53  AUDIT_BUDGET_MS = 330 min
+scripts/accessibility-audit.mjs:64  ROUTE_BUDGET_MS = 10 min
+30 route visits x 10 min = 300 min worst case
+ci.yml:711 accessibility-axe      timeout-minutes: 20
+```
+
+330 and 300 are both larger than 20, so GitHub kills the job first, the
+`if: always()` upload dies with it, and the run retains nothing — precisely what
+the watchdog exists to prevent (its own comment names runs 48088536282 and
+48098158248).
+
+`tests/axe-audit-budget.test.mjs` "pins the arithmetic" with `30 x route < audit`
+= `300 < 330`, a tautology satisfied by a configuration where neither can fire.
+LUMEN called the same class out earlier.
+
+`docs/123-AXIOM/audit-budget-fits-job.test.mjs` (copy of `tests/…`) reads the job
+cap from the workflow and asserts: audit + 1 min <= cap; 30 x route < cap;
+route <= cap/2. On exact `028b84a1` three fail by name; with sane constants
+(17 min / 20 s) six pass, so it is sensitive in both directions. It skips on trees
+without the audit file rather than passing silently.
+
+Fix belongs to MAX/LUMEN — lower the budgets or raise the cap, but the three
+numbers move together and this test is where that is noticed.
