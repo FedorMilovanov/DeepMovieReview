@@ -6,6 +6,7 @@ import { createWriteStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rm
 import { resolve, join } from "node:path";
 import { tmpdir } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
+import { workflowError } from "./audit-report.mjs";
 import { promisify } from "node:util";
 import { nativeArticlePath, nativeMenuRoutes, nativeMenuStages, nativeScenePath, selectNativeGestureAttachments, startNativeObservationProxy,
   validateNativeGestureTrace, validateNativeMenuSequence, validateNativeMenuTrace, validateNativeSceneTrace, validateNativeSpoilerTrace, validateXCTestSummary } from "./ios-gesture-probe.mjs";
@@ -341,6 +342,14 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       console.error(`::group::xcodebuild tail (${run.timedOut ? `timed out at ${timeoutMs} ms` : `exit ${run.code}`})`);
       console.error(run.tail || "(no xcodebuild output captured)");
       console.error("::endgroup::");
+      // A step log is not readable from where this failure is triaged: the
+      // job log endpoint redirects to blob storage and returns no body here,
+      // and `gh run view --log` prints nothing. Measured on run 48552518365:
+      // the annotation carried "XCUITest failed or timed out: {...}" and none
+      // of the tail above, although it had been printed. An annotation is the
+      // one channel that survives, so the reason for the timeout goes there
+      // too - escaped through workflowError so newlines cannot split it.
+      console.error(workflowError(`xcodebuild ${run.timedOut ? `timed out at ${timeoutMs} ms` : `exit ${run.code}`}; tail: ${(run.tail || "(no xcodebuild output captured)").slice(-1500)}`, "iOS Safari simulator"));
     }
     assert.equal(run.code, 0,
       `XCUITest failed or timed out: ${JSON.stringify({ code: run.code, signal: run.signal, timedOut: run.timedOut, timeoutMs })}`);
@@ -433,9 +442,17 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
         console.error(`${failure.testName ?? "(unnamed test)"}: ${failure.failureText ?? "(no failure text)"}`);
       }
       if (!failures.length) console.error("(summary reported no testFailures)");
-      console.error(`result: ${report.xctestSummary.result ?? "(none)"}, ` +
-        `total ${report.xctestSummary.totalTestCount ?? "?"}, failed ${report.xctestSummary.failedTests ?? "?"}`);
+      const tally = `result: ${report.xctestSummary.result ?? "(none)"}, ` +
+        `total ${report.xctestSummary.totalTestCount ?? "?"}, failed ${report.xctestSummary.failedTests ?? "?"}`;
+      console.error(tally);
       console.error("::endgroup::");
+      // Same reason as the tail above: the annotation is the channel that is
+      // actually readable after the run, so the assertion's own words belong in
+      // it rather than only in a log nobody can fetch.
+      const named = failures.length
+        ? failures.map(f => `${f.testName ?? "(unnamed test)"}: ${f.failureText ?? "(no failure text)"}`).join(" | ")
+        : "(summary reported no testFailures)";
+      console.error(workflowError(`XCTest assertions: ${named.slice(-1500)}; ${tally}`, "iOS Safari simulator"));
     }
     if (primaryError && existsSync(bundle) && !existsSync(attachments)) {
       try { await exec("xcrun", ["xcresulttool", "export", "attachments", "--path", bundle, "--output-path", attachments], { timeout: 60000 }); }
