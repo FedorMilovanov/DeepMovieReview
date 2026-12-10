@@ -51,3 +51,18 @@ test("the projection module cannot read the runtime flag at all", () => {
   assert.doesNotMatch(source, /isPreviewContentEnabled|process\.env/,
     "a flag read in this module reintroduces the frozen-build leak class");
 });
+
+// W04: public showcase artwork is a safe projection; draft material remains gated.
+test("featured film projects original illustration only for published entries", () => {
+  const published = getCoverReel();
+  const truman = published.find(entry => entry.slug === "the-truman-show");
+  assert.ok(truman?.featuredArt);
+  assert.equal(truman.featuredArt.src, "/art/truman-home-hero.jpg");
+  assert.match(truman.featuredArt.alt, /не кадр из фильма/);
+  assert.ok(truman.teaser);
+  for (const draft of getDraftCoverReelEntries()) {
+    assert.equal(draft.href, undefined);
+    assert.equal(draft.teaser, undefined);
+    assert.equal(draft.featuredArt, undefined);
+  }
+});

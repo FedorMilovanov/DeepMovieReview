@@ -1,0 +1,32 @@
+/* Editorial showcase between the cover reel and method. Reuse Living Frame
+   for the actual image plane; no second animation system or carousel library. */
+.featuredFilm { --feature-edge:clamp(1rem,5.6vw,6.6rem); position:relative; background:#0a0a0a; padding-block:clamp(2rem,5vw,4rem) clamp(2.5rem,5vw,4.4rem); }
+.featuredFilm::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(232,203,161,.28) 18%,rgba(232,203,161,.28) 82%,transparent); pointer-events:none; }
+.featuredFilmInner { width:min(calc(100% - 2*var(--feature-edge)),1440px); margin-inline:auto; display:grid; gap:1.35rem; }
+.featuredFilmHead { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.75rem; }
+.featuredFilmKicker { margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
+.featuredFilmKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
+.featuredFilmNav { display:flex; align-items:center; gap:.7rem; }
+.featuredFilmNav button { width:44px; height:44px; display:grid; place-items:center; border:1px solid rgba(232,203,161,.45); border-radius:50%; background:transparent; color:#e8cba1; cursor:pointer; transition:background .25s ease,border-color .25s ease; }
+.featuredFilmNav button:not(:disabled):is(:hover,:focus-visible) { border-color:#e8cba1; background:rgba(232,203,161,.14); }
+.featuredFilmNav button:disabled { opacity:.4; cursor:default; }
+.featuredFilmNav button:focus-visible,.featuredFilmRead:focus-visible { outline:2px solid #e8cba1; outline-offset:3px; }
+.featuredFilmNav svg,.featuredFilmRead svg { width:20px; height:20px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.featuredFilmCount { min-width:5ch; text-align:center; color:#c2c7ce; font:500 .72rem var(--font-meta); font-variant-numeric:tabular-nums; }
+.featuredFilmGrid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); align-items:center; gap:clamp(1.5rem,4vw,4rem); }
+.featuredFilmVisual,.featuredFilmCopy { min-width:0; }
+.featuredFilm .featuredFilmFrame { aspect-ratio:16/9; min-height:0; box-shadow:0 12px 32px rgb(0 0 0 / .32); }
+.featuredFilmCredit { margin:.6rem 0 0; color:#aeb5bf; font:400 .72rem/1.5 var(--font-body); }
+.featuredFilmCopy { display:grid; gap:1rem; align-content:center; }
+.featuredFilmMeta { margin:0; color:#e8cba1; font:500 .72rem/1.5 var(--font-meta); letter-spacing:.1em; text-transform:uppercase; }
+.featuredFilmCopy h2 { margin:0; color:#f4f0e9; font:600 clamp(2rem,4.2vw,4.4rem)/1.08 var(--font-display); text-transform:uppercase; overflow-wrap:anywhere; }
+.featuredFilmTeaser,.featuredFilmPending { margin:0; color:#c2c7ce; font:400 clamp(1rem,1.4vw,1.15rem)/1.65 var(--font-body); max-width:42ch; }
+.featuredFilmRead { display:inline-flex; align-items:center; justify-self:start; gap:.8rem; min-height:44px; color:#f4f0e9; text-decoration:none; border-bottom:1px solid rgba(232,203,161,.65); font:500 .78rem var(--font-meta); text-transform:uppercase; letter-spacing:.08em; }
+.featuredFilmRead:is(:hover,:focus-visible) { color:#e8cba1; }
+.featuredFilmGrid[data-availability="upcoming"] .featuredFilmFrame .lfImage { filter:saturate(.38) brightness(.66); }
+.featuredFilmGrid[data-availability="upcoming"] .lfLight { display:none; }
+.featuredFilmGrid[data-availability="upcoming"] .featuredFilmMeta { color:#b9bfc7; }
+/* A still remains fully present when motion is disabled. */
+@media (max-width:760px) { .featuredFilmGrid { grid-template-columns:minmax(0,1fr); gap:1rem; } .featuredFilmCopy { gap:.7rem; } }
+@media (prefers-reduced-motion:reduce),(forced-colors:active) { .featuredFilmNav button { transition:none; } .featuredFilm .lfMedia,.featuredFilm .lfLight { transition:none; } }
+@media (forced-colors:active) { .featuredFilmNav button,.featuredFilmRead { border-color:CanvasText; color:CanvasText; } .featuredFilmGrid[data-availability="upcoming"] .featuredFilmFrame .lfImage { filter:none; } }

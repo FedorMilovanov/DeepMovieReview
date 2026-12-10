@@ -1,4 +1,5 @@
 import { getFilmPackageBySlug } from "@/data/film-registry";
+import { getFilmHomeAsset } from "@/data/film-home-assets";
 
 /** One animated cover on the first-screen reel. Media are the owner's own
  * generated loops (Seedance / MiniMax); the registry stays the only source of
@@ -8,6 +9,7 @@ export type CoverReelEntry = {
   title: string;
   year: number;
   teaser?: string;
+  featuredArt?: { src: string; alt: string; focalX: number; focalY: number };
   href?: string;
   statusLabel: string;
   poster: string;
@@ -37,7 +39,13 @@ const reelMedia = [
 function reelEntry(media: (typeof reelMedia)[number], published: boolean): CoverReelEntry {
   const filmPackage = getFilmPackageBySlug(media.slug);
   if (!filmPackage) throw new Error(`reel media names an unknown film: ${media.slug}`);
+  const artwork = published ? getFilmHomeAsset(media.slug) : undefined;
+  const display = artwork?.variants.find(variant => variant.purpose === "display");
   return {
+    ...(artwork && display ? { featuredArt: {
+      src: display.src, alt: artwork.alt,
+      focalX: artwork.focalPoint.x, focalY: artwork.focalPoint.y,
+    } } : {}),
     slug: media.slug,
     title: filmPackage.film.title,
     year: filmPackage.film.year,
