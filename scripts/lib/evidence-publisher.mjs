@@ -6,8 +6,12 @@ const digest = buffer => createHash("sha256").update(buffer).digest("hex");
 // Newly created GitHub Checks may briefly return 404 on PATCH/GET before
 // propagation. Reconcile exact annotations with a bounded read instead of
 // replaying a possibly accepted PATCH blindly; missing data remains fatal.
-const transient = error => Number.isInteger(error?.status) &&
-  (error.status === 404 || (error.status >= 500 && error.status < 600));
+// Selectively salvaged from #157: a fetch TypeError alone says nothing about
+// transport. Require a known transient code, and never override an HTTP denial.
+const transient = error => Number.isInteger(error?.status)
+  ? error.status === 404 || (error.status >= 500 && error.status < 600)
+  : [error?.code, error?.cause?.code].some(code =>
+    ["ECONNRESET", "ETIMEDOUT", "EAI_AGAIN"].includes(code));
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function readAnnotations(api, id, maximum, wait) {

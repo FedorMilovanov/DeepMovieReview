@@ -4,6 +4,13 @@ import { getProductionDossier } from "@/data/films/production-dossiers";
 import { resolveSiteOrigin } from "@/lib/site-publication-policy";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
 
+/**
+ * Evaluated per request, like the pages it describes. `robots.txt` and
+ * `sitemap.xml` describe what is indexable *now*; baking them at build time
+ * lets them disagree with a page that reads the same switch at request time.
+ */
+export const dynamic = "force-dynamic";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const indexingEnabled = siteIndexingEnabled();
 
@@ -18,9 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((filmPackage) => filmPackage.film.status === "published")
       .flatMap((filmPackage) => [
         { url: `${origin}/films/${filmPackage.film.slug}` },
-        ...(filmPackage.article
-          ? [{ url: `${origin}/films/${filmPackage.film.slug}/article` }]
-          : []),
         ...(getProductionDossier(filmPackage.film.slug)
           ? [{ url: `${origin}/films/${filmPackage.film.slug}/making` }]
           : []),

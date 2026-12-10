@@ -34,16 +34,16 @@ export function FilmModuleRenderer({ module, context }: FilmModuleRendererProps)
     case "story": return <StoryModuleView module={module} />;
     case "characters": return <CharactersModuleView module={module} context={context} />;
     case "relationship": return <RelationshipModuleView module={module} context={context} />;
-    case "family-youth": return <FamilyYouthModuleView module={module} />;
-    case "meaning": return <MeaningModuleView module={module} />;
-    case "teaching-signals": return <TeachingSignalsModuleView module={module} />;
+    case "family-youth": return <FamilyYouthModuleView context={context} module={module} />;
+    case "meaning": return <MeaningModuleView context={context} module={module} />;
+    case "teaching-signals": return <TeachingSignalsModuleView context={context} module={module} />;
     case "permission": return <PermissionModuleView module={module} />;
     case "craft": return <CraftModuleView module={module} context={context} />;
     case "autopsy": return <AutopsyModuleView module={module} />;
-    case "decision": return <DecisionModuleView module={module} />;
-    case "moral-analysis": return <MoralAnalysisModuleView module={module} />;
+    case "decision": return <DecisionModuleView context={context} module={module} />;
+    case "moral-analysis": return <MoralAnalysisModuleView context={context} module={module} />;
     case "biblical-synthesis": return <BiblicalSynthesisModuleView module={module} />;
-    case "final-synthesis": return <FinalSynthesisModuleView module={module} />;
+    case "final-synthesis": return <FinalSynthesisModuleView context={context} module={module} />;
     case "sources-method": return <SourcesMethodModuleView module={module} />;
     default: return assertNever(module);
   }

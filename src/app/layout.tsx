@@ -5,9 +5,18 @@ import "@fontsource-variable/jetbrains-mono";
 import { ExperienceDiagnostics } from "@/components/experience/experience-diagnostics";
 import { ExperienceQualityProvider } from "@/components/experience/experience-quality-provider";
 import { MoralLensCursor } from "@/components/moral-lens-cursor";
+import { ReaderInitialAnchor } from "@/components/reader-initial-anchor";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { requireFilmPackageBySlug } from "@/data/film-registry";
+import {
+  SITE_CREDO,
+  SITE_NAME,
+  SITE_SUMMARY,
+  SITE_TAGLINE,
+  SITE_TITLE_LINE,
+  SITE_TITLE_SUFFIX,
+} from "@/data/site-identity";
 import { homepageFeaturedFilmSlug, isPreviewContentEnabled } from "@/data/site-config";
 import { resolveSiteOrigin } from "@/lib/site-publication-policy";
 import { siteIndexingEnabled } from "@/lib/site-indexing";
@@ -43,7 +52,6 @@ if (homepageFilmPackage.film.status === "draft" && !previewContentEnabled) {
   );
 }
 
-const indexingEnabled = siteIndexingEnabled();
 
 export const viewport = {
   themeColor: "#030303",
@@ -51,38 +59,47 @@ export const viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  applicationName: "Глубокие воды",
+  applicationName: SITE_NAME,
   title: {
-    default: "Глубокие воды — исследование кино через библейскую картину мира",
-    template: "%s · Глубокие воды",
+    default: `${SITE_NAME} — ${SITE_TITLE_LINE}`,
+    template: `%s${SITE_TITLE_SUFFIX}`,
   },
-  description:
-    "Глубокие воды: глубокий анализ кино — история, люди, отношения, идеи, форма, моральная структура и библейский синтез. Сначала фильм — потом вердикт.",
+  description: `${SITE_NAME}: ${SITE_TAGLINE}. История, люди, отношения, форма, моральная структура и библейский синтез. ${SITE_CREDO}`,
   openGraph: {
     type: "website",
-    siteName: "Глубокие воды",
-    title: "Глубокие воды — исследование кино через библейскую картину мира",
-    description:
-      "Исследование кино через библейскую картину мира: сначала фильм — потом вердикт.",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — ${SITE_TITLE_LINE}`,
+    description: `${SITE_SUMMARY} ${SITE_CREDO}`,
     locale: "ru_RU",
     images: [
       {
         url: "/og-home.png",
         width: 1200,
         height: 630,
-        alt: "Deep Waters / Глубокие воды — исследование кино через библейскую картину мира",
+        alt: `${SITE_NAME} — ${SITE_TITLE_LINE}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Глубокие воды — исследование кино через библейскую картину мира",
-    description:
-      "Исследование кино через библейскую картину мира: сначала фильм — потом вердикт.",
+    title: `${SITE_NAME} — ${SITE_TITLE_LINE}`,
+    description: `${SITE_SUMMARY} ${SITE_CREDO}`,
     images: ["/og-home.png"],
   },
-  robots: indexingEnabled
-    ? { index: true, follow: true }
+  // Read at render time, not at module scope. `siteIndexingEnabled()` depends on
+  // process.env, and this module is evaluated once when the build starts, while
+  // `/films/[slug]` calls it per request. That split is how robots.txt (baked)
+  // and a film page's own robots tag (live) could contradict each other — the
+  // exact failure docs/33 says was fixed. One call per render keeps them aligned.
+  // A layout cannot emit "index, follow" for pages that do not exist: Next
+  // renders not-found under the root layout, so a 404 shipped both this tag and
+  // its own noindex. In the served HTML the order was noindex-first, but after
+  // hydration the client re-inserted this one in front of it — so a 404 ended up
+  // declaring itself indexable. `robots` is therefore opt-in per route (see
+  // not-found.tsx and every page that is meant to be indexed), never a blanket
+  // layout default that the 404 has to fight.
+  robots: siteIndexingEnabled()
+    ? undefined
     : {
         index: false,
         follow: false,
@@ -94,6 +111,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ru">
       <body>
+        {/* A deep link must finish on its target on every route, not near it. */}
+        <ReaderInitialAnchor />
         {/* Without scripting the streamed route never swaps its fallback, and
             the entrance choreography never runs — both leave the reader on a
             skeleton or on invisible text. `noscript` is the only place a page

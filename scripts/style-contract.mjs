@@ -14,7 +14,7 @@ function files(dir) {
 const cssFiles = listStyles();
 assertAliasBridge(readFileSync("src/styles/tokens.css", "utf8"));
 for (const path of [
-  ...["film-article", "homepage", "film-modules", "film-verdict", "homepage-optics"]
+  ...["film-article", "homepage", "film-modules", "film-verdict", "homepage-optics", "study"]
     .map((entry) => `src/styles/${entry}.css`),
   "src/app/globals.css",
 ]) {
@@ -23,7 +23,7 @@ for (const path of [
   assert.equal(source.replace(/@import\s+["'][^"']+["']\s*;/g, "").trim(), "", `${path}: put rules in the responsible file, not the entry`);
   readStylesheet(path); // Broken imports and cycles fail closed.
 }
-for (const path of cssFiles.filter((path) => /\/(article|home|modules|verdict|optics|shell)\//.test(path))) {
+for (const path of cssFiles.filter((path) => /\/(article|home|modules|verdict|optics|shell|study)\//.test(path))) {
   const source = readFileSync(path, "utf8");
   assert.ok(source.split("\n").length <= 450, `${path}: split by responsibility before growing beyond 450 lines`);
   const code = source.replace(/\/\*[\s\S]*?\*\//g, "");
