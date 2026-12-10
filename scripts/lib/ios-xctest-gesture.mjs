@@ -35,6 +35,14 @@ export const NATIVE_BASELINE_RETRY_MS = 300;
 // marker is a real answer from a live server and must fail on the first attempt,
 // exactly as before.
 const refused = cause => ["ECONNREFUSED", "ECONNRESET", "ECONNABORTED", "UND_ERR_SOCKET", "EAI_AGAIN"].includes(cause?.cause?.code ?? cause?.code);
+// `{ cause }` is preserved for programmatic readers, but the annotation only
+// ever shows error.message, so the reason has to be in the text as well.
+export function describeCause(cause) {
+  if (!cause) return "no cause captured";
+  const code = cause?.cause?.code ?? cause?.code;
+  const message = cause?.cause?.message ?? cause?.message ?? String(cause);
+  return code ? `${code}: ${message}` : message;
+}
 export async function nativeBaselineHtml(url, { request = fetch,
   attempts = NATIVE_BASELINE_ATTEMPTS, retryMs = NATIVE_BASELINE_RETRY_MS } = {}) {
   let lastRefusal;
@@ -48,7 +56,13 @@ export async function nativeBaselineHtml(url, { request = fetch,
       // An assertion from inside the try above means the server answered and the
       // answer was wrong; that is never retried.
       if (cause?.code === "ERR_ASSERTION" || !refused(cause)) {
-        throw new Error(`Native HTML baseline failed: ${url}`, { cause });
+        // Measured on run 48479524981: the annotation read
+        //   Native HTML baseline failed: http://127.0.0.1:3213/films/
+        //     the-truman-show?spoilers=full
+        // with no reason at all. The cause was attached and never printed,
+        // because the annotation path reports error.message. A named URL and no
+        // reason is exactly the shape this work exists to remove.
+        throw new Error(`Native HTML baseline failed: ${url} (${describeCause(cause)})`, { cause });
       }
       lastRefusal = cause;
       if (attempt < attempts) await new Promise(resolve => setTimeout(resolve, retryMs));
@@ -56,7 +70,7 @@ export async function nativeBaselineHtml(url, { request = fetch,
   }
   // Exhausted: the server never accepted a connection. Report that as itself,
   // with the original cause preserved rather than flattened.
-  throw new Error(`Native HTML baseline failed: ${url} (no connection after ${attempts} attempts over ${attempts * retryMs} ms)`,
+  throw new Error(`Native HTML baseline failed: ${url} (no connection after ${attempts} attempts over ${attempts * retryMs} ms; last: ${describeCause(lastRefusal)})`,
     { cause: lastRefusal });
 }
 async function routeMarkerBaseline(base, route, marker) {
