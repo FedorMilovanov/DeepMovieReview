@@ -419,6 +419,24 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
         report.xctestSummary = JSON.parse(result.stdout);
       } catch (error) { report.summaryDiagnostic = error.message; }
     }
+    // The summary holds the failing assertion's own words, and on the failure
+    // path it was collected only into summary.json - an artifact in blob
+    // storage that is not always reachable from where the failure is read.
+    // Measured on run 48526216871: the annotation said only
+    //   XCUITest failed or timed out: {"code":65,...,"timedOut":false}
+    // which names no assertion at all. Print it before the process exits, the
+    // same way the xcodebuild tail is printed before its assert.
+    if (primaryError && report.xctestSummary) {
+      const failures = report.xctestSummary.testFailures ?? [];
+      console.error("::group::XCTest failing assertions");
+      for (const failure of failures) {
+        console.error(`${failure.testName ?? "(unnamed test)"}: ${failure.failureText ?? "(no failure text)"}`);
+      }
+      if (!failures.length) console.error("(summary reported no testFailures)");
+      console.error(`result: ${report.xctestSummary.result ?? "(none)"}, ` +
+        `total ${report.xctestSummary.totalTestCount ?? "?"}, failed ${report.xctestSummary.failedTests ?? "?"}`);
+      console.error("::endgroup::");
+    }
     if (primaryError && existsSync(bundle) && !existsSync(attachments)) {
       try { await exec("xcrun", ["xcresulttool", "export", "attachments", "--path", bundle, "--output-path", attachments], { timeout: 60000 }); }
       catch (error) { report.attachmentDiagnostic = error.message; }
