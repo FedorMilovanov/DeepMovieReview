@@ -54,3 +54,31 @@ Took the other two pre-existing CI reds on `0011ff00` as well, so #184 can go gr
 **Result on `0011ff00` + v2:** style-contract OK · regression **284/284** · tsc 0 · lint 0/0 · `npm test` 222/224 — the two
 remaining are environment-only and fail identically on `main 8abd563` in this sandbox (`spawnSync ffmpeg ENOENT`; Node 22 vs CI Node 24 for
 the minimatch probe). Chromium axe 21/21 as in 0001. 3 files: `movie-brand-mark.tsx`, `shell/header.css`, `tests/regression.test.ts`.
+
+## 0003 — on the new exact HEAD `ff6b27b` (MAX merged 6614d36 into #184 as `bffe9c1d`; ASTRO GM-02 on top)
+
+Re-ran the whole gate set on `ff6b27b`: style-contract OK · regression 284/284 · tsc 0 · lint 0/0 · build with CI flags OK (both
+static assertions PASS) · `npm test` 263/265 (same two environment-only leftovers as on main) · **`test:a11y` chromium: 9/10 — one
+new red**: at 390 on `?spoilers=full` the audit asserts `.readingOutlineWord` ("Разделы") is visible; the compact mobile outline
+merged in `bffe9c1d` hides it at `≤420px`. Measured why it was hidden (brand→outline / outline→menu gaps, px):
+
+| width | word shown, V7 brand as merged | **0003: compact brand ≤420, word kept, glyph only ≤340** |
+|---|---|---|
+| 320 | 0 / **−20 (overlaps the menu)** | glyph only: 1 / 10 |
+| 360 | 6 / 10 | 6 / 10 |
+| 375 | — | 5 / 10 |
+| 390 | **0 / 4** | 19 / 10 |
+| 420 | 21 / 10 | 46 / 10 |
+
+So the collision is real at 320 and tight at 390; shrinking the brand to its 360-size one breakpoint earlier (`.movieWordmark` 126 px,
+camera 32 px, gap 5) frees the room, the word stays visible from 341 px up, and the audit is green again: **chromium 10/10**.
+`overflowX` 0 at every width; header height 64 unchanged.
+
+Second item in 0003: `scripts/homepage-audit.mjs` V07 still required `<title>{SITE_NAME}</title>` in the mark — the exact element
+the axe fix removes — so `audit:homepage` was 72/73 on `ff6b27b`. V07 now asserts the opposite (no `<title>` in the hidden lockup,
+subtitle `<text>` present) → 73/73. (This audit runs only in an OUT branch workflow, not in main CI — fixed for consistency, not for a badge.)
+
+Probes on `ff6b27b` + 0003: `#main` 64/78 · short windows 0 behind header (main-floor numbers 80/80/110/116) · cold entry still
+4794/682/4572/724 — expected, the route-landing package is not in #184. **With the five PULSE portables on top** (all apply cleanly on
+`ff6b27b` + 0003; 13 files): regression 285/285, style OK, tsc 0, lint 0/0, build OK, `audit:homepage` 73/73, cold entry **0/0/0/0**,
+short windows 12/12/38/30, a11y chromium 10/10.
