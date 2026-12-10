@@ -358,7 +358,17 @@ test("Safari bootstrap observes host-launched foreground and closes only real na
   assert.match(swift, /View Bookmarks, Share Menu, and Open Tabs/);
   assert.match(swift, /safari\.staticTexts\.matching\(/);
   assert.match(swift, /closeSafariOnboarding\.tap\(\)/);
-  assert.match(swift, /XCTAssertFalse\(safariOnboarding\.exists/);
+  // The dismissal must be waited for. This used to pin
+  // `XCTAssertFalse(safariOnboarding.exists` - the statement immediately after
+  // tap() - which is the race that aborted run 48305716252 at t=20 s and, with
+  // continueAfterFailure = false, ended the run before any evidence existed.
+  // The invariant is "the onboarding goes away", so that is what is pinned now.
+  assert.match(swift, /XCTNSPredicateExpectation\(predicate: \w+/,
+    "the onboarding dismissal must be an expectation, not a single sample");
+  assert.match(swift, /NSPredicate\(format: "exists == false"\)/,
+    "the waited condition must be that the onboarding no longer exists");
+  assert.match(swift, /XCTWaiter\(\)\.wait\(for: \[gone\], timeout: \d+\)/,
+    "the expectation must be waited for with a bounded timeout");
   assert.match(swift, /waitForBarrier\("menu-home"\)/,
     "Site-level native gesture verification must remain in the test");
 });
@@ -772,21 +782,31 @@ test("native Simulator screenshot retries only ETIMEDOUT and still requires a va
   }), /real PNG/);
 });
 
-test("native baseline failures retain the URL and nested transport cause without retry", async () => {
+// Updated 09.12.2026: a connection refusal is now retried, because `next start`
+// binds its port before it can serve and two runs failed on that race
+// (48256521856, 48323567669). What must NOT change is the shape of the failure:
+// when the window is exhausted the original transport error is still the cause,
+// a live server's wrong answer still fails on the first attempt, and the URL is
+// still in the message.
+test("native baseline failures retain the URL and nested transport cause across a refused window", async () => {
   const { nativeBaselineHtml, NATIVE_BASELINE_TIMEOUT_MS } = await import("../scripts/lib/ios-xctest-gesture.mjs");
   assert.equal(NATIVE_BASELINE_TIMEOUT_MS, 60000);
   const url = "http://127.0.0.1:3213/films";
   const cause = Object.assign(new Error("connection refused"), { code: "ECONNREFUSED" });
   const transport = new TypeError("fetch failed", { cause });
   let calls = 0;
-  await assert.rejects(nativeBaselineHtml(url, { request: async () => { calls++; throw transport; } }), error => {
+  await assert.rejects(nativeBaselineHtml(url, { request: async () => { calls++; throw transport; }, retryMs: 1 }), error => {
     assert.ok(error.message.includes(url)); assert.equal(error.cause, transport); assert.equal(error.cause.cause.code, "ECONNREFUSED"); return true;
   });
-  assert.equal(calls, 1);
+  // A refusal is bounded, not unlimited: it stops at the attempt cap.
+  assert.equal(calls, 20);
   for (const response of [new Response("missing", { status: 404 }), new Response("{}", { headers: { "content-type": "application/json" } })]) {
-    await assert.rejects(nativeBaselineHtml(url, { request: async () => response }), error => {
+    let answered = 0;
+    await assert.rejects(nativeBaselineHtml(url, { request: async () => { answered++; return response.clone(); }, retryMs: 1 }), error => {
       assert.ok(error.message.includes(url)); assert.ok(error.cause); return true;
     });
+    // A live server's wrong answer is never retried.
+    assert.equal(answered, 1, "a wrong answer must fail on the first attempt");
   }
   assert.equal(await nativeBaselineHtml(url, { request: async (_url, options) => {
     assert.equal(_url, url); assert.ok(options.signal instanceof AbortSignal);

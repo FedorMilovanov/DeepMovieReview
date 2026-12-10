@@ -81,3 +81,30 @@ test("all three engines remain in the fan-out", () => {
   assert.match(step, /for engine in chromium firefox webkit; do/,
     "dropping an engine would hide failures rather than isolate them");
 });
+
+test("every pipe inside the fan-out is bounded, including the tees", () => {
+  // Measured on run 48468261909: the step reported
+  //   reading chromium (exit 1)
+  //   Failed command (exit 1): tee "/tmp/dmr-reading-$engine.log"
+  // A bare `tee` runs under `set -e`, so a disk or permission problem ends the
+  // step BEFORE engine_failures is reported - one unwritable log file costs the
+  // rest of the audit, which is exactly the loss the fan-out exists to prevent.
+  const step = browserAuditStep();
+  const lines = step.split("\n");
+  const offenders = [];
+  for (let index = 0; index < lines.length; index += 1) {
+    if (!/\|\s*tee\b/.test(lines[index])) continue;
+    // A guarded pipe captures PIPESTATUS, which requires `set +e` immediately
+    // before it and a `statuses=` read immediately after.
+    const boundedBefore = /set \+e/.test(lines[index - 1] ?? "");
+    const capturedAfter = /statuses=\(/.test(lines[index + 1] ?? "");
+    const statusChecks = lines.slice(index + 2, index + 5).join("\\n");
+    const producerRecorded = statusChecks.includes("statuses[0]");
+    const teeRecorded = statusChecks.includes("statuses[1]");
+    if (!(boundedBefore && capturedAfter && producerRecorded && teeRecorded)) {
+      offenders.push(lines[index].trim().slice(0, 90));
+    }
+  }
+  assert.deepEqual(offenders, [],
+    "a pipe under set -e aborts the fan-out instead of collecting a failure");
+});

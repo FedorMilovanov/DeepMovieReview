@@ -50,6 +50,41 @@ test("Playwright's own default is what the old code inherited", () => {
   assert.equal(Number(match[1]), 30000);
 });
 
+test("the audit's assumed cap matches the workflow's declared cap", () => {
+  // #182 raised both jobs from 20/30 to 40 minutes and this file kept deriving a
+  // watchdog from 17/27. Nothing failed, because no assertion crossed that
+  // boundary: the nearest one only checked that the reserve was positive. The
+  // consequence would have been silent - the audit exiting non-zero at 17
+  // minutes inside a 40-minute job, i.e. "the audit hung" for a healthy run with
+  // 23 minutes left.
+  //
+  // This reads the cap from ci.yml for each job that runs this file and compares
+  // it with the assumption compiled into the script, so the next cap change
+  // without the matching change fails here instead of shrinking the watchdog.
+  const source = readFileSync(AUDIT, "utf8");
+  const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
+  const declared = jobName => {
+    const index = workflow.indexOf(`  ${jobName}:`);
+    assert.ok(index !== -1, `job ${jobName} must exist in ci.yml`);
+    const block = workflow.slice(index, index + 2000);
+    const match = /^ {4}timeout-minutes:\s*(\d+)/m.exec(block);
+    assert.ok(match, `job ${jobName} must declare timeout-minutes`);
+    return Number(match[1]);
+  };
+  const assumed = /const JOB_CAP_MINUTES = Number\(process\.env\.A11Y_JOB_CAP_MINUTES \?\? \(RENDERED \? (\d+) : (\d+)\)\)/.exec(source);
+  assert.ok(assumed, "the script must state its assumed caps in one place");
+  const contrastAssumed = Number(assumed[1]);
+  const axeAssumed = Number(assumed[2]);
+  assert.equal(axeAssumed, declared("accessibility-axe"),
+    `the axe job declares a ${declared("accessibility-axe")} min cap but the audit assumes ${axeAssumed}`);
+  assert.equal(contrastAssumed, declared("rendered-contrast"),
+    `the contrast job declares a ${declared("rendered-contrast")} min cap but the audit assumes ${contrastAssumed}`);
+  // And the reserve must leave the watchdog strictly inside the cap.
+  const reserve = Number(/const PUBLISH_RESERVE_MINUTES = (\d+);/.exec(source)[1]);
+  assert.ok(axeAssumed - reserve > 0, "the axe watchdog must fire before the job cap");
+  assert.ok(contrastAssumed - reserve > 0, "the contrast watchdog must fire before the job cap");
+});
+
 test("a hung audit still writes evidence and exits non-zero", () => {
   // CI 48088536282 and 48098158248 both hit the job's 20-minute cap, which killed
   // the `if: always()` publish and upload steps — the audit retained nothing.
@@ -81,7 +116,7 @@ test("a single hung route is bounded, so the audit continues instead of dying", 
   const source = readFileSync(AUDIT, "utf8");
   assert.match(source, /const ROUTE_BUDGET_MS = Number\(process\.env\.A11Y_ROUTE_BUDGET_MS/, "the route budget must be overridable");
   assert.match(source, /withRouteBudget\(`\$\{id\} \$\{route\}`/, "each route must be bounded by name");
-  assert.match(source, /\}, ROUTE_BUDGET_MS\);/, "the route budget must be applied to the route body");
+  assert.match(source, /\}, routeBudgetMs\(\)\);/, "the route budget must be applied to the route body");
   // The per-route catch already exists; a bounded route therefore reports a
   // failure and continues rather than aborting the whole auditor.
   assert.match(source, /catch \(error\) \{\s*\n\s*failure\(`\$\{id\} \$\{route\}/,
@@ -89,11 +124,40 @@ test("a single hung route is bounded, so the audit continues instead of dying", 
 });
 
 test("the route budget cannot itself overrun the audit budget", () => {
+  // The previous version compared two constants from this same file
+  // (`route * 30 < audit`), which is an identity rather than a safety property:
+  // it holds for any pair where one exceeds the other, including pairs where
+  // neither can ever fire. That is exactly how 600 s x 30 routes = 300 min
+  // survived next to a 20-minute job cap. The property has to cross the file
+  // boundary, so the cap is read from the workflow.
   const source = readFileSync(AUDIT, "utf8");
-  const route = Number(/const ROUTE_BUDGET_MS = Number\(process\.env\.A11Y_ROUTE_BUDGET_MS \?\? (\d+)\)/.exec(source)[1]);
-  const audit = Number(/const AUDIT_BUDGET_MS = Number\(process\.env\.A11Y_BUDGET_MS \?\? (\d+) \* 60 \* 1000\)/.exec(source)[1]) * 60000;
-  // 3 engines x 2 widths x 5 routes, plus the extra scan states on two routes.
-  const routeCount = 3 * 2 * 5;
-  assert.ok(route * routeCount < audit,
-    `${routeCount} routes x ${route} ms exceeds the ${audit} ms audit budget`);
+  const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
+
+  // The watchdog must be derived from the job cap, not typed in.
+  assert.match(source, /const AUDIT_BUDGET_MS = Number\(process\.env\.A11Y_BUDGET_MS \?\? \(JOB_CAP_MINUTES - PUBLISH_RESERVE_MINUTES\) \* 60 \* 1000\)/,
+    "the audit budget must be derived from the job cap minus the publish reserve");
+  assert.match(source, /const JOB_CAP_MINUTES = Number\(process\.env\.A11Y_JOB_CAP_MINUTES \?\?/,
+    "the job cap must be overridable so the workflow and the audit cannot disagree silently");
+
+  // Every job that runs this file must leave room for the publish step.
+  const caps = [...workflow.matchAll(/timeout-minutes:\s*(\d+)/g)].map(m => Number(m[1]));
+  assert.ok(caps.length > 0, "the workflow must declare job caps");
+  const smallestCap = Math.min(...caps.filter(c => c >= 10));
+  const reserve = Number(/const PUBLISH_RESERVE_MINUTES = (\d+);/.exec(source)[1]);
+  assert.ok(reserve > 0, "a publish reserve is required or the watchdog cannot preserve evidence");
+  assert.ok(smallestCap - reserve > 0,
+    `the smallest ${smallestCap}-minute cap leaves nothing after a ${reserve}-minute publish reserve`);
+
+  // The route bound may not be an average again. `pool / visits` is a
+  // pigeonhole: the sum of ceilings then equals the pool exactly, so the bound
+  // IS the matrix average, and every healthy-but-slow visit is cut. That is what
+  // run 48217294843 recorded (two healthy firefox visits over a 34 s mean).
+  assert.doesNotMatch(source, /AUDIT_BUDGET_MS \/ ROUTE_VISITS/,
+    "the route budget must not be the matrix average: a slow healthy visit is not a hang");
+  // The pool is owned by the watchdog, and each route is clipped to what is
+  // left of it, so the sum cannot exceed the pool regardless of the hang budget.
+  assert.match(source, /clipRouteBudget\(\{/, "each route must be clipped to the remaining pool");
+  assert.match(source, /poolMs: AUDIT_BUDGET_MS/, "the clip must be against the watchdog, not the job cap");
+  assert.doesNotMatch(source, /A11Y_ROUTE_BUDGET_MS \?\? 600000/,
+    "the route budget must not be a typed-in constant again");
 });

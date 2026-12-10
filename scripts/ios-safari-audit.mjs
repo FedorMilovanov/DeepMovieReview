@@ -24,6 +24,46 @@ const newGestureReport = () => ({ revision: report.revision, phase: "not started
 const newGestureEvidence = () => ({ violations: [], incomplete: [], actions: [], screenshots: [] });
 let gestureReport = newGestureReport(), gestureEvidence = newGestureEvidence();
 const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "0.0.0.0", "-p", "3213"], { stdio: "inherit" });
+// The server must be READY before anything fetches from it.
+//
+// Measured on run 48256521856, job `Native iOS Safari`: `next start` was spawned
+// here and the first SSR baseline was fetched minutes later, but nothing waited
+// for the port. That run failed with `Native HTML baseline failed:
+// http://127.0.0.1:3213/films` - a connection refused, not a native defect - and
+// it was read as the known XCTest timeout because both arrive as "the job is
+// red". The repo's other server-owning scripts (`run-contrast-audit.mjs`, the
+// workflow's own preview step) already poll for readiness; this one did not.
+//
+// A refused connection here is an audit-harness failure, so it is asserted with
+// a named error and the server's own output, instead of surfacing later as a
+// misleading "baseline" failure from whichever fetch happens to be first.
+// Readiness gate. NOTE: only the HTTP status is carried out of this function -
+// never the fetch error text. That is deliberate. CodeQL flagged
+// `js/http-to-file-access` here (flow: fetch -> response -> writeFileSync of
+// summary.json) and the finding was correct in shape: the response's error
+// message is network-derived text, and letting it reach the written report is an
+// untrusted-data-to-file path even when the file is a CI artifact. The status is
+// an integer this module chooses, so the report keeps the diagnostic value
+// ("the port answered 503" vs "it never answered") without carrying bytes from
+// the network into a written file.
+async function waitForHostServer(url, { attempts = 60, delayMs = 500 } = {}) {
+  let lastStatus = null, sawRefusal = false;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    if (server.exitCode !== null) {
+      throw new Error(`The preview server exited (code ${Number(server.exitCode)}) before it served ${url}`);
+    }
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(2000) });
+      if (response.ok) return Number(response.status);
+      lastStatus = Number(response.status);
+    } catch { sawRefusal = true; }
+    await new Promise(resolve => setTimeout(resolve, delayMs));
+  }
+  const detail = lastStatus === null ? "no HTTP response (connection refused or timed out)"
+    : `last HTTP status ${lastStatus}`;
+  throw new Error(`The preview server never served ${url} within ${attempts * delayMs} ms: ${detail}` +
+    (sawRefusal ? "; at least one attempt was refused" : ""));
+}
 const systemEnv = { ...process.env };
 delete systemEnv.DEVELOPER_DIR;
 let safari, restoreDeveloperDirectory, automation;
@@ -281,10 +321,13 @@ try {
   // SafariDriver measures the installed Safari layout but sends NO pointer or
   // touch actions. All four menu interactions remain mandatory in normal
   // MobileSafari/XCTest, with a stricter passive trusted-event/state oracle.
+  // Prove the server is serving before any baseline is fetched from it.
+  report.phase = "waiting for the preview server to serve before the first fetch";
+  await waitForHostServer("http://127.0.0.1:3213/films");
   for (const route of ["/", "/films", "/films/the-truman-show/article?spoilers=full", "/films/the-truman-show/making"]) {
     report.phase = `native iOS route ${route}`;
     await safari.goto(`http://127.0.0.1:3213${route}`);
-    const box = await waitForStableNativeTarget(() => safari.execute(`const el=document.querySelector('.menuButton');
+    const box = await waitForStableNativeTarget(deadline => safari.execute(`const el=document.querySelector('.menuButton');
       const nav=document.getElementById('site-menu'), r=el?.getBoundingClientRect();
       const hit=r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
       const conditions={documentComplete:document.readyState==='complete',fontsLoaded:document.fonts.status==='loaded',
@@ -294,7 +337,7 @@ try {
         width:innerWidth,height:innerHeight,scroll:document.documentElement.scrollWidth,lang:document.documentElement.lang,
         h1:document.querySelectorAll('main h1').length,expanded:el?.getAttribute('aria-expanded'),inert:nav?.inert,
         visible:nav?getComputedStyle(nav).display!=='none':null,
-        menuRect:r?{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}:null};`));
+        menuRect:r?{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}:null};`, deadline));
     assert.ok(box.width > 0 && box.width < 500 && box.height > 0 && box.scroll <= box.width + 1,
       `${route}: native iOS reflow ${JSON.stringify(box)}`);
     assert.equal(box.lang, "ru"); assert.equal(box.h1, 1);
@@ -340,7 +383,7 @@ try {
   report.phase = "native iOS scene support and evidence";
   await safari.goto(`http://127.0.0.1:3213${sceneRoute}`);
   const supportSelector = "#scene-truman-sc-day-10909 .filmSceneSupports summary";
-  const supportGeometry = await waitForStableNativeTarget(() => safari.execute(`const el = document.querySelector(${JSON.stringify(supportSelector)}), wrap = el?.closest('.filmSceneTableWrap');
+  const supportGeometry = await waitForStableNativeTarget(deadline => safari.execute(`const el = document.querySelector(${JSON.stringify(supportSelector)}), wrap = el?.closest('.filmSceneTableWrap');
     const r = el?.getBoundingClientRect(), w = wrap?.getBoundingClientRect();
     const hit = r && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
     const conditions = { documentComplete: document.readyState === 'complete', fontsLoaded: document.fonts.status === 'loaded',
@@ -348,7 +391,7 @@ try {
       hitContained: !!hit && !!el && el.contains(hit) };
     return { ready: Object.values(conditions).every(Boolean), conditions,
       rect: r?.toJSON() ?? null, wrap: w?.toJSON() ?? null, scrollLeft: wrap?.scrollLeft ?? null, innerWidth, innerHeight,
-      hitContained: conditions.hitContained };`));
+      hitContained: conditions.hitContained };`, deadline));
   assert.ok(supportGeometry.rect.left >= supportGeometry.wrap.left && supportGeometry.rect.right <= supportGeometry.wrap.right + 1 &&
     supportGeometry.rect.top >= 60 && supportGeometry.rect.bottom <= supportGeometry.innerHeight && supportGeometry.hitContained && supportGeometry.scrollLeft === 0,
     `Mobile scene support must be visible and hittable without horizontal scrolling: ${JSON.stringify(supportGeometry)}`);

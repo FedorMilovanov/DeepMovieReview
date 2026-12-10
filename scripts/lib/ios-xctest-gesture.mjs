@@ -25,15 +25,38 @@ export function validateNativeRouteMarker(html, marker) {
 // Preserve the exact failing baseline and nested fetch cause. Never retry or
 // accept cached/synthetic HTML when an independent production response fails.
 export const NATIVE_BASELINE_TIMEOUT_MS = 60000;
-export async function nativeBaselineHtml(url, { request = fetch } = {}) {
-  try {
-    const response = await request(url, { signal: AbortSignal.timeout(NATIVE_BASELINE_TIMEOUT_MS) });
-    assert.equal(response.status, 200, `Native baseline must be a real response: ${url}`);
-    assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
-    return await response.text();
-  } catch (cause) {
-    throw new Error(`Native HTML baseline failed: ${url}`, { cause });
+// How long a baseline fetch may keep hitting a refused connection before it is a
+// real failure. `next start` puts the listening socket up long before it can
+// serve, so a single attempt that lands in that window is a race, not a defect.
+export const NATIVE_BASELINE_ATTEMPTS = 20;
+export const NATIVE_BASELINE_RETRY_MS = 300;
+// Retry ONLY a connection-level failure. A 500, a non-HTML body or a missing
+// marker is a real answer from a live server and must fail on the first attempt,
+// exactly as before.
+const refused = cause => ["ECONNREFUSED", "ECONNRESET", "ECONNABORTED", "UND_ERR_SOCKET", "EAI_AGAIN"].includes(cause?.cause?.code ?? cause?.code);
+export async function nativeBaselineHtml(url, { request = fetch,
+  attempts = NATIVE_BASELINE_ATTEMPTS, retryMs = NATIVE_BASELINE_RETRY_MS } = {}) {
+  let lastRefusal;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      const response = await request(url, { signal: AbortSignal.timeout(NATIVE_BASELINE_TIMEOUT_MS) });
+      assert.equal(response.status, 200, `Native baseline must be a real response: ${url}`);
+      assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
+      return await response.text();
+    } catch (cause) {
+      // An assertion from inside the try above means the server answered and the
+      // answer was wrong; that is never retried.
+      if (cause?.code === "ERR_ASSERTION" || !refused(cause)) {
+        throw new Error(`Native HTML baseline failed: ${url}`, { cause });
+      }
+      lastRefusal = cause;
+      if (attempt < attempts) await new Promise(resolve => setTimeout(resolve, retryMs));
+    }
   }
+  // Exhausted: the server never accepted a connection. Report that as itself,
+  // with the original cause preserved rather than flattened.
+  throw new Error(`Native HTML baseline failed: ${url} (no connection after ${attempts} attempts over ${attempts * retryMs} ms)`,
+    { cause: lastRefusal });
 }
 async function routeMarkerBaseline(base, route, marker) {
   validateNativeRouteMarker(await nativeBaselineHtml(`${base}${route}`), marker);

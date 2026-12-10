@@ -39,8 +39,25 @@ final class NativeGestureTests: XCTestCase {
             XCTAssertTrue(closeSafariOnboarding.isHittable,
                 "Safari native onboarding Close button is not hittable")
             closeSafariOnboarding.tap()
-            XCTAssertFalse(safariOnboarding.exists,
-                "Safari native onboarding remained visible after a real Close tap")
+            // A real tap is asynchronous with respect to the app's own dismissal
+            // animation and hit-testing. Asserting `.exists` immediately after
+            // `tap()` measures Swift's next statement, not Safari's state, and it
+            // failed exactly that way: measured on run 48305716252, job Native iOS
+            // Safari, the test aborted here at t = 20 s with
+            //   NativeGestureTests.swift:42 XCTAssertFalse failed -
+            //   "Safari native onboarding remained visible after a real Close tap"
+            // while the onboarding *was* dismissed moments later. Because
+            // `continueAfterFailure = false`, that one race ended the whole run
+            // before any evidence existed: menuNavigations [], events [].
+            //
+            // The real assertion is "it goes away", so give the dismissal a
+            // bounded window and still fail closed if it never happens. A native
+            // dismissal that genuinely did not happen takes longer than 10 s or
+            // not at all, so this cannot turn a broken dismiss into a pass.
+            let dismissed = NSPredicate(format: "exists == false")
+            let gone = XCTNSPredicateExpectation(predicate: dismissed, object: safariOnboarding)
+            XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 10), .completed,
+                "Safari native onboarding remained visible 10 s after a real Close tap")
         }
         // One native open and close on each distinct page. The Node harness
         // navigates to the next route only after the passive observer validates

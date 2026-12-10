@@ -17,19 +17,54 @@ export function safariRequestTimeout(path) {
     path.endsWith("/execute/sync") ? 60000 : 30000;
 }
 
+// The timeout actually used for one request. A caller that owns an outer budget
+// passes its absolute deadline, and the request may never outlive it - otherwise
+// the budget can only be checked between requests, which is how a 60000 ms read
+// ran inside a 45000 ms budget on run 48391913625. Floored at 1 ms so a deadline
+// already in the past aborts immediately instead of becoming a no-op.
+export function boundRequestTimeout(path, deadline, now = Date.now()) {
+  const ceiling = safariRequestTimeout(path);
+  return Number.isFinite(deadline) ? Math.max(1, Math.min(ceiling, deadline - now)) : ceiling;
+}
+
 // Observe scrolling, font and visual-viewport completion without sending input.
 // A cold hosted Simulator can take seconds per SafariDriver round trip, so the
 // budget must allow three observations rather than mistaking slow transport for
 // unstable layout. Readiness and three identical consecutive samples are still
 // mandatory; this does not replay a gesture or relax the hit-test.
+// A comparable view of the target: booleans and one-pixel-rounded geometry.
+// Text and arbitrary driver values are excluded, so this cannot leak page content
+// into evidence, and rounding cannot hide a real layout change because any shift
+// of a full pixel survives it.
+export function stableGeometry(value) {
+  if (Number.isFinite(value)) return Math.round(value);
+  if (Array.isArray(value)) return value.map(stableGeometry);
+  if (value && typeof value === "object") {
+    const out = {};
+    for (const [key, inner] of Object.entries(value)) out[key] = stableGeometry(inner);
+    return out;
+  }
+  return value;
+}
+
 export async function waitForStableNativeTarget(read, { timeout = 45000, now = Date.now, pause = () => delay(100) } = {}) {
   const started = now(), deadline = started + timeout;
   const recent = [];
   let previous, stable = 0, observations = 0;
   while (now() < deadline) {
     const readStarted = now();
-    const target = await read();
-    const key = target?.ready === true ? JSON.stringify(target) : undefined;
+    // The read is told how much of the budget is left, so a slow driver is cut
+    // at the deadline rather than after it. A caller that ignores the argument
+    // keeps the old behaviour, so this cannot break other transports.
+    const target = await read(deadline);
+    // Stability is about layout, not about float formatting. Measured on run
+    // 48404927038, this loop observed ready=true on every sample with all five
+    // conditions true, yet stable=0 and it failed after 45 s. JSON.stringify
+    // compared sub-pixel geometry byte for byte: WebKit reports the same box as
+    // 46 and 46.00000000000001 across consecutive samples, so two identical
+    // layouts never matched. Round the numbers to whole CSS pixels - the smallest
+    // unit that can be seen - and compare that.
+    const key = target?.ready === true ? JSON.stringify(stableGeometry(target)) : undefined;
     stable = key && key === previous ? stable + 1 : 0;
     previous = key;
     observations++;
@@ -87,10 +122,16 @@ export async function nativeSafari(capabilities = {}, { beforeSession = async ()
   });
   driver.on("error", error => { lastError = error; });
   let session;
-  async function request(path, body, method = body === undefined ? "GET" : "POST") {
+  // `deadline` is an absolute epoch-ms bound supplied by a caller that owns an
+  // outer budget. Without it a single read may outlive that budget: measured on
+  // run 48391913625, a /execute/sync read was allowed 60000 ms inside a 45000 ms
+  // readiness budget, so the budget could not bound it and the failure surfaced
+  // as a driver error instead of a named result.
+  async function request(path, body, method = body === undefined ? "GET" : "POST", deadline = undefined) {
+    const remaining = boundRequestTimeout(path, deadline);
     try {
       const response = await fetch(`http://127.0.0.1:${port}${path}`, {
-        signal: AbortSignal.timeout(safariRequestTimeout(path)),
+        signal: AbortSignal.timeout(remaining),
         method, headers: { "Content-Type": "application/json" },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       });
@@ -144,7 +185,7 @@ export async function nativeSafari(capabilities = {}, { beforeSession = async ()
     return {
       version: observedCapabilities.browserVersion,
       capabilities: observedCapabilities,
-      execute: script => request(`${path}/execute/sync`, { script, args: [] }),
+      execute: (script, deadline) => request(`${path}/execute/sync`, { script, args: [] }, "POST", deadline),
       goto: url => request(`${path}/url`, { url }),
       screenshot: () => request(`${path}/screenshot`),
       resize: (width, height) => request(`${path}/window/rect`, { width, height }),
