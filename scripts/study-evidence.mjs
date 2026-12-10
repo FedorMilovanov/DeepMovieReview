@@ -371,6 +371,47 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
   }
   await ctx.close();
 }
+// W06: the unpublished feature responds to a deliberate activation, not navigation.
+for (const reducedMotion of ["no-preference", "reduce"]) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const next = page.getByRole("button", { name: "Следующий избранный фильм" });
+    await next.click({ timeout: 10000 });
+    const trigger = page.locator(".featuredFilmUnavailable");
+    await trigger.waitFor({ timeout: 8000 });
+    const before = page.url();
+    const allowed = await page.locator(".observatoryHero").getAttribute("data-motion") === "on" && reducedMotion !== "reduce";
+    const snapshot = () => page.evaluate(() => {
+      const area = document.querySelector(".featuredFilmGrid");
+      return {
+        poster: area?.querySelector(".featuredFilmArtwork")?.getAnimations().length ?? 0,
+        text: area?.querySelector(".featuredFilmPending")?.getAnimations().length ?? 0,
+        feedback: area?.getAttribute("data-feedback"),
+        links: area?.querySelectorAll('a[href]').length,
+      };
+    });
+    await trigger.click();
+    const first = await snapshot();
+    await page.waitForTimeout(450);
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const repeated = await snapshot();
+    const valid = value => value.feedback === "true" && value.links === 0 &&
+      (allowed ? value.poster > 0 && value.text > 0 : value.poster === 0 && value.text === 0);
+    const stayed = page.url() === before;
+    await next.click();
+    const reset = await page.locator(".featuredFilmGrid").getAttribute("data-feedback") === null;
+    record("W06 unavailable featured film feedback (" + reducedMotion + ")",
+      valid(first) && valid(repeated) && stayed && reset,
+      JSON.stringify({ allowed, first, repeated, stayed, reset }));
+  } catch (e) {
+    record("W06 unavailable featured film feedback (" + reducedMotion + ")", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
 // РЕД.49: the article voice keeps the editorial serif, and the Arch relocated
 // from the homepage opens the methodology page as a gateway plate.
 {

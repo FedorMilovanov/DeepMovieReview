@@ -30,3 +30,11 @@
 @media (max-width:760px) { .featuredFilmGrid { grid-template-columns:minmax(0,1fr); gap:1rem; } .featuredFilmCopy { gap:.7rem; } }
 @media (prefers-reduced-motion:reduce),(forced-colors:active) { .featuredFilmNav button { transition:none; } .featuredFilm .lfMedia,.featuredFilm .lfLight { transition:none; } }
 @media (forced-colors:active) { .featuredFilmNav button,.featuredFilmRead { border-color:CanvasText; color:CanvasText; } .featuredFilmGrid[data-availability="upcoming"] .featuredFilmFrame .lfImage { filter:none; } }
+
+/* Unavailable posters give feedback without pretending to navigate. The
+   button is a sibling of the figure: no invalid interactive nesting. */
+.featuredFilmArtwork { position:relative; min-width:0; }
+.featuredFilmUnavailable { position:absolute; inset:0; z-index:6; width:100%; padding:0; border:0; background:transparent; color:inherit; cursor:not-allowed; }
+.featuredFilmUnavailable:focus-visible { outline:2px solid #e8cba1; outline-offset:3px; }
+.featuredFilmGrid[data-feedback="true"] .featuredFilmPending { color:#e8cba1; }
+@media (forced-colors:active) { .featuredFilmUnavailable:focus-visible { outline-color:Highlight; } .featuredFilmGrid[data-feedback="true"] .featuredFilmPending { color:CanvasText; text-decoration:underline; } }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LivingFrame } from "@/components/living-frame";
 import type { CoverReelEntry } from "@/data/cover-reel";
@@ -9,13 +9,41 @@ import type { CoverReelEntry } from "@/data/cover-reel";
  * Reuses the original Living Frame instead of another motion engine. */
 export function FeaturedFilm({ films, motion }: { films: CoverReelEntry[]; motion: boolean }) {
   const [index, setIndex] = useState(0);
+  const [attemptedSlug, setAttemptedSlug] = useState<string | null>(null);
+  const artworkRef = useRef<HTMLDivElement>(null);
+  const pendingRef = useRef<HTMLParagraphElement>(null);
+  const feedbackAnimations = useRef<Animation[]>([]);
   const position = index < films.length ? index : 0;
   const film = films[position];
+  // Cancel feedback if motion policy changes, a slide changes, or we unmount.
+  useEffect(() => {
+    const animations = feedbackAnimations;
+    return () => {
+      animations.current.forEach(animation => animation.cancel());
+      animations.current = [];
+    };
+  }, [film?.slug, motion]);
   if (!film) return null;
   const published = Boolean(film.href);
   const artwork = film.featuredArt;
   const label = String(position + 1).padStart(2, "0") + " / " + String(films.length).padStart(2, "0");
+  function showUnavailable() {
+    if (!film || film.href) return;
+    setAttemptedSlug(film.slug);
+    feedbackAnimations.current.forEach(animation => animation.cancel());
+    feedbackAnimations.current = [];
+    if (!motion || window.matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)").matches) return;
+    // One finite, repeatable refusal gesture. No remount, timers, reflow,
+    // autoplay, or changes to the Living Frame's internal media transform.
+    const frames = [0, -5, 5, -3, 3, -1, 0].map(x => ({ transform: `translateX(${x}px)` }));
+    for (const element of [artworkRef.current, pendingRef.current]) {
+      if (element && typeof element.animate === "function") {
+        feedbackAnimations.current.push(element.animate(frames, { duration: 360, easing: "ease-out" }));
+      }
+    }
+  }
   function step(direction: -1 | 1) {
+    setAttemptedSlug(null);
     setIndex(current => ((current < films.length ? current : 0) + direction + films.length) % films.length);
   }
   return <section className="featuredFilm" aria-labelledby="featured-film-title">
@@ -32,14 +60,19 @@ export function FeaturedFilm({ films, motion }: { films: CoverReelEntry[]; motio
           </button>
         </div>
       </div>
-      <div className="featuredFilmGrid" id="featured-film-content" data-availability={published ? "published" : "upcoming"}>
+      <div className="featuredFilmGrid" id="featured-film-content" data-availability={published ? "published" : "upcoming"} data-feedback={!published && attemptedSlug === film.slug ? "true" : undefined}>
         <div className="featuredFilmVisual">
+          <div className="featuredFilmArtwork" ref={artworkRef}>
           <LivingFrame key={film.slug} className="featuredFilmFrame" art={artwork?.src ?? film.poster}
             alt={artwork?.alt ?? ("Иллюстрация к фильму «" + film.title + "», не кадр из фильма")}
             sizes="(max-width: 760px) 90vw, (max-width: 1440px) 55vw, 800px"
             objectPosition={artwork ? (artwork.focalX * 100) + "% " + (artwork.focalY * 100) + "%" : undefined}
             tilt={published && motion} parallax={published && motion}
           />
+          {!published ? <button type="button" className="featuredFilmUnavailable" aria-describedby="featured-film-pending" onClick={showUnavailable}>
+            <span className="visuallyHidden">Проверить доступность разбора «{film.title}»</span>
+          </button> : null}
+          </div>
           <p className="featuredFilmCredit">Редакционная иллюстрация, не кадр из фильма.</p>
         </div>
         <div className="featuredFilmCopy">
@@ -48,7 +81,8 @@ export function FeaturedFilm({ films, motion }: { films: CoverReelEntry[]; motio
           {published && film.teaser ? <p className="featuredFilmTeaser">{film.teaser}</p> : null}
           {film.href
             ? <Link className="featuredFilmRead" href={film.href}>Открыть разбор <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5"/></svg></Link>
-            : <p className="featuredFilmPending">Разбор готовится к публикации.</p>}
+            : <p id="featured-film-pending" ref={pendingRef} className="featuredFilmPending">Разбор готовится к публикации.</p>}
+          <span className="visuallyHidden" role="status">{!published && attemptedSlug === film.slug ? "Разбор пока недоступен." : ""}</span>
         </div>
       </div>
     </div>
