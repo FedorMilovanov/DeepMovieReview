@@ -380,13 +380,17 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
     const next = page.getByRole("button", { name: "Следующий избранный фильм" });
     const navLayout = await page.evaluate(() => {
       const nav = document.querySelector(".featuredFilmNav");
-      const grid = document.querySelector(".featuredFilmGrid");
-      if (!nav || !grid) return false;
-      const n = nav.getBoundingClientRect(), g = grid.getBoundingClientRect();
-      return n.top >= g.bottom && Math.abs((n.left + n.right - g.left - g.right) / 2) <= 1 &&
-        getComputedStyle(nav).justifyContent === "center";
+      const copy = document.querySelector(".featuredFilmCopy");
+      const action = document.querySelector(".featuredFilmRead");
+      if (!nav || !copy || !action || nav.parentElement !== copy) return false;
+      const n = nav.getBoundingClientRect(), c = copy.getBoundingClientRect(), a = action.getBoundingClientRect();
+      return n.top >= a.bottom && Math.abs(n.left - c.left) <= 1 && n.right <= c.right + 1 &&
+        [...nav.querySelectorAll("button")].every(button => {
+          const box = button.getBoundingClientRect();
+          return box.width >= 44 && box.height >= 44 && button.querySelector("svg")?.getBoundingClientRect().width <= 16;
+        });
     });
-    record("W07 featured navigation below and centered (" + reducedMotion + ")", navLayout);
+    record("W08 compact featured navigation inside editorial copy (" + reducedMotion + ")", navLayout);
     await next.click({ timeout: 10000 });
     const trigger = page.locator(".featuredFilmUnavailable");
     await trigger.waitFor({ timeout: 8000 });
