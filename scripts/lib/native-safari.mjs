@@ -121,7 +121,7 @@ export async function nativeSafari(capabilities = {}, { beforeSession = async ()
   const port = reservation.address().port;
   await new Promise((resolve, reject) => reservation.close(error => error ? reject(error) : resolve()));
   const driver = spawn("/usr/bin/safaridriver", ["--diagnose", "-p", String(port)], { stdio: ["ignore", "pipe", "pipe"] });
-  let diagnostics = "", lastError;
+  let diagnostics = "", lastError, cleanupDiagnostic;
   let cleanupPids = [driver.pid], diagnosticPids = cleanupPids;
   function stopDriver() {
     driver.kill();
@@ -204,7 +204,33 @@ export async function nativeSafari(capabilities = {}, { beforeSession = async ()
       goto: url => request(`${path}/url`, { url }),
       screenshot: () => request(`${path}/screenshot`),
       resize: (width, height) => request(`${path}/window/rect`, { width, height }),
-      async close() { try { await request(path, undefined, "DELETE"); } finally { stopDriver(); } },
+      // Closing is not a check, and its failure is not a result about the site.
+      // Measured on run 48479524981 (head af486fd): the job died with
+      //
+      //   SafariDriver DELETE /session/05E80948-...: fetch failed
+      //
+      // raised from here, at the step that closes the driver before XCUITest
+      // takes over normal MobileSafari. stopDriver() runs either way, so by the
+      // time DELETE could fail the driver process is already being killed: the
+      // closed socket is this function's own doing, not a verdict on the page.
+      // Throwing discarded the XCUITest half of the job - the half that would
+      // have covered the native touch, scroll and post-scroll input.
+      //
+      // The failure is still recorded, because a driver that cannot be asked to
+      // leave may mean it died early, and that is worth reading.
+      async close() {
+        try { await request(path, undefined, "DELETE"); }
+        catch (error) {
+          cleanupDiagnostic = `SafariDriver session close: ${error.message}`;
+          // Recorded and printed, never thrown and never swallowed: the caller
+          // keeps its XCUITest coverage, and the operator still sees that the
+          // driver had to be killed rather than asked to leave.
+          process.stderr.write(`${cleanupDiagnostic}\n`);
+        }
+        finally { stopDriver(); }
+        return cleanupDiagnostic;
+      },
+      get cleanupDiagnostic() { return cleanupDiagnostic; },
     };
   } catch (error) {
     const exited = driver.exitCode !== null || driver.signalCode !== null ? Promise.resolve() : once(driver, "exit").catch(() => {});

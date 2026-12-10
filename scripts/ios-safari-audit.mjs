@@ -412,7 +412,11 @@ try {
   // native touch + scroll + post-scroll input remain required for the job.
   report.phase = "closing SafariDriver before independent native gesture test";
   report.safariVersion = safari.version;
-  await safari.close();
+  // close() no longer throws (see native-safari.mjs): a driver that could not be
+  // asked to leave is a diagnostic, not a verdict, and it must not discard the
+  // XCUITest half of this job. Keep the fact in the report so it is not lost.
+  const sessionCloseDiagnostic = await safari.close();
+  if (sessionCloseDiagnostic) report.sessionCloseDiagnostic = sessionCloseDiagnostic;
   safari = undefined;
   report.phase = "XCUITest native menus, scroll, scene and spoiler input on independent iPhone";
   await runNativeGestureOnIndependentSimulator();
