@@ -21,6 +21,7 @@ import {
   isRelationshipObservatoryMechanic,
   projectFilmInvestigation,
   projectFilmInvestigationEntry,
+  toEvidenceCard,
   withInvestigationQuery,
   type InvestigationProjectionOptions,
   type ProjectedInvestigationAct,
@@ -30,7 +31,8 @@ import {
   projectFilmInvestigationEntryForSlug,
   projectFilmInvestigationForSlug,
 } from "../src/data/investigation-registry";
-import { SPOILER_LEVELS } from "../src/lib/spoilers";
+import { SPOILER_LEVELS, canRevealSpoiler, withSpoilerQuery } from "../src/lib/spoilers";
+import { articleEvidenceIds, projectArticleSections } from "../src/lib/film-article";
 import { productionClaimValidationMap } from "../src/lib/film-investigation-integrity";
 import { validateFilmPackage, type FilmPackageValidationOptions } from "../src/lib/film-package-integrity";
 import {
@@ -1122,3 +1124,27 @@ test("Wave 3: projectFilmInvestigationEntry builds spoiler-safe bidirectional ar
   }
 });
 
+
+
+test("article local evidence uses only visible referenced canonical records and preserves consent", () => {
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  assert.ok(pkg.article);
+  const records = new Map((pkg.evidence ?? []).map(record => [record.id, record]));
+  for (const level of SPOILER_LEVELS) {
+    const projection = projectArticleSections(pkg.article, level, { stills: false });
+    const ids = articleEvidenceIds(projection);
+    assert.ok(ids.includes("truman-ev-light"));
+    assert.equal(ids.length, new Set(ids).size);
+    assert.equal(ids.includes("truman-ev-escape"), level === "FULL");
+    for (const id of ids) {
+      const record = records.get(id);
+      assert.ok(record, id);
+      assert.ok(canRevealSpoiler(level, record.spoilerLevel), `${level}: ${id}`);
+      const card = toEvidenceCard(pkg.film.slug, record, level, seconds => String(seconds));
+      assert.equal(card.id, record.id);
+      assert.equal(card.observation, record.observation);
+      assert.deepEqual(card.basis, record.basis);
+      assert.equal(card.dossierAnchorHref, `${withSpoilerQuery(`/films/${pkg.film.slug}`, level)}#evidence-${id}`);
+    }
+  }
+});

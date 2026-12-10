@@ -751,6 +751,25 @@ try {
         assert.equal(new URL(page.url()).pathname, article);
         await assertNeutralSurface(support.locator("summary"), "opened evidence disclosure");
         await page.screenshot({ path: `${dir}/reader-${viewport.label}-evidence.png` });
+        await page.locator('.articleShell[data-reader-evidence-ready="true"]').waitFor();
+        const proof = support.locator("a[data-reader-evidence]").first();
+        await proof.scrollIntoViewIfNeeded();
+        await proof.focus();
+        const proofScroll = await page.evaluate(() => window.scrollY);
+        const proofUrl = page.url();
+        await proof.press("Enter");
+        const lens = page.locator("dialog[data-reader-evidence-dialog]");
+        await lens.waitFor({ state: "visible" });
+        assert.equal(page.url(), proofUrl);
+        assert.equal(await page.evaluate(() => window.scrollY), proofScroll);
+        assert.equal(await lens.getAttribute("data-evidence-id"), await proof.getAttribute("data-reader-evidence"));
+        assert.equal(await page.locator(".filmReadingAppendix").evaluate(el => el.open), false);
+        await page.screenshot({ path: `${dir}/reader-${viewport.label}-local-evidence.png` });
+        await page.keyboard.press("Escape");
+        await lens.waitFor({ state: "hidden" });
+        await page.waitForFunction(() => document.activeElement?.matches("a[data-reader-evidence]"));
+        assert.equal(await proof.evaluate(el => document.activeElement === el), true);
+        assert.equal(await page.evaluate(() => window.scrollY), proofScroll);
         await support.locator("summary").click();
 
         const next = page.locator(".articleReveal a.buttonPrimary");

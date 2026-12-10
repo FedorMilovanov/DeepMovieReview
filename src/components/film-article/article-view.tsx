@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import type { ProductionSource } from "@/lib/production-dossier";
 import { EvidenceBasisLine } from "@/components/evidence-basis";
 import { ReadingOutline } from "./reading-outline";
+import { ArticleEvidenceReader } from "./article-evidence-reader";
 import { DiveEntry } from "./dive-entry";
 import { StudyEntry } from "@/components/film-study/study-entry";
 import { SessionInvitation, type SessionInvite } from "@/components/film-session/session-invitation";
@@ -22,8 +23,9 @@ import { illustrationView } from "@/data/film-illustrations";
 import { accessibleImageAlt } from "@/lib/presentation-labels";
 import { ClaimLedgerNote } from "@/components/claim-ledger-note";
 import type { ArticleMeasurementView, ArticleProjection } from "@/lib/film-article";
-import { articleReadingMinutes } from "@/lib/film-article";
-import { withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
+import { articleEvidenceIds, articleReadingMinutes } from "@/lib/film-article";
+import { toEvidenceCard } from "@/lib/film-investigation";
+import { canRevealSpoiler, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
 
 type ArticleViewProps = {
   article: FilmArticle;
@@ -146,7 +148,7 @@ function ArticleDuel({
                 if (!record) return null;
                 return (
                   <li key={id}>
-                    <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>
+                    <a data-reader-evidence={record.id} href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>
                       {record.timestampSeconds !== undefined ? (
                         <span className="articleDuelTime">{formatTimecode(record.timestampSeconds)} · </span>
                       ) : null}
@@ -208,7 +210,7 @@ function ArticleBlockView({
                   <li key={index}>
                     <span>{record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>
                     <div>
-                      <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>{counter ? "Контрдовод: " : ""}{record.label}</a>
+                      <a data-reader-evidence={record.id} href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>{counter ? "Контрдовод: " : ""}{record.label}</a>
                       <p>{record.observation}</p>
                       {record.basis ? <EvidenceBasisLine basis={record.basis} /> : <small>Материал проверки не записан.</small>}
                       {record.id === "truman-ev-rain" && filmSlug === "the-truman-show" ? <a href="https://github.com/FedorMilovanov/DeepMovieReview/blob/main/docs/72-FILM-001-DIRECT-MASTER-RECHECK.md">Дополнительная сверка оригинала от 4 ноября 2026 года</a> : null}
@@ -249,7 +251,7 @@ function ArticleBlockView({
             <p>{item.label}</p>
             {record ? (
               <>
-                <a className="articleTimelineBasisLabel" href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>{record.label}</a>
+                <a className="articleTimelineBasisLabel" data-reader-evidence={record.id} href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>{record.label}</a>
                 {record.basis ? <EvidenceBasisLine basis={record.basis} /> : <small>Материал проверки не записан.</small>}
               </>
             ) : null}
@@ -469,8 +471,16 @@ export function ArticleView({
     ...(complete && synthesis ? [{ id: "article-verdict", number: article.sections.length + 1, heading: synthesis.heading }] : []),
   ];
 
+  // A single, serializable card per visible referenced record, not another corpus.
+  const evidenceCards = articleEvidenceIds(projection).flatMap((id) => {
+    const record = evidenceById?.get(id);
+    return record && canRevealSpoiler(spoilerLevel, record.spoilerLevel)
+      ? [toEvidenceCard(filmSlug, record, spoilerLevel, formatTimecode)]
+      : [];
+  });
+
   return (
-    <article className="articleShell">
+    <ArticleEvidenceReader key={`${filmSlug}:${spoilerLevel}`} cards={evidenceCards}>
       {entryPlate}
       <header className="sectionShell articleHeader" id="article-top">
         <Breadcrumbs
@@ -581,6 +591,6 @@ export function ArticleView({
           </details>
         </footer>
       ) : null}
-    </article>
+    </ArticleEvidenceReader>
   );
 }

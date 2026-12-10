@@ -37,7 +37,7 @@ export function ArticleCorrectionTable({ block, filmSlug, spoilerLevel, evidence
                   <ul className="articleCorrectionEvidence" aria-label="Опоры этой поправки">
                     {records.map((record) => (
                       <li key={record.id}>
-                        <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>
+                        <a data-reader-evidence={record.id} href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>
                           {record.label} →
                         </a>
                         {record.basis ? <small>{evidenceBasisMaterialLabels[record.basis.material]} · {evidenceBasisOutcomeLabels[record.basis.outcome]}</small> : <small>основа проверки не записана</small>}

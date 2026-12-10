@@ -240,3 +240,97 @@
     border-color: CanvasText;
   }
 }
+
+/* Reader LENS: an editorial close-up, not a second destination.
+   Reuse the native evidence dialog and the platform's neutral material. */
+.dialog.readerDialog {
+  inset: 0 0 0 auto;
+  margin: auto max(1rem, env(safe-area-inset-right)) auto 0;
+  width: min(440px, 42vw);
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  height: fit-content;
+  border-color: var(--stroke-strong);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.readerDialog::backdrop {
+  background: rgb(0 0 0 / 0.42);
+}
+.readerDialog .dialogBar {
+  padding: .8rem 1.25rem;
+  font: .75rem/1.35 var(--font-meta);
+  letter-spacing: .07em;
+}
+.readerDialog .dialogBar button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: .5rem .75rem;
+  border: 1px solid var(--stroke-strong);
+  color: var(--ink-1);
+  background: transparent;
+  font: .875rem/1.25 var(--font-body);
+}
+.readerDialog .dialogBody {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem 1.75rem;
+}
+.readerDialog .dialogBody h2 {
+  margin: 0;
+  font: 400 clamp(1.45rem, 2.4vw, 1.8rem)/1.2 Georgia, "Times New Roman", serif;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ink-1);
+}
+.readerDialog .dialogBody p {
+  margin: 0;
+  font: 1rem/1.65 var(--font-body);
+  color: var(--ink-2);
+}
+.readerDialog .dialogBody .eyebrow {
+  font: .78rem/1.35 var(--font-meta);
+  letter-spacing: .08em;
+  color: var(--instrument-gold);
+}
+.readerDialog .dialogBody :global(.evidenceBasis) {
+  padding-block: 1rem;
+  border-block: 1px solid var(--stroke-default);
+  font-size: .875rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.readerDialog .dialogBody a {
+  color: var(--ink-1);
+  font: .9rem/1.5 var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.readerDialog :is(a, button):focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .dialog.readerDialog {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 86dvh;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: 8px 8px 0 0;
+  }
+}
+@media (forced-colors: active) {
+  .readerDialog .dialogBar button,
+  .readerDialog .dialogBody :is(h2, p, a, .eyebrow, :global(.evidenceBasis)) {
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+}
+@media print {
+  .dialog.readerDialog { display: none; }
+}

@@ -778,14 +778,20 @@ function formatSceneRange(scene: FilmSceneRecord): string {
   return `${start}–${formatTimecode(scene.endTimestampSeconds)}`;
 }
 
-function toEvidenceCard(filmSlug: string, record: EvidenceRecord, spoilerLevel: SpoilerLevel): ProjectedEvidenceCard {
+/** Present an already spoiler-projected record; the caller owns the visibility boundary. */
+export function toEvidenceCard(
+  filmSlug: string,
+  record: EvidenceRecord,
+  spoilerLevel: SpoilerLevel,
+  formatTime: (seconds: number) => string = formatTimecode,
+): ProjectedEvidenceCard {
   return {
     id: record.id,
     label: record.label,
     observation: record.observation,
     sceneId: record.sceneId,
     timestampSeconds: record.timestampSeconds,
-    timecode: record.timestampSeconds !== undefined ? formatTimecode(record.timestampSeconds) : record.timestamp,
+    timecode: record.timestampSeconds !== undefined ? formatTime(record.timestampSeconds) : record.timestamp,
     spoilerLevel: record.spoilerLevel,
     basis: record.basis,
     dossierAnchorHref: withSpoilerQuery(`/films/${filmSlug}#evidence-${record.id}`, spoilerLevel),

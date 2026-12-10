@@ -83,14 +83,49 @@ async function verifyArticleReturnNavigation(page) {
   }
 }
 
-async function verifyCorrectedEvidenceNavigation(page) {
+async function followArticleEvidence(page, link, enhanced) {
+  if (!enhanced) {
+    await link.click();
+    return;
+  }
+  await page.locator('.articleShell[data-reader-evidence-ready="true"]').waitFor();
+  const href = await link.getAttribute("href");
+  assert.ok(href);
+  assert.equal(await link.getAttribute("aria-haspopup"), "dialog");
+  await link.scrollIntoViewIfNeeded();
+  await link.focus();
+  const before = await page.evaluate(() => window.scrollY);
+  const url = page.url();
+  const appendix = page.locator("#film-evidence-appendix");
+  const appendixWasOpen = await appendix.evaluate(element => element.open);
+  await link.press("Enter");
+  const dialog = page.locator("dialog[data-reader-evidence-dialog]");
+  await dialog.waitFor({ state: "visible" });
+  assert.equal(await dialog.getAttribute("data-evidence-id"), href.split("#evidence-")[1]);
+  assert.equal(page.url(), url, "local evidence does not navigate");
+  assert.equal(await page.evaluate(() => window.scrollY), before, "opening evidence leaves the reader in place");
+  assert.equal(await appendix.evaluate(element => element.open), appendixWasOpen);
+  await dialog.locator(".evidenceBasis").waitFor({ state: "visible" });
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  await page.waitForFunction(() => document.activeElement?.matches("a[data-reader-evidence]"));
+  assert.equal(await link.evaluate(element => document.activeElement === element), true);
+  assert.equal(await page.evaluate(() => window.scrollY), before, "closing evidence leaves the reader in place");
+  await link.click();
+  await dialog.waitFor({ state: "visible" });
+  const registerLink = dialog.locator("a[data-reader-evidence-register]");
+  assert.equal(await registerLink.getAttribute("href"), href, "explicit register navigation preserves the original href");
+  await registerLink.click();
+}
+
+async function verifyCorrectedEvidenceNavigation(page, enhanced = false) {
   const film = `${base}/films/the-truman-show`;
   await page.goto(`${film}/article?spoilers=MAJOR`, { waitUntil: "load" });
   const call = page.locator('.articleSupport a[href*="#evidence-truman-ev-knife-call"]').first();
   await reveal(page, call);
   const callHref = await call.getAttribute("href");
   assert.match(callHref ?? "", /spoilers=major#evidence-truman-ev-knife-call/);
-  await call.click();
+  await followArticleEvidence(page, call, enhanced);
   await page.waitForURL(`${base}${callHref}`);
   const callRecord = page.locator("#evidence-truman-ev-knife-call");
   await callRecord.waitFor({ state: "visible" });
@@ -114,7 +149,7 @@ async function verifyCorrectedEvidenceNavigation(page) {
   const link = correction.locator('a[href*="#evidence-truman-ev-escape"]');
   const href = await link.getAttribute("href");
   assert.match(href ?? "", /spoilers=full#evidence-truman-ev-escape/);
-  await link.click();
+  await followArticleEvidence(page, link, enhanced);
   await page.waitForURL(`${base}${href}`);
   const escape = page.locator("#evidence-truman-ev-escape");
   await escape.waitFor({ state: "visible" });
@@ -497,7 +532,7 @@ for (const engine of requested) {
       await verifyArticleReturnNavigation(page);
     });
     await check(`${engine} hydrated corrected evidence links keep spoiler level and material`, page, async () => {
-      await verifyCorrectedEvidenceNavigation(page);
+      await verifyCorrectedEvidenceNavigation(page, true);
     });
     await check(`${engine} journal selection works by keyboard`, page, async () => {
       await verifyJournalSelection(page, base, { hydrated: true });
