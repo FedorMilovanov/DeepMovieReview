@@ -7,6 +7,20 @@ import { assertOpaqueBackground, rectangleContrast, textPaintLeaked } from "./co
 // Scoped axe scans only need tiles intersecting their own live text ranges.
 // Whole-document scans still traverse the document, except the explicitly
 // reported comparison-only assessment. Coverage remains checked independently.
+// The complete list of reasons a rendered-contrast pass did not happen.
+// Shared with the failure message so the two can never drift apart.
+export function reasonsForFailure({ missing = [], failed = [], tileLimit = false,
+  deferred = [], uncovered = [], ranges = [] } = {}) {
+  const reasons = [];
+  if (missing.length) reasons.push(`missing owners=${missing.length}`);
+  if (failed.length) reasons.push(`failed ranges=${failed.length}`);
+  if (tileLimit) reasons.push("tile limit reached");
+  if (deferred.length) reasons.push(`deferred still-settling=${deferred.length}`);
+  if (uncovered.length) reasons.push(`uncovered owners=${uncovered.length}`);
+  if (!ranges.length) reasons.push("no text ranges measured");
+  return reasons;
+}
+
 export function restrictContrastToTargets(scope, comparisonOnly = false) {
   return comparisonOnly || scope !== "document";
 }
@@ -775,7 +789,14 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
       // recorded; leaving them out of `pass` let a run report success while a
       // third of its ranges were never bounded. A pass now means every range was
       // actually measured, not that no error was raised.
-      pass: !missing.length && !failed.length && !tileLimit && !deferred.length && !uncovered.length && ranges.length > 0 };
+      pass: !missing.length && !failed.length && !tileLimit && !deferred.length && !uncovered.length && ranges.length > 0,
+      // Name every condition that failed, not a subset. Measured on 855dea0:
+      // "0 ranges, 0 missing owners, tileLimit=true" — three numbers, and the
+      // run was red for a reason those numbers cannot express. Four of the six
+      // inputs to `pass` (failed, deferred, uncovered, empty ranges) were
+      // invisible in the message, so the log said "requires review" without
+      // saying what needed review. A red gate must name its cause.
+      failures: reasonsForFailure({ missing, failed, tileLimit, deferred, uncovered, ranges }) };
   } finally {
     // Leave the reader's horizontal and vertical positions as we found them.
     await page.evaluate(s => {
