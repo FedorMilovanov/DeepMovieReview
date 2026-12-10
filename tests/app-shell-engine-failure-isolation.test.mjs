@@ -98,7 +98,12 @@ test("every pipe inside the fan-out is bounded, including the tees", () => {
     // before it and a `statuses=` read immediately after.
     const boundedBefore = /set \+e/.test(lines[index - 1] ?? "");
     const capturedAfter = /statuses=\(/.test(lines[index + 1] ?? "");
-    if (!(boundedBefore && capturedAfter)) offenders.push(lines[index].trim().slice(0, 90));
+    const statusChecks = lines.slice(index + 2, index + 5).join("\\n");
+    const producerRecorded = /statuses\\[0\\]/.test(statusChecks);
+    const teeRecorded = /statuses\\[1\\]/.test(statusChecks);
+    if (!(boundedBefore && capturedAfter && producerRecorded && teeRecorded)) {
+      offenders.push(lines[index].trim().slice(0, 90));
+    }
   }
   assert.deepEqual(offenders, [],
     "a pipe under set -e aborts the fan-out instead of collecting a failure");

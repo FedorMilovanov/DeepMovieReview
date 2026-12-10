@@ -545,6 +545,7 @@ jobs:
               timeout 3m python3 scripts/inspect-reading-pdf.py browser-audit/reading-chromium --prune 2>&1 | tee /tmp/dmr-pdf-inspection.log
               statuses=("${PIPESTATUS[@]}"); set -e
               if [[ "${statuses[0]}" -ne 0 ]]; then engine_failures+=("pdf inspection (exit ${statuses[0]})"); fi
+              if [[ "${statuses[1]}" -ne 0 ]]; then engine_failures+=("pdf inspection tee (exit ${statuses[1]})"); fi
             fi
           done
           echo '::notice title=CI progress::Reader regression finished; starting browser audit'
@@ -554,6 +555,7 @@ jobs:
           BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs 2>&1 | tee /tmp/dmr-browser-audit.log
           statuses=("${PIPESTATUS[@]}"); set -e
           if [[ "${statuses[0]}" -ne 0 ]]; then engine_failures+=("browser audit (exit ${statuses[0]})"); fi
+          if [[ "${statuses[1]}" -ne 0 ]]; then engine_failures+=("browser audit tee (exit ${statuses[1]})"); fi
           echo '::notice title=CI progress::Browser and reader audits finished; axe runs independently'
 
           # The step must still fail if any engine failed, but only AFTER the rest
