@@ -797,17 +797,24 @@ diff -ruN a/src/data/films/the-truman-show-article.ts b/src/data/films/the-truma
        spoilerLevel: "MAJOR",
        moduleIds: ["truman-mod-characters"],
        blocks: [
-@@ -341,8 +469,8 @@
+@@ -341,13 +469,13 @@
      },
      {
        id: "truman-article-bonds",
 -      number: 4,
 -      eyebrow: "04 / Связи",
+-      heading: "Любовь и дружба, в которых нельзя сказать правду",
 +      number: 5,
 +      eyebrow: "05 / Связи",
-       heading: "Любовь и дружба, в которых нельзя сказать правду",
++      heading: "Любовь, дружба и родство, в которых нельзя сказать правду",
        standfirst:
          "У брака есть спонсор, у дружбы — рабочая смена, у возвращения отца — место в эфирной сетке. Это не отменяет возможных чувств, но делает условия близости неравными.",
+       spoilerLevel: "MAJOR",
+-      moduleIds: ["truman-mod-relationship", "truman-mod-friendship"],
++      moduleIds: ["truman-mod-relationship", "truman-mod-friendship", "truman-mod-sylvia", "truman-mod-mother"],
+       blocks: [
+         {
+           kind: "paragraph",
 @@ -576,11 +704,11 @@
      },
      {
@@ -1068,6 +1075,67 @@ diff -ruN a/src/data/films/the-truman-show-article.ts b/src/data/films/the-truma
                evidenceId: "truman-ev-rain",
              },
              {
+diff -ruN a/src/data/films/the-truman-show-canonical-evidence.ts b/src/data/films/the-truman-show-canonical-evidence.ts
+--- a/src/data/films/the-truman-show-canonical-evidence.ts
++++ b/src/data/films/the-truman-show-canonical-evidence.ts
+@@ -226,6 +226,43 @@
+     "MINOR",
+     "Она говорит, что уезжает на Фиджи; позже Труман собирает её лицо из обрывков журнальных страниц на столе.",
+   ),
++  {
++    ...record(
++      "truman-ev-sylvia-live",
++      "Сильвия в прямом эфире TruTalk",
++      "truman-sc-trutalk",
++      4079.739,
++      "MAJOR",
++      "На том же студийном интервью, где Кристоф говорит о «клетке», в эфир дозвонилась Сильвия и ответила ему. Это тот же записанный блок субтитров, что и в truman-ev-trutalk, — отдельным наблюдением он не становится: различие только в том, чья реплика берётся.",
++    ),
++    basis: {
++      material: "subtitle-track",
++      window: { from: 4079.739, to: 4079.739 },
++      observations: 1,
++      outcome: "subtitle",
++      unrecorded: ["reviewer", "date"],
++      note: "Тот же SRT-блок, что в truman-ev-trutalk; отдельная запись нужна, чтобы у реплики Сильвии был собственный якорь. Одна строка субтитров не устанавливает ни голоса, ни того, что её слова были услышаны Труманом.",
++    },
++  },
++  {
++    ...record(
++      "truman-ev-mother-album",
++      "Альбом открывает мать",
++      "truman-sc-no-place-like-home",
++      2222.262,
++      "MINOR",
++      "В той же сцене альбом открывает мать, а не Кристоф и не продюсер: в доступных кадрах видно её движение, но не указание, по которому оно сделано. На странице, на которой она задерживается, стоят слова «мой маленький клоун».",
++    ),
++    basis: {
++      material: "clip-frames",
++      window: { from: 2222.262, to: 2222.262 },
++      windowApproximate: true,
++      observations: 1,
++      outcome: "seen",
++      unrecorded: ["reviewer", "date"],
++      note: "Один кадр предоставленного фрагмента; смещение взято из его манифеста. Кадр показывает, кто открывает альбом, и не показывает адресованного ей распоряжения — ни словом, ни жестом.",
++    },
++  },
+   record(
+     "truman-ev-fingers",
+     "Скрещенные пальцы",
+@@ -679,6 +716,13 @@
+     "truman-ev-camera-count",
+     "truman-ev-cocoa-subtitles",
+     "truman-ev-tools-subtitles",
++    // Declared in W11: two anchors the relationship and moral modules were
++    // already reasoning about, but which had no record of their own — the
++    // caller's line at TruTalk and the fact that the album is opened by the
++    // mother. Neither adds an observation the register did not already hold;
++    // each separates whose action the record is about.
++    "truman-ev-sylvia-live",
++    "truman-ev-mother-album",
+   ],
+   /**
+    * Records added after the edition was LOCKED, in a separate batch, to support
 diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-truman-show-canonical.ts
 --- a/src/data/films/the-truman-show-canonical.ts
 +++ b/src/data/films/the-truman-show-canonical.ts
@@ -1266,7 +1334,86 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            tone: "repair",
            dimensions: [{ dimension: "REPAIR", before: "Тиран и жертва", after: "Взрослый, закрывающий детство, — и старик, потерявший смысл" }],
            support: { evidenceIds: ["truman-ev-exit"] },
-@@ -667,7 +674,7 @@
+@@ -661,13 +668,86 @@
+       ],
+     },
+     {
++      id: "truman-mod-sylvia",
++      kind: "relationship",
++      eyebrow: "03 / Отношения",
++      heading: "Труман и Сильвия: правда, которую удалили",
++      spoilerLevel: "MAJOR",
++      label: "Одна настоящая встреча",
++      summary:
++        "Единственная связь Трумана, существовавшая до шоу и не по его сценарию. Фильм показывает не роман, а его отсутствие: одну встречу, прерванную извне, и память, которая пережила удаление. Чувства Сильвии подтверждены её поступками; взаимность — только мечтой Трумана о Фиджи и обрывками со страниц журнала.",
++      summarySupport: { evidenceIds: ["truman-ev-sylvia", "truman-ev-fiji"] },
++      participantCharacterIds: ["truman-ch-truman", "truman-ch-sylvia"],
++      events: [
++        {
++          id: "truman-rel-sylvia-meeting",
++          label: "Библиотека: предупреждение",
++          change: "В библиотеке девушка успевает сказать Труману, что всё вокруг — фальшивка и поставлено для него; её уводят почти сразу.",
++          tone: "trust",
++          dimensions: [{ dimension: "TRUTHFULNESS", before: "Мир вокруг сходится сам с собой", after: "Есть свидетельство, которое с ним расходится" }],
++          support: { evidenceIds: ["truman-ev-sylvia"] },
++          spoilerLevel: "MAJOR",
++        },
++        {
++          id: "truman-rel-sylvia-fiji",
++          label: "Фиджи как след",
++          change: "Она говорит, что уезжает на Фиджи; позже Труман собирает её лицо из обрывков журнальных страниц и держит направление на Фиджи как личную цель.",
++          tone: "trust",
++          dimensions: [{ dimension: "REPAIR", before: "Потеря без объяснения", after: "Место на карте, где её можно искать" }],
++          support: { evidenceIds: ["truman-ev-fiji"] },
++          spoilerLevel: "MINOR",
++        },
++        {
++          id: "truman-rel-sylvia-broadcast",
++          label: "Возвращение в прямом эфире",
++          change: "В студийном интервью, где Кристоф говорит, что Труман «предпочитает клетку», в эфир дозвонилась Сильвия и возразила ему публично. Это не встреча: это спор с создателем, а не разговор с Труманом.",
++          tone: "pressure",
++          dimensions: [{ dimension: "POWER", before: "Её удалили без следа", after: "Её слышит аудитория шоу" }],
++          support: { evidenceIds: ["truman-ev-trutalk", "truman-ev-sylvia-live"] },
++          spoilerLevel: "MAJOR",
++        },
++      ],
++    },
++    {
++      id: "truman-mod-mother",
++      kind: "relationship",
++      eyebrow: "03 / Отношения",
++      heading: "Труман и мать: нежность внутри роли",
++      spoilerLevel: "MINOR",
++      label: "Материнская близость как сценарий",
++      summary:
++        "Мать — самый трудный случай для простого приговора: доступные кадры показывают настоящую нежность и её применение к делу. Альбом открывает она сама; сказано ли ей это продюсером, по проверенным материалам не устанавливается.",
++      summarySupport: { evidenceIds: ["truman-ev-album", "truman-ev-mother-album"] },
++      participantCharacterIds: ["truman-ch-truman", "truman-ch-mother"],
++      events: [
++        {
++          id: "truman-rel-mother-album",
++          label: "Альбом вместо ответа",
++          change: "Когда подозрения сына обостряются, мать открывает семейный альбом и задерживается на странице «Мой маленький клоун». Вопрос о прошлом остаётся без прямого ответа.",
++          tone: "pressure",
++          dimensions: [{ dimension: "TRUST", before: "Семейная память как общая", after: "Память как средство успокоить" }],
++          support: { evidenceIds: ["truman-ev-mother-album"] },
++          spoilerLevel: "MINOR",
++        },
++        {
++          id: "truman-rel-mother-claim",
++          label: "«Зачатие в прямом эфире»",
++          change: "В студийном интервью продюсеры называют её будущее материнство вехой шоу задним числом: материнская роль оказывается частью производственного плана, а не частной жизни.",
++          tone: "fracture",
++          dimensions: [{ dimension: "BOUNDARIES", before: "Мать и сын", after: "Единица контента и его сюжет" }],
++          support: { evidenceIds: ["truman-ev-conception"] },
++          spoilerLevel: "MAJOR",
++        },
++      ],
++    },
++    {
+       id: "truman-mod-family",
+       kind: "family-youth",
+       eyebrow: "04 / Семья и молодость",
        heading: "Детство, собранное в студии",
        spoilerLevel: "MINOR",
        summary:
@@ -1275,7 +1422,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
        summarySupport: { evidenceIds: ["truman-ev-drowning", "truman-ev-quota"] },
        observations: [
          {
-@@ -786,7 +793,7 @@
+@@ -786,7 +866,7 @@
            id: "truman-sig-safety",
            type: "UNCHALLENGED_ASSUMPTION",
            subject: "«Стабильность = счастье»",
@@ -1284,7 +1431,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            confidence: "HIGH",
            support: { evidenceIds: ["truman-ev-greeting", "truman-ev-poster"] },
            spoilerLevel: "MINOR",
-@@ -832,7 +839,7 @@
+@@ -832,7 +912,7 @@
            id: "truman-sig-romance",
            type: "ROMANTICIZATION",
            subject: "Романтика побега",
@@ -1293,7 +1440,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            confidence: "MEDIUM",
            support: { evidenceIds: ["truman-ev-exit"] },
            spoilerLevel: "ENDING",
-@@ -895,8 +902,8 @@
+@@ -895,8 +975,8 @@
          {
            id: "truman-craft-light",
            mechanism: "LIGHTING",
@@ -1304,7 +1451,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            confidence: "HIGH",
            support: { evidenceIds: ["truman-ev-cuesun"] },
            spoilerLevel: "ENDING",
-@@ -904,17 +911,18 @@
+@@ -904,17 +984,18 @@
          {
            id: "truman-craft-music",
            mechanism: "MUSIC",
@@ -1327,7 +1474,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            confidence: "HIGH",
            support: { evidenceIds: ["truman-ev-exit"] },
            spoilerLevel: "ENDING",
-@@ -925,7 +933,7 @@
+@@ -925,7 +1006,7 @@
            id: "truman-craft-empathy",
            kind: "EMPATHY",
            level: "MEDIUM",
@@ -1336,7 +1483,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            craftObservationIds: ["truman-craft-vignette", "truman-craft-performance"],
            confidence: "HIGH",
            support: { evidenceIds: ["truman-ev-routine", "truman-ev-guards"] },
-@@ -952,10 +960,10 @@
+@@ -952,10 +1033,10 @@
        sceneId: "truman-sc-final-act",
        sceneLabel: "Край купола, дверь EXIT",
        act: "III акт, кульминация",
@@ -1350,7 +1497,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
        claim: "Сцена переводит конфликт из плоскости «беглец против охраны» в плоскость «человек против роли»: Труман выигрывает не скорость и не силу, а отказ быть товаром.",
        counterevidence:
          "Кристоф утверждает, что снаружи «та же ложь, тот же обман»; фильм не доказывает его оценку внешнего мира. Но она напоминает о реальном возражении: за дверью Трумана ждёт неопределённость, а не обещанная безопасность.",
-@@ -1032,14 +1040,14 @@
+@@ -1032,14 +1113,14 @@
          },
          {
            id: "truman-fact-weather",
@@ -1367,7 +1514,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            knowledgeState: "REVEALED_LATER",
            support: { evidenceIds: ["truman-ev-sylvia", "truman-ev-fiji"] },
            spoilerLevel: "MINOR",
-@@ -1056,7 +1064,7 @@
+@@ -1056,7 +1137,7 @@
          {
            id: "truman-pr-threat",
            kind: "THREAT",
@@ -1376,7 +1523,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            support: { evidenceIds: ["truman-ev-storm"] },
            spoilerLevel: "ENDING",
          },
-@@ -1100,7 +1108,7 @@
+@@ -1100,7 +1181,7 @@
          {
            id: "truman-duty-love",
            label: "Любовь к Сильвии",
@@ -1385,7 +1532,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            support: { evidenceIds: ["truman-ev-fiji"] },
            spoilerLevel: "MINOR",
          },
-@@ -1113,7 +1121,7 @@
+@@ -1113,7 +1194,7 @@
          },
        ],
        editorialJudgment: {
@@ -1394,7 +1541,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
          qualification:
            "Фильм не отменяет цену решения: снаружи Трумана не ждёт гарантированного счастья. Но достоинство не измеряется комфортом — и в этом «Шоу Трумана» солидарно с очень старой этической традицией.",
          confidence: "HIGH",
-@@ -1128,8 +1136,8 @@
+@@ -1128,8 +1209,8 @@
        heading: "Кто и за что в ответе",
        spoilerLevel: "ENDING",
        summary:
@@ -1405,7 +1552,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
        events: [
          {
            id: "truman-moral-drowning",
-@@ -1139,9 +1147,9 @@
+@@ -1139,9 +1220,9 @@
            act: "Ради удержания героя на острове сценаристы убивают «отца» на глазах ребёнка, прививая ему страх воды.",
            target: "Труман (ребёнок)",
            motive: "Управляемость и рейтинг: страх — самый дешёвый забор.",
@@ -1417,7 +1564,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            responsibility: "Весь замысел и исполнение — на создателе и корпорации.",
            severity: "SERIOUS",
            culpability: "HIGH",
-@@ -1173,21 +1181,21 @@
+@@ -1173,21 +1254,21 @@
          {
            id: "truman-moral-meryl",
            actorCharacterIds: ["truman-ch-meryl"],
@@ -1450,7 +1597,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            spoilerLevel: "MAJOR",
          },
          {
-@@ -1199,14 +1207,14 @@
+@@ -1199,14 +1280,14 @@
            target: "Труман",
            motive: "Возможная лояльность проекту; внутренние мотивы Марлона не установлены.",
            knowledge: "Разница в знании между участником шоу и Труманом принципиальна; мотивацию конкретной реплики ещё нужно проверить.",
@@ -1471,7 +1618,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            spoilerLevel: "MAJOR",
          },
          {
-@@ -1233,19 +1241,19 @@
+@@ -1233,19 +1314,19 @@
          {
            id: "truman-moral-knife",
            actorCharacterIds: ["truman-ch-truman", "truman-ch-meryl"],
@@ -1498,7 +1645,20 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            support: { evidenceIds: ["truman-ev-knife", "truman-ev-knife-tools", "truman-ev-knife-call", "truman-ev-meryl-held", "truman-ev-mococoa"] },
            spoilerLevel: "MAJOR",
          },
-@@ -1365,9 +1373,9 @@
+@@ -1287,10 +1368,10 @@
+           actorCharacterIds: ["truman-ch-mother"],
+           category: "Ностальгия как манипуляция",
+           valence: "WRONGDOING",
+-          act: "По команде продюсера использовать тёплые семейные воспоминания (альбом, «мой маленький клоун») для размытия подозрений сына.",
++          act: "В проверенной сцене мать открывает семейный альбом и задерживается на странице «Мой маленький клоун». Указание продюсера в кадре не зафиксировано: доступно только само обращение к альбому.",
+           target: "Труман",
+           motive: "Лояльность контракту и покой роли.",
+-          knowledge: "Понимала, что делает — и зачем.",
++          knowledge: "Знание её намерения по доступным кадрам не устанавливается: видно участие в устроенном мире, но не объём того, что она знает о нём.",
+           freedom: "Ограниченная контрактом, но выход существовал (Сильвия доказала).",
+           consequence: "Труман на время отступает от правды: драгоценные дни клетки куплены дешёвым средством.",
+           responsibility: "Частичная: она винтик, но винтик с лицом матери.",
+@@ -1365,9 +1446,9 @@
          },
          {
            id: "truman-perm-truth",
@@ -1510,7 +1670,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            confidence: "HIGH",
            support: { evidenceIds: ["truman-ev-nocamera", "truman-ev-exit"] },
            spoilerLevel: "ENDING",
-@@ -1376,7 +1384,7 @@
+@@ -1376,7 +1457,7 @@
            id: "truman-perm-comfort",
            subject: "Комфорт в обмен на свободу",
            state: "QUESTIONED",
@@ -1519,7 +1679,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
            confidence: "HIGH",
            support: { evidenceIds: ["truman-ev-dialog"], counterevidenceIds: ["truman-ev-exit"] },
            spoilerLevel: "ENDING",
-@@ -1390,27 +1398,34 @@
+@@ -1390,27 +1471,34 @@
        heading: "Клетка, где всё безопасно и ничего не свято",
        spoilerLevel: "ENDING",
        observation:
@@ -1558,7 +1718,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
      },
      {
        id: "truman-mod-final",
-@@ -1419,14 +1434,14 @@
+@@ -1419,14 +1507,14 @@
        heading: "Вердикт",
        spoilerLevel: "FULL",
        thesis:
@@ -1578,7 +1738,7 @@ diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-tru
        ],
        verdict:
          "Обязательный просмотр для взрослого зрителя: редкий случай, когда мейнстрим поднимает вопрос о природе реальности и цене личности и не сбрасывает его в финале. Для размышляющего христианина — почти учебная притча о различении голосов: который зовёт к жизни и который — к рейтингу.",
-@@ -1514,6 +1529,15 @@
+@@ -1514,6 +1602,15 @@
            href: "https://theasc.com/article/the-truman-show-cinematography/",
          },
          {
@@ -1633,7 +1793,7 @@ diff -ruN a/src/data/films/the-truman-show-kitchen-session.ts b/src/data/films/t
            "Намерение жеста и адресат реплики по кадру и SRT не устанавливаются. Это версия читателя, а не утверждение фильма.",
          articleAnchor: "truman-article-bonds",
 -        articleAnchorLabel: "Глава 04 · Любовь и дружба, в которых нельзя сказать правду",
-+        articleAnchorLabel: "Глава 05 · Любовь и дружба, в которых нельзя сказать правду",
++        articleAnchorLabel: "Глава 05 · Любовь, дружба и родство, в которых нельзя сказать правду",
          evidenceIds: ["truman-ev-knife-tools", "truman-ev-knife-call"],
        },
        {
@@ -1651,7 +1811,7 @@ diff -ruN a/src/data/films/the-truman-show-kitchen-session.ts b/src/data/films/t
            "Внутреннее состояние персонажа недоступно: ни кадр, ни субтитры не дают к нему прямого доступа.",
          articleAnchor: "truman-article-bonds",
 -        articleAnchorLabel: "Глава 04 · Любовь и дружба, в которых нельзя сказать правду",
-+        articleAnchorLabel: "Глава 05 · Любовь и дружба, в которых нельзя сказать правду",
++        articleAnchorLabel: "Глава 05 · Любовь, дружба и родство, в которых нельзя сказать правду",
          evidenceIds: ["truman-ev-knife-tools", "truman-ev-meryl-held"],
        },
      ],
@@ -1858,7 +2018,7 @@ diff -ruN a/src/data/films/the-truman-show-session.ts b/src/data/films/the-truma
            "По выборочным кадрам и записям субтитров нельзя установить ни адресата реплик, ни интонации, ни того, что́ участники говорят вне показанного.",
          articleAnchor: "truman-article-bonds",
 -        articleAnchorLabel: "Глава 04 · Любовь и дружба, в которых нельзя сказать правду",
-+        articleAnchorLabel: "Глава 05 · Любовь и дружба, в которых нельзя сказать правду",
++        articleAnchorLabel: "Глава 05 · Любовь, дружба и родство, в которых нельзя сказать правду",
          evidenceIds: ["truman-ev-beer", "truman-ev-album", "truman-ev-quota"],
        },
        {
@@ -2382,6 +2542,43 @@ diff -ruN a/src/lib/scene-label.ts b/src/lib/scene-label.ts
 +export function withheldSceneLabel(scene: Pick<FilmSceneRecord, "sequenceIndex">): string {
 +  return `Сцена ${String(scene.sequenceIndex).padStart(2, "0")}`;
 +}
+diff -ruN a/tests/evidence-audit.test.ts b/tests/evidence-audit.test.ts
+--- a/tests/evidence-audit.test.ts
++++ b/tests/evidence-audit.test.ts
+@@ -227,7 +227,9 @@
+ 
+   assert.match(line, /^the-truman-show \(published\): 44 claims —/);
+   assert.match(line, /supported statements state no confidence/);
+-  assert.match(line, /register 53\/53 examined/);
++  // 55 since W11 added two declared records (the caller's line and who opens
++  // the album); the shape of the line, not the number, is what this guards.
++  assert.match(line, /register 55\/55 examined/);
+   assert.match(line, /0 dangling$/);
+ });
+ 
+@@ -348,14 +350,17 @@
+ });
+ 
+ test("every approximate time in the published register says why it is approximate", () => {
+-  // Seven records anchor on a nominal grid second rather than a measured one.
+-  // Three of them examined master frames, so the field is not clip-only, and
+-  // the type comment that calls it a clip manifest detail is too narrow.
++  // Eight records anchor on a nominal grid second rather than a measured one.
++  // Four of them examined clip frames: three inspected master frames, so the
++  // field is not clip-only, and the type comment that calls it a clip manifest
++  // detail is too narrow. The eighth is `truman-ev-mother-album` (W11): the
++  // frame shows who opens the album, and its second comes from the clip
++  // manifest rather than from a measured PTS.
+   const records = requireFilmPackageBySlug("the-truman-show").evidence ?? [];
+   const approximate = records.filter((item) => item.basis?.windowApproximate);
+ 
+-  assert.equal(approximate.length, 7);
+-  assert.equal(approximate.filter((item) => item.basis?.material === "clip-frames").length, 4);
++  assert.equal(approximate.length, 8);
++  assert.equal(approximate.filter((item) => item.basis?.material === "clip-frames").length, 5);
+   assert.equal(approximate.filter((item) => item.basis?.material === "frames").length, 3);
+   for (const item of approximate) {
+     assert.ok(item.basis?.note, `${item.id}: an approximation without a stated reason is an unexplained one`);
 diff -ruN a/tests/investigation-contract.test.ts b/tests/investigation-contract.test.ts
 --- a/tests/investigation-contract.test.ts
 +++ b/tests/investigation-contract.test.ts
@@ -2566,7 +2763,29 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
      resolveArticleContextSources: () => new Set(theTrumanShowProductionDossier.sources.map((source) => source.id)),
      resolveProductionClaims: () => productionClaimValidationMap(theTrumanShowProductionDossier),
      resolveIllustration: illustrationFacts,
-@@ -5609,6 +5718,178 @@
+@@ -4974,11 +5083,18 @@
+   assert.match(mixed, /unknown module id "truman-mod-does-not-exist"/);
+   assert.doesNotMatch(mixed, /module "truman-mod-sources"/);
+ 
+-  // A section may read alongside more than one module: the shipped comparison of
+-  // marriage and friendship names both, and both open at the section's level.
++  // A section may read alongside more than one module: the shipped comparison
++  // names marriage, friendship, the one meeting with Sylvia and the mother, and
++  // all four open at the section's level. W11 added the last two because the
++  // dossier covered five pairs while the reader could open only three.
+   const bonds = theTrumanShowArticle.sections.find((section) => section.id === "truman-article-bonds");
+   assert.ok(bonds);
+-  assert.deepEqual(bonds.moduleIds, ["truman-mod-relationship", "truman-mod-friendship"]);
++  assert.deepEqual(bonds.moduleIds, [
++    "truman-mod-relationship",
++    "truman-mod-friendship",
++    "truman-mod-sylvia",
++    "truman-mod-mother",
++  ]);
+ 
+   // Every shipped section that names modules names real ones, and never repeats.
+   const levels = trumanArticleContext().moduleLevels as Map<string, string>;
+@@ -5609,6 +5725,178 @@
    );
  });
  
@@ -2745,7 +2964,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  test("An aside may speak for the site's conviction, but never as a reading of the film", () => {
    const biblical = theTrumanShowArticle.sections.find(
      (section) => section.id === "truman-article-biblical",
-@@ -5788,8 +6069,16 @@
+@@ -5788,8 +6076,16 @@
  
    const insets = placed.filter((block) => block.kind === "illustration" && block.layout === "inset");
    assert.ok(insets.length >= 5, `caricatures sit inside the text: ${insets.length}`);
@@ -2764,7 +2983,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
    }
  });
  
-@@ -5860,8 +6149,15 @@
+@@ -5860,8 +6156,15 @@
    assert.match(route, /parseSpoilerLevel\(query.spoilers\)/);
    assert.doesNotMatch(route, /ArticleView/);
    const source = readFileSync("src/components/film-article/article-view.tsx", "utf8");
@@ -2781,7 +3000,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  });
  
  test("tilt never keeps a position the pointer no longer holds", () => {
-@@ -6176,7 +6472,11 @@
+@@ -6176,7 +6479,11 @@
    assert.deepEqual(validateFilmArticle(base, trumanArticleContext()), []);
  
    const duels = base.sections.flatMap((section) => section.blocks).filter((block) => block.kind === "duel");
@@ -2794,7 +3013,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  
    const noOpen = structuredClone(theTrumanShowArticle);
    const openless = noOpen.sections
-@@ -6292,6 +6592,66 @@
+@@ -6292,6 +6599,66 @@
    }
  });
  
@@ -2861,7 +3080,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  test("Film 001 spoilers=NONE renders no scene from the last act", () => {
    const filmPackage = theTrumanShowCanonicalPackage;
    const render = (spoilerLevel: "NONE" | "FULL") =>
-@@ -6355,6 +6715,30 @@
+@@ -6355,6 +6722,30 @@
    assert.match(outline, /class="readingOutlineWord">Разделы<\/span>/);
    assert.match(outline, /<\/span> <span class="readingOutlinePosition" aria-hidden="true">01<\/span>/);
  
@@ -2892,7 +3111,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
    const film = theTrumanShowCanonicalPackage;
    for (const spoilerLevel of ["NONE", "FULL"] as const) {
      const table = renderToStaticMarkup(createElement(FilmSceneTable, {
-@@ -6396,108 +6780,6 @@
+@@ -6396,108 +6787,6 @@
    }
  });
  
@@ -3001,7 +3220,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  test("the stills off switch cannot be bypassed by preview content", async () => {
    const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
    const previousPreview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
-@@ -7051,6 +7333,53 @@
+@@ -7051,6 +7340,53 @@
    assert.match(render("NONE"), /id="scene-lenses-truman-sc-day-10909"/);
  });
  
@@ -3055,7 +3274,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  test("scene lens integrity rejects duplicates, unsupported or cross-scene claims and spoiler inversions", () => {
    const film = structuredClone(theTrumanShowCanonicalPackage);
    const scene = film.scenes!.find((item) => item.id === "truman-sc-day-10909")!;
-@@ -8131,6 +8460,250 @@
+@@ -8131,6 +8467,250 @@
    assert.equal(isStudySynthesisUnlocked(study, new Set(["kitchen-held:truman", "kitchen-held:viewer"])), false, "other beats do not unlock the divergence discovery");
  });
  
@@ -3306,7 +3525,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  test("scene study configuration stays anchored to the signed article", () => {
    const blockIds = new Set(theTrumanShowArticle.sections.flatMap(s => s.blocks.map(b => b.id)));
    const sectionIds = new Set(theTrumanShowArticle.sections.map(s => s.id));
-@@ -8513,232 +9086,3 @@
+@@ -8513,232 +9093,3 @@
    // not being printed twice by accident.
    assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
  });
