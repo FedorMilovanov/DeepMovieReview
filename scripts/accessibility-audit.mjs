@@ -285,11 +285,22 @@ for (const name of selected) {
         // after it, the watchdog covers the process, the job cap covers the job.
         // A stall here named no route and read like a slow npm ci. Bounded and
         // named instead of silently hoping it returns.
-        const page = await withContextDeadline(`${id} creating the page`, async signal => {
-          const created = await context.newPage();
-          if (signal.aborted) throw signal.reason;
-          return created;
-        }, Math.min(CONTEXT_BUDGET_MS, INTERACTION_TIMEOUT_MS));
+        let contextClosePromise;
+        const closeContext = () => {
+          if (!contextClosePromise) contextClosePromise = context.close().catch(() => {});
+          return contextClosePromise;
+        };
+        let page;
+        try {
+          page = await withContextDeadline(`${id} creating the page`, async signal => {
+            const created = await context.newPage();
+            if (signal.aborted) throw signal.reason;
+            return created;
+          }, Math.min(CONTEXT_BUDGET_MS, INTERACTION_TIMEOUT_MS));
+        } catch (error) {
+          await closeContext();
+          throw error;
+        }
         const errors = [];
         const failuresBefore = report.failures.length;
         page.on("pageerror", error => errors.push(error.message));
@@ -303,11 +314,10 @@ for (const name of selected) {
         // audit continues to the remaining routes.
         try {
           await withRouteBudget(`${id} ${route}`, async budgetSignal => {
-          // The budget aborts this signal, but aborting a signal nobody reads
-          // only changes the message the caller sees: the raced work would keep
-          // running and keep writing evidence into a report already told this
-          // route timed out. Checked between phases, and handed to every wait
-          // below, so the abort actually ends the work.
+          // A route timeout closes this BrowserContext immediately, cancelling
+          // pending Playwright navigation/evaluate/wait operations as one unit.
+          const abortRoute = () => { void closeContext(); };
+          budgetSignal.addEventListener("abort", abortRoute, { once: true });
           const checkBudget = () => { if (budgetSignal.aborted) throw budgetSignal.reason; };
           checkBudget();
           const response = await page.goto(base + route, { timeout: NAVIGATION_TIMEOUT_MS });
@@ -670,9 +680,9 @@ for (const name of selected) {
           console.log(`${report.failures.length === failuresBefore ? "PASS" : "FAIL"} ${id} ${route}`);
         } catch (error) {
           failure(`${id} ${route}: ${error.stack ?? error}`);
-          await page.screenshot({ path: `${out}/${id}-failure.png` }).catch(() => {});
+          await page.screenshot({ path: `${out}/${id}-failure.png`, timeout: 5000 }).catch(() => {});
         } finally {
-          await context.close();
+          await closeContext();
         }
       }
     }

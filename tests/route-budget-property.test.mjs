@@ -35,8 +35,9 @@ test("clipping to the remaining pool cannot overrun the pool", () => {
     for (const cost of visitMs) {
       const bound = clipRouteBudget({ hangBudgetMs: hangBudget, poolMs: POOL_MS, spentMs: spent });
       // A visit consumes at most its bound; the bound is clipped to the pool.
-      assert.ok(bound > 0, "the bound must stay positive");
-      assert.ok(spent + bound <= POOL_MS || spent >= POOL_MS - 1000,
+      if (bound === 0) break;
+      assert.ok(bound > 0, "a non-exhausted pool must produce a positive bound");
+      assert.ok(spent + bound <= POOL_MS,
         `hang budget ${hangBudget} would let visit at ${spent} ms pass the pool`);
       spent += Math.min(cost, bound);
     }
@@ -62,6 +63,12 @@ test("a healthy visit slower than the matrix average is not cut", () => {
   // is not vacuous.
   const oldCut = visitMs.flatMap((cost, i) => (cost > oldRuleMs ? [i] : []));
   assert.deepEqual(oldCut, [13, 21], "the negative control must reproduce the 48217294843 failure");
+});
+
+test("sub-second and exhausted pool remainder never exceed the floor", () => {
+  assert.equal(clipRouteBudget({ hangBudgetMs: 180000, poolMs: 1000, spentMs: 500 }), 500);
+  assert.equal(clipRouteBudget({ hangBudgetMs: 180000, poolMs: 1000, spentMs: 1000 }), 0);
+  assert.equal(clipRouteBudget({ hangBudgetMs: 180000, poolMs: 1000, spentMs: 1500 }), 0);
 });
 
 test("a real hang is still cut inside the pool, and the pool still ends it", () => {

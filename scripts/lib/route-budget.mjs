@@ -27,6 +27,7 @@
 export const ROUTE_FLOOR_MS = 1000;
 
 export function clipRouteBudget({ hangBudgetMs, poolMs, spentMs, floorMs = ROUTE_FLOOR_MS }) {
-  const remaining = poolMs - spentMs;
-  return Math.max(floorMs, Math.min(hangBudgetMs, remaining));
+  const remaining = Math.max(0, poolMs - spentMs);
+  if (remaining === 0) return 0;
+  return Math.min(remaining, Math.max(floorMs, Math.min(hangBudgetMs, remaining)));
 }
