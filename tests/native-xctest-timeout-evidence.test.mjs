@@ -91,3 +91,8 @@ test("the XCTest ceiling is above every ceiling measured to be insufficient", ()
     `a ${ceilingMinutes} min ceiling is not above the ${MEASURED_INSUFFICIENT_MINUTES} min ` +
     "ceiling that already killed the run twice before the suite finished");
 });
+test("host-side Git revision and CoreSimulator discovery commands are bounded", () => {
+  const source = readFileSync(AUDIT, "utf8");
+  assert.match(source, /execFileSync\("git",\s*\["rev-parse",\s*"HEAD"\],\s*\{[^}]*timeout:\s*10000/);
+  assert.match(source, /execFileSync\("xcrun",\s*\["simctl",\s*"list",\s*"devices",\s*"available",\s*"-j"\],\s*\{[^}]*timeout:\s*30000[^}]*maxBuffer:\s*4\s*\*\s*1024\s*\*\s*1024/);
+});

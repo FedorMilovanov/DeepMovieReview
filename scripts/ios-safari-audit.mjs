@@ -16,7 +16,7 @@ import { captureSimulatorScreenshot } from "./lib/simulator-screenshot.mjs";
 const directory = "at-report/ios-safari", gestureDirectory = "at-report/ios-gesture";
 mkdirSync(directory, { recursive: true });
 mkdirSync(gestureDirectory, { recursive: true });
-const report = { revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), results: [], failures: [] };
+const report = { revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8", timeout: 10000 }).trim(), results: [], failures: [] };
 const evidence = { violations: [], incomplete: [], actions: [], screenshots: [] };
 const newGestureReport = () => ({ revision: report.revision, phase: "not started", failures: ["Native gesture test did not run"],
   results: [{ browser: "ios-safari-simulator", width: 0, route: "/films/the-truman-show/article?spoilers=full",
@@ -223,7 +223,11 @@ try {
   report.toolchain = { developerDirectory, simulatorApp, simulatorSdk };
   report.host = { platform: process.platform, release: release(), arch: arch(),
     xcode: execFileSync("xcodebuild", ["-version"], { encoding: "utf8", timeout: 30000 }).trim() };
-  const devices = JSON.parse(execFileSync("xcrun", ["simctl", "list", "devices", "available", "-j"], { encoding: "utf8" }));
+  const deviceDiscoveryStarted = performance.now();
+  const devices = JSON.parse(execFileSync("xcrun", ["simctl", "list", "devices", "available", "-j"], {
+    encoding: "utf8", timeout: 30000, maxBuffer: 4 * 1024 * 1024,
+  }));
+  report.deviceDiscoveryTiming = { timeoutMs: 30000, elapsedMs: Math.round(performance.now() - deviceDiscoveryStarted) };
   report.availableRuntimes = Object.keys(devices.devices);
   // The list is oldest-first on hosted images; prefer the newest installed iOS
   // runtime rather than silently pairing Safari26 with the first iOS18 device.
