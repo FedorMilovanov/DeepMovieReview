@@ -15,11 +15,14 @@
 .featuredFilmNav svg,.featuredFilmRead svg { width:20px; height:20px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex:none; }
 .featuredFilmNav svg { width:15px; height:15px; }
 .featuredFilmCount { min-width:5ch; text-align:center; color:#c2c7ce; font:500 .68rem var(--font-meta); font-variant-numeric:tabular-nums; }
-.featuredFilmGrid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); align-items:center; gap:clamp(1.5rem,4vw,4rem); }
+/* Anchor both columns to the poster's top. Shorter film copy must not
+   recenter the title or shift the poster; only its own controls follow the text. */
+.featuredFilmGrid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); align-items:start; gap:clamp(1.5rem,4vw,4rem); }
+.featuredFilmCopy { padding-top:clamp(.5rem,1.8vw,1.5rem); }
 .featuredFilmVisual,.featuredFilmCopy { min-width:0; }
 .featuredFilm .featuredFilmFrame { aspect-ratio:16/9; min-height:0; box-shadow:0 12px 32px rgb(0 0 0 / .32); }
 .featuredFilmCredit { margin:.6rem 0 0; color:#aeb5bf; font:400 .72rem/1.5 var(--font-body); }
-.featuredFilmCopy { display:grid; gap:1rem; align-content:center; }
+.featuredFilmCopy { display:grid; gap:1rem; align-content:start; }
 .featuredFilmMeta { margin:0; color:#e8cba1; font:500 .72rem/1.5 var(--font-meta); letter-spacing:.1em; text-transform:uppercase; }
 .featuredFilmCopy h2 { margin:0; color:#f4f0e9; font:600 clamp(2rem,4.2vw,4.4rem)/1.08 var(--font-display); text-transform:uppercase; overflow-wrap:anywhere; }
 .featuredFilmTeaser,.featuredFilmPending { margin:0; color:#c2c7ce; font:400 clamp(1rem,1.4vw,1.15rem)/1.65 var(--font-body); max-width:42ch; }
@@ -29,7 +32,7 @@
 .featuredFilmGrid[data-availability="upcoming"] .lfLight { display:none; }
 .featuredFilmGrid[data-availability="upcoming"] .featuredFilmMeta { color:#b9bfc7; }
 /* A still remains fully present when motion is disabled. */
-@media (max-width:760px) { .featuredFilmGrid { grid-template-columns:minmax(0,1fr); gap:1rem; } .featuredFilmCopy { gap:.7rem; } }
+@media (max-width:760px) { .featuredFilmGrid { grid-template-columns:minmax(0,1fr); gap:1rem; } .featuredFilmCopy { gap:.7rem; padding-top:0; } }
 @media (prefers-reduced-motion:reduce),(forced-colors:active) { .featuredFilmNav button::before { transition:none; } .featuredFilm .lfMedia,.featuredFilm .lfLight { transition:none; } }
 @media (forced-colors:active) { .featuredFilmNav button,.featuredFilmRead { color:CanvasText; } .featuredFilmNav button::before,.featuredFilmRead { border-color:CanvasText; } .featuredFilmGrid[data-availability="upcoming"] .featuredFilmFrame .lfImage { filter:none; } }
 

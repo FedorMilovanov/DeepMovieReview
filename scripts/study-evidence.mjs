@@ -425,6 +425,46 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
   await ctx.close();
 }
 
+// W09: slide copy may shorten, but the heading and image stay anchored.
+for (const width of [1440, 1024, 390, 320]) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    const next = page.getByRole("button", { name: "Следующий избранный фильм" });
+    const previous = page.getByRole("button", { name: "Предыдущий избранный фильм" });
+    const title = page.locator("#featured-film-title");
+    const geometry = () => page.evaluate(() => {
+      const rect = selector => {
+        const box = document.querySelector(selector).getBoundingClientRect();
+        return { x: box.x + window.scrollX, y: box.y + window.scrollY, w: box.width, h: box.height };
+      };
+      return { title: rect("#featured-film-title"), image: rect(".featuredFilmArtwork"),
+        meta: rect(".featuredFilmMeta"), nav: rect(".featuredFilmNav") };
+    });
+    const before = await geometry();
+    await next.click({ timeout: 10000 });
+    await page.locator(".featuredFilmUnavailable").waitFor({ timeout: 8000 });
+    const upcoming = await geometry();
+    await previous.click();
+    await page.locator(".featuredFilmRead").waitFor({ timeout: 8000 });
+    const after = await geometry();
+    const stable = (a, b) => ["title", "image", "meta"].every(key =>
+      Math.abs(a[key].x - b[key].x) <= 1 && Math.abs(a[key].y - b[key].y) <= 1);
+    const imageStable = [upcoming, after].every(g =>
+      Math.abs(g.image.w - before.image.w) <= 1 && Math.abs(g.image.h - before.image.h) <= 1);
+    const navFollows = upcoming.nav.y <= before.nav.y + 1 &&
+      Math.abs(after.nav.y - before.nav.y) <= 1;
+    record("W09 fixed feature title, natural pagination (" + width + "px)",
+      stable(before, upcoming) && stable(before, after) && imageStable && navFollows,
+      JSON.stringify({ before, upcoming, after, title: await title.innerText() }));
+  } catch (e) {
+    record("W09 fixed feature title (" + width + "px)", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
 // РЕД.49: the article voice keeps the editorial serif, and the Arch relocated
 // from the homepage opens the methodology page as a gateway plate.
 {
