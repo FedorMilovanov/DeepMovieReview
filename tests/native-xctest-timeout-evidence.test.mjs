@@ -16,6 +16,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const GESTURE = new URL("../scripts/lib/ios-xctest-gesture.mjs", import.meta.url);
+const AUDIT = new URL("../scripts/ios-safari-audit.mjs", import.meta.url);
 
 test("the captured xcodebuild tail is printed, not only stored", () => {
   const source = readFileSync(GESTURE, "utf8");
