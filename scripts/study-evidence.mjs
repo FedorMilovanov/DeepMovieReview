@@ -378,6 +378,15 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
   try {
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     const next = page.getByRole("button", { name: "Следующий избранный фильм" });
+    const navLayout = await page.evaluate(() => {
+      const nav = document.querySelector(".featuredFilmNav");
+      const grid = document.querySelector(".featuredFilmGrid");
+      if (!nav || !grid) return false;
+      const n = nav.getBoundingClientRect(), g = grid.getBoundingClientRect();
+      return n.top >= g.bottom && Math.abs((n.left + n.right - g.left - g.right) / 2) <= 1 &&
+        getComputedStyle(nav).justifyContent === "center";
+    });
+    record("W07 featured navigation below and centered (" + reducedMotion + ")", navLayout);
     await next.click({ timeout: 10000 });
     const trigger = page.locator(".featuredFilmUnavailable");
     await trigger.waitFor({ timeout: 8000 });

@@ -50,15 +50,6 @@ export function FeaturedFilm({ films, motion }: { films: CoverReelEntry[]; motio
     <div className="featuredFilmInner">
       <div className="featuredFilmHead">
         <p className="featuredFilmKicker"><span aria-hidden="true" />ИЗБРАННЫЙ ФИЛЬМ</p>
-        <div className="featuredFilmNav" aria-label="Выбор избранного фильма">
-          <button type="button" aria-label="Предыдущий избранный фильм" aria-controls="featured-film-content" disabled={films.length < 2} onClick={() => step(-1)}>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 5-5-5 5-5"/></svg>
-          </button>
-          <span className="featuredFilmCount" role="status" aria-atomic="true"><span className="visuallyHidden">{film.title} · </span>{label}</span>
-          <button type="button" aria-label="Следующий избранный фильм" aria-controls="featured-film-content" disabled={films.length < 2} onClick={() => step(1)}>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5"/></svg>
-          </button>
-        </div>
       </div>
       <div className="featuredFilmGrid" id="featured-film-content" data-availability={published ? "published" : "upcoming"} data-feedback={!published && attemptedSlug === film.slug ? "true" : undefined}>
         <div className="featuredFilmVisual">
@@ -84,6 +75,15 @@ export function FeaturedFilm({ films, motion }: { films: CoverReelEntry[]; motio
             : <p id="featured-film-pending" ref={pendingRef} className="featuredFilmPending">Разбор готовится к публикации.</p>}
           <span className="visuallyHidden" role="status">{!published && attemptedSlug === film.slug ? "Разбор пока недоступен." : ""}</span>
         </div>
+      </div>
+      <div className="featuredFilmNav" role="group" aria-label="Выбор избранного фильма">
+        <button type="button" aria-label="Предыдущий избранный фильм" aria-controls="featured-film-content" disabled={films.length < 2} onClick={() => step(-1)}>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 5-5-5 5-5"/></svg>
+        </button>
+        <span className="featuredFilmCount" role="status" aria-atomic="true"><span className="visuallyHidden">{film.title} · </span>{label}</span>
+        <button type="button" aria-label="Следующий избранный фильм" aria-controls="featured-film-content" disabled={films.length < 2} onClick={() => step(1)}>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5"/></svg>
+        </button>
       </div>
     </div>
   </section>;
