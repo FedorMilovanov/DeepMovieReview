@@ -226,6 +226,43 @@ export const trumanCanonicalEvidence: EvidenceRecord[] = [
     "MINOR",
     "Она говорит, что уезжает на Фиджи; позже Труман собирает её лицо из обрывков журнальных страниц на столе.",
   ),
+  {
+    ...record(
+      "truman-ev-sylvia-live",
+      "Сильвия в прямом эфире TruTalk",
+      "truman-sc-trutalk",
+      4079.739,
+      "MAJOR",
+      "На том же студийном интервью, где Кристоф говорит о «клетке», в эфир дозвонилась Сильвия и ответила ему. Это тот же записанный блок субтитров, что и в truman-ev-trutalk, — отдельным наблюдением он не становится: различие только в том, чья реплика берётся.",
+    ),
+    basis: {
+      material: "subtitle-track",
+      window: { from: 4079.739, to: 4079.739 },
+      observations: 1,
+      outcome: "subtitle",
+      unrecorded: ["reviewer", "date"],
+      note: "Тот же SRT-блок, что в truman-ev-trutalk; отдельная запись нужна, чтобы у реплики Сильвии был собственный якорь. Одна строка субтитров не устанавливает ни голоса, ни того, что её слова были услышаны Труманом.",
+    },
+  },
+  {
+    ...record(
+      "truman-ev-mother-album",
+      "Альбом открывает мать",
+      "truman-sc-no-place-like-home",
+      2222.262,
+      "MINOR",
+      "В той же сцене альбом открывает мать, а не Кристоф и не продюсер: в доступных кадрах видно её движение, но не указание, по которому оно сделано. На странице, на которой она задерживается, стоят слова «мой маленький клоун».",
+    ),
+    basis: {
+      material: "clip-frames",
+      window: { from: 2222.262, to: 2222.262 },
+      windowApproximate: true,
+      observations: 1,
+      outcome: "seen",
+      unrecorded: ["reviewer", "date"],
+      note: "Один кадр предоставленного фрагмента; смещение взято из его манифеста. Кадр показывает, кто открывает альбом, и не показывает адресованного ей распоряжения — ни словом, ни жестом.",
+    },
+  },
   record(
     "truman-ev-fingers",
     "Скрещенные пальцы",
@@ -679,6 +716,13 @@ export const trumanCanonicalEvidenceSummary = {
     "truman-ev-camera-count",
     "truman-ev-cocoa-subtitles",
     "truman-ev-tools-subtitles",
+    // Declared in W11: two anchors the relationship and moral modules were
+    // already reasoning about, but which had no record of their own — the
+    // caller's line at TruTalk and the fact that the album is opened by the
+    // mother. Neither adds an observation the register did not already hold;
+    // each separates whose action the record is about.
+    "truman-ev-sylvia-live",
+    "truman-ev-mother-album",
   ],
   /**
    * Records added after the edition was LOCKED, in a separate batch, to support

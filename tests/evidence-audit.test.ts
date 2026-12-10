@@ -227,7 +227,9 @@ test("the report line a human reads is produced by the audited numbers", () => {
 
   assert.match(line, /^the-truman-show \(published\): 44 claims —/);
   assert.match(line, /supported statements state no confidence/);
-  assert.match(line, /register 53\/53 examined/);
+  // 55 since W11 added two declared records (the caller's line and who opens
+  // the album); the shape of the line, not the number, is what this guards.
+  assert.match(line, /register 55\/55 examined/);
   assert.match(line, /0 dangling$/);
 });
 
@@ -348,14 +350,17 @@ test("the published register is coherent", () => {
 });
 
 test("every approximate time in the published register says why it is approximate", () => {
-  // Seven records anchor on a nominal grid second rather than a measured one.
-  // Three of them examined master frames, so the field is not clip-only, and
-  // the type comment that calls it a clip manifest detail is too narrow.
+  // Eight records anchor on a nominal grid second rather than a measured one.
+  // Four of them examined clip frames: three inspected master frames, so the
+  // field is not clip-only, and the type comment that calls it a clip manifest
+  // detail is too narrow. The eighth is `truman-ev-mother-album` (W11): the
+  // frame shows who opens the album, and its second comes from the clip
+  // manifest rather than from a measured PTS.
   const records = requireFilmPackageBySlug("the-truman-show").evidence ?? [];
   const approximate = records.filter((item) => item.basis?.windowApproximate);
 
-  assert.equal(approximate.length, 7);
-  assert.equal(approximate.filter((item) => item.basis?.material === "clip-frames").length, 4);
+  assert.equal(approximate.length, 8);
+  assert.equal(approximate.filter((item) => item.basis?.material === "clip-frames").length, 5);
   assert.equal(approximate.filter((item) => item.basis?.material === "frames").length, 3);
   for (const item of approximate) {
     assert.ok(item.basis?.note, `${item.id}: an approximation without a stated reason is an unexplained one`);
