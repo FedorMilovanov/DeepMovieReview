@@ -1,12 +1,31 @@
 import type { Metadata } from "next";
 import { getMainCover } from "@/data/observatory-artwork";
+import { siteIndexingEnabled } from "@/lib/site-indexing";
 
-export const metadata: Metadata = {
-  title: "Методология",
-  description:
-    "Как MOVIE разделяет мастерство фильма, историю, психологию, отношения, нарративный смысл, моральный анализ и библейский синтез.",
-  alternates: { canonical: "/methodology" },
-};
+// The root layout computes `robots` inside `export const metadata`: per request
+// for a dynamic route, once per BUILD for a prerendered one. This page draws the
+// same cover art and reads no switch, so it used to be prerendered — and served
+// the build's `noindex` forever, while a runtime DMR_SITE_INDEXING_ENABLED=true
+// opened robots.txt and listed this page in sitemap.xml. The sitemap invited
+// crawlers to a page telling them to stay away. Measured on one build: open
+// /robots.txt + sitemap including /methodology, page still noindex.
+//
+// `force-dynamic` alone is not the fix: this route states its own robots, so a
+// hard `index: true` would let a deliberately closed deployment self-advertise.
+// The answer has to come from the same switch, read per request.
+export const dynamic = "force-dynamic";
+
+export function generateMetadata(): Metadata {
+  return {
+    title: "Методология",
+    description:
+      "Как MOVIE разделяет мастерство фильма, историю, психологию, отношения, нарративный смысл, моральный анализ и библейский синтез.",
+    alternates: { canonical: "/methodology" },
+    robots: siteIndexingEnabled()
+      ? { index: true, follow: true }
+      : { index: false, follow: false, googleBot: { index: false, follow: false } },
+  };
+}
 
 const lenses = [
   ["История", "Завязка, структура сюжета, причинность, повороты, развязка — и как финал переосмысляет всю историю."],

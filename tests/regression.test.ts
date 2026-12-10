@@ -5917,31 +5917,23 @@ test("the page survives paper, anchors and the sticky header", () => {
   );
 
   const header = readFileSync("src/components/site-header.tsx", "utf8");
-  const label = /className="brand"[^>]*aria-label="([^"]+)"/.exec(header)?.[1] ?? "";
-  // The wordmark is read as text, not as a fixed pair of nodes: the brand branch
-  // renames the publication, and a guard that hard-codes the old bilingual shape
-  // reports a false failure on a correct rename. What must survive any name is
-  // the contract — the visible phrase sits contiguously in the accessible name.
-  const wordmark = /className="brandText">([\s\S]*?)<\/span>/.exec(header)?.[1] ?? "";
-  const visible = wordmark
-    .replace(/\{" "\}/g, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  assert.ok(visible, "the brand has a visible wordmark");
-  assert.ok(
-    label.toLocaleLowerCase().includes(visible.toLocaleLowerCase()),
-    `the brand's accessible name («${label}») must contain its visible text («${visible}»): WCAG 2.5.3`,
-  );
-  // A wordmark clipped to 1px for an outlined lockup is invisible while the
-  // markup still reads correctly. The brand merge clips it in the base rule, so
-  // reading the component alone would pass a header with no readable name.
-  const brandTextRule = /\.brandText\s*\{([^}]*)\}/.exec(readStylesheet("src/styles/shell/header.css"))?.[1] ?? "";
-  assert.ok(brandTextRule.trim(), "the shell styles the wordmark");
-  assert.ok(
-    !/clip-path|position:\s*absolute|width:\s*1px/.test(brandTextRule),
-    "the wordmark must not be clipped: it is the only visible name the header carries",
-  );
+  const mark = readFileSync("src/components/movie-brand-mark.tsx", "utf8");
+  // MOVIE V7: the link's name is built from the identity module, the mark is one
+  // aria-hidden SVG lockup whose only *text* is the subtitle. What must survive
+  // any further rename is the contract — the visible phrase sits contiguously in
+  // the accessible name (WCAG 2.5.3), and nothing in the hidden subtree can be
+  // read as extra visible text that the name does not carry (axe label-in-name).
+  const label = /className="brand[^"]*"[^>]*aria-label=\{`([^`]+)`\}/.exec(header)?.[1] ?? "";
+  assert.ok(label.startsWith("${SITE_NAME} ${SITE_SUBTITLE}"), "the brand's accessible name begins with the name and the subtitle from site-identity");
+  assert.match(mark, /className="movieBrandMark"[^>]*aria-hidden="true"/, "the decorative lockup stays out of the accessible link name");
+  assert.match(mark, /<text className="movieTag"[^>]*>\{SITE_SUBTITLE\}<\/text>/, "the subtitle the reader sees is the same string the name carries");
+  assert.ok(!/<title>/.test(mark.replace(/\{\/\*[\s\S]*?\*\/\}/g, "")), "no <title> inside the hidden SVGs: axe counts it as visible text glued to the subtitle, and the link name no longer contains it");
+  // The name is never hidden to save room: a narrow shell shrinks the type.
+  // `display:none` on the wordmark is the exact regression the owner rejected.
+  const shellCssRaw = readStylesheet("src/styles/shell/header.css");
+  assert.ok(/\.movieWordmark\s*\{[^}]*display:\s*block/.test(shellCssRaw), "the shell styles the wordmark");
+  const widths = [...shellCssRaw.matchAll(/\.movieWordmark\s*\{[^}]*width:\s*(\d+)px/g)].map(m => Number(m[1]));
+  assert.ok(widths.length >= 2 && widths.every(w => w >= 100), `the wordmark keeps a readable width at every breakpoint (${widths.join("/")}px)`);
   // The owner's canon: the publication is CAUSTICS, and the retired name must
   // not come back in shipped text. The shell is checked as source because a
   // renamed header can still leave the old name on the first screen below it.
@@ -5952,21 +5944,14 @@ test("the page survives paper, anchors and the sticky header", () => {
       `${file}: the retired publication name must not return to shipped text`,
     );
   }
-  // The name is never hidden to save room: a narrow shell shrinks the type.
-  // `display:none` on the wordmark is the exact regression the owner rejected.
   // Comments are stripped first: a comment explaining the rejected rule would
   // otherwise be reported as the rule itself.
-  const shellCss = readStylesheet("src/styles/shell/header.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const shellCss = shellCssRaw.replace(/\/\*[\s\S]*?\*\//g, "");
   const hidden = shellCss
     .split("\n")
     .map((line, index) => ({ line: line.trim(), index: index + 1 }))
-    .filter(({ line }) => /\.brandText\b[^{]*\{[^}]*display:\s*none/.test(line));
+    .filter(({ line }) => /\.(movieWordmark|movieTag|movieBrandMark)\b[^{]*\{[^}]*display:\s*none/.test(line));
   assert.deepEqual(hidden, [], "the publication name must stay visible at every width");
-  assert.match(
-    header,
-    /className="brandMark" aria-hidden="true"><video[\s\S]*?poster="\/art\/caustics-emblem\.png"/,
-    "the decorative video emblem must not enter the accessible link name",
-  );
 
   // A bare `1fr` track grows to its widest child's min-content; the shell clips
   // the result instead of scrolling, so the text simply disappears.
@@ -8646,22 +8631,27 @@ test("ambient media has one owner: Save-Data and constrained links keep every op
   assert.equal(readDataSaver({ saveData: true, effectiveType: "4g" }), true, "an explicit Save-Data request on a fast link still wins");
 });
 
-test("revoking ambient media detaches the emblem source: a paused video still downloads", () => {
-  // SEXTANT live-revocation case: the header is hovered, `caustics-hover.mp4`
-  // is in flight, then Save-Data is toggled on. `pause()` alone keeps the
-  // request open and the bytes keep arriving; only removing the source and
-  // re-running the load algorithm aborts it. The failure path (`restoreEmblemPoster`)
-  // already did this; the permission path must too, without marking failure,
-  // so a later permitted hover re-attaches the clip.
+test("the brand mark downloads nothing and moves only with ambient-media permission", () => {
+  // The old header hovered a `caustics-hover.mp4`; revoking Save-Data mid-flight
+  // had to detach the source. V7 replaces the clip with one inline SVG, so the
+  // contract inverts: there is no media to abort, and the only motion is
+  // CSS/rAF gated by the same ambient-media permission the shell already owns,
+  // with reduced motion and forced colors stopping it in the stylesheet.
   const header = readFileSync("src/components/site-header.tsx", "utf8");
-  const detach = /function detachEmblemSource\(video: HTMLVideoElement\) \{([\s\S]*?)\n  \}/.exec(header)?.[1] ?? "";
-  assert.ok(detach, "the header owns a detach routine for revoked permission");
-  assert.match(detach, /video\.removeAttribute\("src"\)/, "revocation removes the source");
-  assert.match(detach, /video\.load\(\)/, "revocation re-runs the load algorithm so the in-flight request is aborted");
-  assert.ok(!/emblemFailed\.current = true/.test(detach), "revocation is not a failure: the next permitted hover may re-attach");
-  const revoke = /if \(!emblemAllowed\) \{([\s\S]*?)\n    \}/.exec(header)?.[1] ?? "";
-  assert.match(revoke, /detachEmblemSource\(video\)/, "the permission effect detaches instead of only pausing");
-  assert.ok(!/^\s*video\?\.pause\(\);\s*$/m.test(revoke), "a bare pause() is exactly the regression: bytes keep flowing");
+  const mark = readFileSync("src/components/movie-brand-mark.tsx", "utf8");
+  for (const [file, source] of [["site-header.tsx", header], ["movie-brand-mark.tsx", mark]] as const) {
+    assert.ok(!/<video|\.mp4|\.webm|<img|url\(["']?(?:\/|https?:|data:)/.test(source), `${file}: the brand must not request media (SVG paint servers are not requests)`);
+  }
+  assert.match(header, /brandMotionAllowed = hydrated && ambientMedia/, "brand motion is the shell's ambient-media permission, not a separate switch");
+  assert.match(header, /<MovieBrandMark active=\{brandActive\} motionAllowed=\{brandMotionAllowed\}/, "the mark receives both the hover state and the permission");
+  assert.match(mark, /if \(!motionAllowed[^)]*\) \{[\s\S]*?return/, "without permission the reel loop never starts");
+  assert.match(mark, /cancelAnimationFrame/, "the reel loop is cancelled on cleanup, not left running");
+  const css = readStylesheet("src/styles/shell/header.css");
+  assert.match(
+    css,
+    /@media \(prefers-reduced-motion:\s*reduce\)[^{]*\{[\s\S]*?\.movieBrandMark \*,[\s\S]*?\{ animation:none; transition:none; \}/,
+    "reduced motion stops every brand animation in the stylesheet (without !important: style-contract budget for shell is 0)",
+  );
 });
 
 test("the absence vocabulary is checked at runtime, not only by the type", () => {

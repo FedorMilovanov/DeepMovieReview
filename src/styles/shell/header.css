@@ -197,17 +197,30 @@
   .movieCamera { width:32px; }
   .movieWordmark { width:126px; }
 }
+/* Keep the brand readable; compact the outline control on narrow screens. */
+@media (max-width:420px) {
+  .siteHeader .readingOutlineGlyph { display:block; }
+  .siteHeader .readingOutlineWord,
+  .siteHeader .readingOutlineRail { display:none; }
+  .siteHeader .readingOutlineTrigger { padding:.5rem .35rem; gap:.2rem; min-width:44px; min-height:44px; }
+}
+/* Reduced motion / forced colors: the overrides below carry the same
+   specificity as the [data-active] rules above and come later, so they win
+   without force. */
 @media (prefers-reduced-motion:reduce),(forced-colors:active) {
-  .movieBrandMark * { animation:none!important; transition:none!important; }
-  .movieBrandMark :is(.movieExposure,.movieBeam,.movieLensHalo,.movieRecord,.movieLens,.movieLetterWarm) { opacity:0!important; }
-  .movieLetter { transform:none!important; }
+  .movieBrandMark *,
+  .movieBrandMark[data-active] :is(.movieLetter,.movieExposure,.movieTag,.movieRecord,.movieLens,.movieBeam,.movieLensHalo,.movieGlass,.movieLensReflection,.movieLetterDepth,.movieLetterRim,.movieLetterWarm) { animation:none; transition:none; }
+  .movieBrandMark :is(.movieExposure,.movieBeam,.movieLensHalo,.movieRecord,.movieLens,.movieLetterWarm),
+  .movieBrandMark[data-active] :is(.movieExposure,.movieBeam,.movieLensHalo,.movieRecord,.movieLens,.movieLetterWarm) { opacity:0; }
+  .movieBrandMark[data-active] .movieLetter { transform:none; }
 }
 @media (forced-colors:active) {
   .movieCamera { color:CanvasText; }
   .movieCamera [stroke]:not([stroke="none"]) { stroke:CanvasText; }
   .movieCamera :is(path,circle)[fill]:not([fill="none"]) { fill:Canvas; }
   .movieCamera .movieReel circle { fill:CanvasText; }
-  .movieLetterFace,.movieTag { fill:CanvasText!important; }
+  .movieBrandMark :is(.movieLetterFace,.movieTag),
+  .movieBrandMark[data-active] .movieTag { fill:CanvasText; }
   .movieLetterDepth,.movieLetterRim { display:none; }
 }
 .menuButton,.siteMenuFallback summary { border-radius:5px; background:var(--instrument-base); border-color:var(--instrument-line-strong); color:var(--instrument-text); }

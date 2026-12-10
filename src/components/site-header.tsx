@@ -117,6 +117,15 @@ export function SiteHeader() {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     setMenuOpen(false);
     const destination = new URL(href, window.location.href);
+    // Re-selecting the address the reader is already on is a scroll, not a
+    // navigation. Handing it to the router on a request-rendered page appends the
+    // fragment a second time — measured `/#films#films` on the home route once it
+    // became request-rendered — so the router's commit never matched the address
+    // that was asked for and focus stayed on the header link. The anchor effect
+    // below already owns re-scrolling; keep the router out of this one.
+    if (destination.hash && destination.pathname === window.location.pathname && destination.hash === window.location.hash) {
+      event.preventDefault();
+    }
     setPendingAnchor(destination.hash ? { pathname: destination.pathname, hash: destination.hash } : null);
   }
 
