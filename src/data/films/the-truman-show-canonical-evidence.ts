@@ -413,7 +413,12 @@ export const trumanCanonicalEvidence: EvidenceRecord[] = [
     "Мост",
     "truman-sc-im-being-spontaneous",
     2950,
-    "MAJOR",
+    // MINOR, not MAJOR: the record is only a frame of a car crossing a bridge
+    // with Meryl at the wheel. It reveals no plot turn — the bridge scene's
+    // later beats are separate records — and at MAJOR it could not sit in the
+    // MINOR gesture section that cites it. The scene's own level is higher;
+    // this record is narrower than the scene it lies in.
+    "MINOR",
     "Труман разворачивается спиной к дороге и зажмуривается, а Мэрил держит руль; машина идёт через мост над водой.",
   ),
   record(
