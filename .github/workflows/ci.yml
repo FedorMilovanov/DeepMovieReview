@@ -437,8 +437,16 @@ jobs:
           # exits 1 into an annotation that says nothing about which of the four
           # gates fired, which is why three intermittent reds stayed undiagnosed.
           for gate in investigation-audit investigation-acts-audit canonical-reader-audit reader-gate-mutation-audit; do
-            if ! node "scripts/$gate.mjs" http://127.0.0.1:3219; then
-              echo "::error title=Investigation gate::$gate failed (exit $?)"
+            # Capture the status BEFORE the branch is entered. Inside `then`, $?
+            # is the status of the `!` inversion, not of node, so the original
+            # form always printed "failed (exit 0)" - measured on run 48464387541,
+            # annotation: "canonical-reader-audit failed (exit 0)". The gate was
+            # red with a message that contradicted itself, which is precisely the
+            # undiagnosable red the comment above this loop exists to prevent.
+            status=0
+            node "scripts/$gate.mjs" http://127.0.0.1:3219 || status=$?
+            if [ "$status" -ne 0 ]; then
+              echo "::error title=Investigation gate::$gate failed (exit $status)"
               exit 1
             fi
           done
