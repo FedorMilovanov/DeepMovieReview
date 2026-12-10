@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOVIE · Прототип 03 — Шесть линз как навигация</title>
+<style>
+  :root{
+    --bg:#0E0E10; --panel:#141416; --ink:#EDE6D8; --muted:#8E867B;
+    --gold:#F0C674; --steel:#91B9D1; --amber:#D9A05B; --line:#2B2B30;
+    --serif:Georgia,'Times New Roman',serif;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+    --sans:'Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.62;padding:20px 16px 60px}
+  .wrap{max-width:1120px;margin:0 auto}
+  .eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:28px 0 10px}
+  .eyebrow::before{content:"";width:44px;height:1px;background:var(--amber);flex:none}
+  h1{font-family:var(--sans);font-size:34px;line-height:1.02;letter-spacing:.02em;font-weight:800;margin:10px 0 14px}
+  .lead{font-size:17px;color:#CFC6B4;max-width:620px}
+  .meta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);margin:8px 0 18px}
+  .seg{display:flex;gap:8px;margin:18px 0 8px}
+  .seg button{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border:1px solid #3A3A3D;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;min-height:44px}
+  .seg button[aria-pressed="true"]{color:#141416;background:var(--gold);border-color:var(--gold)}
+  .seg button:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+  .view[hidden]{display:none}
+
+  /* — типографическая навигация — */
+  .lens-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+  .lens-tabs button{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:12px 14px;border:1px solid #3A3A3D;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;min-height:44px;text-align:left}
+  .lens-tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--gold);background:#1B1B1E}
+  .lens-tabs button:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+  .lens-panel{margin-top:18px;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  .lens-panel .num{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .lens-panel h2{font-family:var(--sans);font-size:26px;letter-spacing:.02em;margin:4px 0 10px}
+  .lens-panel .def{color:#CFC6B4;font-size:16.5px;max-width:62ch}
+  .evidence{margin-top:16px;padding:14px 16px;border-left:2px solid var(--steel);background:#111820}
+  .evidence .t{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-bottom:6px}
+  .evidence p{font-size:15.5px;color:#D6DCE2}
+
+  /* — SVG-циферблат — */
+  .dial-box{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  #dial{display:block;width:100%;height:auto;touch-action:manipulation}
+  .seg-g{cursor:pointer}
+  .seg-g:focus{outline:none}
+  .seg-g:focus-visible path{stroke:var(--steel);stroke-width:2.5}
+  .seg-g text{font-family:var(--mono);font-size:9px;letter-spacing:.12em;fill:var(--muted);text-transform:uppercase;pointer-events:none}
+  .seg-g.active text{fill:var(--ink)}
+  .dial-center{font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.04em;fill:var(--ink)}
+  .note{margin-top:26px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#121214}
+  .note b{color:var(--gold)}
+  .note p{font-size:15px;color:#CFC6B4}
+  @media (min-width:760px){ h1{font-size:52px} .lens-panel h2{font-size:32px} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Смысловая навигация · прототип 03</div>
+  <h1>Шесть линз</h1>
+  <p class="lead">Один и тот же материал фильма — шесть способов смотреть. Линзы как навигация: выбираешь оптику, и доказательство перечитывается через неё.</p>
+  <p class="meta">MOBILE-FIRST · 320/390 · KEYBOARD/TOUCH · СЕМАНТИКА ВКЛАДОК · V7 КАНОН</p>
+
+  <div class="seg" role="group" aria-label="Способ показа">
+    <button id="btn-type" aria-pressed="true">Типографика-вкладки</button>
+    <button id="btn-dial" aria-pressed="false">SVG-циферблат</button>
+  </div>
+
+  <!-- ТИПОГРАФИЧЕСКАЯ НАВИГАЦИЯ -->
+  <section class="view" id="view-type" aria-label="Линзы во вкладках">
+    <div class="lens-tabs" role="tablist" aria-label="Шесть линз">
+      <button role="tab" id="tab-1" aria-selected="true" aria-controls="lens-1">01 · Кино как искусство</button>
+      <button role="tab" id="tab-2" aria-selected="false" aria-controls="lens-2">02 · Библейская картина мира</button>
+      <button role="tab" id="tab-3" aria-selected="false" aria-controls="lens-3">03 · Экзистенциальная драма</button>
+      <button role="tab" id="tab-4" aria-selected="false" aria-controls="lens-4">04 · Этика и медиа</button>
+      <button role="tab" id="tab-5" aria-selected="false" aria-controls="lens-5">05 · История и культура</button>
+      <button role="tab" id="tab-6" aria-selected="false" aria-controls="lens-6">06 · Язык киноформы</button>
+    </div>
+
+    <div class="lens-panel" id="lens-1" role="tabpanel" aria-labelledby="tab-1">
+      <div class="num">Линза 01</div>
+      <h2>Кино как искусство</h2>
+      <p class="def">Кино — искусство изображения, монтажа, ритма и света. Смысл рождается не в диалоге, а в том, как поставлен кадр.</p>
+      <div class="evidence"><div class="t">материал · та же сцена</div><p>Луна с прожектором: кадр говорит о мире фильма раньше любого персонажа — свет падает «не оттуда».</p></div>
+    </div>
+    <div class="lens-panel" id="lens-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <div class="num">Линза 02</div>
+      <h2>Библейская картина мира</h2>
+      <p class="def">Мир как творение, человек как личность, истина как требование. Создатель и сотворённый вступают в спор, где свобода — не опция, а суть человека.</p>
+      <div class="evidence"><div class="t">материал · та же сцена</div><p>Луна со студийным светом: автор мира смешал творение с павильоном — и этим поставил вопрос, кто имеет право создавать человека.</p></div>
+    </div>
+    <div class="lens-panel" id="lens-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <div class="num">Линза 03</div>
+      <h2>Экзистенциальная драма</h2>
+      <p class="def">Человек против готового сценария. Подлинность начинается там, где решение нельзя перепоручить.</p>
+      <div class="evidence"><div class="t">материал · та же сцена</div><p>Прожектор, упавший с неба, — повод не для сказки, а для вопроса: если мир подделан, что останется моим?</p></div>
+    </div>
+    <div class="lens-panel" id="lens-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+      <div class="num">Линза 04</div>
+      <h2>Этика и медиа</h2>
+      <p class="def">Смотреть — поступок. Зритель становится соучастником, пока принимает чужую жизнь как развлечение.</p>
+      <div class="evidence"><div class="t">материал · та же сцена</div><p>Мы видим падение прожектора глазами камеры — и уже внутри системы наблюдения, которую фильм осуждает.</p></div>
+    </div>
+    <div class="lens-panel" id="lens-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+      <div class="num">Линза 05</div>
+      <h2>История и культура</h2>
+      <p class="def">Фильм выходит из своего времени: реалити-шоу девяностых, культура наблюдения, предчувствие эпохи, где жизнь становится контентом.</p>
+      <div class="evidence"><div class="t">материал · та же сцена</div><p>Падение «луны» в 1998-м — физический эффект до эпохи цифрового фейка: мир подделан буквально, вручную.</p></div>
+    </div>
+    <div class="lens-panel" id="lens-6" role="tabpanel" aria-labelledby="tab-6" hidden>
+      <div class="num">Линза 06</div>
+      <h2>Язык киноформы</h2>
+      <p class="def">Кадр, монтаж, звук, свет — грамматика. Как устроен фильм, так устроен и его обман.</p>
+      <div class="evidence"><div class="t">материал · та же сцена</div><p>Форма сцены: спокойная картинка и физическая дыра в декорации — контраст как синтаксис.</p></div>
+    </div>
+
+    <div class="note">
+      <p><b>Типографика — рекомендуемая форма:</b> вкладки это семантика (role=tablist), клавиатура работает из коробки, текст читается скринридером, на 320px вкладки переносятся в столбик без потерь. Навигация линзами — это навигация смыслом, а не формой.</p>
+    </div>
+  </section>
+
+  <!-- SVG-ЦИФЕРБЛАТ -->
+  <section class="view" id="view-dial" hidden aria-label="Линзы циферблатом">
+    <div class="dial-box">
+      <svg id="dial" viewBox="0 0 720 460" role="application" aria-label="Циферблат линз. Стрелками и Tab — выбор линзы, Enter — пояснение ниже.">
+        <g class="seg-g active" tabindex="0" role="button" data-lens="1" aria-label="Линза 01, кино как искусство">
+          <path d="M360 230 L360 60 A170 170 0 0 1 507 113 Z" fill="#1B1B1E" stroke="#F0C674" stroke-width="1.5"/>
+          <text x="418" y="120" transform="rotate(30 418 120)">01 · ИСКУССТВО</text>
+        </g>
+        <g class="seg-g" tabindex="0" role="button" data-lens="2" aria-label="Линза 02, библейская картина мира">
+          <path d="M360 230 L507 113 A170 170 0 0 1 507 347 Z" fill="#17171A" stroke="#3E3E44" stroke-width="1.2"/>
+          <text x="472" y="226" transform="rotate(90 472 226)">02 · БИБЛЕЙСКАЯ</text>
+        </g>
+        <g class="seg-g" tabindex="0" role="button" data-lens="3" aria-label="Линза 03, экзистенциальная драма">
+          <path d="M360 230 L507 347 A170 170 0 0 1 360 400 Z" fill="#1B1B1E" stroke="#3E3E44" stroke-width="1.2"/>
+          <text x="418" y="340" transform="rotate(150 418 340)">03 · ЭКЗИСТЕНЦИЯ</text>
+        </g>
+        <g class="seg-g" tabindex="0" role="button" data-lens="4" aria-label="Линза 04, этика и медиа">
+          <path d="M360 230 L360 400 A170 170 0 0 1 213 347 Z" fill="#1B1B1E" stroke="#3E3E44" stroke-width="1.2"/>
+          <text x="302" y="340" transform="rotate(210 302 340)">04 · ЭТИКА</text>
+        </g>
+        <g class="seg-g" tabindex="0" role="button" data-lens="5" aria-label="Линза 05, история и культура">
+          <path d="M360 230 L213 347 A170 170 0 0 1 213 113 Z" fill="#17171A" stroke="#3E3E44" stroke-width="1.2"/>
+          <text x="248" y="226" transform="rotate(270 248 226)">05 · КУЛЬТУРА</text>
+        </g>
+        <g class="seg-g" tabindex="0" role="button" data-lens="6" aria-label="Линза 06, язык киноформы">
+          <path d="M360 230 L213 113 A170 170 0 0 1 360 60 Z" fill="#1B1B1E" stroke="#3E3E44" stroke-width="1.2"/>
+          <text x="302" y="120" transform="rotate(330 302 120)">06 · ФОРМА</text>
+        </g>
+        <circle cx="360" cy="230" r="74" fill="#0E0E10" stroke="#2B2B30"/>
+        <text class="dial-center" x="360" y="224" text-anchor="middle" id="dial-label">ЛИНЗА 01</text>
+        <text class="dial-center" x="360" y="244" text-anchor="middle" style="font-size:10px;letter-spacing:.2em;fill:#8E867B">ВЫБОР ОПТИКИ</text>
+      </svg>
+    </div>
+
+    <div class="note">
+      <p><b>Циферблат проигрывает — и это его роль в сравнении:</b> сектора труднее попасть пальцем, подпись в секторе не читается на 320px, скринридер получает только подписи кнопок, порядок фокуса неочевиден. Красивая форма без выигрыша в смысле. Оставляю его как доказательство выбора: навигация линзами должна быть текстовой.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+  const btnType = document.getElementById('btn-type');
+  const btnDial = document.getElementById('btn-dial');
+  const vType = document.getElementById('view-type');
+  const vDial = document.getElementById('view-dial');
+  function setView(dial){
+    btnType.setAttribute('aria-pressed', String(!dial));
+    btnDial.setAttribute('aria-pressed', String(dial));
+    vType.hidden = dial;
+    vDial.hidden = !dial;
+  }
+  btnType.addEventListener('click', () => setView(false));
+  btnDial.addEventListener('click', () => setView(true));
+
+  // вкладки: семантика role=tablist с клавиатурой
+  const tabs = [...document.querySelectorAll('.lens-tabs button')];
+  function selectTab(tab){
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); selectTab(tabs[(i + 1) % tabs.length]); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); selectTab(tabs[(i - 1 + tabs.length) % tabs.length]); }
+    });
+  });
+
+  // циферблат
+  const dialLabel = document.getElementById('dial-label');
+  document.querySelectorAll('.seg-g').forEach(g => {
+    const show = () => {
+      document.querySelectorAll('.seg-g').forEach(x => x.classList.remove('active'));
+      g.classList.add('active');
+      dialLabel.textContent = 'ЛИНЗА 0' + g.dataset.lens;
+    };
+    g.addEventListener('click', show);
+    g.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); }
+    });
+  });
+</script>
+</body>
+</html>

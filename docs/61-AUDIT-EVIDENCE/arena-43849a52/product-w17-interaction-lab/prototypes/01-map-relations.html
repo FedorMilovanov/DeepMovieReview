@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOVIE · Прототип 01 — Карта отношений</title>
+<style>
+  :root{
+    --bg:#0E0E10; --panel:#141416; --ink:#EDE6D8; --muted:#8E867B;
+    --gold:#F0C674; --steel:#91B9D1; --amber:#D9A05B; --line:#2B2B30;
+    --serif:Georgia,'Times New Roman',serif;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+    --sans:'Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.62;padding:20px 16px 60px}
+  .wrap{max-width:1120px;margin:0 auto}
+  .eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:28px 0 10px}
+  .eyebrow::before{content:"";width:44px;height:1px;background:var(--amber);flex:none}
+  h1{font-family:var(--sans);font-size:34px;line-height:1.02;letter-spacing:.02em;font-weight:800;margin:10px 0 14px}
+  .lead{font-size:17px;color:#CFC6B4;max-width:620px}
+  .meta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);margin:8px 0 18px}
+  .seg{display:flex;gap:8px;margin:18px 0 8px}
+  .seg button{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border:1px solid #3A3A3D;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;min-height:44px}
+  .seg button[aria-pressed="true"]{color:#141416;background:var(--gold);border-color:var(--gold)}
+  .seg button:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+  .view[hidden]{display:none}
+
+  /* — типографическая версия — */
+  .rel-list{margin-top:22px;border-top:1px solid var(--line)}
+  .rel{display:grid;grid-template-columns:1fr;gap:4px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .rel h2{font-family:var(--sans);font-size:20px;letter-spacing:.02em}
+  .rel .role{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel)}
+  .rel p{color:#CFC6B4;font-size:16px;max-width:56ch}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border:1px solid #3A3A3D;border-radius:999px;color:var(--muted)}
+  .chip.open{color:var(--gold);border-color:#5A4B2C}
+  .chip.lock{color:#7E7466;border-style:dashed}
+  .locked-text{filter:blur(5px);opacity:.55;user-select:none}
+
+  /* — SVG-версия — */
+  .graph-box{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  #graph{display:block;width:100%;height:auto;touch-action:manipulation}
+  .node{cursor:pointer}
+  .node circle{transition:r .15s ease}
+  .node:hover circle,.node:focus circle{r:34}
+  .node:focus{outline:none}
+  .node:focus-visible circle{stroke:var(--steel);stroke-width:2.5}
+  .node text{font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.03em;fill:var(--ink);pointer-events:none}
+  .node .sub{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;fill:var(--muted);font-weight:400}
+  .edge{stroke:#3E3E44;stroke-width:1.4}
+  .edge.spoiler{stroke-dasharray:3 5;stroke:#54432B}
+  .edge-label{font-family:var(--mono);font-size:8px;letter-spacing:.14em;fill:var(--muted);text-transform:uppercase}
+  .detail{padding:16px 18px;border-top:1px solid var(--line);min-height:110px}
+  .detail .who{font-family:var(--sans);font-size:19px;font-weight:800;letter-spacing:.02em}
+  .detail .role{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin:2px 0 8px}
+  .detail p{color:#CFC6B4;font-size:15.5px;max-width:62ch}
+  .hint{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:12px 18px;border-top:1px solid var(--line)}
+  .note{margin-top:26px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#121214}
+  .note b{color:var(--gold)}
+  .note p{font-size:15px;color:#CFC6B4}
+  @media (min-width:760px){
+    h1{font-size:52px}
+    .rel{grid-template-columns:220px 1fr;gap:8px 28px;align-items:baseline}
+    .detail{display:grid;grid-template-columns:220px 1fr;gap:8px 28px;align-items:baseline}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Интерактивная карта · прототип 01</div>
+  <h1>Карта отношений</h1>
+  <p class="lead">Кто кому и каким жестом связан в «Шоу Трумана». Два способа показать одно: типографика — когда важнее текст, SVG — когда важнее структура.</p>
+  <p class="meta">MOBILE-FIRST · 320/390 · KEYBOARD/TOUCH · СПОЙЛЕР-ГЕЙТЫ · V7 КАНОН</p>
+
+  <div class="seg" role="group" aria-label="Способ показа">
+    <button id="btn-type" aria-pressed="true">Типографика</button>
+    <button id="btn-svg" aria-pressed="false">SVG-граф</button>
+  </div>
+
+  <!-- ТИПОГРАФИЧЕСКАЯ ВЕРСИЯ -->
+  <section class="view" id="view-type" aria-label="Карта отношений списком">
+    <div class="rel-list">
+      <article class="rel">
+        <div><h2>Труман Бёрбэнк</h2><div class="role">центр карты</div></div>
+        <div>
+          <p>Живёт по расписанию, которое писал не он. Каждое утро здоровается с соседями — ритуал, за которым стоит вся конструкция шоу.</p>
+          <p style="margin-top:8px"><span class="chip open">открыто</span></p>
+        </div>
+      </article>
+      <article class="rel">
+        <div><h2>Мерил</h2><div class="role">жена · роль</div></div>
+        <div>
+          <p>Супруга, которая читает рекламные тексты вместо разговора. Её речь — точка, где быт становится спектаклем.</p>
+          <p style="margin-top:8px"><span class="chip open">открыто</span></p>
+        </div>
+      </article>
+      <article class="rel">
+        <div><h2>Марлон</h2><div class="role">друг · роль</div></div>
+        <div>
+          <p>Дружба как сюжетная функция: утешает ровно тогда, когда сомнение становится опасным.</p>
+          <p style="margin-top:8px"><span class="chip open">открыто</span></p>
+        </div>
+      </article>
+      <article class="rel">
+        <div><h2>Сильвия</h2><div class="role">память · выход</div></div>
+        <div>
+          <p><span class="locked-text">Связь, которую шоу вычеркнуло из биографии Трумана, но не из его памяти.</span></p>
+          <p style="margin-top:8px"><span class="chip lock">закрытый сюжет — только при «полных спойлерах»</span></p>
+        </div>
+      </article>
+      <article class="rel">
+        <div><h2>Кристоф</h2><div class="role">голос · автор</div></div>
+        <div>
+          <p><span class="locked-text">Создатель мира Сихейвена: управляет светом, погодой и судьбами — до последней сцены.</span></p>
+          <p style="margin-top:8px"><span class="chip lock">закрытый сюжет — только при «полных спойлерах»</span></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="note">
+      <p><b>Типографика честно проигрывает в одном:</b> структуру «кто с кем связан» текстом показать нельзя без списка связей, который сам становится спойлером. Список хорош для чтения и для скринридера; граф — для структуры. Поэтому обе версии.</p>
+    </div>
+  </section>
+
+  <!-- SVG-ВЕРСИЯ -->
+  <section class="view" id="view-svg" hidden aria-label="Карта отношений графом">
+    <div class="graph-box">
+      <svg id="graph" viewBox="0 0 720 520" role="application" aria-label="Граф персонажей. Стрелками и Tab — переход между персонажами, Enter — карточка ниже.">
+        <!-- рёбра -->
+        <line class="edge" x1="360" y1="260" x2="150" y2="130"/>
+        <line class="edge" x1="360" y1="260" x2="570" y2="130"/>
+        <line class="edge" x1="360" y1="260" x2="150" y2="400"/>
+        <line class="edge spoiler" x1="360" y1="260" x2="570" y2="400"/>
+        <line class="edge spoiler" x1="360" y1="260" x2="360" y2="70"/>
+        <text class="edge-label" x="228" y="176">жена</text>
+        <text class="edge-label" x="452" y="176">друг</text>
+        <text class="edge-label" x="222" y="352">память</text>
+        <text class="edge-label" x="470" y="352">закрытая связь</text>
+        <text class="edge-label" x="372" y="118">закрытая связь</text>
+        <!-- узлы -->
+        <g class="node" tabindex="0" role="button" aria-label="Труман Бёрбэнк, центр карты" data-who="Труман Бёрбэнк" data-role="центр карты" data-text="Живёт по расписанию, которое писал не он. Каждое утро здоровается с соседями — ритуал, за которым стоит вся конструкция шоу.">
+          <circle cx="360" cy="260" r="30" fill="#1B1B1E" stroke="#F0C674" stroke-width="2"/>
+          <text x="360" y="256" text-anchor="middle">ТРУМАН</text>
+          <text class="sub" x="360" y="272" text-anchor="middle">ЦЕНТР</text>
+        </g>
+        <g class="node" tabindex="0" role="button" aria-label="Мерил, жена, открыто" data-who="Мерил" data-role="жена · роль" data-text="Супруга, которая читает рекламные тексты вместо разговора. Её речь — точка, где быт становится спектаклем.">
+          <circle cx="150" cy="130" r="26" fill="#1B1B1E" stroke="#5A5A60" stroke-width="1.5"/>
+          <text x="150" y="128" text-anchor="middle">МЕРИЛ</text>
+          <text class="sub" x="150" y="143" text-anchor="middle">ЖЕНА</text>
+        </g>
+        <g class="node" tabindex="0" role="button" aria-label="Марлон, друг, открыто" data-who="Марлон" data-role="друг · роль" data-text="Дружба как сюжетная функция: утешает ровно тогда, когда сомнение становится опасным.">
+          <circle cx="570" cy="130" r="26" fill="#1B1B1E" stroke="#5A5A60" stroke-width="1.5"/>
+          <text x="570" y="128" text-anchor="middle">МАРЛОН</text>
+          <text class="sub" x="570" y="143" text-anchor="middle">ДРУГ</text>
+        </g>
+        <g class="node" tabindex="0" role="button" aria-label="Сильвия, память, связь закрыта спойлером" data-who="Сильвия" data-role="память · выход" data-text="Связь, которую шоу вычеркнуло из биографии Трумана, но не из его памяти. Текст раскрывается при «полных спойлерах».">
+          <circle cx="150" cy="400" r="26" fill="#1B1B1E" stroke="#54432B" stroke-width="1.5" stroke-dasharray="3 5"/>
+          <text x="150" y="398" text-anchor="middle">СИЛЬВИЯ</text>
+          <text class="sub" x="150" y="413" text-anchor="middle">СПОЙЛЕР</text>
+        </g>
+        <g class="node" tabindex="0" role="button" aria-label="Кристоф, голос автора, связь закрыта спойлером" data-who="Кристоф" data-role="голос · автор" data-text="Создатель мира Сихейвена: управляет светом, погодой и судьбами — до последней сцены. Текст раскрывается при «полных спойлерах».">
+          <circle cx="570" cy="400" r="26" fill="#1B1B1E" stroke="#54432B" stroke-width="1.5" stroke-dasharray="3 5"/>
+          <text x="570" y="398" text-anchor="middle">КРИСТОФ</text>
+          <text class="sub" x="570" y="413" text-anchor="middle">СПОЙЛЕР</text>
+        </g>
+        <g class="node" tabindex="0" role="button" aria-label="Сихейвен, декорация" data-who="Сихейвен" data-role="мир · декорация" data-text="Город, собранный как павильон: соседи, погода и пробки — часть режиссуры.">
+          <circle cx="360" cy="70" r="22" fill="#1B1B1E" stroke="#5A5A60" stroke-width="1.5"/>
+          <text x="360" y="68" text-anchor="middle">СИХЕЙВЕН</text>
+          <text class="sub" x="360" y="82" text-anchor="middle">МИР</text>
+        </g>
+      </svg>
+      <div class="detail" id="detail" aria-live="polite">
+        <div><div class="who" id="d-who">Выберите персонажа</div><div class="role" id="d-role">мышь · касание · стрелки · Tab</div></div>
+        <p id="d-text">Каждый узел — персонаж или мир фильма. Пунктирные связи — закрытый сюжет: они видимы как факт существования связи, но не раскрываются до «полных спойлеров».</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><b>SVG честно проигрывает в одном:</b> граф без текста рядом ничего не доказывает — каждая связь должна иметь словесный эквивалент. Поэтому карточка-текст под графом обязательна, а не опция. На 320px граф остаётся читаемым (крупные узлы, 2–3 уровня), без физики и без анимации ради анимации.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+  const btnType = document.getElementById('btn-type');
+  const btnSvg = document.getElementById('btn-svg');
+  const vType = document.getElementById('view-type');
+  const vSvg = document.getElementById('view-svg');
+  function setView(svg){
+    btnType.setAttribute('aria-pressed', String(!svg));
+    btnSvg.setAttribute('aria-pressed', String(svg));
+    vType.hidden = svg;
+    vSvg.hidden = !svg;
+  }
+  btnType.addEventListener('click', () => setView(false));
+  btnSvg.addEventListener('click', () => setView(true));
+
+  const dWho = document.getElementById('d-who');
+  const dRole = document.getElementById('d-role');
+  const dText = document.getElementById('d-text');
+  document.querySelectorAll('.node').forEach(n => {
+    const show = () => {
+      dWho.textContent = n.dataset.who;
+      dRole.textContent = n.dataset.role;
+      dText.textContent = n.dataset.text;
+    };
+    n.addEventListener('click', show);
+    n.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); }
+    });
+  });
+</script>
+</body>
+</html>

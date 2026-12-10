@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOVIE · Прототип 02 — Драматургическая партитура</title>
+<style>
+  :root{
+    --bg:#0E0E10; --panel:#141416; --ink:#EDE6D8; --muted:#8E867B;
+    --gold:#F0C674; --steel:#91B9D1; --amber:#D9A05B; --line:#2B2B30;
+    --serif:Georgia,'Times New Roman',serif;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+    --sans:'Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.62;padding:20px 16px 60px}
+  .wrap{max-width:1120px;margin:0 auto}
+  .eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:28px 0 10px}
+  .eyebrow::before{content:"";width:44px;height:1px;background:var(--amber);flex:none}
+  h1{font-family:var(--sans);font-size:34px;line-height:1.02;letter-spacing:.02em;font-weight:800;margin:10px 0 14px}
+  .lead{font-size:17px;color:#CFC6B4;max-width:620px}
+  .meta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);margin:8px 0 18px}
+  .seg{display:flex;gap:8px;margin:18px 0 8px}
+  .seg button{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border:1px solid #3A3A3D;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;min-height:44px}
+  .seg button[aria-pressed="true"]{color:#141416;background:var(--gold);border-color:var(--gold)}
+  .seg button:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+  .view[hidden]{display:none}
+
+  /* — типографическая версия — */
+  .acts{margin-top:22px}
+  .act{margin:30px 0;border-left:2px solid var(--line);padding-left:18px}
+  .act .num{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .act h2{font-family:var(--sans);font-size:24px;letter-spacing:.02em;margin:4px 0 8px}
+  .act p{color:#CFC6B4;max-width:60ch}
+  .beat{margin:12px 0;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+  .beat .t{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+  .beat p{font-size:15.5px}
+
+  /* — партитура SVG — */
+  .score-box{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  #score{display:block;width:100%;height:auto;touch-action:manipulation}
+  .staff{stroke:#2B2B30;stroke-width:1}
+  .act-bar{stroke:#3E3E44;stroke-width:1.2}
+  .act-name{font-family:var(--mono);font-size:9px;letter-spacing:.2em;fill:var(--muted);text-transform:uppercase}
+  .beat-g{cursor:pointer}
+  .beat-g circle{transition:r .15s ease}
+  .beat-g:hover circle,.beat-g:focus circle{r:9}
+  .beat-g:focus{outline:none}
+  .beat-g:focus-visible circle{stroke:var(--steel);stroke-width:2.5}
+  .beat-g .lbl{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;fill:var(--muted);text-transform:uppercase}
+  .beat-g.spoiler circle{stroke:#54432B;stroke-dasharray:2 3}
+  .detail{padding:16px 18px;border-top:1px solid var(--line);min-height:108px}
+  .detail .who{font-family:var(--sans);font-size:19px;font-weight:800;letter-spacing:.02em}
+  .detail .role{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin:2px 0 8px}
+  .detail p{color:#CFC6B4;font-size:15.5px;max-width:62ch}
+  .note{margin-top:26px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#121214}
+  .note b{color:var(--gold)}
+  .note p{font-size:15px;color:#CFC6B4}
+  @media (min-width:760px){ h1{font-size:52px} .act{padding-left:26px} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Драматургическая партитура · прототип 02</div>
+  <h1>Партитура фильма</h1>
+  <p class="lead">Три акта «Шоу Трумана» как партитура: где драматургия держится на тексте, а где — на форме. Вертикаль — ход действия (качественно, без выдуманных таймкодов и оценок).</p>
+  <p class="meta">MOBILE-FIRST · 320/390 · KEYBOARD/TOUCH · БЕЗ ЛОЖНОЙ ТОЧНОСТИ · V7 КАНОН</p>
+
+  <div class="seg" role="group" aria-label="Способ показа">
+    <button id="btn-type" aria-pressed="true">Типографика</button>
+    <button id="btn-score" aria-pressed="false">Партитура SVG</button>
+  </div>
+
+  <!-- ТИПОГРАФИЧЕСКАЯ ВЕРСИЯ -->
+  <section class="view" id="view-type" aria-label="Партитура текстом">
+    <div class="acts">
+      <div class="act">
+        <div class="num">Акт I · Запертый рай</div>
+        <h2>Мир, который слишком хорошо устроен</h2>
+        <p>Завязка — не бегство, а первая дыра в декорации: свет падает не оттуда, откуда должен. Бытовой ритуал впервые выглядит ритуалом, а не жизнью.</p>
+        <div class="beat"><div class="t">ход 01 · открыто</div><p>Утренние приветствия соседей повторяются до мелочи — повтор как первый симптом.</p></div>
+        <div class="beat"><div class="t">ход 02 · открыто</div><p>Провал освещения в небе: устройство мира обнаруживает себя физически.</p></div>
+      </div>
+      <div class="act">
+        <div class="num">Акт II · Проверка сомнения</div>
+        <h2>Труман начинает задавать вопросы миру</h2>
+        <p>Средний акт — серия проверок: пробка, отъезд, зеркало, старые фотографии. Каждая проверка отбивается режиссурой; каждая оставляет след.</p>
+        <div class="beat"><div class="t">ход 03 · открыто</div><p>Разговор с Марлоном, где утешение звучит как текст с суфлёра.</p></div>
+        <div class="beat"><div class="t">ход 04 · закрытый сюжет</div><p>Связь с Сильвией и библиотека памяти — раскрывается при «полных спойлерах».</p></div>
+      </div>
+      <div class="act">
+        <div class="num">Акт III · Окончательный выход</div>
+        <h2>Человек против системы — без гарантий</h2>
+        <p>Финал держится не на спецэффекте, а на решении: моральный выбор Трумана. Стена декорации становится краем авторской вселенной.</p>
+        <div class="beat"><div class="t">ход 05 · открыто</div><p>Моральное решение: выйти, не зная, что за дверью. Истина требует мужества.</p></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><b>Типографика здесь — сильная сторона:</b> партитура действия — это последовательность смыслов, и читается она как текст. SVG нужен не для красоты, а чтобы показать форму целиком: где путь ровный, где перегиб.</p>
+    </div>
+  </section>
+
+  <!-- ПАРТИТУРА SVG -->
+  <section class="view" id="view-score" hidden aria-label="Партитура графиком">
+    <div class="score-box">
+      <svg id="score" viewBox="0 0 720 420" role="application" aria-label="Партитура фильма. Стрелками и Tab — переход между ходами, Enter — пояснение ниже.">
+        <!-- нотоносец -->
+        <line class="staff" x1="40" y1="120" x2="680" y2="120"/>
+        <line class="staff" x1="40" y1="180" x2="680" y2="180"/>
+        <line class="staff" x1="40" y1="240" x2="680" y2="240"/>
+        <line class="staff" x1="40" y1="300" x2="680" y2="300"/>
+        <line class="act-bar" x1="40" y1="60" x2="40" y2="360"/>
+        <line class="act-bar" x1="253" y1="60" x2="253" y2="360"/>
+        <line class="act-bar" x1="466" y1="60" x2="466" y2="360"/>
+        <line class="act-bar" x1="680" y1="60" x2="680" y2="360"/>
+        <text class="act-name" x="46" y="52">АКТ I · ЗАПЕРТЫЙ РАЙ</text>
+        <text class="act-name" x="259" y="52">АКТ II · ПРОВЕРКА</text>
+        <text class="act-name" x="472" y="52">АКТ III · ВЫХОД</text>
+
+        <!-- ходы -->
+        <g class="beat-g" tabindex="0" role="button" aria-label="Ход 01, утренние приветствия, открыто" data-who="Ход 01 · Утренние приветствия" data-role="Акт I · открыто" data-text="Ритуал повторяется до мелочи — повтор как первый симптом устройства мира.">
+          <circle cx="110" cy="150" r="7" fill="#F0C674"/>
+          <text class="lbl" x="110" y="132" text-anchor="middle">ход 01</text>
+        </g>
+        <g class="beat-g" tabindex="0" role="button" aria-label="Ход 02, провал освещения, открыто" data-who="Ход 02 · Провал освещения" data-role="Акт I · открыто" data-text="Свет падает не оттуда, откуда должен: устройство мира обнаруживает себя физически.">
+          <circle cx="195" cy="215" r="7" fill="#F0C674"/>
+          <text class="lbl" x="195" y="238" text-anchor="middle">ход 02</text>
+        </g>
+        <g class="beat-g" tabindex="0" role="button" aria-label="Ход 03, разговор с Марлоном, открыто" data-who="Ход 03 · Разговор с Марлоном" data-role="Акт II · открыто" data-text="Утешение звучит как текст с суфлёра: дружба работает на сюжет, а не на человека.">
+          <circle cx="330" cy="185" r="7" fill="#F0C674"/>
+          <text class="lbl" x="330" y="167" text-anchor="middle">ход 03</text>
+        </g>
+        <g class="beat-g spoiler" tabindex="0" role="button" aria-label="Ход 04, связь с Сильвией, закрытый сюжет" data-who="Ход 04 · Связь с Сильвией" data-role="Акт II · закрытый сюжет" data-text="Библиотека памяти и вычеркнутая связь — содержание раскрывается только при «полных спойлерах».">
+          <circle cx="415" cy="255" r="7" fill="#2A2318"/>
+          <text class="lbl" x="415" y="278" text-anchor="middle">ход 04 · спойлер</text>
+        </g>
+        <g class="beat-g" tabindex="0" role="button" aria-label="Ход 05, моральный выбор, открыто" data-who="Ход 05 · Моральный выбор" data-role="Акт III · открыто" data-text="Выйти, не зная, что за дверью. Истина требует мужества — это и есть финальный ход.">
+          <circle cx="575" cy="125" r="7" fill="#F0C674"/>
+          <text class="lbl" x="575" y="107" text-anchor="middle">ход 05</text>
+        </g>
+      </svg>
+      <div class="detail" id="detail" aria-live="polite">
+        <div><div class="who" id="d-who">Выберите ход</div><div class="role" id="d-role">мышь · касание · стрелки · Tab</div></div>
+        <p id="d-text">Партитура читается слева направо по актам; вертикаль — ход действия вверх к развязке. Пунктирные узлы — закрытый сюжет: видно место поворота, но не его содержание.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><b>Граница честности графики:</b> без реальной модели времени партитура не должна изображать «интенсивность в процентах» — высота здесь условна и подписана как «ход действия», не как измерение. Второй шаг после выбора концепта — привязать ходы к главам статьи (11 глав, канонические тексты уже есть).</p>
+    </div>
+  </section>
+</div>
+
+<script>
+  const btnType = document.getElementById('btn-type');
+  const btnScore = document.getElementById('btn-score');
+  const vType = document.getElementById('view-type');
+  const vScore = document.getElementById('view-score');
+  function setView(score){
+    btnType.setAttribute('aria-pressed', String(!score));
+    btnScore.setAttribute('aria-pressed', String(score));
+    vType.hidden = score;
+    vScore.hidden = !score;
+  }
+  btnType.addEventListener('click', () => setView(false));
+  btnScore.addEventListener('click', () => setView(true));
+
+  const dWho = document.getElementById('d-who');
+  const dRole = document.getElementById('d-role');
+  const dText = document.getElementById('d-text');
+  document.querySelectorAll('.beat-g').forEach(n => {
+    const show = () => {
+      dWho.textContent = n.dataset.who;
+      dRole.textContent = n.dataset.role;
+      dText.textContent = n.dataset.text;
+    };
+    n.addEventListener('click', show);
+    n.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); }
+    });
+  });
+</script>
+</body>
+</html>
