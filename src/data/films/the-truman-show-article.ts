@@ -471,11 +471,11 @@ export const theTrumanShowArticle: FilmArticle = {
       id: "truman-article-bonds",
       number: 5,
       eyebrow: "05 / Связи",
-      heading: "Любовь и дружба, в которых нельзя сказать правду",
+      heading: "Любовь, дружба и родство, в которых нельзя сказать правду",
       standfirst:
         "У брака есть спонсор, у дружбы — рабочая смена, у возвращения отца — место в эфирной сетке. Это не отменяет возможных чувств, но делает условия близости неравными.",
       spoilerLevel: "MAJOR",
-      moduleIds: ["truman-mod-relationship", "truman-mod-friendship"],
+      moduleIds: ["truman-mod-relationship", "truman-mod-friendship", "truman-mod-sylvia", "truman-mod-mother"],
       blocks: [
         {
           kind: "paragraph",

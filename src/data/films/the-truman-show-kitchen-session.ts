@@ -192,7 +192,7 @@ export const trumanKitchenSession: FilmSessionDefinition = {
         uncertainty:
           "Намерение жеста и адресат реплики по кадру и SRT не устанавливаются. Это версия читателя, а не утверждение фильма.",
         articleAnchor: "truman-article-bonds",
-        articleAnchorLabel: "Глава 05 · Любовь и дружба, в которых нельзя сказать правду",
+        articleAnchorLabel: "Глава 05 · Любовь, дружба и родство, в которых нельзя сказать правду",
         evidenceIds: ["truman-ev-knife-tools", "truman-ev-knife-call"],
       },
       {
@@ -220,7 +220,7 @@ export const trumanKitchenSession: FilmSessionDefinition = {
         uncertainty:
           "Внутреннее состояние персонажа недоступно: ни кадр, ни субтитры не дают к нему прямого доступа.",
         articleAnchor: "truman-article-bonds",
-        articleAnchorLabel: "Глава 05 · Любовь и дружба, в которых нельзя сказать правду",
+        articleAnchorLabel: "Глава 05 · Любовь, дружба и родство, в которых нельзя сказать правду",
         evidenceIds: ["truman-ev-knife-tools", "truman-ev-meryl-held"],
       },
     ],

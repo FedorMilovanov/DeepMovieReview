@@ -5083,11 +5083,18 @@ test("Film 001 article sections link only to modules the reader can open", () =>
   assert.match(mixed, /unknown module id "truman-mod-does-not-exist"/);
   assert.doesNotMatch(mixed, /module "truman-mod-sources"/);
 
-  // A section may read alongside more than one module: the shipped comparison of
-  // marriage and friendship names both, and both open at the section's level.
+  // A section may read alongside more than one module: the shipped comparison
+  // names marriage, friendship, the one meeting with Sylvia and the mother, and
+  // all four open at the section's level. W11 added the last two because the
+  // dossier covered five pairs while the reader could open only three.
   const bonds = theTrumanShowArticle.sections.find((section) => section.id === "truman-article-bonds");
   assert.ok(bonds);
-  assert.deepEqual(bonds.moduleIds, ["truman-mod-relationship", "truman-mod-friendship"]);
+  assert.deepEqual(bonds.moduleIds, [
+    "truman-mod-relationship",
+    "truman-mod-friendship",
+    "truman-mod-sylvia",
+    "truman-mod-mother",
+  ]);
 
   // Every shipped section that names modules names real ones, and never repeats.
   const levels = trumanArticleContext().moduleLevels as Map<string, string>;

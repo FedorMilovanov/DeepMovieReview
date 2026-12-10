@@ -239,7 +239,7 @@ export const trumanDoorSession: FilmSessionDefinition = {
         uncertainty:
           "По выборочным кадрам и записям субтитров нельзя установить ни адресата реплик, ни интонации, ни того, что́ участники говорят вне показанного.",
         articleAnchor: "truman-article-bonds",
-        articleAnchorLabel: "Глава 05 · Любовь и дружба, в которых нельзя сказать правду",
+        articleAnchorLabel: "Глава 05 · Любовь, дружба и родство, в которых нельзя сказать правду",
         evidenceIds: ["truman-ev-beer", "truman-ev-album", "truman-ev-quota"],
       },
       {
