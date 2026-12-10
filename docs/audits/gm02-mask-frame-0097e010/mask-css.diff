@@ -1,0 +1,33 @@
+diff --git a/src/styles/home/cover-reel.css b/src/styles/home/cover-reel.css
+index 1c24923..bce5c61 100644
+--- a/src/styles/home/cover-reel.css
++++ b/src/styles/home/cover-reel.css
+@@ -39,13 +39,23 @@
+    composited with the card on the GPU and cannot flicker or round away at
+    sub-pixel positions. translate3d + backface-visibility promote the card to
+    its own layer so the rounded clip never re-rasterises mid-animation. */
+-.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
+-.coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
++/* GM-02 stationary frame (10.12.2026) — the card no longer moves and no longer
++   promotes itself: the frame is a static box, the media lives in its own clip
++   viewport, and the loop's fade is a mask on the media layer instead of a scrim
++   element stacked on top of it (the owner's Windows ablation: "remove the scrim
++   node in production, do not hide it with CSS"). Card plate is the scrim's
++   darkest stop, so the masked bottom end and the plate are the same colour. */
++.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#03080e; color:#f4f0e9; text-decoration:none; isolation:isolate; transform:none; -webkit-backface-visibility:visible; backface-visibility:visible; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:box-shadow .35s ease; }
++.coverReelLink:is(:hover,:focus-visible) { transform:none; box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 8px 24px -8px rgba(0,0,0,.7); }
++.coverReelMediaViewport { position:absolute; inset:0; border-radius:inherit; overflow:hidden; clip-path:inset(0 round 14px); contain:paint; z-index:0; pointer-events:none; }
++.coverReelMediaContent { position:absolute; inset:-2px; transform-origin:center; transition:transform .6s cubic-bezier(.16,1,.3,1);
++  -webkit-mask-image:linear-gradient(180deg,#000 20%,rgba(0,0,0,.28) 48%,rgba(0,0,0,.04) 75%,transparent 95%);
++  mask-image:linear-gradient(180deg,#000 20%,rgba(0,0,0,.28) 48%,rgba(0,0,0,.04) 75%,transparent 95%); }
++.coverReelLink:is(:hover,:focus-visible) .coverReelMediaContent { transform:scale(1.025); }
+ .coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#f2eee6; padding:.3em .55em; border:1px solid rgba(232,203,161,.5); border-radius:5px; background:#03080e; pointer-events:none; }
+ .coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }
+-.coverReelPoster { position:absolute; inset:0; border-radius:inherit; overflow:hidden; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:transform .6s cubic-bezier(.16,1,.3,1); will-change:transform; }
+-.coverReelPoster img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.16,1,.3,1); }
+-.coverReelLink:hover .coverReelPoster img { transform:scale3d(1.02,1.02,1); }
++.coverReelPoster { position:absolute; inset:0; border-radius:inherit; overflow:hidden; transform:none; -webkit-backface-visibility:visible; backface-visibility:visible; }
++.coverReelPoster img { display:block; width:100%; height:100%; object-fit:cover; }
+ /* GM-02 (owner, 09.12.2026) — the rounded clip moves onto the MEDIA itself, so
+    the hover zoom can no longer grow past the frame.
+    Geometry (real pointer, getBoundingClientRect): on main the scaled poster layer
