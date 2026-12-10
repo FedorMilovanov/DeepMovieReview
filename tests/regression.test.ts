@@ -1067,6 +1067,115 @@ test("published character deep fields require interpretive support separately fr
   ));
 });
 
+test("`unchanged` and `arcCredibility` demand interpretive support like every other deep field", () => {
+  // Both fields live behind interpretiveSpoilerLevel and read as an
+  // interpretation of the character, but neither was listed in the guard's
+  // field set. A profile could therefore carry "what survives the arc
+  // unchanged" - or a graded arcCredibility - with no evidence at all, and the
+  // build said nothing. Each field is asserted on its own so a future edit to
+  // the list cannot quietly drop one of them again.
+  const buildPackage = (deepField: Record<string, unknown>): FilmPackage => ({
+    schemaVersion: 1,
+    film: {
+      slug: "published-character-unchanged-support",
+      title: "Published Character Unchanged Support",
+      year: 2026,
+      director: "Director",
+      runtime: "100 min",
+      genre: ["Drama"],
+      premise: "Premise",
+      thesisQuestion: "Question?",
+      status: "published",
+    },
+    ingest: {
+      edition: {
+        state: "LOCKED",
+        sourceId: "film-master",
+        editionIdentity: "Locked test master",
+        measuredRuntimeSeconds: 6000,
+        timestampConvention: "Seconds from first film frame",
+        verifiedAt: "2026-09-11",
+      },
+    },
+    scenes: [{
+      id: "scene-1",
+      sequenceIndex: 0,
+      startTimestampSeconds: 100,
+      endTimestampSeconds: 160,
+      shortLabel: "Verified scene",
+      spoilerLevel: "NONE",
+      verificationState: "VERIFIED",
+    }],
+    evidence: [{
+      id: "evidence-1",
+      label: "Evidence",
+      observation: "Observed behavior",
+      sceneId: "scene-1",
+      timestampSeconds: 120,
+      sourceIds: ["film-master"],
+      spoilerLevel: "NONE",
+    }],
+    modules: [{
+      id: "characters",
+      kind: "characters",
+      heading: "Characters",
+      spoilerLevel: "NONE",
+      characters: [{
+        id: "character-a",
+        name: "Character A",
+        wants: "Truth",
+        fears: "Loss",
+        contradiction: "Contradiction",
+        profileSupport: { evidenceIds: ["evidence-1"] },
+        ...deepField,
+      }],
+    }, {
+      id: "final",
+      kind: "final-synthesis",
+      heading: "Final",
+      spoilerLevel: "NONE",
+      thesis: "Thesis",
+      verdict: "Verdict",
+      qualifications: [],
+      confidence: "HIGH",
+      facets: [
+        { key: "CRAFT", label: "Craft", value: "Value" },
+        { key: "MORAL_CLARITY", label: "Moral clarity", value: "Value" },
+        { key: "DEPICTED_EVIL", label: "Depicted evil", value: "Value" },
+        { key: "ROMANTICIZATION", label: "Romanticization", value: "Value" },
+        { key: "DECISION_COMPLEXITY", label: "Decision complexity", value: "Value" },
+        { key: "REDEMPTIVE_DIRECTION", label: "Redemptive direction", value: "Value" },
+      ],
+      support: { evidenceIds: ["evidence-1"] },
+    }, {
+      id: "sources",
+      kind: "sources-method",
+      heading: "Sources",
+      spoilerLevel: "NONE",
+      methodologyVersion: "v1",
+      editorialRevision: "r1",
+      analyzedEdition: "Locked master",
+      lastReviewedAt: "2026-09-11",
+      sources: [{
+        id: "film-master",
+        label: "Locked master",
+        kind: "film-edition",
+      }],
+    }],
+  });
+
+  for (const deepField of [{ unchanged: "What survives unchanged" }, { arcCredibility: { level: "HIGH", note: "Credible" } }]) {
+    const errors = validateFilmPackage(buildPackage(deepField));
+    assert.ok(
+      errors.some((error) =>
+        error.includes("characters/character-a/interpretation") &&
+        error.includes("real-film interpretive claims require canonical evidence support")
+      ),
+      `${Object.keys(deepField)[0]} must demand interpretive support, got: ${errors.join(" | ")}`,
+    );
+  }
+});
+
 test("LOCKED real-film Story summary and beats require canonical evidence support", () => {
   const filmPackage: FilmPackage = {
     schemaVersion: 1,
