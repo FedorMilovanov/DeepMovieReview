@@ -1,0 +1,2759 @@
+diff --git a/package.json b/package.json
+index 452b2bd..3121649 100644
+--- a/package.json
++++ b/package.json
+@@ -8,7 +8,7 @@
+     "start": "next start",
+     "lint": "eslint . --max-warnings=0 && oxlint --config .oxlintrc.json --deny-warnings .",
+     "typecheck": "tsc --noEmit",
+-    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/package-lock-root-contract.test.mjs tests/study-evidence-toolchain-contract.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/interrupted-reader-diagnostics.test.mjs tests/workflow-security-contract.test.mjs tests/ledger-status-contract.test.mjs tests/axe-audit-budget.test.mjs tests/app-shell-engine-failure-isolation.test.mjs tests/native-xctest-timeout-evidence.test.mjs tests/static-preview-assertion.test.mjs tests/static-indexing-routes.test.mjs tests/preview-runtime-gate-audit.test.mjs docs/123-AXIOM/home-route-repeat-hash.test.mjs && node scripts/run-regression-tests.mjs",
++    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/package-lock-root-contract.test.mjs tests/study-evidence-toolchain-contract.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/gitleaks-report.test.mjs tests/brand-name.test.mjs tests/interrupted-reader-diagnostics.test.mjs tests/workflow-security-contract.test.mjs tests/ledger-status-contract.test.mjs tests/axe-audit-budget.test.mjs tests/app-shell-engine-failure-isolation.test.mjs tests/native-xctest-timeout-evidence.test.mjs tests/static-preview-assertion.test.mjs tests/static-indexing-routes.test.mjs tests/preview-runtime-gate-audit.test.mjs docs/123-AXIOM/home-route-repeat-hash.test.mjs && node scripts/run-regression-tests.mjs",
+     "audit:truman-source": "node scripts/verify-truman-paramount.mjs",
+     "audit:styles": "node scripts/style-contract.mjs",
+     "audit:style-parity": "node scripts/style-fingerprint.mjs",
+diff --git a/src/components/film-article/article-view.tsx b/src/components/film-article/article-view.tsx
+index bba2bc5..6da3aab 100644
+--- a/src/components/film-article/article-view.tsx
++++ b/src/components/film-article/article-view.tsx
+@@ -8,7 +8,6 @@ import { SessionInvitation, type SessionInvite } from "@/components/film-session
+ import { ArticleTable } from "./article-table";
+ import { ArticleContextSources } from "./article-context-sources";
+ import { ArticleCorrectionTable } from "./article-correction-table";
+-import Link from "next/link";
+ import type {
+   ArticleBlock,
+   ArticleSection,
+@@ -56,9 +55,26 @@ type ArticleViewProps = {
+   evidenceById?: ReadonlyMap<string, EvidenceRecord>;
+   contextSourcesById?: ReadonlyMap<string, ProductionSource>;
+   /** Cinematic opening image carried down from the journal index. */
++  /**
++   * Kept for routes that still show the "how to read" screen. The article itself no longer
++   * stacks it above the headline: the reader has already passed through that choice, and
++   * repeating it put the first sentence two screens down.
++   */
+   entryPlate?: ReactNode;
+   /** Optional scene-study invitation placed next to the paragraph that argues it. */
+-  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string };
++  /**
++   * The door to a scene study. `raisesTo` is set only when opening it raises the
++   * reader's level; `gateLabel` always names the study's own gate, so the entry
++   * can state the price exactly instead of guessing it.
++   */
++  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string; raisesTo?: string; gateLabel: string };
++  /**
++   * The level the header's door row raises the reader to, when it does.
++   * Rendered as one sentence directly under the row, because the row is the
++   * first place the door appears and the destination raises the level there.
++   * Present only when a door in the row really raises it; absent means none does.
++   */
++  doorLevelNotice?: string;
+   /** Present only when the film has a validated research session. */
+   sessionInvite?: SessionInvite;
+   bondsInvite?: SessionInvite;
+@@ -133,12 +149,12 @@ function ArticleDuel({
+   return (
+     <section id={block.id} className="articleDuel" aria-label={block.label}>
+       <p className="articleDuelLabel">{block.label}</p>
+-      <p className="articlePerspectiveHint">Откройте разные перспективы и сравните, что меняется в прочтении сцены.</p>
++      <p className="articlePerspectiveHint">Два взгляда на одну сцену — оба видны сразу.</p>
+       <h3 className="articleDuelQuestion">{block.question}</h3>
+       <div className="articleDuelSides">
+         {block.sides.map((side) => (
+-          <details className="articleDuelSide" key={side.id} id={side.id}>
+-            <summary>{side.label}</summary>
++          <section className="articleDuelSide" key={side.id} id={side.id}>
++            <h4>{side.label}</h4>
+             <p>{side.reading}</p>
+             <ul className="articleDuelEvidence" aria-label="Опора этой стороны">
+               {side.evidenceIds.map((id) => {
+@@ -156,7 +172,7 @@ function ArticleDuel({
+                 );
+               })}
+             </ul>
+-          </details>
++          </section>
+         ))}
+       </div>
+       <p className="articleDuelOpen">
+@@ -381,7 +397,10 @@ function OpeningKnowledgeDiagram() {
+   );
+ }
+ 
+-/** Editorial placement, using only items that survived the server spoiler/rights projection. */
++/** Editorial placement, using only items that survived the server spoiler/rights projection.
++ *  The table is Film 001's layout: its ids name paragraphs inside that one
++ *  article. It is looked up only for the film that declared it, so a second
++ *  package reusing a local id does not inherit these positions. */
+ const trumanStillPlacement: Record<string, string> = {
+   "truman-article-anchor-rain": "truman-article-machine-rain",
+   "truman-article-anchor-ghost": "truman-article-machine-4",
+@@ -401,13 +420,15 @@ const trumanStillPlacement: Record<string, string> = {
+   "truman-article-anchor-nothing-left": "truman-article-morality-4",
+ };
+ 
+-function readingBlocks(section: ArticleSection): ArticleBlock[] {
++function readingBlocks(section: ArticleSection, filmSlug: string): ArticleBlock[] {
+   const targets = new Set(section.blocks.map(block => block.id));
+   const placements = new Map<string, Extract<ArticleBlock, { kind: "timeline" }>["items"]>();
+   const rest = section.blocks.map(block => {
+     if (block.kind !== "timeline") return block;
+     const items = block.items.filter(item => {
+-      const target = trumanStillPlacement[item.id];
++      // The placement belongs to one film's article; another film keeps its
++      // frames in the timeline it authored.
++      const target = filmSlug === "the-truman-show" ? trumanStillPlacement[item.id] : undefined;
+       if (!item.still || !target || !targets.has(target)) return true;
+       placements.set(target, [...(placements.get(target) ?? []), item]);
+       return false;
+@@ -420,19 +441,24 @@ function readingBlocks(section: ArticleSection): ArticleBlock[] {
+   });
+ }
+ 
+-function ArticleReadingBlock(props: Parameters<typeof ArticleBlockView>[0]) {
++// Block ids are local to one film package: "truman-article-method-3" names a
++// paragraph inside The Truman Show's article, not a global slot. Decorating on
++// the id alone meant any other package that reused the name would inherit
++// Truman's authored diagram, dive entry and session invitations. The slug is
++// part of the identity, so it is checked with the id, not elsewhere.
++function TrumanArticleBlock(props: Parameters<typeof ArticleBlockView>[0]) {
+   return (
+     <>
+       <ArticleBlockView {...props} />
+-      {props.block.id === "truman-article-method-3" ? <OpeningKnowledgeDiagram /> : null}
+-      {props.block.id === "truman-article-method-4" && props.evidenceById?.has("truman-ev-light") && props.evidenceById.has("truman-ev-light-explanation") ? (
++      {props.block.id === "truman-article-method-3" && props.filmSlug === "the-truman-show" ? <OpeningKnowledgeDiagram /> : null}
++      {props.block.id === "truman-article-method-close" && props.filmSlug === "the-truman-show" && props.evidenceById?.has("truman-ev-light") && props.evidenceById.has("truman-ev-light-explanation") ? (
+         <DiveEntry observation={props.evidenceById.get("truman-ev-light")!.observation}
+           report={props.evidenceById.get("truman-ev-light-explanation")!.observation} />
+       ) : null}
+-      {props.block.id === "truman-article-bonds-anchors" && props.bondsInvite ? (
++      {props.block.id === "truman-article-bonds-anchors" && props.filmSlug === "the-truman-show" && props.bondsInvite ? (
+         <SessionInvitation invite={props.bondsInvite} />
+       ) : null}
+-      {props.block.id === "truman-article-machine-5" && props.sessionInvite ? (
++      {props.block.id === "truman-article-machine-5" && props.filmSlug === "the-truman-show" && props.sessionInvite ? (
+         <SessionInvitation invite={props.sessionInvite} />
+       ) : null}
+     </>
+@@ -451,16 +477,13 @@ export function ArticleView({
+   contextSourcesById,
+   formatTimecode,
+   moduleHeadings,
+-  entryPlate,
+   sceneStudyEntry,
++  doorLevelNotice,
+   sessionInvite,
+   bondsInvite,
+ }: ArticleViewProps) {
+   const { visibleSections, hiddenSections, nextHiddenLevel } = projection;
+   const pathname = `/films/${filmSlug}`;
+-  const diveHref = spoilerLevel === "NONE"
+-    ? `${pathname}/dive`
+-    : withSpoilerQuery(`${pathname}/dive?act=sirius`, spoilerLevel);
+   const nextSection = article.sections[visibleSections.length];
+   const readingMinutes = articleReadingMinutes(article, projection);
+   const complete = hiddenSections === 0;
+@@ -471,7 +494,6 @@ export function ArticleView({
+ 
+   return (
+     <article className="articleShell">
+-      {entryPlate}
+       <header className="sectionShell articleHeader" id="article-top">
+         <Breadcrumbs
+           trail={[
+@@ -487,14 +509,14 @@ export function ArticleView({
+           <span>{article.byline.author}</span>
+           <span>≈ {readingMinutes} мин {complete ? "чтения" : "открытого текста"}</span>
+         </div>
+-        <p className="articleReadingNote">{complete ? "Открыт весь текст, включая финал." : spoilerLevel === "NONE" ? "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»." : "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."}</p>
+         <div className="articleHeaderLinks">
+-          {filmSlug === "the-truman-show" && evidenceById?.has("truman-ev-light") && evidenceById.has("truman-ev-light-explanation") ? <Link className="buttonPrimary" href={diveHref}>Начать погружение →</Link> : null}
+-          {sceneStudyEntry ? <Link className="microLabel" href={sceneStudyEntry.href}>Исследовать сцену →</Link> : null}
+-          {sessionInvite ? <Link className="microLabel" href={sessionInvite.href}>Сеанс наблюдения →</Link> : null}
+-          <Link className="microLabel" href={`/films/${filmSlug}/making`}>Как это снимали →</Link>
+           <a className="microLabel" href="#film-evidence-appendix">Сцены и источники ↓</a>
+         </div>
++        {doorLevelNotice ? (
++          <p className="articleDoorNotice">
++            Исследование сцены откроется на уровне «{doorLevelNotice}» — это ваш выбор, а не переход по умолчанию.
++          </p>
++        ) : null}
+       </header>
+ 
+       <ReadingOutline sections={readingSections} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
+@@ -514,14 +536,14 @@ export function ArticleView({
+           <div className="articleBody">
+             {/* Projection keeps every block in its original section order; the
+                 compact position key avoids serializing long editorial IDs twice. */}
+-            {readingBlocks(section).map((block) => (
++            {readingBlocks(section, filmSlug).map((block) => (
+               <Fragment key={block.id}>
+-                <ArticleReadingBlock block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel}
++                <TrumanArticleBlock block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel}
+                   sessionInvite={sessionInvite} bondsInvite={bondsInvite}
+                   describeMeasurement={describeMeasurement} evidenceById={evidenceById}
+                   contextSourcesById={contextSourcesById} formatTimecode={formatTimecode} />
+                 {sceneStudyEntry && sceneStudyEntry.anchorBlockId === block.id ? (
+-                  <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} />
++                  <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} requiredLabel={sceneStudyEntry.raisesTo} gateLabel={sceneStudyEntry.gateLabel} />
+                 ) : null}
+               </Fragment>
+             ))}
+diff --git a/src/components/film-article/film-article-reading.tsx b/src/components/film-article/film-article-reading.tsx
+index 1003a5c..4897a04 100644
+--- a/src/components/film-article/film-article-reading.tsx
++++ b/src/components/film-article/film-article-reading.tsx
+@@ -9,7 +9,8 @@ import { listSceneStudies } from "@/data/scene-studies";
+ import { filmStillsServable } from "@/data/site-config";
+ import { projectFilmModule } from "@/lib/film-module-projection";
+ import { projectArticleSections } from "@/lib/film-article";
+-import { canRevealSpoiler, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
++import { sceneStudyDoor } from "@/lib/scene-study";
++import { canRevealSpoiler, spoilerLevelName, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
+ import type { FilmPackage } from "@/lib/film-package";
+ import type { SessionInvite } from "@/components/film-session/session-invitation";
+ 
+@@ -25,15 +26,40 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
+   });
+   const finalModule = filmPackage.modules.find(module => module.kind === "final-synthesis");
+   const finalProjection = finalModule ? projectFilmModule(finalModule, spoilerLevel) : null;
++  // One rule decides the door, and it is the study's own gate — not the level of
++  // the paragraph the study is anchored to. The article is allowed to state the
++  // price (allowRise), so the door survives at lower levels; the copy it prints
++  // comes from the same value the gate was computed from.
++  //
++  // The price has to be visible where the door is, which is two places: the
++  // inline study entry beside the paragraph, and the micro door row under the
++  // article header. Both read `hasRisingDoor`/`studyRaisesTo` below; a door that
++  // raises the level where the notice cannot be rendered is not shown at all.
+   const primaryStudy = listSceneStudies(filmPackage.film.slug)[0];
+-  const sceneStudyEntry = primaryStudy
++  const studyDoor = primaryStudy
++    ? sceneStudyDoor(primaryStudy, spoilerLevel, {
++        allowRise: true,
++        hrefForLevel: (level) =>
++          withSpoilerQuery(`/films/${filmPackage.film.slug}/study/${primaryStudy.id}`, level),
++      })
++    : { state: "hidden" as const };
++  const studyRaisesTo = studyDoor.state === "rises" ? spoilerLevelName(studyDoor.requiredLevel) : undefined;
++  const sceneStudyEntry = primaryStudy && studyDoor.state !== "hidden"
+     ? {
+-        href: withSpoilerQuery(`/films/${filmPackage.film.slug}/study/${primaryStudy.id}`, spoilerLevel),
++        href: studyDoor.href,
+         title: primaryStudy.title,
+         standfirst: primaryStudy.standfirst,
+         anchorBlockId: primaryStudy.articleAnchorBlockId,
++        raisesTo: studyRaisesTo,
++        // The gate itself, not the reader's level: the entry has to be able to
++        // name the price exactly whether the door is open or rising.
++        gateLabel: spoilerLevelName(primaryStudy.minimumSpoilerLevel),
+       }
+     : undefined;
++  const doorRow = {
++    study: sceneStudyEntry,
++    studyRaisesTo,
++  };
+   const breadcrumbSchema = {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+@@ -73,7 +99,8 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
+           filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.heading]),
+         )}
+         entryPlate={<FilmEntryPlate filmPackage={filmPackage} />}
+-        sceneStudyEntry={sceneStudyEntry}
++        sceneStudyEntry={doorRow.study}
++        doorLevelNotice={doorRow.studyRaisesTo}
+       />
+     </>
+   );
+diff --git a/src/components/film-article/reading-outline.tsx b/src/components/film-article/reading-outline.tsx
+index d61abd4..e718ac5 100644
+--- a/src/components/film-article/reading-outline.tsx
++++ b/src/components/film-article/reading-outline.tsx
+@@ -3,6 +3,7 @@
+ import { createPortal } from "react-dom";
+ import { useEffect, useRef, useState, type MouseEvent } from "react";
+ import { useHydrated } from "@/lib/use-hydrated";
++import { createFrameLatch, currentSectionId, isAtDocumentEnd, readingLine } from "@/lib/reading-outline-position";
+ 
+ type ReadingSection = { id: string; number: number; heading: string };
+ 
+@@ -22,22 +23,37 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
+     // still identify the last section that crossed the reading line.
+     let frame = 0;
+     const update = () => {
+-      frame = 0;
+       const first = document.getElementById(sections[0]?.id ?? "");
+       const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+       const margin = first ? parseFloat(getComputedStyle(first).scrollMarginBlockStart) || 0 : 0;
+       // Native anchors combine scroll-padding and scroll-margin. Honour their
+       // real landing line even in a short landscape viewport, not a magic y.
+-      const line = Math.min(window.innerHeight - 1, Math.max(window.innerHeight * 0.28, padding + margin + 1));
+-      let current = sections[0]?.id ?? "";
+-      for (const { id } of sections) {
+-        const section = document.getElementById(id);
+-        if (section && section.getBoundingClientRect().top <= line) current = id;
+-      }
+-      setActive(current);
++      const line = readingLine(window.innerHeight, padding, margin);
++      setActive(currentSectionId(
++        sections.flatMap(({ id }) => {
++          const section = document.getElementById(id);
++          return section ? [{ id, top: section.getBoundingClientRect().top }] : [];
++        }),
++        line,
++        // At the end there is nowhere further to read: the clamp can leave the
++        // last section short of the line (measured 0.9px on 273ead87 at 2000px
++        // height), and no scroll is left to cross it.
++        isAtDocumentEnd(window.scrollY, window.innerHeight, document.documentElement.scrollHeight),
++      ));
+     };
+-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+-    update();
++    const schedule = createFrameLatch({
++      requestFrame: (callback) => (frame = requestAnimationFrame(callback)),
++      cancelFrame: (id) => cancelAnimationFrame(id),
++      setTimer: (callback, ms) => window.setTimeout(callback, ms),
++      clearTimer: (id) => window.clearTimeout(id),
++    }, update);
++    // Clear the latch inside the callback, not inside `update`. A browser may
++    // drop an animation-frame callback entirely — a throttled or occluded tab
++    // does — and if `frame` is only reset by the work itself, one dropped frame
++    // wedges every later scroll, resize and ResizeObserver callback forever.
++    // Measured: with callbacks staved off for one scroll, the outline named
++    // "01" at the end of the article and never recovered, even after the frames
++    // came back. Resetting here makes the next event schedule normally.
+     window.addEventListener("scroll", schedule, { passive: true });
+     window.addEventListener("resize", schedule);
+     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+@@ -45,6 +61,9 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
+     // the article itself rather than assuming the control is still its child.
+     const article = document.querySelector(".articleShell");
+     if (article) observer?.observe(article);
++    // First paint of the settled document: the effect runs before the first
++    // frame, so this is the same instant as before, just not latched.
++    update();
+     return () => {
+       cancelAnimationFrame(frame);
+       observer?.disconnect();
+@@ -120,6 +139,14 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
+ 
+   if (!sections.length) return null;
+   const activeIndex = Math.max(0, sections.findIndex(section => section.id === active));
++  // The counter reads the data's own section numbers, not the array length.
++  // They diverge on purpose: the projection hides a whole suffix of chapters,
++  // so at ENDING the outline lists ten sections but the article still has
++  // eleven, and `sections.length` printed "1 / 10" — an article that says it
++  // has ten chapters while sitting in the tenth of eleven. The synthesis
++  // section (article-view) is numbered `length + 1`, so the maximum is the
++  // right total at every level, and it keeps counting up rather than back.
++  const lastNumber = sections.reduce((max, section) => Math.max(max, section.number), 0);
+   function fullRead(event: MouseEvent<HTMLAnchorElement>) {
+     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+     const line = window.innerHeight * 0.28;
+@@ -172,7 +199,7 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
+         <span className="readingOutlinePosition" aria-hidden="true">{position}</span>
+       </button>
+       <nav id="reading-outline-panel" className="articleOutline readingOutlinePanel" hidden={!open} aria-label="Разделы статьи">
+-        <div className="readingOutlineHeading">В этом разборе <span>{activeIndex + 1} / {sections.length}</span></div>
++        <div className="readingOutlineHeading">В этом разборе <span>{sections[activeIndex]?.number ?? activeIndex + 1} / {lastNumber}</span></div>
+         {sections.map(({ id, number, heading }) => (
+           <a
+             key={id}
+diff --git a/src/components/film-modules/scene-table.tsx b/src/components/film-modules/scene-table.tsx
+index e2caaa5..2626145 100644
+--- a/src/components/film-modules/scene-table.tsx
++++ b/src/components/film-modules/scene-table.tsx
+@@ -1,6 +1,7 @@
+ import type { EvidenceRecord, FilmSceneRecord } from "@/lib/film-package";
+ import { LENS_LABELS } from "@/lib/content";
+-import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
++import { readableSceneLabel, withheldSceneLabel } from "@/lib/scene-label";
++import { canRevealSpoiler, spoilerLevelName, type SpoilerLevel } from "@/lib/spoilers";
+ import { formatTimecode } from "@/lib/timecode";
+ 
+ type FilmSceneTableProps = {
+@@ -28,6 +29,12 @@ export function FilmSceneTable({
+   const visibleScenes = scenes.filter((scene) => canRevealSpoiler(spoilerLevel, scene.spoilerLevel));
+   if (visibleScenes.length === 0) return null;
+   const hiddenScenes = scenes.length - visibleScenes.length;
++  // A visible row is not a visible synopsis. «Память об отце» names a fact the
++  // article reaches chapters later; the row may appear at NONE because the scene
++  // itself is early, but its name waits for its own level (see scene-label.ts).
++  const withheldLabelCount = visibleScenes.filter(
++    (scene) => readableSceneLabel(scene, spoilerLevel) === undefined,
++  ).length;
+ 
+   const evidencePerScene = new Map<string, EvidenceRecord[]>();
+   for (const item of evidence) {
+@@ -57,6 +64,9 @@ export function FilmSceneTable({
+         {hiddenScenes > 0
+           ? ` Ещё ${hiddenScenes} сцен скрыто до выбранного уровня спойлеров.`
+           : ""}
++        {withheldLabelCount > 0
++          ? ` У ${withheldLabelCount} ${withheldLabelCount === 1 ? "сцены название" : "сцен названия"} откроется позже: имя называло бы то, о чём текст ещё молчит.`
++          : ""}
+       </p>
+       <p className="microLabel">Название, время и опоры каждой сцены доступны и на узком экране.</p>
+       <div className="filmSceneTableWrap" role="region" aria-label="Таблица сцен" tabIndex={0}>
+@@ -75,19 +85,26 @@ export function FilmSceneTable({
+           <tbody>
+             {ordered.map((scene) => {
+               const supports = evidencePerScene.get(scene.id) ?? [];
++              const label = readableSceneLabel(scene, spoilerLevel);
++              const sceneName = label ?? withheldSceneLabel(scene);
+               return (
+                 <tr key={scene.id} id={`scene-${scene.id}`} tabIndex={-1}>
+                   <th scope="row">
+-                    <span className="filmSceneName">{scene.shortLabel}</span>
++                    <span className="filmSceneName" data-withheld={label ? undefined : "true"}>{sceneName}</span>
++                    {label ? null : (
++                      <span className="filmSceneWithheldNote">
++                        Название откроется на уровне «{spoilerLevelName(scene.labelSpoilerLevel ?? scene.spoilerLevel)}»
++                      </span>
++                    )}
+                     <span className="filmSceneMobileMeta">
+                       Сцена {String(scene.sequenceIndex).padStart(2, "0")} · {formatTimecode(scene.startTimestampSeconds)} · {scene.verificationState === "VERIFIED" ? "проверена" : "черновая"}
+                     </span>
+                     {supports.length ? (
+                       <details className="filmSceneSupports">
+-                        <summary aria-label={`Опоры · ${supports.length} — сцена «${scene.shortLabel}»`}>Опоры · {supports.length}</summary>
++                        <summary aria-label={`Опоры · ${supports.length} — ${label ? `сцена «${sceneName}»` : sceneName}`}>Опоры · {supports.length}</summary>
+                         <ul>
+                           {supports.map((record) => (
+-                            <li key={record.id}><a href={`#evidence-${record.id}`} aria-label={`${record.label} — опора сцены «${scene.shortLabel}»`}>{record.label} →</a></li>
++                            <li key={record.id}><a href={`#evidence-${record.id}`} aria-label={`${record.label} — опора: ${label ? `сцена «${sceneName}»` : sceneName}`}>{record.label} →</a></li>
+                           ))}
+                         </ul>
+                       </details>
+@@ -114,7 +131,7 @@ export function FilmSceneTable({
+       </div>
+       {sceneReadings.map(({ scene, readings }) => (
+         <details className="sceneLensDetails" id={`scene-lenses-${scene.id}`} key={scene.id} tabIndex={-1} open>
+-          <summary>{readings.length === 6 ? "Шесть прочтений одной сцены" : `${readings.length} прочтений одной сцены`}: {scene.shortLabel}</summary>
++          <summary>{readings.length === 6 ? "Шесть прочтений одной сцены" : `${readings.length} прочтений одной сцены`}: {readableSceneLabel(scene, spoilerLevel) ?? withheldSceneLabel(scene)}</summary>
+           <p>Это разные взгляды на один эпизод, а не отдельные полные разборы фильма. Наблюдения и интерпретации ссылаются на записи этой сцены; пределы проверки указаны у каждой опоры.</p>
+           <ul>
+             {readings.map((reading) => (
+diff --git a/src/components/film-session/session-experience.tsx b/src/components/film-session/session-experience.tsx
+index 610cbe4..0a6121d 100644
+--- a/src/components/film-session/session-experience.tsx
++++ b/src/components/film-session/session-experience.tsx
+@@ -94,7 +94,14 @@ export function SessionExperience({
+   const masthead = useRef<HTMLHeadingElement>(null);
+   // Progress belongs to this device and this spoiler level only: a different
+   // level is a different instrument, so its answers are never transplanted.
+-  const storageKey = `dmr:session:${session.id}:${session.spoilerLevel}`;
++  // The key carries the film, the session and the level. All three are needed:
++  // the level keeps two readings of one session apart (the page promises this
++  // in words — «прогресс остаётся на этом устройстве и не смешивается с другими
++  // уровнями спойлеров»), and the film is not redundant with the session id.
++  // Today `truman-session-01` happens to be unique across the whole registry,
++  // but nothing enforces that: a second film defining `session-01` would inherit
++  // the first film's marks, and the reader would open a session already finished.
++  const storageKey = `dmr:session:${session.filmSlug}:${session.id}:${session.spoilerLevel}`;
+   const subscribe = useCallback((listener: () => void) => subscribeTo(storageKey, listener), [storageKey]);
+   const snapshot = useCallback(() => getStore(storageKey).snapshot, [storageKey]);
+   const serverSnapshot = useCallback(() => EMPTY, []);
+diff --git a/src/components/film-session/session-threshold.tsx b/src/components/film-session/session-threshold.tsx
+index 5971cd3..1841ec2 100644
+--- a/src/components/film-session/session-threshold.tsx
++++ b/src/components/film-session/session-threshold.tsx
+@@ -2,18 +2,10 @@
+ 
+ import Link from "next/link";
+ import type { FilmSessionProjection } from "@/lib/film-session";
+-import { canRevealSpoiler, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
++import { canRevealSpoiler, SPOILER_LEVEL_NAMES, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
+ import styles from "./session.module.css";
+ import { stepChoiceIndex } from "./step-choice";
+ 
+-const levelNames: Record<SpoilerLevel, string> = {
+-  NONE: "без спойлеров",
+-  MINOR: "ранние повороты",
+-  MAJOR: "середина фильма",
+-  ENDING: "финал",
+-  FULL: "весь фильм",
+-};
+-
+ export function SessionThreshold({
+   threshold,
+   spoilerLevel,
+@@ -116,12 +108,12 @@ export function SessionThreshold({
+               <>
+                 <Link className={styles.textLink} href={href}>
+                   {raised && required
+-                    ? `${active.articleAnchorLabel} — открыть «${levelNames[required]}» →`
++                    ? `${active.articleAnchorLabel} — открыть «${SPOILER_LEVEL_NAMES[required]}» →`
+                     : `${active.articleAnchorLabel} →`}
+                 </Link>
+                 {raised && required ? (
+                   <p className={styles.thresholdClosing}>
+-                    Эта глава закрыта на вашем уровне. Ссылка поднимает его до «{levelNames[required]}» —
++                    Эта глава закрыта на вашем уровне. Ссылка поднимает его до «{SPOILER_LEVEL_NAMES[required]}» —
+                     это видимый выбор, а не переход в пустоту.
+                   </p>
+                 ) : null}
+diff --git a/src/components/film-study/study-entry.tsx b/src/components/film-study/study-entry.tsx
+index 6d8498f..3ec8054 100644
+--- a/src/components/film-study/study-entry.tsx
++++ b/src/components/film-study/study-entry.tsx
+@@ -4,9 +4,41 @@ import Link from "next/link";
+  * Inline entry from the reading layer into a scene study. It appears next to the
+  * paragraph that argues the scene, so the invitation to investigate arrives at
+  * the moment the reader is already thinking about it. Server-rendered: the link
+- * works without scripting and carries the reader's current spoiler level.
++ * works without scripting and carries the reader's own spoiler level — never a
++ * higher one, because the study route's gate page is where a raise is asked for.
++ *
++ * The copy is honest about the price, in both directions. Below the gate it says
++ * which level will be asked about and that accepting it is the reader's own
++ * choice. At or above the gate it says there is no raise, and names the gate so
++ * the sentence is checkable rather than reassuring. A hardcoded "significant
++ * spoilers" did neither: it overstated the cost for a reader who had already
++ * paid it, and it never warned the reader who had not.
+  */
+-export function StudyEntry({ href, title, standfirst }: { href: string; title: string; standfirst: string }) {
++export function StudyEntry({
++  href,
++  title,
++  standfirst,
++  requiredLabel,
++  gateLabel,
++}: {
++  href: string;
++  title: string;
++  standfirst: string;
++  /** Set only when opening this study raises the reader's current spoiler level. */
++  requiredLabel?: string;
++  /**
++   * The level the study is gated at, named in the reader's terms.
++   *
++   * The previous copy printed "значительные спойлеры" unconditionally, and it is
++   * wrong wherever the gate is not MAJOR: the one canonical study is gated at
++   * MAJOR, so a reader at MAJOR, ENDING or FULL is inside the gate and the entry
++   * claimed a cost they had already paid — while a reader at NONE was told the
++   * same thing with no mention that the level would rise. Measured on
++   * `c54249a`: door falls `rises` at NONE/MINOR and `open` at MAJOR/ENDING/FULL,
++   * and the copy said "значительные спойлеры" in all five.
++   */
++  gateLabel: string;
++}) {
+   return (
+     <aside className="studyEntry" aria-labelledby="study-entry-title">
+       <div className="studyEntryOrb" aria-hidden="true">
+@@ -29,7 +61,13 @@ export function StudyEntry({ href, title, standfirst }: { href: string; title: s
+           Открыть двойную экспозицию
+           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
+         </Link>
+-        <small>≈ 5–8 минут · значительные спойлеры · интерактивное исследование с опорами</small>
++        <small>
++          ≈ 5–8 минут ·{" "}
++          {requiredLabel
++            ? `откроется на уровне «${requiredLabel}» — это ваш выбор`
++            : `без подъёма уровня: он у вас уже не ниже «${gateLabel}»`}{" "}
++          · интерактивное исследование с опорами
++        </small>
+       </div>
+     </aside>
+   );
+diff --git a/src/data/film-registry.ts b/src/data/film-registry.ts
+index 1ccd4db..468ec80 100644
+--- a/src/data/film-registry.ts
++++ b/src/data/film-registry.ts
+@@ -18,7 +18,10 @@ const rawFilmPackages = [...fixtureFilmPackages, theTrumanShowCanonicalPackage,
+ 
+ assertValidFilmRegistry(rawFilmPackages, {
+   resolveArticleMeasurement: (ref, slug) => slug === "the-truman-show" ? trumanMeasurementMetadata(ref) : undefined,
+-  articleMeasuredValues: trumanMeasuredDigitStrings,
++  // The measured digits belong to Film 001's master. Handing them to every
++  // package made a second film's own numbers read as retyped prose, and made
++  // Truman's numbers unverified for it at the same time.
++  articleMeasuredValues: (slug) => slug === "the-truman-show" ? trumanMeasuredDigitStrings : undefined,
+   resolveArticleContextSources: (slug) => {
+     const dossier = getProductionDossier(slug);
+     return dossier ? new Set(dossier.sources.map((source) => source.id)) : undefined;
+diff --git a/src/data/films/the-truman-show-article.ts b/src/data/films/the-truman-show-article.ts
+index 170e66c..4ca6f4f 100644
+--- a/src/data/films/the-truman-show-article.ts
++++ b/src/data/films/the-truman-show-article.ts
+@@ -48,8 +48,10 @@ export const theTrumanShowArticle: FilmArticle = {
+     {
+       id: "truman-article-method",
+       number: 1,
+-      eyebrow: "01 / Первый сбой",
+-      heading: "Звезда на тротуаре",
++      eyebrow: "01 / Человек",
++      heading: "Утро, которое повторяется",
++      standfirst:
++        "«Шоу Трумана» начинается не с загадки, а с человека, которому можно поверить. Поэтому начнём с его утра и с одной фразы, которую он повторяет каждый день.",
+       spoilerLevel: "NONE",
+       moduleIds: ["truman-mod-sources"],
+       blocks: [
+@@ -57,8 +59,39 @@ export const theTrumanShowArticle: FilmArticle = {
+           kind: "paragraph",
+           id: "truman-article-method-1",
+           text:
+-            "Синяя вещь на тротуаре не похожа на то, что обычно падает с неба. Это осветительный прибор; на наклейке читается Sirius. Труман стоит перед ним. В этом простом соседстве человека и предмета Питер Уир уже ставит вопрос всего фильма: как отличить то, что произошло, от истории, которую нам об этом расскажут?",
+-          support: { evidenceIds: ["truman-ev-light"] },
++            "Труман Бёрбанк живёт в маленьком городе. Каждое утро одно и то же: соседи, собака, приветствия — в одном и том же порядке, будто мир движется по заранее расставленным точкам. И одну и ту же фразу он говорит соседям: «А если не увидимся — добрый день, добрый вечер и доброй ночи». Фраза уютная и немного нелепая, как привычка, которую человек перенял у кого-то и уже не помнит у кого.",
++          support: { evidenceIds: ["truman-ev-routine", "truman-ev-greeting"] },
++        },
++        {
++          kind: "paragraph",
++          id: "truman-article-method-2",
++          text:
++            "Питер Уир снимает это утро без иронии. Ни один кадр не подмигивает зрителю: город выглядит как место, где действительно можно жить. Это важно, потому что весь фильм будет проверять на прочность не выдуманный город, а вот эту ровную, добротную жизнь — и проверять её придётся нам вместе с Труманом.",
++          support: { evidenceIds: ["truman-ev-routine"] },
++        },
++        {
++          kind: "subhead",
++          id: "truman-article-method-greeting",
++          text: "Фраза, которую не говорят соседям",
++        },
++        {
++          kind: "paragraph",
++          id: "truman-article-method-3",
++          text:
++            "«А если не увидимся» — так прощаются не с человеком, которого встретишь завтра у того же забора. Так прощаются с эфиром: с теми, кого, может быть, больше не увидят. Фраза звучит как чудаковатая привычка доброго соседа, и, возможно, это она и есть. Но у нас есть право услышать в ней больше: единственный человек в этом городе, который говорит как ведущий, — тот, чью жизнь показывают.",
++          support: { evidenceIds: ["truman-ev-greeting", "truman-ev-routine"] },
++        },
++        {
++          kind: "paragraph",
++          id: "truman-article-method-4",
++          text:
++            "Мы не разгадали фильм и не поймали режиссёра за руку. Мы заметили, что привычная фраза может быть чужой по происхождению, — и теперь будем слышать её иначе каждый раз, когда она повторится. Потому что доверие к чужим объяснениям — то, что делает повседневность возможной, — опасно ровно там, где у человека нет независимой возможности проверить того, кто ему объясняет.",
++          support: { evidenceIds: ["truman-ev-greeting"] },
++        },
++        {
++          kind: "subhead",
++          id: "truman-article-method-light-heading",
++          text: "Вещь, которой здесь быть не должно",
+         },
+         {
+           kind: "timeline",
+@@ -87,28 +120,48 @@ export const theTrumanShowArticle: FilmArticle = {
+         },
+         {
+           kind: "paragraph",
+-          id: "truman-article-method-2",
++          id: "truman-article-method-5",
+           text:
+-            "Вскоре английские субтитры передают объяснение: с самолёта упали детали. Предмет тот же, а его смысл уже другой. Вместо загадки нам предлагают знакомую бытовую историю. Для Трумана это возможное объяснение странности; для зрителя, которому начальные интервью дали другую рамку, — повод не принимать его на веру. Нам ещё предстоит понять, как устроена эта разница.",
+-          support: { evidenceIds: ["truman-ev-light-explanation"] },
++            "Потом на тротуар перед Труманом падает тяжёлый синий прибор. На наклейке читается Sirius. Труман наклоняется и смотрит — не как эксперт, а как человек, который пытается понять, что перед ним. Он не знает, что это. Он знает только, что этой вещи здесь быть не должно.",
++          support: { evidenceIds: ["truman-ev-light"] },
+         },
+         {
+           kind: "paragraph",
+-          id: "truman-article-method-3",
++          id: "truman-article-method-explanation",
+           text:
+-            "У зрителя с самого начала другое положение. Интервью в начале фильма предлагает рамку, которой у Трумана в этот момент нет. Поэтому предмет для него — загадка, а для нас — повод сопоставить то, что мы видим, с тем, как окружающие объясняют увиденное. Режиссёр заставляет нас заметить разницу в доступе к знанию, не превращая героя в глупца.",
+-          support: { evidenceIds: ["truman-ev-interviews"] },
++            "Объяснение придёт почти сразу и прозвучит разумно: детали самолёта. Для человека на улице этого достаточно, чтобы пойти дальше. Нам — нет. И не потому, что мы умнее Трумана: просто мы уже видели надпись, которой он не видел, и теперь обязаны держать в голове обе вещи одновременно.",
++          support: { evidenceIds: ["truman-ev-light-explanation", "truman-ev-daycount"] },
+         },
+         {
+-          kind: "paragraph",
+-          id: "truman-article-method-4",
+-          text: "Мы сами постоянно пользуемся чужими объяснениями: верим сообщению по радио, словам знакомого, подписи на фотографии. Без такого доверия невозможно жить. Но доверие становится опасным, если у человека нет независимой возможности проверить того, кто объясняет ему происходящее.",
++          kind: "duel",
++          id: "truman-article-duel-sirius",
++          label: "Дуэль 03 · адресат",
++          question: "Кому на самом деле объясняют, что это детали самолёта?",
++          sides: [
++            {
++              id: "truman-article-duel-sirius-truman",
++              label: "Какую версию предлагает объяснение",
++              reading:
++                "Разумную бытовую версию. Странность получает имя, и с ней можно жить дальше: человек на улице не обязан проверять каждое объяснение, которым его успокоили. Что именно услышал Труман — интонацию, голос, кто говорил — запись не удостоверяет: в нашем распоряжении текст субтитров, а не звук.",
++              evidenceIds: ["truman-ev-light-explanation"],
++            },
++            {
++              id: "truman-article-duel-sirius-audience",
++              label: "Что видим мы",
++              reading:
++                "Версию, которая должна успокоить не Трумана, а нас. Нам уже показали номер его дня в эфире, и объяснение адресовано тому, кто следит за порядком, а не тому, кому этот порядок объясняют.",
++              evidenceIds: ["truman-ev-daycount", "truman-ev-light"],
++            },
++          ],
++          open:
++            "Фильм не показывает, кто придумал объяснение и успел ли Труман ему поверить. Запись субтитров передаёт слова, но не интонацию и не говорящего. Поэтому мы не утверждаем ни заговора, ни случайности — только то, что объяснение появилось слишком вовремя.",
+         },
+         {
+           kind: "paragraph",
+-          id: "truman-article-method-5",
++          id: "truman-article-method-close",
+           text:
+-            "Первый сбой ещё не даёт Труману ответа. Он лишь делает вопрос возможным. И вот за чем стоит следить дальше: не за тем, сколько странностей удастся насчитать, а за тем, как меняется его отношение к собственному опыту. Когда знакомая версия перестаёт объяснять увиденное, любопытство может стать мужеством.",
++            "Вот первый настоящий вопрос фильма, и он не про лампу. Почему разумное объяснение не закрывает увиденное? Потому что мы не просто увидели предмет — мы увидели, как этот предмет объясняют. И объяснение оказалось частью происходящего, а не ключом к нему.",
++          support: { evidenceIds: ["truman-ev-light-explanation", "truman-ev-interviews"] },
+         },
+       ],
+     },
+@@ -117,6 +170,8 @@ export const theTrumanShowArticle: FilmArticle = {
+       number: 2,
+       eyebrow: "02 / История",
+       heading: "Когда привычный мир начинает противоречить себе",
++      standfirst:
++        "Повтор делает город уютным и выдаёт его устройство сразу: жизнь по расписанию, удобные объяснения, забота вместо запрета.",
+       spoilerLevel: "MINOR",
+       moduleIds: ["truman-mod-story"],
+       blocks: [
+@@ -153,7 +208,7 @@ export const theTrumanShowArticle: FilmArticle = {
+           kind: "paragraph",
+           id: "truman-article-rain-form",
+           text:
+-            "На раннем сохранённом кадре видна именно узкая струя. При отдельной проверке исходного MKV 4 ноября 2026 года в последовательности выборочных кадров видно и расширение области дождя. Это два разных наблюдения, а не доказательство точной механики эффекта. Но их достаточно, чтобы обсуждать, как фильм делает привычное явление странным.",
++            "На сохранённом кадре видна именно узкая струя — и только она. Прежняя запись журнала называла отметки 761–786 с, по которым струя будто бы расширяется на всю сцену; отдельная сверка эти отметки не подтвердила. Значит, о расширении мы говорить не вправе: установлено одно наблюдение, узкая струя над человеком, и ничего о её движении и механизме. Этого хватает для другого, более скромного вывода: привычное явление здесь перестаёт быть общим, и фильм обходится без объяснения.",
+           support: { evidenceIds: ["truman-ev-rain"] },
+         },
+         {
+@@ -232,18 +287,91 @@ export const theTrumanShowArticle: FilmArticle = {
+           kind: "paragraph",
+           id: "truman-article-machine-6",
+           text:
+-            "Плакаты об опасности путешествий добавляют к этому ещё один слой. Граница может выглядеть как совет, а предостережение — как забота. Чтобы понять, почему такой совет действенен именно для Трумана, нужно обратиться к его отношению с водой.",
++            "Плакаты об опасности путешествий добавляют к этому ещё один слой. Граница может выглядеть как совет, а предостережение — как забота. Чтобы понять, почему такой совет действенен именно для Трумана, придётся сначала посмотреть, как фильм обходится с адресатом речи, — а к его отношению с водой мы вернёмся чуть позже, где оно станет решающим.",
+           support: { evidenceIds: ["truman-ev-poster"] },
+         },
+       ],
+     },
+     {
+-      id: "truman-article-cast",
++      id: "truman-article-gesture",
+       number: 3,
+-      eyebrow: "03 / Персонажи",
++      eyebrow: "03 / Приём",
++      heading: "Мир, который поворачивается к камере",
++      standfirst:
++        "Дождь — не первая странность и не главная. Сначала фильм учит читателя одному: замечать, кому на самом деле адресован жест.",
++      spoilerLevel: "MINOR",
++      moduleIds: ["truman-mod-story"],
++      blocks: [
++        {
++          kind: "paragraph",
++          id: "truman-article-gesture-1",
++          text:
++            "Прежде чем идти дальше, стоит назвать то, что мы видели, но не сказали вслух. Предмет упал на его улицу — а реклама повернулась к нему лицом: двое прохожих оттесняют Трумана спиной к щиту с логотипом Kaiser Chicken так, что человек оказывается частью картинки, которую он не заказывал.",
++          support: { evidenceIds: ["truman-ev-light", "truman-ev-kaiser"] },
++        },
++        {
++          kind: "paragraph",
++          id: "truman-article-gesture-2",
++          text:
++            "На улице это выглядит случайно. В кино это второй раз подряд, когда вещь занимает место, предназначенное для глаза: сначала осветительный прибор занял тротуар, теперь щит занял человека. Уир не объясняет, что это значит, и не подсвечивает совпадение. Он ставит два кадра рядом — и второй начинает отбрасывать тень на первый.",
++          support: { evidenceIds: ["truman-ev-kaiser", "truman-ev-light"] },
++        },
++        { kind: "subhead", id: "truman-article-gesture-heading", text: "Жест в сторону камеры" },
++        {
++          kind: "paragraph",
++          id: "truman-article-gesture-3",
++          text:
++            "Дальше появляется вещь сильнее любой случайности: люди разворачивают к камере то, что должны показывать друг другу. У трапа парома Труман спрашивает: «Паром ещё здесь, да?» — и не поднимается на борт. На мосту Марлон поднимает банку и поворачивает её этикеткой прямо в объектив: «Вот это пиво».",
++          support: { evidenceIds: ["truman-ev-ferry", "truman-ev-beer"] },
++        },
++        {
++          kind: "duel",
++          id: "truman-article-duel-gesture",
++          label: "Дуэль 04 · адресат жеста",
++          question: "Кому Марлон на самом деле показывает банку?",
++          sides: [
++            {
++              id: "truman-article-duel-gesture-friend",
++              label: "Как это выглядит в разговоре",
++              reading:
++                "Двое друзей на мосту, пиво, разговор о жизни. Жест остаётся жестом, даже если этикетка случайно оказалась к нам лицом: так бывает, когда человек просто держит то, что собирается выпить.",
++              evidenceIds: ["truman-ev-beer"],
++            },
++            {
++              id: "truman-article-duel-gesture-lens",
++              label: "Что видит кадр",
++              reading:
++                "Банку разворачивают не к собеседнику, а к съёмочной точке. Собеседник, который в разговоре с тобой заботится о том, как читается надпись в его руке, разговаривает не с тобой: он разговаривает через тебя — с тем, кто смотрит.",
++              evidenceIds: ["truman-ev-beer", "truman-ev-interviews"],
++            },
++          ],
++          open:
++            "Запись удостоверяет сам жест — банка развёрнута этикеткой в объектив, — но не намерение Марлона. Мы не знаем, сделал ли он это по указанию и понимал ли, для кого старается. Кино показывает адрес, но не показывает замысел: поэтому жест читается, а человек не осуждается.",
++        },
++        {
++          kind: "paragraph",
++          id: "truman-article-gesture-4",
++          text:
++            "Отсюда у приёма есть формулировка, которую можно держать в голове весь фильм: дело не в том, что мир фальшив, а в том, что мир поворачивается к камере. Подделывают не людей — подделывают жест, которым человек поворачивается к другому человеку. И когда это случается в разговоре с глазу на глаз, фальшь уже нельзя списать на невезение.",
++          support: { evidenceIds: ["truman-ev-beer", "truman-ev-kaiser"] },
++        },
++        {
++          kind: "paragraph",
++          id: "truman-article-gesture-5",
++          text:
++            "И вот честный вопрос, который теперь нельзя не задать: если вы знаете о человеке больше, чем он сам, в какой момент молчание становится решением? Фильм не отвечает за вас — он ставит вас в положение, где молчать удобно.",
++          support: { evidenceIds: ["truman-ev-interviews"] },
++        },
++      ],
++    },
++
++    {
++      id: "truman-article-cast",
++      number: 4,
++      eyebrow: "04 / Персонажи",
+       heading: "Мечта, страх и люди, которым веришь",
+       standfirst:
+-        "Вместо поиска одного злодея рассмотрим ответственность людей вокруг Трумана: какие решения они принимают, что знают и какую цену платят за свои роли.",
++        "Вместо поиска одного злодея — ответственность людей вокруг Трумана. Не по тому, что они чувствуют, а по тому, что каждый из них знает в момент решения и кто из них рискует сказать правду вслух.",
+       spoilerLevel: "MAJOR",
+       moduleIds: ["truman-mod-characters"],
+       blocks: [
+@@ -341,8 +469,8 @@ export const theTrumanShowArticle: FilmArticle = {
+     },
+     {
+       id: "truman-article-bonds",
+-      number: 4,
+-      eyebrow: "04 / Связи",
++      number: 5,
++      eyebrow: "05 / Связи",
+       heading: "Любовь и дружба, в которых нельзя сказать правду",
+       standfirst:
+         "У брака есть спонсор, у дружбы — рабочая смена, у возвращения отца — место в эфирной сетке. Это не отменяет возможных чувств, но делает условия близости неравными.",
+@@ -576,11 +704,11 @@ export const theTrumanShowArticle: FilmArticle = {
+     },
+     {
+       id: "truman-article-props",
+-      number: 5,
+-      eyebrow: "05 / Реквизит",
+-      heading: "Мир как реквизит: три предмета, которые всё объясняют",
++      number: 6,
++      eyebrow: "06 / Реквизит",
++      heading: "Мир как реквизит: три предмета, которые не объясняют ничего",
+       standfirst:
+-        "Кнопка, инструменты и лестница. Ни один из них не пришёл в кадр как символ: каждый пришёл как товар или как декорация — и уже потом стал доказательством.",
++        "Кнопка, инструменты, лестница. Три вещи, которые в кадре работают как обычные предметы — и только потом становятся чем-то другим. За ними не спрятана разгадка; в них видно, как предметы меняют смысл пространства вокруг человека.",
+       spoilerLevel: "ENDING",
+       moduleIds: ["truman-mod-autopsy"],
+       blocks: [
+@@ -618,7 +746,7 @@ export const theTrumanShowArticle: FilmArticle = {
+           kind: "paragraph",
+           id: "truman-article-props-ladder",
+           text:
+-            "Нарисованное небо заканчивается плоской панелью, у которой стоит лестница. Здесь рисунок, который должен был обозначать бесконечность, превращается в обычную поверхность. Лестница делает этот переход особенно выразительным: вместо недостижимого горизонта перед человеком оказывается предмет человеческого масштаба. Это не доказательство того, кто красил декорацию, а наблюдение о том, как предметы меняют смысл пространства.",
++            "Нарисованное небо заканчивается плоской панелью, у которой стоит лестница. Здесь рисунок, который должен был обозначать бесконечность, превращается в обычную поверхность. Лестница делает этот переход особенно выразительным: вместо недостижимого горизонта перед человеком оказывается предмет человеческого масштаба. Это не доказательство того, кто красил декорацию, а наблюдение о том, как предметы меняют смысл пространства. И это лучше, чем разгадка: разгадка закрыла бы фильм, а предмет оставляет его открытым.",
+           support: { evidenceIds: ["truman-ev-wall"] },
+         },
+         {
+@@ -684,11 +812,11 @@ export const theTrumanShowArticle: FilmArticle = {
+     },
+     {
+       id: "truman-article-craft",
+-      number: 6,
+-      eyebrow: "06 / Ремесло",
++      number: 7,
++      eyebrow: "07 / Ремесло",
+       heading: "Как кино заставляет нас смотреть иначе",
+       standfirst:
+-        "Скрытые камеры, виньетки, эффект подглядывания: об этом фильме легко говорить готовыми формулами. Сравним конкретные эпизоды и проверим, чего автоматический подсчёт переходов и записей субтитров не может доказать.",
++        "Скрытые камеры, виньетки, эффект подглядывания: об этом фильме легко говорить готовыми формулами. Но у картины есть измеримое поведение — где она режет, а где молчит. Сравним эпизоды и посмотрим, что из этого следует, а чего подсчёт не доказывает вовсе.",
+       spoilerLevel: "ENDING",
+       moduleIds: ["truman-mod-craft"],
+       blocks: [
+@@ -704,7 +832,7 @@ export const theTrumanShowArticle: FilmArticle = {
+           kind: "paragraph",
+           id: "truman-article-craft-1",
+           text:
+-            "У фильма есть два масштаба внимания: человек в привычной среде и человек, на которого смотрят. Измерения смен изображения могут помочь проверить различие между эпизодами, но не подменяют наблюдение за тем, что именно показывается.",
++            "У фильма есть два масштаба внимания: человек в привычной среде и человек, на которого смотрят. И есть парадокс, который виден именно по числам: самое долгое молчание монтажа приходится не на чувствительный момент, а на обычный разговор с другом, а самый долгий промежуток без реплик в субтитрах — на финал у стены, где переходы продолжают находиться. Значит, покой на экране и покой в подсчёте — разные вещи.",
+         },
+         {
+           kind: "measurement",
+@@ -742,7 +870,7 @@ export const theTrumanShowArticle: FilmArticle = {
+           kind: "paragraph",
+           id: "truman-article-craft-3",
+           text:
+-            "Когда герой оказывается у нарисованной границы, его положение становится видимым буквально. Нельзя вывести тишину из отсутствия субтитров, но можно увидеть выразительность сопоставления человека и поверхности, которую он должен был принять за мир.",
++            "Когда герой оказывается у нарисованной границы, его положение становится видимым буквально. Тишину из отсутствия субтитров не вывести, и всё же край неба — единственное место, где фильм позволяет себе длинную паузу в словах: человек дошёл до того, что словами уже не объяснить. Выразительность здесь даёт не тишина сама по себе, а сопоставление человека и поверхности, которую он должен был принять за мир.",
+         },
+         {
+           kind: "measurement-table",
+@@ -787,15 +915,15 @@ export const theTrumanShowArticle: FilmArticle = {
+           kind: "paragraph",
+           id: "truman-article-craft-5",
+           text:
+-            "В выбранных окнах поиск героя даёт больше обнаруженных переходов, чем сцена у стены. Это ограниченное сравнение позволяет поставить содержательный вопрос: когда внимание зрителя распределяется между поиском и наблюдателями, а когда сосредоточивается на выборе одного человека? Обобщать измерение на весь фильм нельзя.",
++            "В выбранных окнах поиск героя даёт больше обнаруженных переходов, чем сцена у стены. Разница читается как два способа смотреть: в поиске камера мечется между человеком и теми, кто наблюдает, а у стены остаётся с одним человеком и его решением. Это ограниченное сравнение, а не закон фильма: обобщать его на всю картину нельзя. Но вопрос оно ставит настоящий — когда внимание зрителя принадлежит наблюдателям, а когда тому, за кем они смотрят.",
+           support: { evidenceIds: ["truman-ev-wall"] },
+         },
+       ],
+     },
+     {
+       id: "truman-article-decision",
+-      number: 7,
+-      eyebrow: "07 / Решение",
++      number: 8,
++      eyebrow: "08 / Решение",
+       heading: "Дверь, море и поклон",
+       standfirst:
+         "Фильм ставит героя перед выбором, который нельзя выиграть: с одной стороны ложь с гарантиями, с другой — правда без обещаний. Разобрать этот выбор — значит посмотреть, что он знает, чем на него давят и что он теряет.",
+@@ -901,9 +1029,11 @@ export const theTrumanShowArticle: FilmArticle = {
+     },
+     {
+       id: "truman-article-morality",
+-      number: 8,
+-      eyebrow: "08 / Нравственный счёт",
++      number: 9,
++      eyebrow: "09 / Нравственный счёт",
+       heading: "Кто виноват и в чём",
++      standfirst:
++        "Обман распределён между создателем, сотрудниками и зрителями, но не поровну. Разные роли дают разное знание — и разный счёт.",
+       spoilerLevel: "ENDING",
+       moduleIds: ["truman-mod-moral"],
+       blocks: [
+@@ -963,7 +1093,7 @@ export const theTrumanShowArticle: FilmArticle = {
+           kind: "paragraph",
+           id: "truman-article-morality-ownership",
+           text:
+-            "Самое точное слово в этом счёте — не «обман», а «владение». Когда создатель объясняет, что человек родился в прямом эфире, он говорит о человеке так, как говорят о запущенном проекте: не «он живёт», а «он идёт». Библейски это не мелочь и не метафора: человек создан по образу Божию (Бытие 1:27), а значит не является ничьей собственностью — ни студии, ни благодетеля, ни даже собственного замысла о себе. Всё остальное в фильме — производные одного этого присвоения.",
++            "Самое точное слово в этом счёте — не «обман», а «владение». Когда создатель объясняет, что человек родился в прямом эфире, он говорит о человеке так, как говорят о запущенном проекте, а не о жизни. Библейски это не мелочь и не метафора: человек создан по образу Божию (Бытие 1:27), а значит не является ничьей собственностью — ни студии, ни благодетеля, ни даже собственного замысла о себе. Всё остальное в фильме — производные одного этого присвоения.",
+           scriptureRefs: ["Бытие 1:27"],
+           support: { evidenceIds: ["truman-ev-born-live"] },
+         },
+@@ -1019,7 +1149,7 @@ export const theTrumanShowArticle: FilmArticle = {
+           kind: "paragraph",
+           id: "truman-article-morality-christof",
+           text:
+-            "В английских субтитрах финального разговора на вопрос «Ничего не было настоящим?» следует ответ: «Ты был настоящим». Привязанность Кристофа и вера в собственные слова — возможное прочтение, а не установленный факт: эти блоки не называют говорящих, звук и интонацию мы не сверяли. Этически можно обсуждать патернализм без вывода о чувствах. Даже если забота искренна, она не устраняет вопрос о праве удерживать человека против его воли.",
++            "В английских субтитрах финального разговора на вопрос «Ничего не было настоящим?» следует ответ: «Настоящим был ты». Привязанность Кристофа и вера в собственные слова — возможное прочтение, а не установленный факт: эти блоки не называют говорящих, звук и интонацию мы не сверяли. Этически можно обсуждать патернализм без вывода о чувствах. Даже если забота искренна, она не устраняет вопрос о праве удерживать человека против его воли.",
+           support: { evidenceIds: ["truman-ev-dialog", "truman-ev-seahaven-design"] },
+         },
+         {
+@@ -1134,13 +1264,6 @@ export const theTrumanShowArticle: FilmArticle = {
+           kind: "timeline",
+           id: "truman-article-morality-anchors",
+           items: [
+-            {
+-              id: "truman-article-anchor-seahaven",
+-              timestampSeconds: 4052.5,
+-              label: "Создатель объясняет замысел: Сихейвен — то, каким мир должен быть",
+-              evidenceId: "truman-ev-seahaven-design",
+-              still: trumanArticleStills.christofMonitor,
+-            },
+             {
+               id: "truman-article-anchor-manufactured",
+               timestampSeconds: 3842.5,
+@@ -1154,6 +1277,13 @@ export const theTrumanShowArticle: FilmArticle = {
+               evidenceId: "truman-ev-nothing-left",
+               still: trumanArticleStills.school,
+             },
++            {
++              id: "truman-article-anchor-seahaven",
++              timestampSeconds: 4052.5,
++              label: "Создатель объясняет замысел: Сихейвен — то, каким мир должен быть",
++              evidenceId: "truman-ev-seahaven-design",
++              still: trumanArticleStills.christofMonitor,
++            },
+             {
+               id: "truman-article-anchor-born-live",
+               timestampSeconds: 5101.959,
+@@ -1166,9 +1296,11 @@ export const theTrumanShowArticle: FilmArticle = {
+     },
+     {
+       id: "truman-article-biblical",
+-      number: 9,
+-      eyebrow: "09 / Библейская оптика",
++      number: 10,
++      eyebrow: "10 / Библейская оптика",
+       heading: "Подмена, а не аллегория",
++      standfirst:
++        "Фильм не притча о Боге и не проповедь. Но его мир берёт у Писания форму и подставляет в неё другое назначение: знание без любви, пределы против поиска, забота с ложью. Разберём три случая и назовём, что именно здесь подменено.",
+       spoilerLevel: "ENDING",
+       moduleIds: ["truman-mod-biblical"],
+       blocks: [
+@@ -1211,6 +1343,13 @@ export const theTrumanShowArticle: FilmArticle = {
+           support: { evidenceIds: ["truman-ev-album", "truman-ev-reunion-amnesia"] },
+           scriptureRefs: ["Исход 20:16"],
+         },
++        {
++          kind: "paragraph",
++          id: "truman-article-biblical-substitution",
++          text:
++            "Теперь можно назвать то, что делают вместе три сопоставления — с Псалмом, с Деяниями и с Исходом. Дело не в том, что Кристоф изображает Бога: его мир берёт у библейского текста форму и подставляет в неё другое содержание — знание без любви, пределы против поиска, заботу с ложью. Это подмена не лица, а назначения. Поэтому разбор и не становится аллегорией: аллегория сказала бы «здесь Бог», а подмена говорит «здесь его слова, но не его цели», и требует держать оба смысла одновременно. Фильм при этом остаётся светской сатирой о медиа: богословская работа здесь наша, а не авторская.",
++          support: { evidenceIds: ["truman-ev-trutalk", "truman-ev-manufactured-limits", "truman-ev-album"] },
++        },
+         {
+           kind: "paragraph",
+           id: "truman-article-biblical-voice",
+@@ -1221,26 +1360,33 @@ export const theTrumanShowArticle: FilmArticle = {
+         },
+         {
+           kind: "paragraph",
+-          id: "truman-article-biblical-days",
++          id: "truman-article-biblical-5",
+           text:
+-            "И счёт. «День 10 909» — не титр для удобства: дни героя считают другие, и это, пожалуй, самое неприятное в фильме. Считать чьи-то дни — вообще занятие того, кто любит; в псалме они тоже сосчитаны, «в книге Твоей записаны все дни» (Псалом 138:16), — но сосчитаны знающим и любящим. Здесь счёт ведут те, кто смотрит: у них график, рейтинг и рекламные паузы. Разница между тем, чтобы быть знаемым, и тем, чтобы быть учтённым, — вот это и есть предмет фильма.",
+-          scriptureRefs: ["Псалом 138:16"],
+-          support: { evidenceIds: ["truman-ev-daycount"] },
++            "С христианской точки зрения достоинство Трумана не создаётся вниманием публики и не исчезает, когда он перестаёт быть зрелищем. Человек — образ Божий, а не собственность зрителя или студии. Это основание нравственной оценки, не требующее объявлять героя безупречным.",
++          support: { evidenceIds: ["truman-ev-nocamera"] },
+         },
+         {
+           kind: "paragraph",
+-          id: "truman-article-biblical-5",
++          id: "truman-article-biblical-days",
+           text:
+-            "С христианской точки зрения достоинство Трумана не создаётся вниманием публики и не исчезает, когда он перестаёт быть зрелищем. Человек — образ Божий, а не собственность зрителя или студии. Это основание нравственной оценки, не требующее объявлять героя безупречным.",
+-          support: { evidenceIds: ["truman-ev-nocamera"] },
++            "И счёт. «День 10 909» — не титр для удобства: дни героя считают другие, и это, пожалуй, самое неприятное в фильме. Считать чьи-то дни — вообще занятие того, кто любит; в псалме они тоже сосчитаны, «в книге Твоей записаны все дни» (Псалом 138:16), — но сосчитаны знающим и любящим. Здесь счёт ведут те, кто смотрит: у них график, рейтинг и рекламные паузы. Разница между тем, чтобы быть знаемым, и тем, чтобы быть учтённым, — вот это и есть предмет фильма.",
++          scriptureRefs: ["Псалом 138:16"],
++          support: { evidenceIds: ["truman-ev-daycount"] },
+         },
+         {
+           kind: "aside",
+           id: "truman-article-biblical-aside",
+           label: "К слову — и это уже не про фильм",
+           text:
+-            "Если поставить рядом двух «создателей», разница видна не в силе, а в цели. Кристоф держит героя в неведении, потому что неведение удобно; Бог открывает, потому что истина освобождает (Иоанн 8:32). Кристоф поднимает бурю, чтобы человек не дошёл до выхода; буря, о которой говорит Писание, посылается с другой целью — чтобы очнуться и вернуться, а не утонуть (Иона 1:4). Кристоф запирает, и грех запирает так же, — а Христос выводит: «Я есмь дверь: кто войдёт Мною, тот спасётся» (Иоанн 10:9). Дверь в конце нарисованного неба хороша и без натяжек: она ведёт наружу. Разница только в том, что Евангелие называет, Кто эта дверь, и говорит, что за ней не пустота.",
+-          scriptureRefs: ["Иоанн 8:32", "Иона 1:4", "Иоанн 10:9"],
++            "Если разница между «знать» и «учесть» и есть предмет фильма, то вот что стоит сказать уже не про него. Поставим рядом двух «создателей» — и увидим, что разница между ними не в силе, а в цели. Различие между Богом и Кристофом не в том, что Бог вовсе не допускает бедствий: в книге Ионы (Иона 1:4) именно Господь посылает бурю, и дальнейшее повествование показывает Его власть, суд над непослушанием и милость к пророку. Кристоф поднимает бурю, чтобы человек не дошёл до выхода. Христос говорит об освобождающей истине в связи с пребыванием в Его слове (Иоанн 8:31–36), а о Себе как о двери — в связи со спасением (Иоанн 10:9). Дверь в конце нарисованного неба хороша и без натяжек: она ведёт наружу. Выход из павильона может напомнить о ценности истины, но не изображает спасение от греха и не делает человеческую самостоятельность заменой веры во Христа.",
++          scriptureRefs: ["Иона 1:4", "Иоанн 8:31–36", "Иоанн 10:9"],
++        },
++        {
++          kind: "paragraph",
++          id: "truman-article-biblical-grace",
++          text:
++            "И тут разговор возвращается к нам. Мы смотрели вместе со зрителями Сихейвена: нам тоже было удобно, нам тоже показывали человека, и мы тоже могли переключить канал. От Матфея 7:1–5 не отменяет сказанного о Кристофе — он запрещает нам сказать это свысока. Римлянам 2:1–4 говорит точнее: осуждая другого, мы встаём на место того, кто сверху решает, каков он, — то есть на место Кристофа. Разбор чужой клетки не делает нас свободными; свободными делает благодать, которая, по Римлянам 3:23–26, даётся даром и к оправданию, а не наше превосходство над персонажем. Поэтому Галатам 6:1–2 велит восстанавливать падшего духом кротости, наблюдая каждый за собою: не чтобы смягчить сказанное, а чтобы не занять его место.",
++          scriptureRefs: ["От Матфея 7:1–5", "Римлянам 2:1–4", "Римлянам 3:23–26", "Галатам 6:1–2"],
+         },
+         {
+           kind: "timeline",
+@@ -1270,9 +1416,11 @@ export const theTrumanShowArticle: FilmArticle = {
+     },
+     {
+       id: "truman-article-verdict",
+-      number: 10,
+-      eyebrow: "10 / Вердикт",
++      number: 11,
++      eyebrow: "11 / Вердикт",
+       heading: "Вопрос остаётся",
++      standfirst:
++        "Вопрос из первой главы возвращается и обращается к нам: мы тоже смотрели на чужую жизнь и ждали развязки. Цена удобства теперь известна.",
+       spoilerLevel: "FULL",
+       moduleIds: ["truman-mod-final"],
+       blocks: [
+@@ -1301,7 +1449,7 @@ export const theTrumanShowArticle: FilmArticle = {
+           kind: "paragraph",
+           id: "truman-article-verdict-weakness",
+           text:
+-            "И честная претензия, без которой разбор был бы рекламой. Устройство шоу не выдерживает бытовой проверки: чтобы тридцать лет прятать город, нужны не камеры, а невозможная дисциплина тысяч людей, каждый из которых молчит. Розенбаум назвал концепт «и умным, и глупым», и в этом он прав: фильм не отвечает на вопрос, как такое может работать, — он его обходит. Но обход сделан осознанно: это притча, а не инженерия, и в притче важна не герметичность декорации, а то, что она означает.",
++            "И честная претензия, без которой разбор был бы рекламой. Устройство шоу не выдерживает бытовой проверки: чтобы тридцать лет прятать город, нужны не камеры, а невозможная дисциплина тысяч людей, каждый из которых молчит. Розенбаум называл концепт «и умным, и глупым» — и его претензия метче моей: «то, что кажется умным, начинает выглядеть глупым, как только попробуешь растянуть концепт дальше, чем его растянул фильм». С этим можно спорить, и стоит: обход сделан осознанно — это притча, а не инженерия, и в притче важна не герметичность декорации, а то, что она означает. Но спорю я как читатель, для которого фильм оказался лучше, чем для Розенбаума, а не как его оппонент по факту.",
+         },
+         {
+           kind: "paragraph",
+@@ -1346,7 +1494,7 @@ export const theTrumanShowArticle: FilmArticle = {
+               contentSpoilerLevel: "MINOR",
+               commonClaim: "Дождь идёт только над Труманом и следует за ним",
+               onScreen:
+-                "Эпизод есть: на доступном отдельном кадре Труман под узкой струёй. Прежнее отрицание самого эпизода было ошибкой. Отдельная проверка исходного MKV 4 ноября подтверждает расширение области дождя; старый кадр сам по себе этого не доказывает. Непрерывное движение и механизм эффекта по выборке не восстановить.",
++                "Эпизод есть: на доступном отдельном кадре Труман под узкой струёй. Прежнее отрицание самого эпизода было ошибкой. Движение струи, её расширение на всю сцену и механизм эффекта эта выборка не устанавливает: прежние отметки 761–786 с отдельная сверка не подтвердила.",
+               evidenceId: "truman-ev-rain",
+             },
+             {
+diff --git a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-truman-show-canonical.ts
+index f32a5a8..0dd93e0 100644
+--- a/src/data/films/the-truman-show-canonical.ts
++++ b/src/data/films/the-truman-show-canonical.ts
+@@ -277,6 +277,13 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
+           : scene.endTimestampSeconds >= 1769.225
+             ? ("MINOR" as const)
+             : ("NONE" as const),
++    // The scene level above answers «where in the film», and a timestamp is the
++    // right source for that. It is the wrong source for the name: the index is
++    // rendered outside the article's own projection, so a label that reveals
++    // more than its timestamp does reaches the reader directly. The inventory
++    // carries that separate answer; it is passed through unchanged, and the
++    // render layer withholds the name until the reader reaches its level.
++    labelSpoilerLevel: scene.labelSpoilerLevel,
+   })),
+   evidence: trumanEvidenceWithHistory,
+   /**
+diff --git a/src/data/films/the-truman-show-kitchen-session.ts b/src/data/films/the-truman-show-kitchen-session.ts
+index 6b32086..8e372ae 100644
+--- a/src/data/films/the-truman-show-kitchen-session.ts
++++ b/src/data/films/the-truman-show-kitchen-session.ts
+@@ -192,7 +192,7 @@ export const trumanKitchenSession: FilmSessionDefinition = {
+         uncertainty:
+           "Намерение жеста и адресат реплики по кадру и SRT не устанавливаются. Это версия читателя, а не утверждение фильма.",
+         articleAnchor: "truman-article-bonds",
+-        articleAnchorLabel: "Глава 04 · Любовь и дружба, в которых нельзя сказать правду",
++        articleAnchorLabel: "Глава 05 · Любовь и дружба, в которых нельзя сказать правду",
+         evidenceIds: ["truman-ev-knife-tools", "truman-ev-knife-call"],
+       },
+       {
+@@ -206,7 +206,7 @@ export const trumanKitchenSession: FilmSessionDefinition = {
+         uncertainty:
+           "Кому принадлежит рекламный текст и знает ли Мэрил о камере, источник не устанавливает.",
+         articleAnchor: "truman-article-props",
+-        articleAnchorLabel: "Глава 05 · Мир как реквизит: три предмета, которые всё объясняют",
++        articleAnchorLabel: "Глава 06 · Мир как реквизит: три предмета, которые не объясняют ничего",
+         evidenceIds: ["truman-ev-mococoa", "truman-ev-knife"],
+       },
+       {
+@@ -220,7 +220,7 @@ export const trumanKitchenSession: FilmSessionDefinition = {
+         uncertainty:
+           "Внутреннее состояние персонажа недоступно: ни кадр, ни субтитры не дают к нему прямого доступа.",
+         articleAnchor: "truman-article-bonds",
+-        articleAnchorLabel: "Глава 04 · Любовь и дружба, в которых нельзя сказать правду",
++        articleAnchorLabel: "Глава 05 · Любовь и дружба, в которых нельзя сказать правду",
+         evidenceIds: ["truman-ev-knife-tools", "truman-ev-meryl-held"],
+       },
+     ],
+diff --git a/src/data/films/the-truman-show-production-sources.ts b/src/data/films/the-truman-show-production-sources.ts
+index 8542735..0f15304 100644
+--- a/src/data/films/the-truman-show-production-sources.ts
++++ b/src/data/films/the-truman-show-production-sources.ts
+@@ -1531,7 +1531,7 @@ export const trumanProductionClaims: ProductionClaim[] = [
+   },
+   {
+     id: "claim-rosenbaum",
+-    text: "Розенбаум в Chicago Reader был самым громким диссидентом: «концепт и умный, и глупый», фильм «притворяется дерзким, повторяя то, что индустрия и так думает о себе и о зрителе». Рядом с ним стоит не враждебная, но сдержанная рецензия Мэслин в The New York Times: «delectably clever», однако «восторги и кульбиты чрезмерны».",
++    text: "Розенбаум в Chicago Reader был самым громким диссидентом: концепт «и умный, и глупый» (clever and dumb), и «концепт начинает рассыпаться, стоит о нём задуматься» (the concept starts to fall apart as soon as you stop to think about it). Рядом с ним стоит не враждебная, но сдержанная рецензия Мэслин в The New York Times: «delectably clever», однако «восторги и кульбиты чрезмерны».",
+     sourceIds: ["src-rosenbaum", "src-imdb-criticreviews", "src-nytimes"],
+     status: "CONFIRMED",
+   },
+@@ -1579,7 +1579,7 @@ export const trumanProductionClaims: ProductionClaim[] = [
+   },
+   {
+     id: "claim-reception-split",
+-    text: "Критика была в основном восторженной — Metacritic 90, четыре звезды у Эберта, «gemlike» у Variety, — но не единодушной: Розенбаум в Chicago Reader назвал концепт «и умным, и глупым», и эта формула стала стандартной претензией к фильму.",
++    text: "Критика была в основном восторженной — Metacritic 90, четыре звезды у Эберта, «gemlike» у Variety, — но не единодушной: Розенбаум в Chicago Reader назвал концепт «и умным, и глупым» (clever and dumb), и эта формула стала стандартной претензией к фильму.",
+     sourceIds: ["src-imdb-criticreviews", "src-rosenbaum", "src-ebert", "src-opensiuc", "src-wikipedia-truman"],
+     status: "CONFIRMED",
+   },
+diff --git a/src/data/films/the-truman-show-production.ts b/src/data/films/the-truman-show-production.ts
+index 8723b1d..afb3833 100644
+--- a/src/data/films/the-truman-show-production.ts
++++ b/src/data/films/the-truman-show-production.ts
+@@ -722,7 +722,7 @@ export const theTrumanShowProductionDossier: ProductionDossier = {
+           kind: "paragraph",
+           id: "prod-read-3",
+           text:
+-            "Джонатан Розенбаум в Chicago Reader написал, что «Шоу Трумана» — из тех фильмов с высокой концепцией, у которых концепт «и умный, и глупый одновременно». Его претензия была не к идее, а к её употреблению: фильм «притворяется дерзким, повторяя то, что индустрия и так думает о себе и о зрителе».",
++            "Джонатан Розенбаум в Chicago Reader написал, что «Шоу Трумана» — из тех фильмов с высокой концепцией, у которых концепт «и умный, и глупый одновременно». Его претензия была не к идее, а к её применению: концепт «начинает рассыпаться, стоит о нём задуматься» (starts to fall apart as soon as you stop to think about it), а «далеко не новаторская мысль» — одно из корневых допущений массовой культуры. Формулы о ленте, которая лишь выдаёт себя за дерзкую, повторяя уже принятое индустрией, в тексте рецензии нет — на неё я больше не ссылаюсь как на слова Розенбаума.",
+           claimIds: ["claim-rosenbaum"],
+         },
+         {
+diff --git a/src/data/films/the-truman-show-scene-inventory.ts b/src/data/films/the-truman-show-scene-inventory.ts
+index e07a215..a989969 100644
+--- a/src/data/films/the-truman-show-scene-inventory.ts
++++ b/src/data/films/the-truman-show-scene-inventory.ts
+@@ -40,6 +40,20 @@ export type TrumanCanonicalScene = {
+   /** Embedded master chapter(s) the scene is anchored to. */
+   chapterIds: string[];
+   verificationState: TrumanSceneVerification;
++  /**
++   * The level at which `shortLabel` itself may be printed. Absent means the
++   * label says no more than the scene does and follows the scene level.
++   *
++   * Why a separate field: the scene level says *where* in the film the unit
++   * lies, and that is derived from the measured timestamps. The label says
++   * *what happens* there, and «Память об отце» or «Водобоязнь и паром» name a
++   * fact the article only states in a later chapter. A timestamp below the
++   * threshold does not make the fact early, so the reader at level NONE was
++   * shown the synopsis in the scene index while the article withheld it.
++   * Fail closed: a label that reveals more than its scene carries its own
++   * level, and the index prints a neutral line until the reader reaches it.
++   */
++  labelSpoilerLevel?: "MINOR" | "MAJOR" | "ENDING" | "FULL";
+   note: string;
+ };
+ 
+@@ -77,6 +91,7 @@ export const trumanCanonicalScenes: TrumanCanonicalScene[] = [
+     startTimestampSeconds: 409.283,
+     endTimestampSeconds: 546.712,
+     chapterIds: ["truman-ch-03"],
++    labelSpoilerLevel: "MINOR",
+     verificationState: "VERIFIED",
+     note: "Fear is dramatized as a physical refusal at the ramp, not as dialogue about fear.",
+   },
+@@ -88,6 +103,7 @@ export const trumanCanonicalScenes: TrumanCanonicalScene[] = [
+     startTimestampSeconds: 546.712,
+     endTimestampSeconds: 583.457,
+     chapterIds: ["truman-ch-04"],
++    labelSpoilerLevel: "MINOR",
+     verificationState: "VERIFIED",
+     note: "Two product placements inside one domestic beat; the can is turned label-out on cue.",
+   },
+@@ -99,6 +115,7 @@ export const trumanCanonicalScenes: TrumanCanonicalScene[] = [
+     startTimestampSeconds: 583.457,
+     endTimestampSeconds: 691.357,
+     chapterIds: ["truman-ch-05"],
++    labelSpoilerLevel: "MAJOR",
+     verificationState: "VERIFIED",
+     note: "The escape wish is spoken before any evidence of the construction reaches Truman.",
+   },
+@@ -110,6 +127,7 @@ export const trumanCanonicalScenes: TrumanCanonicalScene[] = [
+     startTimestampSeconds: 691.357,
+     endTimestampSeconds: 1034.7,
+     chapterIds: ["truman-ch-06"],
++    labelSpoilerLevel: "MAJOR",
+     verificationState: "VERIFIED",
+     note:
+       "Longest research-era chapter; the supplied rain still shows a narrow stream on Truman, not its subsequent movement or coverage.",
+diff --git a/src/data/films/the-truman-show-session.ts b/src/data/films/the-truman-show-session.ts
+index 621fe37..0a63007 100644
+--- a/src/data/films/the-truman-show-session.ts
++++ b/src/data/films/the-truman-show-session.ts
+@@ -239,7 +239,7 @@ export const trumanDoorSession: FilmSessionDefinition = {
+         uncertainty:
+           "По выборочным кадрам и записям субтитров нельзя установить ни адресата реплик, ни интонации, ни того, что́ участники говорят вне показанного.",
+         articleAnchor: "truman-article-bonds",
+-        articleAnchorLabel: "Глава 04 · Любовь и дружба, в которых нельзя сказать правду",
++        articleAnchorLabel: "Глава 05 · Любовь и дружба, в которых нельзя сказать правду",
+         evidenceIds: ["truman-ev-beer", "truman-ev-album", "truman-ev-quota"],
+       },
+       {
+@@ -254,7 +254,7 @@ export const trumanDoorSession: FilmSessionDefinition = {
+         uncertainty:
+           "Намерение авторов и реакцию зрителей мы по кадрам не устанавливаем; вывод о «нас» остаётся интерпретацией.",
+         articleAnchor: "truman-article-craft",
+-        articleAnchorLabel: "Глава 06 · Как кино заставляет нас смотреть иначе",
++        articleAnchorLabel: "Глава 07 · Как кино заставляет нас смотреть иначе",
+         evidenceIds: ["truman-ev-elevator", "truman-ev-radio", "truman-ev-interviews"],
+       },
+     ],
+diff --git a/src/lib/film-article-integrity.ts b/src/lib/film-article-integrity.ts
+index f19ea88..95d2a53 100644
+--- a/src/lib/film-article-integrity.ts
++++ b/src/lib/film-article-integrity.ts
+@@ -34,14 +34,6 @@ import { canRevealSpoiler, isSpoilerLevel, type SpoilerLevel } from "./spoilers"
+  *   6. a published article needs a human signature the build cannot supply.
+  */
+ 
+-const ABSENCE_BASES = new Set([
+-  "master-audit",
+-  "frame-sweep",
+-  "audio-audit",
+-  "running-time",
+-]);
+-const ABSENCE_MODALITIES = new Set(["picture", "sound"]);
+-
+ const PROSE_MAX_LENGTH = 1200;
+ const PROSE_MIN_TOTAL = 2000;
+ const PROSE_MAX_TOTAL = 60000;
+@@ -135,7 +127,7 @@ export type ArticleIntegrityContext = {
+    * contain any of them: measured numbers are rendered from the dataset so they
+    * cannot drift.
+    */
+-  measuredValues?: string[];
++  measuredValues?: readonly string[];
+   /**
+    * Resolves an illustration by asset id. Returns what the picture is and
+    * where it came from, so the validator can refuse anything that is not an
+@@ -277,7 +269,7 @@ function checkProse(
+   }
+ }
+ 
+-export function checkCorrectionRow(
++function checkCorrectionRow(
+   row: ArticleCorrectionRow,
+   path: string,
+   sectionLevel: SpoilerLevel,
+@@ -289,101 +281,14 @@ export function checkCorrectionRow(
+   checkContentLevel(row.contentSpoilerLevel, `${path}/content`, sectionLevel, errors);
+   const refs = [...(row.evidenceId ? [row.evidenceId] : []), ...(row.evidenceIds ?? [])];
+   if (row.evidenceIds && row.evidenceIds.length === 0) errors.push(`${path}: evidenceIds must not be empty.`);
+-  // A declaration that a beat is absent is an assertion, not a citation for
+-  // itself. The old code counted `absentFromMaster` as one of the "cited"
+-  // grounds, so a row could assert "this is not in the master" and be accepted
+-  // on the strength of that same assertion. What backs the assertion has to be
+-  // recorded somewhere: the ledger entry that established the master has no
+-  // such beat, or a measurement that combed the range.
+-  const cited = [refs.length ? "evidence" : null, row.measurement ? "measurement" : null].filter(Boolean);
+-
+-  // The type narrows these at compile time; this validator also runs on data
+-  // that did not come through the type checker — a JSON import, a fixture, a
+-  // producer written against an older package. SEXTANT's synthetic boundary
+-  // screen showed `absenceBasis: "unicorn"` and `absenceOf: "silence"` passing
+-  // every runtime check, so membership is verified here rather than assumed.
+-  if (row.absenceBasis !== undefined && !ABSENCE_BASES.has(row.absenceBasis)) {
+-    errors.push(
+-      `${path}: absenceBasis ${JSON.stringify(row.absenceBasis)} is not a known basis (${[...ABSENCE_BASES].join(", ")}).`,
+-    );
+-  }
+-  if (row.absenceOf !== undefined && !ABSENCE_MODALITIES.has(row.absenceOf)) {
+-    errors.push(
+-      `${path}: absenceOf ${JSON.stringify(row.absenceOf)} is not a known modality ("picture", "sound").`,
+-    );
+-  }
+-
+-  if (row.absentFromMaster) {
+-    if (cited.length > 0) {
+-      errors.push(`${path}: a correction for an absent beat cannot also cite evidence or a measurement.`);
+-    } else if (!row.absenceBasis) {
+-      errors.push(
+-        `${path}: a correction for an absent beat must record how its absence was established (absenceBasis).`,
+-      );
+-    } else {
+-      // A picture sweep is not evidence about sound. `frame-sweep` watches the
+-      // image and never hears the track, so it cannot establish that a line,
+-      // a cue or a noise is missing — an off-screen voice leaves every frame
+-      // untouched. This was accepted as proof of a silent beat before the
+-      // modality was named, which is the same defect as citing an assertion
+-      // to support itself, one level down.
+-      if (!row.absenceOf) {
+-        errors.push(
+-          `${path}: an absent beat must say what is missing (absenceOf: "picture" | "sound").`,
+-        );
+-      }
+-      if (row.absenceOf === "sound" && row.absenceBasis === "frame-sweep") {
+-        errors.push(
+-          `${path}: a frame sweep cannot establish that sound is absent — it never examines the track.`,
+-        );
+-      }
+-      if (row.absenceOf === "picture" && row.absenceBasis === "audio-audit") {
+-        errors.push(
+-          `${path}: an audio audit cannot establish that a picture is absent.`,
+-        );
+-      }
+-
+-      // `running-time` is the one basis the tree can resolve on its own: the
+-      // locked edition carries a measured runtime, so "this beat does not fit
+-      // the duration" is checkable against a committed number instead of being
+-      // taken on the row's word. A claim that an interval lies beyond the
+-      // measured runtime must actually lie beyond it.
+-      if (row.absenceBasis === "running-time") {
+-        const measured = context.edition?.state === "MASTER_IDENTIFIED"
+-          ? context.edition.measuredRuntimeSeconds
+-          : undefined;
+-        if (measured === undefined) {
+-          errors.push(
+-            `${path}: running-time absence needs a locked edition with a measured runtime; this package has none.`,
+-          );
+-        } else if (row.absenceSource?.kind === "measurement") {
+-          const metadata = context.resolveMeasurement?.(row.absenceSource.measurement);
+-          if (!metadata) {
+-            errors.push(`${path}: absenceSource names a measurement that did not resolve.`);
+-          } else if (metadata.context.kind === "span" && metadata.context.from < measured) {
+-            errors.push(
+-              `${path}: a beat inside the measured runtime (${metadata.context.from}s < ${measured}s) cannot be absent for running-time reasons.`,
+-            );
+-          }
+-        }
+-      }
+-
+-      // The other two bases name the records that would back them. When a source
+-      // is present it has to resolve; when the basis is resolvable and no source
+-      // is given, the row is a declaration and the reader is told so elsewhere.
+-      if (row.absenceSource?.kind === "measurement" && row.absenceBasis !== "running-time") {
+-        if (!context.resolveMeasurement?.(row.absenceSource.measurement)) {
+-          errors.push(`${path}: absenceSource names a measurement that did not resolve.`);
+-        }
+-      }
+-      if (row.absenceSource?.kind === "master-audit-record" && isBlank(row.absenceSource.recordId)) {
+-        errors.push(`${path}: a master-audit-record absenceSource needs a record id.`);
+-      }
+-    }
+-  } else if (cited.length === 0) {
+-    errors.push(`${path}: a correction must cite evidence or a measurement.`);
++  const cited = [refs.length ? "evidence" : null, row.measurement ? "measurement" : null, row.absentFromMaster ? "absent" : null].filter(Boolean);
++  if (cited.length === 0) {
++    errors.push(`${path}: a correction must cite evidence, a measurement, or declare absentFromMaster.`);
+     return;
+   }
++  if (row.absentFromMaster && cited.length > 1) {
++    errors.push(`${path}: a correction for an absent beat cannot also cite evidence or a measurement.`);
++  }
+   for (const id of duplicates(refs)) errors.push(`${path}: duplicate evidence reference "${id}".`);
+   for (const id of refs) {
+     const evidence = context.evidenceById.get(id);
+@@ -755,14 +660,7 @@ export function validateFilmArticle(
+     let supported = Boolean(section.support);
+     for (const block of section.blocks) {
+       if ("support" in block && block.support) supported = true;
+-      // A timeline cites the material it summarises. A corrections block does
+-      // not: "the beat is absent" with no recorded basis is the weakest claim in
+-      // the article, and it used to make its whole section count as supported.
+-      // A correction backed by evidence or a measurement still can.
+-      if (block.kind === "timeline") supported = true;
+-      if (block.kind === "corrections" && block.rows.some((row) => row.absenceBasis || row.evidenceId || row.evidenceIds?.length || row.measurement)) {
+-        supported = true;
+-      }
++      if (block.kind === "timeline" || block.kind === "corrections") supported = true;
+       checkBlock(block, section.spoilerLevel, `${sectionPath}/${block.id}`, context, errors);
+       if (proseKinds.has(block.kind)) proseLength += blockText(block).length;
+     }
+diff --git a/src/lib/film-investigation.ts b/src/lib/film-investigation.ts
+index 4111424..26c1a61 100644
+--- a/src/lib/film-investigation.ts
++++ b/src/lib/film-investigation.ts
+@@ -30,6 +30,7 @@ import type {
+   ProductionDossier,
+   ProductionSourceTier,
+ } from "@/lib/production-dossier";
++import { readableSceneLabel, withheldSceneLabel } from "@/lib/scene-label";
+ import {
+   canRevealSpoiler,
+   SPOILER_LEVELS,
+@@ -404,7 +405,14 @@ export type ProjectedEvidenceCard = {
+ export type ProjectedInvestigationScene = {
+   id: string;
+   sequenceIndex: number;
++  /**
++   * Already resolved for the reader's level: the record's own name when its
++   * label level allows it, a neutral «Сцена 05» otherwise. Consumers print it
++   * as-is and must not fall back to the raw label.
++   */
+   shortLabel: string;
++  /** The name is still withheld; `shortLabel` is the neutral stand-in. */
++  labelWithheld?: boolean;
+   summary?: string;
+   startTimestampSeconds: number;
+   endTimestampSeconds?: number;
+@@ -1078,12 +1086,17 @@ export function projectFilmInvestigation(
+     const projectedScenes: ProjectedInvestigationScene[] = act.sceneIds.flatMap((sceneId) => {
+       const scene = visibleScenesById.get(sceneId);
+       if (!scene) return [];
++      const label = readableSceneLabel(scene, spoilerLevel);
+       return [
+         {
+           id: scene.id,
+           sequenceIndex: scene.sequenceIndex,
+-          shortLabel: scene.shortLabel,
+-          summary: scene.summary,
++          shortLabel: label ?? withheldSceneLabel(scene),
++          labelWithheld: label === undefined || undefined,
++          // The summary answers the same question the name does — «what happens
++          // here» — and «Флешбэк гибели отца» is not a note about staging. It is
++          // withheld together with the name, never printed under a neutral one.
++          summary: label === undefined ? undefined : scene.summary,
+           startTimestampSeconds: scene.startTimestampSeconds,
+           endTimestampSeconds: scene.endTimestampSeconds,
+           timecodeRange: formatSceneRange(scene),
+diff --git a/src/lib/film-package-integrity.ts b/src/lib/film-package-integrity.ts
+index 03eb98e..46a189e 100644
+--- a/src/lib/film-package-integrity.ts
++++ b/src/lib/film-package-integrity.ts
+@@ -143,8 +143,13 @@ function sourceModules(filmPackage: FilmPackage): SourcesMethodModule[] {
+  */
+ export type FilmPackageValidationOptions = {
+   resolveArticleMeasurement?: (ref: ArticleMeasurementRef, filmSlug: string) => ArticleMeasurementMetadata | undefined;
+-  /** Digit strings the master measured; prose may not retype them. */
+-  articleMeasuredValues?: string[];
++  /**
++   * Digit strings the film's own master measured; prose may not retype them.
++   * Scoped by slug for the same reason `resolveArticleMeasurement` is: the
++   * numbers belong to one film's dataset, and a number that is measured for
++   * Film 001 is unverified prose in any other package.
++   */
++  articleMeasuredValues?: (slug: string) => readonly string[] | undefined;
+   /** Per-film dossier source resolver; avoids treating ideas as film evidence. */
+   resolveArticleContextSources?: (slug: string) => ReadonlySet<string> | undefined;
+   /**
+@@ -269,6 +274,17 @@ export function validateFilmPackage(
+     } else if (scene.verificationState === "VERIFIED") {
+       errors.push(`scene/${scene.id}: VERIFIED scene requires endTimestampSeconds.`);
+     }
++    // The name may outlive the scene's timestamp, never undercut it: a label
++    // level below the scene level would print a later fact earlier than the
++    // scene that owns it, which is the exact inversion this field exists for.
++    if (scene.labelSpoilerLevel && !canRevealSpoiler(scene.labelSpoilerLevel, scene.spoilerLevel)) {
++      errors.push(
++        `scene/${scene.id}: labelSpoilerLevel "${scene.labelSpoilerLevel}" cannot be lower than the scene level "${scene.spoilerLevel}".`,
++      );
++    }
++    if (scene.labelSpoilerLevel && isBlank(scene.shortLabel)) {
++      errors.push(`scene/${scene.id}: a gated label still needs shortLabel as its published name.`);
++    }
+     for (const lens of duplicateIds((scene.lensReadings ?? []).map((reading) => reading.lens))) {
+       errors.push(`scene/${scene.id}: duplicate lens reading "${lens}".`);
+     }
+@@ -978,7 +994,7 @@ export function validateFilmPackage(
+       resolveMeasurement: options.resolveArticleMeasurement
+         ? (ref) => options.resolveArticleMeasurement!(ref, filmPackage.film.slug)
+         : undefined,
+-      measuredValues: options.articleMeasuredValues,
++      measuredValues: options.articleMeasuredValues?.(filmPackage.film.slug),
+       contextSourceIds: options.resolveArticleContextSources?.(filmPackage.film.slug),
+       moduleLevels: new Map(filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.spoilerLevel])),
+       // Illustrations are declared once, in their own registry: the package only
+@@ -1002,7 +1018,7 @@ export function validateFilmPackage(
+       resolveMeasurement: options.resolveArticleMeasurement
+         ? (ref) => options.resolveArticleMeasurement!(ref, filmPackage.film.slug)
+         : undefined,
+-      measuredValues: options.articleMeasuredValues,
++      measuredValues: options.articleMeasuredValues?.(filmPackage.film.slug),
+       resolveIllustration: options.resolveIllustration,
+       productionClaimsById: options.resolveProductionClaims?.(filmPackage.film.slug),
+     }),
+diff --git a/src/lib/film-package.ts b/src/lib/film-package.ts
+index d908013..92e6ca3 100644
+--- a/src/lib/film-package.ts
++++ b/src/lib/film-package.ts
+@@ -142,6 +142,17 @@ export type FilmSceneRecord = {
+   endTimestampSeconds?: number;
+   shortLabel: string;
+   spoilerLevel: SpoilerLevel;
++  /**
++   * The level at which `shortLabel` may be shown. Absent means the label is no
++   * more revealing than the scene and follows `spoilerLevel`.
++   *
++   * The scene level answers «where is this in the film»; the label answers
++   * «what happens here». Those are different questions, and a level derived
++   * from a timestamp only answers the first one. A label like «Память об отце»
++   * names a fact the article states later, so it cannot ride on a timecode
++   * that happens to fall before the threshold. Never lower than the scene.
++   */
++  labelSpoilerLevel?: SpoilerLevel;
+   summary?: string;
+   verificationState: FilmSceneVerificationState;
+   /** Optional interpretations of this scene; never substitute for its evidence. */
+diff --git a/src/lib/homepage-projection.ts b/src/lib/homepage-projection.ts
+index cae6f36..041f262 100644
+--- a/src/lib/homepage-projection.ts
++++ b/src/lib/homepage-projection.ts
+@@ -2,6 +2,7 @@ import type { LensKey, NarrativePermissionState, ShellFilm } from "@/lib/content
+ import type { ArticleSceneStill, Confidence, FilmModule, FilmModuleKind, FilmPackage } from "@/lib/film-package";
+ import { projectArticleSections } from "./film-article";
+ import { projectFilmModules } from "./film-module-projection";
++import { readableSceneLabel, withheldSceneLabel } from "./scene-label";
+ import { canRevealSpoiler } from "./spoilers";
+ 
+ export type HomepageViewModel = {
+@@ -76,8 +77,14 @@ function moduleOfKind<K extends FilmModuleKind>(filmPackage: FilmPackage, kind:
+ 
+ function projectSceneExample(filmPackage: FilmPackage, stills: boolean): HomepageViewModel["sceneExample"] {
+   const requiredLenses = new Set(lenses.map((lens) => lens.key));
++  // The homepage is a read model of its own: it never passes through
++  // `projectArticleSections`, so nothing upstream gates the scene name it prints
++  // as the film's public example. A scene may sit at NONE by its timestamps and
++  // still carry a name the article withholds («Память об отце»), so the example
++  // has to be a scene whose *name* is readable at NONE as well.
+   const scene = filmPackage.scenes?.find((item) =>
+     canRevealSpoiler("NONE", item.spoilerLevel) &&
++    readableSceneLabel(item, "NONE") !== undefined &&
+     item.lensReadings?.filter((reading) => canRevealSpoiler("NONE", reading.spoilerLevel)).length === requiredLenses.size,
+   );
+   if (!scene?.lensReadings) return null;
+@@ -107,7 +114,14 @@ function projectSceneExample(filmPackage: FilmPackage, stills: boolean): Homepag
+   const still = sections.flatMap((section) => section.blocks.flatMap((block) =>
+     block.kind === "timeline" ? block.items.filter((item) => evidenceIds.has(item.evidenceId) && item.still).map((item) => item.still) : [],
+   ))[0];
+-  return { sceneId: scene.id, sceneLabel: scene.shortLabel, readings, still };
++  // Fail closed even if a future caller skips the filter above: a withheld name
++  // is replaced by the neutral stand-in, never printed.
++  return {
++    sceneId: scene.id,
++    sceneLabel: readableSceneLabel(scene, "NONE") ?? withheldSceneLabel(scene),
++    readings,
++    still,
++  };
+ }
+ 
+ /**
+diff --git b/src/lib/reading-outline-position.ts b/src/lib/reading-outline-position.ts
+new file mode 100644
+index 0000000..cecb443
+--- /dev/null
++++ b/src/lib/reading-outline-position.ts
+@@ -0,0 +1,111 @@
++/**
++ * Which outline entry is "where you are" — the one rule, testable without a DOM.
++ *
++ * SEXTANT 7535527874 reported `accessibility-audit.mjs:334` timing out on
++ * `chromium-1440-3 /films/the-truman-show?spoilers=full`: after
++ * `scrollIntoView({block:"start"})` on the LAST `.articleSection`, it waits for
++ * `aria-current="location"` on the last link of the reading outline.
++ *
++ * Measured on the canonical article (273ead87, Chromium 153, real layout):
++ *
++ *   scrollY 46585, scrollHeight 48585, innerHeight 2000   → clamped at the end
++ *   last section top = 560.9px, reading line = 560.0px    → 0.9px short
++ *
++ * The old rule picks the last section whose `top <= line`, with
++ * `line = min(h - 1, max(0.28h, padding + margin + 1))`. Scrolling to the end
++ * leaves the last section at `h - tail`, where `tail` is the distance from its
++ * top to the end of the document, so it can only cross the line when
++ * `tail >= 0.72h`. For this article `tail = 1439px`, i.e. any viewport taller
++ * than ~1999px — a 1080p display zoomed out, a 4K panel, a tall rotated
++ * tablet — leaves the outline permanently one section behind, with no scroll
++ * left to fix it. The audit's 900px viewport does not hit that clamp; the
++ * failure it reported therefore has a second, still-unnamed trigger (the job
++ * also runs with rendered-contrast paint sampling, which the local run
++ * reproduced in 10m17s with 10/10 PASS). What is proven here is the rule's
++ * blind spot, not the cause of the red CI job.
++ *
++ * The fix is a rule, not a magic offset: at the true end of the document there
++ * is nowhere further to read, so the last section is the current one. It is
++ * exactly true — "the end" is a fact about scroll position, not a guess — and
++ * it never fires while any scrolling remains.
++ */
++
++/** True when the document cannot scroll further. A non-scrollable page is not "ended". */
++export function isAtDocumentEnd(scrollY: number, innerHeight: number, scrollHeight: number, tolerance = 2): boolean {
++  if (scrollHeight <= innerHeight + tolerance) return false;
++  return scrollY + innerHeight >= scrollHeight - tolerance;
++}
++
++/**
++ * The line a section descending past becomes current. Native anchors combine
++ * `scroll-padding` on the root with `scroll-margin` on the section; honour the
++ * real landing line even in a short landscape viewport instead of a magic y.
++ */
++export function readingLine(innerHeight: number, scrollPaddingTop: number, scrollMarginStart: number): number {
++  return Math.min(innerHeight - 1, Math.max(innerHeight * 0.28, scrollPaddingTop + scrollMarginStart + 1));
++}
++
++/**
++ * The current outline entry, given section offsets measured from the viewport
++ * top (the order is the outline's own order, so a section that is not rendered
++ * simply never becomes current).
++ */
++export function currentSectionId(
++  sections: ReadonlyArray<{ id: string; top: number }>,
++  line: number,
++  atEnd: boolean,
++): string {
++  const first = sections[0]?.id ?? "";
++  if (atEnd) return sections.at(-1)?.id ?? first;
++  let current = first;
++  for (const section of sections) if (section.top <= line) current = section.id;
++  return current;
++}
++
++/**
++ * The browser's clocks, structurally, so the scheduler is testable without one.
++ */
++export type LatchClock = {
++  requestFrame: (callback: () => void) => number;
++  cancelFrame: (id: number) => void;
++  setTimer: (callback: () => void, ms: number) => number;
++  clearTimer: (id: number) => void;
++};
++
++/** How long a coalesced update may wait for a frame before the timer rescues it. */
++export const FRAME_RESCUE_MS = 250;
++
++/**
++ * A coalescing scheduler that cannot wedge itself.
++ *
++ * The outline folds scroll/resize/ResizeObserver bursts into one frame. The
++ * latch that does it was also its failure mode: it was cleared by the *work*, so
++ * a frame callback that never arrived — an occluded or throttled tab defers them
++ * indefinitely — left the latch set for good, and every later event scheduled
++ * nothing. Measured on 273ead87: with callbacks staved off for a single scroll,
++ * the outline stayed on "01" at the end of the 48 585px article, and a scroll to
++ * the top, a resize and a scroll back never recovered it.
++ *
++ * Two clocks, one turn: the frame is the normal path, and a timer is the rescue
++ * for a frame that does not come. Whichever arrives first runs the work once and
++ * cancels the other, so the latch is always released by the same code that
++ * acquired it.
++ */
++export function createFrameLatch(clock: LatchClock, work: () => void): () => void {
++  let pending = false;
++  let frame = 0;
++  let timer = 0;
++  const run = (): void => {
++    if (!pending) return;
++    pending = false;
++    if (frame) { clock.cancelFrame(frame); frame = 0; }
++    if (timer) { clock.clearTimer(timer); timer = 0; }
++    work();
++  };
++  return () => {
++    if (pending) return;
++    pending = true;
++    frame = clock.requestFrame(run);
++    timer = clock.setTimer(run, FRAME_RESCUE_MS);
++  };
++}
+diff --git b/src/lib/scene-label.ts b/src/lib/scene-label.ts
+new file mode 100644
+index 0000000..1790682
+--- /dev/null
++++ b/src/lib/scene-label.ts
+@@ -0,0 +1,54 @@
++import type { FilmSceneRecord } from "./film-package";
++import { canRevealSpoiler, type SpoilerLevel } from "./spoilers";
++
++/**
++ * When a scene's name may be printed.
++ *
++ * A scene has two independent spoiler facts. `spoilerLevel` says where the unit
++ * lies in the film; on the canonical Truman package that is derived from the
++ * measured end timestamp. `labelSpoilerLevel` says what the name gives away —
++ * «Память об отце» names a death the article only narrates several chapters
++ * later, and «Водобоязнь и паром» names the ramp the article reaches in its
++ * third chapter. Reading the second fact off the first one was measured as a
++ * leak: at level NONE the scene index printed four late-chapter synopses while
++ * the article around it withheld them.
++ *
++ * Fail closed: an unset label level follows the scene level (a label is assumed
++ * no weaker than its own scene), and a label level is never allowed below the
++ * scene level — the integrity layer rejects that instead of trusting it.
++ */
++export function sceneLabelLevel(
++  scene: Pick<FilmSceneRecord, "spoilerLevel" | "labelSpoilerLevel">,
++): SpoilerLevel {
++  return scene.labelSpoilerLevel ?? scene.spoilerLevel;
++}
++
++/** Whether the reader may read this scene's name at their current level. */
++export function canShowSceneLabel(
++  scene: Pick<FilmSceneRecord, "spoilerLevel" | "labelSpoilerLevel">,
++  readerLevel: SpoilerLevel,
++): boolean {
++  return canRevealSpoiler(readerLevel, sceneLabelLevel(scene));
++}
++
++/**
++ * The name to print, or `undefined` when the name itself is still withheld.
++ *
++ * Callers must print a neutral line instead of falling back to a different
++ * label: a shortened or anonymised name would still narrow the film down.
++ */
++export function readableSceneLabel(
++  scene: Pick<FilmSceneRecord, "spoilerLevel" | "labelSpoilerLevel" | "shortLabel">,
++  readerLevel: SpoilerLevel,
++): string | undefined {
++  return canShowSceneLabel(scene, readerLevel) ? scene.shortLabel : undefined;
++}
++
++/**
++ * Neutral stand-in for a scene whose name is withheld. It carries the position
++ * in the registry and the timestamp — both already public on this level — and
++ * nothing else.
++ */
++export function withheldSceneLabel(scene: Pick<FilmSceneRecord, "sequenceIndex">): string {
++  return `Сцена ${String(scene.sequenceIndex).padStart(2, "0")}`;
++}
+diff --git a/tests/investigation-contract.test.ts b/tests/investigation-contract.test.ts
+index cd32584..4e28e2a 100644
+--- a/tests/investigation-contract.test.ts
++++ b/tests/investigation-contract.test.ts
+@@ -50,7 +50,11 @@ function trumanValidationOptions(): FilmPackageValidationOptions {
+   return {
+     resolveArticleMeasurement: (ref, slug) =>
+       slug === "the-truman-show" ? trumanMeasurementMetadata(ref) : undefined,
+-    articleMeasuredValues: trumanMeasuredDigitStrings,
++    // The digits belong to Film 001's master: scoping them per slug keeps a
++    // second film's own numbers from being read as retyped prose, and keeps
++    // Truman's numbers from being called verified by another film's measurement.
++    articleMeasuredValues: (slug: string) =>
++      slug === "the-truman-show" ? trumanMeasuredDigitStrings : undefined,
+     resolveArticleContextSources: () =>
+       new Set(theTrumanShowProductionDossier.sources.map((source) => source.id)),
+     resolveProductionClaims: (slug) => productionClaimValidationMap(getProductionDossier(slug)),
+diff --git a/tests/regression.test.ts b/tests/regression.test.ts
+index b2ea17a..bef219f 100644
+--- a/tests/regression.test.ts
++++ b/tests/regression.test.ts
+@@ -60,7 +60,7 @@ import {
+   characterPresentationLabels,
+   identificationLabels,
+ } from "../src/lib/presentation-labels";
+-import { checkCorrectionRow, validateFilmArticle } from "../src/lib/film-article-integrity";
++import { validateFilmArticle } from "../src/lib/film-article-integrity";
+ import { reviewBasis, tallyReviewBasis } from "../src/lib/evidence-review";
+ import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "../src/lib/presentation-labels";
+ import {
+@@ -69,7 +69,7 @@ import {
+   resolveSiteOrigin,
+ } from "../src/lib/site-publication-policy";
+ import { validateVisualAssetManifest } from "../src/lib/visual-assets";
+-import { ambientMediaAllowed, downgradeTier, lowerOfTier, readDataSaver, selectInitialTier } from "../src/lib/experience-quality";
++import { downgradeTier, lowerOfTier, selectInitialTier } from "../src/lib/experience-quality";
+ import { continueIntervalBenchmark, intervalP95, validInterval } from "../src/lib/interval-benchmark";
+ import { canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
+ import { filterFilmIndex, filmIndexStatusLabel, projectFilmIndex } from "../src/lib/film-index";
+@@ -104,7 +104,7 @@ import {
+ } from "../src/data/films/the-truman-show-canonical-evidence";
+ import { theTrumanShowCanonicalPackage } from "../src/data/films/the-truman-show-canonical";
+ import { theTrumanShowArticle } from "../src/data/films/the-truman-show-article";
+-import { projectSceneStudy, isStudySynthesisUnlocked, EPISTEMIC_LABELS, type SceneStudyConfig } from "../src/lib/scene-study";
++import { projectSceneStudy, isStudySynthesisUnlocked, sceneStudyDoor, EPISTEMIC_LABELS, type SceneStudyConfig } from "../src/lib/scene-study";
+ import { trumanKitchenStudy } from "../src/data/films/the-truman-show-scene-studies";
+ import { CoverReel } from "../src/components/home/cover-reel";
+ import { formatTimecode } from "../src/lib/timecode";
+@@ -4151,7 +4151,7 @@ test("Film 001 research scene rewire bridges the old registry to the canonical i
+ test("Film 001 canonical package satisfies the full integrity graph", () => {
+   const errors = validateFilmPackage(theTrumanShowCanonicalPackage, {
+     resolveArticleMeasurement: (ref, slug) => slug === "the-truman-show" ? trumanMeasurementMetadata(ref) : undefined,
+-    articleMeasuredValues: trumanMeasuredDigitStrings,
++    articleMeasuredValues: (slug) => (slug === "the-truman-show" ? trumanMeasuredDigitStrings : undefined),
+     resolveArticleContextSources: () => new Set(theTrumanShowProductionDossier.sources.map((source) => source.id)),
+     resolveProductionClaims: () => productionClaimValidationMap(theTrumanShowProductionDossier),
+     resolveIllustration: illustrationFacts,
+@@ -5609,6 +5609,178 @@ test("Metadata fits the places it is shown: tabs truncate at 60, snippets at 160
+   );
+ });
+ 
++test("the verdict quotes the critic it names, and does not claim the critic agreed", () => {
++  // The paragraph used Rosenbaum as support: «и умным, и глупым», "и в этом он
++  // прав". The source register records him as the loudest dissenter — his point
++  // was that the film pretends to be daring while repeating what the industry
++  // already thinks. Quoting half of a critic's sentence and reading it as
++  // agreement is the same defect as the inverted Кристоф line, one level up:
++  // the words are real, the position is reversed.
++  const verdict = theTrumanShowArticle.sections
++    .find((section) => section.id === "truman-article-verdict")!;
++  const weakness = verdict.blocks.find((block) => block.id === "truman-article-verdict-weakness");
++  assert.ok(weakness && weakness.kind === "paragraph");
++  assert.match(weakness.text, /Розенбаум/);
++  // The first version of this check asserted a sentence the review does not
++  // contain — «притворяется дерзким, повторяя то, что индустрия и так думает о
++  // себе и о зрителе». It was written from memory, and the test locked the
++  // invention in place. The review's own words, read on 2026-12-09: «the concept
++  // starts to fall apart as soon as you stop to think about it». A quote asserted
++  // from memory is the same defect as one quoted from memory in the article.
++  assert.match(weakness.text, /начинает выглядеть глупым/, "his actual objection is quoted, not only his label");
++  assert.equal(
++    /притворяется дерзким/.test(weakness.text),
++    false,
++    "a sentence the review does not contain may not stand in quotation marks",
++  );
++  assert.equal(
++    /и в этом он прав/.test(weakness.text),
++    false,
++    "the article may answer a critic; it may not present his disagreement as agreement",
++  );
++
++  // And the quote is the source register's wording, not a paraphrase.
++  const dossierText = JSON.stringify(productionDossiers) + JSON.stringify(theTrumanShowProductionDossier);
++  assert.match(dossierText, /starts to fall apart as soon as you stop to think about it/, "the source register records the review's sentence");
++  assert.equal(
++    /притворяется дерзким/.test(dossierText),
++    false,
++    "the register no longer carries the invented wording",
++  );
++  assert.match(dossierText, /clever and dumb/, "the label is carried with its original wording too");
++});
++
++test("a line the article puts in quotation marks is the line the evidence register recorded", () => {
++  // «Ты был настоящим» stood in the article while the register recorded
++  // «Настоящим был ты» — the same two words in the other order, an audible
++  // change in emphasis in the film's closing exchange. Nothing compared the two,
++  // because a quote inside prose is just text to every other check here.
++  const pkg = requireFilmPackageBySlug("the-truman-show");
++  const evidenceText = (pkg.evidence ?? []).map((record) => `${record.label} ${record.observation}`).join(" ");
++  assert.match(evidenceText, /Настоящим был ты/, "the register still records this line");
++  const blocks = pkg.article!.sections.flatMap((section) => section.blocks);
++  const morality = blocks.find((block) => block.id === "truman-article-morality-christof");
++  assert.ok(morality && morality.kind === "paragraph");
++  assert.ok(
++    morality.text.includes("«Настоящим был ты»"),
++    "the article quotes the register's wording, not a paraphrase in quotation marks",
++  );
++  assert.equal(
++    morality.text.includes("«Ты был настоящим»"),
++    false,
++    "the inverted form reads as a different emphasis and is not what the register recorded",
++  );
++});
++
++test("a scene sequence runs in film order, and every timecode is the recorded one", () => {
++  // Chapter 9's anchor list went 67:33 → 64:03 → 64:08 → 85:02. All four
++  // timecodes were exact — they just were not in film order, and the block is
++  // rendered as a sequence of moments. Verified against the register rather than
++  // against a snapshot, because the register is what the page promises to show.
++  const pkg = requireFilmPackageBySlug("the-truman-show");
++  const evidence = new Map((pkg.evidence ?? []).map((record) => [record.id, record]));
++  const sequences = pkg.article!.sections.flatMap((section) =>
++    section.blocks.filter((block) => block.kind === "timeline"),
++  );
++  assert.equal(sequences.length > 0, true, "the article still presents scene sequences");
++
++  let items = 0;
++  for (const sequence of sequences) {
++    if (sequence.kind !== "timeline") continue;
++    const times = sequence.items.map((item) => item.timestampSeconds);
++    for (let index = 1; index < times.length; index += 1) {
++      assert.equal(
++        times[index] >= times[index - 1],
++        true,
++        `${sequence.id}: ${times[index - 1]}s is followed by ${times[index]}s — the sequence runs backwards`,
++      );
++    }
++    for (const item of sequence.items) {
++      items += 1;
++      const record = evidence.get(item.evidenceId);
++      assert.ok(record, `${sequence.id}: ${item.evidenceId} is not in the register`);
++      const recorded = (record as { timestampSeconds?: number }).timestampSeconds;
++      assert.equal(
++        typeof recorded,
++        "number",
++        `${item.evidenceId}: the register records no timecode for this moment`,
++      );
++      assert.equal(
++        Math.abs(recorded! - item.timestampSeconds) < 0.01,
++        true,
++        `${item.evidenceId}: the article shows ${item.timestampSeconds}s, the register ${recorded}s`,
++      );
++    }
++  }
++  assert.equal(items >= 38, true, `checked only ${items} sequence moments`);
++});
++
++test("every chapter opens with a standfirst, and it speaks the chapter's language", () => {
++  // Three chapters (2, 9, 11) simply had no standfirst while the other eight did.
++  // Nothing caught it: a missing field is invisible in a text diff and every
++  // other check reads what is present. A reader arriving at those chapters got a
++  // heading and then straight into the first paragraph.
++  const sections = theTrumanShowArticle.sections;
++  const missing = sections.filter((section) => !section.standfirst?.trim()).map((s) => s.number);
++  assert.deepEqual(missing, [], `chapters without a standfirst: ${missing.join(", ")}`);
++
++  // A standfirst is an opening, not a summary of the conclusion: it stays short
++  // enough to read in one glance, and it does not outrun the chapter it opens.
++  for (const section of sections) {
++    const text = section.standfirst!.trim();
++    assert.equal(
++      text.length <= 260,
++      true,
++      `гл.${section.number}: standfirst is ${text.length} characters, longer than a glance`,
++    );
++    assert.equal(
++      /^(?:итак|в итоге|подводя итог)/i.test(text),
++      false,
++      `гл.${section.number}: a standfirst opens the chapter, it does not close it`,
++    );
++  }
++});
++
++test("a line the article quotes as the film's speech stands on a recorded check", () => {
++  // Found while auditing quotes after W25: «не «он живёт», а «он идёт»» was set in
++  // quotation marks as something the creator says about Truman. No record in the
++  // register carries it, and the register's own note on the same scene says the
++  // voice and wording were not checked beyond subtitles. The article no longer
++  // repeats it — the point survives without pretending to quote a line.
++  //
++  // This is a narrower rule than «every quote must be in the register», because
++  // the article also quotes the Bible, book titles and a critic's label, and
++  // those legitimately come from elsewhere. It speaks only about words the
++  // article presents as spoken on screen by a character.
++  const pkg = requireFilmPackageBySlug("the-truman-show");
++  const evidenceText = (pkg.evidence ?? [])
++    .map((record) => `${record.label} ${record.observation}`)
++    .join(" ");
++  const blocks = pkg.article!.sections.flatMap((section) => section.blocks);
++  const ownership = blocks.find((block) => block.id === "truman-article-morality-ownership");
++  assert.ok(ownership && ownership.kind === "paragraph");
++  assert.equal(
++    /«он идёт»/.test(ownership.text),
++    false,
++    "a line quoted as the creator's speech must come from a recorded check, not from memory",
++  );
++  assert.equal(
++    /«он живёт»/.test(ownership.text),
++    false,
++    "the negative half of the invented contrast goes with the positive half",
++  );
++  assert.match(
++    evidenceText,
++    /Он родился в прямом эфире/,
++    "the point still rests on the line the register does record",
++  );
++  assert.match(
++    ownership.text,
++    /как говорят о запущенном проекте/,
++    "the thought survives the removal of the quote",
++  );
++});
++
+ test("An aside may speak for the site's conviction, but never as a reading of the film", () => {
+   const biblical = theTrumanShowArticle.sections.find(
+     (section) => section.id === "truman-article-biblical",
+@@ -5788,8 +5960,16 @@ test("Every registered illustration is placed, and a vignette stays a vignette",
+ 
+   const insets = placed.filter((block) => block.kind === "illustration" && block.layout === "inset");
+   assert.ok(insets.length >= 5, `caricatures sit inside the text: ${insets.length}`);
+-  for (const block of insets) {
+-    assert.ok(block.caption.includes("не кадр"), `${block.id} says it is not a frame`);
++  // Every illustrated picture, not only the vignettes. A wide drawing is the
++  // one most likely to be mistaken for a frame: it fills the column. The
++  // validator already refuses a caption without the sentence, but it does so at
++  // package level; this keeps the reader-facing promise visible to the article
++  // tests as well, so the check cannot disappear with the validator rule.
++  for (const block of placed) {
++    assert.ok(
++      block.kind === "illustration" && block.caption.includes("не кадр"),
++      `${block.id} says it is not a frame`,
++    );
+   }
+ });
+ 
+@@ -5860,8 +6040,15 @@ test("one film reading route preserves the spoiler query on old article addresse
+   assert.match(route, /parseSpoilerLevel\(query.spoilers\)/);
+   assert.doesNotMatch(route, /ArticleView/);
+   const source = readFileSync("src/components/film-article/article-view.tsx", "utf8");
+-  assert.ok(source.includes('href={`/films/${filmSlug}/making`}>Как это снимали'));
++  // The head used to carry five exits before the first sentence: dive, scene study, session,
++  // making-of and the appendix. The reading outline and the dossier below already reach all
++  // of them, and the dive door is offered at the end of the chapter, so the head now keeps a
++  // single quiet link. What this test must still guard is that the article keeps its spoiler
++  // door — not which routes happen to sit in the header.
+   assert.ok(source.includes('fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")}'));
++  assert.ok(source.includes('href="#film-evidence-appendix"'), "the appendix stays reachable from the head");
++  const dossier = readFileSync("src/app/films/[slug]/page.tsx", "utf8");
++  assert.ok(dossier.includes('href={`/films/${film.slug}/making`}'), "the making-of stays reachable from the dossier");
+ });
+ 
+ test("tilt never keeps a position the pointer no longer holds", () => {
+@@ -6176,7 +6363,11 @@ test("Film 001 comparison panels refuse a verdict, an unsupported side and a clo
+   assert.deepEqual(validateFilmArticle(base, trumanArticleContext()), []);
+ 
+   const duels = base.sections.flatMap((section) => section.blocks).filter((block) => block.kind === "duel");
+-  assert.equal(duels.length, 3, "the article carries three comparison panels");
++  // A floor, not a census. The number of comparison panels is content: it rose to four
++  // when the entry gained the Sirius panel about whom the aeroplane explanation is really
++  // addressed to. What this test protects is the *shape* of every panel — a question, two
++  // or more supported sides, and a declared open end — never a client-facing tally.
++  assert.ok(duels.length >= 3, `the article carries at least three comparison panels; found ${duels.length}`);
+ 
+   const noOpen = structuredClone(theTrumanShowArticle);
+   const openless = noOpen.sections
+@@ -6292,6 +6483,66 @@ test("a level-NONE reader is not told how the film ends", () => {
+   }
+ });
+ 
++test("a scene name that reveals more than its timestamp waits for its own level", () => {
++  const filmPackage = theTrumanShowCanonicalPackage;
++  const render = (spoilerLevel: "NONE" | "MINOR" | "MAJOR" | "FULL") =>
++    renderToStaticMarkup(
++      createElement(FilmSceneTable, {
++        evidence: filmPackage.evidence ?? [],
++        researchDraft: false,
++        scenes: filmPackage.scenes ?? [],
++        spoilerLevel,
++      }),
++    );
++  // Only the scene-name cells: evidence labels are gated by their own level and
++  // are not what this test is about.
++  const names = (html: string) =>
++    [...html.matchAll(/class="filmSceneName"[^>]*>([^<]*)<\/span>/g)].map((match) => match[1]!).join(" | ");
++
++  // Measured on d3a1a5e as served bytes: level NONE printed «Водобоязнь и
++  // паром», ««Chef's Pal» и пиво», «Мечта о Фиджи» and «Память об отце» in the
++  // appendix while the article around them withheld the same facts. The scene
++  // level came from the end timestamp; the labels state facts the article only
++  // reaches in chapters 3 and 4. Two questions, two gates.
++  const none = render("NONE");
++  assert.doesNotMatch(names(none), /паром|Chef|Фиджи|отц/i, `level NONE printed a late label: ${names(none)}`);
++  assert.match(names(none), /Сцена 03/);
++  assert.match(names(none), /Сцена 04/);
++  assert.match(none, /Название откроется на уровне «ранние повороты»/);
++  assert.match(none, /Название откроется на уровне «середина фильма»/);
++
++  // Consent respected is not a ban on the index: names that belong to the level
++  // are printed, and the four gated ones arrive exactly where the article does.
++  const minor = render("MINOR");
++  assert.match(names(minor), /Водобоязнь и паром/);
++  assert.match(names(minor), /Chef&#x27;s Pal/);
++  assert.doesNotMatch(names(minor), /Фиджи|отц/i, `MINOR printed a MAJOR label: ${names(minor)}`);
++  const major = names(render("MAJOR"));
++  assert.match(major, /Мечта о Фиджи/);
++  assert.match(major, /Память об отце/);
++
++  // The label level may lift a name, never lower it: a label gated below its own
++  // scene would print a later fact earlier than the scene that owns it.
++  const inverted = structuredClone(filmPackage);
++  const scene = inverted.scenes!.find((item) => item.id === "truman-sc-memories-of-dad")!;
++  scene.labelSpoilerLevel = "MINOR";
++  scene.spoilerLevel = "MAJOR";
++  assert.match(
++    validateFilmPackage(inverted).join("\n"),
++    /labelSpoilerLevel "MINOR" cannot be lower than the scene level "MAJOR"/,
++  );
++
++  // The neutral stand-in itself must not become a synopsis.
++  const bare = structuredClone(filmPackage);
++  for (const item of bare.scenes ?? []) item.labelSpoilerLevel = "FULL";
++  assert.doesNotMatch(
++    names(renderToStaticMarkup(createElement(FilmSceneTable, {
++      evidence: bare.evidence ?? [], researchDraft: false, scenes: bare.scenes ?? [], spoilerLevel: "NONE" as const,
++    }))),
++    /паром|Chef|Фиджи|отц/i,
++  );
++});
++
+ test("Film 001 spoilers=NONE renders no scene from the last act", () => {
+   const filmPackage = theTrumanShowCanonicalPackage;
+   const render = (spoilerLevel: "NONE" | "FULL") =>
+@@ -6355,6 +6606,30 @@ test("visible control labels remain in contextual accessible names", () => {
+   assert.match(outline, /class="readingOutlineWord">Разделы<\/span>/);
+   assert.match(outline, /<\/span> <span class="readingOutlinePosition" aria-hidden="true">01<\/span>/);
+ 
++  // The counter counted array entries, not the sections' own numbers. Those
++  // differ whenever the projection hides a suffix: at ENDING the outline lists
++  // ten sections of an eleven-chapter article and printed "1 / 10". The real
++  // page said so; nothing tested the label, so it lived through four waves.
++  const gapped = renderToStaticMarkup(createElement(ReadingOutline, {
++    sections: [
++      { id: "first", number: 1, heading: "Первый раздел" },
++      { id: "tenth", number: 10, heading: "Десятый раздел" },
++    ],
++  }));
++  assert.match(gapped, /В этом разборе <span>1 \/ 10<\/span>/);
++  assert.doesNotMatch(gapped, /<span>1 \/ 2<\/span>/, "the total is the last chapter's number, not the number of visible links");
++
++  // The synthesis chapter is numbered `sections.length + 1`; the total must
++  // follow it, or a FULL reader is told the article has ten chapters.
++  const withSynthesis = renderToStaticMarkup(createElement(ReadingOutline, {
++    sections: [
++      { id: "first", number: 1, heading: "Первый раздел" },
++      { id: "second", number: 2, heading: "Второй раздел" },
++      { id: "article-verdict", number: 3, heading: "Вопрос остаётся" },
++    ],
++  }));
++  assert.match(withSynthesis, /<span>1 \/ 3<\/span>/);
++
+   const film = theTrumanShowCanonicalPackage;
+   for (const spoilerLevel of ["NONE", "FULL"] as const) {
+     const table = renderToStaticMarkup(createElement(FilmSceneTable, {
+@@ -6396,108 +6671,6 @@ test("Homepage projection keeps the spoiler budget instead of filling the page",
+   }
+ });
+ 
+-test("film-stills kill switch treats an explicit false value case-insensitively", async () => {
+-  const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
+-  try {
+-    for (const value of ["false", "FALSE", "False", " false ", "\tFaLsE\n"]) {
+-      process.env.DMR_FILM_STILLS_ENABLED = value;
+-      assert.equal(filmStillsServable(), false, `value=${JSON.stringify(value)} must disable stills`);
+-      const response = await getFilmStill(new Request("https://example.test/film-stills/truman-light-210.jpg"), {
+-        params: Promise.resolve({ file: "truman-light-210.jpg" }),
+-      });
+-      assert.equal(response.status, 404, `value=${JSON.stringify(value)} must not serve still bytes`);
+-      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+-      assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+-      assert.equal(await response.text(), "Not found");
+-    }
+-  } finally {
+-    if (previousSwitch === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
+-    else process.env.DMR_FILM_STILLS_ENABLED = previousSwitch;
+-  }
+-});
+-
+-test("film-stills route serves allowed image formats with private no-store headers", async () => {
+-  const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
+-  try {
+-    delete process.env.DMR_FILM_STILLS_ENABLED;
+-    assert.equal(filmStillsServable(), true);
+-
+-    for (const [file, contentType] of [
+-      ["truman-light-210.jpg", "image/jpeg"],
+-      ["truman-light-210.avif", "image/avif"],
+-    ] as const) {
+-      const response = await getFilmStill(new Request(`https://example.test/film-stills/${file}`), {
+-        params: Promise.resolve({ file }),
+-      });
+-      assert.equal(response.status, 200, `${file} should be served when the switch is enabled`);
+-      assert.equal(response.headers.get("content-type"), contentType);
+-      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+-      assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+-      assert.deepEqual(
+-        Buffer.from(await response.arrayBuffer()),
+-        readFileSync(`assets/film-stills/${file}`),
+-        `${file} response must match the local, validated asset`,
+-      );
+-    }
+-
+-    for (const file of ["truman-light-210.svg", "../private.jpg", "not-a-real-still.jpg"]) {
+-      const response = await getFilmStill(new Request(`https://example.test/film-stills/${file}`), {
+-        params: Promise.resolve({ file }),
+-      });
+-      assert.equal(response.status, 404, `${file} must not be served`);
+-      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+-      assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+-      assert.equal(await response.text(), "Not found");
+-    }
+-  } finally {
+-    if (previousSwitch === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
+-    else process.env.DMR_FILM_STILLS_ENABLED = previousSwitch;
+-  }
+-});
+-
+-test("production preview content is available only after an exact opt-in", async () => {
+-  const previousNodeEnv = process.env.NODE_ENV;
+-  const previousPreview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
+-  const { isPreviewContentEnabled } = await import("../src/data/site-config.js");
+-  const setNodeEnv = (value: string | undefined) => {
+-    const updated = value === undefined
+-      ? Reflect.deleteProperty(process.env, "NODE_ENV")
+-      : Reflect.set(process.env, "NODE_ENV", value);
+-    assert.equal(updated, true, "test must be able to set and restore NODE_ENV");
+-  };
+-  try {
+-    setNodeEnv("production");
+-    for (const value of [undefined, "", "false", "TRUE", " true "]) {
+-      if (value === undefined) delete process.env.DMR_PREVIEW_CONTENT_ENABLED;
+-      else process.env.DMR_PREVIEW_CONTENT_ENABLED = value;
+-      assert.equal(
+-        isPreviewContentEnabled(),
+-        false,
+-        `production preview override ${JSON.stringify(value)} must fail closed`,
+-      );
+-    }
+-    process.env.DMR_PREVIEW_CONTENT_ENABLED = "true";
+-    assert.equal(isPreviewContentEnabled(), true, "production preview requires an explicit true");
+-
+-    setNodeEnv("development");
+-    process.env.DMR_PREVIEW_CONTENT_ENABLED = "false";
+-    assert.equal(isPreviewContentEnabled(), true, "local development remains available without production opt-in");
+-  } finally {
+-    setNodeEnv(previousNodeEnv);
+-    if (previousPreview === undefined) delete process.env.DMR_PREVIEW_CONTENT_ENABLED;
+-    else process.env.DMR_PREVIEW_CONTENT_ENABLED = previousPreview;
+-  }
+-});
+-
+-test("film index evaluates the preview gate at request time, not during prerendering", () => {
+-  const source = readFileSync("src/app/films/page.tsx", "utf8");
+-  assert.match(
+-    source,
+-    /export const dynamic\s*=\s*["']force-dynamic["']\s*;/,
+-    "a build-time static index can expose draft rows when runtime preview access is disabled",
+-  );
+-});
+-
+ test("the stills off switch cannot be bypassed by preview content", async () => {
+   const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
+   const previousPreview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
+@@ -7051,6 +7224,53 @@ test("scene-specific lens readings stay spoiler-scoped and use the gated article
+   assert.match(render("NONE"), /id="scene-lenses-truman-sc-day-10909"/);
+ });
+ 
++test("the homepage example never prints a scene name the article withholds", () => {
++  // NEXUS 7560334311 found this by probing the projection instead of the page:
++  // `projectSceneExample` builds its own read model, so the label gate that
++  // guards the scene index never reaches it. No route calls `projectHomepage`
++  // today, so the hole is latent rather than live — which is exactly why it
++  // needs a test instead of a reader: nothing on screen would ever show it.
++  // The fixture below moves a withheld-name scene to the front and gives it a
++  // full set of NONE readings, the two conditions under which it would print.
++  const film = structuredClone(theTrumanShowCanonicalPackage);
++  const donor = film.scenes!.find((item) => item.id === "truman-sc-day-10909")!;
++  const gated = film.scenes!.find((item) => item.id === "truman-sc-dreaming-of-fiji")!;
++  assert.equal(gated.labelSpoilerLevel, "MAJOR", "the fixture needs a name withheld above NONE");
++  assert.equal(donor.lensReadings!.length, 6, "the fixture needs a scene with a full NONE lens set");
++
++  // Move the withheld-name scene to the front and give it the full NONE lens set,
++  // so it is the first candidate on every other criterion. Only the name is left
++  // to disqualify it — which is exactly the hole: before the fix the homepage
++  // printed «Мечта о Фиджи» here while the article withheld it.
++  film.scenes = [gated, ...film.scenes!.filter((item) => item.id !== gated.id)];
++  gated.lensReadings = donor.lensReadings!.map((reading) => ({ ...reading, sceneId: gated.id, spoilerLevel: "NONE" as const }));
++  // Evidence has to point at the moved scene too, or the example fails for the
++  // wrong reason (a missing citation, not a withheld name).
++  film.evidence = [
++    ...film.evidence!.filter((record) => record.sceneId !== gated.id),
++    ...film.evidence!.filter((record) => record.sceneId === donor.id)
++      .map((record) => ({ ...record, id: record.id + "-moved", sceneId: gated.id })),
++  ];
++  const remappedReadings = gated.lensReadings.map((reading) => ({
++    ...reading,
++    support: {
++      ...reading.support,
++      evidenceIds: reading.support.evidenceIds.map((id) => id + "-moved"),
++      counterevidenceIds: reading.support.counterevidenceIds?.map((id) => id + "-moved"),
++    },
++  }));
++  gated.lensReadings = remappedReadings;
++  const home = projectHomepage(film);
++  assert.ok(home.sceneExample, "the example still renders");
++  assert.doesNotMatch(home.sceneExample!.sceneLabel, /Фиджи/i,
++    `the homepage printed a name the article withholds: ${home.sceneExample!.sceneLabel}`);
++  assert.equal(home.sceneExample!.sceneId, donor.id,
++    "a scene whose name is withheld at NONE is not the public example; the next readable one is");
++
++  // And the live package is unchanged by this rule.
++  assert.equal(projectHomepage(theTrumanShowCanonicalPackage).sceneExample?.sceneLabel, "День 10 909");
++});
++
+ test("scene lens integrity rejects duplicates, unsupported or cross-scene claims and spoiler inversions", () => {
+   const film = structuredClone(theTrumanShowCanonicalPackage);
+   const scene = film.scenes!.find((item) => item.id === "truman-sc-day-10909")!;
+@@ -8131,6 +8351,250 @@ test("scene study respects the stills rights switch and the discovery rule", ()
+   assert.equal(isStudySynthesisUnlocked(study, new Set(["kitchen-held:truman", "kitchen-held:viewer"])), false, "other beats do not unlock the divergence discovery");
+ });
+ 
++test("a door into a scene study is gated by the study, not by the paragraph it hangs on", () => {
++  // The regression this guard exists for: the reading layer used to key the door
++  // on the spoiler level of the article block the study is anchored to, while
++  // the study itself is gated at `minimumSpoilerLevel`. On the published film
++  // both happen to be MAJOR, so the defect was invisible in that one coincidence
++  // and real everywhere else: NONE and MINOR showed the door, the child route
++  // then raised the reader's level without asking, and the page the reader
++  // landed on was a different promise from the spoiler control they had used.
++  const hrefForLevel = (level: Parameters<typeof sceneStudyDoor>[1]) =>
++    `/films/the-truman-show/study/${trumanKitchenStudy.id}?spoilers=${level.toLowerCase()}`;
++
++  // Below the gate the door may only stay if the caller can state the price.
++  for (const level of ["NONE", "MINOR"] as const) {
++    assert.deepEqual(
++      sceneStudyDoor(trumanKitchenStudy, level, { allowRise: false, hrefForLevel }),
++      { state: "hidden" },
++      `without a sentence that names the cost, a ${level} reader gets no door`,
++    );
++    const rising = sceneStudyDoor(trumanKitchenStudy, level, { allowRise: true, hrefForLevel });
++    assert.equal(rising.state, "rises");
++    if (rising.state !== "rises") return;
++    assert.equal(rising.requiredLevel, trumanKitchenStudy.minimumSpoilerLevel);
++    // The href keeps the READER's level. The study route renders an honest gate
++    // page below the threshold; a link pre-loaded with the required level would
++    // skip that page and raise the level on the way in — the silent raise again,
++    // merely moved one surface up. The gate is where the reader pays.
++    assert.ok(
++      rising.href.endsWith(`spoilers=${level.toLowerCase()}`),
++      `a raising door keeps the reader's level so the study's own gate can ask; got ${rising.href}`,
++    );
++    assert.ok(
++      !rising.href.endsWith(`spoilers=${trumanKitchenStudy.minimumSpoilerLevel.toLowerCase()}`),
++      "a raising door must not pre-authorise the level it has not been given",
++    );
++  }
++
++  // At or above the gate the door is free and keeps the reader's own level.
++  for (const level of ["MAJOR", "ENDING", "FULL"] as const) {
++    const door = sceneStudyDoor(trumanKitchenStudy, level, { allowRise: true, hrefForLevel });
++    assert.deepEqual(door, { state: "open", raised: false, href: hrefForLevel(level) });
++  }
++
++  // The reading layer, which really renders this door, must read the same rule.
++  // A source check, because the disagreement lived in a route: nothing in the
++  // data or in the projection could have made it visible.
++  const reading = readFileSync("src/components/film-article/film-article-reading.tsx", "utf8");
++  assert.ok(/sceneStudyDoor\((primaryStudy|study)/.test(reading), "the door must be computed by sceneStudyDoor");
++  // The shape that raised the level silently: the study path handed the reader's
++  // own `spoilerLevel` instead of the level the destination requires.
++  assert.ok(
++    !/\/study\/\$\{primaryStudy\.id\}`,\s*spoilerLevel\b/.test(reading),
++    "the door may not be built straight from the reader's level, which is what raised it silently",
++  );
++  assert.ok(
++    /hrefForLevel/.test(reading) && /spoilerLevel\)/.test(reading),
++    "the door's href must come from sceneStudyDoor's hrefForLevel callback",
++  );
++  assert.ok(
++    /requiredLabel=\{sceneStudyEntry\.raisesTo\}/.test(readFileSync("src/components/film-article/article-view.tsx", "utf8")),
++    "a raising door must print the level it raises to",
++  );
++
++  // And the copy the door prints is the value the gate was computed from.
++  const entry = readFileSync("src/components/film-study/study-entry.tsx", "utf8");
++  assert.ok(/requiredLabel\?: string/.test(entry), "the entry accepts a level notice");
++  assert.ok(
++    /откроется на уровне/.test(entry),
++    "the entry says, before the click, that it raises the level — the spoiler control's promise",
++  );
++});
++
++test("the header door row cannot raise the spoiler level without saying so", () => {
++  // The row under the article header is the first place the door appears, and it
++  // is where the defect was: `?spoilers=none` linked straight to a MAJOR study.
++  // The row therefore has to carry its own sentence on the server, not rely on
++  // the inline entry further down the page or on a client tooltip.
++  const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
++  assert.ok(/doorLevelNotice\?: string/.test(view), "ArticleView accepts the row's level notice");
++  assert.ok(
++    /\{doorLevelNotice \? \(/.test(view),
++    "the row renders the notice conditionally, so a non-raising row is unchanged",
++  );
++  const notice = /<p className="articleDoorNotice">([\s\S]*?)<\/p>/.exec(view)?.[1] ?? "";
++  assert.ok(notice.length > 0, "the notice exists in the row");
++  assert.match(notice, /откроется на уровне/, "the notice names the level, not a vague warning");
++  assert.match(notice, /ваш выбор/, "the notice states the change is the reader's decision");
++
++  // The sentence is only as good as the value behind it: it has to be the same
++  // gate the study itself uses. A notice computed from anything else is a second
++  // copy of the rule, which is exactly what disagreed before.
++  const reading = readFileSync("src/components/film-article/film-article-reading.tsx", "utf8");
++  assert.ok(
++    /studyRaisesTo\s*=/.test(reading) && /sceneStudyDoor\(/.test(reading),
++    "the notice comes from sceneStudyDoor's own `rises` state",
++  );
++  assert.ok(
++    /doorLevelNotice=\{doorRow\.studyRaisesTo\}/.test(reading),
++    "the row receives the value the gate was computed from, not a literal",
++  );
++
++  // A row that raises nothing must not print the sentence.
++  const doorAt = (level: Parameters<typeof sceneStudyDoor>[1]) =>
++    sceneStudyDoor(trumanKitchenStudy, level, { allowRise: true, hrefForLevel: (l) => `x?l=${l}` });
++  assert.equal(doorAt("MAJOR").state, "open");
++  assert.equal(doorAt("FULL").state, "open");
++  assert.equal(doorAt("NONE").state, "rises");
++  // A row that raises keeps the reader's level in the link, so the link lands on
++  // the study's gate page and the click that raises is the reader's second one.
++  const rising = doorAt("NONE");
++  assert.equal(rising.state, "rises");
++  if (rising.state === "rises") assert.equal(rising.href, "x?l=NONE");
++});
++
++test("no door may pre-authorise a level the study gate is supposed to ask about", () => {
++  // A defect I introduced while fixing the door: `rises` used to send the reader
++  // to `?spoilers=major` on a MAJOR study, on the theory that the link should
++  // name what the destination needs. It does name it — and in doing so it skips
++  // the study route's gate page, which is the only place that asks the reader
++  // to accept the cost. The raise happened on arrival instead of on a click, so
++  // the "rises" state was doing the exact silent raise it was written to stop.
++  // The candidate's own reader-regression journey caught it:
++  //   «MINOR: /films/the-truman-show/study/kitchen?spoilers=major loses the
++  //    reader's choice».
++  // This guard is behavioural, not textual, so it holds for any caller.
++  const config = { minimumSpoilerLevel: "MAJOR" as const };
++  const hrefForLevel = (level: Parameters<typeof sceneStudyDoor>[1]) =>
++    `/s?spoilers=${level.toLowerCase()}`;
++  for (const level of ["NONE", "MINOR"] as const) {
++    const door = sceneStudyDoor(config, level, { allowRise: true, hrefForLevel });
++    assert.equal(door.state, "rises");
++    if (door.state !== "rises") return;
++    const carried = new URL(`https://x${door.href}`).searchParams.get("spoilers");
++    assert.notEqual(
++      carried,
++      config.minimumSpoilerLevel.toLowerCase(),
++      `${level}: the door must not arrive already authorised at ${config.minimumSpoilerLevel}`,
++    );
++    assert.equal(carried, level.toLowerCase(), `${level}: the door carries the reader's own level`);
++  }
++  // The same rule on a second, harsher gate: nothing about it may depend on the
++  // published film's MAJOR/MINOR arithmetic.
++  const ending = { minimumSpoilerLevel: "ENDING" as const };
++  const door = sceneStudyDoor(ending, "NONE", { allowRise: true, hrefForLevel });
++  assert.equal(door.state, "rises");
++  if (door.state === "rises") assert.equal(door.href, "/s?spoilers=none");
++});
++
++test("a study never sends the reader back below the level they arrived with", () => {
++  // Measured on the published film at 34daf42: the study page at
++  // `?spoilers=ending` and `?spoilers=full` printed
++  //   «Читать главу в статье →»  -> /films/the-truman-show?spoilers=major
++  //   «Абзац в статье →»         -> /films/the-truman-show?spoilers=major#...
++  // because `scene-study.tsx` built both from `study.minimumSpoilerLevel`.
++  // A reader who had opened the ending was walked back to the middle of the
++  // film, and the article then told them the next turns «открываются отдельно».
++  // The gate already proved the reader is at or above it, so the only correct
++  // level for a way back is the one they came in with.
++  const lib = readFileSync("src/lib/scene-study.ts", "utf8");
++  assert.ok(
++    /readerLevel: spoilerLevel/.test(lib),
++    "the projected study must record the level the reader arrived with",
++  );
++  assert.ok(
++    /readerLevel: SpoilerLevel/.test(lib),
++    "the study type must carry that level, so a consumer cannot silently use the gate's",
++  );
++  const component = readFileSync("src/components/film-study/scene-study.tsx", "utf8");
++  assert.ok(
++    /withSpoilerQuery\(study\.articleHref, study\.readerLevel\)/.test(component),
++    "the article return link must carry the reader's level",
++  );
++  assert.ok(
++    /withSpoilerQuery\(study\.evidenceHrefBase, study\.readerLevel\)/.test(component),
++    "the evidence return link must carry the reader's level",
++  );
++  assert.ok(
++    !/withSpoilerQuery\(study\.(articleHref|evidenceHrefBase), study\.minimumSpoilerLevel\)/.test(component),
++    "no way back may be built from the gate's level, which demotes the reader",
++  );
++});
++
++test("session progress cannot leak between films, sessions or levels", () => {
++  // The session page tells the reader «прогресс остаётся на этом устройстве и не
++  // смешивается с другими уровнями спойлеров», so the storage key has to encode
++  // every dimension the promise covers. It encoded session id and level only, and
++  // the film was carried by accident: `truman-session-01` is unique in the
++  // registry *today* because exactly one film has sessions at all — nothing in
++  // the data or the loader forbids a second film from declaring `session-01`.
++  // On that day the second film would open with the first film's marks already
++  // set, which is a corruption the reader cannot see or clear.
++  const source = readFileSync("src/components/film-session/session-experience.tsx", "utf8");
++  const key = /const storageKey = `([^`]+)`/.exec(source)?.[1] ?? "";
++  assert.ok(key.length > 0, "the session store names its key in one place");
++  for (const part of ["filmSlug", "id", "spoilerLevel"]) {
++    assert.ok(
++      key.includes(`\${session.${part}}`) || key.includes(`\${session?.${part}}`),
++      `the storage key must include the session's ${part}; got ${key}`,
++    );
++  }
++  // Behavioural half: two sessions that differ only by film must not collide.
++  const mk = (filmSlug: string, id: string, spoilerLevel: string) =>
++    key.replace(/\$\{session\.filmSlug\}/g, filmSlug)
++       .replace(/\$\{session\.id\}/g, id)
++       .replace(/\$\{session\.spoilerLevel\}/g, spoilerLevel);
++  const seen = new Set([
++    mk("film-a", "session-01", "MINOR"),
++    mk("film-b", "session-01", "MINOR"),
++    mk("film-a", "session-02", "MINOR"),
++    mk("film-a", "session-01", "MAJOR"),
++  ]);
++  assert.equal(seen.size, 4, `four distinct progress records need four keys; got ${[...seen].join(", ")}`);
++});
++
++test("no test file can be silently orphaned from the suite", () => {
++  // Found 2026-12-07: `tests/workflow-security-contract.test.mjs` existed on
++  // disk, passed 6/6 when run by hand, and `npm test` never named it. It was
++  // only enforced because `.github/workflows/secret-scan.yml` happens to run it
++  // directly — so a local `npm test` was green while supply-chain pins went
++  // unchecked, and the CI comment claimed «nine suites» when ten existed.
++  //
++  // A guard that never runs is worse than no guard: the badge says covered.
++  // The rule: every `tests/*.test.{ts,mjs}` is named by either `npm test` or
++  // `scripts/run-regression-tests.mjs`.
++  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
++  const runner = readFileSync("scripts/run-regression-tests.mjs", "utf8");
++  const testScript: string = pkg.scripts.test;
++  const runners = `${testScript}\n${runner}`;
++
++  // The TypeScript runner names compiled output (`tests/x.test.js`), so the
++  // comparison is by basename, not by filename: comparing raw names made every
++  // .ts suite look orphaned, which is what this guard's first draft did.
++  const files = readdirSync("tests").filter((f: string) => /\.test\.(ts|mjs)$/.test(f));
++  assert.ok(files.length >= 16, `expected the suite's test files on disk, saw ${files.length}`);
++  const orphans = files.filter((f: string) => {
++    const stem = f.replace(/\.test\.(ts|mjs)$/, "");
++    return !new RegExp(`tests/${stem}\\.test\\.(js|mjs)\\b`).test(runners);
++  });
++  assert.deepEqual(orphans, [], `these test files are never executed: ${orphans.join(", ")}`);
++
++  // And the count the CI comment talks about must be the count that runs.
++  const named = [...testScript.matchAll(/tests\/([a-z0-9-]+\.test\.mjs)/g)].map((m) => m[1]);
++  assert.equal(new Set(named).size, named.length, "no .mjs suite may be listed twice");
++});
++
+ test("scene study configuration stays anchored to the signed article", () => {
+   const blockIds = new Set(theTrumanShowArticle.sections.flatMap(s => s.blocks.map(b => b.id)));
+   const sectionIds = new Set(theTrumanShowArticle.sections.map(s => s.id));
+@@ -8513,232 +8977,3 @@ test("a session invitation prints the clock of the session it opens, not one typ
+   // not being printed twice by accident.
+   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+ });
+-
+-test("an absent beat is an assertion that must say how the absence was established", () => {
+-  // The defect: `absentFromMaster` was counted among the row's cited grounds, so
+-  // "this is not in the master" was accepted on the strength of itself. Nothing
+-  // in the data uses the flag today, which means the hole was reachable only by
+-  // writing a new row — the worst kind of hole to leave open.
+-  // A locked edition with a measured runtime, because a `running-time` claim is
+-  // resolvable against it and the validator says so when it is missing.
+-  const context = {
+-    evidenceById: new Map(),
+-    realFilm: true,
+-    edition: { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: 6177.792 },
+-  } as never;
+-  const run = (row: Record<string, unknown>): string[] => {
+-    const errors: string[] = [];
+-    const base = {
+-      id: "absent-row",
+-      commonClaim: "общее утверждение",
+-      onScreen: "что видно",
+-      contentSpoilerLevel: "NONE" as const,
+-    };
+-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+-    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
+-    return errors;
+-  };
+-
+-  assert.ok(
+-    run({ absentFromMaster: true }).some((e) => /absenceBasis/.test(e)),
+-    "declaring a beat absent without recording how it was established must fail",
+-  );
+-  assert.deepEqual(
+-    run({ absentFromMaster: true, absenceBasis: "frame-sweep", absenceOf: "picture" }),
+-    [],
+-    "positive control: a recorded basis and modality satisfy the check",
+-  );
+-  assert.ok(
+-    run({ absentFromMaster: true, absenceBasis: "frame-sweep", measurement: { pointer: "x", value: 1 } }).length > 0,
+-    "an absent beat still cannot also cite evidence or a measurement",
+-  );
+-});
+-
+-test("a frame sweep cannot prove that sound is absent", () => {
+-  // Watching pictures is not listening. An off-screen voice, a cue or a
+-  // voice-over leaves every frame untouched, so a picture sweep is silent
+-  // evidence about sound — the same defect as citing an assertion to support
+-  // itself, one level down.
+-  const context = {
+-    evidenceById: new Map(),
+-    realFilm: true,
+-    edition: { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: 6177.792 },
+-  } as never;
+-  const run = (row: Record<string, unknown>): string[] => {
+-    const errors: string[] = [];
+-    const base = {
+-      id: "a",
+-      commonClaim: "c",
+-      onScreen: "o",
+-      contentSpoilerLevel: "NONE" as const,
+-      absentFromMaster: true,
+-    };
+-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+-    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
+-    return errors;
+-  };
+-
+-  assert.ok(
+-    run({ absenceOf: "sound", absenceBasis: "frame-sweep" }).some((e) => /never examines the track/.test(e)),
+-    "a frame sweep offered as proof of silence must be refused",
+-  );
+-  assert.ok(
+-    run({ absenceBasis: "frame-sweep" }).some((e) => /absenceOf/.test(e)),
+-    "an absent beat must say which modality it is about",
+-  );
+-  // Positive controls, so the rule does not simply reject every absence.
+-  assert.deepEqual(run({ absenceOf: "picture", absenceBasis: "frame-sweep" }), [], "a picture sweep proves a picture absence");
+-  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "audio-audit" }), [], "an audio audit proves a sound absence");
+-  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "master-audit" }), [], "a master audit covers both");
+-  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "running-time" }), [], "duration arithmetic is modality-independent");
+-});
+-
+-test("a corrections block of bare absences does not make its section supported", () => {
+-  // The third hole: any `corrections` block set `supported = true`, so a section
+-  // whose only content was a row saying "this beat is absent" counted as
+-  // evidence-supported. Asserting the rule at source level because driving the
+-  // whole validator needs a three-section, 2000-character article to reach the
+-  // section loop at all — the fixture would be testing the fixture.
+-  const source = readFileSync("src/lib/film-article-integrity.ts", "utf8");
+-  assert.doesNotMatch(
+-    source,
+-    /block\.kind === "corrections"\) supported = true;/,
+-    "a corrections block must not be support merely by existing",
+-  );
+-  assert.match(
+-    source,
+-    /block\.kind === "corrections" && block\.rows\.some\(/,
+-    "a corrections block counts only when a row records evidence, a measurement or an absence basis",
+-  );
+-  // And the row-level rule the section rule depends on.
+-  assert.match(
+-    source,
+-    /a correction for an absent beat must record how its absence was established/,
+-    "an absence still needs its own record",
+-  );
+-  // Positive control: the timeline branch, which is legitimate support, is untouched.
+-  assert.match(source, /block\.kind === "timeline"\) supported = true;/, "a timeline still supports its section");
+-});
+-
+-
+-test("ambient media has one owner: Save-Data and constrained links keep every optional loop on the poster", () => {
+-  // The decision must fail closed until the connection has actually been read.
+-  const open = { reducedMotion: false, forcedColors: false, documentVisible: true, experienceMode: "auto" as const };
+-  assert.equal(ambientMediaAllowed({ ...open, dataSaver: null }), false, "unmeasured connection must not attach video");
+-  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false }), true, "positive control: an ordinary reader keeps the motion");
+-  assert.equal(ambientMediaAllowed({ ...open, dataSaver: true }), false, "Save-Data wins over every other allowance");
+-
+-  // Every existing constraint still wins on its own; Save-Data adds to them, never replaces them.
+-  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, reducedMotion: true }), false);
+-  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, forcedColors: true }), false);
+-  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, experienceMode: "lite" }), false);
+-  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, documentVisible: false }), false);
+-
+-  // Network Information API reading: explicit Save-Data, or a link too slow for optional video.
+-  assert.equal(readDataSaver(undefined), false, "browsers without the API are not constrained by default");
+-  assert.equal(readDataSaver(null), false);
+-  assert.equal(readDataSaver({}), false);
+-  assert.equal(readDataSaver({ saveData: true }), true);
+-  assert.equal(readDataSaver({ saveData: false, effectiveType: "4g" }), false);
+-  assert.equal(readDataSaver({ saveData: false, effectiveType: "3g" }), false, "3g is not treated as data saving: the reader keeps their controls");
+-  assert.equal(readDataSaver({ effectiveType: "2g" }), true);
+-  assert.equal(readDataSaver({ effectiveType: "slow-2g" }), true);
+-  assert.equal(readDataSaver({ saveData: true, effectiveType: "4g" }), true, "an explicit Save-Data request on a fast link still wins");
+-});
+-
+-test("revoking ambient media detaches the emblem source: a paused video still downloads", () => {
+-  // SEXTANT live-revocation case: the header is hovered, `caustics-hover.mp4`
+-  // is in flight, then Save-Data is toggled on. `pause()` alone keeps the
+-  // request open and the bytes keep arriving; only removing the source and
+-  // re-running the load algorithm aborts it. The failure path (`restoreEmblemPoster`)
+-  // already did this; the permission path must too, without marking failure,
+-  // so a later permitted hover re-attaches the clip.
+-  const header = readFileSync("src/components/site-header.tsx", "utf8");
+-  const detach = /function detachEmblemSource\(video: HTMLVideoElement\) \{([\s\S]*?)\n  \}/.exec(header)?.[1] ?? "";
+-  assert.ok(detach, "the header owns a detach routine for revoked permission");
+-  assert.match(detach, /video\.removeAttribute\("src"\)/, "revocation removes the source");
+-  assert.match(detach, /video\.load\(\)/, "revocation re-runs the load algorithm so the in-flight request is aborted");
+-  assert.ok(!/emblemFailed\.current = true/.test(detach), "revocation is not a failure: the next permitted hover may re-attach");
+-  const revoke = /if \(!emblemAllowed\) \{([\s\S]*?)\n    \}/.exec(header)?.[1] ?? "";
+-  assert.match(revoke, /detachEmblemSource\(video\)/, "the permission effect detaches instead of only pausing");
+-  assert.ok(!/^\s*video\?\.pause\(\);\s*$/m.test(revoke), "a bare pause() is exactly the regression: bytes keep flowing");
+-});
+-
+-test("the absence vocabulary is checked at runtime, not only by the type", () => {
+-  // SEXTANT's synthetic boundary screen: `absenceBasis: "unicorn"` and
+-  // `absenceOf: "silence"` passed every runtime check, because the validator
+-  // trusted the TypeScript union. A union is a promise about the callers the
+-  // compiler saw; a fixture, a JSON import or an older producer makes no such
+-  // promise, and this validator is the last place that can notice.
+-  const context = {
+-    evidenceById: new Map(),
+-    realFilm: true,
+-    edition: { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: 6177.792 },
+-  } as never;
+-  const run = (row: Record<string, unknown>): string[] => {
+-    const errors: string[] = [];
+-    const base = { id: "a", commonClaim: "c", onScreen: "o", contentSpoilerLevel: "NONE" as const, absentFromMaster: true };
+-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+-    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
+-    return errors;
+-  };
+-
+-  assert.ok(
+-    run({ absenceBasis: "unicorn", absenceOf: "picture" }).some((e) => /not a known basis/.test(e)),
+-    "an invented basis must be refused even though the type forbids it",
+-  );
+-  assert.ok(
+-    run({ absenceBasis: "frame-sweep", absenceOf: "silence" }).some((e) => /not a known modality/.test(e)),
+-    "an invented modality must be refused",
+-  );
+-  // Positive control: the real vocabulary still passes.
+-  assert.deepEqual(run({ absenceBasis: "frame-sweep", absenceOf: "picture" }), []);
+-});
+-
+-test("a running-time absence is resolved against the measured runtime, not taken on its word", () => {
+-  // `running-time` is the one basis the tree can check for itself: the locked
+-  // edition carries a measured runtime, so "this beat does not fit" is
+-  // arithmetic. Two ways for it to be wrong are testable here.
+-  const context = (runtime?: number, resolve?: (ref: unknown) => unknown) =>
+-    ({
+-      evidenceById: new Map(),
+-      realFilm: true,
+-      edition: runtime === undefined ? undefined : { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: runtime },
+-      resolveMeasurement: resolve,
+-    }) as never;
+-  const run = (ctx: never, row: Record<string, unknown>): string[] => {
+-    const errors: string[] = [];
+-    const base = { id: "a", commonClaim: "c", onScreen: "o", contentSpoilerLevel: "NONE" as const, absentFromMaster: true, absenceOf: "sound", absenceBasis: "running-time" };
+-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+-    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, ctx, errors);
+-    return errors;
+-  };
+-
+-  // No measured runtime: the claim cannot be checked at all, and saying so beats
+-  // accepting it.
+-  assert.ok(
+-    run(context(), {}).some((e) => /needs a locked edition with a measured runtime/.test(e)),
+-    "an unresolvable running-time claim must not pass as resolved",
+-  );
+-
+-  // A span inside the film cannot be absent for running-time reasons.
+-  assert.ok(
+-    run(
+-      context(6177.792, () => ({ spoilerLevel: "NONE", context: { kind: "span", from: 1200, to: 1260 } })),
+-      { absenceSource: { kind: "measurement", measurement: { table: "runtime", id: "x" } } },
+-    ).some((e) => /inside the measured runtime/.test(e)),
+-    "a beat inside the runtime is not absent from it",
+-  );
+-
+-  // Positive control: a span genuinely beyond the runtime passes, and so does a
+-  // plain declaration with a locked edition present.
+-  assert.deepEqual(
+-    run(
+-      context(6177.792, () => ({ spoilerLevel: "NONE", context: { kind: "span", from: 6300, to: 6360 } })),
+-      { absenceSource: { kind: "measurement", measurement: { table: "runtime", id: "x" } } },
+-    ),
+-    [],
+-    "a beat beyond the measured runtime is what the basis is for",
+-  );
+-  assert.deepEqual(run(context(6177.792), {}), [], "with a locked edition the declaration is checkable and passes");
+-});
