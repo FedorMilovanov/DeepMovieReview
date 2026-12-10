@@ -99,8 +99,8 @@ test("every pipe inside the fan-out is bounded, including the tees", () => {
     const boundedBefore = /set \+e/.test(lines[index - 1] ?? "");
     const capturedAfter = /statuses=\(/.test(lines[index + 1] ?? "");
     const statusChecks = lines.slice(index + 2, index + 5).join("\\n");
-    const producerRecorded = /statuses\\[0\\]/.test(statusChecks);
-    const teeRecorded = /statuses\\[1\\]/.test(statusChecks);
+    const producerRecorded = statusChecks.includes("statuses[0]");
+    const teeRecorded = statusChecks.includes("statuses[1]");
     if (!(boundedBefore && capturedAfter && producerRecorded && teeRecorded)) {
       offenders.push(lines[index].trim().slice(0, 90));
     }
