@@ -1,0 +1,73 @@
+diff --git a/src/styles/home/cover-reel.css b/src/styles/home/cover-reel.css
+index 1c24923..5a2b80f 100644
+--- a/src/styles/home/cover-reel.css
++++ b/src/styles/home/cover-reel.css
+@@ -39,13 +39,39 @@
+    composited with the card on the GPU and cannot flicker or round away at
+    sub-pixel positions. translate3d + backface-visibility promote the card to
+    its own layer so the rounded clip never re-rasterises mid-animation. */
+-.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
+-.coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
+-.coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#f2eee6; padding:.3em .55em; border:1px solid rgba(232,203,161,.5); border-radius:5px; background:#03080e; pointer-events:none; }
++/* GM-02 (10.12.2026) — the frame is stationary and there is exactly ONE rounded
++   clipping surface: .coverReelMediaViewport. The card itself no longer clips
++   (no overflow, no radius-induced clip), the poster no longer clips, and the
++   hover transform never leaves the media content. The ring stays the card's own
++   single inset box-shadow: quiet at rest, slightly stronger on hover/focus. */
++.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; isolation:isolate; transform:none; -webkit-backface-visibility:visible; backface-visibility:visible; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:box-shadow .35s ease; }
++.coverReelLink:is(:hover,:focus-visible) { transform:none; box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
++/* ONE rounded clipping surface, and it is clip-path alone. Negative controls on
++   819/820/821 CSS px @DPR1.25 (mean Y / pixels with dY>15 in the first device row
++   outside the frame) show the three mechanisms are NOT interchangeable:
++     overflow + clip-path + contain:paint .. 418 ink outside at 820
++     overflow + clip-path ..................   0  (clean at 819/820/821)
++     overflow + contain:paint .............. 732
++     clip-path + contain:paint ............. 418
++     overflow only ......................... 732
++     clip-path only ........................   0  (clean at 819/820/821)
++     contain:paint only .................... 732
++   contain:paint promotes the media to its own paint layer, and that layer is
++   what leaves the frame; overflow:hidden is rasterised against the scaled
++   content. clip-path on a non-promoted box is the only one that holds. */
++.coverReelMediaViewport { position:absolute; inset:0; border-radius:inherit; clip-path:inset(0 round 14px); z-index:0; pointer-events:none; }
++/* Overscan is horizontal only. A box inset:-2px on all four sides is 4 px TALLER
++   than the viewport, so with object-fit:cover the picture is letterboxed inside
++   it and a 2 px dark strip shows above the frame (measured at 1280: the row just
++   above the card had mean Y 86 against a 9 page background, and that row is
++   blank card, not media). Kept flush on top/bottom, the content covers the
++   viewport exactly; the x overscan still feeds the rounded clip and the zoom. */
++.coverReelMediaContent { position:absolute; left:-2px; right:-2px; top:0; bottom:0; transform-origin:center; transition:transform .6s cubic-bezier(.16,1,.3,1); }
++.coverReelLink:is(:hover,:focus-visible) .coverReelMediaContent { transform:scale(1.025); }
++.coverReelIndex { position:absolute; z-index:2; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#f2eee6; padding:.3em .55em; border:1px solid rgba(232,203,161,.5); border-radius:5px; background:#03080e; pointer-events:none; }
+ .coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }
+-.coverReelPoster { position:absolute; inset:0; border-radius:inherit; overflow:hidden; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:transform .6s cubic-bezier(.16,1,.3,1); will-change:transform; }
+-.coverReelPoster img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.16,1,.3,1); }
+-.coverReelLink:hover .coverReelPoster img { transform:scale3d(1.02,1.02,1); }
++.coverReelPoster { position:absolute; inset:0; }
++.coverReelPoster img { display:block; width:100%; height:100%; object-fit:cover; }
+ /* GM-02 (owner, 09.12.2026) — the rounded clip moves onto the MEDIA itself, so
+    the hover zoom can no longer grow past the frame.
+    Geometry (real pointer, getBoundingClientRect): on main the scaled poster layer
+@@ -74,8 +100,8 @@
+    clips to the same rounded box. */
+ .coverReelVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s ease; pointer-events:none; }
+ .coverReelVideo[data-playing] { opacity:1; }
+-.coverReelScrim { position:absolute; inset:0; background:linear-gradient(180deg,transparent 20%,rgba(3,8,14,.72) 48%,rgba(3,8,14,.96) 75%,#03080e 95%); pointer-events:none; }
+-.coverReelCaption { position:absolute; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); }
++.coverReelScrim { position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,transparent 20%,rgba(3,8,14,.72) 48%,rgba(3,8,14,.96) 75%,#03080e 95%); pointer-events:none; }
++.coverReelCaption { position:absolute; z-index:2; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); }
+ .coverReelTitle { display:grid; gap:.3rem; min-width:0; }
+ .coverReelTitle strong { font:500 clamp(.95rem,1.6vw,1.2rem)/1.1 var(--font-display); letter-spacing:.12em; text-transform:uppercase; color:#f2eee6; }
+ .coverReelTitle small { font:400 .62rem var(--font-meta); letter-spacing:.16em; color:#e8cba1; }
+@@ -102,7 +128,10 @@
+   .coverReelCaption { flex-wrap:wrap; gap:.6rem; }
+   .coverReelScrim { background:linear-gradient(180deg,transparent 10%,rgba(3,8,14,.75) 38%,rgba(3,8,14,.96) 66%,#03080e 95%); }
+ }
+-@media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelPoster img,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:hover .coverReelPoster img { transform:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); } }
++/* Reduced motion stops the movement, not the approved contour: the card keeps its quiet 1 px inset ring. */
++@media (prefers-reduced-motion:reduce) { .coverReelMediaContent,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelMediaContent { transform:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:none; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); } }
+ /* Without box-shadow support (forced colors) the card still needs a visible
+    edge, so a plain system border returns — no animation runs there anyway. */
+ @media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
++/* print keeps no animation and no clip artefacts */
++@media print { .coverReelMediaViewport { clip-path:none; } }
