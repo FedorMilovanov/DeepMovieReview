@@ -53,10 +53,24 @@ export async function waitForStableNativeTarget(read, { timeout = 45000, now = D
   let previous, stable = 0, observations = 0;
   while (now() < deadline) {
     const readStarted = now();
+    // A cold driver can let its very first read outlive the whole budget, and
+    // that throw used to escape the loop untouched: run 48541813986 reported
+    // only `SafariDriver POST /execute/sync: The operation was aborted due to
+    // timeout`, naming no route, no elapsed time and no observations - while the
+    // loop had already collected them. Attach them here so a transport timeout
+    // is as diagnosable as the settle failure below.
+
     // The read is told how much of the budget is left, so a slow driver is cut
     // at the deadline rather than after it. A caller that ignores the argument
     // keeps the old behaviour, so this cannot break other transports.
-    const target = await read(deadline);
+    let target;
+    try {
+      target = await read(deadline);
+    } catch (error) {
+      error.nativeTargetDiagnostics = { timeoutMs: timeout, elapsedMs: Math.max(0, now() - started),
+        observations, stage: "read", recent };
+      throw error;
+    }
     // Stability is about layout, not about float formatting. Measured on run
     // 48404927038, this loop observed ready=true on every sample with all five
     // conditions true, yet stable=0 and it failed after 45 s. JSON.stringify
@@ -95,7 +109,8 @@ export async function waitForStableNativeTarget(read, { timeout = 45000, now = D
   const lastDiag = recent.at(-1);
   const diagSummary = lastDiag ? ` (obs=${observations}, ready=${lastDiag.ready}, stable=${lastDiag.stableMatches}, conditions=${JSON.stringify(lastDiag.conditions)})` : "";
   const error = new Error(`Native target did not settle or remained occluded${diagSummary}`);
-  error.nativeTargetDiagnostics = { timeoutMs: timeout, elapsedMs: Math.max(0, now() - started), observations, recent };
+  error.nativeTargetDiagnostics = { timeoutMs: timeout, elapsedMs: Math.max(0, now() - started),
+    observations, stage: "settle", recent };
   throw error;
 }
 

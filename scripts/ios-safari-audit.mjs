@@ -419,7 +419,21 @@ try {
 } catch (error) {
   // These are bounded, boolean/timing-only samples from the failed passive
   // readiness wait; they do not turn the earlier failure into a passing scan.
-  if (error?.nativeTargetDiagnostics) report.failedNativeTargetReadiness = error.nativeTargetDiagnostics;
+  if (error?.nativeTargetDiagnostics) {
+    report.failedNativeTargetReadiness = error.nativeTargetDiagnostics;
+    // Stored in summary.json is not the same as readable. Run 48541813986's
+    // annotation was the bare driver text, because these samples existed only
+    // inside the artifact. Print them where the failure is read.
+    const { elapsedMs, timeoutMs, observations, stage, recent = [] } = error.nativeTargetDiagnostics;
+    const last = recent.at(-1);
+    console.error("::group::Native target readiness");
+    console.error(`stage: ${stage ?? "settle"}, elapsed ${elapsedMs ?? "?"} ms of ${timeoutMs ?? "?"} ms, ` +
+      `${observations ?? 0} observation(s)`);
+    if (last) console.error(`last: ready=${last.ready}, stable=${last.stableMatches}, ` +
+      `conditions=${JSON.stringify(last.conditions ?? {})}, read ${last.readMs ?? "?"} ms`);
+    else console.error("last: (the first read did not return)");
+    console.error("::endgroup::");
+  }
   // Session creation can fail before a WebDriver object exists. Preserve the
   // actual Simulator screen and bounded RWI logs instead of diagnosing a blank
   // browser or fabricating a product failure from the host's timeout alone.
