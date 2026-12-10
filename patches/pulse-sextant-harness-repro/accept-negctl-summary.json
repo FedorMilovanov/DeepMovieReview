@@ -1,0 +1,28 @@
+[
+ {
+  "label": "negctl",
+  "surface": "neg",
+  "mode": "screen",
+  "viewport": "desktop",
+  "contrastChecked": 4,
+  "axe": [
+   "color-contrast"
+  ],
+  "words": 19,
+  "overflowX": false,
+  "running": 0
+ },
+ {
+  "label": "negctl",
+  "surface": "neg",
+  "mode": "screen",
+  "viewport": "mobile",
+  "contrastChecked": 4,
+  "axe": [
+   "color-contrast"
+  ],
+  "words": 19,
+  "overflowX": false,
+  "running": 0
+ }
+]

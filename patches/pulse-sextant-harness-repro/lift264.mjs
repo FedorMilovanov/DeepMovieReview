@@ -1,0 +1,13 @@
+import { chromium } from '/home/user/DeepMovieReview/node_modules/playwright-core/index.mjs';
+const [base, route, vwArg] = process.argv.slice(2); const vw = Number(vwArg||1440);
+const browser = await chromium.launch({ executablePath: '/tmp/chromium', headless: true, args: ['--no-sandbox'] });
+const collect = () => [...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().height>0).map(e=>{const r=e.getBoundingClientRect();const k=[e,e.parentElement,e.parentElement?.parentElement].filter(Boolean).reverse().map(x=>x.tagName.toLowerCase()+(x.id?'#'+x.id:'')+(typeof x.className==='string'&&x.className?'.'+x.className.split(' ')[0]:'')).join('>');return {k,top:Math.round(r.top+scrollY),h:Math.round(r.height),t:(e.textContent||'').trim().slice(0,40)}});
+const run = async (js) => { const ctx = await browser.newContext({ viewport:{width:vw,height:900}, javaScriptEnabled: js }); const p = await ctx.newPage(); await p.goto(base+route,{waitUntil:'load'}); await p.waitForTimeout(2500); const r = await p.evaluate(collect); const H = await p.evaluate(()=>document.documentElement.scrollHeight); await ctx.close(); return {r,H}; };
+const a = await run(false), b = await run(true);
+console.log('docH blocked', a.H, 'js', b.H);
+const bk = new Map(b.r.map(x=>[x.k+'|'+x.t,x]));
+const removed = a.r.filter(x=>!bk.has(x.k+'|'+x.t) && x.h>=40 && !x.k.includes('siteMenuFallback'));
+for (const x of removed.slice(0,15)) console.log('REMOVED h=%d top=%d %s "%s"', x.h, x.top, x.k, x.t);
+const firstShift = a.r.find(x=>{const y=bk.get(x.k+'|'+x.t);return y && Math.abs(y.top-x.top)>=100});
+if (firstShift) console.log('FIRST SHIFTED', firstShift.k, firstShift.top, '→', bk.get(firstShift.k+'|'+firstShift.t).top);
+await browser.close();

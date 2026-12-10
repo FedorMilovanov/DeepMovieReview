@@ -1,0 +1,14 @@
+A1 film NONE               navigate url=/films/the-truman-show words=564 details=3/31 scrollY=0 cls=0.03 ctrl=Без спойлеров toNone=0 toFull=1 q=Качество Авто hist=2
+   level control: {"found":true,"href":"/films/the-truman-show?spoilers=full","insideDetails":"film-evidence-appendix","detailsOpen":false,"detailsSummary":"Приложение: сцены, источники и аналитическое досье","checkVisibility":false,"playwrightVisible":false}
+A2 film FULL               navigate url=/films/the-truman-show?spoilers=full words=6378 details=11/353 scrollY=0 cls=0.0009 ctrl=Полный разбор toNone=0 toFull=195 q=Качество Авто hist=3
+A3 reader FULL             navigate url=/films/the-truman-show?spoilers=full words=6378 details=11/353 scrollY=0 cls=0.0009 ctrl=Полный разбор toNone=0 toFull=195 q=Качество Авто hist=4
+A4 BACK → film FULL        back_forward url=/films/the-truman-show?spoilers=full words=6378 details=11/353 scrollY=1800 cls=0.0009 ctrl=Полный разбор toNone=0 toFull=195 q=Качество Авто hist=4
+A5 FORWARD → reader FULL   back_forward url=/films/the-truman-show?spoilers=full words=6378 details=11/353 scrollY=0 cls=0.0009 ctrl=Полный разбор toNone=0 toFull=195 q=Качество Авто hist=4
+A6 home                    back_forward url=/ words=358 details=0/1 scrollY=724 cls=0.0009 ctrl=- toNone=0 toFull=0 q=Качество Авто hist=5
+A7 BACK → reader FULL      back_forward url=/films/the-truman-show?spoilers=full words=6378 details=11/353 scrollY=0 cls=0.0009 ctrl=Полный разбор toNone=0 toFull=195 q=Качество Авто hist=5
+B1 film FULL (storage empty) navigate url=/films/the-truman-show?spoilers=full words=6378 details=11/353 scrollY=0 cls=0.0009 ctrl=Полный разбор toNone=0 toFull=195 q=Качество Авто hist=5
+   quality options: ["АВТО Подстраиваться под устройство и изм","LITE Статичная подача без дорогих GPU-эф","СИСТЕМНОЕ Следовать настройке «уменьшенн","УМЕНЬШЕННОЕ Сократить кинематографичное "]
+B2 after choosing Lite     navigate url=/films/the-truman-show?spoilers=full words=6412 details=12/353 scrollY=47282 cls=0.0009 ctrl=Полный разбор toNone=0 toFull=195 q=Качество Lite hist=5
+B3 reload                  reload url=/films/the-truman-show?spoilers=full words=6378 details=11/353 scrollY=47282 cls=0.0009 ctrl=Полный разбор toNone=0 toFull=195 q=Качество Lite hist=5
+B4 home                    navigate url=/ words=358 details=0/1 scrollY=0 cls=0 ctrl=- toNone=0 toFull=0 q=Качество Lite hist=5
+B5 BACK → film FULL        back_forward url=/films/the-truman-show?spoilers=full words=6378 details=11/353 scrollY=47282 cls=0.0009 ctrl=Полный разбор toNone=0 toFull=195 q=Качество Lite hist=5
