@@ -1,5 +1,4 @@
-diff --git a/package.json b/package.json
-index 452b2bd..f4e423b 100644
+diff -ruN a/package.json b/package.json
 --- a/package.json
 +++ b/package.json
 @@ -8,7 +8,7 @@
@@ -11,11 +10,10 @@ index 452b2bd..f4e423b 100644
      "audit:truman-source": "node scripts/verify-truman-paramount.mjs",
      "audit:styles": "node scripts/style-contract.mjs",
      "audit:style-parity": "node scripts/style-fingerprint.mjs",
-diff --git a/src/components/film-article/article-view.tsx b/src/components/film-article/article-view.tsx
-index bba2bc5..6da3aab 100644
+diff -ruN a/src/components/film-article/article-view.tsx b/src/components/film-article/article-view.tsx
 --- a/src/components/film-article/article-view.tsx
 +++ b/src/components/film-article/article-view.tsx
-@@ -8,7 +8,6 @@ import { SessionInvitation, type SessionInvite } from "@/components/film-session
+@@ -8,7 +8,6 @@
  import { ArticleTable } from "./article-table";
  import { ArticleContextSources } from "./article-context-sources";
  import { ArticleCorrectionTable } from "./article-correction-table";
@@ -23,7 +21,7 @@ index bba2bc5..6da3aab 100644
  import type {
    ArticleBlock,
    ArticleSection,
-@@ -56,9 +55,26 @@ type ArticleViewProps = {
+@@ -56,9 +55,26 @@
    evidenceById?: ReadonlyMap<string, EvidenceRecord>;
    contextSourcesById?: ReadonlyMap<string, ProductionSource>;
    /** Cinematic opening image carried down from the journal index. */
@@ -51,7 +49,7 @@ index bba2bc5..6da3aab 100644
    /** Present only when the film has a validated research session. */
    sessionInvite?: SessionInvite;
    bondsInvite?: SessionInvite;
-@@ -133,12 +149,12 @@ function ArticleDuel({
+@@ -133,12 +149,12 @@
    return (
      <section id={block.id} className="articleDuel" aria-label={block.label}>
        <p className="articleDuelLabel">{block.label}</p>
@@ -67,7 +65,7 @@ index bba2bc5..6da3aab 100644
              <p>{side.reading}</p>
              <ul className="articleDuelEvidence" aria-label="Опора этой стороны">
                {side.evidenceIds.map((id) => {
-@@ -156,7 +172,7 @@ function ArticleDuel({
+@@ -156,7 +172,7 @@
                  );
                })}
              </ul>
@@ -76,7 +74,7 @@ index bba2bc5..6da3aab 100644
          ))}
        </div>
        <p className="articleDuelOpen">
-@@ -381,7 +397,10 @@ function OpeningKnowledgeDiagram() {
+@@ -381,7 +397,10 @@
    );
  }
  
@@ -88,7 +86,7 @@ index bba2bc5..6da3aab 100644
  const trumanStillPlacement: Record<string, string> = {
    "truman-article-anchor-rain": "truman-article-machine-rain",
    "truman-article-anchor-ghost": "truman-article-machine-4",
-@@ -401,13 +420,15 @@ const trumanStillPlacement: Record<string, string> = {
+@@ -401,13 +420,15 @@
    "truman-article-anchor-nothing-left": "truman-article-morality-4",
  };
  
@@ -106,7 +104,7 @@ index bba2bc5..6da3aab 100644
        if (!item.still || !target || !targets.has(target)) return true;
        placements.set(target, [...(placements.get(target) ?? []), item]);
        return false;
-@@ -420,19 +441,24 @@ function readingBlocks(section: ArticleSection): ArticleBlock[] {
+@@ -420,19 +441,24 @@
    });
  }
  
@@ -136,7 +134,7 @@ index bba2bc5..6da3aab 100644
          <SessionInvitation invite={props.sessionInvite} />
        ) : null}
      </>
-@@ -451,16 +477,13 @@ export function ArticleView({
+@@ -451,16 +477,13 @@
    contextSourcesById,
    formatTimecode,
    moduleHeadings,
@@ -154,7 +152,7 @@ index bba2bc5..6da3aab 100644
    const nextSection = article.sections[visibleSections.length];
    const readingMinutes = articleReadingMinutes(article, projection);
    const complete = hiddenSections === 0;
-@@ -471,7 +494,6 @@ export function ArticleView({
+@@ -471,7 +494,6 @@
  
    return (
      <article className="articleShell">
@@ -162,7 +160,7 @@ index bba2bc5..6da3aab 100644
        <header className="sectionShell articleHeader" id="article-top">
          <Breadcrumbs
            trail={[
-@@ -487,14 +509,14 @@ export function ArticleView({
+@@ -487,14 +509,14 @@
            <span>{article.byline.author}</span>
            <span>≈ {readingMinutes} мин {complete ? "чтения" : "открытого текста"}</span>
          </div>
@@ -182,7 +180,7 @@ index bba2bc5..6da3aab 100644
        </header>
  
        <ReadingOutline sections={readingSections} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
-@@ -514,14 +536,14 @@ export function ArticleView({
+@@ -514,14 +536,14 @@
            <div className="articleBody">
              {/* Projection keeps every block in its original section order; the
                  compact position key avoids serializing long editorial IDs twice. */}
@@ -200,11 +198,10 @@ index bba2bc5..6da3aab 100644
                  ) : null}
                </Fragment>
              ))}
-diff --git a/src/components/film-article/film-article-reading.tsx b/src/components/film-article/film-article-reading.tsx
-index 1003a5c..4897a04 100644
+diff -ruN a/src/components/film-article/film-article-reading.tsx b/src/components/film-article/film-article-reading.tsx
 --- a/src/components/film-article/film-article-reading.tsx
 +++ b/src/components/film-article/film-article-reading.tsx
-@@ -9,7 +9,8 @@ import { listSceneStudies } from "@/data/scene-studies";
+@@ -9,7 +9,8 @@
  import { filmStillsServable } from "@/data/site-config";
  import { projectFilmModule } from "@/lib/film-module-projection";
  import { projectArticleSections } from "@/lib/film-article";
@@ -214,7 +211,7 @@ index 1003a5c..4897a04 100644
  import type { FilmPackage } from "@/lib/film-package";
  import type { SessionInvite } from "@/components/film-session/session-invitation";
  
-@@ -25,15 +26,40 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
+@@ -25,15 +26,40 @@
    });
    const finalModule = filmPackage.modules.find(module => module.kind === "final-synthesis");
    const finalProjection = finalModule ? projectFilmModule(finalModule, spoilerLevel) : null;
@@ -257,7 +254,7 @@ index 1003a5c..4897a04 100644
    const breadcrumbSchema = {
      "@context": "https://schema.org",
      "@type": "BreadcrumbList",
-@@ -73,7 +99,8 @@ export function FilmArticleReading({ filmPackage, spoilerLevel, sessionInvite, b
+@@ -73,7 +99,8 @@
            filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.heading]),
          )}
          entryPlate={<FilmEntryPlate filmPackage={filmPackage} />}
@@ -267,8 +264,7 @@ index 1003a5c..4897a04 100644
        />
      </>
    );
-diff --git a/src/components/film-article/reading-outline.tsx b/src/components/film-article/reading-outline.tsx
-index d61abd4..e718ac5 100644
+diff -ruN a/src/components/film-article/reading-outline.tsx b/src/components/film-article/reading-outline.tsx
 --- a/src/components/film-article/reading-outline.tsx
 +++ b/src/components/film-article/reading-outline.tsx
 @@ -3,6 +3,7 @@
@@ -279,7 +275,7 @@ index d61abd4..e718ac5 100644
  
  type ReadingSection = { id: string; number: number; heading: string };
  
-@@ -22,22 +23,37 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
+@@ -22,22 +23,37 @@
      // still identify the last section that crossed the reading line.
      let frame = 0;
      const update = () => {
@@ -327,7 +323,7 @@ index d61abd4..e718ac5 100644
      window.addEventListener("scroll", schedule, { passive: true });
      window.addEventListener("resize", schedule);
      const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
-@@ -45,6 +61,9 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
+@@ -45,6 +61,9 @@
      // the article itself rather than assuming the control is still its child.
      const article = document.querySelector(".articleShell");
      if (article) observer?.observe(article);
@@ -337,7 +333,7 @@ index d61abd4..e718ac5 100644
      return () => {
        cancelAnimationFrame(frame);
        observer?.disconnect();
-@@ -120,6 +139,14 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
+@@ -120,6 +139,14 @@
  
    if (!sections.length) return null;
    const activeIndex = Math.max(0, sections.findIndex(section => section.id === active));
@@ -352,7 +348,7 @@ index d61abd4..e718ac5 100644
    function fullRead(event: MouseEvent<HTMLAnchorElement>) {
      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
      const line = window.innerHeight * 0.28;
-@@ -172,7 +199,7 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
+@@ -172,7 +199,7 @@
          <span className="readingOutlinePosition" aria-hidden="true">{position}</span>
        </button>
        <nav id="reading-outline-panel" className="articleOutline readingOutlinePanel" hidden={!open} aria-label="Разделы статьи">
@@ -361,8 +357,7 @@ index d61abd4..e718ac5 100644
          {sections.map(({ id, number, heading }) => (
            <a
              key={id}
-diff --git a/src/components/film-modules/scene-table.tsx b/src/components/film-modules/scene-table.tsx
-index e2caaa5..2626145 100644
+diff -ruN a/src/components/film-modules/scene-table.tsx b/src/components/film-modules/scene-table.tsx
 --- a/src/components/film-modules/scene-table.tsx
 +++ b/src/components/film-modules/scene-table.tsx
 @@ -1,6 +1,7 @@
@@ -374,7 +369,7 @@ index e2caaa5..2626145 100644
  import { formatTimecode } from "@/lib/timecode";
  
  type FilmSceneTableProps = {
-@@ -28,6 +29,12 @@ export function FilmSceneTable({
+@@ -28,6 +29,12 @@
    const visibleScenes = scenes.filter((scene) => canRevealSpoiler(spoilerLevel, scene.spoilerLevel));
    if (visibleScenes.length === 0) return null;
    const hiddenScenes = scenes.length - visibleScenes.length;
@@ -387,7 +382,7 @@ index e2caaa5..2626145 100644
  
    const evidencePerScene = new Map<string, EvidenceRecord[]>();
    for (const item of evidence) {
-@@ -57,6 +64,9 @@ export function FilmSceneTable({
+@@ -57,6 +64,9 @@
          {hiddenScenes > 0
            ? ` Ещё ${hiddenScenes} сцен скрыто до выбранного уровня спойлеров.`
            : ""}
@@ -397,7 +392,7 @@ index e2caaa5..2626145 100644
        </p>
        <p className="microLabel">Название, время и опоры каждой сцены доступны и на узком экране.</p>
        <div className="filmSceneTableWrap" role="region" aria-label="Таблица сцен" tabIndex={0}>
-@@ -75,19 +85,26 @@ export function FilmSceneTable({
+@@ -75,19 +85,26 @@
            <tbody>
              {ordered.map((scene) => {
                const supports = evidencePerScene.get(scene.id) ?? [];
@@ -427,7 +422,7 @@ index e2caaa5..2626145 100644
                            ))}
                          </ul>
                        </details>
-@@ -114,7 +131,7 @@ export function FilmSceneTable({
+@@ -114,7 +131,7 @@
        </div>
        {sceneReadings.map(({ scene, readings }) => (
          <details className="sceneLensDetails" id={`scene-lenses-${scene.id}`} key={scene.id} tabIndex={-1} open>
@@ -436,11 +431,10 @@ index e2caaa5..2626145 100644
            <p>Это разные взгляды на один эпизод, а не отдельные полные разборы фильма. Наблюдения и интерпретации ссылаются на записи этой сцены; пределы проверки указаны у каждой опоры.</p>
            <ul>
              {readings.map((reading) => (
-diff --git a/src/components/film-session/session-experience.tsx b/src/components/film-session/session-experience.tsx
-index 610cbe4..0a6121d 100644
+diff -ruN a/src/components/film-session/session-experience.tsx b/src/components/film-session/session-experience.tsx
 --- a/src/components/film-session/session-experience.tsx
 +++ b/src/components/film-session/session-experience.tsx
-@@ -94,7 +94,14 @@ export function SessionExperience({
+@@ -94,7 +94,14 @@
    const masthead = useRef<HTMLHeadingElement>(null);
    // Progress belongs to this device and this spoiler level only: a different
    // level is a different instrument, so its answers are never transplanted.
@@ -456,8 +450,7 @@ index 610cbe4..0a6121d 100644
    const subscribe = useCallback((listener: () => void) => subscribeTo(storageKey, listener), [storageKey]);
    const snapshot = useCallback(() => getStore(storageKey).snapshot, [storageKey]);
    const serverSnapshot = useCallback(() => EMPTY, []);
-diff --git a/src/components/film-session/session-threshold.tsx b/src/components/film-session/session-threshold.tsx
-index 5971cd3..1841ec2 100644
+diff -ruN a/src/components/film-session/session-threshold.tsx b/src/components/film-session/session-threshold.tsx
 --- a/src/components/film-session/session-threshold.tsx
 +++ b/src/components/film-session/session-threshold.tsx
 @@ -2,18 +2,10 @@
@@ -480,7 +473,7 @@ index 5971cd3..1841ec2 100644
  export function SessionThreshold({
    threshold,
    spoilerLevel,
-@@ -116,12 +108,12 @@ export function SessionThreshold({
+@@ -116,12 +108,12 @@
                <>
                  <Link className={styles.textLink} href={href}>
                    {raised && required
@@ -495,11 +488,10 @@ index 5971cd3..1841ec2 100644
                      это видимый выбор, а не переход в пустоту.
                    </p>
                  ) : null}
-diff --git a/src/components/film-study/study-entry.tsx b/src/components/film-study/study-entry.tsx
-index 6d8498f..3ec8054 100644
+diff -ruN a/src/components/film-study/study-entry.tsx b/src/components/film-study/study-entry.tsx
 --- a/src/components/film-study/study-entry.tsx
 +++ b/src/components/film-study/study-entry.tsx
-@@ -4,9 +4,41 @@ import Link from "next/link";
+@@ -4,9 +4,41 @@
   * Inline entry from the reading layer into a scene study. It appears next to the
   * paragraph that argues the scene, so the invitation to investigate arrives at
   * the moment the reader is already thinking about it. Server-rendered: the link
@@ -543,7 +535,7 @@ index 6d8498f..3ec8054 100644
    return (
      <aside className="studyEntry" aria-labelledby="study-entry-title">
        <div className="studyEntryOrb" aria-hidden="true">
-@@ -29,7 +61,13 @@ export function StudyEntry({ href, title, standfirst }: { href: string; title: s
+@@ -29,7 +61,13 @@
            Открыть двойную экспозицию
            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
          </Link>
@@ -558,11 +550,10 @@ index 6d8498f..3ec8054 100644
        </div>
      </aside>
    );
-diff --git a/src/data/film-registry.ts b/src/data/film-registry.ts
-index 1ccd4db..468ec80 100644
+diff -ruN a/src/data/film-registry.ts b/src/data/film-registry.ts
 --- a/src/data/film-registry.ts
 +++ b/src/data/film-registry.ts
-@@ -18,7 +18,10 @@ const rawFilmPackages = [...fixtureFilmPackages, theTrumanShowCanonicalPackage,
+@@ -18,7 +18,10 @@
  
  assertValidFilmRegistry(rawFilmPackages, {
    resolveArticleMeasurement: (ref, slug) => slug === "the-truman-show" ? trumanMeasurementMetadata(ref) : undefined,
@@ -574,11 +565,10 @@ index 1ccd4db..468ec80 100644
    resolveArticleContextSources: (slug) => {
      const dossier = getProductionDossier(slug);
      return dossier ? new Set(dossier.sources.map((source) => source.id)) : undefined;
-diff --git a/src/data/films/the-truman-show-article.ts b/src/data/films/the-truman-show-article.ts
-index 170e66c..4ca6f4f 100644
+diff -ruN a/src/data/films/the-truman-show-article.ts b/src/data/films/the-truman-show-article.ts
 --- a/src/data/films/the-truman-show-article.ts
 +++ b/src/data/films/the-truman-show-article.ts
-@@ -48,8 +48,10 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -48,8 +48,10 @@
      {
        id: "truman-article-method",
        number: 1,
@@ -591,7 +581,7 @@ index 170e66c..4ca6f4f 100644
        spoilerLevel: "NONE",
        moduleIds: ["truman-mod-sources"],
        blocks: [
-@@ -57,8 +59,39 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -57,8 +59,39 @@
            kind: "paragraph",
            id: "truman-article-method-1",
            text:
@@ -633,7 +623,7 @@ index 170e66c..4ca6f4f 100644
          },
          {
            kind: "timeline",
-@@ -87,28 +120,48 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -87,28 +120,48 @@
          },
          {
            kind: "paragraph",
@@ -693,7 +683,7 @@ index 170e66c..4ca6f4f 100644
          },
        ],
      },
-@@ -117,6 +170,8 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -117,6 +170,8 @@
        number: 2,
        eyebrow: "02 / История",
        heading: "Когда привычный мир начинает противоречить себе",
@@ -702,7 +692,7 @@ index 170e66c..4ca6f4f 100644
        spoilerLevel: "MINOR",
        moduleIds: ["truman-mod-story"],
        blocks: [
-@@ -153,7 +208,7 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -153,7 +208,7 @@
            kind: "paragraph",
            id: "truman-article-rain-form",
            text:
@@ -711,7 +701,7 @@ index 170e66c..4ca6f4f 100644
            support: { evidenceIds: ["truman-ev-rain"] },
          },
          {
-@@ -232,18 +287,91 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -232,18 +287,91 @@
            kind: "paragraph",
            id: "truman-article-machine-6",
            text:
@@ -807,7 +797,7 @@ index 170e66c..4ca6f4f 100644
        spoilerLevel: "MAJOR",
        moduleIds: ["truman-mod-characters"],
        blocks: [
-@@ -341,8 +469,8 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -341,8 +469,8 @@
      },
      {
        id: "truman-article-bonds",
@@ -818,7 +808,7 @@ index 170e66c..4ca6f4f 100644
        heading: "Любовь и дружба, в которых нельзя сказать правду",
        standfirst:
          "У брака есть спонсор, у дружбы — рабочая смена, у возвращения отца — место в эфирной сетке. Это не отменяет возможных чувств, но делает условия близости неравными.",
-@@ -576,11 +704,11 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -576,11 +704,11 @@
      },
      {
        id: "truman-article-props",
@@ -834,7 +824,7 @@ index 170e66c..4ca6f4f 100644
        spoilerLevel: "ENDING",
        moduleIds: ["truman-mod-autopsy"],
        blocks: [
-@@ -618,7 +746,7 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -618,7 +746,7 @@
            kind: "paragraph",
            id: "truman-article-props-ladder",
            text:
@@ -843,7 +833,7 @@ index 170e66c..4ca6f4f 100644
            support: { evidenceIds: ["truman-ev-wall"] },
          },
          {
-@@ -684,11 +812,11 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -684,11 +812,11 @@
      },
      {
        id: "truman-article-craft",
@@ -858,7 +848,7 @@ index 170e66c..4ca6f4f 100644
        spoilerLevel: "ENDING",
        moduleIds: ["truman-mod-craft"],
        blocks: [
-@@ -704,7 +832,7 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -704,7 +832,7 @@
            kind: "paragraph",
            id: "truman-article-craft-1",
            text:
@@ -867,7 +857,7 @@ index 170e66c..4ca6f4f 100644
          },
          {
            kind: "measurement",
-@@ -742,7 +870,7 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -742,7 +870,7 @@
            kind: "paragraph",
            id: "truman-article-craft-3",
            text:
@@ -876,7 +866,7 @@ index 170e66c..4ca6f4f 100644
          },
          {
            kind: "measurement-table",
-@@ -787,15 +915,15 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -787,15 +915,15 @@
            kind: "paragraph",
            id: "truman-article-craft-5",
            text:
@@ -895,7 +885,16 @@ index 170e66c..4ca6f4f 100644
        heading: "Дверь, море и поклон",
        standfirst:
          "Фильм ставит героя перед выбором, который нельзя выиграть: с одной стороны ложь с гарантиями, с другой — правда без обещаний. Разобрать этот выбор — значит посмотреть, что он знает, чем на него давят и что он теряет.",
-@@ -901,9 +1029,11 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -836,7 +964,7 @@
+           assetId: "illu-truman-caric-storm",
+           layout: "inset",
+           caption:
+-            "Карикатура: шторм — это шланг и ветродуй. В павильоне нет ни одного злого человека, и именно это страшнее всего. Рисунок, не кадр из фильма.",
++            "Карикатура: шторм — это шланг и ветродуй. Обычная производственная операция становится способом подвергнуть человека опасности. Рисунок, не кадр из фильма.",
+         },
+         {
+           kind: "paragraph",
+@@ -901,9 +1029,11 @@
      },
      {
        id: "truman-article-morality",
@@ -909,7 +908,7 @@ index 170e66c..4ca6f4f 100644
        spoilerLevel: "ENDING",
        moduleIds: ["truman-mod-moral"],
        blocks: [
-@@ -963,7 +1093,7 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -963,7 +1093,7 @@
            kind: "paragraph",
            id: "truman-article-morality-ownership",
            text:
@@ -918,7 +917,7 @@ index 170e66c..4ca6f4f 100644
            scriptureRefs: ["Бытие 1:27"],
            support: { evidenceIds: ["truman-ev-born-live"] },
          },
-@@ -1019,7 +1149,7 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -1019,7 +1149,7 @@
            kind: "paragraph",
            id: "truman-article-morality-christof",
            text:
@@ -927,35 +926,44 @@ index 170e66c..4ca6f4f 100644
            support: { evidenceIds: ["truman-ev-dialog", "truman-ev-seahaven-design"] },
          },
          {
-@@ -1134,13 +1264,6 @@ export const theTrumanShowArticle: FilmArticle = {
-           kind: "timeline",
+@@ -1112,7 +1242,7 @@
+           kind: "paragraph",
+           id: "truman-article-morality-stupidity",
+           text:
+-            "Бонхёффер в размышлении о глупости писал об утрате самостоятельности под давлением власти; здесь мы ссылаемся на опубликованный перевод, а не приписываем его выводы фильму. В картине попытку Сильвии предупредить Трумана прерывают. Аналогия с Бонхёффером помогает спросить, что делает свободу возможной, но не доказывает, что убеждение бесполезно во всех обстоятельствах.",
++            "Бонхёффер писал о глупости в эссе «О глупости», вошедшем в «Nach zehn Jahren» (1942–43), то есть до своего ареста; здесь мы ссылаемся на опубликованный перевод, а не приписываем его выводы фильму. В картине попытку Сильвии предупредить Трумана прерывают. Аналогия с Бонхёффером помогает спросить, что делает свободу возможной, но не доказывает, что убеждение бесполезно во всех обстоятельствах.",
+           support: { evidenceIds: ["truman-ev-sylvia", "truman-ev-wall"] },
+           contextSourceIds: ["src-bonhoeffer"],
+         },
+@@ -1135,13 +1265,6 @@
            id: "truman-article-morality-anchors",
            items: [
--            {
+             {
 -              id: "truman-article-anchor-seahaven",
 -              timestampSeconds: 4052.5,
 -              label: "Создатель объясняет замысел: Сихейвен — то, каким мир должен быть",
 -              evidenceId: "truman-ev-seahaven-design",
 -              still: trumanArticleStills.christofMonitor,
 -            },
-             {
+-            {
                id: "truman-article-anchor-manufactured",
                timestampSeconds: 3842.5,
-@@ -1154,6 +1277,13 @@ export const theTrumanShowArticle: FilmArticle = {
-               evidenceId: "truman-ev-nothing-left",
+               label: "Производство признаётся: взрослея, героя удерживали придуманными способами",
+@@ -1155,6 +1278,13 @@
                still: trumanArticleStills.school,
              },
-+            {
+             {
 +              id: "truman-article-anchor-seahaven",
 +              timestampSeconds: 4052.5,
 +              label: "Создатель объясняет замысел: Сихейвен — то, каким мир должен быть",
 +              evidenceId: "truman-ev-seahaven-design",
 +              still: trumanArticleStills.christofMonitor,
 +            },
-             {
++            {
                id: "truman-article-anchor-born-live",
                timestampSeconds: 5101.959,
-@@ -1166,9 +1296,11 @@ export const theTrumanShowArticle: FilmArticle = {
+               label: "На требование прекратить бурю звучит: он родился в прямом эфире",
+@@ -1166,9 +1296,11 @@
      },
      {
        id: "truman-article-biblical",
@@ -969,21 +977,21 @@ index 170e66c..4ca6f4f 100644
        spoilerLevel: "ENDING",
        moduleIds: ["truman-mod-biblical"],
        blocks: [
-@@ -1211,6 +1343,13 @@ export const theTrumanShowArticle: FilmArticle = {
-           support: { evidenceIds: ["truman-ev-album", "truman-ev-reunion-amnesia"] },
-           scriptureRefs: ["Исход 20:16"],
+@@ -1213,6 +1345,13 @@
          },
-+        {
-+          kind: "paragraph",
+         {
+           kind: "paragraph",
 +          id: "truman-article-biblical-substitution",
 +          text:
 +            "Теперь можно назвать то, что делают вместе три сопоставления — с Псалмом, с Деяниями и с Исходом. Дело не в том, что Кристоф изображает Бога: его мир берёт у библейского текста форму и подставляет в неё другое содержание — знание без любви, пределы против поиска, заботу с ложью. Это подмена не лица, а назначения. Поэтому разбор и не становится аллегорией: аллегория сказала бы «здесь Бог», а подмена говорит «здесь его слова, но не его цели», и требует держать оба смысла одновременно. Фильм при этом остаётся светской сатирой о медиа: богословская работа здесь наша, а не авторская.",
 +          support: { evidenceIds: ["truman-ev-trutalk", "truman-ev-manufactured-limits", "truman-ev-album"] },
 +        },
-         {
-           kind: "paragraph",
++        {
++          kind: "paragraph",
            id: "truman-article-biblical-voice",
-@@ -1221,26 +1360,33 @@ export const theTrumanShowArticle: FilmArticle = {
+           text:
+             "В финальных субтитрах записаны слова «Я — создатель телешоу», но текст не устанавливает говорящего или звучание. Если сцена подтвердит голос без видимого говорящего, его форму можно сопоставить с «голосом слов» (Второзаконие 4:12); это не доказательство богословской аллегории.",
+@@ -1221,26 +1360,33 @@
          },
          {
            kind: "paragraph",
@@ -1026,7 +1034,7 @@ index 170e66c..4ca6f4f 100644
          },
          {
            kind: "timeline",
-@@ -1270,9 +1416,11 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -1270,9 +1416,11 @@
      },
      {
        id: "truman-article-verdict",
@@ -1040,16 +1048,18 @@ index 170e66c..4ca6f4f 100644
        spoilerLevel: "FULL",
        moduleIds: ["truman-mod-final"],
        blocks: [
-@@ -1301,7 +1449,7 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -1301,7 +1449,9 @@
            kind: "paragraph",
            id: "truman-article-verdict-weakness",
            text:
 -            "И честная претензия, без которой разбор был бы рекламой. Устройство шоу не выдерживает бытовой проверки: чтобы тридцать лет прятать город, нужны не камеры, а невозможная дисциплина тысяч людей, каждый из которых молчит. Розенбаум назвал концепт «и умным, и глупым», и в этом он прав: фильм не отвечает на вопрос, как такое может работать, — он его обходит. Но обход сделан осознанно: это притча, а не инженерия, и в притче важна не герметичность декорации, а то, что она означает.",
 +            "И честная претензия, без которой разбор был бы рекламой. Устройство шоу не выдерживает бытовой проверки: чтобы тридцать лет прятать город, нужны не камеры, а невозможная дисциплина тысяч людей, каждый из которых молчит. Розенбаум называл концепт «и умным, и глупым» — и его претензия метче моей: «то, что кажется умным, начинает выглядеть глупым, как только попробуешь растянуть концепт дальше, чем его растянул фильм». С этим можно спорить, и стоит: обход сделан осознанно — это притча, а не инженерия, и в притче важна не герметичность декорации, а то, что она означает. Но спорю я как читатель, для которого фильм оказался лучше, чем для Розенбаума, а не как его оппонент по факту.",
++          support: { evidenceIds: ["truman-ev-wall", "truman-ev-guards"] },
++          contextSourceIds: ["src-rosenbaum"],
          },
          {
            kind: "paragraph",
-@@ -1346,7 +1494,7 @@ export const theTrumanShowArticle: FilmArticle = {
+@@ -1346,7 +1496,7 @@
                contentSpoilerLevel: "MINOR",
                commonClaim: "Дождь идёт только над Труманом и следует за ним",
                onScreen:
@@ -1058,11 +1068,24 @@ index 170e66c..4ca6f4f 100644
                evidenceId: "truman-ev-rain",
              },
              {
-diff --git a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-truman-show-canonical.ts
-index f32a5a8..48f787e 100644
+diff -ruN a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-truman-show-canonical.ts
 --- a/src/data/films/the-truman-show-canonical.ts
 +++ b/src/data/films/the-truman-show-canonical.ts
-@@ -277,6 +277,13 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
+@@ -198,11 +198,11 @@
+   },
+   {
+     lens: "people", spoilerLevel: "ENDING", support: { evidenceIds: ["truman-ev-nocamera", "truman-ev-exit"] },
+-    text: "Даже в полностью просматриваемом мире Труман сохраняет внутреннюю непрозрачность («У вас никогда не было камеры в моей голове») и уходит без крика — прощальной формулой и поклоном.",
++    text: "Даже в полностью просматриваемом мире Труман сохраняет внутреннюю непрозрачность («У вас никогда не было камеры в моей голове»); в записи финала зафиксирована прощальная формула, а на кадре виден поклон у двери. Интонация не установлена.",
+   },
+   {
+     lens: "relationships", spoilerLevel: "ENDING", support: { evidenceIds: ["truman-ev-dialog", "truman-ev-nocamera"] },
+-    text: "Создатель и подопечный впервые говорят напрямую: один предлагает защищённость внутри павильона, другой отказывается оставаться объектом заботы без согласия. Голоса и интонации диалога по тексту субтитров не сверялись.",
++    text: "В финальном разговоре сталкиваются две позиции: один предлагает защищённость внутри павильона, другой отказывается оставаться объектом заботы без согласия. Голоса и интонации диалога по тексту субтитров не сверялись.",
+   },
+   {
+     lens: "ideas", spoilerLevel: "ENDING", support: { evidenceIds: ["truman-ev-wall", "truman-ev-dialog"] },
+@@ -277,6 +277,13 @@
            : scene.endTimestampSeconds >= 1769.225
              ? ("MINOR" as const)
              : ("NONE" as const),
@@ -1076,25 +1099,536 @@ index f32a5a8..48f787e 100644
    })),
    evidence: trumanEvidenceWithHistory,
    /**
-@@ -1422,11 +1429,11 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
-         "«Шоу Трумана» — притча о человеке, отказавшемся быть товаром: кино, которое само работает как идеальная машина развлечения, честно предупреждает о цене такой машины. Фильм ставит зрителя на место скрытой камеры — и в финале не выпускает оттуда без вопроса «что ещё идёте смотреть?».",
+@@ -389,18 +396,18 @@
+           name: "Кристоф",
+           presentation: "CAUTIONARY",
+           identification: "LOW",
+-          wants: "Продлевать «идеальный мир» — свой шедевр — любой ценой",
+-          fears: "Потерять контроль: тогда весь проект окажется ошибкой, а жизнь — потраченной",
+-          loyalties: "Верен своему замыслу — «миру, каким он должен быть», — а не человеку, который в этом мире живёт.",
+-          contradiction: "Называет Трумана «звездой» и почти сыном — и подвергает его жизнь опасности, чтобы удержать в шоу",
++          wants: "Сохранить устроенный им мир и продолжить шоу.",
++          fears: "Потеря контроля — главный риск для его замысла.",
++          loyalties: "Ставит сохранение проекта выше свободы его героя.",
++          contradiction: "Представляет Сихейвен образцовым миром, одновременно ограничивая возможность Трумана покинуть его.",
+           profileSpoilerLevel: "MAJOR",
+           interpretiveSpoilerLevel: "ENDING",
+-          believes: "Говорит, что люди принимают предложенную им реальность; этой мыслью он объясняет устройство шоу",
+-          selfDeception: "Считает себя благодетелем: «Сихейвен — то, каким мир должен быть»; не замечает границы между заботой и собственничеством",
+-          arcSummary: "От всесильного кукловода — до голоса с неба, проигрывающего спор одному человеку у двери",
+-          unchanged: "Убеждённость в собственной правоте. К финалу он не меняется: он лишь теряет канал влияния и продолжает говорить в пустоту.",
++          believes: "В интервью звучит убеждение, что Труман предпочитает свою клетку.",
++          selfDeception: "В его представлении о благе забота становится основанием для контроля.",
++          arcSummary: "От управления Сихейвеном к финальному столкновению с волей человека, которого он привык направлять.",
++          unchanged: "До последнего разговора предлагает герою безопасность устроенного мира.",
+           arcCredibility: { level: "HIGH", note: "Его падение подготовлено тем же, чем он управлял: шоу держалось на любопытстве Трумана — и проиграло тому же любопытству." },
+-          roleInArgument: "Карикатура на Творца: власть без любви к свободе другого; его крах — смысловой центр фильма",
++          roleInArgument: "Образ власти, присвоившей себе право определять чужое благо.",
+           counterpoint: "Его желание защитить Трумана может быть искренним. Но забота не устраняет вопрос согласия и не оправдывает принуждение.",
+           visual: { assetId: "illu-truman-caric-trophy", spoilerLevel: "MAJOR", caption: "Создатель и его «трофей» — редакционная ИИ-иллюстрация, не кадр." },
+           profileSupport: { evidenceIds: ["truman-ev-interviews", "truman-ev-marlon"] },
+@@ -411,19 +418,19 @@
+           name: "Мэрил Бёрбанк",
+           presentation: "MIXED",
+           identification: "LOW",
+-          wants: "Играть «идеальную жену» и держать контракт: дом, зарплата, роль в шоу, которое смотрит весь мир",
+-          fears: "Выпасть из роли — потерять всё, чем платит шоу",
+-          loyalties: "Держится за контракт и роль, даже когда брак превращается в сцену; фильм не раскрывает полностью её чувства за пределами эфира.",
+-          contradiction: "Каждое «люблю» Труману — реплика по сценарию; но актёрское истощение в ней настоящее",
++          wants: "Сохранять роль жены в устроенном шоу.",
++          fears: "Кухонный конфликт обнажает уязвимость её положения.",
++          loyalties: "Супружеская роль и требования эфира сталкиваются в домашнем разговоре.",
++          contradiction: "Вместо взаимной открытости супругов зритель видит соединение семейной жизни и рекламы.",
+           profileSpoilerLevel: "MAJOR",
+           interpretiveSpoilerLevel: "MAJOR",
+-          believes: "«Профессионализм» заменил ей совесть: работа есть работа",
+-          selfDeception: "Убеждает себя, что фиктивный брак — «всего лишь работа», пока кухонные инструменты в руках не выдают панику",
+-          arcSummary: "От рекламного образа к конфликту на кухне; говорящий в просьбе «Сделай же что-нибудь!» по одним субтитрам не установлен.",
+-          unchanged: "Способность играть — и неспособность выйти из роли иначе, чем через срыв.",
+-          arcCredibility: { level: "HIGH", note: "Перелом укладывается в несколько реплик: рекламная улыбка, раздражение, паника — роль рассыпается ровно там, где от неё требуют настоящего чувства." },
+-          roleInArgument: "Показывает цену системы для «профессионалов»: ложь деформирует и лгущего",
+-          counterpoint: "Её страх в конфликте нельзя свести к расчёту или отсутствию чувств: фильм не даёт прямого доступа к её внутренней жизни.",
++          believes: "Её профессиональная роль ставит вопрос о границах служебной лояльности.",
++          selfDeception: "Возможное самооправдание — воспринимать участие в обмане как обычную работу.",
++          arcSummary: "Рекламная речь, кухонные инструменты и физическое удержание превращают бытовую сцену в конфликт.",
++          unchanged: "Даже семейный разговор остаётся частью телевизионного представления.",
++          arcCredibility: { level: "MEDIUM", note: "Ключевые моменты конфликта видны в выборочных кадрах; интонации и непрерывный ход сцены требуют отдельного просмотра." },
++          roleInArgument: "Показывает цену системы для «профессионалов»: её положение уязвимо, а реплики написаны другими. Что ложь делает с самим лгущим, по этим материалам не устанавливается",
++          counterpoint: "Ответственность за участие в обмане и безопасность человека в конфликте — два самостоятельных нравственных вопроса.",
+           visual: { assetId: "illu-truman-caric-grater", spoilerLevel: "MAJOR", caption: "Роль и реклама — редакционная ИИ-иллюстрация, не кадр." },
+           profileSupport: { evidenceIds: ["truman-ev-mococoa", "truman-ev-fingers"] },
+           interpretiveSupport: { evidenceIds: ["truman-ev-knife", "truman-ev-knife-tools", "truman-ev-knife-call"] },
+@@ -440,11 +447,11 @@
+           profileSpoilerLevel: "MAJOR",
+           interpretiveSpoilerLevel: "MAJOR",
+           believes: "Уверяет друга, что не стал бы ему лгать; в контексте управляемого шоу обещание становится нравственно двусмысленным",
+-          selfDeception: "Годами выдаёт сценарную дружбу за свою собственную",
+-          arcSummary: "Фигура Иуды наоборот: предаёт не за деньги, а «по долгу службы» — каждый день и с объятиями",
++          selfDeception: "Возможное оправдание своего участия — верность роли вместо верности другу.",
++          arcSummary: "От непринуждённого общения и рекламной реплики о пиве к разговору, в котором обещание честности приобретает особый вес.",
+           unchanged: "Продолжает занимать место близкого друга, хотя доверие между ними обслуживает чужой замысел.",
+-          arcCredibility: { level: "HIGH", note: "Оптика зрителя меняется: сцену дружеской поддержки можно читать и как часть эфира. Повтор в субтитрах сам по себе не доказывает пересъёмку." },
+-          roleInArgument: "Доказательство, что ложь опаснее всего, когда носит лицо самого близкого человека",
++          arcCredibility: { level: "MEDIUM", note: "Сцену дружеской поддержки можно читать и как часть эфира. Повтор в субтитрах сам по себе не доказывает пересъёмку, а чувства Марлона по доступным кадрам не устанавливаются." },
++          roleInArgument: "Чем ближе человек, тем тяжелее злоупотребление его доверием",
+           counterpoint: "Участие во лжи не доказывает, что все чувства Марлона поддельны. Из субтитров также нельзя вывести, кто и зачем повторяет обещание.",
+           visual: { assetId: "illu-truman-caric-friend", spoilerLevel: "MAJOR", caption: "Дружба как роль — редакционная ИИ-иллюстрация, не кадр." },
+           profileSupport: { evidenceIds: ["truman-ev-beer"] },
+@@ -458,15 +465,15 @@
+           wants: "Вырвать Трумана из эфира: сказать правду и добиться закрытия шоу",
+           fears: "Что её голос утонет в машине развлечений и Труман останется «звездой» навсегда",
+           loyalties: "Верна правде о Трумане и своей любви к нему — и не соглашается обменять ни то, ни другое на эфир.",
+-          contradiction: "Единственный человек, говорящий Труману правду, — и единственный, кого шоу мгновенно удаляет из его жизни",
++          contradiction: "Внутри устроенного представления появляется человек, который пытается раскрыть его тайну, — и шоу стремится убрать его из жизни героя.",
+           profileSpoilerLevel: "MINOR",
+           interpretiveSpoilerLevel: "MINOR",
+           believes: "Человек не может быть контентом: правда, сказанная один раз, стоит больше тридцати лет эфира",
+           selfDeception: "Недооценивает силу удобной лжи: правда, сказанная один раз, была нейтрализована за минуты",
+-          arcSummary: "От эпизодической статистки — к совести фильма и лидеру протеста против Кристофа",
++          arcSummary: "Попытка Сильвии сказать правду оставляет след в жизни Трумана: её образ связан с его мечтой о Фиджи.",
+           unchanged: "Готовность спорить с создателем публично: её протест не слабеет с годами.",
+           arcCredibility: { level: "MEDIUM", note: "Выборочные материалы не дают полной картины её жизни между знакомством с Труманом и публичным протестом." },
+-          roleInArgument: "Голос настоящей любви: она любит Трумана не как зритель (образ), а как человек (личность)",
++          roleInArgument: "Голос правды изнутри шоу: её протест адресован человеку, а не образу, и это противопоставляет её аудитории, для которой Труман — зрелище. Насколько это чувство взаимно и как его называть, по выборочным материалам не устанавливается",
+           counterpoint: "Её позиция показана фрагментарно: решимость сказать правду не раскрывает всех мотивов и не делает её всесильной.",
+           profileSupport: { evidenceIds: ["truman-ev-sylvia"] },
+           interpretiveSupport: { evidenceIds: ["truman-ev-fiji"] },
+@@ -476,19 +483,19 @@
+           name: "Мать Трумана",
+           presentation: "MIXED",
+           identification: "LOW",
+-          wants: "Играть идеальную мать и удерживать «нормальность» любой ценой",
+-          fears: "Что сын начнёт задавать вопросы, на которые у неё нет сценарного ответа",
+-          loyalties: "Верна роли матери и указаниям продюсера — причём не различает их.",
+-          contradiction: "Демонстрирует безусловную материнскую нежность — и по команде продюсера пускает в ход семейный альбом, чтобы размыть подозрения",
++          wants: "Сохранять привычный семейный уклад.",
++          fears: "Вопросы о прошлом ставят привычные семейные объяснения под сомнение.",
++          loyalties: "Материнская роль существует внутри устроенной жизни Трумана.",
++          contradiction: "Семейный альбом, обычно хранящий общую память, становится частью мира с неравным доступом к правде.",
+           profileSpoilerLevel: "MINOR",
+           interpretiveSpoilerLevel: "MAJOR",
+-          believes: "Прошлое следует хранить в альбоме, а не в сердце: «всё к лучшему»",
+-          selfDeception: "Убеждена, что участвует в чём-то вроде материнства, — не замечая, что нежность расписана указаниями Кристофа",
+-          arcSummary: "От эфирной матери к человеку, который пытается успокоить сына, когда тот задаёт неудобные вопросы",
+-          unchanged: "Способность закрывать вопрос лаской: и в начале, и в конце она гасит тревогу сына прикосновением и семейным альбомом.",
+-          arcCredibility: { level: "MEDIUM", note: "По доступным выборочным материалам нельзя уверенно судить, кто она за пределами роли матери." },
+-          roleInArgument: "Предельный случай системы: даже материнская любовь — расходный материал удержания",
+-          counterpoint: "Она участвует в обмане, но немногие сцены не позволяют уверенно судить, что она чувствует вне своей роли.",
++          believes: "Обращается к семейной памяти как к источнику близости.",
++          selfDeception: "Возможное оправдание участия в шоу — сохранение спокойствия в семье.",
++          arcSummary: "Эпизод с альбомом раскрывает значение семейной памяти для устроенного мира героя.",
++          unchanged: "Обращается к привычной форме материнской близости.",
++          arcCredibility: { level: "MEDIUM", note: "Оценка участия в обмане оставляет отдельным вопрос о её личных чувствах." },
++          roleInArgument: "Семейное доверие требует правды.",
++          counterpoint: "Оценка участия в обмане оставляет отдельным вопрос о её личных чувствах.",
+           profileSupport: { evidenceIds: ["truman-ev-album"] },
+           interpretiveSupport: { evidenceIds: ["truman-ev-album", "truman-ev-conception"] },
+         },
+@@ -498,11 +505,11 @@
+       id: "truman-mod-relationship",
+       kind: "relationship",
+       eyebrow: "03 / Отношения",
+-      heading: "Труман и Мэрил: брак как контракт",
++      heading: "Труман и Мэрил: брак внутри шоу",
+       spoilerLevel: "MAJOR",
+-      label: "Брак по сценарию",
++      label: "Семейная жизнь в эфире",
+       summary:
+-        "Брак Трумана и Мэрил — центральная ложь фильма: интимность, поставленная на поток рекламодателей. Фильм показывает, что делает ложь с обеими сторонами: тот, кого обманывают, теряет реальность; та, что обманывает, — себя.",
++        "Семейная жизнь Трумана и Мэрил устроена внутри шоу: интимность соседствует с рекламой. Фильм делает это видимым; вопрос, какую цену платит обманывающая сторона, остаётся открытым — доступа к её внутренней жизни кадры не дают.",
+       summarySupport: { evidenceIds: ["truman-ev-fingers", "truman-ev-mococoa"] },
+       participantCharacterIds: ["truman-ch-truman", "truman-ch-meryl"],
+       events: [
+@@ -606,7 +613,7 @@
+       spoilerLevel: "ENDING",
+       label: "Звезда и создатель",
+       summary:
+-        "Главная связь фильма — односторонняя и тридцатилетняя: Кристоф знает о Трумане всё, Труман о Кристофе — ничего. Отцовство и кукловодство в одном лице: забота без встречи, любовь без разрешения быть собой.",
++        "Главная связь фильма — односторонняя и тридцатилетняя: Кристоф знает о Трумане всё, Труман о Кристофе — ничего. Отцовство и управление соединены в одном лице: забота без согласия и без личной встречи. Называть эту заботу любовью — интерпретация, а не установленный факт.",
+       summarySupport: { evidenceIds: ["truman-ev-interviews", "truman-ev-dialog"] },
+       participantCharacterIds: ["truman-ch-truman", "truman-ch-christof"],
+       events: [
+@@ -631,7 +638,7 @@
+         {
+           id: "truman-creator-storm",
+           label: "«Тебе придётся меня убить»",
+-          change: "Спор отцовства доходит до шторма: создатель поднимает волны на собственного «сына» — и впервые теряет контроль над ним и над собой",
++          change: "Спор доходит до шторма: создатель поднимает волны на собственного «сына». По проверенным кадрам дальше видно, что воля героя оказывается вне его управления; что при этом происходит с самим Кристофом, кадры не устанавливают.",
+           tone: "fracture",
+           dimensions: [
+             { dimension: "POWER", before: "Погодой и городом владеет он", after: "Волей владеет не он" },
+@@ -652,7 +659,7 @@
+         {
+           id: "truman-creator-bow",
+           label: "Поклон вместо прощения",
+-          change: "Труман не проклинает создателя — он прощается с ним, как с декорацией: поклон, фраза-подпись, дверь. Кристоф остаётся у погасшего монитора",
++          change: "В записи финала есть прощальная формула, поклон и дверь. Читать это как прощание «с декорацией» — интерпретация: текста проклятия в проверенных кадрах нет, но и мотив прощения по ним не устанавливается.",
+           tone: "repair",
+           dimensions: [{ dimension: "REPAIR", before: "Тиран и жертва", after: "Взрослый, закрывающий детство, — и старик, потерявший смысл" }],
+           support: { evidenceIds: ["truman-ev-exit"] },
+@@ -667,7 +674,7 @@
+       heading: "Детство, собранное в студии",
+       spoilerLevel: "MINOR",
+       summary:
+-        "Фильм показывает детство как инженерный проект: страхи, привязанности и мечты Трумана не выросли из жизни — их смонтировали сценаристы. Воспитание здесь — не забота, а технология удержания.",
++        "Детство героя устроено как инженерный проект: по проверенным сценам видно, что события детства отбирались и монтировались — страх воды привит постановкой, «нормальность» поддерживается сценарием. Действительно ли за этим стоит воспитание-технология или забота с расчётом, кадры сами не решают.",
+       summarySupport: { evidenceIds: ["truman-ev-drowning", "truman-ev-quota"] },
+       observations: [
+         {
+@@ -786,7 +793,7 @@
+           id: "truman-sig-safety",
+           type: "UNCHALLENGED_ASSUMPTION",
+           subject: "«Стабильность = счастье»",
+-          interpretation: "Мир Сихейвена не спорит с формулой «у нас безопасно» — он её просто повторяет, пока герой не начинает проверять. Фильм показывает, как гипноз повторяемости заменяет мышление.",
++          interpretation: "Мир Сихейвена не спорит с формулой «у нас безопасно» — он её просто повторяет, пока герой не начинает проверять. Фильм показывает, как повторяемость подменяет проверку; происходит ли при этом замена мышления, кадры не измеряют.",
+           confidence: "HIGH",
+           support: { evidenceIds: ["truman-ev-greeting", "truman-ev-poster"] },
+           spoilerLevel: "MINOR",
+@@ -832,7 +839,7 @@
+           id: "truman-sig-romance",
+           type: "ROMANTICIZATION",
+           subject: "Романтика побега",
+-          interpretation: "Уход Трумана подан почти религиозным апофеозом — ликование толпы и музыка сглаживают то, что снаружи героя не ждёт ничего известного. Красота финала — тоже манипуляция, только на этот раз наша.",
++          interpretation: "Прощальная формула и поклон придают уходу Трумана торжественность. Привычный жест героя становится жестом выбора, и это меняет то, как зритель оценивает его решение.",
+           confidence: "MEDIUM",
+           support: { evidenceIds: ["truman-ev-exit"] },
+           spoilerLevel: "ENDING",
+@@ -895,8 +902,8 @@
+         {
+           id: "truman-craft-light",
+           mechanism: "LIGHTING",
+-          observation: "«Включите солнце» — свет в куполе подчинён кнопке: рассветы и полдень по приказу режиссёра, слишком чистый свет на «слишком счастливых» улицах.",
+-          interpretiveEffect: "Гиперреальная освещённость выдаёт рукотворность рая: как в рекламе, здесь нет ни одной случайной тени.",
++          observation: "«Включите солнце» — свет в куполе подчинён кнопке. В ночных поисках по команде поднимается искусственное солнце: для съёмки этого эпизода команда оператора построила поднимающийся источник света, и производственный приём повторяет саму идею сцены.",
++          interpretiveEffect: "То, что в обычном мире означает наступление утра, здесь становится распоряжением аппаратной: природное явление оказывается чьим-то решением.",
+           confidence: "HIGH",
+           support: { evidenceIds: ["truman-ev-cuesun"] },
+           spoilerLevel: "ENDING",
+@@ -904,17 +911,18 @@
+         {
+           id: "truman-craft-music",
+           mechanism: "MUSIC",
+-          observation: "Музыка Буркхарда Делвица и Филипа Гласса (в финале — тема из «Мишимы») держит двойной регистр: трогательная партитура «настоящего» кино поверх картинки телешоу.",
+-          interpretiveEffect: "Зритель слышит эмоцию, которой нет в эфире купола, — музыка становится голосом того самого «настоящего», к которому рвётся герой.",
++          observation: "В авторских заметках к альбому Питер Уир объясняет, что выбирал музыку и от собственного лица, и от лица Кристофа: внутри вымышленного шоу звучат записи, а при необходимости музыку создают работающие посменно исполнители.",
++          interpretiveEffect: "Музыка становится частью устройства наблюдения: создатель шоу может направлять эмоциональное восприятие чужой жизни, а режиссёр фильма использует тот же приём, чтобы поставить зрителя перед нравственным вопросом.",
+           confidence: "MEDIUM",
+           support: { evidenceIds: ["truman-ev-storm"] },
++          contextSourceIds: ["truman-src-glass-weir"],
+           spoilerLevel: "ENDING",
+         },
+         {
+           id: "truman-craft-ending",
+           mechanism: "EDITING_RHYTHM",
+-          observation: "В субтитрах финала есть повтор приветственной формулы и вопрос о других передачах. Выборочные кадры не устанавливают непрерывный монтаж или акустическую тишину; звук не проверялся.",
+-          interpretiveEffect: "Сопоставление прощания и вопроса о следующей передаче можно читать как контраст между освобождением героя и привычкой зрителя переключаться.",
++          observation: "Приветственная формула, с которой зритель познакомился в начале, возвращается в прощальной сцене. Поклон придаёт привычному жесту новое значение.",
++          interpretiveEffect: "Возвращение знакомой формулы превращает прощание в точку, где повторяющийся ритуал становится выбором героя.",
+           confidence: "HIGH",
+           support: { evidenceIds: ["truman-ev-exit"] },
+           spoilerLevel: "ENDING",
+@@ -925,7 +933,7 @@
+           id: "truman-craft-empathy",
+           kind: "EMPATHY",
+           level: "MEDIUM",
+-          rationale: "Форма фильма сознательно сажает зрителя на место аудитории шоу: сопереживание включено, но фильм тут же ловит нас на этом сопереживании («что ещё идёт?»).",
++          rationale: "Форма устроена так, что зритель смотрит вместе с аудиторией шоу: сопереживание включено, но фильм тут же ловит нас на этом сопереживании («что ещё идёт?»). Это описание эффекта, а не заявленного намерения авторов.",
+           craftObservationIds: ["truman-craft-vignette", "truman-craft-performance"],
+           confidence: "HIGH",
+           support: { evidenceIds: ["truman-ev-routine", "truman-ev-guards"] },
+@@ -952,10 +960,10 @@
+       sceneId: "truman-sc-final-act",
+       sceneLabel: "Край купола, дверь EXIT",
+       act: "III акт, кульминация",
+-      motive: "Труман ищет край мира — не чтобы сбежать тайком, а чтобы увидеть границу своими глазами и решить, кто он: звезда или человек.",
+-      knowledge: "Всё уже доказано: небо — краска, город — павильон, жена и друг — актёры. Неизвестно одно: что лежит за дверью и кто он без эфира.",
++      motive: "Труман ищет край мира: он хочет увидеть границу своими глазами. Читать этот поиск как отказ от тайного побега — интерпретация, а не установленный замысел героя.",
++      knowledge: "К моменту финала Труман уже столкнулся с тем, что небо и город устроены: граница найдена, реплики о шоу звучат в субтитрах. Что именно он знает о каждом участнике и что думает о себе без эфира — по выборке не устанавливается.",
+       pressure: "Голос «создателя» с неба, миллионы зрителей, тридцать лет привычки и страха; против этого — скромное достоинство человека, у которого «не было камеры в голове».",
+-      consequence: "Труман прощается со своей звездой поклоном и уходит в темноту; шоу кончается, зрители переключают канал.",
++      consequence: "В записи финала зафиксированы прощальная формула и поклон у двери; как именно завершается эфир и что делают зрители, выходит за пределы проверенных кадров этого модуля.",
+       claim: "Сцена переводит конфликт из плоскости «беглец против охраны» в плоскость «человек против роли»: Труман выигрывает не скорость и не силу, а отказ быть товаром.",
+       counterevidence:
+         "Кристоф утверждает, что снаружи «та же ложь, тот же обман»; фильм не доказывает его оценку внешнего мира. Но она напоминает о реальном возражении: за дверью Трумана ждёт неопределённость, а не обещанная безопасность.",
+@@ -1032,14 +1040,14 @@
+         },
+         {
+           id: "truman-fact-weather",
+-          text: "Кристоф управляет даже погодой и уже пытался убить его штормом.",
++          text: "Кристоф управляет погодой, и шторм, посланный им, поставил жизнь Трумана под угрозу. Умысел убить по выборке не установлен.",
+           knowledgeState: "KNOWN_TO_CHARACTER",
+           support: { evidenceIds: ["truman-ev-storm"] },
+           spoilerLevel: "ENDING",
+         },
+         {
+           id: "truman-fact-sylvia",
+-          text: "Где-то в настоящем мире есть Сильвия — единственная, кто сказал ему правду.",
++          text: "Где-то в настоящем мире есть Сильвия: её предупреждение — один из немногих голосов правды в его жизни.",
+           knowledgeState: "REVEALED_LATER",
+           support: { evidenceIds: ["truman-ev-sylvia", "truman-ev-fiji"] },
+           spoilerLevel: "MINOR",
+@@ -1056,7 +1064,7 @@
+         {
+           id: "truman-pr-threat",
+           kind: "THREAT",
+-          summary: "Только что шторм едва не убил: система уже показала, на что готова ради рейтинга.",
++          summary: "Только что шторм поставил жизнь героя под угрозу: система уже показала, на что способна, удерживая его в шоу.",
+           support: { evidenceIds: ["truman-ev-storm"] },
+           spoilerLevel: "ENDING",
+         },
+@@ -1100,7 +1108,7 @@
+         {
+           id: "truman-duty-love",
+           label: "Любовь к Сильвии",
+-          summary: "Единственное настоящее чувство — ориентир, оставшийся от подлинного мира.",
++          summary: "Чувство к Сильвии — ориентир, оставшийся от подлинного мира; его силу и взаимность по выборке не измерить.",
+           support: { evidenceIds: ["truman-ev-fiji"] },
+           spoilerLevel: "MINOR",
+         },
+@@ -1113,7 +1121,7 @@
+         },
+       ],
+       editorialJudgment: {
+-        claim: "Уход Трумана — морально оправдан и единственно возможен для целостного человека: когда выбор — между правдой и комфортом, личность выбирает правду или перестаёт быть личностью.",
++        claim: "Уход Трумана морально оправдан: когда выбор стоит между правдой и комфортом, достоинство человека требует не соглашаться на ложь. Это оценка, а не утверждение, что иной выбор для героя был невозможен.",
+         qualification:
+           "Фильм не отменяет цену решения: снаружи Трумана не ждёт гарантированного счастья. Но достоинство не измеряется комфортом — и в этом «Шоу Трумана» солидарно с очень старой этической традицией.",
+         confidence: "HIGH",
+@@ -1128,8 +1136,8 @@
+       heading: "Кто и за что в ответе",
+       spoilerLevel: "ENDING",
+       summary:
+-        "Моральная вселенная фильма выстроена жёстко: любой, кто «использует» Трумана, несёт ответственность — от всемогущего создателя до смеющихся в барах зрителей. При этом фильм не превращает героя в святого: кухонные инструменты в руке Мэрил в сцене срыва — тоже угроза, и она остаётся угрозой, как бы ни был прав человек, её доведший.",
+-      summarySupport: { evidenceIds: ["truman-ev-knife", "truman-ev-knife-tools", "truman-ev-storm"] },
++        "Устройство шоу ставит вопрос об ответственности за использование человека без его согласия. Степень ответственности зависит от знания и участия, а не только от принадлежности к системе. Труман сам не безупречен: в кухонной сцене видны его физическое удержание Мэрил и её жест с инструментами. Несправедливость обмана не оправдывает произвольного принуждения; отдельные кадры не устанавливают намерения участников и не позволяют назвать жест Мэрил доказанной угрозой.",
++      summarySupport: { evidenceIds: ["truman-ev-knife", "truman-ev-knife-tools", "truman-ev-meryl-held", "truman-ev-storm", "truman-ev-born-live"] },
+       events: [
+         {
+           id: "truman-moral-drowning",
+@@ -1139,9 +1147,9 @@
+           act: "Ради удержания героя на острове сценаристы убивают «отца» на глазах ребёнка, прививая ему страх воды.",
+           target: "Труман (ребёнок)",
+           motive: "Управляемость и рейтинг: страх — самый дешёвый забор.",
+-          knowledge: "Кристоф точно знал, что делает, и планировал последствия.",
++          knowledge: "Кристоф как автор идеи знал устройство шоу; записи не показывают, что он заранее просчитывал отдельный эпизод с «утонувшим» отцом и его отдалённые последствия для психики ребёнка.",
+           freedom: "Полная: альтернативы существовали всегда (выпустить героя, честный формат).",
+-          consequence: "Тридцать лет фобии, неспособность покинуть остров, деформированная личность.",
++          consequence: "Тридцать лет фобии воды и отказ от переезда, который герой прямо объясняет страхом; насколько это деформировало его личность в целом, кадры не измеряют.",
+           responsibility: "Весь замысел и исполнение — на создателе и корпорации.",
+           severity: "SERIOUS",
+           culpability: "HIGH",
+@@ -1173,21 +1181,21 @@
+         {
+           id: "truman-moral-meryl",
+           actorCharacterIds: ["truman-ch-meryl"],
+-          category: "Фиктивный брак",
++          category: "Участие в устроенном браке",
+           valence: "WRONGDOING",
+-          act: "Годами изображать любовь и семью по контракту, параллельно продавая рекламу в семейных сценах.",
++          act: "Мэрил участвует в устроенном шоу в роли жены; кухонный эпизод связывает личные отношения с рекламой.",
+           target: "Труман",
+-          motive: "Карьера, контракт, комфорт.",
+-          knowledge: "Точно знала, что обманывает живого человека.",
+-          freedom: "Ограниченная контрактом, но выход (как у Сильвии) существовал.",
+-          consequence: "Труман лишён опыта подлинной близости в браке.",
+-          responsibility: "Смягчается тем, что она сама — винтик системы, сорвавшийся под давлением.",
++          motive: "Служебная роль может объяснять участие; карьерный расчёт и личные чувства по выборке не установлены.",
++          knowledge: "Роль участницы шоу предполагает знание его устройства, но объём её знания в каждом эпизоде не установлен.",
++          freedom: "Давление роли возможно; условия контракта и доступные альтернативы не удостоверены.",
++          consequence: "Брак поставлен в условия неравного знания и систематического обмана.",
++          responsibility: "Участие в обмане нравственно предосудительно. Давление роли не оправдывает ложь; степень личной вины требует подтверждения.",
+           severity: "MODERATE",
+-          culpability: "PARTIAL",
+-          repentance: "RECOGNITION",
++          culpability: "UNCERTAIN",
++          repentance: "AMBIGUOUS",
+           narrativeStance: "QUESTIONS",
+-          confidence: "HIGH",
+-          support: { evidenceIds: ["truman-ev-fingers", "truman-ev-mococoa", "truman-ev-knife"] },
++          confidence: "MEDIUM",
++          support: { evidenceIds: ["truman-ev-mococoa", "truman-ev-cocoa-subtitles", "truman-ev-knife-tools"] },
+           spoilerLevel: "MAJOR",
+         },
+         {
+@@ -1199,14 +1207,14 @@
+           target: "Труман",
+           motive: "Возможная лояльность проекту; внутренние мотивы Марлона не установлены.",
+           knowledge: "Разница в знании между участником шоу и Труманом принципиальна; мотивацию конкретной реплики ещё нужно проверить.",
+-          freedom: "Сомнительная: вся его жизнь — тоже роль, но выбор молчать был выбором.",
+-          consequence: "Именно Марлон последним удерживал Трумана в клетке — под прикрытием дружбы.",
++          freedom: "Служебная роль может ограничивать выбор, но не делает обман правомерным; конкретные условия выбора не установлены.",
++          consequence: "Обещание не лгать в контексте устроенного шоу ставит вопрос о злоупотреблении доверием.",
+           responsibility: "Ответственность за участие в обмане можно обсуждать отдельно от неподтверждённых чувств и конкретной подсказки.",
+           severity: "MODERATE",
+-          culpability: "SUBSTANTIAL",
+-          narrativeStance: "CONDEMNS",
+-          confidence: "HIGH",
+-          support: { evidenceIds: ["truman-ev-marlon"] },
++          culpability: "UNCERTAIN",
++          narrativeStance: "QUESTIONS",
++          confidence: "MEDIUM",
++          support: { evidenceIds: ["truman-ev-marlon", "truman-ev-marlon-retake"] },
+           spoilerLevel: "MAJOR",
+         },
+         {
+@@ -1233,19 +1241,19 @@
+         {
+           id: "truman-moral-knife",
+           actorCharacterIds: ["truman-ch-truman", "truman-ch-meryl"],
+-          category: "Давление правдой",
++          category: "Физическое удержание в конфликте",
+           valence: "MIXED",
+-          act: "На отдельных кадрах Мэрил держит инструменты, а Труман удерживает её; в субтитрах есть просьба, но её автор и адресат не установлены. Звук отдельно не прослушан.",
++          act: "На отдельных кадрах Мэрил держит инструменты, а Труман удерживает её; просьба о помощи зафиксирована в субтитрах и выборочной сверке. Автор, адресат и намерения не установлены.",
+           target: "Мэрил",
+-          motive: "Отчаяние: мирные способы узнать правду исчерпаны.",
++          motive: "Отчаяние — возможное прочтение поведения Трумана, не установленный мотив.",
+           knowledge: "Труман подозревает обман; намерения обоих участников нельзя полностью восстановить по отдельным кадрам.",
+           freedom: "Суженное тотальным обманом, но не отменённое.",
+-          consequence: "Срыв Мэрил на глазах у миллионов, выход ситуации из-под контроля сценаристов.",
+-          responsibility: "Раздельная: Труман отвечает за своё физическое удержание, Мэрил — за собственные действия; смысл её жеста остаётся вопросом интерпретации.",
++          consequence: "В кадре показано физическое удержание; полный ход конфликта и его последствия не восстановлены.",
++          responsibility: "Обман не даёт Труману нравственного права на произвольное принуждение. Он отвечает за собственное действие, а Мэрил — за своё; намерение её жеста, необходимость и соразмерность удержания по выборке не установлены.",
+           severity: "MODERATE",
+-          culpability: "PARTIAL",
++          culpability: "UNCERTAIN",
+           narrativeStance: "AMBIVALENT",
+-          confidence: "HIGH",
++          confidence: "MEDIUM",
+           support: { evidenceIds: ["truman-ev-knife", "truman-ev-knife-tools", "truman-ev-knife-call", "truman-ev-meryl-held", "truman-ev-mococoa"] },
+           spoilerLevel: "MAJOR",
+         },
+@@ -1365,9 +1373,9 @@
+         },
+         {
+           id: "truman-perm-truth",
+-          subject: "Бунт ради истины",
++          subject: "Отказ жить в обмане",
+           state: "CELEBRATED",
+-          rationale: "Единственный «разрешённый» и воспетый фильмом акт — отказ жить в подделке: поклон у двери — этическая вершина картины.",
++          rationale: "Поклон у двери завершает путь героя к решению уйти. Фильм придаёт этому выбору особую нравственную силу.",
+           confidence: "HIGH",
+           support: { evidenceIds: ["truman-ev-nocamera", "truman-ev-exit"] },
+           spoilerLevel: "ENDING",
+@@ -1376,7 +1384,7 @@
+           id: "truman-perm-comfort",
+           subject: "Комфорт в обмен на свободу",
+           state: "QUESTIONED",
+-          rationale: "Фильм честно оставляет за Труманом право испугаться: предложение Кристофа «там не больше правды» — не абсурд, а реальное искушение; выбор от этого только весомее.",
++          rationale: "За Труманом оставлено право испугаться: предложение Кристофа «там не больше правды» подано не как абсурд, а как реальное искушение, и выбор от этого весомее. Это эффект сцены, а не заявление авторов о собственной добросовестности.",
+           confidence: "HIGH",
+           support: { evidenceIds: ["truman-ev-dialog"], counterevidenceIds: ["truman-ev-exit"] },
+           spoilerLevel: "ENDING",
+@@ -1390,27 +1398,34 @@
+       heading: "Клетка, где всё безопасно и ничего не свято",
+       spoilerLevel: "ENDING",
+       observation:
+-        "Фильм сознательно играет религиозным словарём — и мы не имеем права ни пропустить эту игру, ни выдать её за проповедь. Кристоф говорит «включите солнце» — эхо «да будет свет» (Бытие 1:3); его командный центр спрятан в «луне»; Сихейвен выстроен как псевдо-Эдем, сад, насаждённый для одного человека; в финале он идёт вдоль стены, у которой стоит лестница, — то есть у «неба» есть рабочий вход. Но «Шоу Трумана» — светская сатира о медиа: символика здесь приём, а не исповедание. Наша задача обратна аллегории: не искать в Трумане Христа (его там нет — там обычный человек), а оценить мир фильма библейской меркой. И вот что видно. Всевидение Кристофа — вывернутый Псалом 138: «Куда пойду от Духа Твоего?» — но Божие знание сопровождается любовью, которая не продаёт нас рекламодателям и не поднимает шторм. Границы — вывернутая проповедь в афинском Ареопаге: Бог «назначил… пределы жительства, дабы искали Бога» (Деян 17:26–27) — Кристоф строит границы, чтобы Труман не искал. Одно и то же слово «пределы» — противоположные цели: у Бога границы даны для поиска, у Кристофа — от поиска. Ложь «во спасение» — «амнезия» отца, обещания Марлона в управляемом разговоре, альбом матери — прямое нарушение «не произноси ложного свидетельства» (Исх 20:16): Писание не знает милосердной лжи как метода попечения. И сами зрители показа — та толпа, что кричала «распни» и кричала «осанна»: потреблять человека, не вникая в него, — древнейший из грехов.",
++        "Фильм пользуется религиозным словарём — и мы не имеем права ни пропустить эту игру, ни выдать её за проповедь. Команда «включите солнце» и образ искусственного неба допускают сопоставление с Бытие 1:3 — это редакционное чтение, а не установленный авторский замысел; его командный центр спрятан в «луне»; Сихейвен выстроен как псевдо-Эдем, сад, насаждённый для одного человека; в финале он идёт вдоль стены, у которой стоит лестница, — то есть у «неба» есть рабочий вход. Но «Шоу Трумана» — светская сатира о медиа: символика здесь приём, а не исповедание. Наша задача обратна аллегории: не искать в Трумане Христа (его там нет — там обычный человек), а оценить мир фильма библейской меркой. И вот что видно. Всевидение Кристофа — вывернутый Псалом 138: «Куда пойду от Духа Твоего?» — но Божие знание сопровождается любовью, которая не продаёт нас рекламодателям и не поднимает шторм. Границы — вывернутая проповедь в афинском Ареопаге: Бог «назначил… пределы жительства, дабы искали Бога» (Деян 17:26–27) — Кристоф строит границы, чтобы Труман не искал. Одно и то же слово «пределы» — противоположные цели: у Бога границы даны для поиска, у Кристофа — от поиска. Ложь «во спасение» — «амнезия» отца, обещания Марлона в управляемом разговоре, альбом матери — прямое нарушение «не произноси ложного свидетельства» (Исх 20:16): Писание не знает милосердной лжи как метода попечения. Сопоставление зрительской толпы с евангельскими сценами приветствия Христа (Матфея 21:9) и требования распятия (Луки 23:21) не означает, что это были одни и те же люди или что судьба героя равнозначна страданиям Христа: потреблять человека, не вникая в него, — древнейший из грехов.",
+       principle:
+-        "Человек — образ Божий, а не контент (Быт 1:26–27): его нельзя сделать средством чужого замысла, даже «благого». Истина — условие свободы (Ин 8:31–32), а комфорт, купленный ложью, Писание называет сообразностью «веку сему» (Рим 12:2). Забота, отнимающая свободу, — не любовь, а идол контроля; свобода же дана «не для угождения плоти» (Гал 5:13) — выход Трумана не бунт ради бунта, а возвращение себе собственного имени.",
++        "Человек — образ Божий, а не контент (Быт 1:26–27): его нельзя сделать средством чужого замысла, даже «благого». Истина — условие свободы (Ин 8:31–32), а комфорт, купленный ложью, Писание называет сообразностью «веку сему» (Рим 12:2). Забота, отнимающая свободу, — не любовь, а идол контроля; свобода же дана «не для угождения плоти» (Гал 5:13) — выход Трумана не бунт ради бунта, а возвращение себе собственного имени; при этом его поступок можно нравственно оценить, не называя его искуплением.",
+       scriptureRefs: [
++        "Бытие 1:3",
+         "Бытие 1:26–27",
+         "Бытие 3:1–5",
+         "Исход 20:3–4",
+         "Исход 20:16",
+         "Псалом 113:12–16",
+         "Псалом 138:1–12",
++        "Матфея 7:1–5",
++        "Матфея 21:9",
++        "Луки 23:21",
+         "Деяния 17:26–27",
+         "Иоанна 8:31–32",
++        "Римлянам 2:1–4",
++        "Римлянам 3:23–26",
+         "Римлянам 12:2",
+         "2 Коринфянам 6:17",
+         "Галатам 5:13",
++        "Галатам 6:1–2",
+       ],
+       application:
+         "Каталог грехов мира картины: человек как собственность — кража целой жизни; ложь как метод — от «амнезии» до обещания в управляемом разговоре; гордыня «создателя» — власть, называющая себя любовью; соучастие зрителей — трусость смотреть и не вмешаться; идол покоя — безопасность ценой личности. Каталог доброго: правдивость Сильвии — правда, за которую платят; упорство Трумана в проверке мира — разум как долг; его финальное самообладание — достоинство без мести; даже тоска Кристофа у монитора — остаток настоящего чувства в фальшивой системе. Вопрос картины каждому: какой купол мы согласились населять — комфорт, рейтинг, чужие ожидания? Голос Кристофа внутри нас говорит: «Оставайся, тебе здесь безопасно». Писание отвечает иначе: «Выйди… и не прикасайся» — дверь открывается не для бунта, а для истины.",
+       qualification:
+-        "Осторожность, которой мы обязаны и фильму, и читателю: «Шоу Трумана» — не христианская притча. Он намеренно двусмыслен: одни читают его как «бегство от религии» (Кристоф — карикатура на Бога), другие — как историю искупления (Сильвия — заступница). Обе линии в тексте есть; выбирая одну, мы лжём о фильме. Библейская линза здесь — оценка поступков и мира, а не розыск тайного замысла авторов. И последнее: «синдром Трумана» — реальный психиатрический феномен, тема слежки и подлинности болезненна для живых людей — разбор не должен превращать её в проповедь.",
+-      support: { evidenceIds: ["truman-ev-cuesun", "truman-ev-dialog", "truman-ev-nocamera", "truman-ev-born-live", "truman-ev-album"] },
++        "Осторожность, которой мы обязаны и фильму, и читателю: «Шоу Трумана» — не христианская притча. Его читают по-разному: одни как «бегство от религии» (Кристоф — карикатура на Бога), другие — как историю искупления (Сильвия — заступница). Это расхождение в прочтениях, а не заявленное намерение авторов: прямого авторского комментария о двусмысленности мы не приводим. Питер Чаттауэй разбирает это различие точнее: устройство сюжета напоминает скорее гностическое богословие — демиург запер дух в материальном мире, и Кристоф ближе к ревнивому божеству гностиков, чем к христианскому творцу; возвращение «отца» даёт лишь слабый намёк на спасение изнутри мира. Выбирая одну линию, мы лжём о фильме. Библейская линза здесь — оценка поступков и мира, а не розыск тайного замысла авторов. И последнее: «синдром Трумана» — реальный психиатрический феномен, тема слежки и подлинности болезненна для живых людей — разбор не должен превращать её в проповедь.",
++      support: { evidenceIds: ["truman-ev-cuesun", "truman-ev-dialog", "truman-ev-nocamera", "truman-ev-born-live", "truman-ev-album", "truman-ev-manufactured-limits"] },
+     },
+     {
+       id: "truman-mod-final",
+@@ -1419,14 +1434,14 @@
+       heading: "Вердикт",
+       spoilerLevel: "FULL",
+       thesis:
+-        "«Шоу Трумана» — притча о человеке, отказавшемся быть товаром: кино, которое само работает как идеальная машина развлечения, честно предупреждает о цене такой машины. Фильм ставит зрителя на место скрытой камеры — и в финале не выпускает оттуда без вопроса «что ещё идёте смотреть?».",
++        "«Шоу Трумана» — притча о человеке, отказавшемся быть товаром: кино, которое само работает как идеальная машина развлечения, показывает цену такой машины на самом зрителе. Фильм ставит зрителя на место скрытой камеры — и в финале не выпускает оттуда без вопроса «что ещё идёте смотреть?».",
        facets: [
          { key: "CRAFT", label: "Ремесло", value: "Высокое: операторская концепция скрытых камер, дизайн-утопия Сисайда, двойная драматургия «шоу внутри кино» — форма неотделима от смысла." },
 -        { key: "MORAL_CLARITY", label: "Моральная ясность", value: "Редкая для Голливуда: слежка, ложь и патернализм названы злом без оговорок; при этом насилие героя не ретушировано." },
 +        { key: "MORAL_CLARITY", label: "Моральная ясность", value: "Редкая для Голливуда: устройство шоу — слежка, ложь и присвоенное право решать за другого — оценено как зло, и насилие героя не ретушировано. Но не всякое участие получает ту же оценку: у кухонной сцены обе стороны показаны смешанно, а вина Мэрил и матери оставлена под вопросом, потому что доступного материала не хватает. Это не релятивизм, а различение по знанию и участию." },
          { key: "DEPICTED_EVIL", label: "Изображённое зло", value: "Показано как система с человеческим лицом: без монстров — только «профессионалы» и довольные зрители; шторм против одного человека — кульминация этой логики." },
-         { key: "ROMANTICIZATION", label: "Романтизация", value: "Умеренная: побег подан как триумф; фильм сам чуть не становится тем самым шоу, которым упрекает эпоху, — и вовремя себя ловит." },
-         { key: "DECISION_COMPLEXITY", label: "Сложность решений", value: "Высокая: у двери Трумана нет лёгкого варианта; аргументы Кристофа о «лжи снаружи» честно оставлены в силе." },
+-        { key: "ROMANTICIZATION", label: "Романтизация", value: "Умеренная: побег подан как триумф; фильм сам чуть не становится тем самым шоу, которым упрекает эпоху, — и вовремя себя ловит." },
+-        { key: "DECISION_COMPLEXITY", label: "Сложность решений", value: "Высокая: у двери Трумана нет лёгкого варианта; аргументы Кристофа о «лжи снаружи» честно оставлены в силе." },
 -        { key: "REDEMPTIVE_DIRECTION", label: "Искупительная линия", value: "Есть: выбор истины ценой всего — евангельский по структуре жест; не случайно финал читается как история освобождения." },
++        { key: "ROMANTICIZATION", label: "Романтизация", value: "Умеренная: побег подан как триумф, а финальный жест зрителя оставлен без ответа. Здесь фильм вплотную подходит к тому зрелищу, которое критикует; удерживает ли его от этого последняя сцена — вопрос к читателю, а не свойство, установленное авторами." },
++        { key: "DECISION_COMPLEXITY", label: "Сложность решений", value: "Высокая: у двери Трумана нет лёгкого варианта, и аргумент Кристофа о «лжи снаружи» не опровергнут в кадре — он остаётся в силе как возражение, которое читателю приходится держать в уме." },
 +        { key: "REDEMPTIVE_DIRECTION", label: "Искупительная линия", value: "Есть мотив освобождения от обмана и контроля; это нравственно значимый выбор, но не искупление греха в евангельском смысле." },
        ],
        verdict:
          "Обязательный просмотр для взрослого зрителя: редкий случай, когда мейнстрим поднимает вопрос о природе реальности и цене личности и не сбрасывает его в финале. Для размышляющего христианина — почти учебная притча о различении голосов: который зовёт к жизни и который — к рейтингу.",
-diff --git a/src/data/films/the-truman-show-kitchen-session.ts b/src/data/films/the-truman-show-kitchen-session.ts
-index 6b32086..8e372ae 100644
+@@ -1514,6 +1529,15 @@
+           href: "https://theasc.com/article/the-truman-show-cinematography/",
+         },
+         {
++          id: "truman-src-glass-weir",
++          spoilerLevel: "NONE",
++          label: "The Truman Show soundtrack — авторские заметки Питера Уира к изданию 1998 года",
++          kind: "reference",
++          researchRole: "primary-material",
++          locator: "Заметки Уира к альбому: выбор музыки и от собственного лица, и от лица Кристофа; записи внутри шоу и посменные исполнители",
++          href: "https://philipglass.com/recordings/truman_show/",
++        },
++        {
+           id: "truman-src-script",
+           label: "Сценарий Эндрю Никкола (ScriptSlug, PDF)",
+           kind: "reference",
+diff -ruN a/src/data/films/the-truman-show-investigation.ts b/src/data/films/the-truman-show-investigation.ts
+--- a/src/data/films/the-truman-show-investigation.ts
++++ b/src/data/films/the-truman-show-investigation.ts
+@@ -1403,7 +1403,7 @@
+           id: "cp-moral-severity-not-film-quality",
+           title: "Тяжесть изображённого зла ≠ качество фильма",
+           claim:
+-            "Картина показывает тяжкую несправедливость — присвоение жизни человека с рождения, систематический обман и попытку убийства штормом.",
++            "Картина показывает тяжкую несправедливость — присвоение жизни человека с рождения, систематический обман и шторм против одного человека, поставленный, чтобы его удержать. Умысел убить по доступной выборке не устанавливается: шторм угрожает жизни, но записи не показывают, что Кристоф добивался смерти.",
+           limit:
+             "Шесть граней финального синтеза принципиально не схлопываются в один «рейтинг»: высокое художественное мастерство и моральная ясность фильма не отменяют серьёзности показанного зла и не превращают разбор в простой вердикт «хорошо/плохо».",
+           support: {
+@@ -1454,8 +1454,16 @@
+             temptation:
+               "Занять удобную позицию морального судьи над «злой корпорацией» и не заметить собственного взгляда у экрана.",
+             correction:
+-              "Фильм возвращает вопрос каждому зрителю (Римлянам 12:2, 2 Коринфянам 6:17): различение голосов и отказ превращать ближнего в развлечение начинаются с собственной совести и привычек внимания.",
+-            scriptureRefs: ["Римлянам 12:2", "2 Коринфянам 6:17", "Псалом 138:1–12"],
++              "Фильм возвращает вопрос каждому зрителю (Римлянам 12:2, 2 Коринфянам 6:17): различение голосов и отказ превращать ближнего в развлечение начинаются с собственной совести и привычек внимания. Приговор миру шоу при этом не смягчается — меняется адресат. Мы смотрели вместе с зрителями Сихейвена: нам тоже было удобно, и мы тоже могли переключить канал. Поэтому Мф 7:1–5 запрещает произносить этот приговор свысока, а Рим 2:1–4 называет точнее: осуждая другого, мы выносим приговор и себе, потому что делаем то же. Освобождает не наше превосходство над персонажем, а благодать, которая, по Римлянам, даруется даром — к оправданию, а не за заслугу. Гал 6:1–2 велит восстанавливать падшего «духом кротости», «наблюдая каждый за собою»: не чтобы смягчить сказанное, а чтобы не встать на место Кристофа — того, кто сверху решает, каков другой человек.",
++            scriptureRefs: [
++              "Римлянам 12:2",
++              "2 Коринфянам 6:17",
++              "Псалом 138:1–12",
++              "Матфея 7:1–5",
++              "Римлянам 2:1–4",
++              "Римлянам 3:23–26",
++              "Галатам 6:1–2",
++            ],
+           },
+         ],
+         synthesisReflection: {
+diff -ruN a/src/data/films/the-truman-show-kitchen-session.ts b/src/data/films/the-truman-show-kitchen-session.ts
 --- a/src/data/films/the-truman-show-kitchen-session.ts
 +++ b/src/data/films/the-truman-show-kitchen-session.ts
-@@ -192,7 +192,7 @@ export const trumanKitchenSession: FilmSessionDefinition = {
+@@ -192,7 +192,7 @@
          uncertainty:
            "Намерение жеста и адресат реплики по кадру и SRT не устанавливаются. Это версия читателя, а не утверждение фильма.",
          articleAnchor: "truman-article-bonds",
@@ -1103,7 +1637,7 @@ index 6b32086..8e372ae 100644
          evidenceIds: ["truman-ev-knife-tools", "truman-ev-knife-call"],
        },
        {
-@@ -206,7 +206,7 @@ export const trumanKitchenSession: FilmSessionDefinition = {
+@@ -206,7 +206,7 @@
          uncertainty:
            "Кому принадлежит рекламный текст и знает ли Мэрил о камере, источник не устанавливает.",
          articleAnchor: "truman-article-props",
@@ -1112,7 +1646,7 @@ index 6b32086..8e372ae 100644
          evidenceIds: ["truman-ev-mococoa", "truman-ev-knife"],
        },
        {
-@@ -220,7 +220,7 @@ export const trumanKitchenSession: FilmSessionDefinition = {
+@@ -220,7 +220,7 @@
          uncertainty:
            "Внутреннее состояние персонажа недоступно: ни кадр, ни субтитры не дают к нему прямого доступа.",
          articleAnchor: "truman-article-bonds",
@@ -1121,11 +1655,53 @@ index 6b32086..8e372ae 100644
          evidenceIds: ["truman-ev-knife-tools", "truman-ev-meryl-held"],
        },
      ],
-diff --git a/src/data/films/the-truman-show-production-sources.ts b/src/data/films/the-truman-show-production-sources.ts
-index 8542735..0f15304 100644
+diff -ruN a/src/data/films/the-truman-show-production-sources.ts b/src/data/films/the-truman-show-production-sources.ts
 --- a/src/data/films/the-truman-show-production-sources.ts
 +++ b/src/data/films/the-truman-show-production-sources.ts
-@@ -1531,7 +1531,7 @@ export const trumanProductionClaims: ProductionClaim[] = [
+@@ -125,7 +125,7 @@
+     tier: "TERTIARY",
+     checkedOn: "2026-10-28",
+     supports:
+-      "Состав саундтрека: Далльвиц, четыре пьесы Гласса из Powaqqatsi / Anima Mundi / Mishima, первая часть Mishima на финальных титрах, камео Гласса, премия «Золотой глобус» за музыку.",
++      "Состав саундтрека: Далльвиц; у Гласса в альбоме Milan семь треков — три оригинальные композиции и четыре ранее написанные пьесы из Powaqqatsi / Anima Mundi / Mishima; первая часть Mishima на финальных титрах, камео Гласса, премия «Золотой глобус» за музыку.",
+   },
+   {
+     id: "src-wikipedia-dallwitz",
+@@ -348,13 +348,13 @@
+   },
+   {
+     id: "src-bonhoeffer",
+-    label: "On Stupidity («Von der Dummheit», 1943)",
++    label: "On Stupidity («Von der Dummheit», из «Nach zehn Jahren», 1942–43)",
+     publisher: "Philosophy Chatter — перевод эссе Бонхёффера",
+     url: "https://philosophychatter.substack.com/p/bonhoeffer-on-stupidity-507",
+     tier: "SECONDARY",
+     checkedOn: "2026-10-28",
+     supports:
+-      "Бонхёффер: глупость опаснее злобы; это не недостаток ума, а утрата внутренней самостоятельности под давлением силы; «власть одного нуждается в глупости другого»; побеждается не убеждением, а освобождением.",
++      "Бонхёффер: глупость опаснее злобы; это не недостаток ума, а утрата внутренней самостоятельности под давлением силы; «власть одного нуждается в глупости другого»; побеждается не убеждением, а освобождением. Эссе входит в «Nach zehn Jahren» и написано в 1942–43 годах, до ареста автора.",
+   },
+   {
+     id: "src-havel",
+@@ -1321,7 +1321,7 @@
+   },
+   {
+     id: "claim-glass-borrowed",
+-    text: "Часть партитуры — пьесы Филипа Гласса из «Поваккатси», «Анима Мунди» и «Мисимы»; первая часть «Мисимы» звучит на финальных титрах. Считать их спорят: в альбоме четыре трека Гласса, а в фильме, по некоторым подсчётам, звучит семь его сочинений.",
++    text: "Часть партитуры — ранее написанные пьесы Филипа Гласса из «Поваккатси», «Анима Мунди» и «Мисимы»; первая часть «Мисимы» звучит на финальных титрах. В официальном альбоме Milan семь треков Гласса: три оригинальные композиции и четыре переиспользованные. Число треков альбома и число музыкальных эпизодов в фильме — разные величины, и второе по одним лишь титрам издания не устанавливается.",
+     sourceIds: ["src-wikipedia-soundtrack", "src-tunefind", "src-mentalfloss-truths"],
+     status: "CONFIRMED",
+   },
+@@ -1483,7 +1483,7 @@
+   },
+   {
+     id: "claim-bonhoeffer-stupidity",
+-    text: "Бонхёффер в 1943 году писал, что глупость опаснее злобы: это не недостаток ума, а утрата внутренней самостоятельности под давлением силы, и побеждается она не убеждением, а освобождением.",
++    text: "Бонхёффер писал о глупости в эссе «О глупости», вошедшем в «Nach zehn Jahren» (1942–43), до своего ареста: глупость опаснее злобы, это не недостаток ума, а утрата внутренней самостоятельности под давлением силы, и побеждается она не убеждением, а освобождением.",
+     sourceIds: ["src-bonhoeffer"],
+     status: "CONFIRMED",
+   },
+@@ -1531,7 +1531,7 @@
    },
    {
      id: "claim-rosenbaum",
@@ -1134,7 +1710,7 @@ index 8542735..0f15304 100644
      sourceIds: ["src-rosenbaum", "src-imdb-criticreviews", "src-nytimes"],
      status: "CONFIRMED",
    },
-@@ -1579,7 +1579,7 @@ export const trumanProductionClaims: ProductionClaim[] = [
+@@ -1579,7 +1579,7 @@
    },
    {
      id: "claim-reception-split",
@@ -1143,11 +1719,37 @@ index 8542735..0f15304 100644
      sourceIds: ["src-imdb-criticreviews", "src-rosenbaum", "src-ebert", "src-opensiuc", "src-wikipedia-truman"],
      status: "CONFIRMED",
    },
-diff --git a/src/data/films/the-truman-show-production.ts b/src/data/films/the-truman-show-production.ts
-index 8723b1d..afb3833 100644
+@@ -1765,7 +1765,7 @@
+   },
+   {
+     id: "claim-glass-count-dispute",
+-    text: "Сколько музыки Гласса в фильме — считают по-разному: четыре пьесы в альбоме Milan против «семи композиций» в популярных пересказах. Разница в том, что считать: треки на пластинке или фрагменты, звучащие в кадре.",
++    text: "В официальном альбоме Milan семь треков Гласса: три оригинальные композиции и четыре ранее написанные пьесы из «Поваккатси», «Анима Мунди» и «Мисимы». Количество треков альбома и число музыкальных эпизодов в фильме — разные величины; второе по одним лишь титрам издания не устанавливается.",
+     sourceIds: ["src-qobuz-soundtrack", "src-mentalfloss-truths"],
+     status: "DISPUTED",
+   },
+diff -ruN a/src/data/films/the-truman-show-production.ts b/src/data/films/the-truman-show-production.ts
 --- a/src/data/films/the-truman-show-production.ts
 +++ b/src/data/films/the-truman-show-production.ts
-@@ -722,7 +722,7 @@ export const theTrumanShowProductionDossier: ProductionDossier = {
+@@ -529,7 +529,7 @@
+           kind: "paragraph",
+           id: "prod-mus-2",
+           text:
+-            "Но половина того, что зритель помнит, — не его. Четыре пьесы Филипа Гласса пришли из уже существующих работ: «Поваккатси», «Анима Мунди» и «Мисима». Первая часть «Мисимы» звучит на финальных титрах. То есть самый известный фильм о жизни, собранной из чужих фрагментов, получил партитуру, собранную из чужих фрагментов, — и никто не считает это плагиатом, потому что это работает как приём.",
++            "Но половина того, что зритель помнит, — не его. Четыре ранее написанные пьесы Филипа Гласса пришли из уже существующих работ: «Поваккатси», «Анима Мунди» и «Мисима». Первая часть «Мисимы» звучит на финальных титрах. То есть самый известный фильм о жизни, собранной из чужих фрагментов, получил партитуру, собранную из чужих фрагментов, — и никто не считает это плагиатом, потому что это работает как приём.",
+           claimIds: ["claim-glass-borrowed"],
+         },
+         {
+@@ -557,7 +557,7 @@
+           kind: "paragraph",
+           id: "prod-mus-5",
+           text:
+-            "И честная оговорка к предыдущему абзацу: «четыре пьесы» — это счёт по альбому Milan, где у Гласса ровно четыре трека. Популярные пересказы говорят о семи его сочинениях в фильме. Оба счёта верны по-своему, и разница здесь не в арифметике, а в том, что считать единицей — трек на пластинке или фрагмент в кадре.",
++            "И оговорка к предыдущему абзацу: в официальном альбоме Milan у Гласса семь треков — три оригинальные композиции и четыре ранее написанные пьесы. Разница с популярными пересказами не в арифметике, а в том, что считать единицей: трек на пластинке или музыкальный фрагмент в кадре; второе по титрам издания не устанавливается.",
+           claimIds: ["claim-glass-count-dispute"],
+         },
+       ],
+@@ -722,7 +722,7 @@
            kind: "paragraph",
            id: "prod-read-3",
            text:
@@ -1156,11 +1758,46 @@ index 8723b1d..afb3833 100644
            claimIds: ["claim-rosenbaum"],
          },
          {
-diff --git a/src/data/films/the-truman-show-scene-inventory.ts b/src/data/films/the-truman-show-scene-inventory.ts
-index e07a215..a989969 100644
+@@ -844,7 +844,7 @@
+           kind: "paragraph",
+           id: "prod-read-21",
+           text:
+-            "Отдельная серая зона — люди внутри шоу. Жена-актриса одновременно соучастница и жертва: у неё контракт, рекламные вставки и собственный интерес, но и её реплики написаны кем-то другим. Друг вырос в шоу с семи лет и единственный, кто выказывает раскаяние, — то есть виноват и не выбирал одновременно. Критики расходятся в том, где здесь кончается вина; мы оставляем это расхождение видимым, потому что однозначный ответ был бы удобнее, чем честнее.",
++            "Отдельная серая зона — люди внутри шоу. Жена-актриса одновременно соучастница и жертва: у неё контракт, рекламные вставки и собственный интерес, но и её реплики написаны кем-то другим. Друг вырос внутри шоу ребёнком-актёром и единственный, кто выказывает раскаяние, — то есть виноват и не выбирал одновременно. Критики расходятся в том, где здесь кончается вина; мы оставляем это расхождение видимым, потому что однозначный ответ был бы удобнее, чем честнее.",
+           claimIds: ["claim-meryl-greyzone", "claim-marlon-greyzone"],
+         },
+         {
+@@ -915,7 +915,7 @@
+               id: "prod-myth-row-19",
+               claim: "«Керри получил за эту роль 20 миллионов»",
+               verdict:
+-                "Двадцать миллионов были его обычной ставкой тех лет, а не гонораром за этот фильм: в сводках стоит двенадцать, то есть он сознательно взял меньше, чтобы сыграть драматическую роль после череды комедий. Ошибка возникает потому, что пересказы переносят на картину ставку актёра, а не его решение — а решение здесь и есть самое интересное.",
++                "Двадцать миллионов были его обычной ставкой тех лет, а не гонораром за этот фильм: в сводках стоит двенадцать. Пересказы часто объясняют разницу тем, что актёр сознательно взял меньше ради драматической роли после череды комедий, но это объяснение приводят сами пересказы, а не документ; в реестре разница в цифрах установлена, её причина — нет.",
+               claimId: "claim-carrey-salary-myth",
+               sourceIds: ["src-wikipedia-truman", "src-industriamovies", "src-fandom-movies"],
+             },
+@@ -955,7 +955,7 @@
+               id: "prod-myth-row-16",
+               claim: "«Музыку к фильму написал Филип Гласс» (и «в фильме четыре пьесы Гласса»)",
+               verdict:
+-                "Ни то, ни другое не точно. Основную партитуру написал Буркхард Далльвиц, а Гласс дал уже готовые сочинения. Сколько именно: четыре трека в альбоме Milan, но популярные пересказы говорят о семи композициях в фильме — расхождение в единице счёта, а не в факте.",
++                "Ни то, ни другое не точно. Основную партитуру написал Буркхард Далльвиц, а Гласс дал уже готовые сочинения. В официальном альбоме Milan у Гласса семь треков: три оригинальные композиции и четыре ранее написанные. Расхождение с пересказами — в единице счёта (трек альбома или фрагмент в кадре), а не в факте.",
+               claimId: "claim-glass-count-dispute",
+               sourceIds: ["src-qobuz-soundtrack", "src-mentalfloss-truths"],
+             },
+@@ -963,7 +963,7 @@
+               id: "prod-myth-row-13",
+               claim: "«Жена и друг Трумана — просто злодеи»",
+               verdict:
+-                "Обе фигуры написаны как серые: жена-актриса работает по контракту и одновременно живёт в чужом сценарии, друг вырос внутри шоу с семи лет и единственный, кто раскаивается. Критики расходятся в оценке их вины, и это расхождение оставлено в тексте как расхождение, а не сглажено.",
++                "Обе фигуры написаны как серые: жена-актриса работает по контракту и одновременно живёт в чужом сценарии, друг вырос внутри шоу ребёнком-актёром и единственный, кто раскаивается. Критики расходятся в оценке их вины, и это расхождение оставлено в тексте как расхождение, а не сглажено.",
+               claimId: "claim-meryl-greyzone",
+               sourceIds: ["src-gradesaver-characters", "src-filmdaze"],
+             },
+diff -ruN a/src/data/films/the-truman-show-scene-inventory.ts b/src/data/films/the-truman-show-scene-inventory.ts
 --- a/src/data/films/the-truman-show-scene-inventory.ts
 +++ b/src/data/films/the-truman-show-scene-inventory.ts
-@@ -40,6 +40,20 @@ export type TrumanCanonicalScene = {
+@@ -40,6 +40,20 @@
    /** Embedded master chapter(s) the scene is anchored to. */
    chapterIds: string[];
    verificationState: TrumanSceneVerification;
@@ -1181,7 +1818,7 @@ index e07a215..a989969 100644
    note: string;
  };
  
-@@ -77,6 +91,7 @@ export const trumanCanonicalScenes: TrumanCanonicalScene[] = [
+@@ -77,6 +91,7 @@
      startTimestampSeconds: 409.283,
      endTimestampSeconds: 546.712,
      chapterIds: ["truman-ch-03"],
@@ -1189,7 +1826,7 @@ index e07a215..a989969 100644
      verificationState: "VERIFIED",
      note: "Fear is dramatized as a physical refusal at the ramp, not as dialogue about fear.",
    },
-@@ -88,6 +103,7 @@ export const trumanCanonicalScenes: TrumanCanonicalScene[] = [
+@@ -88,6 +103,7 @@
      startTimestampSeconds: 546.712,
      endTimestampSeconds: 583.457,
      chapterIds: ["truman-ch-04"],
@@ -1197,7 +1834,7 @@ index e07a215..a989969 100644
      verificationState: "VERIFIED",
      note: "Two product placements inside one domestic beat; the can is turned label-out on cue.",
    },
-@@ -99,6 +115,7 @@ export const trumanCanonicalScenes: TrumanCanonicalScene[] = [
+@@ -99,6 +115,7 @@
      startTimestampSeconds: 583.457,
      endTimestampSeconds: 691.357,
      chapterIds: ["truman-ch-05"],
@@ -1205,7 +1842,7 @@ index e07a215..a989969 100644
      verificationState: "VERIFIED",
      note: "The escape wish is spoken before any evidence of the construction reaches Truman.",
    },
-@@ -110,6 +127,7 @@ export const trumanCanonicalScenes: TrumanCanonicalScene[] = [
+@@ -110,6 +127,7 @@
      startTimestampSeconds: 691.357,
      endTimestampSeconds: 1034.7,
      chapterIds: ["truman-ch-06"],
@@ -1213,11 +1850,10 @@ index e07a215..a989969 100644
      verificationState: "VERIFIED",
      note:
        "Longest research-era chapter; the supplied rain still shows a narrow stream on Truman, not its subsequent movement or coverage.",
-diff --git a/src/data/films/the-truman-show-session.ts b/src/data/films/the-truman-show-session.ts
-index 621fe37..0a63007 100644
+diff -ruN a/src/data/films/the-truman-show-session.ts b/src/data/films/the-truman-show-session.ts
 --- a/src/data/films/the-truman-show-session.ts
 +++ b/src/data/films/the-truman-show-session.ts
-@@ -239,7 +239,7 @@ export const trumanDoorSession: FilmSessionDefinition = {
+@@ -239,7 +239,7 @@
          uncertainty:
            "По выборочным кадрам и записям субтитров нельзя установить ни адресата реплик, ни интонации, ни того, что́ участники говорят вне показанного.",
          articleAnchor: "truman-article-bonds",
@@ -1226,7 +1862,7 @@ index 621fe37..0a63007 100644
          evidenceIds: ["truman-ev-beer", "truman-ev-album", "truman-ev-quota"],
        },
        {
-@@ -254,7 +254,7 @@ export const trumanDoorSession: FilmSessionDefinition = {
+@@ -254,7 +254,7 @@
          uncertainty:
            "Намерение авторов и реакцию зрителей мы по кадрам не устанавливаем; вывод о «нас» остаётся интерпретацией.",
          articleAnchor: "truman-article-craft",
@@ -1235,11 +1871,10 @@ index 621fe37..0a63007 100644
          evidenceIds: ["truman-ev-elevator", "truman-ev-radio", "truman-ev-interviews"],
        },
      ],
-diff --git a/src/lib/film-article-integrity.ts b/src/lib/film-article-integrity.ts
-index f19ea88..95d2a53 100644
+diff -ruN a/src/lib/film-article-integrity.ts b/src/lib/film-article-integrity.ts
 --- a/src/lib/film-article-integrity.ts
 +++ b/src/lib/film-article-integrity.ts
-@@ -34,14 +34,6 @@ import { canRevealSpoiler, isSpoilerLevel, type SpoilerLevel } from "./spoilers"
+@@ -34,14 +34,6 @@
   *   6. a published article needs a human signature the build cannot supply.
   */
  
@@ -1254,7 +1889,7 @@ index f19ea88..95d2a53 100644
  const PROSE_MAX_LENGTH = 1200;
  const PROSE_MIN_TOTAL = 2000;
  const PROSE_MAX_TOTAL = 60000;
-@@ -135,7 +127,7 @@ export type ArticleIntegrityContext = {
+@@ -135,7 +127,7 @@
     * contain any of them: measured numbers are rendered from the dataset so they
     * cannot drift.
     */
@@ -1263,7 +1898,7 @@ index f19ea88..95d2a53 100644
    /**
     * Resolves an illustration by asset id. Returns what the picture is and
     * where it came from, so the validator can refuse anything that is not an
-@@ -277,7 +269,7 @@ function checkProse(
+@@ -277,7 +269,7 @@
    }
  }
  
@@ -1272,7 +1907,7 @@ index f19ea88..95d2a53 100644
    row: ArticleCorrectionRow,
    path: string,
    sectionLevel: SpoilerLevel,
-@@ -289,101 +281,14 @@ export function checkCorrectionRow(
+@@ -289,101 +281,14 @@
    checkContentLevel(row.contentSpoilerLevel, `${path}/content`, sectionLevel, errors);
    const refs = [...(row.evidenceId ? [row.evidenceId] : []), ...(row.evidenceIds ?? [])];
    if (row.evidenceIds && row.evidenceIds.length === 0) errors.push(`${path}: evidenceIds must not be empty.`);
@@ -1380,7 +2015,7 @@ index f19ea88..95d2a53 100644
    for (const id of duplicates(refs)) errors.push(`${path}: duplicate evidence reference "${id}".`);
    for (const id of refs) {
      const evidence = context.evidenceById.get(id);
-@@ -755,14 +660,7 @@ export function validateFilmArticle(
+@@ -755,14 +660,7 @@
      let supported = Boolean(section.support);
      for (const block of section.blocks) {
        if ("support" in block && block.support) supported = true;
@@ -1396,11 +2031,10 @@ index f19ea88..95d2a53 100644
        checkBlock(block, section.spoilerLevel, `${sectionPath}/${block.id}`, context, errors);
        if (proseKinds.has(block.kind)) proseLength += blockText(block).length;
      }
-diff --git a/src/lib/film-investigation.ts b/src/lib/film-investigation.ts
-index 4111424..26c1a61 100644
+diff -ruN a/src/lib/film-investigation.ts b/src/lib/film-investigation.ts
 --- a/src/lib/film-investigation.ts
 +++ b/src/lib/film-investigation.ts
-@@ -30,6 +30,7 @@ import type {
+@@ -30,6 +30,7 @@
    ProductionDossier,
    ProductionSourceTier,
  } from "@/lib/production-dossier";
@@ -1408,7 +2042,7 @@ index 4111424..26c1a61 100644
  import {
    canRevealSpoiler,
    SPOILER_LEVELS,
-@@ -404,7 +405,14 @@ export type ProjectedEvidenceCard = {
+@@ -404,7 +405,14 @@
  export type ProjectedInvestigationScene = {
    id: string;
    sequenceIndex: number;
@@ -1423,7 +2057,7 @@ index 4111424..26c1a61 100644
    summary?: string;
    startTimestampSeconds: number;
    endTimestampSeconds?: number;
-@@ -1078,12 +1086,17 @@ export function projectFilmInvestigation(
+@@ -1078,12 +1086,17 @@
      const projectedScenes: ProjectedInvestigationScene[] = act.sceneIds.flatMap((sceneId) => {
        const scene = visibleScenesById.get(sceneId);
        if (!scene) return [];
@@ -1443,11 +2077,10 @@ index 4111424..26c1a61 100644
            startTimestampSeconds: scene.startTimestampSeconds,
            endTimestampSeconds: scene.endTimestampSeconds,
            timecodeRange: formatSceneRange(scene),
-diff --git a/src/lib/film-package-integrity.ts b/src/lib/film-package-integrity.ts
-index 03eb98e..46a189e 100644
+diff -ruN a/src/lib/film-package-integrity.ts b/src/lib/film-package-integrity.ts
 --- a/src/lib/film-package-integrity.ts
 +++ b/src/lib/film-package-integrity.ts
-@@ -143,8 +143,13 @@ function sourceModules(filmPackage: FilmPackage): SourcesMethodModule[] {
+@@ -143,8 +143,13 @@
   */
  export type FilmPackageValidationOptions = {
    resolveArticleMeasurement?: (ref: ArticleMeasurementRef, filmSlug: string) => ArticleMeasurementMetadata | undefined;
@@ -1463,7 +2096,7 @@ index 03eb98e..46a189e 100644
    /** Per-film dossier source resolver; avoids treating ideas as film evidence. */
    resolveArticleContextSources?: (slug: string) => ReadonlySet<string> | undefined;
    /**
-@@ -269,6 +274,17 @@ export function validateFilmPackage(
+@@ -269,6 +274,17 @@
      } else if (scene.verificationState === "VERIFIED") {
        errors.push(`scene/${scene.id}: VERIFIED scene requires endTimestampSeconds.`);
      }
@@ -1481,7 +2114,24 @@ index 03eb98e..46a189e 100644
      for (const lens of duplicateIds((scene.lensReadings ?? []).map((reading) => reading.lens))) {
        errors.push(`scene/${scene.id}: duplicate lens reading "${lens}".`);
      }
-@@ -978,7 +994,7 @@ export function validateFilmPackage(
+@@ -622,8 +638,14 @@
+             realFilm,
+           );
+ 
+-          const hasInterpretiveFields = [item.believes, item.selfDeception, item.arcSummary, item.roleInArgument, item.counterpoint]
+-            .some((value) => !isBlank(value));
++          // `unchanged` and `arcCredibility` belong to the same interpreted block
++          // as the fields above: both live behind interpretiveSpoilerLevel and
++          // both are read as a reading of the character, not as a scene. Leaving
++          // them out let a profile carry an unsupported interpretation.
++          const hasInterpretiveFields = Boolean(
++            [item.believes, item.selfDeception, item.arcSummary, item.unchanged, item.roleInArgument, item.counterpoint].some((value) => !isBlank(value))
++            || item.arcCredibility,
++          );
+           checkScopedSupport(
+             item.interpretiveSupport,
+             `${filmModule.id}/${item.id}/interpretation`,
+@@ -978,7 +1000,7 @@
        resolveMeasurement: options.resolveArticleMeasurement
          ? (ref) => options.resolveArticleMeasurement!(ref, filmPackage.film.slug)
          : undefined,
@@ -1490,7 +2140,7 @@ index 03eb98e..46a189e 100644
        contextSourceIds: options.resolveArticleContextSources?.(filmPackage.film.slug),
        moduleLevels: new Map(filmPackage.modules.map((filmModule) => [filmModule.id, filmModule.spoilerLevel])),
        // Illustrations are declared once, in their own registry: the package only
-@@ -1002,7 +1018,7 @@ export function validateFilmPackage(
+@@ -1002,7 +1024,7 @@
        resolveMeasurement: options.resolveArticleMeasurement
          ? (ref) => options.resolveArticleMeasurement!(ref, filmPackage.film.slug)
          : undefined,
@@ -1499,11 +2149,10 @@ index 03eb98e..46a189e 100644
        resolveIllustration: options.resolveIllustration,
        productionClaimsById: options.resolveProductionClaims?.(filmPackage.film.slug),
      }),
-diff --git a/src/lib/film-package.ts b/src/lib/film-package.ts
-index d908013..2cb8ec8 100644
+diff -ruN a/src/lib/film-package.ts b/src/lib/film-package.ts
 --- a/src/lib/film-package.ts
 +++ b/src/lib/film-package.ts
-@@ -142,6 +142,14 @@ export type FilmSceneRecord = {
+@@ -142,6 +142,14 @@
    endTimestampSeconds?: number;
    shortLabel: string;
    spoilerLevel: SpoilerLevel;
@@ -1518,11 +2167,10 @@ index d908013..2cb8ec8 100644
    summary?: string;
    verificationState: FilmSceneVerificationState;
    /** Optional interpretations of this scene; never substitute for its evidence. */
-diff --git a/src/lib/homepage-projection.ts b/src/lib/homepage-projection.ts
-index cae6f36..041f262 100644
+diff -ruN a/src/lib/homepage-projection.ts b/src/lib/homepage-projection.ts
 --- a/src/lib/homepage-projection.ts
 +++ b/src/lib/homepage-projection.ts
-@@ -2,6 +2,7 @@ import type { LensKey, NarrativePermissionState, ShellFilm } from "@/lib/content
+@@ -2,6 +2,7 @@
  import type { ArticleSceneStill, Confidence, FilmModule, FilmModuleKind, FilmPackage } from "@/lib/film-package";
  import { projectArticleSections } from "./film-article";
  import { projectFilmModules } from "./film-module-projection";
@@ -1530,7 +2178,7 @@ index cae6f36..041f262 100644
  import { canRevealSpoiler } from "./spoilers";
  
  export type HomepageViewModel = {
-@@ -76,8 +77,14 @@ function moduleOfKind<K extends FilmModuleKind>(filmPackage: FilmPackage, kind:
+@@ -76,8 +77,14 @@
  
  function projectSceneExample(filmPackage: FilmPackage, stills: boolean): HomepageViewModel["sceneExample"] {
    const requiredLenses = new Set(lenses.map((lens) => lens.key));
@@ -1545,7 +2193,7 @@ index cae6f36..041f262 100644
      item.lensReadings?.filter((reading) => canRevealSpoiler("NONE", reading.spoilerLevel)).length === requiredLenses.size,
    );
    if (!scene?.lensReadings) return null;
-@@ -107,7 +114,14 @@ function projectSceneExample(filmPackage: FilmPackage, stills: boolean): Homepag
+@@ -107,7 +114,14 @@
    const still = sections.flatMap((section) => section.blocks.flatMap((block) =>
      block.kind === "timeline" ? block.items.filter((item) => evidenceIds.has(item.evidenceId) && item.still).map((item) => item.still) : [],
    ))[0];
@@ -1561,10 +2209,8 @@ index cae6f36..041f262 100644
  }
  
  /**
-diff --git a/b/src/lib/reading-outline-position.ts b/src/lib/reading-outline-position.ts
-new file mode 100644
-index 0000000..cecb443
---- /dev/null
+diff -ruN a/src/lib/reading-outline-position.ts b/src/lib/reading-outline-position.ts
+--- a/src/lib/reading-outline-position.ts
 +++ b/src/lib/reading-outline-position.ts
 @@ -0,0 +1,111 @@
 +/**
@@ -1678,10 +2324,8 @@ index 0000000..cecb443
 +    timer = clock.setTimer(run, FRAME_RESCUE_MS);
 +  };
 +}
-diff --git a/b/src/lib/scene-label.ts b/src/lib/scene-label.ts
-new file mode 100644
-index 0000000..1790682
---- /dev/null
+diff -ruN a/src/lib/scene-label.ts b/src/lib/scene-label.ts
+--- a/src/lib/scene-label.ts
 +++ b/src/lib/scene-label.ts
 @@ -0,0 +1,54 @@
 +import type { FilmSceneRecord } from "./film-package";
@@ -1738,11 +2382,10 @@ index 0000000..1790682
 +export function withheldSceneLabel(scene: Pick<FilmSceneRecord, "sequenceIndex">): string {
 +  return `Сцена ${String(scene.sequenceIndex).padStart(2, "0")}`;
 +}
-diff --git a/tests/investigation-contract.test.ts b/tests/investigation-contract.test.ts
-index cd32584..406bc40 100644
+diff -ruN a/tests/investigation-contract.test.ts b/tests/investigation-contract.test.ts
 --- a/tests/investigation-contract.test.ts
 +++ b/tests/investigation-contract.test.ts
-@@ -50,7 +50,7 @@ function trumanValidationOptions(): FilmPackageValidationOptions {
+@@ -50,7 +50,7 @@
    return {
      resolveArticleMeasurement: (ref, slug) =>
        slug === "the-truman-show" ? trumanMeasurementMetadata(ref) : undefined,
@@ -1751,11 +2394,27 @@ index cd32584..406bc40 100644
      resolveArticleContextSources: () =>
        new Set(theTrumanShowProductionDossier.sources.map((source) => source.id)),
      resolveProductionClaims: (slug) => productionClaimValidationMap(getProductionDossier(slug)),
-diff --git a/tests/regression.test.ts b/tests/regression.test.ts
-index b2ea17a..bef219f 100644
+@@ -316,7 +316,15 @@
+   if (isMoralSynthesisMechanic(synthesisAct.mechanic)) {
+     assert.ok(synthesisAct.mechanic.moralAnalysis);
+     assert.ok(synthesisAct.mechanic.biblicalSynthesis);
+-    assert.equal(synthesisAct.mechanic.biblicalSynthesis.scriptureRefs.length, 11);
++    // 18, not 11 or 14. The earlier 14 came from the biblical synthesis stating
++    // its own limits (Genesis 1:3 for 'включите солнце', Matthew 21:9 and Luke
++    // 23:21 for the crowd parallel). Four more carry the humility and grace
++    // register that §26.1.1 of the build rules makes normative: Matthew 7:1-5,
++    // Romans 2:1-4, Romans 3:23-26 and Galatians 6:1-2. They are cited by
++    // guardrail-viewer-not-judge, whose correction now addresses the reader
++    // instead of only the film's world, so the count remains a contract on cited
++    // text rather than on a number.
++    assert.equal(synthesisAct.mechanic.biblicalSynthesis.scriptureRefs.length, 18);
+     assert.ok(synthesisAct.mechanic.finalSynthesis);
+     assert.equal(synthesisAct.mechanic.finalSynthesis.facets.length, 6);
+     assert.equal(
+diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
 --- a/tests/regression.test.ts
 +++ b/tests/regression.test.ts
-@@ -60,7 +60,7 @@ import {
+@@ -60,7 +60,7 @@
    characterPresentationLabels,
    identificationLabels,
  } from "../src/lib/presentation-labels";
@@ -1764,7 +2423,7 @@ index b2ea17a..bef219f 100644
  import { reviewBasis, tallyReviewBasis } from "../src/lib/evidence-review";
  import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "../src/lib/presentation-labels";
  import {
-@@ -69,7 +69,7 @@ import {
+@@ -69,7 +69,7 @@
    resolveSiteOrigin,
  } from "../src/lib/site-publication-policy";
  import { validateVisualAssetManifest } from "../src/lib/visual-assets";
@@ -1773,7 +2432,7 @@ index b2ea17a..bef219f 100644
  import { continueIntervalBenchmark, intervalP95, validInterval } from "../src/lib/interval-benchmark";
  import { canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
  import { filterFilmIndex, filmIndexStatusLabel, projectFilmIndex } from "../src/lib/film-index";
-@@ -104,7 +104,7 @@ import {
+@@ -104,7 +104,7 @@
  } from "../src/data/films/the-truman-show-canonical-evidence";
  import { theTrumanShowCanonicalPackage } from "../src/data/films/the-truman-show-canonical";
  import { theTrumanShowArticle } from "../src/data/films/the-truman-show-article";
@@ -1782,7 +2441,123 @@ index b2ea17a..bef219f 100644
  import { trumanKitchenStudy } from "../src/data/films/the-truman-show-scene-studies";
  import { CoverReel } from "../src/components/home/cover-reel";
  import { formatTimecode } from "../src/lib/timecode";
-@@ -4151,7 +4151,7 @@ test("Film 001 research scene rewire bridges the old registry to the canonical i
+@@ -1067,6 +1067,115 @@
+   ));
+ });
+ 
++test("`unchanged` and `arcCredibility` demand interpretive support like every other deep field", () => {
++  // Both fields live behind interpretiveSpoilerLevel and read as an
++  // interpretation of the character, but neither was listed in the guard's
++  // field set. A profile could therefore carry "what survives the arc
++  // unchanged" - or a graded arcCredibility - with no evidence at all, and the
++  // build said nothing. Each field is asserted on its own so a future edit to
++  // the list cannot quietly drop one of them again.
++  const buildPackage = (deepField: Record<string, unknown>): FilmPackage => ({
++    schemaVersion: 1,
++    film: {
++      slug: "published-character-unchanged-support",
++      title: "Published Character Unchanged Support",
++      year: 2026,
++      director: "Director",
++      runtime: "100 min",
++      genre: ["Drama"],
++      premise: "Premise",
++      thesisQuestion: "Question?",
++      status: "published",
++    },
++    ingest: {
++      edition: {
++        state: "LOCKED",
++        sourceId: "film-master",
++        editionIdentity: "Locked test master",
++        measuredRuntimeSeconds: 6000,
++        timestampConvention: "Seconds from first film frame",
++        verifiedAt: "2026-09-11",
++      },
++    },
++    scenes: [{
++      id: "scene-1",
++      sequenceIndex: 0,
++      startTimestampSeconds: 100,
++      endTimestampSeconds: 160,
++      shortLabel: "Verified scene",
++      spoilerLevel: "NONE",
++      verificationState: "VERIFIED",
++    }],
++    evidence: [{
++      id: "evidence-1",
++      label: "Evidence",
++      observation: "Observed behavior",
++      sceneId: "scene-1",
++      timestampSeconds: 120,
++      sourceIds: ["film-master"],
++      spoilerLevel: "NONE",
++    }],
++    modules: [{
++      id: "characters",
++      kind: "characters",
++      heading: "Characters",
++      spoilerLevel: "NONE",
++      characters: [{
++        id: "character-a",
++        name: "Character A",
++        wants: "Truth",
++        fears: "Loss",
++        contradiction: "Contradiction",
++        profileSupport: { evidenceIds: ["evidence-1"] },
++        ...deepField,
++      }],
++    }, {
++      id: "final",
++      kind: "final-synthesis",
++      heading: "Final",
++      spoilerLevel: "NONE",
++      thesis: "Thesis",
++      verdict: "Verdict",
++      qualifications: [],
++      confidence: "HIGH",
++      facets: [
++        { key: "CRAFT", label: "Craft", value: "Value" },
++        { key: "MORAL_CLARITY", label: "Moral clarity", value: "Value" },
++        { key: "DEPICTED_EVIL", label: "Depicted evil", value: "Value" },
++        { key: "ROMANTICIZATION", label: "Romanticization", value: "Value" },
++        { key: "DECISION_COMPLEXITY", label: "Decision complexity", value: "Value" },
++        { key: "REDEMPTIVE_DIRECTION", label: "Redemptive direction", value: "Value" },
++      ],
++      support: { evidenceIds: ["evidence-1"] },
++    }, {
++      id: "sources",
++      kind: "sources-method",
++      heading: "Sources",
++      spoilerLevel: "NONE",
++      methodologyVersion: "v1",
++      editorialRevision: "r1",
++      analyzedEdition: "Locked master",
++      lastReviewedAt: "2026-09-11",
++      sources: [{
++        id: "film-master",
++        label: "Locked master",
++        kind: "film-edition",
++      }],
++    }],
++  });
++
++  for (const deepField of [{ unchanged: "What survives unchanged" }, { arcCredibility: { level: "HIGH", note: "Credible" } }]) {
++    const errors = validateFilmPackage(buildPackage(deepField));
++    assert.ok(
++      errors.some((error) =>
++        error.includes("characters/character-a/interpretation") &&
++        error.includes("real-film interpretive claims require canonical evidence support")
++      ),
++      `${Object.keys(deepField)[0]} must demand interpretive support, got: ${errors.join(" | ")}`,
++    );
++  }
++});
++
+ test("LOCKED real-film Story summary and beats require canonical evidence support", () => {
+   const filmPackage: FilmPackage = {
+     schemaVersion: 1,
+@@ -4151,7 +4260,7 @@
  test("Film 001 canonical package satisfies the full integrity graph", () => {
    const errors = validateFilmPackage(theTrumanShowCanonicalPackage, {
      resolveArticleMeasurement: (ref, slug) => slug === "the-truman-show" ? trumanMeasurementMetadata(ref) : undefined,
@@ -1791,7 +2566,7 @@ index b2ea17a..bef219f 100644
      resolveArticleContextSources: () => new Set(theTrumanShowProductionDossier.sources.map((source) => source.id)),
      resolveProductionClaims: () => productionClaimValidationMap(theTrumanShowProductionDossier),
      resolveIllustration: illustrationFacts,
-@@ -5609,6 +5609,178 @@ test("Metadata fits the places it is shown: tabs truncate at 60, snippets at 160
+@@ -5609,6 +5718,178 @@
    );
  });
  
@@ -1970,7 +2745,7 @@ index b2ea17a..bef219f 100644
  test("An aside may speak for the site's conviction, but never as a reading of the film", () => {
    const biblical = theTrumanShowArticle.sections.find(
      (section) => section.id === "truman-article-biblical",
-@@ -5788,8 +5960,16 @@ test("Every registered illustration is placed, and a vignette stays a vignette",
+@@ -5788,8 +6069,16 @@
  
    const insets = placed.filter((block) => block.kind === "illustration" && block.layout === "inset");
    assert.ok(insets.length >= 5, `caricatures sit inside the text: ${insets.length}`);
@@ -1989,7 +2764,7 @@ index b2ea17a..bef219f 100644
    }
  });
  
-@@ -5860,8 +6040,15 @@ test("one film reading route preserves the spoiler query on old article addresse
+@@ -5860,8 +6149,15 @@
    assert.match(route, /parseSpoilerLevel\(query.spoilers\)/);
    assert.doesNotMatch(route, /ArticleView/);
    const source = readFileSync("src/components/film-article/article-view.tsx", "utf8");
@@ -2006,7 +2781,7 @@ index b2ea17a..bef219f 100644
  });
  
  test("tilt never keeps a position the pointer no longer holds", () => {
-@@ -6176,7 +6363,11 @@ test("Film 001 comparison panels refuse a verdict, an unsupported side and a clo
+@@ -6176,7 +6472,11 @@
    assert.deepEqual(validateFilmArticle(base, trumanArticleContext()), []);
  
    const duels = base.sections.flatMap((section) => section.blocks).filter((block) => block.kind === "duel");
@@ -2019,7 +2794,7 @@ index b2ea17a..bef219f 100644
  
    const noOpen = structuredClone(theTrumanShowArticle);
    const openless = noOpen.sections
-@@ -6292,6 +6483,66 @@ test("a level-NONE reader is not told how the film ends", () => {
+@@ -6292,6 +6592,66 @@
    }
  });
  
@@ -2086,7 +2861,7 @@ index b2ea17a..bef219f 100644
  test("Film 001 spoilers=NONE renders no scene from the last act", () => {
    const filmPackage = theTrumanShowCanonicalPackage;
    const render = (spoilerLevel: "NONE" | "FULL") =>
-@@ -6355,6 +6606,30 @@ test("visible control labels remain in contextual accessible names", () => {
+@@ -6355,6 +6715,30 @@
    assert.match(outline, /class="readingOutlineWord">Разделы<\/span>/);
    assert.match(outline, /<\/span> <span class="readingOutlinePosition" aria-hidden="true">01<\/span>/);
  
@@ -2117,7 +2892,7 @@ index b2ea17a..bef219f 100644
    const film = theTrumanShowCanonicalPackage;
    for (const spoilerLevel of ["NONE", "FULL"] as const) {
      const table = renderToStaticMarkup(createElement(FilmSceneTable, {
-@@ -6396,108 +6671,6 @@ test("Homepage projection keeps the spoiler budget instead of filling the page",
+@@ -6396,108 +6780,6 @@
    }
  });
  
@@ -2226,7 +3001,7 @@ index b2ea17a..bef219f 100644
  test("the stills off switch cannot be bypassed by preview content", async () => {
    const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
    const previousPreview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
-@@ -7051,6 +7224,53 @@ test("scene-specific lens readings stay spoiler-scoped and use the gated article
+@@ -7051,6 +7333,53 @@
    assert.match(render("NONE"), /id="scene-lenses-truman-sc-day-10909"/);
  });
  
@@ -2280,7 +3055,7 @@ index b2ea17a..bef219f 100644
  test("scene lens integrity rejects duplicates, unsupported or cross-scene claims and spoiler inversions", () => {
    const film = structuredClone(theTrumanShowCanonicalPackage);
    const scene = film.scenes!.find((item) => item.id === "truman-sc-day-10909")!;
-@@ -8131,6 +8351,250 @@ test("scene study respects the stills rights switch and the discovery rule", ()
+@@ -8131,6 +8460,250 @@
    assert.equal(isStudySynthesisUnlocked(study, new Set(["kitchen-held:truman", "kitchen-held:viewer"])), false, "other beats do not unlock the divergence discovery");
  });
  
@@ -2531,7 +3306,7 @@ index b2ea17a..bef219f 100644
  test("scene study configuration stays anchored to the signed article", () => {
    const blockIds = new Set(theTrumanShowArticle.sections.flatMap(s => s.blocks.map(b => b.id)));
    const sectionIds = new Set(theTrumanShowArticle.sections.map(s => s.id));
-@@ -8513,232 +8977,3 @@ test("a session invitation prints the clock of the session it opens, not one typ
+@@ -8513,232 +9086,3 @@
    // not being printed twice by accident.
    assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
  });
