@@ -8044,19 +8044,32 @@ test("cover reel gives the focus ring room without exposing neighbours at rest",
   assert.ok(card && /outline:2px solid/.test(card), "the ring keeps its 2px width");
 });
 
-test("cover reel does not promote the card layer permanently", () => {
+test("GM-02 cover reel keeps one stationary frame and clips only the zooming media", () => {
   const css = readFileSync("src/styles/home/cover-reel.css", "utf8");
-  const card = css.split("\n").find(line => line.startsWith(".coverReelLink {"));
-  assert.ok(card, "the card rule exists");
-  // MAX SOLO W10: persistent will-change:transform on the card leaked a coloured
-  // bottom row at DPR 1.25. The hover transition and the inset shadow stay.
-  assert.ok(!/will-change:[^;]*transform/.test(card!), "the card must not keep a permanent transform promotion");
-  assert.ok(/will-change:box-shadow/.test(card!), "the shadow hint remains");
-  assert.ok(/transition:transform/.test(card!), "the hover animation is preserved");
-  assert.ok(/box-shadow:inset/.test(card!), "the inset shadow is preserved");
-  assert.ok(/border-radius:14px/.test(card!), "the corner geometry is unchanged");
-  const focus = css.split("\n").find(line => line.startsWith(".coverReelLink:focus-visible"));
-  assert.ok(focus && /outline:2px solid/.test(focus), "the visible focus ring is preserved");
+  const source = readFileSync("src/components/home/cover-reel.tsx", "utf8");
+  const rule = (selector: string) => css.split("\n").find(line => line.startsWith(selector)) ?? "";
+  const card = rule(".coverReelLink {");
+  const hover = rule(".coverReelLink:is(:hover,:focus-visible) {");
+  const viewport = rule(".coverReelMediaViewport {");
+  const content = rule(".coverReelMediaContent {");
+  const zoom = rule(".coverReelLink:is(:hover,:focus-visible) .coverReelMediaContent {");
+  assert.match(card, /--reel-radius:14px; --reel-border:1px/);
+  assert.match(card, /border:var\(--reel-border\) solid/);
+  assert.match(hover, /border-color:/);
+  assert.ok(!/(?:transform|will-change|backface-visibility|overflow|clip-path):|box-shadow:inset/.test(card + hover), "the physical frame must not move, be promoted, or add another clip/ring");
+  assert.match(viewport, /border-radius:calc\(var\(--reel-radius\) - var\(--reel-border\)\); overflow:hidden/);
+  assert.ok(!/transform:|will-change:|clip-path:|contain:/.test(viewport), "one stationary media clipping boundary");
+  assert.match(content, /transition:transform/);
+  assert.match(zoom, /transform:scale\(1\.025\)/);
+  assert.ok(!/transform:|will-change:|backface-visibility:|overflow:/.test(rule(".coverReelPoster {") + rule(".coverReelVideo {")));
+  assert.match(source, /className="coverReelMediaViewport"[^>]*>[\s\S]*?className="coverReelMediaContent"[^>]*>[\s\S]*?className="coverReelPoster"[\s\S]*?<SeamlessLoop className="coverReelVideo"[\s\S]*?\/>\s*<\/span>\s*<span className="coverReelScrim"[^>]*\/>\s*<\/span>/, "both video copies and poster share zoom; the scrim stays inside the clip but outside the zoom");
+  const reduced = rule("@media (prefers-reduced-motion:reduce)");
+  assert.match(reduced, /coverReelMediaContent[^{}]*\{ transition:none; \}/);
+  assert.match(reduced, /coverReelMediaContent[^{}]*\{ transform:none; \}/);
+  assert.ok(!/border:(?:none|0)|border-color:transparent/.test(reduced), "reduced motion retains the hairline");
+  const focus = rule(".coverReelLink:focus-visible");
+  assert.match(focus, /outline:2px solid/);
+  assert.match(focus, /outline-offset:3px/);
 });
 
 test("cover reel never pairs an aspect ratio with a px height floor", () => {

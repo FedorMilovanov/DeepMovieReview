@@ -24,10 +24,14 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
         native art direction without a second optimization pass. The cover is
         decorative inside the labelled link/group: the film title carries the
         accessible name, so the alt stays empty (WCAG 2.5.3 label-content). */}
-    <picture className="coverReelPoster"><img src={film.poster} alt="" width={film.width} height={film.height} loading="lazy" decoding="async" /></picture>
-    <SeamlessLoop className="coverReelVideo" src={film.video} poster={film.poster}
-      width={film.width} height={film.height} playing={motion && inView} />
-    <span className="coverReelScrim" aria-hidden="true" />
+    <span className="coverReelMediaViewport" aria-hidden="true">
+      <span className="coverReelMediaContent">
+        <picture className="coverReelPoster"><img src={film.poster} alt="" width={film.width} height={film.height} loading="lazy" decoding="async" /></picture>
+        <SeamlessLoop className="coverReelVideo" src={film.video} poster={film.poster}
+          width={film.width} height={film.height} playing={motion && inView} />
+      </span>
+      <span className="coverReelScrim" aria-hidden="true" />
+    </span>
     <span className="coverReelIndex" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
     <span className="coverReelCaption">
       <span className="coverReelTitle">
