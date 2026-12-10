@@ -5672,6 +5672,49 @@ test("a line the article puts in quotation marks is the line the evidence regist
   );
 });
 
+test("a scene sequence runs in film order, and every timecode is the recorded one", () => {
+  // Chapter 9's anchor list went 67:33 → 64:03 → 64:08 → 85:02. All four
+  // timecodes were exact — they just were not in film order, and the block is
+  // rendered as a sequence of moments. Verified against the register rather than
+  // against a snapshot, because the register is what the page promises to show.
+  const pkg = requireFilmPackageBySlug("the-truman-show");
+  const evidence = new Map((pkg.evidence ?? []).map((record) => [record.id, record]));
+  const sequences = pkg.article!.sections.flatMap((section) =>
+    section.blocks.filter((block) => block.kind === "timeline"),
+  );
+  assert.equal(sequences.length > 0, true, "the article still presents scene sequences");
+
+  let items = 0;
+  for (const sequence of sequences) {
+    if (sequence.kind !== "timeline") continue;
+    const times = sequence.items.map((item) => item.timestampSeconds);
+    for (let index = 1; index < times.length; index += 1) {
+      assert.equal(
+        times[index] >= times[index - 1],
+        true,
+        `${sequence.id}: ${times[index - 1]}s is followed by ${times[index]}s — the sequence runs backwards`,
+      );
+    }
+    for (const item of sequence.items) {
+      items += 1;
+      const record = evidence.get(item.evidenceId);
+      assert.ok(record, `${sequence.id}: ${item.evidenceId} is not in the register`);
+      const recorded = (record as { timestampSeconds?: number }).timestampSeconds;
+      assert.equal(
+        typeof recorded,
+        "number",
+        `${item.evidenceId}: the register records no timecode for this moment`,
+      );
+      assert.equal(
+        Math.abs(recorded! - item.timestampSeconds) < 0.01,
+        true,
+        `${item.evidenceId}: the article shows ${item.timestampSeconds}s, the register ${recorded}s`,
+      );
+    }
+  }
+  assert.equal(items >= 38, true, `checked only ${items} sequence moments`);
+});
+
 test("every chapter opens with a standfirst, and it speaks the chapter's language", () => {
   // Three chapters (2, 9, 11) simply had no standfirst while the other eight did.
   // Nothing caught it: a missing field is invisible in a text diff and every

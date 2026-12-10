@@ -1265,13 +1265,6 @@ export const theTrumanShowArticle: FilmArticle = {
           id: "truman-article-morality-anchors",
           items: [
             {
-              id: "truman-article-anchor-seahaven",
-              timestampSeconds: 4052.5,
-              label: "Создатель объясняет замысел: Сихейвен — то, каким мир должен быть",
-              evidenceId: "truman-ev-seahaven-design",
-              still: trumanArticleStills.christofMonitor,
-            },
-            {
               id: "truman-article-anchor-manufactured",
               timestampSeconds: 3842.5,
               label: "Производство признаётся: взрослея, героя удерживали придуманными способами",
@@ -1283,6 +1276,13 @@ export const theTrumanShowArticle: FilmArticle = {
               label: "Школьный флешбэк: мальчику, который хочет стать исследователем, отвечают, что исследовать нечего",
               evidenceId: "truman-ev-nothing-left",
               still: trumanArticleStills.school,
+            },
+            {
+              id: "truman-article-anchor-seahaven",
+              timestampSeconds: 4052.5,
+              label: "Создатель объясняет замысел: Сихейвен — то, каким мир должен быть",
+              evidenceId: "truman-ev-seahaven-design",
+              still: trumanArticleStills.christofMonitor,
             },
             {
               id: "truman-article-anchor-born-live",
