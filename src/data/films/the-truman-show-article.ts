@@ -1004,6 +1004,12 @@ export const theTrumanShowArticle: FilmArticle = {
           id: "truman-article-decision-anchors",
           items: [
             {
+              id: "truman-article-anchor-boat-search",
+              timestampSeconds: 4840,
+              label: "Исчезновение: по отметкам журнала аппаратная решает, как искать лодку; момент между отметками отдельно не записан",
+              evidenceId: "truman-ev-boat",
+            },
+            {
               id: "truman-article-anchor-setting-sail",
               timestampSeconds: 4981,
               label: "Корма лодки: название «SANTA MARIA» видно в кадре",
