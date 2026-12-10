@@ -1,0 +1,1 @@
+Воспроизводимость: скрипты Playwright, запускать node-ом из /tmp/bm (playwright-core 1.64.1, Chromium 153, LD_LIBRARY_PATH=/tmp/al2023/lib).
