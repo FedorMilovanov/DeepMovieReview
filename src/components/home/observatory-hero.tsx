@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
-import { CoverReel } from "@/components/home/cover-reel";
+import { FilmSelection } from "@/components/home/film-selection";
 import { SeamlessLoop } from "@/components/home/seamless-loop";
 import { useHydrated } from "@/lib/use-hydrated";
 import type { ObservatoryArtwork } from "@/data/observatory-artwork";
@@ -97,6 +97,6 @@ export function ObservatoryHero({artwork,films}:{artwork:ObservatoryArtwork;film
   </section>
   {/* The film choice lives BELOW the start cover on its own dark plane, so the
       cover stays a clean standalone screen — the cards never overlap the art. */}
-  {films.length?<div id="films" tabIndex={-1} className="journalFilms coverReelSection" aria-label="Выбор фильма"><CoverReel films={films} motion={motion&&documentVisible}/></div>:null}
+  <FilmSelection films={films} motion={motion&&documentVisible}/>
   </>;
 }

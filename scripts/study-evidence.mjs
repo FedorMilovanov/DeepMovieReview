@@ -207,7 +207,7 @@ for (const width of [390, 320]) {
     await page.goto(BASE + "/films/the-truman-show", { waitUntil: "networkidle" });
     await page.waitForSelector(".siteHeader .brand", { timeout: 10000 });
     const name = await page.evaluate(() => {
-      const el = document.querySelector(".siteHeader .brandText");
+      const el = document.querySelector(".siteHeader .movieWordmark");
       const box = el?.getBoundingClientRect();
       const style = el ? getComputedStyle(el) : null;
       return {
@@ -217,7 +217,7 @@ for (const width of [390, 320]) {
       };
     });
     record(`publication name stays visible at ${width}px`,
-      name.display !== "none" && name.visibility !== "hidden" && name.w > 10 && name.h > 5 && /CAUSTICS/i.test(name.text),
+      name.display !== "none" && name.visibility !== "hidden" && name.w > 10 && name.h > 5 && /MOVIE/i.test(name.text) && /КИНО · ЧЕЛОВЕК · ИСТИНА/.test(name.text),
       `text="${name.text}" ${name.w}x${name.h} display=${name.display}`);
   } catch (e) {
     record(`publication name stays visible at ${width}px`, false, String(e).split("\n")[0]);
@@ -250,34 +250,49 @@ for (const width of [1440, 390]) {
   await ctx.close();
 }
 
-// Browser assert: a hover video that fails must leave a readable mark. The
-// media load algorithm drops the queued `pause` event, so a handler that trusts
-// `onPause` keeps the playing state set: the video has no source and the vector
-// idle face stays hidden, and the header shows an empty circle.
-{
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+// The replacement vector mark must stay visible, never request the retired
+// emblem video, preserve its geometry, and move only when policy permits.
+for (const reducedMotion of ["no-preference", "reduce"]) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion });
   const page = await ctx.newPage();
+  const oldRequests = [];
+  page.on("request", request => { if (request.url().includes("caustics-hover.mp4")) oldRequests.push(request.url()); });
   try {
-    await page.route("**/caustics-hover.mp4", route => route.abort());
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
-    await page.waitForSelector(".siteHeader .brand", { timeout: 10000 });
-    await page.locator(".siteHeader .brand").hover();
-    await page.waitForTimeout(1200);
-    const state = await page.evaluate(() => {
-      const video = document.querySelector(".brandEmblemVideo");
-      const idle = document.querySelector(".brandEmblem");
-      return {
-        src: video?.getAttribute("src") ?? null,
-        playing: video?.hasAttribute("data-playing") ?? false,
-        idleHidden: idle?.hasAttribute("data-hidden") ?? true,
-        idleBox: idle ? Math.round(idle.getBoundingClientRect().width) : 0,
-      };
+    const brand = page.locator(".siteHeader .movieBrand");
+    const mark = brand.locator(".movieBrandMark");
+    await brand.waitFor();
+    const before = await brand.boundingBox();
+    const allowed = await mark.getAttribute("data-motion-allowed") !== null;
+    const angle = () => mark.locator(".movieReel").first().getAttribute("transform");
+    const angleBefore = await angle();
+    await brand.hover();
+    await page.waitForTimeout(650);
+    const during = await angle();
+    const after = await brand.boundingBox();
+    const visible = await page.evaluate(() => {
+      const word = document.querySelector(".movieWordmark");
+      const letters = word?.querySelector(".movieLetters");
+      const tag = word?.querySelector(".movieTag");
+      if (!word || !letters || !tag) return false;
+      const a = letters.getBBox(), b = tag.getBBox();
+      const label = word.closest("a")?.getAttribute("aria-label") ?? "";
+      return word.getBoundingClientRect().width > 0 && b.x >= a.x && b.x + b.width <= a.x + a.width
+        && label.includes("MOVIE КИНО · ЧЕЛОВЕК · ИСТИНА");
     });
-    record("a failed emblem video leaves the idle face visible",
-      !state.src && !state.playing && !state.idleHidden && state.idleBox > 0,
-      `src=${state.src} playing=${state.playing} idleHidden=${state.idleHidden} idleWidth=${state.idleBox}`);
+    const active = await mark.getAttribute("data-active") !== null;
+    await page.mouse.move(900, 600);
+    await page.waitForTimeout(1800);
+    const settled = await angle();
+    await page.waitForTimeout(250);
+    const stopped = await angle() === settled;
+    record(`MOVIE vector mark: visible, bounded, policy-aware and settled (${reducedMotion})`,
+      visible && oldRequests.length === 0 && !!before && !!after && before.width === after.width && before.height === after.height
+        && (allowed ? active && during !== angleBefore : !active && during === angleBefore)
+        && (reducedMotion !== "reduce" || !allowed) && stopped,
+      `visible=${visible} allowed=${allowed} active=${active} stopped=${stopped} oldRequests=${oldRequests.length}`);
   } catch (e) {
-    record("a failed emblem video leaves the idle face visible", false, String(e).split("\n")[0]);
+    record(`MOVIE vector mark (${reducedMotion})`, false, String(e).split("\n")[0]);
   }
   await ctx.close();
 }
@@ -356,6 +371,100 @@ for (const width of [1440, 390]) {
   }
   await ctx.close();
 }
+// W06: the unpublished feature responds to a deliberate activation, not navigation.
+for (const reducedMotion of ["no-preference", "reduce"]) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const next = page.getByRole("button", { name: "Следующий избранный фильм" });
+    const navLayout = await page.evaluate(() => {
+      const nav = document.querySelector(".featuredFilmNav");
+      const copy = document.querySelector(".featuredFilmCopy");
+      const action = document.querySelector(".featuredFilmRead");
+      if (!nav || !copy || !action || nav.parentElement !== copy) return false;
+      const n = nav.getBoundingClientRect(), c = copy.getBoundingClientRect(), a = action.getBoundingClientRect();
+      return n.top >= a.bottom && Math.abs(n.left - c.left) <= 1 && n.right <= c.right + 1 &&
+        [...nav.querySelectorAll("button")].every(button => {
+          const box = button.getBoundingClientRect();
+          return box.width >= 44 && box.height >= 44 && button.querySelector("svg")?.getBoundingClientRect().width <= 16;
+        });
+    });
+    record("W08 compact featured navigation inside editorial copy (" + reducedMotion + ")", navLayout);
+    await next.click({ timeout: 10000 });
+    const trigger = page.locator(".featuredFilmUnavailable");
+    await trigger.waitFor({ timeout: 8000 });
+    const before = page.url();
+    const allowed = await page.locator(".observatoryHero").getAttribute("data-motion") === "on" && reducedMotion !== "reduce";
+    const snapshot = () => page.evaluate(() => {
+      const area = document.querySelector(".featuredFilmGrid");
+      return {
+        poster: area?.querySelector(".featuredFilmArtwork")?.getAnimations().length ?? 0,
+        text: area?.querySelector(".featuredFilmPending")?.getAnimations().length ?? 0,
+        feedback: area?.getAttribute("data-feedback"),
+        links: area?.querySelectorAll('a[href]').length,
+      };
+    });
+    await trigger.click();
+    const first = await snapshot();
+    await page.waitForTimeout(450);
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const repeated = await snapshot();
+    const valid = value => value.feedback === "true" && value.links === 0 &&
+      (allowed ? value.poster > 0 && value.text > 0 : value.poster === 0 && value.text === 0);
+    const stayed = page.url() === before;
+    await next.click();
+    const reset = await page.locator(".featuredFilmGrid").getAttribute("data-feedback") === null;
+    record("W06 unavailable featured film feedback (" + reducedMotion + ")",
+      valid(first) && valid(repeated) && stayed && reset,
+      JSON.stringify({ allowed, first, repeated, stayed, reset }));
+  } catch (e) {
+    record("W06 unavailable featured film feedback (" + reducedMotion + ")", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
+// W09: slide copy may shorten, but the heading and image stay anchored.
+for (const width of [1440, 1024, 390, 320]) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    const next = page.getByRole("button", { name: "Следующий избранный фильм" });
+    const previous = page.getByRole("button", { name: "Предыдущий избранный фильм" });
+    const title = page.locator("#featured-film-title");
+    const geometry = () => page.evaluate(() => {
+      const rect = selector => {
+        const box = document.querySelector(selector).getBoundingClientRect();
+        return { x: box.x + window.scrollX, y: box.y + window.scrollY, w: box.width, h: box.height };
+      };
+      return { title: rect("#featured-film-title"), image: rect(".featuredFilmArtwork"),
+        meta: rect(".featuredFilmMeta"), nav: rect(".featuredFilmNav") };
+    });
+    const before = await geometry();
+    await next.click({ timeout: 10000 });
+    await page.locator(".featuredFilmUnavailable").waitFor({ timeout: 8000 });
+    const upcoming = await geometry();
+    await previous.click();
+    await page.locator(".featuredFilmRead").waitFor({ timeout: 8000 });
+    const after = await geometry();
+    const stable = (a, b) => ["title", "image", "meta"].every(key =>
+      Math.abs(a[key].x - b[key].x) <= 1 && Math.abs(a[key].y - b[key].y) <= 1);
+    const imageStable = [upcoming, after].every(g =>
+      Math.abs(g.image.w - before.image.w) <= 1 && Math.abs(g.image.h - before.image.h) <= 1);
+    const navFollows = upcoming.nav.y <= before.nav.y + 1 &&
+      Math.abs(after.nav.y - before.nav.y) <= 1;
+    record("W09 fixed feature title, natural pagination (" + width + "px)",
+      stable(before, upcoming) && stable(before, after) && imageStable && navFollows,
+      JSON.stringify({ before, upcoming, after, title: await title.innerText() }));
+  } catch (e) {
+    record("W09 fixed feature title (" + width + "px)", false, String(e).split("\n")[0]);
+  }
+  await ctx.close();
+}
+
 // РЕД.49: the article voice keeps the editorial serif, and the Arch relocated
 // from the homepage opens the methodology page as a gateway plate.
 {

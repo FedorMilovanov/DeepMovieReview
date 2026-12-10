@@ -370,11 +370,15 @@ check("SSR", "R21", "якоря не прячутся под липкой шап
 
 check("VIS", "V07", "имя ссылки-логотипа содержит её видимый текст", () => {
   const header = read("src/components/site-header.tsx");
-  const label = /className="brand"[^>]*aria-label="([^"]+)"/.exec(header)?.[1] ?? "";
-  const visible = /className="brandText"><strong[^>]*>([^<]+)<\/strong>\{" "\}<small[^>]*>([^<]+)<\/small>/.exec(header)?.slice(1).join(" ") ?? "";
-  if (!label || !visible) return "не найдены имя или видимый текст бренда";
-  // WCAG 2.5.3: the accessible name must contain the visible label, verbatim.
-  return label.includes(visible) || `«${label}» не содержит «${visible}»`;
+  const mark = read("src/components/movie-brand-mark.tsx");
+  const identity = read("src/data/site-identity.ts");
+  // The actual browser check below/Study evidence checks the rendered name.
+  return header.includes('aria-label={`$'+'{SITE_NAME} $'+'{SITE_SUBTITLE} — на главную`}')
+    && mark.includes("<title>{SITE_NAME}</title>")
+    && mark.includes(">{SITE_SUBTITLE}</text>")
+    && identity.includes('SITE_NAME = "MOVIE"')
+    && identity.includes('SITE_SUBTITLE = "КИНО · ЧЕЛОВЕК · ИСТИНА"')
+    || "видимый знак и имя ссылки должны использовать единую идентичность";
 });
 
 function summarise(html) {

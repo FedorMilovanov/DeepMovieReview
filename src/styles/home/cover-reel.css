@@ -18,9 +18,7 @@
 .coverReelNav button svg { width:18px; height:18px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .coverReelNav button:is(:hover,:focus-visible) { border-color:#e8cba1; background:rgba(232,203,161,.14); }
 .coverReelNav button:disabled { opacity:.32; cursor:default; }
-/* A 12px top buffer (negative margin + equal padding) keeps the hover lift
-   inside the scroll container, so the rising card's top edge is never clipped
-   by overflow-x. */
+/* Keep the existing track geometry and room for the card shadow. */
 .coverReelTrack { list-style:none; margin:-12px 0 0; padding:12px 0 1rem; display:grid; grid-auto-flow:column; grid-auto-columns:min(680px,86%); gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:rgba(232,203,161,.4) transparent; }
 /* РЕД.84 (MAX SOLO W11) — room for the card's focus ring, but only while a
    keyboard focus is inside the reel: 5px = 2px outline + 3px offset. The negative
@@ -35,21 +33,22 @@
 .coverReelTrack:has(.coverReelLink:focus-visible) { margin-inline:-5px; padding-inline:5px; scroll-padding-inline:5px; }
 .coverReelTrack:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:4px; border-radius:16px; }
 .coverReelCard { scroll-snap-align:start; }
-/* The card outline is an inset box-shadow, not a physical border: it is
-   composited with the card on the GPU and cannot flicker or round away at
-   sub-pixel positions. translate3d + backface-visibility promote the card to
-   its own layer so the rounded clip never re-rasterises mid-animation. */
-.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
-.coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
-.coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#f2eee6; padding:.3em .55em; border:1px solid rgba(232,203,161,.5); border-radius:5px; background:#03080e; pointer-events:none; }
+/* GM-02: the physical hairline and the media clipping boundary are stationary.
+   Only the inner media box scales; the scrim remains fixed over both video
+   copies and the poster. No permanent layer hints or transform on the card. */
+.coverReelLink { --reel-radius:14px; --reel-border:1px; box-sizing:border-box; position:relative; display:block; aspect-ratio:2.39/1; border-radius:var(--reel-radius); border:var(--reel-border) solid rgba(232,203,161,.28); background:#0d0d0d; color:#f4f0e9; text-decoration:none; isolation:isolate; box-shadow:0 4px 16px rgba(0,0,0,.35); transition:border-color .35s ease,box-shadow .35s ease; }
+.coverReelLink:is(:hover,:focus-visible) { border-color:rgba(232,203,161,.48); box-shadow:0 8px 24px -8px rgba(0,0,0,.7); }
+.coverReelMediaViewport { position:absolute; inset:0; border-radius:calc(var(--reel-radius) - var(--reel-border)); overflow:hidden; z-index:0; pointer-events:none; }
+.coverReelMediaContent { position:absolute; inset:-2px; transform-origin:center; transition:transform .6s cubic-bezier(.16,1,.3,1); }
+.coverReelLink:is(:hover,:focus-visible) .coverReelMediaContent { transform:scale(1.025); }
+.coverReelIndex { position:absolute; z-index:1; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#f2eee6; padding:.3em .55em; border:1px solid rgba(232,203,161,.5); border-radius:5px; background:#03080e; pointer-events:none; }
 .coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }
-.coverReelPoster { position:absolute; inset:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:transform .6s cubic-bezier(.16,1,.3,1); will-change:transform; }
+.coverReelPoster { position:absolute; inset:0; }
 .coverReelPoster img { display:block; width:100%; height:100%; object-fit:cover; }
-.coverReelLink:hover .coverReelPoster { transform:scale3d(1.02,1.02,1); }
-.coverReelVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; transition:opacity .8s ease; pointer-events:none; }
+.coverReelVideo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s ease; pointer-events:none; }
 .coverReelVideo[data-playing] { opacity:1; }
 .coverReelScrim { position:absolute; inset:0; background:linear-gradient(180deg,transparent 20%,rgba(3,8,14,.72) 48%,rgba(3,8,14,.96) 75%,#03080e 95%); pointer-events:none; }
-.coverReelCaption { position:absolute; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); }
+.coverReelCaption { position:absolute; z-index:1; inset:auto 0 0; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:clamp(.7rem,2vw,1.1rem) clamp(.8rem,2.2vw,1.25rem); }
 .coverReelTitle { display:grid; gap:.3rem; min-width:0; }
 .coverReelTitle strong { font:500 clamp(.95rem,1.6vw,1.2rem)/1.1 var(--font-display); letter-spacing:.12em; text-transform:uppercase; color:#f2eee6; }
 .coverReelTitle small { font:400 .62rem var(--font-meta); letter-spacing:.16em; color:#e8cba1; }
@@ -76,7 +75,6 @@
   .coverReelCaption { flex-wrap:wrap; gap:.6rem; }
   .coverReelScrim { background:linear-gradient(180deg,transparent 10%,rgba(3,8,14,.75) 38%,rgba(3,8,14,.96) 66%,#03080e 95%); }
 }
-@media (prefers-reduced-motion:reduce) { .coverReelPoster,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:hover .coverReelPoster { transform:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,0,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); } }
-/* Without box-shadow support (forced colors) the card still needs a visible
-   edge, so a plain system border returns — no animation runs there anyway. */
-@media (forced-colors:active) { .coverReelLink { border:1px solid CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
+@media (prefers-reduced-motion:reduce),(forced-colors:active) { .coverReelMediaContent,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelMediaContent,.coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { box-shadow:0 4px 16px rgba(0,0,0,.35); } }
+/* System colors replace the same physical border without changing geometry. */
+@media (forced-colors:active) { .coverReelLink,.coverReelLink:is(:hover,:focus-visible) { border-color:CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }

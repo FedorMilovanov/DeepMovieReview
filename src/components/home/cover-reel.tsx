@@ -24,10 +24,14 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
         native art direction without a second optimization pass. The cover is
         decorative inside the labelled link/group: the film title carries the
         accessible name, so the alt stays empty (WCAG 2.5.3 label-content). */}
-    <picture className="coverReelPoster"><img src={film.poster} alt="" width={film.width} height={film.height} loading="lazy" decoding="async" /></picture>
-    <SeamlessLoop className="coverReelVideo" src={film.video} poster={film.poster}
-      width={film.width} height={film.height} playing={motion && inView} />
-    <span className="coverReelScrim" aria-hidden="true" />
+    <span className="coverReelMediaViewport" aria-hidden="true">
+      <span className="coverReelMediaContent">
+        <picture className="coverReelPoster"><img src={film.poster} alt="" width={film.width} height={film.height} loading="lazy" decoding="async" /></picture>
+        <SeamlessLoop className="coverReelVideo" src={film.video} poster={film.poster}
+          width={film.width} height={film.height} playing={motion && inView} />
+      </span>
+      <span className="coverReelScrim" aria-hidden="true" />
+    </span>
     <span className="coverReelIndex" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
     <span className="coverReelCaption">
       <span className="coverReelTitle">
@@ -61,24 +65,6 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
 export function CoverReel({ films, motion }: { films: CoverReelEntry[]; motion: boolean }) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
-  // Shape-(1) preview fix (docs/77): `films` is the static published projection
-  // — a draft card can never be frozen into the served bytes. The draft layer
-  // arrives per request through the runtime-gated handler and is appended here,
-  // after hydration, and only while the runtime gate is open. An opt-out reader
-  // (or any public deployment) receives the empty list and never sees a draft
-  // card, a draft title or its slug.
-  const [draftFilms, setDraftFilms] = useState<CoverReelEntry[]>([]);
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch("/api/preview-cover-reel", { cache: "no-store", signal: controller.signal })
-      .then((response) => (response.ok ? response.json() : { entries: [] }))
-      .then((data: { entries?: CoverReelEntry[] }) => {
-        if (Array.isArray(data.entries) && data.entries.length) setDraftFilms(data.entries);
-      })
-      .catch(() => { /* no draft layer without an explicit open gate */ });
-    return () => controller.abort();
-  }, []);
-  const allFilms = draftFilms.length ? [...films, ...draftFilms] : films;
   const updateEdges = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -102,7 +88,7 @@ export function CoverReel({ films, motion }: { films: CoverReelEntry[]; motion: 
       window.removeEventListener("resize", updateEdges);
       observer?.disconnect();
     };
-  }, [updateEdges, allFilms.length]);
+  }, [updateEdges, films.length]);
   function nudge(direction: -1 | 1) {
     const track = trackRef.current;
     if (!track) return;
@@ -124,7 +110,7 @@ export function CoverReel({ films, motion }: { films: CoverReelEntry[]; motion: 
     </div>
     <ul ref={trackRef} className="coverReelTrack" tabIndex={-1} onScroll={updateEdges}
       aria-label="Обложки фильмов — листайте стрелками или свайпом">
-      {allFilms.map((film, index) => <ReelCard key={film.slug} film={film} motion={motion} index={index} />)}
+      {films.map((film, index) => <ReelCard key={film.slug} film={film} motion={motion} index={index} />)}
     </ul>
   </section>;
 }

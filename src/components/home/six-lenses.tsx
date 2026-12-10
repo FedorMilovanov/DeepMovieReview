@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_NAME } from "@/data/site-identity";
 import { sixLenses } from "@/data/six-lenses";
 import { ProverbsAside } from "@/components/home/proverbs-plaque";
 
@@ -23,7 +24,7 @@ export function SixLenses() {
           <div className="sectionIndex">Журнал / Метод</div>
           <h2 id="six-lenses-title" className="sixLensesTitle">Один фильм. <em>Шесть линз.</em></h2>
           <p className="sixLensesIntro">
-            Каждый разбор CAUSTICS проходит через шесть линз — от истории к форме.
+            Каждый разбор {SITE_NAME} проходит через шесть линз — от истории к форме.
             Они собирают свет сцены в одну картину смысла, прежде чем будет вынесен вердикт.
           </p>
           <ol className="sixLensesGrid">

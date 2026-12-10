@@ -35,7 +35,8 @@ export const metadata: Metadata = {
 
 // РЕД.49: the home is a single decisive entrance. Depth is the one start cover
 // (the Arch moved to the methodology page); directly below it, the one animated
-// film-choice reel. Below the reel, the method itself — the six CAUSTICS lenses
+// film-choice reel, then the restored editorial film showcase (Living Frame).
+// Below that, the method itself — the six MOVIE lenses
 // in the owner's epic black-and-white instrument style — with the biblical view
 // set to the side as a plain note (РЕД.52: no verse for now), explaining the
 // biblical lens in the same voice, not a monument, plaque or quoted verse.
