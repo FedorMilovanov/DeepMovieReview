@@ -73,10 +73,27 @@ export type EvidenceReviewBasis = {
    */
   outcome: "seen" | "subtitle" | "refused" | "pending";
   /**
-   * Fields the ledger does not record. Reported, not guessed: an empty list means
-   * the basis is complete, and a non-empty one is shown to the reader as-is.
+   * Fields the ledger does not record. Derived from the fields below, not
+   * assumed: an absent list means the basis is complete, and whatever is listed
+   * is shown to the reader as-is. The derivation is what lets this notice
+   * disappear when a ledger starts signing its records.
    */
   unrecorded?: ("reviewer" | "date")[];
+  /**
+   * Who performed the check, when the ledger records a name. Today's film-001
+   * ledger records nobody, which is why `unrecorded` lists the reviewer — but a
+   * type that cannot express a signature would make that notice permanent.
+   */
+  reviewedBy?: string;
+  /** When the check happened (ISO calendar date), when the ledger records it. */
+  reviewedAt?: string;
+  /**
+   * When the observation itself was dated, if the ledger dates observations.
+   * Today it does not; a signature earlier than the thing it signs is a
+   * contradiction rather than a detail, and this is the field that lets the
+   * auditor say so instead of trusting the ordering.
+   */
+  observedAt?: string;
   /**
    * Research record this one was split from. The check was performed once, on the
    * compound record. A parent window describes only the observed endpoints, not
@@ -127,13 +144,10 @@ export type FilmSceneRecord = {
   spoilerLevel: SpoilerLevel;
   /**
    * The level at which `shortLabel` may be shown. Absent means the label is no
-   * more revealing than the scene and follows `spoilerLevel`.
-   *
-   * The scene level answers «where is this in the film»; the label answers
-   * «what happens here». Those are different questions, and a level derived
-   * from a timestamp only answers the first one. A label like «Память об отце»
-   * names a fact the article states later, so it cannot ride on a timecode
-   * that happens to fall before the threshold. Never lower than the scene.
+   * more revealing than the scene and follows `spoilerLevel`. The scene level
+   * answers «where is this in the film»; the label answers «what happens here»,
+   * and a level derived from a timestamp only answers the first one. Never
+   * lower than the scene.
    */
   labelSpoilerLevel?: SpoilerLevel;
   summary?: string;
@@ -689,8 +703,40 @@ export type ArticleCorrectionRow = {
   /**
    * True only for a correction whose point is that the beat does not exist.
    * Such a row must not cite evidence for something it claims is absent.
+   *
+   * The assertion needs its own record: how the absence was established, and —
+   * necessarily — in which modality:
+   *
+   *   `master-audit`  a recorded account of the master covering the span
+   *   `frame-sweep`   a systematic pass over the *picture*
+   *   `audio-audit`   a systematic pass over the *sound*
+   *   `running-time`  the beat does not fit the measured duration
+   *
+   * The modality is the point. A frame sweep cannot establish that a line of
+   * dialogue is absent: it watches pictures and never hears the track. Music,
+   * a voice-over or an off-screen line leave the frames unchanged, so
+   * `frame-sweep` is not evidence about sound and must not be accepted as it.
+   * `absentFromMaster` therefore also has to say *what* is claimed missing.
    */
   absentFromMaster?: boolean;
+  /** What kind of thing the row claims is absent. */
+  absenceOf?: "picture" | "sound";
+  absenceBasis?: "master-audit" | "frame-sweep" | "audio-audit" | "running-time";
+  /**
+   * Where the absence was established, for the two bases that can name a
+   * committed record: `measurement` for a dataset entry that covers the span,
+   * `master-audit-record` for an audit recorded against the locked edition.
+   *
+   * This is deliberately not required for `frame-sweep` and `audio-audit`: the
+   * ledger does not register sweeps as addressable records, and demanding a
+   * reference nobody can produce would either stop the build on honest rows or
+   * teach people to cite the wrong thing. The validator states which bases are
+   * resolvable and which are only declared — it does not let a declaration read
+   * as a proof.
+   */
+  absenceSource?:
+    | { kind: "measurement"; measurement: ArticleMeasurementRef }
+    | { kind: "master-audit-record"; recordId: string };
 };
 
 export type ArticleDuelSide = {

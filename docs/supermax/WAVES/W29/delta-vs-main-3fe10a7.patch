@@ -1,5 +1,5 @@
 diff --git a/package.json b/package.json
-index 452b2bd..3121649 100644
+index 452b2bd..f4e423b 100644
 --- a/package.json
 +++ b/package.json
 @@ -8,7 +8,7 @@
@@ -7,7 +7,7 @@ index 452b2bd..3121649 100644
      "lint": "eslint . --max-warnings=0 && oxlint --config .oxlintrc.json --deny-warnings .",
      "typecheck": "tsc --noEmit",
 -    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/package-lock-root-contract.test.mjs tests/study-evidence-toolchain-contract.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/brand-name.test.mjs tests/interrupted-reader-diagnostics.test.mjs tests/workflow-security-contract.test.mjs tests/ledger-status-contract.test.mjs tests/axe-audit-budget.test.mjs tests/app-shell-engine-failure-isolation.test.mjs tests/native-xctest-timeout-evidence.test.mjs tests/static-preview-assertion.test.mjs tests/static-indexing-routes.test.mjs tests/preview-runtime-gate-audit.test.mjs docs/123-AXIOM/home-route-repeat-hash.test.mjs && node scripts/run-regression-tests.mjs",
-+    "test": "node scripts/style-contract.mjs && node --test tests/style-contract.test.mjs tests/lint-toolchain.test.mjs tests/package-lock-root-contract.test.mjs tests/study-evidence-toolchain-contract.test.mjs tests/lock-libc.test.mjs tests/bundle-tools.test.mjs tests/ios-gesture.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/truman-source-link.test.mjs tests/gitleaks-report.test.mjs tests/brand-name.test.mjs tests/interrupted-reader-diagnostics.test.mjs tests/workflow-security-contract.test.mjs tests/ledger-status-contract.test.mjs tests/axe-audit-budget.test.mjs tests/app-shell-engine-failure-isolation.test.mjs tests/native-xctest-timeout-evidence.test.mjs tests/static-preview-assertion.test.mjs tests/static-indexing-routes.test.mjs tests/preview-runtime-gate-audit.test.mjs docs/123-AXIOM/home-route-repeat-hash.test.mjs && node scripts/run-regression-tests.mjs",
++    "test": "node scripts/style-contract.mjs && node --test tests/absence-claim-marking.test.mjs tests/app-shell-engine-failure-isolation.test.mjs tests/axe-audit-budget.test.mjs tests/block-id-ownership.test.mjs tests/brand-name.test.mjs tests/bundle-tools.test.mjs tests/evidence-transfer.test.mjs tests/full-codeql.test.mjs tests/gitleaks-report.test.mjs tests/interrupted-reader-diagnostics.test.mjs tests/ios-gesture.test.mjs tests/ledger-status-contract.test.mjs tests/lint-toolchain.test.mjs tests/lock-libc.test.mjs tests/measured-values-scope.test.mjs tests/native-xctest-timeout-evidence.test.mjs tests/package-lock-root-contract.test.mjs tests/preview-runtime-gate-audit.test.mjs tests/provenance-caption-scope.test.mjs tests/scene-study-anchor-scope.test.mjs tests/spoiler-ladder.test.mjs tests/static-indexing-routes.test.mjs tests/static-preview-assertion.test.mjs tests/still-placement-ownership.test.mjs tests/study-evidence-toolchain-contract.test.mjs tests/study-return-anchor.test.mjs tests/style-contract.test.mjs tests/truman-source-link.test.mjs tests/workflow-security-contract.test.mjs docs/123-AXIOM/home-route-repeat-hash.test.mjs && node scripts/run-regression-tests.mjs",
      "audit:truman-source": "node scripts/verify-truman-paramount.mjs",
      "audit:styles": "node scripts/style-contract.mjs",
      "audit:style-parity": "node scripts/style-fingerprint.mjs",
@@ -1059,7 +1059,7 @@ index 170e66c..4ca6f4f 100644
              },
              {
 diff --git a/src/data/films/the-truman-show-canonical.ts b/src/data/films/the-truman-show-canonical.ts
-index f32a5a8..0dd93e0 100644
+index f32a5a8..48f787e 100644
 --- a/src/data/films/the-truman-show-canonical.ts
 +++ b/src/data/films/the-truman-show-canonical.ts
 @@ -277,6 +277,13 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
@@ -1076,6 +1076,20 @@ index f32a5a8..0dd93e0 100644
    })),
    evidence: trumanEvidenceWithHistory,
    /**
+@@ -1422,11 +1429,11 @@ export const theTrumanShowCanonicalPackage: FilmPackage = {
+         "«Шоу Трумана» — притча о человеке, отказавшемся быть товаром: кино, которое само работает как идеальная машина развлечения, честно предупреждает о цене такой машины. Фильм ставит зрителя на место скрытой камеры — и в финале не выпускает оттуда без вопроса «что ещё идёте смотреть?».",
+       facets: [
+         { key: "CRAFT", label: "Ремесло", value: "Высокое: операторская концепция скрытых камер, дизайн-утопия Сисайда, двойная драматургия «шоу внутри кино» — форма неотделима от смысла." },
+-        { key: "MORAL_CLARITY", label: "Моральная ясность", value: "Редкая для Голливуда: слежка, ложь и патернализм названы злом без оговорок; при этом насилие героя не ретушировано." },
++        { key: "MORAL_CLARITY", label: "Моральная ясность", value: "Редкая для Голливуда: устройство шоу — слежка, ложь и присвоенное право решать за другого — оценено как зло, и насилие героя не ретушировано. Но не всякое участие получает ту же оценку: у кухонной сцены обе стороны показаны смешанно, а вина Мэрил и матери оставлена под вопросом, потому что доступного материала не хватает. Это не релятивизм, а различение по знанию и участию." },
+         { key: "DEPICTED_EVIL", label: "Изображённое зло", value: "Показано как система с человеческим лицом: без монстров — только «профессионалы» и довольные зрители; шторм против одного человека — кульминация этой логики." },
+         { key: "ROMANTICIZATION", label: "Романтизация", value: "Умеренная: побег подан как триумф; фильм сам чуть не становится тем самым шоу, которым упрекает эпоху, — и вовремя себя ловит." },
+         { key: "DECISION_COMPLEXITY", label: "Сложность решений", value: "Высокая: у двери Трумана нет лёгкого варианта; аргументы Кристофа о «лжи снаружи» честно оставлены в силе." },
+-        { key: "REDEMPTIVE_DIRECTION", label: "Искупительная линия", value: "Есть: выбор истины ценой всего — евангельский по структуре жест; не случайно финал читается как история освобождения." },
++        { key: "REDEMPTIVE_DIRECTION", label: "Искупительная линия", value: "Есть мотив освобождения от обмана и контроля; это нравственно значимый выбор, но не искупление греха в евангельском смысле." },
+       ],
+       verdict:
+         "Обязательный просмотр для взрослого зрителя: редкий случай, когда мейнстрим поднимает вопрос о природе реальности и цене личности и не сбрасывает его в финале. Для размышляющего христианина — почти учебная притча о различении голосов: который зовёт к жизни и который — к рейтингу.",
 diff --git a/src/data/films/the-truman-show-kitchen-session.ts b/src/data/films/the-truman-show-kitchen-session.ts
 index 6b32086..8e372ae 100644
 --- a/src/data/films/the-truman-show-kitchen-session.ts
@@ -1486,22 +1500,19 @@ index 03eb98e..46a189e 100644
        productionClaimsById: options.resolveProductionClaims?.(filmPackage.film.slug),
      }),
 diff --git a/src/lib/film-package.ts b/src/lib/film-package.ts
-index d908013..92e6ca3 100644
+index d908013..2cb8ec8 100644
 --- a/src/lib/film-package.ts
 +++ b/src/lib/film-package.ts
-@@ -142,6 +142,17 @@ export type FilmSceneRecord = {
+@@ -142,6 +142,14 @@ export type FilmSceneRecord = {
    endTimestampSeconds?: number;
    shortLabel: string;
    spoilerLevel: SpoilerLevel;
 +  /**
 +   * The level at which `shortLabel` may be shown. Absent means the label is no
-+   * more revealing than the scene and follows `spoilerLevel`.
-+   *
-+   * The scene level answers «where is this in the film»; the label answers
-+   * «what happens here». Those are different questions, and a level derived
-+   * from a timestamp only answers the first one. A label like «Память об отце»
-+   * names a fact the article states later, so it cannot ride on a timecode
-+   * that happens to fall before the threshold. Never lower than the scene.
++   * more revealing than the scene and follows `spoilerLevel`. The scene level
++   * answers «where is this in the film»; the label answers «what happens here»,
++   * and a level derived from a timestamp only answers the first one. Never
++   * lower than the scene.
 +   */
 +  labelSpoilerLevel?: SpoilerLevel;
    summary?: string;
@@ -1550,7 +1561,7 @@ index cae6f36..041f262 100644
  }
  
  /**
-diff --git b/src/lib/reading-outline-position.ts b/src/lib/reading-outline-position.ts
+diff --git a/b/src/lib/reading-outline-position.ts b/src/lib/reading-outline-position.ts
 new file mode 100644
 index 0000000..cecb443
 --- /dev/null
@@ -1667,7 +1678,7 @@ index 0000000..cecb443
 +    timer = clock.setTimer(run, FRAME_RESCUE_MS);
 +  };
 +}
-diff --git b/src/lib/scene-label.ts b/src/lib/scene-label.ts
+diff --git a/b/src/lib/scene-label.ts b/src/lib/scene-label.ts
 new file mode 100644
 index 0000000..1790682
 --- /dev/null
@@ -1728,19 +1739,15 @@ index 0000000..1790682
 +  return `Сцена ${String(scene.sequenceIndex).padStart(2, "0")}`;
 +}
 diff --git a/tests/investigation-contract.test.ts b/tests/investigation-contract.test.ts
-index cd32584..4e28e2a 100644
+index cd32584..406bc40 100644
 --- a/tests/investigation-contract.test.ts
 +++ b/tests/investigation-contract.test.ts
-@@ -50,7 +50,11 @@ function trumanValidationOptions(): FilmPackageValidationOptions {
+@@ -50,7 +50,7 @@ function trumanValidationOptions(): FilmPackageValidationOptions {
    return {
      resolveArticleMeasurement: (ref, slug) =>
        slug === "the-truman-show" ? trumanMeasurementMetadata(ref) : undefined,
 -    articleMeasuredValues: trumanMeasuredDigitStrings,
-+    // The digits belong to Film 001's master: scoping them per slug keeps a
-+    // second film's own numbers from being read as retyped prose, and keeps
-+    // Truman's numbers from being called verified by another film's measurement.
-+    articleMeasuredValues: (slug: string) =>
-+      slug === "the-truman-show" ? trumanMeasuredDigitStrings : undefined,
++    articleMeasuredValues: (slug) => (slug === "the-truman-show" ? trumanMeasuredDigitStrings : undefined),
      resolveArticleContextSources: () =>
        new Set(theTrumanShowProductionDossier.sources.map((source) => source.id)),
      resolveProductionClaims: (slug) => productionClaimValidationMap(getProductionDossier(slug)),
