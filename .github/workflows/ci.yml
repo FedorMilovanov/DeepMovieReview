@@ -535,11 +535,25 @@ jobs:
             if [[ "$status" -ne 0 ]]; then engine_failures+=("reading $engine (exit $status)"); fi
             if [[ "$engine" == "chromium" ]]; then
               echo '::notice title=PDF inspection::Extracting text and rendering paper pages; PNGs require visual review'
+              # The fan-out principle is "collect, never abort". A bare `tee`
+              # here runs under `set -e`, so an unwritable or full /tmp ends the
+              # step before `engine_failures` is reported - measured on run
+              # 48468261909: `reading chromium (exit 1)` plus
+              # `Failed command (exit 1): tee "/tmp/dmr-reading-$engine.log"`.
+              # Bounded and collected like every other command in the loop.
+              set +e
               timeout 3m python3 scripts/inspect-reading-pdf.py browser-audit/reading-chromium --prune 2>&1 | tee /tmp/dmr-pdf-inspection.log
+              statuses=("${PIPESTATUS[@]}"); set -e
+              if [[ "${statuses[0]}" -ne 0 ]]; then engine_failures+=("pdf inspection (exit ${statuses[0]})"); fi
             fi
           done
           echo '::notice title=CI progress::Reader regression finished; starting browser audit'
+          # Same reasoning as the PDF inspection above: an unguarded tee under
+          # `set -e` turns a disk problem into a lost audit and an unlabelled red.
+          set +e
           BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs 2>&1 | tee /tmp/dmr-browser-audit.log
+          statuses=("${PIPESTATUS[@]}"); set -e
+          if [[ "${statuses[0]}" -ne 0 ]]; then engine_failures+=("browser audit (exit ${statuses[0]})"); fi
           echo '::notice title=CI progress::Browser and reader audits finished; axe runs independently'
 
           # The step must still fail if any engine failed, but only AFTER the rest
