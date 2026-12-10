@@ -1,0 +1,103 @@
+diff --git a/scripts/_cost.mjs b/scripts/_cost.mjs
+new file mode 100644
+index 0000000..68783dd
+--- /dev/null
++++ b/scripts/_cost.mjs
+@@ -0,0 +1,9 @@
++const base=process.env.BASE_URL, label=process.env.LABEL, path=process.env.ROUTE||'/';
++const t=async()=>{const s=performance.now();const r=await fetch(base+path,{headers:{'accept-encoding':'identity'}});const b=await r.arrayBuffer();return {ttfb:performance.now()-s,status:r.status,bytes:b.byteLength,cache:r.headers.get('x-nextjs-cache')||r.headers.get('cache-control')};};
++const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[Math.floor(s.length/2)]};const p=(a,q)=>{const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(s.length*q))]};
++const cold=await t();
++const warm=[];for(let i=0;i<50;i++)warm.push((await t()).ttfb);
++const conc=+process.env.CONC||20,dur=10000;let n=0,errs=0;const lat=[];const end=Date.now()+dur;
++await Promise.all(Array.from({length:conc},async()=>{while(Date.now()<end){try{const r=await t();if(r.status!==200)errs++;lat.push(r.ttfb);n++}catch{errs++}}}));
++const out={label,cold_ms:+cold.ttfb.toFixed(1),status:cold.status,bytes:cold.bytes,cache:cold.cache,warm_seq_median_ms:+med(warm).toFixed(2),warm_seq_p95_ms:+p(warm,.95).toFixed(2),load:{conc,seconds:dur/1000,requests:n,rps:+(n/(dur/1000)).toFixed(1),errors:errs,p50_ms:+med(lat).toFixed(1),p95_ms:+p(lat,.95).toFixed(1),p99_ms:+p(lat,.99).toFixed(1)}};
++console.log(JSON.stringify(out));
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 0514d03..d463a7b 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -19,7 +19,6 @@ import {
+ } from "@/data/site-identity";
+ import { homepageFeaturedFilmSlug, isPreviewContentEnabled } from "@/data/site-config";
+ import { resolveSiteOrigin } from "@/lib/site-publication-policy";
+-import { siteIndexingEnabled } from "@/lib/site-indexing";
+ // This side-effect import executes the fail-closed visual manifest registry assertion.
+ import "@/data/visual-assets";
+ import "../styles/platform.css";
+@@ -98,13 +97,8 @@ export const metadata: Metadata = {
+   // declaring itself indexable. `robots` is therefore opt-in per route (see
+   // not-found.tsx and every page that is meant to be indexed), never a blanket
+   // layout default that the 404 has to fight.
+-  robots: siteIndexingEnabled()
+-    ? undefined
+-    : {
+-        index: false,
+-        follow: false,
+-        googleBot: { index: false, follow: false },
+-      },
++  // V3 experiment: robots is carried by the X-Robots-Tag header (src/proxy.ts), never baked.
++  robots: undefined,
+ };
+ 
+ export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index 0ce64ef..92c357f 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -4,41 +4,11 @@ import { SixLenses } from "@/components/home/six-lenses";
+ import { getObservatoryArtwork } from "@/data/observatory-artwork";
+ import { getCoverReel } from "@/data/cover-reel";
+ 
+-// The preview flag is a runtime flag (PR #173), but this page is prerendered
+-// once at build time — so a build made with DMR_PREVIEW_CONTENT_ENABLED=true
+-// froze the draft card into the served HTML and RSC payload even when the
+-// runtime flag was off. Serving it request-time makes the flag honest here.
+-//
+-// This costs throughput on the most-visited route. Re-measured on the guard head:
+-// 181 RPS / p50 107.6 ms at 20 concurrency, against 1000 RPS / p50 18.2 ms for a
+-// static route on the same server — about 5.5x. That is the real price of the flag
+-// being honest here.
+-//
+-// A cheaper fix was previously written into this comment: "render the published
+-// projection statically and hydrate gated content at runtime". That is NOT available,
+-// and saying so is the correction: `isPreviewContentEnabled()` reads `process.env` at
+-// request time and is not `NEXT_PUBLIC_`, so `next.config` exposes nothing to the
+-// browser. Moving the filter into the already-client `ObservatoryHero` would either
+-// see `undefined` on the client (wrong) or require inlining the flag at build time
+-// (the exact defect this line removes). The only cheap version would be to gate the
+-// draft card on a build-time constant AND prove the build/serve flags never differ —
+-// which CI deliberately makes false (it builds with preview on and serves with it off).
+-//
+-// So this is not a patch to be cheapened later without changing the contract. What
+-// keeps it a fix rather than a patch is the assertion beside it: any other static
+-// route that reaches the preview flag fails the build.
+-export const dynamic = "force-dynamic";
+ 
+ export const metadata: Metadata = {
+   alternates: { canonical: "/" },
+ };
+ 
+-// РЕД.49: the home is a single decisive entrance. Depth is the one start cover
+-// (the Arch moved to the methodology page); directly below it, the one animated
+-// film-choice reel. Below the reel, the method itself — the six CAUSTICS lenses
+-// in the owner's epic black-and-white instrument style — with the biblical view
+-// set to the side as a plain note (РЕД.52: no verse for now), explaining the
+-// biblical lens in the same voice, not a monument, plaque or quoted verse.
+ export default function HomePage() {
+   return (
+     <>
+diff --git a/src/proxy.ts b/src/proxy.ts
+new file mode 100644
+index 0000000..d5a36dc
+--- /dev/null
++++ b/src/proxy.ts
+@@ -0,0 +1,8 @@
++import { NextResponse, type NextRequest } from "next/server";
++import { siteIndexingEnabled } from "@/lib/site-indexing";
++export function proxy(_request: NextRequest) {
++  const response = NextResponse.next();
++  if (!siteIndexingEnabled()) response.headers.set("X-Robots-Tag", "noindex, nofollow");
++  return response;
++}
++export const config = { matcher: ["/"] };
