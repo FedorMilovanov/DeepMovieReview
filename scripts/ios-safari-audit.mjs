@@ -9,6 +9,7 @@ import { simulatorAutomation } from "./lib/simulator-automation.mjs";
 import { nativeSafari, waitForStableNativeTarget } from "./lib/native-safari.mjs";
 import { runNativeGestureXCTest, shouldRunGestureAfterDriverFailure } from "./lib/ios-xctest-gesture.mjs";
 import { retryableSimulatorCancellation } from "./lib/ios-cancellation-retry.mjs";
+import { listDevicesWithRetry } from "./lib/simctl-devices.mjs";
 import { withFreshGestureSimulator } from "./lib/ios-fresh-simulator.mjs";
 import { parseArticleSectionIds } from "./lib/ios-spoiler-observation.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
@@ -224,10 +225,14 @@ try {
   report.host = { platform: process.platform, release: release(), arch: arch(),
     xcode: execFileSync("xcodebuild", ["-version"], { encoding: "utf8", timeout: 30000 }).trim() };
   const deviceDiscoveryStarted = performance.now();
-  const devices = JSON.parse(execFileSync("xcrun", ["simctl", "list", "devices", "available", "-j"], {
-    encoding: "utf8", timeout: 30000, maxBuffer: 4 * 1024 * 1024,
-  }));
-  report.deviceDiscoveryTiming = { timeoutMs: 30000, elapsedMs: Math.round(performance.now() - deviceDiscoveryStarted) };
+  // A single ETIMEDOUT here is the CoreSimulator daemon cold-starting, not a
+  // broken host: run 48520480164 died on exactly this call. It is a read-only
+  // command, so it gets one retry and the recovery is recorded.
+  const discovery = listDevicesWithRetry({ run: execFileSync });
+  const devices = discovery.devices;
+  report.deviceDiscoveryTiming = { timeoutMs: 30000, elapsedMs: Math.round(performance.now() - deviceDiscoveryStarted),
+    attempts: discovery.attempts, recoveredFromTimeout: discovery.recoveredFromTimeout,
+    attemptTimings: discovery.attemptTimings };
   report.availableRuntimes = Object.keys(devices.devices);
   // The list is oldest-first on hosted images; prefer the newest installed iOS
   // runtime rather than silently pairing Safari26 with the first iOS18 device.

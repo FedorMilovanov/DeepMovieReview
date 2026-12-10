@@ -17,6 +17,7 @@ import { readFileSync } from "node:fs";
 
 const GESTURE = new URL("../scripts/lib/ios-xctest-gesture.mjs", import.meta.url);
 const AUDIT = new URL("../scripts/ios-safari-audit.mjs", import.meta.url);
+const DISCOVERY = new URL("../scripts/lib/simctl-devices.mjs", import.meta.url);
 
 test("the captured xcodebuild tail is printed, not only stored", () => {
   const source = readFileSync(GESTURE, "utf8");
@@ -94,6 +95,22 @@ test("the XCTest ceiling is above every ceiling measured to be insufficient", ()
 });
 test("host-side Git revision and CoreSimulator discovery commands are bounded", () => {
   const source = readFileSync(AUDIT, "utf8");
-  assert.match(source, /execFileSync\("git",\s*\["rev-parse",\s*"HEAD"\],\s*\{[^}]*timeout:\s*10000/);
-  assert.match(source, /execFileSync\("xcrun",\s*\["simctl",\s*"list",\s*"devices",\s*"available",\s*"-j"\],\s*\{[^}]*timeout:\s*30000[^}]*maxBuffer:\s*4\s*\*\s*1024\s*\*\s*1024/);
+  assert.match(source, /execFileSync\("git",\s*\["rev-parse",\s*"HEAD"\],\s*\{[^}]*timeout:\s*10000/,
+    "the git revision probe must stay bounded");
+
+  // Device discovery moved into a helper so a cold-start timeout can be retried
+  // once, but it must not escape the bound by moving: the 30 s deadline and the
+  // 4 MB buffer are still required, and the audit must still use the helper.
+  const discovery = readFileSync(DISCOVERY, "utf8");
+  assert.match(discovery, /\["simctl",\s*"list",\s*"devices",\s*"available",\s*"-j"\]/,
+    "the helper must run the bounded device list");
+  assert.match(discovery, /timeout:\s*30000|timeout = 30000/,
+    "device discovery must keep its 30 s ceiling");
+  assert.match(discovery, /maxBuffer:\s*4\s*\*\s*1024\s*\*\s*1024/,
+    "device discovery must keep its buffer ceiling");
+  assert.match(source, /listDevicesWithRetry\(\{\s*run:\s*execFileSync\s*\}\)/,
+    "the audit must discover devices through the bounded, retrying helper");
+  // The unguarded inline form is what turned a cold start into a dead job.
+  assert.doesNotMatch(source, /execFileSync\("xcrun",\s*\["simctl",\s*"list"/,
+    "an unbounded or single-attempt inline discovery call must not come back");
 });
