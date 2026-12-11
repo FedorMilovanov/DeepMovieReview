@@ -180,20 +180,17 @@ test("the published film's stated confidence is measured against its own registe
   // second. Since 7256944353 that reads «не записана» instead of «низкая», so
   // the count is a named ratchet rather than a zero.
   //
-  // W12 added a second statement on the same pending record: the article now
-  // carries `truman-ev-boat` as its own timeline anchor, and a timeline item
-  // states no confidence — so it joins the beat that already cited the record.
-  // The ratchet moves 1 → 2 for a measured reason, not to make a test pass:
-  // both statements rest on the one record whose second the ledger never
-  // checked, and the moment that record stops being `pending` both fall.
+  // W12 first carried `truman-ev-boat` as a timeline anchor of its own and raised
+  // this to 2. W13 review called that out, and the call was right: an anchor on a
+  // second the ledger never checked adds a statement with no derivable reading
+  // rather than evidence. The anchor is gone, and the ratchet is back to 1 — the
+  // story beat that already cited the record. The number did not move to fit a
+  // change; the change was removed because the number was telling the truth.
   const unreadable = audit.ungraded.filter((row) => !row.derived);
-  assert.deepEqual(unreadable.map((row) => row.path), [
-    "article.sections[7].blocks[9].items[0]",
-    "modules[0].beats[7]",
-  ]);
+  assert.deepEqual(unreadable.map((row) => row.path), ["modules[0].beats[7]"]);
   assert.ok(
-    unreadable.length <= 2,
-    `unreadable supported statements must not grow beyond the 2 pending statements, found ${unreadable.length}`,
+    unreadable.length <= 1,
+    `unreadable supported statements must not grow beyond the 1 pending record, found ${unreadable.length}`,
   );
 
   // Records the analysis carries but never leans on. Listed, not forbidden: an
