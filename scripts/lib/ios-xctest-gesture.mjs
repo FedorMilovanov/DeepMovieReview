@@ -37,6 +37,15 @@ export const NATIVE_BASELINE_RETRY_MS = 300;
 const refused = cause => ["ECONNREFUSED", "ECONNRESET", "ECONNABORTED", "UND_ERR_SOCKET", "EAI_AGAIN"].includes(cause?.cause?.code ?? cause?.code);
 // `{ cause }` is preserved for programmatic readers, but the annotation only
 // ever shows error.message, so the reason has to be in the text as well.
+// A barrier URL carries a token that is a capability for the loopback proxy.
+// It must not travel into an annotation: those are readable by anyone watching
+// the pull request, and the run that made this necessary (48780366554) printed
+// ?token=REDACTED-FIXTURE-NOT-A-SECRET verbatim. Everything else about the
+// URL is exactly what triage needs, so redact the value and keep the shape.
+export function redactBarrierToken(text) {
+  return String(text ?? "").replace(/([?&]token=)[^&\s"')\]}]+/g, "$1<redacted>");
+}
+
 export function describeCause(cause) {
   if (!cause) return "no cause captured";
   const code = cause?.cause?.code ?? cause?.code;
@@ -363,7 +372,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       // of the tail above, although it had been printed. An annotation is the
       // one channel that survives, so the reason for the timeout goes there
       // too - escaped through workflowError so newlines cannot split it.
-      console.error(workflowError(`xcodebuild ${run.timedOut ? `timed out at ${timeoutMs} ms` : `exit ${run.code}`}; tail: ${(run.tail || "(no xcodebuild output captured)").slice(-1500)}`, "iOS Safari simulator"));
+      console.error(workflowError(`xcodebuild ${run.timedOut ? `timed out at ${timeoutMs} ms` : `exit ${run.code}`}; tail: ${redactBarrierToken(run.tail || "(no xcodebuild output captured)").slice(-1500)}`, "iOS Safari simulator"));
     }
     assert.equal(run.code, 0,
       `XCUITest failed or timed out: ${JSON.stringify({ code: run.code, signal: run.signal, timedOut: run.timedOut, timeoutMs })}`);
@@ -466,7 +475,7 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       const named = failures.length
         ? failures.map(f => `${f.testName ?? "(unnamed test)"}: ${f.failureText ?? "(no failure text)"}`).join(" | ")
         : "(summary reported no testFailures)";
-      console.error(workflowError(`XCTest assertions: ${named.slice(-1500)}; ${tally}`, "iOS Safari simulator"));
+      console.error(workflowError(`XCTest assertions: ${redactBarrierToken(named).slice(-1500)}; ${redactBarrierToken(tally)}`, "iOS Safari simulator"));
     }
     if (primaryError && existsSync(bundle) && !existsSync(attachments)) {
       try { await exec("xcrun", ["xcresulttool", "export", "attachments", "--path", bundle, "--output-path", attachments], { timeout: 60000 }); }
