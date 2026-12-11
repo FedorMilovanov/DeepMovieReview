@@ -339,10 +339,31 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     //
     // Fifteen minutes is the largest sensible value that keeps the job's own
     // declared worst case inside its cap: the audit can take the isolated retry
-    // path, so tests/ci-ios-budget.test.mjs counts TWO attempts — 2 x (480 s
-    // boot + this + 5 s grace) + 900 s overhead = 62 of the job's 75 minutes.
-    // The hard limit is 21.9 min, which would leave no room for the publish
-    // steps that run even when the audit fails.
+    // path, so the worst case counts TWO attempts — 2 x (480 s boot + this +
+    // 5 s grace) + 900 s overhead = 62 minutes.
+    //
+    // Corrected 2026-12-10: this comment used to cite a budget test under
+    // tests/ that does not exist, and to quote a job budget of seventy-five
+    // minutes. The real cap is the one declared by job `native-ios` in ci.yml:
+    // timeout-minutes 50.
+    // A comment that cites a test which is not there is false evidence, so the
+    // arithmetic above is now checked by
+    // tests/ios-job-budget-cites-real-evidence.test.mjs against the real cap in
+    // ci.yml instead of a remembered one.
+    //
+    // The ordinary path - one boot, one test - is 38 minutes, which fits.
+    //
+    // The two-attempt path does not fit, and saying so is the point: 2 x
+    // (480 s boot + this + 5 s grace) + 900 s overhead is 61 minutes against a
+    // 50 minute cap, so a run that took the isolated retry would overrun by 11
+    // minutes. That retry requires xcodebuild exit 65 with timedOut:false and
+    // exactly one specific assertion (ios-cancellation-retry.mjs); every failure
+    // observed on this branch was timedOut:true with SIGTERM or SIGKILL, so it
+    // has never fired. If those criteria ever widen, the job dies with no
+    // evidence - which is why this is written down rather than left implicit.
+    //
+    // The hard limit for `xcodebuild` alone is 21.9 min, which would leave no
+    // room for the publish steps that run even when the audit fails.
     //
     // This retries no input, asserts nothing less, and still fails closed at the
     // ceiling. It is a measurement replacing a guess: a nil-touching timeout
