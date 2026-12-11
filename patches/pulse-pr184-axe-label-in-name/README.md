@@ -82,3 +82,19 @@ Probes on `ff6b27b` + 0003: `#main` 64/78 · short windows 0 behind header (main
 4794/682/4572/724 — expected, the route-landing package is not in #184. **With the five PULSE portables on top** (all apply cleanly on
 `ff6b27b` + 0003; 13 files): regression 285/285, style OK, tsc 0, lint 0/0, build OK, `audit:homepage` 73/73, cold entry **0/0/0/0**,
 short windows 12/12/38/30, a11y chromium 10/10.
+
+## 0004 — on #184 exact head `a807a7b` (2026-12-11): the three red CI families reproduced locally, two fixed, one located
+Local: Node 22, Chromium 158, `next build` of `a807a7b`, `next start :3212`; gates run exactly as CI (`BASE_URL … npm run test:a11y`,
+`A11Y_BROWSERS=chromium node scripts/run-contrast-audit.mjs`, `run-regression-tests.mjs`, `style-contract`, `tsc`).
+
+| CI job (red on a807a7b) | local before | root cause | fix in 0004 | local after |
+|---|---|---|---|---|
+| Accessibility axe (three engines) | 1 failure: `chromium-390-3 ?spoilers=full` — `.readingOutlineWord` not visible | compact outline hides «Разделы» at 390 (known, 0003) | 0003 applied (applies clean on a807a7b) | **0 failures / 31 scans** |
+| Rendered contrast (chromium/firefox/webkit) | **17 failures / 9 of 10 scans**, every route: `text :: Text mask did not remove foreground` × 23 ranges | `.movieTag { transition: fill .55s }` — the gate masks text by inline `fill: transparent` and reads computed fill 2 frames later; measured: 2 rAF → α .984, +300 ms → α .133, +700 ms → 0; with `transition:none` → 0 in 2 rAF | drop `transition: fill` from `.movieTag` (hover tint still steps via `[data-active]`; reduced-motion block already zeroes it) | 23 → 0 ranges on all routes |
+| Rendered contrast, `/` only | `1 missing owners` (1440 and 390) | `<span class="visuallyHidden">` nested inside the axe-targeted visible `.featuredFilmCount` → the gate walks its text node, finds a 1 px-clipped line it can never sample → fails closed | split: hidden sibling `role=status aria-atomic` carries «title · 01 / 01»; visible counter `aria-hidden` | **0 failures / 31 scans, 23 rendered assessments** |
+| app-shell (regression) | `not ok 38 – a drawing says it is a drawing…` | `featured-film.tsx:58` hand-written `alt={… "не кадр из фильма"}` fallback — **pre-existing on pristine a807a7b** (regex matches without 0004); provenance must come from the manifest | **not fixed by PULSE** — content/provenance decision (ASTRO/PROVENANCE) | 284/285, the one above |
+
+Files: `0004-on-a807a7b-…patch` (3 files: `scripts/homepage-audit.mjs` from 0003, `src/styles/shell/header.css`, `src/components/home/featured-film.tsx`),
+`a807a7b-axe-before.log`, `a807a7b-contrast-chromium-before.log`, `a807a7b-0004-axe-after.log`, `a807a7b-0004-contrast-chromium-after.log`,
+`a807a7b-0004-regression.txt`. `style-contract` PASS, `tsc` PASS. Firefox/WebKit contrast and iOS Safari job: NOT RUN locally (no engines);
+the mask-transition cause is engine-independent (same script, same CSS), so the expectation is the same, unverified.

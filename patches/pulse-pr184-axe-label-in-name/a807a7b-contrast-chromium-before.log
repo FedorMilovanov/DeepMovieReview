@@ -1,0 +1,37 @@
+▲ Next.js 16.4.3
+- Local:         http://localhost:3214
+- Network:       http://0.0.0.0:3214
+✓ Ready in 128ms
+✓ Running next.config.ts took 39ms
+chromium-1440-0/page: rendered contrast requires review: 23 ranges, 1 missing owners, tileLimit=false
+FAIL chromium-1440-0 /
+chromium-1440-1/page: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+FAIL chromium-1440-1 /films
+chromium-1440-2/page: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+FAIL chromium-1440-2 /films/the-truman-show?spoilers=ENDING
+chromium-1440-3/page: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+chromium-1440-3/spoilers-none: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+FAIL chromium-1440-3 /films/the-truman-show?spoilers=full
+chromium-1440-4/page: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+FAIL chromium-1440-4 /films/the-truman-show/making
+chromium-390-0/page: rendered contrast requires review: 23 ranges, 1 missing owners, tileLimit=false
+chromium-390-0/menu-open: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+FAIL chromium-390-0 /
+chromium-390-1/page: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+chromium-390-1/menu-open: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+FAIL chromium-390-1 /films
+chromium-390-2/page: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+chromium-390-2/menu-open: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+FAIL chromium-390-2 /films/the-truman-show?spoilers=ENDING
+chromium-390-3/page: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+chromium-390-3/menu-open: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+chromium-390-3 /films/the-truman-show?spoilers=full: AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(await outline.locator(".readingOutlineWord").isVisible())
+
+    at file:///tmp/dmr-184/scripts/accessibility-audit.mjs:289:20
+    at async file:///tmp/dmr-184/scripts/accessibility-audit.mjs:157:11
+chromium-390-4/page: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+chromium-390-4/menu-open: rendered contrast requires review: 23 ranges, 0 missing owners, tileLimit=false
+FAIL chromium-390-4 /films/the-truman-show/making
+axe: 28 scans; 21 separate rendered assessments; 17 failures. Raw incomplete results retained; see a11y-report/summary.json.

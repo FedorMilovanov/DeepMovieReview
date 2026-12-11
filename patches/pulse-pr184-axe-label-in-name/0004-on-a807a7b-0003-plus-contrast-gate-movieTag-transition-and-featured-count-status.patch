@@ -1,0 +1,82 @@
+diff --git a/scripts/homepage-audit.mjs b/scripts/homepage-audit.mjs
+index 5a0abe2..5862db7 100644
+--- a/scripts/homepage-audit.mjs
++++ b/scripts/homepage-audit.mjs
+@@ -373,9 +373,12 @@ check("VIS", "V07", "имя ссылки-логотипа содержит её
+   const mark = read("src/components/movie-brand-mark.tsx");
+   const identity = read("src/data/site-identity.ts");
+   // The actual browser check below/Study evidence checks the rendered name.
++  // No <title> inside the aria-hidden lockup: axe counts it as visible text,
++  // glues "MOVIE" to the subtitle and fails label-in-name on every page.
++  const markCode = mark.replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
+   return header.includes('aria-label={`$'+'{SITE_NAME} $'+'{SITE_SUBTITLE} — на главную`}')
+-    && mark.includes("<title>{SITE_NAME}</title>")
+-    && mark.includes(">{SITE_SUBTITLE}</text>")
++    && !markCode.includes("<title>")
++    && markCode.includes(">{SITE_SUBTITLE}</text>")
+     && identity.includes('SITE_NAME = "MOVIE"')
+     && identity.includes('SITE_SUBTITLE = "КИНО · ЧЕЛОВЕК · ИСТИНА"')
+     || "видимый знак и имя ссылки должны использовать единую идентичность";
+diff --git a/src/components/home/featured-film.tsx b/src/components/home/featured-film.tsx
+index f66f1ff..d4b61c0 100644
+--- a/src/components/home/featured-film.tsx
++++ b/src/components/home/featured-film.tsx
+@@ -78,7 +78,12 @@ export function FeaturedFilm({ films, motion }: { films: CoverReelEntry[]; motio
+             <button type="button" aria-label="Предыдущий избранный фильм" aria-controls="featured-film-content" disabled={films.length < 2} onClick={() => step(-1)}>
+               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 5-5-5 5-5"/></svg>
+             </button>
+-            <span className="featuredFilmCount" role="status" aria-atomic="true"><span className="visuallyHidden">{film.title} · </span>{label}</span>
++            {/* The live status (title + position) is a separate hidden sibling; the
++                visible counter is presentational. Nesting hidden text inside the
++                visible counter made the rendered-contrast gate try to sample a
++                1 px-clipped line and fail "/" closed (1 missing owner). */}
++            <span className="visuallyHidden" role="status" aria-atomic="true">{film.title} · {label}</span>
++            <span className="featuredFilmCount" aria-hidden="true">{label}</span>
+             <button type="button" aria-label="Следующий избранный фильм" aria-controls="featured-film-content" disabled={films.length < 2} onClick={() => step(1)}>
+               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5"/></svg>
+             </button>
+diff --git a/src/styles/shell/header.css b/src/styles/shell/header.css
+index fd65f39..7e3831d 100644
+--- a/src/styles/shell/header.css
++++ b/src/styles/shell/header.css
+@@ -158,8 +158,12 @@
+ .movieBrandMark { display:flex; align-items:center; gap:9px; flex:none; }
+ .movieCamera { display:block; width:48px; height:auto; flex:none; color:#d2ba8c; overflow:visible; pointer-events:none; }
+ .movieWordmark { display:block; width:170px; height:auto; flex:none; overflow:visible; pointer-events:none; }
+-.movieTag { font-family:var(--font-body), Arial, sans-serif; font-weight:600; fill:#91b9d1; transition:fill .55s ease; }
+-.movieBrandMark[data-active] .movieTag { fill:#b1d1e4; transition-delay:.30s; }
++/* No `transition: fill` here: the rendered-contrast gate masks text by setting
++   `fill: transparent` inline and reads the computed fill two frames later; a
++   550 ms fill transition left it opaque and failed every tagline line on every
++   route (23 ranges × 9 scans). The hover tint still steps via [data-active]. */
++.movieTag { font-family:var(--font-body), Arial, sans-serif; font-weight:600; fill:#91b9d1; }
++.movieBrandMark[data-active] .movieTag { fill:#b1d1e4; }
+ .movieReel { transform-origin:0 0; transform-box:view-box; }
+ .movieRecord,.movieLens,.movieBeam,.movieLensHalo { opacity:0; transition:opacity .42s ease; }
+ .movieBrandMark[data-active] :is(.movieRecord,.movieLens,.movieBeam,.movieLensHalo) { opacity:1; transition-delay:.09s; }
+@@ -197,13 +201,22 @@
+   .movieCamera { width:32px; }
+   .movieWordmark { width:126px; }
+ }
+-/* Keep the brand readable; compact the outline control on narrow screens. */
++/* Narrow screens: shrink the brand first, keep the word "Разделы" visible —
++   the accessibility audit asserts the visible label at 390. Measured with the
++   compact brand: brand→outline gap 6/5/19 px at 360/375/390, outline→menu 10.
++   Only below 340 even that does not fit (320: the word overlaps the menu by
++   20 px), so the glyph alone remains there. */
+ @media (max-width:420px) {
+-  .siteHeader .readingOutlineGlyph { display:block; }
+-  .siteHeader .readingOutlineWord,
++  .movieBrandMark { gap:5px; }
++  .movieCamera { width:32px; }
++  .movieWordmark { width:126px; }
+   .siteHeader .readingOutlineRail { display:none; }
+   .siteHeader .readingOutlineTrigger { padding:.5rem .35rem; gap:.2rem; min-width:44px; min-height:44px; }
+ }
++@media (max-width:340px) {
++  .siteHeader .readingOutlineGlyph { display:block; }
++  .siteHeader .readingOutlineWord { display:none; }
++}
+ /* Reduced motion / forced colors: the overrides below carry the same
+    specificity as the [data-active] rules above and come later, so they win
+    without force. */

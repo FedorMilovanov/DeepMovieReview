@@ -1,0 +1,3 @@
+not ok 38 - a drawing says it is a drawing to a reader who cannot see the plate
+# pass 284
+# fail 1

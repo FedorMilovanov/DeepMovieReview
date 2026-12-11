@@ -1,0 +1,16 @@
+▲ Next.js 16.4.3
+- Local:         http://localhost:3214
+- Network:       http://0.0.0.0:3214
+✓ Ready in 131ms
+✓ Running next.config.ts took 37ms
+PASS chromium-1440-0 /
+PASS chromium-1440-1 /films
+PASS chromium-1440-2 /films/the-truman-show?spoilers=ENDING
+PASS chromium-1440-3 /films/the-truman-show?spoilers=full
+PASS chromium-1440-4 /films/the-truman-show/making
+PASS chromium-390-0 /
+PASS chromium-390-1 /films
+PASS chromium-390-2 /films/the-truman-show?spoilers=ENDING
+PASS chromium-390-3 /films/the-truman-show?spoilers=full
+PASS chromium-390-4 /films/the-truman-show/making
+axe: 31 scans; 23 separate rendered assessments; 0 failures. Raw incomplete results retained; see a11y-report/summary.json.
