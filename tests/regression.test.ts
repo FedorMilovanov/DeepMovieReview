@@ -6165,9 +6165,12 @@ test("one film reading route preserves the spoiler query on old article addresse
   assert.ok(source.includes('href="#film-evidence-appendix"'), "the appendix stays reachable from the head");
   const dossier = readFileSync("src/app/films/[slug]/page.tsx", "utf8");
   assert.ok(dossier.includes('href={`/films/${film.slug}/making`}'), "the making-of stays reachable from the dossier");
-  // main kept its own check that the making-of link exists on the dossier page;
-  // both routes must stay reachable, so both assertions live here.
-  assert.ok(source.includes('href={`/films/${filmSlug}/making`}>Как это снимали'));
+  // main (3fe10a7) pinned the making-of href inside the ARTICLE HEADER. That is
+  // layout, not the spoiler door this test exists to protect: W05 removed four of
+  // the five header exits after measuring the first sentence at 2.0 screens on 390,
+  // and PRISM re-measured the same overload at 107 px. The route must stay
+  // reachable — the dossier is where it lives — but the header keeps one quiet link.
+  assert.doesNotMatch(source, /articleHeaderLinks[\s\S]{0,400}making`}/, "the header must not stack the making-of door with the rest");
   assert.ok(source.includes('fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")}'));
 });
 

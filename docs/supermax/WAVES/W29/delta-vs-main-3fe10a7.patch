@@ -105,7 +105,15 @@ diff -ruN a/src/components/film-article/article-correction-table.tsx b/src/compo
 diff -ruN a/src/components/film-article/article-view.tsx b/src/components/film-article/article-view.tsx
 --- a/src/components/film-article/article-view.tsx
 +++ b/src/components/film-article/article-view.tsx
-@@ -57,8 +57,16 @@
+@@ -8,7 +8,6 @@
+ import { ArticleTable } from "./article-table";
+ import { ArticleContextSources } from "./article-context-sources";
+ import { ArticleCorrectionTable } from "./article-correction-table";
+-import Link from "next/link";
+ import type {
+   ArticleBlock,
+   ArticleSection,
+@@ -57,8 +56,16 @@
    contextSourcesById?: ReadonlyMap<string, ProductionSource>;
    /** Cinematic opening image carried down from the journal index. */
    entryPlate?: ReactNode;
@@ -124,7 +132,7 @@ diff -ruN a/src/components/film-article/article-view.tsx b/src/components/film-a
    /** Present only when the film has a validated research session. */
    sessionInvite?: SessionInvite;
    bondsInvite?: SessionInvite;
-@@ -401,13 +409,15 @@
+@@ -401,13 +408,15 @@
    "truman-article-anchor-nothing-left": "truman-article-morality-4",
  };
  
@@ -142,7 +150,7 @@ diff -ruN a/src/components/film-article/article-view.tsx b/src/components/film-a
        if (!item.still || !target || !targets.has(target)) return true;
        placements.set(target, [...(placements.get(target) ?? []), item]);
        return false;
-@@ -420,19 +430,24 @@
+@@ -420,19 +429,24 @@
    });
  }
  
@@ -171,16 +179,42 @@ diff -ruN a/src/components/film-article/article-view.tsx b/src/components/film-a
          <SessionInvitation invite={props.sessionInvite} />
        ) : null}
      </>
-@@ -453,6 +468,7 @@
+@@ -451,16 +465,13 @@
+   contextSourcesById,
+   formatTimecode,
    moduleHeadings,
-   entryPlate,
+-  entryPlate,
    sceneStudyEntry,
 +  doorLevelNotice,
    sessionInvite,
    bondsInvite,
  }: ArticleViewProps) {
-@@ -495,6 +511,11 @@
-           <Link className="microLabel" href={`/films/${filmSlug}/making`}>Как это снимали →</Link>
+   const { visibleSections, hiddenSections, nextHiddenLevel } = projection;
+   const pathname = `/films/${filmSlug}`;
+-  const diveHref = spoilerLevel === "NONE"
+-    ? `${pathname}/dive`
+-    : withSpoilerQuery(`${pathname}/dive?act=sirius`, spoilerLevel);
+   const nextSection = article.sections[visibleSections.length];
+   const readingMinutes = articleReadingMinutes(article, projection);
+   const complete = hiddenSections === 0;
+@@ -471,7 +482,6 @@
+ 
+   return (
+     <article className="articleShell">
+-      {entryPlate}
+       <header className="sectionShell articleHeader" id="article-top">
+         <Breadcrumbs
+           trail={[
+@@ -487,14 +497,14 @@
+           <span>{article.byline.author}</span>
+           <span>≈ {readingMinutes} мин {complete ? "чтения" : "открытого текста"}</span>
+         </div>
+-        <p className="articleReadingNote">{complete ? "Открыт весь текст, включая финал." : spoilerLevel === "NONE" ? "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»." : "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."}</p>
+         <div className="articleHeaderLinks">
+-          {filmSlug === "the-truman-show" && evidenceById?.has("truman-ev-light") && evidenceById.has("truman-ev-light-explanation") ? <Link className="buttonPrimary" href={diveHref}>Начать погружение →</Link> : null}
+-          {sceneStudyEntry ? <Link className="microLabel" href={sceneStudyEntry.href}>Исследовать сцену →</Link> : null}
+-          {sessionInvite ? <Link className="microLabel" href={sessionInvite.href}>Сеанс наблюдения →</Link> : null}
+-          <Link className="microLabel" href={`/films/${filmSlug}/making`}>Как это снимали →</Link>
            <a className="microLabel" href="#film-evidence-appendix">Сцены и источники ↓</a>
          </div>
 +        {doorLevelNotice ? (
@@ -191,7 +225,7 @@ diff -ruN a/src/components/film-article/article-view.tsx b/src/components/film-a
        </header>
  
        <ReadingOutline sections={readingSections} fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")} />
-@@ -514,14 +535,14 @@
+@@ -514,14 +524,14 @@
            <div className="articleBody">
              {/* Projection keeps every block in its original section order; the
                  compact position key avoids serializing long editorial IDs twice. */}
@@ -3898,10 +3932,11 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
    }
  });
  
-@@ -5860,6 +6156,17 @@
+@@ -5860,7 +6156,21 @@
    assert.match(route, /parseSpoilerLevel\(query.spoilers\)/);
    assert.doesNotMatch(route, /ArticleView/);
    const source = readFileSync("src/components/film-article/article-view.tsx", "utf8");
+-  assert.ok(source.includes('href={`/films/${filmSlug}/making`}>Как это снимали'));
 +  // The head used to carry five exits before the first sentence: dive, scene study, session,
 +  // making-of and the appendix. The reading outline and the dossier below already reach all
 +  // of them, and the dive door is offered at the end of the chapter, so the head now keeps a
@@ -3911,12 +3946,16 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
 +  assert.ok(source.includes('href="#film-evidence-appendix"'), "the appendix stays reachable from the head");
 +  const dossier = readFileSync("src/app/films/[slug]/page.tsx", "utf8");
 +  assert.ok(dossier.includes('href={`/films/${film.slug}/making`}'), "the making-of stays reachable from the dossier");
-+  // main kept its own check that the making-of link exists on the dossier page;
-+  // both routes must stay reachable, so both assertions live here.
-   assert.ok(source.includes('href={`/films/${filmSlug}/making`}>Как это снимали'));
++  // main (3fe10a7) pinned the making-of href inside the ARTICLE HEADER. That is
++  // layout, not the spoiler door this test exists to protect: W05 removed four of
++  // the five header exits after measuring the first sentence at 2.0 screens on 390,
++  // and PRISM re-measured the same overload at 107 px. The route must stay
++  // reachable — the dossier is where it lives — but the header keeps one quiet link.
++  assert.doesNotMatch(source, /articleHeaderLinks[\s\S]{0,400}making`}/, "the header must not stack the making-of door with the rest");
    assert.ok(source.includes('fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")}'));
  });
-@@ -6176,7 +6483,11 @@
+ 
+@@ -6176,7 +6486,11 @@
    assert.deepEqual(validateFilmArticle(base, trumanArticleContext()), []);
  
    const duels = base.sections.flatMap((section) => section.blocks).filter((block) => block.kind === "duel");
@@ -3929,7 +3968,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  
    const noOpen = structuredClone(theTrumanShowArticle);
    const openless = noOpen.sections
-@@ -6292,6 +6603,66 @@
+@@ -6292,6 +6606,66 @@
    }
  });
  
@@ -3996,7 +4035,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  test("Film 001 spoilers=NONE renders no scene from the last act", () => {
    const filmPackage = theTrumanShowCanonicalPackage;
    const render = (spoilerLevel: "NONE" | "FULL") =>
-@@ -6355,6 +6726,30 @@
+@@ -6355,6 +6729,30 @@
    assert.match(outline, /class="readingOutlineWord">Разделы<\/span>/);
    assert.match(outline, /<\/span> <span class="readingOutlinePosition" aria-hidden="true">01<\/span>/);
  
@@ -4027,7 +4066,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
    const film = theTrumanShowCanonicalPackage;
    for (const spoilerLevel of ["NONE", "FULL"] as const) {
      const table = renderToStaticMarkup(createElement(FilmSceneTable, {
-@@ -7051,6 +7446,53 @@
+@@ -7051,6 +7449,53 @@
    assert.match(render("NONE"), /id="scene-lenses-truman-sc-day-10909"/);
  });
  
@@ -4081,7 +4120,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  test("scene lens integrity rejects duplicates, unsupported or cross-scene claims and spoiler inversions", () => {
    const film = structuredClone(theTrumanShowCanonicalPackage);
    const scene = film.scenes!.find((item) => item.id === "truman-sc-day-10909")!;
-@@ -7650,8 +8092,6 @@
+@@ -7650,8 +8095,6 @@
    );
    assert.equal(source.ingest?.edition.state, "MASTER_IDENTIFIED");
  });
@@ -4090,7 +4129,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  test("journal catalogue projects zero, one and two published entries without leaking analysis", () => {
    const film = theTrumanShowCanonicalPackage;
    const draft = theFastAndTheFuriousDraftPackage;
-@@ -7671,7 +8111,6 @@
+@@ -7671,7 +8114,6 @@
    assert.equal(projectFilmIndex([film, {...second,film:{...second.film,catalogTeaser:undefined,premise:"PROTECTED TEST CONTENT"}}])[1].teaser,undefined);
  });
  
@@ -4098,7 +4137,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  test("article contextual bibliography is visible, resolved and not scene-proof disclosure content", () => {
    const source = theTrumanShowProductionDossier.sources.find(source => source.id === "src-lozier")!;
    assert.ok(source);
-@@ -7952,7 +8391,6 @@
+@@ -7952,7 +8394,6 @@
    assert.equal(session.plate.timecodeSeconds, 3265.943);
  });
  
@@ -4106,7 +4145,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  test("the initial anchor landing is held until the layout settles, and reader input ends it", () => {
    const source = readFileSync("src/components/reader-initial-anchor.tsx", "utf8");
    const layout = readFileSync("src/app/layout.tsx", "utf8");
-@@ -8131,6 +8569,250 @@
+@@ -8131,6 +8572,250 @@
    assert.equal(isStudySynthesisUnlocked(study, new Set(["kitchen-held:truman", "kitchen-held:viewer"])), false, "other beats do not unlock the divergence discovery");
  });
  
@@ -4357,7 +4396,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  test("scene study configuration stays anchored to the signed article", () => {
    const blockIds = new Set(theTrumanShowArticle.sections.flatMap(s => s.blocks.map(b => b.id)));
    const sectionIds = new Set(theTrumanShowArticle.sections.map(s => s.id));
-@@ -8443,6 +9125,7 @@
+@@ -8443,6 +9128,7 @@
   * `evidence:session`, which checks that a label *looks* like a chapter
   * (`/Глава 0\d/`) and never that it names the section it links to.
   */
@@ -4365,7 +4404,7 @@ diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
  test("a session's anchor label names the article section it points to", () => {
    const sections = new Map(
      (requireFilmPackageBySlug("the-truman-show").article?.sections ?? []).map((section) => [section.id, section]),
-@@ -8620,7 +9303,6 @@
+@@ -8620,7 +9306,6 @@
    assert.match(source, /block\.kind === "timeline"\) supported = true;/, "a timeline still supports its section");
  });
  
