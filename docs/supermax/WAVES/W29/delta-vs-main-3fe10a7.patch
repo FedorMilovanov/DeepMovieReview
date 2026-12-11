@@ -447,7 +447,23 @@ diff -ruN a/src/components/film-article/reading-outline.tsx b/src/components/fil
      return () => {
        cancelAnimationFrame(frame);
        observer?.disconnect();
-@@ -120,6 +139,14 @@
+@@ -84,7 +103,14 @@
+           const section = document.getElementById(id);
+           const headingId = section?.getAttribute("aria-labelledby");
+           section?.scrollIntoView({ block: "start", inline: "nearest" });
+-          if (headingId) document.getElementById(headingId)?.focus({ preventScroll: true });
++          const heading = headingId ? document.getElementById(headingId) : null;
++          if (heading) {
++            // Same reason as HashTarget: the outline moves focus so a screen
++            // reader continues at the heading, but the reader clicked — the UA
++            // ring around an <h2> is decoration, not a keyboard affordance.
++            heading.setAttribute("data-scripted-focus", "true");
++            heading.focus({ preventScroll: true });
++          }
+         }
+         cleanup();
+       });
+@@ -120,6 +146,14 @@
  
    if (!sections.length) return null;
    const activeIndex = Math.max(0, sections.findIndex(section => section.id === active));
@@ -462,7 +478,7 @@ diff -ruN a/src/components/film-article/reading-outline.tsx b/src/components/fil
    function fullRead(event: MouseEvent<HTMLAnchorElement>) {
      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
      const line = window.innerHeight * 0.28;
-@@ -172,7 +199,7 @@
+@@ -172,7 +206,7 @@
          <span className="readingOutlinePosition" aria-hidden="true">{position}</span>
        </button>
        <nav id="reading-outline-panel" className="articleOutline readingOutlinePanel" hidden={!open} aria-label="Разделы статьи">
@@ -664,6 +680,25 @@ diff -ruN a/src/components/film-study/study-entry.tsx b/src/components/film-stud
        </div>
      </aside>
    );
+diff -ruN a/src/components/hash-target.tsx b/src/components/hash-target.tsx
+--- a/src/components/hash-target.tsx
++++ b/src/components/hash-target.tsx
+@@ -15,6 +15,15 @@
+       const element = document.getElementById(id);
+       if (!element || element === document.activeElement) return;
+       if (!element.hasAttribute("tabindex")) element.setAttribute("tabindex", "-1");
++      // A fresh document has no pointer history, so Chromium's :focus-visible
++      // heuristic treats this scripted focus as keyboard-like and paints the UA
++      // default ring around a whole section. That ring is not a keyboard
++      // affordance: the reader arrived by clicking a CTA, or by opening a link.
++      // The element still takes focus so a screen reader starts at the heading —
++      // only the decorative box is declined, and it is declined in CSS through
++      // this marker rather than by disabling focus-visible for real controls.
++      // PULSE 7630971435 measured the mechanism; PRISM W21 §5 reported the box.
++      element.setAttribute("data-scripted-focus", "true");
+       element.focus({ preventScroll: true });
+     };
+     focusTarget();
 diff -ruN a/src/data/film-registry.ts b/src/data/film-registry.ts
 --- a/src/data/film-registry.ts
 +++ b/src/data/film-registry.ts
@@ -2610,6 +2645,29 @@ diff -ruN a/src/lib/scene-label.ts b/src/lib/scene-label.ts
 +export function withheldSceneLabel(scene: Pick<FilmSceneRecord, "sequenceIndex">): string {
 +  return `Сцена ${String(scene.sequenceIndex).padStart(2, "0")}`;
 +}
+diff -ruN a/src/styles/primitives.css b/src/styles/primitives.css
+--- a/src/styles/primitives.css
++++ b/src/styles/primitives.css
+@@ -25,6 +25,19 @@
+   outline-offset: var(--focus-offset);
+ }
+ 
++/* Containers that receive focus from a script — the fragment landing target and
++   the heading the reading outline jumps to — take focus so assistive technology
++   starts reading in the right place. They are not keyboard stops: the reader got
++   there by clicking a door or an outline entry, and a fresh document has no
++   pointer history for :focus-visible to reason about, so the browser paints its
++   default box around an entire section. Declining that box is not a disabled
++   focus style: every real control keeps its ring, and the next Tab lands on one.
++   PULSE 7630971435 · PRISM W21 §5. */
++[data-scripted-focus="true"]:focus,
++[data-scripted-focus="true"]:focus-visible {
++  outline: none;
++}
++
+ /* Screen-reader-only text: removes the element from the visual layout
+    without hiding it from assistive technology. */
+ .visuallyHidden {
 diff -ruN a/tests/absence-claim-marking.test.mjs b/tests/absence-claim-marking.test.mjs
 --- a/tests/absence-claim-marking.test.mjs
 +++ b/tests/absence-claim-marking.test.mjs

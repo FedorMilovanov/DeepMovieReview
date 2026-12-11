@@ -25,6 +25,19 @@ body {
   outline-offset: var(--focus-offset);
 }
 
+/* Containers that receive focus from a script — the fragment landing target and
+   the heading the reading outline jumps to — take focus so assistive technology
+   starts reading in the right place. They are not keyboard stops: the reader got
+   there by clicking a door or an outline entry, and a fresh document has no
+   pointer history for :focus-visible to reason about, so the browser paints its
+   default box around an entire section. Declining that box is not a disabled
+   focus style: every real control keeps its ring, and the next Tab lands on one.
+   PULSE 7630971435 · PRISM W21 §5. */
+[data-scripted-focus="true"]:focus,
+[data-scripted-focus="true"]:focus-visible {
+  outline: none;
+}
+
 /* Screen-reader-only text: removes the element from the visual layout
    without hiding it from assistive technology. */
 .visuallyHidden {

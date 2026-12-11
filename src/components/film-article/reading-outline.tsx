@@ -103,7 +103,14 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
           const section = document.getElementById(id);
           const headingId = section?.getAttribute("aria-labelledby");
           section?.scrollIntoView({ block: "start", inline: "nearest" });
-          if (headingId) document.getElementById(headingId)?.focus({ preventScroll: true });
+          const heading = headingId ? document.getElementById(headingId) : null;
+          if (heading) {
+            // Same reason as HashTarget: the outline moves focus so a screen
+            // reader continues at the heading, but the reader clicked — the UA
+            // ring around an <h2> is decoration, not a keyboard affordance.
+            heading.setAttribute("data-scripted-focus", "true");
+            heading.focus({ preventScroll: true });
+          }
         }
         cleanup();
       });
