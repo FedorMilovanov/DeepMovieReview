@@ -1,0 +1,80 @@
+diff --git a/scripts/assert-static-preview-routes.mjs b/scripts/assert-static-preview-routes.mjs
+index 5e0b6c0..deb8663 100644
+--- a/scripts/assert-static-preview-routes.mjs
++++ b/scripts/assert-static-preview-routes.mjs
+@@ -40,6 +40,21 @@ const APP_DIR = "src/app";
+ const PREVIEW_CALL = "isPreviewContentEnabled(";
+ const PREVIEW_ENV = "DMR_PREVIEW_CONTENT_ENABLED";
+ 
++/**
++ * Source text with comments removed before anything is matched. Measured on
++ * main 3fe10a7: deleting `force-dynamic` from `/` while its explanatory comment
++ * still named `isPreviewContentEnabled(` turned the guard red for a route whose
++ * import graph never reaches the flag; the mirror image — `export const
++ * dynamic = "force-dynamic"` quoted in a comment — exempted a static page that
++ * does read it. Same helper shape as assert-static-indexing-routes.mjs.
++ */
++function stripComments(source) {
++  return source
++    .replace(/\/\*[\s\S]*?\*\//g, "")
++    .replace(/^\s*\/\/.*$/gm, "")
++    .replace(/(^|[^:])\/\/.*$/gm, "$1");
++}
++
+ function walk(dir, out = []) {
+   for (const name of readdirSync(dir)) {
+     const full = join(dir, name);
+@@ -80,7 +95,7 @@ function reachesPreviewFlag(entry, root = process.cwd(), cache = new Map(), stac
+   stack.add(entry);
+   let source;
+   try {
+-    source = readFileSync(entry, "utf8");
++    source = stripComments(readFileSync(entry, "utf8"));
+   } catch {
+     stack.delete(entry);
+     return false;
+@@ -109,7 +124,7 @@ export function findStaticPreviewReads(pages, root = process.cwd()) {
+   const cache = new Map();
+   const appDir = join(root, "src", "app");
+   for (const page of pages) {
+-    const source = readFileSync(page, "utf8");
++    const source = stripComments(readFileSync(page, "utf8"));
+     let route = "/" + relative(appDir, page).replace(/\/page\.tsx$/, "").replace(/^page\.tsx$/, "");
+     if (/\[[^\]]+\]/.test(route)) continue; // dynamic segment: request-rendered here
+     const forced = /export\s+const\s+dynamic\s*=/.test(source);
+diff --git a/tests/static-preview-assertion.test.mjs b/tests/static-preview-assertion.test.mjs
+index 86c7703..ac72e64 100644
+--- a/tests/static-preview-assertion.test.mjs
++++ b/tests/static-preview-assertion.test.mjs
+@@ -98,6 +98,31 @@ test("force-dynamic, revalidate = 0 and dynamic segments are not violations", ()
+   }
+ });
+ 
++test("comments are not code: a quoted flag name does not accuse, a quoted force-dynamic does not excuse", () => {
++  const tree = appTree();
++  try {
++    // Mirror of main 3fe10a7's `/`: no flag in the graph, flag named in prose.
++    tree.write("src/data/clean.ts", "export const covers = [];\n");
++    const innocent = tree.write(
++      "src/app/page.tsx",
++      '// This route must never call isPreviewContentEnabled() or read DMR_PREVIEW_CONTENT_ENABLED.\n' +
++        '/* see assert-static-preview-routes: isPreviewContentEnabled( */\n' +
++        'import { covers } from "@/data/clean";\nexport default function Page() { return covers.length; }\n',
++    );
++    // The other direction: a page that reads the flag and only *talks* about force-dynamic.
++    tree.write("src/data/flagged.ts", "export const on = process.env.DMR_PREVIEW_CONTENT_ENABLED === \"true\";\n");
++    const guilty = tree.write(
++      "src/app/labs/page.tsx",
++      '// TODO: export const dynamic = "force-dynamic";\n' +
++        'import { on } from "@/data/flagged";\nexport default function Page() { return on ? 1 : 0; }\n',
++    );
++    const violations = findStaticPreviewReads([innocent, guilty], tree.root);
++    assert.deepEqual(violations.map((v) => v.page), [guilty]);
++  } finally {
++    tree.cleanup();
++  }
++});
++
+ test("the real tree passes the assertion it ships with", () => {
+   /**
+    * This test states the current, measured condition rather than a wish: the
