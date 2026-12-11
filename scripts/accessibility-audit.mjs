@@ -14,8 +14,52 @@ const out = "a11y-report";
 const engines = { chromium, firefox, webkit };
 const selected = (process.env.A11Y_BROWSERS ?? "chromium,firefox,webkit").split(",");
 const routes = ["/", "/films", "/films/the-truman-show?spoilers=ENDING", "/films/the-truman-show/article?spoilers=full", "/films/the-truman-show/making"];
+
+// Fix B: Route budget derived from measured run history, not an arbitrary
+// number. The budget must be above the healthy tail (healthy routes don't
+// fail) and the sum must fit inside the watchdog (the audit always writes
+// evidence). If these two constraints conflict, the correct response is fewer
+// visits or a bigger cap — never a smaller budget.
+const JOB_CAP_MINUTES = 40; // app-shell job cap from ci.yml
+const PUBLISH_RESERVE_MINUTES = 5; // reserve for evidence publish/upload
+const WATCHDOG_MS = (JOB_CAP_MINUTES - PUBLISH_RESERVE_MINUTES) * 60 * 1000;
+const ROUTE_VISITS = selected.length * 2 * routes.length;
+const DERIVED_ROUTE_BUDGET_MS = Math.floor(WATCHDOG_MS / ROUTE_VISITS);
+// Measured healthy route pace from published CI runs, with margin above the
+// healthy tail. Changed only with evidence from run history (AUDIT-WAVE2 Fix B).
+const HEALTHY_ROUTE_PACE_MS = 45000;
+const ROUTE_BUDGET_MS = Math.max(DERIVED_ROUTE_BUDGET_MS, HEALTHY_ROUTE_PACE_MS);
+assert.ok(ROUTE_BUDGET_MS * ROUTE_VISITS <= WATCHDOG_MS,
+  `${ROUTE_VISITS} routes x ${ROUTE_BUDGET_MS}ms exceeds ${WATCHDOG_MS / 60000}min watchdog; ` +
+  "reduce visits or raise the cap, never lower the route budget");
+console.log(`route budget: ${ROUTE_BUDGET_MS}ms per route (${ROUTE_VISITS} visits, ${WATCHDOG_MS / 60000}min watchdog)`);
+
 const report = { requestedBrowsers: selected, revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), axe: axe.version,
   playwright: require("playwright-core/package.json").version, results: [], failures: [] };
+
+// Fix A: Route budget with real cancellation. When the budget expires, the
+// Playwright context is closed, interrupting any in-flight operation. The
+// route work does not "keep running and get abandoned" competing for the
+// browser; the audit continues to the next route. Evidence from a timed-out
+// route is not used.
+async function withRouteBudget(id, budgetMs, work) {
+  const state = { timedOut: false, context: null };
+  const timer = setTimeout(() => {
+    state.timedOut = true;
+    state.context?.close().catch(() => {});
+  }, budgetMs);
+  try {
+    await work(state);
+  } finally {
+    clearTimeout(timer);
+    if (state.context && !state.timedOut) {
+      await state.context.close().catch(() => {});
+    }
+  }
+  if (state.timedOut) {
+    throw new Error(`route exceeded ${budgetMs}ms budget: ${id}`);
+  }
+}
 mkdirSync(out, { recursive: true });
 
 function failure(message) {
@@ -39,11 +83,14 @@ for (const name of selected) {
       for (const [index, route] of routes.entries()) {
         const id = `${name}-${width}-${index}`;
         const context = await browser.newContext({ viewport: { width, height: 900 }, locale: "ru-RU" });
-        const page = await context.newPage();
+        let page;
         const errors = [];
         const failuresBefore = report.failures.length;
-        page.on("pageerror", error => errors.push(error.message));
         try {
+          await withRouteBudget(id, ROUTE_BUDGET_MS, async (state) => {
+            state.context = context;
+            page = await context.newPage();
+            page.on("pageerror", error => errors.push(error.message));
           const response = await page.goto(base + route);
           assert.ok(response?.ok(), `${route}: HTTP ${response?.status()}`);
           await page.waitForLoadState("networkidle");
@@ -375,9 +422,10 @@ for (const name of selected) {
           }
           assert.deepEqual(errors, [], "no runtime errors");
           console.log(`${report.failures.length === failuresBefore ? "PASS" : "FAIL"} ${id} ${route}`);
+          });
         } catch (error) {
           failure(`${id} ${route}: ${error.stack ?? error}`);
-          await page.screenshot({ path: `${out}/${id}-failure.png` }).catch(() => {});
+          await page?.screenshot({ path: `${out}/${id}-failure.png` }).catch(() => {});
         } finally {
           await context.close();
         }

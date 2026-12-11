@@ -459,14 +459,38 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
           // band is (almost) exactly the text colour, the compositor kept the text
           // paint; hide the paint owner instead (visibility keeps every box in
           // place) and capture again. Both facts are recorded, never papered over.
-          const leaked = (image, boxes) => boxes.filter(box => !box.issue && !box.backgroundExplainable &&
-            rectangleContrast(image, box.sample, box.foreground).minimum < 1.05).map(box => box.id);
-          if (leaked(PNG.sync.read(background), snapshot.boxes).length) {
+          //
+          // Alpha defects are REPORTED from every capture, never thrown from
+          // inside the measurement predicate. The strict gate judges them once,
+          // after the recovery ladder has run.
+          const nonOpaque = [];
+          const leaked = (image, boxes) => {
+            const defects = [];
+            const result = boxes.filter(box => {
+              if (box.issue || box.backgroundExplainable) return false;
+              const m = rectangleContrast(image, box.sample, box.foreground);
+              if (m.alphaDefects.pixels) defects.push(m.alphaDefects);
+              return m.minimum < 1.05;
+            }).map(box => box.id);
+            return { ids: result, alphaDefects: defects };
+          };
+          const assertOpaqueBackground = (defects, label) => {
+            assert.ok(defects && typeof defects === "object", `${label}: opacity defects are required`);
+            assert.equal(defects.pixels, 0,
+              `${label}: background PNG must be opaque; ` +
+              `${defects.pixels}/${defects.sampled} sampled pixels ` +
+              `(${(defects.share * 100).toFixed(4)}%) were translucent, ` +
+              `minimum alpha ${defects.minimum}, first at ${JSON.stringify(defects.first)}`);
+          };
+          const first = leaked(PNG.sync.read(background), snapshot.boxes);
+          nonOpaque.push(...first.alphaDefects);
+          if (first.ids.length) {
             await page.evaluate(hardMaskTextPaint, state);
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
             background = await page.screenshot();
             let still = leaked(PNG.sync.read(background), snapshot.boxes);
-            if (still.length) {
+            nonOpaque.push(...still.alphaDefects);
+            if (still.ids.length) {
               // WebKit can serve a cached composite of a fixed layer. Nudging the
               // scroll by one pixel and restoring it forces a real recomposite
               // without touching the product's styles or layout.
@@ -475,10 +499,17 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
               await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
               background = await page.screenshot();
               still = leaked(PNG.sync.read(background), snapshot.boxes);
+              nonOpaque.push(...still.alphaDefects);
             }
             const protectedIds = await page.evaluate(s => s.protectedMaskIds, state);
-            maskEscalations.push({ tile, escalated: snapshot.boxes.map(box => box.id), protectedIds, unresolved: still });
-            for (const box of snapshot.boxes) if (still.includes(box.id)) box.issue = "Text paint survived both masks";
+            maskEscalations.push({ tile, escalated: snapshot.boxes.map(box => box.id), protectedIds, unresolved: still.ids });
+            for (const box of snapshot.boxes) if (still.ids.includes(box.id)) box.issue = "Text paint survived both masks";
+          }
+          // Strict gate: any capture that is not fully opaque fails the route,
+          // but only after the recovery ladder ran — never from inside a
+          // measurement predicate that would abort the whole pass.
+          for (const defects of nonOpaque) {
+            assertOpaqueBackground(defects, `tile ${tile} (recovery: hard mask, 1px nudge, second capture)`);
           }
           const movedAfterCapture = await page.evaluate(changedTextGeometry, state);
           captureTrace.push({ tile, phase: "background", scroll: await page.evaluate(() => scrollY), moved: movedAfterCapture.length });
