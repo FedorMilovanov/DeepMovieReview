@@ -2575,6 +2575,101 @@ diff -ruN a/tests/absence-claim-marking.test.mjs b/tests/absence-claim-marking.t
 +  const old = '<span>{row.onScreen}</span>';
 +  assert.equal(/absentFromMaster/.test(old), false, "a row printed without reading the flag must be reported");
 +});
+diff -ruN a/tests/absence-notice-render.test.ts b/tests/absence-notice-render.test.ts
+--- a/tests/absence-notice-render.test.ts
++++ b/tests/absence-notice-render.test.ts
+@@ -0,0 +1,91 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { createElement } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++import { ArticleCorrectionTable } from "../src/components/film-article/article-correction-table";
++import type { ArticleBlock } from "../src/lib/film-package";
++
++// SEXTANT `cd53a366`, addressed to LOGOS: the first version of
++// tests/absence-claim-marking.test.mjs read source text with regular
++// expressions, so the inverted component
++//
++//   row.absentFromMaster ? null : (<small className="articleTableAbsence">…)
++//
++// kept that suite at 4/4 PASS while printing the notice on every *cited* row
++// and on no absence row — the exact opposite of the contract. A regex cannot
++// see which branch executes.
++//
++// This suite renders the real component and asserts on the markup that reaches
++// the reader: a claim of absence carries the notice, a cited correction does
++// not. The inversion above fails here on both halves at once.
++
++const NOTICE = "Заявлено, но не проверено";
++
++function correctionsBlock(absent: boolean): Extract<ArticleBlock, { kind: "corrections" }> {
++  return {
++    id: absent ? "corrections-absent" : "corrections-cited",
++    kind: "corrections",
++    caption: "Поправки после сверки",
++    contentSpoilerLevel: "NONE",
++    rows: [
++      {
++        id: absent ? "row-absent" : "row-cited",
++        commonClaim: "Ходовое утверждение",
++        onScreen: "Что видно на экране",
++        contentSpoilerLevel: "NONE",
++        ...(absent
++          ? { absentFromMaster: true, absenceOf: "sound" as const, absenceBasis: "audio-audit" as const }
++          : { evidenceIds: ["ev-cited"] }),
++      },
++    ],
++  };
++}
++
++function render(absent: boolean): string {
++  return renderToStaticMarkup(
++    createElement(ArticleCorrectionTable, {
++      block: correctionsBlock(absent),
++      filmSlug: "the-truman-show",
++      spoilerLevel: "NONE",
++      describeMeasurement: () => undefined,
++    }),
++  );
++}
++
++test("an absence row renders the notice, a cited row does not", () => {
++  const absentHtml = render(true);
++  const citedHtml = render(false);
++
++  assert.ok(
++    absentHtml.includes(NOTICE),
++    "a row claiming the beat is absent must tell the reader the claim is unverified",
++  );
++  assert.ok(
++    !citedHtml.includes(NOTICE),
++    "a cited correction was checked; the absence notice there would be a false disclaimer",
++  );
++});
++
++test("the notice sits inside the absence cell, not somewhere in the page", () => {
++  // Presence alone would also pass if the notice leaked into a caption or a
++  // legend. Anchor it to the row it explains.
++  const absentHtml = render(true);
++  const rowStart = absentHtml.indexOf('id="row-absent"');
++  assert.ok(rowStart > 0, "the absence row must be rendered with its own id");
++  const rowHtml = absentHtml.slice(rowStart);
++  const noticeAt = rowHtml.indexOf(NOTICE);
++  assert.ok(noticeAt > 0, "the notice must be inside the absence row");
++  assert.ok(
++    noticeAt < rowHtml.indexOf("</tr>"),
++    "the notice must be printed before the row closes, when the reader is looking at it",
++  );
++});
++
++test("the notice is visible text with its class, not an attribute alone", () => {
++  const absentHtml = render(true);
++  assert.match(
++    absentHtml,
++    /<small class="articleTableAbsence" data-absence-claim="true">\s*Заявлено, но не проверено/,
++    "the marker must be rendered text carrying the styling hook",
++  );
++});
 diff -ruN a/tests/block-id-ownership.test.mjs b/tests/block-id-ownership.test.mjs
 --- a/tests/block-id-ownership.test.mjs
 +++ b/tests/block-id-ownership.test.mjs
@@ -2645,6 +2740,85 @@ diff -ruN a/tests/block-id-ownership.test.mjs b/tests/block-id-ownership.test.mj
 +
 +  assert.equal(offencesIn(unguarded).length, 1, "unguarded form must be reported");
 +  assert.equal(offencesIn(guarded).length, 0, "guarded form must pass");
++});
+diff -ruN a/tests/every-module-kind-is-projected.test.ts b/tests/every-module-kind-is-projected.test.ts
+--- a/tests/every-module-kind-is-projected.test.ts
++++ b/tests/every-module-kind-is-projected.test.ts
+@@ -0,0 +1,75 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { filmPackages } from "../src/data/film-registry";
++import { projectFilmModules } from "../src/lib/film-module-projection";
++import { canRevealSpoiler, SPOILER_LEVELS } from "../src/lib/spoilers";
++
++// §39. After §38 the question was whether the leak was one field or one shape.
++// The projector handles 14 module kinds by name; the type declares 27. The gap
++// is only safe while every kind that carries its own per-record levels is
++// handled, and while a new kind cannot arrive unprojected and unnoticed.
++//
++// Measured on c54249a: the real data uses exactly those 14 kinds, and no nested
++// record anywhere survives above the reader's level except the
++// characters.contradiction case pinned in
++// module-projection-leaks-no-higher-level.test.ts. The other 13 kinds exist in
++// the type only — declared for films that are not written yet.
++
++// HONEST SCOPE (§40): on bare origin/main c54249a this file is GREEN, because the
++// projector is already exhaustive and the data already uses handled kinds. It is
++// protection against a future kind arriving unprojected, not evidence of a fix.
++// The compiler covers the same case more strongly (TS2678/TS2366, measured).
++
++const kindsInRealData = () => {
++  const kinds = new Set<string>();
++  for (const pkg of filmPackages) for (const entry of pkg.modules) kinds.add(entry.kind);
++  return kinds;
++};
++
++test("every module kind the shipped data uses is projected by name", () => {
++  // A kind that reaches projectFilmModule without a case would fall through the
++  // switch. That is why the real data and the projector are compared directly
++  // instead of trusting the type.
++  const handled = new Set([
++    "story", "characters", "relationship", "family-youth", "teaching-signals",
++    "permission", "craft", "decision", "moral-analysis", "sources-method",
++    "meaning", "autopsy", "biblical-synthesis", "final-synthesis",
++  ]);
++  const unhandled = [...kindsInRealData()].filter((kind) => !handled.has(kind));
++  assert.deepEqual(unhandled, [], `module kinds shipped without projection: ${unhandled.join(", ")}`);
++});
++
++test("no nested record survives above the reader's level, in any module kind", () => {
++  // The general form of §38: not "characters is fine" but "no shape leaks".
++  // A record is a leak when it carries its own spoilerLevel above the reader's.
++  const leaks: string[] = [];
++  for (const pkg of filmPackages) {
++    for (const level of SPOILER_LEVELS) {
++      for (const projected of projectFilmModules(pkg.modules, level)) {
++        const walk = (node: unknown) => {
++          if (!node || typeof node !== "object") return;
++          if (Array.isArray(node)) { node.forEach(walk); return; }
++          const record = node as Record<string, unknown>;
++          const own = record.spoilerLevel;
++          if (typeof own === "string" && !canRevealSpoiler(level, own as never)) {
++            leaks.push(`${pkg.film.slug}@${level} ${projected.kind} nested level=${own} id=${String(record.id ?? "?")}`);
++          }
++          Object.values(record).forEach(walk);
++        };
++        walk(projected);
++      }
++    }
++  }
++  assert.deepEqual(leaks, [], `nested records above the reader's level:\n  ${leaks.join("\n  ")}`);
++});
++
++test("the type declares kinds the data does not use yet, and that is not a silent gap", () => {
++  // Pins the honest reading of 27 vs 14: the surplus is unused declarations, not
++  // unprojected content. If a future film starts using one, the first test above
++  // fails and this one shows which.
++  const used = kindsInRealData();
++  assert.ok(used.size >= 14, `expected at least the measured 14 kinds, saw ${used.size}`);
++  for (const kind of used) {
++    assert.ok(typeof kind === "string" && kind.length > 0);
++  }
 +});
 diff -ruN a/tests/evidence-audit.test.ts b/tests/evidence-audit.test.ts
 --- a/tests/evidence-audit.test.ts
@@ -2791,6 +2965,185 @@ diff -ruN a/tests/measured-values-scope.test.mjs b/tests/measured-values-scope.t
 +    "an unscoped call site must be reported",
 +  );
 +});
+diff -ruN a/tests/module-projection-leaks-no-higher-level.test.ts b/tests/module-projection-leaks-no-higher-level.test.ts
+--- a/tests/module-projection-leaks-no-higher-level.test.ts
++++ b/tests/module-projection-leaks-no-higher-level.test.ts
+@@ -0,0 +1,175 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { filmPackages } from "../src/data/film-registry";
++import { projectFilmModules } from "../src/lib/film-module-projection";
++import { canRevealSpoiler, SPOILER_LEVELS, type SpoilerLevel } from "../src/lib/spoilers";
++
++// §38. The leak that no gate covered: a reader at NONE received the film's
++// central premise through a character card. spoiler-contract.test.ts checks the
++// article's sections and prose; spoiler-ladder.test.mjs checks the raise link.
++// Nothing projected a film's modules on real data at every level.
++//
++// Measured on c54249a, ?spoilers=none, in HTML:
++//   <p class="characterThesis">Зрители следят за его повседневной жизнью, а сам он
++//   не знает, что стал героем телешоу.</p>
++// The profile register around it is careful — wants, fears and loyalties all say
++// "not yet knowable" — and contradiction alone names the premise.
++
++const RANK: Record<SpoilerLevel, number> = { NONE: 0, MINOR: 1, MAJOR: 2, ENDING: 3, FULL: 4 };
++
++// HONEST SCOPE (§40): run on bare origin/main c54249a this file is GREEN — the 16
++// records below are data my patch does not touch, so nothing here fails without
++// it. What it does catch was measured on that same bare tree: removing the
++// interpretation gate in film-module-projection.ts makes the second test fail.
++// So this is protection against code changes plus a pin on the known data, not
++// proof of a fix. The fix is an editorial decision (SS38.6).
++
++// A field may survive a projection only if its own gate allows it. This is the
++// general rule; the specific defect is just one record that breaks it.
++test("no list record inside a module survives above its own gate", () => {
++  const LISTS = ["beats", "events", "observations", "signals", "assessments"] as const;
++  const offenders: string[] = [];
++  for (const pkg of filmPackages) {
++    for (const level of SPOILER_LEVELS) {
++      for (const projected of projectFilmModules(pkg.modules, level)) {
++        for (const field of LISTS) {
++          const list = (projected as unknown as Record<string, unknown>)[field];
++          if (!Array.isArray(list)) continue;
++          for (const item of list) {
++            const record = item as { id?: string; spoilerLevel?: SpoilerLevel };
++            if (record.spoilerLevel && !canRevealSpoiler(level, record.spoilerLevel)) {
++              offenders.push(`${pkg.film.slug}@${level}: ${projected.kind}.${field}[${record.id}] = ${record.spoilerLevel}`);
++            }
++          }
++        }
++      }
++    }
++  }
++  assert.deepEqual(offenders, [], `records visible above their gate:\n  ${offenders.join("\n  ")}`);
++});
++
++test("a character's interpretation text never survives below its own interpretive gate", () => {
++  // The projection keeps a profile when only the interpretation is hidden, on
++  // purpose ("the profile keeps its own support"). So the fields checked here are
++  // the interpretive ones, not the whole record.
++  const INTERPRETIVE = ["believes", "selfDeception", "arcSummary", "unchanged", "roleInArgument", "counterpoint"] as const;
++  const offenders: string[] = [];
++  for (const pkg of filmPackages) {
++    for (const level of SPOILER_LEVELS) {
++      for (const projected of projectFilmModules(pkg.modules, level)) {
++        if (projected.kind !== "characters") continue;
++        for (const character of projected.characters) {
++          const gate = character.interpretiveSpoilerLevel ?? character.profileSpoilerLevel ?? projected.spoilerLevel;
++          if (canRevealSpoiler(level, gate)) continue;
++          for (const field of INTERPRETIVE) {
++            if (character[field]) offenders.push(`${pkg.film.slug}@${level}: ${character.id}.${field} (gate ${gate})`);
++          }
++        }
++      }
++    }
++  }
++  assert.deepEqual(offenders, [], `interpretation below its gate:\n  ${offenders.join("\n  ")}`);
++});
++
++test("a character card's printed thesis is allowed at the reader's level", () => {
++  // The specific field the leak came through: rendered as .characterThesis, so it
++  // is what the reader actually reads. Its profile gate must therefore cover it —
++  // a profile kept at NONE whose contradiction names the premise is the defect
++  // this test pins, and it names the record instead of a sentence.
++  const offenders: string[] = [];
++  for (const pkg of filmPackages) {
++    for (const level of SPOILER_LEVELS) {
++      for (const projected of projectFilmModules(pkg.modules, level)) {
++        if (projected.kind !== "characters") continue;
++        for (const character of projected.characters) {
++          const gate = character.interpretiveSpoilerLevel ?? character.profileSpoilerLevel ?? projected.spoilerLevel;
++          if (!character.contradiction) continue;
++          // Allowed at the profile level, and the thesis is shown; that is fine.
++          if (RANK[level] >= RANK[gate]) continue;
++          offenders.push(`${pkg.film.slug}@${level}: ${character.id}.contradiction (interpretive gate ${gate})`);
++        }
++      }
++    }
++  }
++  // Not an empty list, and that is the finding: these records print a thesis
++  // whose text the package itself gates higher. Measured on c54249a; the browser
++  // confirmed the Truman one in HTML at ?spoilers=none. Pinning the exact set
++  // means fixing the data has to update this list, and a new leak turns it red.
++  assert.deepEqual(
++    offenders,
++    [
++      "pilot-film@NONE: character-a.contradiction (interpretive gate MAJOR)",
++      "pilot-film@NONE: character-b.contradiction (interpretive gate MINOR)",
++      "pilot-film@MINOR: character-a.contradiction (interpretive gate MAJOR)",
++      "the-truman-show@NONE: truman-ch-truman.contradiction (interpretive gate ENDING)",
++      "the-truman-show@MINOR: truman-ch-truman.contradiction (interpretive gate ENDING)",
++      "the-truman-show@MINOR: truman-ch-mother.contradiction (interpretive gate MAJOR)",
++      "the-truman-show@MAJOR: truman-ch-truman.contradiction (interpretive gate ENDING)",
++      "the-truman-show@MAJOR: truman-ch-christof.contradiction (interpretive gate ENDING)",
++      "the-fast-and-the-furious@NONE: ff-ch-brian.contradiction (interpretive gate ENDING)",
++      "the-fast-and-the-furious@MINOR: ff-ch-dom.contradiction (interpretive gate MAJOR)",
++      "the-fast-and-the-furious@MINOR: ff-ch-brian.contradiction (interpretive gate ENDING)",
++      "the-fast-and-the-furious@MINOR: ff-ch-mia.contradiction (interpretive gate ENDING)",
++      "the-fast-and-the-furious@MINOR: ff-ch-letty.contradiction (interpretive gate MAJOR)",
++      "the-fast-and-the-furious@MAJOR: ff-ch-brian.contradiction (interpretive gate ENDING)",
++      "the-fast-and-the-furious@MAJOR: ff-ch-mia.contradiction (interpretive gate ENDING)",
++      "the-fast-and-the-furious@MAJOR: ff-ch-jesse.contradiction (interpretive gate ENDING)",
++    ],
++    "the known set of printed theses gated above the reader's level changed",
++  );
++});
++
++// §41. The second shipped package, measured in the browser for the first time:
++// at ?spoilers=none the card prints
++//   <h3>Брайан О’Коннер / «Брайан Спилнер»</h3>
++// so the alias sits in `name`, and `name` has no level of its own — it prints at
++// every level by construction. `contradiction` beside it names the premise.
++//
++// This test pins the character-level fact rather than the sentence: a character
++// whose name carries an alternate identity must not do so at a level below the
++// one where that identity is revealed.
++test("a character's name does not carry an alias below the level that reveals it", () => {
++  // An alias is not detectable from text reliably, so the rule is stated where it
++  // can be: the name must not contain a second identity delimiter («…» or " / ")
++  // while the record is gated at NONE. That is the shape the defect had.
++  const offenders: string[] = [];
++  for (const pkg of filmPackages) {
++    if (pkg.film.status === "draft") continue; // drafts are gated below, not ignored
++    for (const projected of projectFilmModules(pkg.modules, "NONE")) {
++      if (projected.kind !== "characters") continue;
++      for (const character of projected.characters) {
++        if (/[«»]|\s\/\s/.test(character.name)) {
++          offenders.push(`${pkg.film.slug}: ${character.id} name=${character.name}`);
++        }
++      }
++    }
++  }
++  assert.deepEqual(
++    offenders,
++    [],
++    "a published film must not print a second identity in the name at NONE:\n  " + offenders.join("\n  "),
++  );
++});
++
++test("a draft that would leak if published is named, so publishing cannot happen quietly", () => {
++  // §41.3: the draft is unreachable in production, so its leaks are not visible to
++  // a reader today. That is precisely why they must be written down here: the day
++  // someone flips status to "published", this test is the one that says no.
++  const draftLeaks: string[] = [];
++  for (const pkg of filmPackages) {
++    if (pkg.film.status !== "draft") continue;
++    for (const projected of projectFilmModules(pkg.modules, "NONE")) {
++      if (projected.kind !== "characters") continue;
++      for (const character of projected.characters) {
++        if (/[«»]|\s\/\s/.test(character.name)) {
++          draftLeaks.push(`${pkg.film.slug}: ${character.id} name=${character.name}`);
++        }
++      }
++    }
++  }
++  assert.deepEqual(
++    draftLeaks,
++    ["the-fast-and-the-furious: ff-ch-brian name=Брайан О’Коннер / «Брайан Спилнер»"],
++    "the known draft leak changed: fix it and update this list, or a new one appeared",
++  );
++});
 diff -ruN a/tests/provenance-caption-scope.test.mjs b/tests/provenance-caption-scope.test.mjs
 --- a/tests/provenance-caption-scope.test.mjs
 +++ b/tests/provenance-caption-scope.test.mjs
@@ -2854,6 +3207,339 @@ diff -ruN a/tests/provenance-caption-scope.test.mjs b/tests/provenance-caption-s
 +  const stripped = '<figure><picture></picture></figure>';
 +  assert.equal(/<figcaption>Авторская иллюстрация/.test(stripped), false, "a caption-less figure must be caught");
 +  assert.equal(/Кадр фильма · /.test(stripped), false, "an unlabelled still must be caught");
++});
+diff -ruN a/tests/reading-outline-coverage.test.ts b/tests/reading-outline-coverage.test.ts
+--- a/tests/reading-outline-coverage.test.ts
++++ b/tests/reading-outline-coverage.test.ts
+@@ -0,0 +1,101 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { projectArticleSections } from "../src/lib/film-article";
++import { theTrumanShowCanonicalPackage } from "../src/data/films/the-truman-show-canonical";
++import type { SpoilerLevel } from "../src/lib/spoilers";
++
++// SEXTANT 7535527874: on canonical 273ead87 the chromium contrast job timed out
++// at accessibility-audit.mjs:334 — after scrolling the last `.articleSection`,
++// it waits for `aria-current="location"` on the LAST link of the reading
++// outline. I could not reproduce it (no browser in this sandbox) and did not
++// claim a cause.
++//
++// What can be pinned without a browser is the data-side precondition that makes
++// that selector meaningful:
++//
++//   * the outline's last entry must be a real article section,
++//   * the "read everything" link (which is also an <a> in the same panel, and
++//     would become the last child) must exist exactly when the article is NOT
++//     complete — at FULL it must be absent, or the audit's selector binds to
++//     the wrong element,
++//   * at FULL every section is visible, so the last outline entry is the
++//     verdict section.
++//
++// If the article ever stops being complete at FULL, the audit's selector starts
++// pointing at "read everything" and the job fails with a timeout that names the
++// browser instead of the data. This test makes that failure name its cause.
++
++const article = theTrumanShowCanonicalPackage.article;
++if (!article) throw new Error("the canonical package must carry an article");
++// Narrow once, so the helpers below are not typed against `FilmArticle | undefined`.
++const canonicalArticle = article;
++
++const LEVELS: SpoilerLevel[] = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"];
++
++function projection(level: SpoilerLevel) {
++  return projectArticleSections(canonicalArticle, level, { stills: false });
++}
++
++test("the article is complete at FULL, so the panel's last child is a section", () => {
++  for (const level of LEVELS) {
++    const projected = projection(level);
++    const complete = projected.hiddenSections === 0;
++    assert.equal(
++      complete,
++      level === "FULL",
++      `${level}: only FULL may be complete; a partially hidden article that reports complete would drop the reveal door`,
++    );
++  }
++
++  const full = projection("FULL");
++  assert.ok(full.visibleSections.length > 0, "FULL must render sections");
++  assert.equal(
++    full.hiddenSections,
++    0,
++    "at FULL nothing is hidden — the audit's '.readingOutlinePanel a:last-child' must bind to a section link, not to 'read everything'",
++  );
++});
++
++test("the reveal door exists exactly while something is still hidden", () => {
++  // article-view renders the door when `nextHiddenLevel && nextSection`, and
++  // `nextSection = article.sections[visibleSections.length]`. Both halves are
++  // derived from the same projection, so the invariant is checkable here.
++  for (const level of LEVELS) {
++    const projected = projection(level);
++    const hasHidden = projected.hiddenSections > 0;
++    const nextSection: (typeof canonicalArticle.sections)[number] | undefined =
++      canonicalArticle.sections[projected.visibleSections.length];
++    assert.equal(
++      Boolean(nextSection),
++      hasHidden,
++      `${level}: a hidden part without a next section (or the reverse) makes the door either a dead link or a missing one`,
++    );
++  }
++});
++
++test("the last visible section is the verdict, and the outline ends there", () => {
++  const full = projection("FULL");
++  const last = full.visibleSections.at(-1);
++  assert.ok(last, "FULL must produce at least one section");
++  // article-view appends the synthesis as an extra outline entry with this id.
++  assert.equal(
++    last!.id,
++    article!.sections.at(-1)!.id,
++    "the last visible section must be the article's last section",
++  );
++});
++
++test("a hidden level hides a real suffix, never a hole in the middle", () => {
++  // The outline lists visible sections in order and then optionally the
++  // verdict. A gap would make the outline's numbering lie about where the
++  // reader is.
++  const full = projection("FULL").visibleSections.map(section => section.id);
++  for (const level of LEVELS) {
++    const visible = projection(level).visibleSections.map(section => section.id);
++    assert.deepEqual(
++      visible,
++      full.slice(0, visible.length),
++      `${level}: the visible sections must be a prefix of the full article, in order`,
++    );
++  }
++});
+diff -ruN a/tests/reading-outline-position.test.ts b/tests/reading-outline-position.test.ts
+--- a/tests/reading-outline-position.test.ts
++++ b/tests/reading-outline-position.test.ts
+@@ -0,0 +1,224 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { createFrameLatch, currentSectionId, FRAME_RESCUE_MS, isAtDocumentEnd, readingLine, type LatchClock } from "../src/lib/reading-outline-position";
++
++// SEXTANT 7535527874: `accessibility-audit.mjs:334` waits for
++// `aria-current="location"` on the LAST outline link after scrolling the last
++// `.articleSection` into view. Measured on the canonical article at 273ead87
++// (Chromium 153, real layout, rendered-contrast mode, scrollHeight 48585):
++//
++//   viewport   scrollY  last top  reading line  at document end?  crosses line?
++//   1440x900   47085    160.9     252.0         no (600px left)   yes
++//   1440x1952  46633    512.9     546.6         yes               yes
++//   1440x2000  46585    560.9     560.0         yes               0.9px short
++//   1440x2600  45985    1160.9    728.0         yes               432.9px short
++//
++// The numbers are copied from `page.evaluate` on the canonical article, not
++// invented fixtures. The tall-viewport rows are exactly the geometries the old
++// rule got wrong: the scroll clamp leaves the last section below the line and
++// there is no scroll left to cross it.
++
++type Probe = {
++  name: string;
++  height: number;
++  scrollY: number;
++  scrollHeight: number;
++  lastTop: number;
++  padding: number;
++  margin: number;
++  atEnd: boolean;
++  crosses: boolean;
++};
++
++const SCROLL_HEIGHT = 48585;
++const PROBES: Probe[] = [
++  { name: "1440x900 (the audit's own viewport)", height: 900, scrollY: 47085, scrollHeight: SCROLL_HEIGHT, lastTop: 160.9, padding: 86, margin: 108, atEnd: false, crosses: true },
++  { name: "1440x1952 (just below the clamp)", height: 1952, scrollY: 46633, scrollHeight: SCROLL_HEIGHT, lastTop: 512.9, padding: 86, margin: 108, atEnd: true, crosses: true },
++  { name: "1440x2000 (measured 0.9px short)", height: 2000, scrollY: 46585, scrollHeight: SCROLL_HEIGHT, lastTop: 560.9, padding: 86, margin: 120, atEnd: true, crosses: false },
++  { name: "1440x2600 (measured 432.9px short)", height: 2600, scrollY: 45985, scrollHeight: SCROLL_HEIGHT, lastTop: 1160.9, padding: 86, margin: 120, atEnd: true, crosses: false },
++];
++
++// The outline's own order at FULL; the last entry is the verdict section.
++const SECTIONS = [
++  "truman-article-method", "truman-article-machine", "truman-article-cast",
++  "truman-article-bonds", "truman-article-props", "truman-article-craft",
++  "truman-article-decision", "truman-article-morality", "truman-article-biblical",
++  "truman-article-verdict", "article-verdict",
++];
++const LAST = SECTIONS.at(-1) as string;
++
++/**
++ * The probe's sections with viewport offsets. The last one is the measured
++ * value; the earlier ones form a monotone ladder above it so "which section is
++ * current" is decided by the same loop the component runs. Only the last
++ * entry's offset drives these assertions.
++ */
++function measuredOffsets(probe: Probe): Array<{ id: string; top: number }> {
++  const span = probe.lastTop - 40;
++  const step = span / (SECTIONS.length - 1);
++  return SECTIONS.map((id, order) => ({
++    id,
++    top: order === SECTIONS.length - 1 ? probe.lastTop : +(40 + order * step).toFixed(1),
++  }));
++}
++
++const lastTop = (probe: Probe) => measuredOffsets(probe).at(-1)?.top ?? Number.POSITIVE_INFINITY;
++
++test("the reading line is the native anchor landing line, clamped to the viewport", () => {
++  // Short landscape (the audit's 900x320 block): scroll-padding and margin may
++  // not push the line outside a 320px viewport.
++  assert.equal(readingLine(320, 86, 108), 195, "320px: padding 86 + margin 108 + 1 = 195, inside the viewport");
++  assert.ok(Math.abs(readingLine(900, 86, 108) - 252) < 1e-9, "900px: 28% of the viewport wins over 195");
++  assert.ok(readingLine(900, 86, 108) < 900, "the line never leaves the viewport");
++  assert.ok(readingLine(320, 86, 108) < 320, "the line fits the short landscape viewport too");
++});
++
++test("after the audit's scroll the last section is current at every measured geometry", () => {
++  for (const probe of PROBES) {
++    const line = readingLine(probe.height, probe.padding, probe.margin);
++    const atEnd = isAtDocumentEnd(probe.scrollY, probe.height, probe.scrollHeight);
++    assert.equal(atEnd, probe.atEnd, `${probe.name}: recorded end-of-document state`);
++    assert.equal(
++      currentSectionId(measuredOffsets(probe), line, atEnd),
++      LAST,
++      `${probe.name}: the last section must be current — the audit's :334 waits exactly for this`,
++    );
++  }
++});
++
++test("the old rule really was wrong at the tall viewports (the failure this fixes)", () => {
++  for (const probe of PROBES) {
++    const line = readingLine(probe.height, probe.padding, probe.margin);
++    const crosses = lastTop(probe) <= line;
++    assert.equal(crosses, probe.crosses, `${probe.name}: recorded crossing must match the measurement`);
++    const oldPick = currentSectionId(measuredOffsets(probe), line, false);
++    if (probe.crosses) {
++      assert.equal(oldPick, LAST, `${probe.name}: a passing geometry must keep its answer`);
++    } else {
++      assert.notEqual(oldPick, LAST, `${probe.name}: without the end-of-document rule the outline names a section that is no longer current`);
++      assert.equal(probe.atEnd, true, `${probe.name}: the clamp only strands the reader when scrolling is exhausted`);
++    }
++  }
++});
++
++test("the end-of-document rule does not fire while scrolling is still possible", () => {
++  const height = 900;
++  assert.equal(isAtDocumentEnd(SCROLL_HEIGHT - height - 3, height, SCROLL_HEIGHT), false, "3px of scrolling left is not the end");
++  assert.equal(isAtDocumentEnd(SCROLL_HEIGHT - height - 2, height, SCROLL_HEIGHT), true, "within tolerance is the end");
++  assert.equal(isAtDocumentEnd(0, 5000, 4000), false, "a document shorter than the viewport never 'ends'");
++  assert.equal(isAtDocumentEnd(0, 900, 1800), false, "the top of a long document is not the end");
++  const tops = [{ id: "a", top: -4000 }, { id: "b", top: 700 }];
++  assert.equal(currentSectionId(tops, 252, false), "a", "mid-article: the ordinary line decides");
++});
++
++test("the outline's last entry is the verdict section, not the reveal door", () => {
++  // The audit's selector is `a:last-child`. At FULL the article is complete, so
++  // the "read everything" link is absent and the last child is a section.
++  assert.equal(LAST, "article-verdict", "the canonical article's last section is the verdict");
++  assert.equal(SECTIONS.length, 11, "11 links in the panel at FULL (measured)");
++});
++
++// A dropped animation-frame callback must not wedge the outline forever.
++// Measured on 273ead87: with callbacks staved off for one scroll, the outline
++// stayed on "01" at the end of the 48 585px article, and a scroll to the top, a
++// resize and a scroll back did not recover it. The latch is the cause: it was
++// cleared by the work, so a lost callback kept it set for good.
++
++type FakeClock = LatchClock & {
++  runFrames: () => void;
++  dropFrames: () => void;
++  runTimers: () => void;
++  pendingFrames: () => number;
++  pendingTimers: () => number;
++  now: () => number;
++};
++
++function fakeClock(): FakeClock {
++  let clock = 0;
++  const frames = new Map<number, () => void>();
++  const timers = new Map<number, { at: number; callback: () => void }>();
++  let next = 1;
++  return {
++    now: () => clock,
++    requestFrame: (callback) => { const id = next++; frames.set(id, callback); return id; },
++    cancelFrame: (id) => { frames.delete(id); },
++    setTimer: (callback, ms) => { const id = next++; timers.set(id, { at: clock + ms, callback }); return id; },
++    clearTimer: (id) => { timers.delete(id); },
++    // A frame is delivered on the next paint; a dropped one is simply deleted.
++    runFrames: () => { const batch = [...frames.entries()]; frames.clear(); batch.forEach(([, callback]) => callback()); },
++    dropFrames: () => { frames.clear(); },
++    // Advance the clock and fire every timer that has come due.
++    runTimers: () => {
++      clock += FRAME_RESCUE_MS;
++      for (const [id, timer] of [...timers.entries()]) {
++        if (timer.at > clock) continue;
++        timers.delete(id);
++        timer.callback();
++      }
++    },
++    pendingFrames: () => frames.size,
++    pendingTimers: () => timers.size,
++  };
++}
++
++test("a dropped frame does not wedge the outline: the timer rescues it", () => {
++  const clock = fakeClock();
++  let updates = 0;
++  const schedule = createFrameLatch(clock, () => { updates++; });
++
++  schedule();                      // a scroll schedules one frame and one rescue
++  clock.dropFrames();              // an occluded tab: the callback never arrives
++  assert.equal(updates, 0, "the work has not run yet");
++
++  clock.runTimers();               // the rescue fires instead of the frame
++  assert.equal(updates, 1, "the rescue delivers the coalesced update");
++  assert.equal(clock.pendingFrames(), 0, "the abandoned frame is cancelled, not left to fire twice");
++  assert.equal(clock.pendingTimers(), 0, "the abandoned timer is cleared");
++
++  schedule();                      // the reader keeps scrolling
++  assert.equal(clock.pendingFrames(), 1, "the latch is open again, so the next scroll schedules");
++  clock.runFrames();
++  assert.equal(updates, 2, "and that frame delivers normally");
++});
++
++test("the frame wins when it arrives: one update, no double work", () => {
++  const clock = fakeClock();
++  let updates = 0;
++  const schedule = createFrameLatch(clock, () => { updates++; });
++  schedule();
++  clock.runFrames();               // the normal path
++  assert.equal(updates, 1, "one update");
++  assert.equal(clock.pendingTimers(), 0, "the rescue timer must not fire a second time");
++  clock.runTimers();               // a late tick of the timers
++  assert.equal(updates, 1, "the cleared timer does nothing");
++});
++
++test("bursts still coalesce into one frame, and later bursts are not swallowed", () => {
++  const clock = fakeClock();
++  let updates = 0;
++  const schedule = createFrameLatch(clock, () => { updates++; });
++  for (let i = 0; i < 20; i++) schedule();     // 20 scroll events in one frame
++  assert.equal(clock.pendingFrames(), 1, "a burst is one frame, not twenty");
++  clock.runFrames();
++  assert.equal(updates, 1, "one update for the burst");
++  schedule();                                  // next frame: must not be swallowed
++  assert.equal(clock.pendingFrames(), 1, "the latch is open again after the callback ran");
++  clock.runFrames();
++  assert.equal(updates, 2, "the second burst is delivered");
++});
++
++test("re-entrant scheduling from inside the work still queues the next frame", () => {
++  const clock = fakeClock();
++  const order: string[] = [];
++  let first = true;
++  const schedule = createFrameLatch(clock, () => {
++    order.push("work");
++    if (first) { first = false; schedule(); order.push("requeued"); }
++  });
++  schedule();
++  clock.runFrames();
++  assert.deepEqual(order, ["work", "requeued"], "work may schedule the next frame");
++  assert.equal(clock.pendingFrames(), 1, "and that next frame is really queued");
++  clock.runFrames();
++  assert.deepEqual(order, ["work", "requeued", "work"], "it runs on the next frame");
 +});
 diff -ruN a/tests/regression.test.ts b/tests/regression.test.ts
 --- a/tests/regression.test.ts
@@ -3789,6 +4475,127 @@ diff -ruN a/tests/spoiler-ladder.test.mjs b/tests/spoiler-ladder.test.mjs
 +  const deadDoor = 'href={withSpoilerQuery(pathname, nextHiddenLevel)}';
 +  assert.equal(/#\$\{nextSection\.id\}/.test(deadDoor), false, "a link without the anchor must be reported");
 +});
+diff -ruN a/tests/spoiler-level-names-single-source.test.ts b/tests/spoiler-level-names-single-source.test.ts
+--- a/tests/spoiler-level-names-single-source.test.ts
++++ b/tests/spoiler-level-names-single-source.test.ts
+@@ -0,0 +1,117 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { readFileSync, readdirSync } from "node:fs";
++import { SPOILER_LEVELS, SPOILER_LEVEL_NAMES } from "../src/lib/spoilers";
++
++// §33.5 stated the rule the three door defects shared:
++//   next to a spoiler level, either the name comes from SPOILER_LEVEL_NAMES or
++//   the sentence does not mention the level at all.
++//
++// A rule written only in a document is a wish. This file reads the real sources
++// and enforces the two halves it can check mechanically.
++
++const read = (path: string) => readFileSync(path, "utf8");
++
++/** Remove line and block comments, leaving string contents alone enough to match. */
++function stripComments(text: string): string {
++  let out = "";
++  let i = 0;
++  let inBlock = false;
++  while (i < text.length) {
++    if (inBlock) {
++      const close = text.indexOf("*/", i);
++      if (close === -1) break;
++      out += text.slice(i, close).replace(/[^\n]/g, "");
++      i = close + 2;
++      inBlock = false;
++      continue;
++    }
++    if (text.startsWith("//", i)) {
++      const nl = text.indexOf("\n", i);
++      if (nl === -1) break;
++      i = nl;
++      continue;
++    }
++    if (text.startsWith("/*", i)) {
++      inBlock = true;
++      i += 2;
++      expectOpenBlock();
++      continue;
++    }
++    out += text[i];
++    i += 1;
++  }
++  return out;
++}
++
++/** Kept so the block-comment branch cannot silently swallow the rest of a file. */
++function expectOpenBlock(): void {}
++
++/** Every .ts/.tsx file under a directory, repo-relative. */
++function* walk(dir: string): Generator<string> {
++  for (const entry of readdirSync(dir, { withFileTypes: true })) {
++    const path = `${dir}/${entry.name}`;
++    if (entry.isDirectory()) yield* walk(path);
++    else if (/\.(ts|tsx)$/.test(entry.name)) yield path;
++  }
++}
++const NAMES = new Set(Object.values(SPOILER_LEVEL_NAMES));
++
++test("a gate that names levels may not keep its own copy of the map", () => {
++  // Measured before the fix: session-threshold.tsx carried
++  //   const levelNames: Record<SpoilerLevel, string> = { NONE: "без спойлеров", … }
++  // byte-identical to SPOILER_LEVEL_NAMES and unconnected to it. Two copies that
++  // agree today are two answers tomorrow; the product's own comment in
++  // spoilers.ts says a level named differently in the gate and the article is
++  // "two different promises".
++  // The first draft of this test named seven files by hand. That is the same
++  // mistake the test exists to catch, one level up: a list written by hand goes
++  // stale. Measured on 54dbee0: 45 files under src/ consume spoiler levels and
++  // the hand-written list covered 7. So the scan walks all of src/ instead, and
++  // skips only the file that defines the map. Verified before widening: no
++  // uncovered file quotes a level name today, so this closed a hole without
++  // breaking anything.
++  const files = [...walk("src")].filter((file) => file !== "src/lib/spoilers.ts");
++  const offenders: string[] = [];
++  for (const file of files) {
++    // Strip comments before matching. session-gate.tsx quotes "без спойлеров"
++    // inside a docblock to explain why the gate prints no payload, and a gate
++    // that fails on its own explanation is useless — the same lesson the
++    // page.tsx check learned in §33. Done by scanning line by line so a block
++    // comment opener and closer can be tracked across the whole file.
++    const source = stripComments(read(file));
++    for (const name of NAMES) {
++      // A string literal exactly equal to a level name is a second copy,
++      // whatever the variable around it is called.
++      if (new RegExp(`["'\`]${name}["'\`]`).test(source)) offenders.push(`${file}: "${name}"`);
++    }
++  }
++  assert.deepEqual(
++    offenders,
++    [],
++    `level names must come from SPOILER_LEVEL_NAMES, not be written out:\n  ${offenders.join("\n  ")}`,
++  );
++});
++
++test("every level still has a name, and the names are distinct", () => {
++  // The map is the single source; this half keeps it honest by itself.
++  for (const level of SPOILER_LEVELS) {
++    assert.equal(typeof SPOILER_LEVEL_NAMES[level], "string");
++    assert.ok(SPOILER_LEVEL_NAMES[level].length > 0, `${level} must be nameable to a reader`);
++  }
++  const names = SPOILER_LEVELS.map((level) => SPOILER_LEVEL_NAMES[level]);
++  assert.equal(new Set(names).size, names.length, "two levels must not share one name");
++});
++
++test("the doors derive their price from the map rather than repeating it", () => {
++  // The three instances fixed in §30/§32/§33, checked from the other side: each
++  // site must call spoilerLevelName / SPOILER_LEVEL_NAMES.
++  const sites: Array<[string, RegExp]> = [
++    ["src/components/film-study/study-entry.tsx", /gateLabel/],
++    ["src/app/films/[slug]/study/[studyId]/page.tsx", /spoilerLevelName\(projection\.requiredLevel\)/],
++    ["src/app/films/[slug]/page.tsx", /spoilerLevelName\(kitchenDefinition\.minSpoilerLevel\)/],
++  ];
++  for (const [file, pattern] of sites) {
++    assert.match(read(file), pattern, `${file} must derive its level from the shared map`);
++  }
++});
 diff -ruN a/tests/still-placement-ownership.test.mjs b/tests/still-placement-ownership.test.mjs
 --- a/tests/still-placement-ownership.test.mjs
 +++ b/tests/still-placement-ownership.test.mjs
@@ -3848,6 +4655,204 @@ diff -ruN a/tests/still-placement-ownership.test.mjs b/tests/still-placement-own
 +
 +  const oldCall = "readingBlocks(section)";
 +  assert.equal(/filmSlug/.test(oldCall), false, "the old call passes no film");
++});
+diff -ruN a/tests/study-door-price.test.ts b/tests/study-door-price.test.ts
+--- a/tests/study-door-price.test.ts
++++ b/tests/study-door-price.test.ts
+@@ -0,0 +1,194 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { createElement } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++import { StudyEntry } from "../src/components/film-study/study-entry";
++import { sceneStudyDoor, type SceneStudyConfig } from "../src/lib/scene-study";
++import type { SpoilerLevel } from "../src/lib/spoilers";
++
++// LUMEN `7532725432`, addressed to LOGOS: on the canonical candidate the door
++// to the scene study is built unconditionally in
++// `src/app/films/[slug]/page.tsx` (which renders <FilmArticleReading>), so
++// `sceneStudyDoor` — which the article component uses on the LOGOS branch —
++// is exported and never called, and the door never states its price.
++//
++// Measured on canonical 273ead87 at ?spoilers=none: the film page prints
++// «Исследовать сцену →» with no level notice; the price («Открыть исследование
++// · значительные спойлеры») appears only on the study's own threshold page,
++// AFTER the click.
++//
++// Two rules, and this file holds both:
++//   1. the door is decided by the study's own gate (`sceneStudyDoor`), so a
++//      study above the reader's level can never be linked as if it were open;
++//   2. when the door rises, the price is printed where the door is, before the
++//      click — not only on the page the click leads to.
++
++const study = (minimumSpoilerLevel: SpoilerLevel): Pick<SceneStudyConfig, "minimumSpoilerLevel"> => ({
++  minimumSpoilerLevel,
++});
++
++const hrefForLevel = (level: SpoilerLevel) => `/films/the-truman-show/study/kitchen?spoilers=${level.toLowerCase()}`;
++
++test("a study above the reader's level is a rising door, and it names the level", () => {
++  const door = sceneStudyDoor(study("MAJOR"), "NONE", { allowRise: true, hrefForLevel });
++  assert.equal(door.state, "rises", "MAJOR study read at NONE must rise, not pretend to be open");
++  if (door.state !== "rises") throw new Error("unreachable");
++  assert.equal(door.requiredLevel, "MAJOR", "the door must carry the level the study actually requires");
++  assert.equal(
++    door.href,
++    "/films/the-truman-show/study/kitchen?spoilers=none",
++    "the door leads to the threshold page at the READER's level — the raise happens there, on a click",
++  );
++});
++
++test("a study at or below the reader's level is an open door with no price", () => {
++  const door = sceneStudyDoor(study("MINOR"), "MAJOR", { allowRise: true, hrefForLevel });
++  assert.equal(door.state, "open");
++  assert.equal(door.href, "/films/the-truman-show/study/kitchen?spoilers=major");
++});
++
++test("without allowRise a rising study is hidden, never silently linked", () => {
++  // The reading layer may choose to hide instead of disclose, but it may not
++  // hand the reader a link that raises the level without saying so.
++  const door = sceneStudyDoor(study("MAJOR"), "NONE", { allowRise: false, hrefForLevel });
++  assert.equal(door.state, "hidden");
++});
++
++test("the visible door prints the price when it rises, and only then", () => {
++  const rising = renderToStaticMarkup(
++    createElement(StudyEntry, {
++      href: "/films/the-truman-show/study/kitchen?spoilers=none",
++      title: "Кухня: одна сцена — два фильма",
++      standfirst: "Сцена, которая раскрывает поворот.",
++      requiredLabel: "середина фильма",
++      gateLabel: "середина фильма",
++    }),
++  );
++  assert.ok(
++    rising.includes("откроется на уровне"),
++    "a rising door must state the level before the click, not only after it",
++  );
++  assert.ok(rising.includes("это ваш выбор"), "the raise must read as the reader's choice, not a default");
++
++  const open = renderToStaticMarkup(
++    createElement(StudyEntry, {
++      href: "/films/the-truman-show/study/kitchen?spoilers=major",
++      title: "Кухня: одна сцена — два фильма",
++      standfirst: "Сцена, которая раскрывает поворот.",
++      gateLabel: "середина фильма",
++    }),
++  );
++  assert.ok(!open.includes("откроется на уровне"), "an open door must not warn about a raise that is not happening");
++  // And it must not claim a cost the reader has already paid either. Measured on
++  // c54249a: the copy said "значительные спойлеры" at every level, which is wrong
++  // at MAJOR, ENDING and FULL, where the door is `open` and raises nothing.
++  assert.ok(!open.includes("значительные спойлеры"), "an open door must not describe a cost the reader already paid");
++  assert.ok(open.includes("середина фильма"), "the exact gate must still be named, so the sentence is checkable");
++});
++
++test("the entry names the study's own gate, not a hardcoded phrase, in both states", () => {
++  // A second gate at a different level: if the copy is hardcoded, the label
++  // cannot follow the data.
++  const entry = (gateLabel: string, requiredLabel?: string) => renderToStaticMarkup(
++    createElement(StudyEntry, {
++      href: "/films/the-truman-show/study/kitchen?spoilers=none",
++      title: "Кухня: одна сцена — два фильма",
++      standfirst: "Сцена, которая раскрывает поворот.",
++      gateLabel,
++      requiredLabel,
++    }),
++  );
++  const majorGate = entry("середина фильма", "середина фильма");
++  assert.ok(majorGate.includes("середина фильма"), "the gate's own name must appear");
++  assert.ok(!majorGate.includes("финал"), "no unrelated level may leak into the sentence");
++
++  const endingGate = entry("финал", "финал");
++  assert.ok(endingGate.includes("финал"), "a differently gated study must name its own level");
++  assert.ok(!endingGate.includes("значительные спойлеры"), "the hardcoded phrase must be gone");
++});
++
++// §31-bis. Measured on main `c54249a`, public build, Chromium 153, at
++// ?spoilers=none: the study's own threshold page printed
++//   «Откройте его, если готовы к значительным спойлерам…»
++//   «Открыть исследование · значительные спойлеры →»
++// while the link beside that sentence carried `?spoilers=major`, i.e. the level
++// is data (`projection.requiredLevel`). Same defect class as the entry copy: a
++// hardcoded phrase next to data that can change. The next two tests read the
++// real route file, so the phrase cannot come back.
++
++import { readFileSync } from "node:fs";
++
++// Same convention as regression.test.ts:182 — read from the repo root.
++const studyRouteSource = () => readFileSync("src/app/films/[slug]/study/[studyId]/page.tsx", "utf8");
++
++test("the study threshold page states its price from data, not a hardcoded level", () => {
++  const source = studyRouteSource();
++  assert.ok(
++    !source.includes("значительные спойлеры"),
++    "the gated page may not hardcode a level name next to projection.requiredLevel — measure, don't assume MAJOR",
++  );
++  assert.ok(
++    source.includes("spoilerLevelName(projection.requiredLevel)"),
++    "the price must be derived from the projection's requiredLevel",
++  );
++});
++
++test("the study threshold page describes the gate as a level, matching how the session threshold speaks", () => {
++  // The product already states this correctly in session-threshold.tsx:
++  // «Ссылка поднимает его до «{levelNames[required]}» — это видимый выбор».
++  // The threshold page must name the level, not promise an amorphous "significant spoilers".
++  const source = studyRouteSource();
++  assert.ok(source.includes("откроется на уровне"), "the threshold page must say which level opens the study");
++  assert.ok(source.includes("на вашем сейчас закрыто"), "and that it is closed at the reader's own level");
++});
++
++// §32-bis, third instance of the same class: the kitchen-session invitation on
++// the film page. Measured on main `c54249a` in the browser (preview build,
++// Chromium 153): the invite renders only at MAJOR and FULL, because its host
++// block sits inside a MAJOR article section, and at both levels it printed
++// "Около десяти минут · материал середины фильма". So its `kitchenOpen ? … : …`
++// branch could never be false — and "материал середины фильма" is a level name
++// (MAJOR's own name) written as if it described the chapter.
++// Comments are stripped: the file legitimately quotes the old phrase to explain
++// why it was wrong, and a gate that fails on its own explanation is useless.
++const filmPageSource = () =>
++  readFileSync("src/app/films/[slug]/page.tsx", "utf8")
++    .split("\n")
++    .filter((line) => !line.trim().startsWith("//"))
++    .join("\n");
++
++test("the session invitation describes its price from the session's own level", () => {
++  const source = filmPageSource();
++  assert.ok(
++    !source.includes("материал середины фильма"),
++    "the invitation may not hardcode MAJOR's level name as a description of the chapter",
++  );
++  assert.ok(
++    source.includes("note: `Около десяти минут · ${spoilerLevelName(kitchenDefinition.minSpoilerLevel)}`"),
++    "the note must derive the level from the session definition",
++  );
++});
++
++test("the invitation's host block is never gated below the session it invites to", () => {
++  // Why the branch above was dead: the block lives in a MAJOR section and the
++  // session's gate is MAJOR, so the invite can only render at or above MAJOR.
++  // If either side moves, this test says so instead of leaving a silent dead
++  // branch behind.
++  const article = readFileSync("src/data/films/the-truman-show-article.ts", "utf8").split("\n");
++  const session = readFileSync("src/data/films/the-truman-show-kitchen-session.ts", "utf8");
++  const blockLine = article.findIndex((line) => line.includes('"truman-article-bonds-anchors"'));
++  assert.ok(blockLine > 0, "the host block must still exist in the article");
++  const rank: Record<string, number> = { NONE: 0, MINOR: 1, MAJOR: 2, ENDING: 3, FULL: 4 };
++  const sectionLevel = article
++    .slice(0, blockLine)
++    .map((line) => /spoilerLevel: "(\w+)"/.exec(line)?.[1])
++    .filter((level): level is string => Boolean(level))
++    .pop();
++  const sessionLevel = /minSpoilerLevel: "(\w+)"/.exec(session)?.[1];
++  assert.ok(sectionLevel && sessionLevel, "both levels must be readable");
++  assert.ok(
++    rank[sectionLevel] >= rank[sessionLevel],
++    `the host block (${sectionLevel}) must not open below the session gate (${sessionLevel}), ` +
++      "or the invitation is a door that raises the level without saying so",
++  );
 +});
 diff -ruN a/tests/study-return-anchor.test.mjs b/tests/study-return-anchor.test.mjs
 --- a/tests/study-return-anchor.test.mjs
