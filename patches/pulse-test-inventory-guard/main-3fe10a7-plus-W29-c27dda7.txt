@@ -1,0 +1,8 @@
+test inventory assertion: FAIL
+  - run-regression-tests.mjs lists tests/absence-notice-render.test.ts which does not exist
+  - run-regression-tests.mjs lists tests/study-door-price.test.ts which does not exist
+  - run-regression-tests.mjs lists tests/reading-outline-coverage.test.ts which does not exist
+  - run-regression-tests.mjs lists tests/reading-outline-position.test.ts which does not exist
+  - run-regression-tests.mjs lists tests/spoiler-level-names-single-source.test.ts which does not exist
+  - run-regression-tests.mjs lists tests/module-projection-leaks-no-higher-level.test.ts which does not exist
+  - run-regression-tests.mjs lists tests/every-module-kind-is-projected.test.ts which does not exist

@@ -1,0 +1,1 @@
+test inventory assertion: PASS — every test path the gates name exists and every tests/*.test.ts is executed
