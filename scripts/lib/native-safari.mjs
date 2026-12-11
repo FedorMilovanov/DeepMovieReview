@@ -144,6 +144,15 @@ export async function nativeSafari(capabilities = {}, { beforeSession = async ()
   // as a driver error instead of a named result.
   async function request(path, body, method = body === undefined ? "GET" : "POST", deadline = undefined) {
     const remaining = boundRequestTimeout(path, deadline);
+    // Which budget ran out decides what to fix, and both produce the same words.
+    // Measured on run 48863296931: the annotation read only
+    //   SafariDriver POST /session/.../execute/sync: The operation was aborted
+    //   due to timeout
+    // That is true whether the per-path ceiling (safariRequestTimeout) was too
+    // low or whether an outer deadline handed this call less time than it needed.
+    // Raising a ceiling and correcting a caller are opposite changes, so the
+    // source has to be named.
+    const budgetSource = Number.isFinite(deadline) ? "outer deadline" : "path ceiling";
     try {
       const response = await fetch(`http://127.0.0.1:${port}${path}`, {
         signal: AbortSignal.timeout(remaining),
@@ -154,7 +163,9 @@ export async function nativeSafari(capabilities = {}, { beforeSession = async ()
       assert.ok(response.ok && !result.value?.error, JSON.stringify(result));
       return result.value;
     } catch (error) {
-      throw new Error(`SafariDriver ${method} ${path}: ${error.message}`, { cause: error });
+      throw new Error(
+        `SafariDriver ${method} ${path}: ${error.message} (budget ${remaining} ms from ${budgetSource})`,
+        { cause: error });
     }
   }
   try {
