@@ -34,6 +34,14 @@ import { canRevealSpoiler, isSpoilerLevel, type SpoilerLevel } from "./spoilers"
  *   6. a published article needs a human signature the build cannot supply.
  */
 
+const ABSENCE_BASES = new Set([
+  "master-audit",
+  "frame-sweep",
+  "audio-audit",
+  "running-time",
+]);
+const ABSENCE_MODALITIES = new Set(["picture", "sound"]);
+
 const PROSE_MAX_LENGTH = 1200;
 const PROSE_MIN_TOTAL = 2000;
 const PROSE_MAX_TOTAL = 60000;
@@ -269,7 +277,7 @@ function checkProse(
   }
 }
 
-function checkCorrectionRow(
+export function checkCorrectionRow(
   row: ArticleCorrectionRow,
   path: string,
   sectionLevel: SpoilerLevel,
@@ -281,13 +289,100 @@ function checkCorrectionRow(
   checkContentLevel(row.contentSpoilerLevel, `${path}/content`, sectionLevel, errors);
   const refs = [...(row.evidenceId ? [row.evidenceId] : []), ...(row.evidenceIds ?? [])];
   if (row.evidenceIds && row.evidenceIds.length === 0) errors.push(`${path}: evidenceIds must not be empty.`);
-  const cited = [refs.length ? "evidence" : null, row.measurement ? "measurement" : null, row.absentFromMaster ? "absent" : null].filter(Boolean);
-  if (cited.length === 0) {
-    errors.push(`${path}: a correction must cite evidence, a measurement, or declare absentFromMaster.`);
-    return;
+  // A declaration that a beat is absent is an assertion, not a citation for
+  // itself. The old code counted `absentFromMaster` as one of the "cited"
+  // grounds, so a row could assert "this is not in the master" and be accepted
+  // on the strength of that same assertion. What backs the assertion has to be
+  // recorded somewhere: the ledger entry that established the master has no
+  // such beat, or a measurement that combed the range.
+  const cited = [refs.length ? "evidence" : null, row.measurement ? "measurement" : null].filter(Boolean);
+
+  // The type narrows these at compile time; this validator also runs on data
+  // that did not come through the type checker — a JSON import, a fixture, a
+  // producer written against an older package. SEXTANT's synthetic boundary
+  // screen showed `absenceBasis: "unicorn"` and `absenceOf: "silence"` passing
+  // every runtime check, so membership is verified here rather than assumed.
+  if (row.absenceBasis !== undefined && !ABSENCE_BASES.has(row.absenceBasis)) {
+    errors.push(
+      `${path}: absenceBasis ${JSON.stringify(row.absenceBasis)} is not a known basis (${[...ABSENCE_BASES].join(", ")}).`,
+    );
   }
-  if (row.absentFromMaster && cited.length > 1) {
-    errors.push(`${path}: a correction for an absent beat cannot also cite evidence or a measurement.`);
+  if (row.absenceOf !== undefined && !ABSENCE_MODALITIES.has(row.absenceOf)) {
+    errors.push(
+      `${path}: absenceOf ${JSON.stringify(row.absenceOf)} is not a known modality ("picture", "sound").`,
+    );
+  }
+
+  if (row.absentFromMaster) {
+    if (cited.length > 0) {
+      errors.push(`${path}: a correction for an absent beat cannot also cite evidence or a measurement.`);
+    } else if (!row.absenceBasis) {
+      errors.push(
+        `${path}: a correction for an absent beat must record how its absence was established (absenceBasis).`,
+      );
+    } else {
+      // A picture sweep is not evidence about sound. `frame-sweep` watches the
+      // image and never hears the track, so it cannot establish that a line,
+      // a cue or a noise is missing — an off-screen voice leaves every frame
+      // untouched. This was accepted as proof of a silent beat before the
+      // modality was named, which is the same defect as citing an assertion
+      // to support itself, one level down.
+      if (!row.absenceOf) {
+        errors.push(
+          `${path}: an absent beat must say what is missing (absenceOf: "picture" | "sound").`,
+        );
+      }
+      if (row.absenceOf === "sound" && row.absenceBasis === "frame-sweep") {
+        errors.push(
+          `${path}: a frame sweep cannot establish that sound is absent — it never examines the track.`,
+        );
+      }
+      if (row.absenceOf === "picture" && row.absenceBasis === "audio-audit") {
+        errors.push(
+          `${path}: an audio audit cannot establish that a picture is absent.`,
+        );
+      }
+
+      // `running-time` is the one basis the tree can resolve on its own: the
+      // locked edition carries a measured runtime, so "this beat does not fit
+      // the duration" is checkable against a committed number instead of being
+      // taken on the row's word. A claim that an interval lies beyond the
+      // measured runtime must actually lie beyond it.
+      if (row.absenceBasis === "running-time") {
+        const measured = context.edition?.state === "MASTER_IDENTIFIED"
+          ? context.edition.measuredRuntimeSeconds
+          : undefined;
+        if (measured === undefined) {
+          errors.push(
+            `${path}: running-time absence needs a locked edition with a measured runtime; this package has none.`,
+          );
+        } else if (row.absenceSource?.kind === "measurement") {
+          const metadata = context.resolveMeasurement?.(row.absenceSource.measurement);
+          if (!metadata) {
+            errors.push(`${path}: absenceSource names a measurement that did not resolve.`);
+          } else if (metadata.context.kind === "span" && metadata.context.from < measured) {
+            errors.push(
+              `${path}: a beat inside the measured runtime (${metadata.context.from}s < ${measured}s) cannot be absent for running-time reasons.`,
+            );
+          }
+        }
+      }
+
+      // The other two bases name the records that would back them. When a source
+      // is present it has to resolve; when the basis is resolvable and no source
+      // is given, the row is a declaration and the reader is told so elsewhere.
+      if (row.absenceSource?.kind === "measurement" && row.absenceBasis !== "running-time") {
+        if (!context.resolveMeasurement?.(row.absenceSource.measurement)) {
+          errors.push(`${path}: absenceSource names a measurement that did not resolve.`);
+        }
+      }
+      if (row.absenceSource?.kind === "master-audit-record" && isBlank(row.absenceSource.recordId)) {
+        errors.push(`${path}: a master-audit-record absenceSource needs a record id.`);
+      }
+    }
+  } else if (cited.length === 0) {
+    errors.push(`${path}: a correction must cite evidence or a measurement.`);
+    return;
   }
   for (const id of duplicates(refs)) errors.push(`${path}: duplicate evidence reference "${id}".`);
   for (const id of refs) {
@@ -660,7 +755,14 @@ export function validateFilmArticle(
     let supported = Boolean(section.support);
     for (const block of section.blocks) {
       if ("support" in block && block.support) supported = true;
-      if (block.kind === "timeline" || block.kind === "corrections") supported = true;
+      // A timeline cites the material it summarises. A corrections block does
+      // not: "the beat is absent" with no recorded basis is the weakest claim in
+      // the article, and it used to make its whole section count as supported.
+      // A correction backed by evidence or a measurement still can.
+      if (block.kind === "timeline") supported = true;
+      if (block.kind === "corrections" && block.rows.some((row) => row.absenceBasis || row.evidenceId || row.evidenceIds?.length || row.measurement)) {
+        supported = true;
+      }
       checkBlock(block, section.spoilerLevel, `${sectionPath}/${block.id}`, context, errors);
       if (proseKinds.has(block.kind)) proseLength += blockText(block).length;
     }

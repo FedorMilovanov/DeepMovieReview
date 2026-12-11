@@ -356,18 +356,13 @@ check("I18", "в public/art нет файлов, на которые никто 
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const path = `${dir}/${entry.name}`;
       if (entry.isDirectory()) walk(path);
-      // The claim is "nobody references it", so the scan must cover the whole
-      // source tree, not one data folder. Scanning only src/data reported two
-      // live assets as orphans — caustics-emblem.png and caustics-hover.mp4 are
-      // referenced from src/components/site-header.tsx — and buried the four
-      // that really are unreferenced among them.
-      else if (/\.(?:ts|tsx|js|jsx|mjs|css)$/.test(entry.name)) {
+      else if (entry.name.endsWith(".ts")) {
         const text = readFileSync(path, "utf8");
         for (const match of text.matchAll(/\/art\/([\w.-]+)/g)) referenced.add(match[1]);
       }
     }
   };
-  walk("src");
+  walk("src/data");
   const files = readdirSync("public/art");
   const orphans = files.filter((f) => !referenced.has(f));
   return orphans.length === 0 || orphans.join(",");

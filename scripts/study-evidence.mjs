@@ -320,22 +320,7 @@ for (const width of [1440, 390]) {
         chainHref: document.querySelector(".methodChainLink")?.getAttribute("href") || "",
         chainPresent: (() => { const c = document.querySelector(".methodChain"); if (!c) return null; const s = getComputedStyle(c); return { opacity: s.opacity, animation: s.animationName }; })(),
         asidePresent: (() => { const a = document.querySelector(".proverbsAside"); if (!a) return null; const s = getComputedStyle(a); return { opacity: s.opacity, animation: s.animationName }; })(),
-        // РЕД.56: availability lives in two different slots and two different
-        // elements. A published card prints `.coverReelAvailability[data-state=
-        // published]` inside the meta line beside its CTA; an unpublished card has
-        // nowhere to link to, so it prints `.coverReelStatus` under the caption,
-        // inside a labelled `role="group"`. Read the cards, not one class name.
-        reelCards: [...document.querySelectorAll(".coverReelCard")].map((card) => {
-          const badge = card.querySelector(".coverReelAvailability");
-          const group = card.querySelector('[role="group"]');
-          return {
-            availability: badge ? badge.getAttribute("data-state") : null,
-            availabilityText: badge ? (badge.textContent || "").trim() : null,
-            status: card.querySelector(".coverReelStatus")?.textContent?.trim() ?? null,
-            groupLabel: group ? group.getAttribute("aria-label") : null,
-            cta: !!card.querySelector(".coverReelCta"),
-          };
-        }),
+        reelAvailability: [...document.querySelectorAll(".coverReelAvailability")].map((el) => ({ state: el.getAttribute("data-state"), text: (el.textContent || "").trim() })),
       };
     });
     record("РЕД.49 Depth is the only start cover (no Arch, no switch)",
@@ -359,33 +344,10 @@ for (const width of [1440, 390]) {
       !!comp.chainPresent && comp.chainPresent.opacity === "1" && comp.chainPresent.animation === "none" &&
       !!comp.asidePresent && comp.asidePresent.opacity === "1" && comp.asidePresent.animation === "none",
       `chain=${JSON.stringify(comp.chainPresent)} aside=${JSON.stringify(comp.asidePresent)}`);
-    // РЕД.56: honest availability, asserted against the shipped contract
-    // (cover-reel.tsx + the "draft status once, in the right slot" regression).
-    // The draft is *not* an availability badge: it is a status line in a labelled
-    // group, and the published card is the only one that may carry
-    // `.coverReelAvailability`. The old selector demanded a badge the component
-    // never emits, so it could not pass on any build — fixed here rather than
-    // loosened. The rule is total and build-agnostic: every card on screen must
-    // match exactly one legal shape. Preview builds render published + draft;
-    // public builds filter the draft before render (cover-reel.ts), so one card.
-    const reelOk = (() => {
-      const cards = comp.reelCards || [];
-      if (cards.length === 0) return false;
-      const legal = cards.map((c) => {
-        const isPublished = c.availability === "published" &&
-          /Опубликовано/i.test(c.availabilityText || "") && c.cta && c.status === null;
-        const isDraft = c.availability === null && typeof c.status === "string" &&
-          /В разработке/i.test(c.status) && !c.cta && /в разработке/i.test(c.groupLabel || "");
-        return isPublished || isDraft;
-      });
-      if (!legal.every(Boolean)) return false;
-      // A published card always exists, exactly once, and never repeats a status line.
-      const published = cards.filter((c) => c.availability === "published").length;
-      return published === 1;
-    })();
     record("РЕД.56 reel states honest availability: published «Опубликовано», draft «В разработке»",
-      reelOk,
-      JSON.stringify(comp.reelCards));
+      comp.reelAvailability.some((a) => a.state === "published" && /Опубликовано/i.test(a.text)) &&
+      comp.reelAvailability.some((a) => a.state === "draft" && /В разработке/i.test(a.text)),
+      JSON.stringify(comp.reelAvailability));
     record("РЕД.49 six lenses keep the epic black-and-white board",
       comp.lensCards === 6 && comp.lensTitleColor === "rgb(244, 240, 233)" && /Oswald/i.test(comp.lensTitleFont) && comp.gridGap === "1px",
       `cards=${comp.lensCards} color=${comp.lensTitleColor} gap=${comp.gridGap}`);

@@ -25,15 +25,12 @@
     "src/lib/investigation-state.ts",
     "src/lib/film-article.ts",
     "src/lib/film-article-integrity.ts",
-    "src/components/film-article/article-correction-table.tsx",
     "src/lib/site-publication-policy.ts",
     "src/lib/experience-quality.ts",
     "src/lib/visual-assets.ts",
     "src/lib/plural-ru.ts",
     "src/lib/film-index.ts",
     "src/lib/scene-study.ts",
-    "src/lib/reading-outline-position.ts",
-    "src/components/film-study/study-entry.tsx",
     "src/lib/timecode.ts",
     "src/data/films/the-truman-show-scene-studies.ts",
     "src/lib/page-metadata.ts",
@@ -46,7 +43,13 @@
     "src/data/films/the-truman-show-article.ts",
     "src/data/films/the-truman-show-stills.ts",
     "src/data/film-registry.ts",
+    "src/data/cover-reel.ts",
+    "src/data/site-config.ts",
+    "src/app/api/preview-cover-reel/route.ts",
     "src/data/film-illustrations.ts",
-    "src/data/films/the-truman-show-master-windows.ts"
+    "src/data/films/the-truman-show-master-windows.ts",
+    "src/components/film-article/article-correction-table.tsx",
+    "src/lib/reading-outline-position.ts",
+    "src/components/film-study/study-entry.tsx"
   ]
 }

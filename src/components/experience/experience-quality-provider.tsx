@@ -12,9 +12,11 @@ import {
   type ReactNode,
 } from "react";
 import {
+  ambientMediaAllowed,
   downgradeTier,
   frameBudgetForTier,
   lowerOfTier,
+  readDataSaver,
   selectInitialTier,
   type ExperienceCapabilities,
   type ExperienceQualityState,
@@ -29,6 +31,8 @@ type RuntimeBackend = Exclude<GraphicsBackend, "unknown">;
 type ExperienceQualityContextValue = ExperienceQualityState & {
   experienceMode: ExperienceMode;
   motionPreference: MotionPreference;
+  /** Single owner of the "may optional video attach a source" decision. */
+  ambientMedia: boolean;
   reportFrameSample: (frameMs: number) => void;
   reportRendererBackend: (backend: Exclude<RuntimeBackend, "none">) => void;
   reportRendererFailure: (reason: string) => void;
@@ -45,7 +49,14 @@ const INITIAL_STATE: ExperienceQualityState = {
   reducedMotion: false,
   forcedColors: false,
   documentVisible: true,
+  dataSaver: null,
 };
+
+type ConnectionLike = { saveData?: boolean; effectiveType?: string } & Partial<EventTarget>;
+
+function currentConnection(): ConnectionLike | undefined {
+  return (navigator as Navigator & { connection?: ConnectionLike }).connection;
+}
 
 const STORAGE_EXPERIENCE_MODE = "dmr:experience-mode";
 const STORAGE_MOTION_PREFERENCE = "dmr:motion-preference";
@@ -216,6 +227,17 @@ export function ExperienceQualityProvider({ children }: { children: ReactNode })
       }));
     };
 
+    // Data-saver is read synchronously on mount (not inside the capability
+    // frame) so the decision is settled before any loop's first render after
+    // hydration; `change` keeps it live when the reader toggles the setting.
+    const connection = currentConnection();
+    const updateDataSaver = () => {
+      const dataSaver = readDataSaver(currentConnection());
+      setState((current) => (current.dataSaver === dataSaver ? current : { ...current, dataSaver }));
+    };
+    updateDataSaver();
+    connection?.addEventListener?.("change", updateDataSaver);
+
     const initialFrame = window.requestAnimationFrame(() => applyCapabilities(true));
     window.addEventListener("resize", updateForResize, { passive: true });
     document.addEventListener("visibilitychange", updateVisibility);
@@ -223,6 +245,7 @@ export function ExperienceQualityProvider({ children }: { children: ReactNode })
     forcedColorsQuery.addEventListener("change", updateForAccessibilityChange);
 
     return () => {
+      connection?.removeEventListener?.("change", updateDataSaver);
       window.cancelAnimationFrame(initialFrame);
       window.removeEventListener("resize", updateForResize);
       document.removeEventListener("visibilitychange", updateVisibility);
@@ -243,7 +266,8 @@ export function ExperienceQualityProvider({ children }: { children: ReactNode })
     root.dataset.documentVisible = String(state.documentVisible);
     root.dataset.experienceMode = experienceMode;
     root.dataset.motionPreference = motionPreference;
-  }, [experienceMode, motionPreference, state.backend, state.documentVisible, state.reducedMotion, state.tier]);
+    root.dataset.dataSaver = state.dataSaver === null ? "unknown" : String(state.dataSaver);
+  }, [experienceMode, motionPreference, state.backend, state.dataSaver, state.documentVisible, state.reducedMotion, state.tier]);
 
   const setExperienceMode = useCallback((mode: ExperienceMode) => {
     rendererBackendRef.current = null;
@@ -320,11 +344,20 @@ export function ExperienceQualityProvider({ children }: { children: ReactNode })
     });
   }, [experienceMode]);
 
+  const ambientMedia = ambientMediaAllowed({
+    reducedMotion: state.reducedMotion,
+    forcedColors: state.forcedColors,
+    documentVisible: state.documentVisible,
+    experienceMode,
+    dataSaver: state.dataSaver,
+  });
+
   const value = useMemo<ExperienceQualityContextValue>(
     () => ({
       ...state,
       experienceMode,
       motionPreference,
+      ambientMedia,
       reportFrameSample,
       reportRendererBackend,
       reportRendererFailure,
@@ -332,6 +365,7 @@ export function ExperienceQualityProvider({ children }: { children: ReactNode })
       setMotionPreference,
     }),
     [
+      ambientMedia,
       experienceMode,
       motionPreference,
       reportFrameSample,

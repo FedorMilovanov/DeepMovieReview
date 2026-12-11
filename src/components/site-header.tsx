@@ -20,11 +20,33 @@ export function SiteHeader() {
   const observatory = pathname === "/";
   const navLinks = NAV_LINKS;
   const hydrated = useHydrated();
-  const { reducedMotion, forcedColors, experienceMode, documentVisible } = useExperienceQuality();
+  const { ambientMedia } = useExperienceQuality();
   const emblemVideoRef = useRef<HTMLVideoElement>(null);
   const emblemSession = useRef({ generation: 0 });
   const emblemFailed = useRef(false);
-  const emblemAllowed = hydrated && !reducedMotion && !forcedColors && experienceMode !== "lite" && documentVisible;
+  // Save-Data / 2g now lives in the provider's single decision, together with
+  // reduced motion, forced colors, Lite and visibility.
+  const emblemAllowed = hydrated && ambientMedia;
+
+  function endEmblemHover() {
+    emblemSession.current.generation++;
+    emblemVideoRef.current?.pause();
+  }
+
+  const [emblemPlaying, setEmblemPlaying] = useState(false);
+
+  // Revoking permission (Save-Data toggled, Lite, reduced motion, tab hidden)
+  // must stop the bytes, not only the picture: a paused <video> keeps its
+  // in-flight request alive and the browser goes on buffering the clip. Only
+  // detaching the source aborts that request. The next permitted hover
+  // re-attaches it, so this is not the failure path (`emblemFailed` stays).
+  function detachEmblemSource(video: HTMLVideoElement) {
+    video.pause();
+    if (!video.getAttribute("src")) return;
+    video.removeAttribute("src");
+    video.load();
+    setEmblemPlaying(false);
+  }
 
   // One persistent video surface: poster = decoded first frame. Pausing
   // leaves the actual decoded frame on screen, with no image substitution.
@@ -33,17 +55,10 @@ export function SiteHeader() {
     const session = emblemSession.current;
     if (!emblemAllowed) {
       emblemSession.current.generation++;
-      video?.pause();
+      if (video) detachEmblemSource(video);
     }
     return () => { session.generation++; video?.pause(); };
   }, [emblemAllowed, pathname]);
-
-  function endEmblemHover() {
-    emblemSession.current.generation++;
-    emblemVideoRef.current?.pause();
-  }
-
-  const [emblemPlaying, setEmblemPlaying] = useState(false);
 
   function restoreEmblemPoster(video: HTMLVideoElement) {
     emblemFailed.current = true;
@@ -148,6 +163,15 @@ export function SiteHeader() {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     setMenuOpen(false);
     const destination = new URL(href, window.location.href);
+    // Re-selecting the address the reader is already on is a scroll, not a
+    // navigation. Handing it to the router on a request-rendered page appends the
+    // fragment a second time — measured `/#films#films` on the home route once it
+    // became request-rendered — so the router's commit never matched the address
+    // that was asked for and focus stayed on the header link. The anchor effect
+    // below already owns re-scrolling; keep the router out of this one.
+    if (destination.hash && destination.pathname === window.location.pathname && destination.hash === window.location.hash) {
+      event.preventDefault();
+    }
     setPendingAnchor(destination.hash ? { pathname: destination.pathname, hash: destination.hash } : null);
   }
 
@@ -156,8 +180,6 @@ export function SiteHeader() {
       <Link className="brand" href="/" aria-label="CAUSTICS Beyond the frame — на главную"
         onPointerEnter={event => {
           if (event.pointerType !== "mouse" || !emblemAllowed || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-          const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-          if (connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType ?? "")) return;
           const video = emblemVideoRef.current;
           if (!video || emblemFailed.current) return;
           const session = ++emblemSession.current.generation;

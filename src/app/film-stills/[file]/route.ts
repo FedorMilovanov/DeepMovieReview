@@ -20,13 +20,25 @@ const CONTENT_TYPES: Record<string, string> = {
   avif: "image/avif",
 };
 
+const PRIVATE_NO_STORE_HEADERS = {
+  "Cache-Control": "private, no-cache, no-store, must-revalidate",
+  "X-Robots-Tag": "noindex, nofollow",
+};
+
+function missingStillResponse(): Response {
+  return new Response("Not found", {
+    status: 404,
+    headers: PRIVATE_NO_STORE_HEADERS,
+  });
+}
+
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ file: string }> },
 ) {
   const { file } = await params;
   if (!STILL_NAME.test(file) || !filmStillsServable()) {
-    return new Response("Not found", { status: 404 });
+    return missingStillResponse();
   }
 
   const extension = file.slice(file.lastIndexOf(".") + 1);
@@ -34,12 +46,11 @@ export async function GET(
     const bytes = await readFile(path.join(process.cwd(), "assets", "film-stills", file));
     return new Response(new Uint8Array(bytes), {
       headers: {
+        ...PRIVATE_NO_STORE_HEADERS,
         "Content-Type": CONTENT_TYPES[extension] ?? "application/octet-stream",
-        "Cache-Control": "private, no-cache, no-store, must-revalidate",
-        "X-Robots-Tag": "noindex, nofollow",
       },
     });
   } catch {
-    return new Response("Not found", { status: 404 });
+    return missingStillResponse();
   }
 }

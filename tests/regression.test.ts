@@ -60,7 +60,7 @@ import {
   characterPresentationLabels,
   identificationLabels,
 } from "../src/lib/presentation-labels";
-import { validateFilmArticle } from "../src/lib/film-article-integrity";
+import { checkCorrectionRow, validateFilmArticle } from "../src/lib/film-article-integrity";
 import { reviewBasis, tallyReviewBasis } from "../src/lib/evidence-review";
 import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "../src/lib/presentation-labels";
 import {
@@ -69,7 +69,7 @@ import {
   resolveSiteOrigin,
 } from "../src/lib/site-publication-policy";
 import { validateVisualAssetManifest } from "../src/lib/visual-assets";
-import { downgradeTier, lowerOfTier, selectInitialTier } from "../src/lib/experience-quality";
+import { ambientMediaAllowed, downgradeTier, lowerOfTier, readDataSaver, selectInitialTier } from "../src/lib/experience-quality";
 import { continueIntervalBenchmark, intervalP95, validInterval } from "../src/lib/interval-benchmark";
 import { canRevealSpoiler, filterBySpoilerLevel, parseSpoilerLevel, withSpoilerQuery } from "../src/lib/spoilers";
 import { filterFilmIndex, filmIndexStatusLabel, projectFilmIndex } from "../src/lib/film-index";
@@ -6165,6 +6165,10 @@ test("one film reading route preserves the spoiler query on old article addresse
   assert.ok(source.includes('href="#film-evidence-appendix"'), "the appendix stays reachable from the head");
   const dossier = readFileSync("src/app/films/[slug]/page.tsx", "utf8");
   assert.ok(dossier.includes('href={`/films/${film.slug}/making`}'), "the making-of stays reachable from the dossier");
+  // main kept its own check that the making-of link exists on the dossier page;
+  // both routes must stay reachable, so both assertions live here.
+  assert.ok(source.includes('href={`/films/${filmSlug}/making`}>Как это снимали'));
+  assert.ok(source.includes('fullHref={complete ? undefined : withSpoilerQuery(pathname, "FULL")}'));
 });
 
 test("tilt never keeps a position the pointer no longer holds", () => {
@@ -6785,6 +6789,108 @@ test("Homepage projection keeps the spoiler budget instead of filling the page",
   for (const beat of projection.storyBeats) {
     assert.equal(beat.spoilerSafe, true, `${beat.label}: homepage beats must be spoiler-safe`);
   }
+});
+
+test("film-stills kill switch treats an explicit false value case-insensitively", async () => {
+  const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
+  try {
+    for (const value of ["false", "FALSE", "False", " false ", "\tFaLsE\n"]) {
+      process.env.DMR_FILM_STILLS_ENABLED = value;
+      assert.equal(filmStillsServable(), false, `value=${JSON.stringify(value)} must disable stills`);
+      const response = await getFilmStill(new Request("https://example.test/film-stills/truman-light-210.jpg"), {
+        params: Promise.resolve({ file: "truman-light-210.jpg" }),
+      });
+      assert.equal(response.status, 404, `value=${JSON.stringify(value)} must not serve still bytes`);
+      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+      assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+      assert.equal(await response.text(), "Not found");
+    }
+  } finally {
+    if (previousSwitch === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
+    else process.env.DMR_FILM_STILLS_ENABLED = previousSwitch;
+  }
+});
+
+test("film-stills route serves allowed image formats with private no-store headers", async () => {
+  const previousSwitch = process.env.DMR_FILM_STILLS_ENABLED;
+  try {
+    delete process.env.DMR_FILM_STILLS_ENABLED;
+    assert.equal(filmStillsServable(), true);
+
+    for (const [file, contentType] of [
+      ["truman-light-210.jpg", "image/jpeg"],
+      ["truman-light-210.avif", "image/avif"],
+    ] as const) {
+      const response = await getFilmStill(new Request(`https://example.test/film-stills/${file}`), {
+        params: Promise.resolve({ file }),
+      });
+      assert.equal(response.status, 200, `${file} should be served when the switch is enabled`);
+      assert.equal(response.headers.get("content-type"), contentType);
+      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+      assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+      assert.deepEqual(
+        Buffer.from(await response.arrayBuffer()),
+        readFileSync(`assets/film-stills/${file}`),
+        `${file} response must match the local, validated asset`,
+      );
+    }
+
+    for (const file of ["truman-light-210.svg", "../private.jpg", "not-a-real-still.jpg"]) {
+      const response = await getFilmStill(new Request(`https://example.test/film-stills/${file}`), {
+        params: Promise.resolve({ file }),
+      });
+      assert.equal(response.status, 404, `${file} must not be served`);
+      assert.equal(response.headers.get("cache-control"), "private, no-cache, no-store, must-revalidate");
+      assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+      assert.equal(await response.text(), "Not found");
+    }
+  } finally {
+    if (previousSwitch === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
+    else process.env.DMR_FILM_STILLS_ENABLED = previousSwitch;
+  }
+});
+
+test("production preview content is available only after an exact opt-in", async () => {
+  const previousNodeEnv = process.env.NODE_ENV;
+  const previousPreview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
+  const { isPreviewContentEnabled } = await import("../src/data/site-config.js");
+  const setNodeEnv = (value: string | undefined) => {
+    const updated = value === undefined
+      ? Reflect.deleteProperty(process.env, "NODE_ENV")
+      : Reflect.set(process.env, "NODE_ENV", value);
+    assert.equal(updated, true, "test must be able to set and restore NODE_ENV");
+  };
+  try {
+    setNodeEnv("production");
+    for (const value of [undefined, "", "false", "TRUE", " true "]) {
+      if (value === undefined) delete process.env.DMR_PREVIEW_CONTENT_ENABLED;
+      else process.env.DMR_PREVIEW_CONTENT_ENABLED = value;
+      assert.equal(
+        isPreviewContentEnabled(),
+        false,
+        `production preview override ${JSON.stringify(value)} must fail closed`,
+      );
+    }
+    process.env.DMR_PREVIEW_CONTENT_ENABLED = "true";
+    assert.equal(isPreviewContentEnabled(), true, "production preview requires an explicit true");
+
+    setNodeEnv("development");
+    process.env.DMR_PREVIEW_CONTENT_ENABLED = "false";
+    assert.equal(isPreviewContentEnabled(), true, "local development remains available without production opt-in");
+  } finally {
+    setNodeEnv(previousNodeEnv);
+    if (previousPreview === undefined) delete process.env.DMR_PREVIEW_CONTENT_ENABLED;
+    else process.env.DMR_PREVIEW_CONTENT_ENABLED = previousPreview;
+  }
+});
+
+test("film index evaluates the preview gate at request time, not during prerendering", () => {
+  const source = readFileSync("src/app/films/page.tsx", "utf8");
+  assert.match(
+    source,
+    /export const dynamic\s*=\s*["']force-dynamic["']\s*;/,
+    "a build-time static index can expose draft rows when runtime preview access is disabled",
+  );
 });
 
 test("the stills off switch cannot be bypassed by preview content", async () => {
@@ -7986,8 +8092,6 @@ test("atomic FilmPackage promotion delegates verifiedAt validity to the canonica
   );
   assert.equal(source.ingest?.edition.state, "MASTER_IDENTIFIED");
 });
-
-
 test("journal catalogue projects zero, one and two published entries without leaking analysis", () => {
   const film = theTrumanShowCanonicalPackage;
   const draft = theFastAndTheFuriousDraftPackage;
@@ -8006,7 +8110,6 @@ test("journal catalogue projects zero, one and two published entries without lea
   assert.equal(preview[0].teaser,undefined);
   assert.equal(projectFilmIndex([film, {...second,film:{...second.film,catalogTeaser:undefined,premise:"PROTECTED TEST CONTENT"}}])[1].teaser,undefined);
 });
-
 
 test("article contextual bibliography is visible, resolved and not scene-proof disclosure content", () => {
   const source = theTrumanShowProductionDossier.sources.find(source => source.id === "src-lozier")!;
@@ -8287,7 +8390,6 @@ test("the kitchen session is a second instrument on the same film, not a second 
   }
   assert.equal(session.plate.timecodeSeconds, 3265.943);
 });
-
 
 test("the initial anchor landing is held until the layout settles, and reader input ends it", () => {
   const source = readFileSync("src/components/reader-initial-anchor.tsx", "utf8");
@@ -9023,6 +9125,7 @@ test("an institution named as the authority is a declared source, not a mention 
  * `evidence:session`, which checks that a label *looks* like a chapter
  * (`/Глава 0\d/`) and never that it names the section it links to.
  */
+
 test("a session's anchor label names the article section it points to", () => {
   const sections = new Map(
     (requireFilmPackageBySlug("the-truman-show").article?.sections ?? []).map((section) => [section.id, section]),
@@ -9092,4 +9195,232 @@ test("a session invitation prints the clock of the session it opens, not one typ
   // And the two definitions really are different sessions, so a single clock is
   // not being printed twice by accident.
   assert.notEqual(trumanDoorSession.opening.timecodeSeconds, trumanKitchenSession.opening.timecodeSeconds);
+});
+
+test("an absent beat is an assertion that must say how the absence was established", () => {
+  // The defect: `absentFromMaster` was counted among the row's cited grounds, so
+  // "this is not in the master" was accepted on the strength of itself. Nothing
+  // in the data uses the flag today, which means the hole was reachable only by
+  // writing a new row — the worst kind of hole to leave open.
+  // A locked edition with a measured runtime, because a `running-time` claim is
+  // resolvable against it and the validator says so when it is missing.
+  const context = {
+    evidenceById: new Map(),
+    realFilm: true,
+    edition: { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: 6177.792 },
+  } as never;
+  const run = (row: Record<string, unknown>): string[] => {
+    const errors: string[] = [];
+    const base = {
+      id: "absent-row",
+      commonClaim: "общее утверждение",
+      onScreen: "что видно",
+      contentSpoilerLevel: "NONE" as const,
+    };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
+    return errors;
+  };
+
+  assert.ok(
+    run({ absentFromMaster: true }).some((e) => /absenceBasis/.test(e)),
+    "declaring a beat absent without recording how it was established must fail",
+  );
+  assert.deepEqual(
+    run({ absentFromMaster: true, absenceBasis: "frame-sweep", absenceOf: "picture" }),
+    [],
+    "positive control: a recorded basis and modality satisfy the check",
+  );
+  assert.ok(
+    run({ absentFromMaster: true, absenceBasis: "frame-sweep", measurement: { pointer: "x", value: 1 } }).length > 0,
+    "an absent beat still cannot also cite evidence or a measurement",
+  );
+});
+
+test("a frame sweep cannot prove that sound is absent", () => {
+  // Watching pictures is not listening. An off-screen voice, a cue or a
+  // voice-over leaves every frame untouched, so a picture sweep is silent
+  // evidence about sound — the same defect as citing an assertion to support
+  // itself, one level down.
+  const context = {
+    evidenceById: new Map(),
+    realFilm: true,
+    edition: { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: 6177.792 },
+  } as never;
+  const run = (row: Record<string, unknown>): string[] => {
+    const errors: string[] = [];
+    const base = {
+      id: "a",
+      commonClaim: "c",
+      onScreen: "o",
+      contentSpoilerLevel: "NONE" as const,
+      absentFromMaster: true,
+    };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
+    return errors;
+  };
+
+  assert.ok(
+    run({ absenceOf: "sound", absenceBasis: "frame-sweep" }).some((e) => /never examines the track/.test(e)),
+    "a frame sweep offered as proof of silence must be refused",
+  );
+  assert.ok(
+    run({ absenceBasis: "frame-sweep" }).some((e) => /absenceOf/.test(e)),
+    "an absent beat must say which modality it is about",
+  );
+  // Positive controls, so the rule does not simply reject every absence.
+  assert.deepEqual(run({ absenceOf: "picture", absenceBasis: "frame-sweep" }), [], "a picture sweep proves a picture absence");
+  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "audio-audit" }), [], "an audio audit proves a sound absence");
+  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "master-audit" }), [], "a master audit covers both");
+  assert.deepEqual(run({ absenceOf: "sound", absenceBasis: "running-time" }), [], "duration arithmetic is modality-independent");
+});
+
+test("a corrections block of bare absences does not make its section supported", () => {
+  // The third hole: any `corrections` block set `supported = true`, so a section
+  // whose only content was a row saying "this beat is absent" counted as
+  // evidence-supported. Asserting the rule at source level because driving the
+  // whole validator needs a three-section, 2000-character article to reach the
+  // section loop at all — the fixture would be testing the fixture.
+  const source = readFileSync("src/lib/film-article-integrity.ts", "utf8");
+  assert.doesNotMatch(
+    source,
+    /block\.kind === "corrections"\) supported = true;/,
+    "a corrections block must not be support merely by existing",
+  );
+  assert.match(
+    source,
+    /block\.kind === "corrections" && block\.rows\.some\(/,
+    "a corrections block counts only when a row records evidence, a measurement or an absence basis",
+  );
+  // And the row-level rule the section rule depends on.
+  assert.match(
+    source,
+    /a correction for an absent beat must record how its absence was established/,
+    "an absence still needs its own record",
+  );
+  // Positive control: the timeline branch, which is legitimate support, is untouched.
+  assert.match(source, /block\.kind === "timeline"\) supported = true;/, "a timeline still supports its section");
+});
+
+test("ambient media has one owner: Save-Data and constrained links keep every optional loop on the poster", () => {
+  // The decision must fail closed until the connection has actually been read.
+  const open = { reducedMotion: false, forcedColors: false, documentVisible: true, experienceMode: "auto" as const };
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: null }), false, "unmeasured connection must not attach video");
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false }), true, "positive control: an ordinary reader keeps the motion");
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: true }), false, "Save-Data wins over every other allowance");
+
+  // Every existing constraint still wins on its own; Save-Data adds to them, never replaces them.
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, reducedMotion: true }), false);
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, forcedColors: true }), false);
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, experienceMode: "lite" }), false);
+  assert.equal(ambientMediaAllowed({ ...open, dataSaver: false, documentVisible: false }), false);
+
+  // Network Information API reading: explicit Save-Data, or a link too slow for optional video.
+  assert.equal(readDataSaver(undefined), false, "browsers without the API are not constrained by default");
+  assert.equal(readDataSaver(null), false);
+  assert.equal(readDataSaver({}), false);
+  assert.equal(readDataSaver({ saveData: true }), true);
+  assert.equal(readDataSaver({ saveData: false, effectiveType: "4g" }), false);
+  assert.equal(readDataSaver({ saveData: false, effectiveType: "3g" }), false, "3g is not treated as data saving: the reader keeps their controls");
+  assert.equal(readDataSaver({ effectiveType: "2g" }), true);
+  assert.equal(readDataSaver({ effectiveType: "slow-2g" }), true);
+  assert.equal(readDataSaver({ saveData: true, effectiveType: "4g" }), true, "an explicit Save-Data request on a fast link still wins");
+});
+
+test("revoking ambient media detaches the emblem source: a paused video still downloads", () => {
+  // SEXTANT live-revocation case: the header is hovered, `caustics-hover.mp4`
+  // is in flight, then Save-Data is toggled on. `pause()` alone keeps the
+  // request open and the bytes keep arriving; only removing the source and
+  // re-running the load algorithm aborts it. The failure path (`restoreEmblemPoster`)
+  // already did this; the permission path must too, without marking failure,
+  // so a later permitted hover re-attaches the clip.
+  const header = readFileSync("src/components/site-header.tsx", "utf8");
+  const detach = /function detachEmblemSource\(video: HTMLVideoElement\) \{([\s\S]*?)\n  \}/.exec(header)?.[1] ?? "";
+  assert.ok(detach, "the header owns a detach routine for revoked permission");
+  assert.match(detach, /video\.removeAttribute\("src"\)/, "revocation removes the source");
+  assert.match(detach, /video\.load\(\)/, "revocation re-runs the load algorithm so the in-flight request is aborted");
+  assert.ok(!/emblemFailed\.current = true/.test(detach), "revocation is not a failure: the next permitted hover may re-attach");
+  const revoke = /if \(!emblemAllowed\) \{([\s\S]*?)\n    \}/.exec(header)?.[1] ?? "";
+  assert.match(revoke, /detachEmblemSource\(video\)/, "the permission effect detaches instead of only pausing");
+  assert.ok(!/^\s*video\?\.pause\(\);\s*$/m.test(revoke), "a bare pause() is exactly the regression: bytes keep flowing");
+});
+
+test("the absence vocabulary is checked at runtime, not only by the type", () => {
+  // SEXTANT's synthetic boundary screen: `absenceBasis: "unicorn"` and
+  // `absenceOf: "silence"` passed every runtime check, because the validator
+  // trusted the TypeScript union. A union is a promise about the callers the
+  // compiler saw; a fixture, a JSON import or an older producer makes no such
+  // promise, and this validator is the last place that can notice.
+  const context = {
+    evidenceById: new Map(),
+    realFilm: true,
+    edition: { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: 6177.792 },
+  } as never;
+  const run = (row: Record<string, unknown>): string[] => {
+    const errors: string[] = [];
+    const base = { id: "a", commonClaim: "c", onScreen: "o", contentSpoilerLevel: "NONE" as const, absentFromMaster: true };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, context, errors);
+    return errors;
+  };
+
+  assert.ok(
+    run({ absenceBasis: "unicorn", absenceOf: "picture" }).some((e) => /not a known basis/.test(e)),
+    "an invented basis must be refused even though the type forbids it",
+  );
+  assert.ok(
+    run({ absenceBasis: "frame-sweep", absenceOf: "silence" }).some((e) => /not a known modality/.test(e)),
+    "an invented modality must be refused",
+  );
+  // Positive control: the real vocabulary still passes.
+  assert.deepEqual(run({ absenceBasis: "frame-sweep", absenceOf: "picture" }), []);
+});
+
+test("a running-time absence is resolved against the measured runtime, not taken on its word", () => {
+  // `running-time` is the one basis the tree can check for itself: the locked
+  // edition carries a measured runtime, so "this beat does not fit" is
+  // arithmetic. Two ways for it to be wrong are testable here.
+  const context = (runtime?: number, resolve?: (ref: unknown) => unknown) =>
+    ({
+      evidenceById: new Map(),
+      realFilm: true,
+      edition: runtime === undefined ? undefined : { state: "MASTER_IDENTIFIED", measuredRuntimeSeconds: runtime },
+      resolveMeasurement: resolve,
+    }) as never;
+  const run = (ctx: never, row: Record<string, unknown>): string[] => {
+    const errors: string[] = [];
+    const base = { id: "a", commonClaim: "c", onScreen: "o", contentSpoilerLevel: "NONE" as const, absentFromMaster: true, absenceOf: "sound", absenceBasis: "running-time" };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (checkCorrectionRow as any)({ ...base, ...row }, "/row", "FULL" as never, ctx, errors);
+    return errors;
+  };
+
+  // No measured runtime: the claim cannot be checked at all, and saying so beats
+  // accepting it.
+  assert.ok(
+    run(context(), {}).some((e) => /needs a locked edition with a measured runtime/.test(e)),
+    "an unresolvable running-time claim must not pass as resolved",
+  );
+
+  // A span inside the film cannot be absent for running-time reasons.
+  assert.ok(
+    run(
+      context(6177.792, () => ({ spoilerLevel: "NONE", context: { kind: "span", from: 1200, to: 1260 } })),
+      { absenceSource: { kind: "measurement", measurement: { table: "runtime", id: "x" } } },
+    ).some((e) => /inside the measured runtime/.test(e)),
+    "a beat inside the runtime is not absent from it",
+  );
+
+  // Positive control: a span genuinely beyond the runtime passes, and so does a
+  // plain declaration with a locked edition present.
+  assert.deepEqual(
+    run(
+      context(6177.792, () => ({ spoilerLevel: "NONE", context: { kind: "span", from: 6300, to: 6360 } })),
+      { absenceSource: { kind: "measurement", measurement: { table: "runtime", id: "x" } } },
+    ),
+    [],
+    "a beat beyond the measured runtime is what the basis is for",
+  );
+  assert.deepEqual(run(context(6177.792), {}), [], "with a locked edition the declaration is checkable and passes");
 });

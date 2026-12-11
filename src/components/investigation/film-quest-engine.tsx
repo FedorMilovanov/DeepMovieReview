@@ -446,12 +446,7 @@ export function FilmQuestEngine({
             <h2>04 / Одна сцена — шесть линз</h2>
             {act.scenes.map((scene) => (
               <p key={scene.id}>
-                {scene.timecodeRange} · {scene.shortLabel}
-                {scene.summary
-                  ? ` · ${scene.summary}`
-                  : scene.labelWithheld
-                    ? " · название и описание откроются на уровне выше"
-                    : null}
+                {scene.timecodeRange} · {scene.shortLabel} · {scene.summary}
               </p>
             ))}
             <div className={styles.grid}>

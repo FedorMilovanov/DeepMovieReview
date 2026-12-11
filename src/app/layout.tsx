@@ -52,7 +52,6 @@ if (homepageFilmPackage.film.status === "draft" && !previewContentEnabled) {
   );
 }
 
-const indexingEnabled = siteIndexingEnabled();
 
 export const viewport = {
   themeColor: "#030303",
@@ -87,8 +86,20 @@ export const metadata: Metadata = {
     description: `${SITE_SUMMARY} ${SITE_CREDO}`,
     images: ["/og-home.png"],
   },
-  robots: indexingEnabled
-    ? { index: true, follow: true }
+  // Read at render time, not at module scope. `siteIndexingEnabled()` depends on
+  // process.env, and this module is evaluated once when the build starts, while
+  // `/films/[slug]` calls it per request. That split is how robots.txt (baked)
+  // and a film page's own robots tag (live) could contradict each other — the
+  // exact failure docs/33 says was fixed. One call per render keeps them aligned.
+  // A layout cannot emit "index, follow" for pages that do not exist: Next
+  // renders not-found under the root layout, so a 404 shipped both this tag and
+  // its own noindex. In the served HTML the order was noindex-first, but after
+  // hydration the client re-inserted this one in front of it — so a 404 ended up
+  // declaring itself indexable. `robots` is therefore opt-in per route (see
+  // not-found.tsx and every page that is meant to be indexed), never a blanket
+  // layout default that the 404 has to fight.
+  robots: siteIndexingEnabled()
+    ? undefined
     : {
         index: false,
         follow: false,

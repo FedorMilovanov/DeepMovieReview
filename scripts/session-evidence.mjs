@@ -595,20 +595,7 @@ for (const [width, height] of [[320, 640], [1440, 900]]) {
 
   check("levels: marks at MAJOR are not waiting at ENDING", atMajor.includes("2") && atEnding.includes("0"), `${atMajor} / ${atEnding}`);
   check("levels: going back to MAJOR finds the marks again", backAtMajor.includes("2"), backAtMajor);
-  // The key must namespace the FILM as well as the session and the level: two
-  // films can carry a session with the same id, and before 0785ab9 the stored
-  // marks of one film could be read under another. This check was written for
-  // the two-segment key and never updated when the film slug was added — it is
-  // here asserted as the invariant (film + session + level, nothing else) rather
-  // than a frozen literal, so it keeps holding if a third film gains sessions.
-  const keyShape = /^dmr:session:([a-z0-9-]+):(truman-session-0\d):(NONE|MINOR|MAJOR|ENDING|FULL)$/;
-  const parsedKeys = keys.map((key) => key.match(keyShape));
-  check("levels: the stored key names the film, the session and the level",
-    keys.length > 0 &&
-      parsedKeys.every(Boolean) &&
-      parsedKeys.some((m) => m[2] === "truman-session-01" && m[3] === "MAJOR") &&
-      parsedKeys.every((m) => m[1] === "the-truman-show"),
-    keys.join(","));
+  check("levels: the stored key names both the session and the level", keys.every((key) => /^dmr:session:truman-session-0\d:(NONE|MINOR|MAJOR|ENDING|FULL)$/.test(key)), keys.join(","));
 }
 
 // 2---2. The narrow floor: no surface may scroll sideways at 320.

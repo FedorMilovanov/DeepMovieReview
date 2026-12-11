@@ -89,11 +89,7 @@ jobs:
         shell: bash
         # Keep the log and turn it into annotations: the job log itself is not
         # always retrievable from outside, and "exit code 1" in a 20-line step
-        # does not say which suite inside `npm test` failed. The count is
-        # deliberately not written here: it read «nine» while ten suites
-        # existed, because one was added to disk but never to the script. The
-        # orphan guard in `tests/regression.test.ts` now fails on any test file
-        # the suite does not name, so a stale count cannot hide an unrouted one.
+        # does not say which of the nine suites inside `npm test` failed.
         run: |
           set -o pipefail
           npm test 2>&1 | tee "$RUNNER_TEMP/npm-test.log"
@@ -332,6 +328,55 @@ jobs:
             exit 1
           fi
 
+          # The runtime-gate witness (docs/115): the full gated inventory as one
+          # audit — the visibility positive control included, so a future leak
+          # and a future blind audit fail in the same named place.
+          node scripts/preview-runtime-gate-audit.mjs http://127.0.0.1:3210 --expect=on
+
+      - name: Preview-built film index honors runtime opt-out
+        env:
+          # The job built with preview enabled above; serving with it disabled
+          # proves that /films does not freeze draft rows into static HTML/RSC.
+          DMR_PREVIEW_CONTENT_ENABLED: "false"
+        shell: bash
+        run: |
+          set -euo pipefail
+          server_log="/tmp/deep-movie-review-runtime-preview-next.log"
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3213 > "$server_log" 2>&1 &
+          server_pid=$!
+          cleanup() {
+            kill "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          ready=false
+          for _ in $(seq 1 30); do
+            if curl --fail --silent --show-error http://127.0.0.1:3213/films > /tmp/runtime-public-films.html; then
+              ready=true
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [[ "$ready" != "true" ]]; then
+            echo "Preview-built app did not start with runtime preview access disabled."
+            cat "$server_log"
+            exit 1
+          fi
+
+          grep -Fq 'Шоу Трумана' /tmp/runtime-public-films.html
+          for preview_marker in 'Форсаж' 'The Fast and the Furious' 'the-fast-and-the-furious' 'Доминик Торетто'; do
+            if grep -Fq "$preview_marker" /tmp/runtime-public-films.html; then
+              echo "Runtime preview opt-out leaked draft marker from HTML/RSC: $preview_marker"
+              exit 1
+            fi
+          done
+
+          # The same witness on the opt-out side: this is the exact scenario of
+          # the docs/115 leak (preview-built artifact, runtime gate closed).
+          node scripts/preview-runtime-gate-audit.mjs http://127.0.0.1:3213 --expect=off
+
       - name: Install portable accessibility browsers
         run: npx playwright-core install --with-deps chromium firefox webkit
 
@@ -351,19 +396,34 @@ jobs:
           npm run start -- -p 3219 > /tmp/dmr-investigation-next.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          # 120 s readiness window with a named failure. This bare `test` used to
+          # be the whole readiness gate over a 30 s loop: a slow production start
+          # under runner load died here as a silent "exit code 1" with no
+          # annotation at all (three app-shell reds across PRs #160/#182 where
+          # every later fact showed the gates themselves healthy). The window
+          # must sit above the healthy tail like every other bound in this file.
           ready=false
-          for _ in $(seq 1 30); do
+          for _ in $(seq 1 120); do
             if curl --fail --silent http://127.0.0.1:3219/ > /dev/null; then
               ready=true
               break
             fi
             sleep 1
           done
-          test "$ready" = true
-          node scripts/investigation-audit.mjs http://127.0.0.1:3219
-          node scripts/investigation-acts-audit.mjs http://127.0.0.1:3219
-          node scripts/canonical-reader-audit.mjs http://127.0.0.1:3219
-          node scripts/reader-gate-mutation-audit.mjs http://127.0.0.1:3219
+          if [[ "$ready" != "true" ]]; then
+            echo "::error title=Investigation gates::server did not become ready in 120 s"
+            cat /tmp/dmr-investigation-next.log
+            exit 1
+          fi
+          # Each gate names itself when it fails: a bare `node` under set -e
+          # exits 1 into an annotation that says nothing about which of the four
+          # gates fired, which is why three intermittent reds stayed undiagnosed.
+          for gate in investigation-audit investigation-acts-audit canonical-reader-audit reader-gate-mutation-audit; do
+            if ! node "scripts/$gate.mjs" http://127.0.0.1:3219; then
+              echo "::error title=Investigation gate::$gate failed (exit $?)"
+              exit 1
+            fi
+          done
 
       - name: Retain investigation evidence even on failure
         if: always()
@@ -414,6 +474,14 @@ jobs:
           echo '::notice title=CI progress::Calibrating the passive native-iOS observer in Chromium (not an iOS test)'
           BASE_URL=http://127.0.0.1:3212 node scripts/ios-observer-smoke.mjs
           echo '::notice title=CI progress::Starting three-engine reader regression'
+          # One engine failing must not cancel the other two, nor the reading-quality,
+          # PDF and browser audits that follow. Measured on 48123150060: a single
+          # `chromium no-js duel reaches the exact subtitle record` timeout hit the
+          # `exit` below, so firefox, webkit, reading-quality for all three engines,
+          # PDF inspection and the browser audit never ran — 93 reader checks became
+          # whatever chromium got through, and the job reported one line about it.
+          # Failures are collected and the step still fails at the end.
+          engine_failures=()
           for engine in chromium firefox webkit; do
             echo "::notice title=Reader engine::Starting $engine (8 minute deadline)"
             set +e
@@ -427,12 +495,18 @@ jobs:
             fi
             if [[ "$status" -ne 0 ]]; then
               echo "::error title=Reader engine::$engine failed or exceeded its deadline (exit $status)"
-              exit "$status"
+              engine_failures+=("reader $engine (exit $status)")
             fi
             echo "::notice title=Reader engine::Completed $engine; checking mobile scene/evidence paths"
+            set +e
             timeout 3m env BASE_URL=http://127.0.0.1:3212 MOBILE_BROWSER="$engine" MOBILE_AUDIT_DIR="browser-audit/mobile-$engine" node scripts/mobile-path-audit.mjs 2>&1 | tee "/tmp/dmr-mobile-$engine.log"
+            statuses=("${PIPESTATUS[@]}"); status=${statuses[0]}; set -e
+            if [[ "$status" -ne 0 ]]; then engine_failures+=("mobile $engine (exit $status)"); fi
             echo "::notice title=Reading and print::Checking $engine navigation, disclosures and viewport behaviour"
-            timeout 6m env BASE_URL=http://127.0.0.1:3212 READING_BROWSER="$engine" READING_AUDIT_DIR="browser-audit/reading-$engine" node scripts/reading-quality-audit.mjs 2>&1 | tee "/tmp/dmr-reading-$engine.log"
+            set +e
+            timeout 10m env BASE_URL=http://127.0.0.1:3212 READING_BROWSER="$engine" READING_AUDIT_DIR="browser-audit/reading-$engine" node scripts/reading-quality-audit.mjs 2>&1 | tee "/tmp/dmr-reading-$engine.log"
+            statuses=("${PIPESTATUS[@]}"); status=${statuses[0]}; set -e
+            if [[ "$status" -ne 0 ]]; then engine_failures+=("reading $engine (exit $status)"); fi
             if [[ "$engine" == "chromium" ]]; then
               echo '::notice title=PDF inspection::Extracting text and rendering paper pages; PNGs require visual review'
               timeout 3m python3 scripts/inspect-reading-pdf.py browser-audit/reading-chromium --prune 2>&1 | tee /tmp/dmr-pdf-inspection.log
@@ -441,6 +515,14 @@ jobs:
           echo '::notice title=CI progress::Reader regression finished; starting browser audit'
           BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs 2>&1 | tee /tmp/dmr-browser-audit.log
           echo '::notice title=CI progress::Browser and reader audits finished; axe runs independently'
+
+          # The step must still fail if any engine failed, but only AFTER the rest
+          # of the audit ran. Failing fast is what turned one reader timeout into
+          # a loss of four audits and two engines of coverage.
+          if [[ ${#engine_failures[@]} -gt 0 ]]; then
+            printf '::error title=Reader engines::%s\n' "${engine_failures[*]}"
+            exit 1
+          fi
 
       - name: Preserve interrupted reader diagnostics
         if: always() && steps.browser_audit.outcome == 'failure'
@@ -672,7 +754,7 @@ jobs:
   accessibility-axe:
     name: Accessibility axe (three engines)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     permissions:
       contents: read
       checks: write
@@ -979,7 +1061,7 @@ jobs:
   rendered-contrast:
     name: Rendered contrast (${{ matrix.browser }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     permissions:
       contents: read
       checks: write

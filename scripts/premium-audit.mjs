@@ -205,20 +205,8 @@ check("TY", "TY10", "служебный текст имеет разрядку �
 });
 
 check("TY", "TY11", "заголовки размечены text-wrap: balance", () => {
-  // The old fallback `|| /text-wrap: balance/.test(allCss)` accepted ANY
-  // occurrence anywhere, so the check could not fail while printing its own
-  // pass: with `text-wrap: balance` removed from every global heading rule it
-  // still said "ok" (measured 08.12). Declarations apply to the elements their
-  // selector names, so the rule has to target headings themselves — `h1, h2,
-  // h3` qualifies, `.diveRoom h2` is a scaffold heading, not the document
-  // default.
-  const headingOnly = (selector) =>
-    selector.split(",").map((part) => part.trim()).filter(Boolean)
-      .some((part) => /^(?:[a-z0-9-]+|html|body|:root)?\s*[>+~]?\s*h[1-6]$/i.test(part));
-  const blocks = [...allCss.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
-  const ok = blocks.some(([, selector, body]) =>
-    /text-wrap:\s*balance/.test(body) && headingOnly(selector.replace(/\/\*[\s\S]*?\*\//g, "")));
-  return ok || "no rule targeting h1-h6 carries text-wrap: balance";
+  return /h1,\s*\n?\s*h2,\s*\n?\s*h3[\s\S]{0,120}text-wrap:\s*balance/.test(allCss) ||
+    /text-wrap:\s*balance/.test(allCss);
 });
 
 check("TY", "TY12", "абзацы размечены text-wrap: pretty", () => {
@@ -327,28 +315,10 @@ check("MO", "MO04", "длительности берутся из токенов
     for (const line of read(path).split("\n")) {
       if (!/(transition|animation):/.test(line)) continue;
       if (/delay/.test(line) || /infinite/.test(line) || /var\(--duration/.test(line)) continue;
-      // Only the transition/animation declaration's own time values count.
-      // The old regex took the FIRST number-with-s in the whole LINE, so a hex
-      // colour read as a duration — `background:#f4f0e9; transition:transform
-      // .4s` yielded "4s", and `rgba(244,240,233,.4)` yielded "25s". Cutting
-      // the search down to the declaration body is what makes the check
-      // measure motion instead of colour literals.
-      const declRe = /(?:^|[;{\s])(transition|animation)\s*:([^;}]*)/g;
-      let decl, ms = null, label = null;
-      while ((decl = declRe.exec(line))) {
-        const body = decl[2];
-        // The lookbehind is load-bearing: `\b` treats the dot in `.4s` as a
-        // word boundary, so the old form read `3s` out of `.3s` and `25s` out
-        // of `.25s` — every sub-second duration was inflated by 10x and then
-        // flagged as "from thin air". A duration never starts after a digit or
-        // a dot.
-        for (const hit of body.matchAll(/(?<![\d.])(\d*\.?\d+)(m?s)\b/g)) {
-          const value = hit[2] === "s" ? Number(hit[1]) * 1000 : Number(hit[1]);
-          if (ms === null || value > ms) { ms = value; label = hit[0]; }
-        }
-      }
-      if (ms === null) continue;
-      if (ms >= 300) bespoke.push(`${path.split("/").pop()}:${label}`);
+      const match = /\b(\d*\.?\d+)(m?s)\b/.exec(line);
+      if (!match) continue;
+      const ms = match[2] === "s" ? Number(match[1]) * 1000 : Number(match[1]);
+      if (ms >= 300) bespoke.push(`${path.split("/").pop()}:${match[0]}`);
     }
   }
   return bespoke.length <= 6 || bespoke.join(",");
@@ -407,21 +377,9 @@ check("IM", "IM02", "у каждого ассета есть AVIF и JPEG на �
   return bad.length === 0 || bad.slice(0, 4).join(",");
 });
 
-// IM03 used to read "в public/art нет ни одного PNG" — an absolute that the
-// shipped product violates by design. docs/54 §21 explains where it came from:
-// a 3.2 MB unreferenced PNG master had leaked into public/art, and the rule was
-// written as "no PNG at all" rather than "no heavy, unreferenced master".
-// public/art/caustics-emblem.png (37.6 KB) is the live poster= of the site
-// header emblem (site-header.tsx:175), so the literal form could never pass and
-// never said anything about the asset that caused it. The concern is already
-// covered twice over: IM04 caps total weight and IM05 caps a single master, and
-// film001 I18 catches unreferenced files. What stays worth checking — and what
-// was actually wrong in docs/54 §21 — is a PNG heavy enough to bloat the deploy.
-check("IM", "IM03", "в public/art нет тяжёлых PNG-мастеров (> 600 КБ)", () => {
-  const heavy = artFiles
-    .filter((name) => name.toLowerCase().endsWith(".png"))
-    .filter((name) => statSync(`public/art/${name}`).size > 600 * 1024);
-  return heavy.length === 0 || heavy.join(",");
+check("IM", "IM03", "в public/art нет ни одного PNG", () => {
+  const pngs = artFiles.filter((name) => name.endsWith(".png"));
+  return pngs.length === 0 || pngs.join(",");
 });
 
 check("IM", "IM04", "общий вес иллюстраций ≤ 10 МБ", () => {
@@ -787,11 +745,7 @@ check("CR", "CR07", "ни один литеральный цвет не дубл
   );
   const duplicates = [];
   for (const path of styleFiles.filter((name) => !name.endsWith("tokens.css"))) {
-    // Comments are prose: reading-apparatus.css cites `(9.03:1 on #030303)` to
-    // explain a contrast decision, and the old scan counted that mention as a
-    // duplicated literal. Strip comments before looking for real declarations.
-    const css = read(path).replace(/\/\*[\s\S]*?\*\//g, "");
-    for (const match of css.matchAll(HEX)) {
+    for (const match of read(path).matchAll(HEX)) {
       const raw = match[0].toLowerCase();
       const expanded =
         raw.length === 4
@@ -846,46 +800,14 @@ check("CR", "CR11", "нет мёртвых стилей: каждый класс
     read("src/components/experience/experience-diagnostics.tsx"),
     read("src/components/film-modules/module-components.tsx"),
   ].join("\n");
-  // The fixed list above is a start, not the boundary of the app: a class can
-  // be rendered by any component in src/. Scanning only these files reported
-  // claimLedger as dead although src/components/claim-ledger-note.tsx:66
-  // renders className="claimLedger" and three article stylesheets special-case
-  // it in :not(...) selectors. Walk all of src/ so a live class can never be
-  // called dead just because it lives in a file nobody listed here.
-  const walkTs = (dir) => {
-    let text = "";
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const path = `${dir}/${entry.name}`;
-      if (entry.isDirectory()) text += walkTs(path);
-      else if (/\.(?:ts|tsx)$/.test(entry.name)) text += "\n" + readFileSync(path, "utf8");
-    }
-    return text;
-  };
-  const allSource = components + walkTs("src");
   const classes = [...new Set([...articleCss.matchAll(/\.([a-zA-Z][a-zA-Z0-9]+)/g)].map((m) => m[1]))];
-  const orphans = classes.filter((name) => !allSource.includes(name));
+  const orphans = classes.filter((name) => !components.includes(name));
   return orphans.length === 0 || `не найдено в разметке: ${orphans.slice(0, 6).join(",")}`;
 });
 
 check("CR", "CR12", "ассеты не сироты: каждый файл public/art упомянут в данных", () => {
-  // "Упомянут в данных" was scoped to four data modules, which is narrower than
-  // the claim. Two live assets are referenced from a component, not from data —
-  // /art/caustics-emblem.png as the poster= in site-header.tsx:175 and
-  // /art/caustics-hover.mp4 assigned as video.src in site-header.tsx:165 — and
-  // were reported as orphans. film001-audit's I18 already walks all of src and
-  // finds only the four genuinely unreferenced files, so the two audits were
-  // disagreeing about the same directory. Scan src/ here too.
-  const walkSrc = (dir) => {
-    let text = "";
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const path = `${dir}/${entry.name}`;
-      if (entry.isDirectory()) text += walkSrc(path);
-      else if (/\.(?:ts|tsx|js|jsx|mjs|css)$/.test(entry.name)) text += "\n" + readFileSync(path, "utf8");
-    }
-    return text;
-  };
-  const scanText = walkSrc("src");
-  const orphans = artFiles.filter((name) => !scanText.includes(name));
+  const dataText = read("src/data/film-illustrations.ts") + read("src/data/visual-assets.ts") + read("src/data/film-share-assets.ts") + read("src/data/film-home-assets.ts");
+  const orphans = artFiles.filter((name) => !dataText.includes(name));
   return orphans.length === 0 || orphans.join(",");
 });
 

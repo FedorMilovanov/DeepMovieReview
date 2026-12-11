@@ -29,19 +29,17 @@ try {
       buildDir + "/tests/regression.test.js",
       buildDir + "/tests/investigation-contract.test.js",
       buildDir + "/tests/spoiler-contract.test.js",
-      // A TypeScript test that compiles but is never executed is a silent pass.
-      // Every new tests/*.test.ts belongs in this list.
       buildDir + "/tests/evidence-reliability.test.js",
       buildDir + "/tests/evidence-audit.test.js",
       buildDir + "/tests/docs-numbering.test.js",
+      buildDir + "/tests/preview-cover-reel-gate.test.js",
       buildDir + "/tests/absence-notice-render.test.js",
       buildDir + "/tests/study-door-price.test.js",
       buildDir + "/tests/reading-outline-coverage.test.js",
       buildDir + "/tests/reading-outline-position.test.js",
       buildDir + "/tests/spoiler-level-names-single-source.test.js",
       buildDir + "/tests/module-projection-leaks-no-higher-level.test.js",
-      buildDir + "/tests/every-module-kind-is-projected.test.js",
-    ]);
+      buildDir + "/tests/every-module-kind-is-projected.test.js",    ]);
   }
 } finally {
   rmSync(buildDir, { recursive: true, force: true });

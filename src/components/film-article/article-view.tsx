@@ -8,6 +8,7 @@ import { SessionInvitation, type SessionInvite } from "@/components/film-session
 import { ArticleTable } from "./article-table";
 import { ArticleContextSources } from "./article-context-sources";
 import { ArticleCorrectionTable } from "./article-correction-table";
+import Link from "next/link";
 import type {
   ArticleBlock,
   ArticleSection,
@@ -55,24 +56,15 @@ type ArticleViewProps = {
   evidenceById?: ReadonlyMap<string, EvidenceRecord>;
   contextSourcesById?: ReadonlyMap<string, ProductionSource>;
   /** Cinematic opening image carried down from the journal index. */
-  /**
-   * Kept for routes that still show the "how to read" screen. The article itself no longer
-   * stacks it above the headline: the reader has already passed through that choice, and
-   * repeating it put the first sentence two screens down.
-   */
   entryPlate?: ReactNode;
-  /** Optional scene-study invitation placed next to the paragraph that argues it. */
-  /**
-   * The door to a scene study. `raisesTo` is set only when opening it raises the
-   * reader's level; `gateLabel` always names the study's own gate, so the entry
-   * can state the price exactly instead of guessing it.
-   */
-  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string; raisesTo?: string; gateLabel: string };
+  /** Optional scene-study invitation placed next to the paragraph that argues it.
+   *  `raisesTo` is set only when opening it raises the reader's level; `gateLabel`
+   *  always names the study's own gate, so the entry states the price exactly. */
+  sceneStudyEntry?: { href: string; title: string; standfirst: string; anchorBlockId?: string; raisesTo?: string; gateLabel?: string };
   /**
    * The level the header's door row raises the reader to, when it does.
    * Rendered as one sentence directly under the row, because the row is the
    * first place the door appears and the destination raises the level there.
-   * Present only when a door in the row really raises it; absent means none does.
    */
   doorLevelNotice?: string;
   /** Present only when the film has a validated research session. */
@@ -149,12 +141,12 @@ function ArticleDuel({
   return (
     <section id={block.id} className="articleDuel" aria-label={block.label}>
       <p className="articleDuelLabel">{block.label}</p>
-      <p className="articlePerspectiveHint">Два взгляда на одну сцену — оба видны сразу.</p>
+      <p className="articlePerspectiveHint">Откройте разные перспективы и сравните, что меняется в прочтении сцены.</p>
       <h3 className="articleDuelQuestion">{block.question}</h3>
       <div className="articleDuelSides">
         {block.sides.map((side) => (
-          <section className="articleDuelSide" key={side.id} id={side.id}>
-            <h4>{side.label}</h4>
+          <details className="articleDuelSide" key={side.id} id={side.id}>
+            <summary>{side.label}</summary>
             <p>{side.reading}</p>
             <ul className="articleDuelEvidence" aria-label="Опора этой стороны">
               {side.evidenceIds.map((id) => {
@@ -172,7 +164,7 @@ function ArticleDuel({
                 );
               })}
             </ul>
-          </section>
+          </details>
         ))}
       </div>
       <p className="articleDuelOpen">
@@ -397,10 +389,7 @@ function OpeningKnowledgeDiagram() {
   );
 }
 
-/** Editorial placement, using only items that survived the server spoiler/rights projection.
- *  The table is Film 001's layout: its ids name paragraphs inside that one
- *  article. It is looked up only for the film that declared it, so a second
- *  package reusing a local id does not inherit these positions. */
+/** Editorial placement, using only items that survived the server spoiler/rights projection. */
 const trumanStillPlacement: Record<string, string> = {
   "truman-article-anchor-rain": "truman-article-machine-rain",
   "truman-article-anchor-ghost": "truman-article-machine-4",
@@ -446,12 +435,12 @@ function readingBlocks(section: ArticleSection, filmSlug: string): ArticleBlock[
 // the id alone meant any other package that reused the name would inherit
 // Truman's authored diagram, dive entry and session invitations. The slug is
 // part of the identity, so it is checked with the id, not elsewhere.
-function TrumanArticleBlock(props: Parameters<typeof ArticleBlockView>[0]) {
+function ArticleReadingBlock(props: Parameters<typeof ArticleBlockView>[0]) {
   return (
     <>
       <ArticleBlockView {...props} />
       {props.block.id === "truman-article-method-3" && props.filmSlug === "the-truman-show" ? <OpeningKnowledgeDiagram /> : null}
-      {props.block.id === "truman-article-method-close" && props.filmSlug === "the-truman-show" && props.evidenceById?.has("truman-ev-light") && props.evidenceById.has("truman-ev-light-explanation") ? (
+      {props.block.id === "truman-article-method-4" && props.filmSlug === "the-truman-show" && props.evidenceById?.has("truman-ev-light") && props.evidenceById.has("truman-ev-light-explanation") ? (
         <DiveEntry observation={props.evidenceById.get("truman-ev-light")!.observation}
           report={props.evidenceById.get("truman-ev-light-explanation")!.observation} />
       ) : null}
@@ -477,6 +466,7 @@ export function ArticleView({
   contextSourcesById,
   formatTimecode,
   moduleHeadings,
+  entryPlate,
   sceneStudyEntry,
   doorLevelNotice,
   sessionInvite,
@@ -484,6 +474,9 @@ export function ArticleView({
 }: ArticleViewProps) {
   const { visibleSections, hiddenSections, nextHiddenLevel } = projection;
   const pathname = `/films/${filmSlug}`;
+  const diveHref = spoilerLevel === "NONE"
+    ? `${pathname}/dive`
+    : withSpoilerQuery(`${pathname}/dive?act=sirius`, spoilerLevel);
   const nextSection = article.sections[visibleSections.length];
   const readingMinutes = articleReadingMinutes(article, projection);
   const complete = hiddenSections === 0;
@@ -494,6 +487,7 @@ export function ArticleView({
 
   return (
     <article className="articleShell">
+      {entryPlate}
       <header className="sectionShell articleHeader" id="article-top">
         <Breadcrumbs
           trail={[
@@ -509,7 +503,12 @@ export function ArticleView({
           <span>{article.byline.author}</span>
           <span>≈ {readingMinutes} мин {complete ? "чтения" : "открытого текста"}</span>
         </div>
+        <p className="articleReadingNote">{complete ? "Открыт весь текст, включая финал." : spoilerLevel === "NONE" ? "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»." : "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."}</p>
         <div className="articleHeaderLinks">
+          {filmSlug === "the-truman-show" && evidenceById?.has("truman-ev-light") && evidenceById.has("truman-ev-light-explanation") ? <Link className="buttonPrimary" href={diveHref}>Начать погружение →</Link> : null}
+          {sceneStudyEntry ? <Link className="microLabel" href={sceneStudyEntry.href}>Исследовать сцену →</Link> : null}
+          {sessionInvite ? <Link className="microLabel" href={sessionInvite.href}>Сеанс наблюдения →</Link> : null}
+          <Link className="microLabel" href={`/films/${filmSlug}/making`}>Как это снимали →</Link>
           <a className="microLabel" href="#film-evidence-appendix">Сцены и источники ↓</a>
         </div>
         {doorLevelNotice ? (
@@ -538,12 +537,12 @@ export function ArticleView({
                 compact position key avoids serializing long editorial IDs twice. */}
             {readingBlocks(section, filmSlug).map((block) => (
               <Fragment key={block.id}>
-                <TrumanArticleBlock block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel}
+                <ArticleReadingBlock block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel}
                   sessionInvite={sessionInvite} bondsInvite={bondsInvite}
                   describeMeasurement={describeMeasurement} evidenceById={evidenceById}
                   contextSourcesById={contextSourcesById} formatTimecode={formatTimecode} />
                 {sceneStudyEntry && sceneStudyEntry.anchorBlockId === block.id ? (
-                  <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} requiredLabel={sceneStudyEntry.raisesTo} gateLabel={sceneStudyEntry.gateLabel} />
+                  <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} requiredLabel={sceneStudyEntry.raisesTo} gateLabel={sceneStudyEntry.gateLabel ?? ""} />
                 ) : null}
               </Fragment>
             ))}
