@@ -389,7 +389,18 @@ diff -ruN a/src/components/film-article/reading-outline.tsx b/src/components/fil
  
  type ReadingSection = { id: string; number: number; heading: string };
  
-@@ -22,22 +23,37 @@
+@@ -15,6 +16,10 @@
+   const root = useRef<HTMLDivElement>(null);
+   const trigger = useRef<HTMLButtonElement>(null);
+   const pendingLanding = useRef<(() => void) | null>(null);
++  // A pointer landing and a keyboard landing are different events: only the
++  // pointer one declines the landing box. PULSE 7632741665 corrected my first
++  // version, which declined it for both.
++  const pointerInOutline = useRef(false);
+ 
+   useEffect(() => {
+     // Read the section boundaries, not just the most recent observer batch.
+@@ -22,22 +27,37 @@
      // still identify the last section that crossed the reading line.
      let frame = 0;
      const update = () => {
@@ -437,7 +448,7 @@ diff -ruN a/src/components/film-article/reading-outline.tsx b/src/components/fil
      window.addEventListener("scroll", schedule, { passive: true });
      window.addEventListener("resize", schedule);
      const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
-@@ -45,6 +61,9 @@
+@@ -45,6 +65,9 @@
      // the article itself rather than assuming the control is still its child.
      const article = document.querySelector(".articleShell");
      if (article) observer?.observe(article);
@@ -447,23 +458,28 @@ diff -ruN a/src/components/film-article/reading-outline.tsx b/src/components/fil
      return () => {
        cancelAnimationFrame(frame);
        observer?.disconnect();
-@@ -84,7 +103,14 @@
+@@ -84,7 +107,19 @@
            const section = document.getElementById(id);
            const headingId = section?.getAttribute("aria-labelledby");
            section?.scrollIntoView({ block: "start", inline: "nearest" });
 -          if (headingId) document.getElementById(headingId)?.focus({ preventScroll: true });
 +          const heading = headingId ? document.getElementById(headingId) : null;
 +          if (heading) {
-+            // Same reason as HashTarget: the outline moves focus so a screen
-+            // reader continues at the heading, but the reader clicked — the UA
-+            // ring around an <h2> is decoration, not a keyboard affordance.
-+            heading.setAttribute("data-scripted-focus", "true");
++            // Same rule as HashTarget: the box is declined only when the reader
++            // arrived by pointer. Picking an outline entry with the keyboard is
++            // keyboard navigation, and then the landing marker is wanted.
++            // PULSE 7632741665: my first version suppressed it for both.
++            if (pointerInOutline.current) {
++              heading.setAttribute("data-scripted-focus", "true");
++              const drop = () => heading.removeAttribute("data-scripted-focus");
++              heading.addEventListener("blur", drop, { once: true });
++            }
 +            heading.focus({ preventScroll: true });
 +          }
          }
          cleanup();
        });
-@@ -120,6 +146,14 @@
+@@ -120,6 +155,14 @@
  
    if (!sections.length) return null;
    const activeIndex = Math.max(0, sections.findIndex(section => section.id === active));
@@ -478,7 +494,7 @@ diff -ruN a/src/components/film-article/reading-outline.tsx b/src/components/fil
    function fullRead(event: MouseEvent<HTMLAnchorElement>) {
      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
      const line = window.innerHeight * 0.28;
-@@ -172,7 +206,7 @@
+@@ -172,7 +215,7 @@
          <span className="readingOutlinePosition" aria-hidden="true">{position}</span>
        </button>
        <nav id="reading-outline-panel" className="articleOutline readingOutlinePanel" hidden={!open} aria-label="Разделы статьи">
@@ -487,6 +503,16 @@ diff -ruN a/src/components/film-article/reading-outline.tsx b/src/components/fil
          {sections.map(({ id, number, heading }) => (
            <a
              key={id}
+@@ -181,6 +224,9 @@
+             onClick={(event) => {
+               // Keep new-tab/window and other modified link activations native.
+               if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
++              // A real click carries pointer intent; keyboard activation does
++              // not (`detail === 0` on Enter/Space activation of a link).
++              pointerInOutline.current = event.detail > 0;
+               const hash = event.currentTarget.hash;
+               const sameHash = window.location.hash === hash;
+               // Repeating the current fragment emits no hashchange. Suppress
 diff -ruN a/src/components/film-modules/scene-table.tsx b/src/components/film-modules/scene-table.tsx
 --- a/src/components/film-modules/scene-table.tsx
 +++ b/src/components/film-modules/scene-table.tsx
@@ -683,22 +709,77 @@ diff -ruN a/src/components/film-study/study-entry.tsx b/src/components/film-stud
 diff -ruN a/src/components/hash-target.tsx b/src/components/hash-target.tsx
 --- a/src/components/hash-target.tsx
 +++ b/src/components/hash-target.tsx
-@@ -15,6 +15,15 @@
+@@ -8,6 +8,31 @@
+  */
+ export function HashTarget() {
+   useEffect(() => {
++    // A scripted landing focus and a keyboard landing focus are not the same
++    // event. A reader who pressed Enter on a CTA, or picked an outline entry
++    // with the keyboard, is navigating the way a keyboard user does and must
++    // keep a visible marker where they landed. A reader who clicked is not.
++    // So pointer intent is observed rather than assumed, and only a landing
++    // that follows a real interaction with a pointer declines the box.
++    let landAfterPointer = false;
++    const onPointerDown = () => { landAfterPointer = true; };
++    const onKeyDown = () => { landAfterPointer = false; };
++    // The marker exists only while the scripted landing owns the focus. Once the
++    // element blurs, it is removed, so a later keyboard focus on the very same
++    // node cannot inherit a suppressed ring.
++    const scriptedNodes = new Set<HTMLElement>();
++    const clearMarkers = () => {
++      for (const node of scriptedNodes) node.removeAttribute("data-scripted-focus");
++      scriptedNodes.clear();
++    };
++    const onBlur = (event: FocusEvent) => {
++      const target = event.target as HTMLElement | null;
++      if (target && scriptedNodes.has(target)) {
++        target.removeAttribute("data-scripted-focus");
++        scriptedNodes.delete(target);
++      }
++    };
++
+     const focusTarget = () => {
+       let id: string;
+       try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+@@ -15,11 +40,37 @@
        const element = document.getElementById(id);
        if (!element || element === document.activeElement) return;
        if (!element.hasAttribute("tabindex")) element.setAttribute("tabindex", "-1");
-+      // A fresh document has no pointer history, so Chromium's :focus-visible
-+      // heuristic treats this scripted focus as keyboard-like and paints the UA
-+      // default ring around a whole section. That ring is not a keyboard
-+      // affordance: the reader arrived by clicking a CTA, or by opening a link.
-+      // The element still takes focus so a screen reader starts at the heading —
-+      // only the decorative box is declined, and it is declined in CSS through
-+      // this marker rather than by disabling focus-visible for real controls.
-+      // PULSE 7630971435 measured the mechanism; PRISM W21 §5 reported the box.
-+      element.setAttribute("data-scripted-focus", "true");
++      // Only non-interactive landing containers decline the box. If a fragment
++      // ever names a real control, that control keeps its own focus ring: it is
++      // a keyboard stop in its own right, whatever brought the reader there.
++      const interactive = element.matches(
++        "a[href], button, input, select, textarea, summary, [role='button'], [role='link'], [role='tab'], [role='menuitem']",
++      );
++      clearMarkers();
++      if (!interactive && landAfterPointer) {
++        // The UA paints `outline: auto` here because a fresh document has no
++        // pointer history for :focus-visible to reason about — the reader
++        // clicked, so the box around a whole section is decoration, not an
++        // affordance. PULSE 7630971435 / 7632741665 measured both cases.
++        element.setAttribute("data-scripted-focus", "true");
++        scriptedNodes.add(element);
++      }
        element.focus({ preventScroll: true });
++      landAfterPointer = false;
      };
++
++    document.addEventListener("pointerdown", onPointerDown, true);
++    document.addEventListener("keydown", onKeyDown, true);
++    document.addEventListener("focusout", onBlur, true);
      focusTarget();
+     window.addEventListener("hashchange", focusTarget);
+-    return () => window.removeEventListener("hashchange", focusTarget);
++    return () => {
++      document.removeEventListener("pointerdown", onPointerDown, true);
++      document.removeEventListener("keydown", onKeyDown, true);
++      document.removeEventListener("focusout", onBlur, true);
++      window.removeEventListener("hashchange", focusTarget);
++      clearMarkers();
++    };
+   }, []);
+ 
+   return null;
 diff -ruN a/src/data/film-registry.ts b/src/data/film-registry.ts
 --- a/src/data/film-registry.ts
 +++ b/src/data/film-registry.ts

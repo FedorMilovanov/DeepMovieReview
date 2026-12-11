@@ -16,6 +16,10 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const pendingLanding = useRef<(() => void) | null>(null);
+  // A pointer landing and a keyboard landing are different events: only the
+  // pointer one declines the landing box. PULSE 7632741665 corrected my first
+  // version, which declined it for both.
+  const pointerInOutline = useRef(false);
 
   useEffect(() => {
     // Read the section boundaries, not just the most recent observer batch.
@@ -105,10 +109,15 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
           section?.scrollIntoView({ block: "start", inline: "nearest" });
           const heading = headingId ? document.getElementById(headingId) : null;
           if (heading) {
-            // Same reason as HashTarget: the outline moves focus so a screen
-            // reader continues at the heading, but the reader clicked — the UA
-            // ring around an <h2> is decoration, not a keyboard affordance.
-            heading.setAttribute("data-scripted-focus", "true");
+            // Same rule as HashTarget: the box is declined only when the reader
+            // arrived by pointer. Picking an outline entry with the keyboard is
+            // keyboard navigation, and then the landing marker is wanted.
+            // PULSE 7632741665: my first version suppressed it for both.
+            if (pointerInOutline.current) {
+              heading.setAttribute("data-scripted-focus", "true");
+              const drop = () => heading.removeAttribute("data-scripted-focus");
+              heading.addEventListener("blur", drop, { once: true });
+            }
             heading.focus({ preventScroll: true });
           }
         }
@@ -215,6 +224,9 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
             onClick={(event) => {
               // Keep new-tab/window and other modified link activations native.
               if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              // A real click carries pointer intent; keyboard activation does
+              // not (`detail === 0` on Enter/Space activation of a link).
+              pointerInOutline.current = event.detail > 0;
               const hash = event.currentTarget.hash;
               const sameHash = window.location.hash === hash;
               // Repeating the current fragment emits no hashchange. Suppress
