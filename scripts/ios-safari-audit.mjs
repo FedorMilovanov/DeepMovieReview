@@ -202,17 +202,27 @@ async function runNativeGestureOnIndependentSimulator() {
     report.restoredAutomationPreference = automation.original;
     automation = undefined;
   }
-  report.nativeGestureIsolation = { method: "fresh iPhone after SafariDriver", lifecycle: [] };
-  await withFreshGestureSimulator({
-    original: report.device, simulatorApp: report.toolchain.simulatorApp, ci: true,
-    diagnostic: item => {
-      report.nativeGestureIsolation.lifecycle.push(structuredClone(item));
-      if (item.phase === "original-shutdown") report.device.state = "Shutdown";
-    },
-  }, async device => {
-    await runNativeGestureWithOneIsolatedRetry(device, `${gestureDirectory}/independent-device`);
-  });
-  report.nativeGestureIsolation.status = "passed all strict native tests";
+  report.nativeGestureIsolation = { method: "fresh iPhone after SafariDriver", lifecycle: [], status: "in progress" };
+  // Without this the field was only written on success, so a report could not
+  // tell "the isolated run failed" from "the audit never got here": both left
+  // `status` undefined. Measured on run 48849788983, which failed inside this
+  // very call and produced an AggregateError with no status to match it.
+  try {
+    await withFreshGestureSimulator({
+      original: report.device, simulatorApp: report.toolchain.simulatorApp, ci: true,
+      diagnostic: item => {
+        report.nativeGestureIsolation.lifecycle.push(structuredClone(item));
+        if (item.phase === "original-shutdown") report.device.state = "Shutdown";
+      },
+    }, async device => {
+      await runNativeGestureWithOneIsolatedRetry(device, `${gestureDirectory}/independent-device`);
+    });
+    report.nativeGestureIsolation.status = "passed all strict native tests";
+  } catch (error) {
+    report.nativeGestureIsolation.status = "failed";
+    report.nativeGestureIsolation.outcome = String(error?.message ?? error).split("\n")[0].slice(0, 300);
+    throw error;
+  }
 }
 
 function hostSimulatorProcesses() {
