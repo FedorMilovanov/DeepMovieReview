@@ -1,0 +1,62 @@
+{
+  "320": {
+    "steps": [
+      "cta2:/films/the-truman-show?spoilers=minor#truman-article-machine",
+      "direct:full"
+    ],
+    "t1": {
+      "spoilers": "default",
+      "gated": 0
+    },
+    "t2": {
+      "url": "/films/the-truman-show?spoilers=minor",
+      "fullSpoilerText": false,
+      "caustics": true
+    },
+    "t3": {
+      "url": "/films/the-truman-show?spoilers=full",
+      "fullSpoilerText": false
+    },
+    "errors": []
+  },
+  "390": {
+    "steps": [
+      "cta2:/films/the-truman-show?spoilers=minor#truman-article-machine",
+      "direct:full"
+    ],
+    "t1": {
+      "spoilers": "default",
+      "gated": 0
+    },
+    "t2": {
+      "url": "/films/the-truman-show?spoilers=minor",
+      "fullSpoilerText": false,
+      "caustics": true
+    },
+    "t3": {
+      "url": "/films/the-truman-show?spoilers=full",
+      "fullSpoilerText": false
+    },
+    "errors": []
+  },
+  "1440": {
+    "steps": [
+      "cta2:/films/the-truman-show?spoilers=minor#truman-article-machine",
+      "direct:full"
+    ],
+    "t1": {
+      "spoilers": "default",
+      "gated": 0
+    },
+    "t2": {
+      "url": "/films/the-truman-show?spoilers=minor",
+      "fullSpoilerText": false,
+      "caustics": true
+    },
+    "t3": {
+      "url": "/films/the-truman-show?spoilers=full",
+      "fullSpoilerText": false
+    },
+    "errors": []
+  }
+}
