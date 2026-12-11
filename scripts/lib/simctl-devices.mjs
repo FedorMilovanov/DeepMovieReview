@@ -34,6 +34,14 @@ export function listDevicesWithRetry({ run, timeout = 30000, attempts = 2 }) {
         code: error?.code ?? null });
       if (!timedOut || attempt === attempts) {
         error.deviceDiscovery = { attempts: attempt, attemptTimings: made };
+        // Measured on run 48643009482 (head c5682bf): the annotation read only
+        //   spawnSync xcrun ETIMEDOUT  at listDevicesWithRetry (simctl-devices.mjs:21)
+        // so there was no way to tell "the first attempt timed out and the retry
+        // also timed out at 30 s" from "a 1 ms crash". The timings were collected
+        // and attached to the error; like every other `{ cause }` in this code base
+        // they were never printed, because the annotation reports error.message.
+        const spent = made.map(entry => `#${entry.attempt} ${entry.timedOut ? "timeout" : entry.code ?? "error"} after ${entry.elapsedMs} ms`).join(", ");
+        error.message = `${error.message} (device discovery: ${made.length} attempt${made.length === 1 ? "" : "s"} of ${attempts}, ${spent})`;
         throw error;
       }
     }

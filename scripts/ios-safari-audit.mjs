@@ -228,10 +228,21 @@ try {
   // A single ETIMEDOUT here is the CoreSimulator daemon cold-starting, not a
   // broken host: run 48520480164 died on exactly this call. It is a read-only
   // command, so it gets one retry and the recovery is recorded.
-  const discovery = listDevicesWithRetry({ run: execFileSync });
+  // The timing must survive a failure. It used to be assigned from `discovery`
+  // after the call returned, so the run that most needs it - both attempts
+  // timing out - recorded nothing. Measured on run 48643009482: the report had
+  // no deviceDiscoveryTiming at all, only the bare ETIMEDOUT annotation.
+  let discovery;
+  try {
+    discovery = listDevicesWithRetry({ run: execFileSync });
+  } catch (error) {
+    report.deviceDiscoveryTiming = { timeoutMs: 30000, elapsedMs: Math.round(performance.now() - deviceDiscoveryStarted),
+      failed: true, ...(error.deviceDiscovery ?? {}) };
+    throw error;
+  }
   const devices = discovery.devices;
   report.deviceDiscoveryTiming = { timeoutMs: 30000, elapsedMs: Math.round(performance.now() - deviceDiscoveryStarted),
-    attempts: discovery.attempts, recoveredFromTimeout: discovery.recoveredFromTimeout,
+    failed: false, attempts: discovery.attempts, recoveredFromTimeout: discovery.recoveredFromTimeout,
     attemptTimings: discovery.attemptTimings };
   report.availableRuntimes = Object.keys(devices.devices);
   // The list is oldest-first on hosted images; prefer the newest installed iOS
