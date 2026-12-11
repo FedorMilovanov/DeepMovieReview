@@ -18,6 +18,30 @@ const directory = "at-report/ios-safari", gestureDirectory = "at-report/ios-gest
 mkdirSync(directory, { recursive: true });
 mkdirSync(gestureDirectory, { recursive: true });
 const report = { revision: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8", timeout: 10000 }).trim(), results: [], failures: [] };
+// Measured on run 48794858010: the step took 1692 s while `xcodebuild test` was
+// capped at 900 s, so 792 s were spent outside the test - and nothing recorded
+// where. The report carried a `phase` string (the last phase reached) but never
+// how long any phase took, so the largest single block of the job was invisible.
+// markPhase records both, and a failure now names the phase that consumed the
+// time along with every phase before it.
+const phaseTimings = [];
+let phaseName = "start";
+let phaseStarted = performance.now();
+function markPhase(name) {
+  const now = performance.now();
+  phaseTimings.push({ phase: phaseName, elapsedMs: Math.round(now - phaseStarted) });
+  phaseName = name;
+  phaseStarted = now;
+  report.phase = name;
+  report.phaseTimings = phaseTimings;
+  return name;
+}
+function phaseSummary() {
+  const all = [...phaseTimings, { phase: phaseName, elapsedMs: Math.round(performance.now() - phaseStarted) }];
+  const total = all.reduce((sum, entry) => sum + entry.elapsedMs, 0);
+  const longest = all.reduce((a, b) => (b.elapsedMs > a.elapsedMs ? b : a), all[0]);
+  return `${all.map(entry => `${entry.phase} ${Math.round(entry.elapsedMs / 1000)}s`).join(" -> ")} (total ${Math.round(total / 1000)}s, longest: ${longest.phase} at ${Math.round(longest.elapsedMs / 1000)}s)`;
+}
 const evidence = { violations: [], incomplete: [], actions: [], screenshots: [] };
 const newGestureReport = () => ({ revision: report.revision, phase: "not started", failures: ["Native gesture test did not run"],
   results: [{ browser: "ios-safari-simulator", width: 0, route: "/films/the-truman-show/article?spoilers=full",
@@ -267,7 +291,7 @@ try {
   // iOS session needs the booted device; keep driver startup and boot separate.
   safari = await nativeSafari({ platformName: "iOS", "safari:useSimulator": true, "safari:deviceUDID": device.udid }, {
     beforeSession: async () => {
-      report.phase = "booting iPhone Simulator after host driver readiness";
+      markPhase("booting iPhone Simulator after host driver readiness");
       // Bring up the device frontend while SpringBoard is booting, not after
       // waiting for a headless cold boot that may never finish on hosted Intel.
       execFileSync("open", ["-a", simulatorApp, "--args", "-CurrentDeviceUDID", device.udid], { stdio: "inherit", timeout: 30000 });
@@ -304,13 +328,13 @@ try {
       console.log(report.bootLog);
       report.device.state = "Booted";
       report.hostSimulatorProcesses = hostSimulatorProcesses();
-      report.phase = "enabling Simulator Safari Remote Automation";
+      markPhase("enabling Simulator Safari Remote Automation");
       automation = simulatorAutomation(device.udid, { ci: process.env.GITHUB_ACTIONS === "true" });
       report.automationPreference = { original: automation.original, enabled: automation.enabled };
       // This is Safari's actual iOS Settings switch, not a layout/AT simulation.
       // Warm the real app before the driver's internal 30s RWI deadline; never
       // terminate/relaunch it or replay a failed browser scenario.
-      report.phase = "launching real Simulator Safari before RWI discovery";
+      markPhase("launching real Simulator Safari before RWI discovery");
       // Cold app launch is host setup, not the product's interaction deadline.
       // A measured 60s timeout left the real device on SpringBoard (97bf64f).
       // Allow one bounded 120s launch, record its actual cost, never replay it.
@@ -323,7 +347,7 @@ try {
       } finally {
         report.safariLaunchTiming.elapsedMs = Math.round(performance.now() - launchStarted);
       }
-      report.phase = "creating native iOS Safari session";
+      markPhase("creating native iOS Safari session");
     },
     // A simulator Safari that never exposed RWI is restarted for a second
     // session attempt. This repairs host setup only; no product step is redone.
@@ -342,10 +366,10 @@ try {
   // touch actions. All four menu interactions remain mandatory in normal
   // MobileSafari/XCTest, with a stricter passive trusted-event/state oracle.
   // Prove the server is serving before any baseline is fetched from it.
-  report.phase = "waiting for the preview server to serve before the first fetch";
+  markPhase("waiting for the preview server to serve before the first fetch");
   await waitForHostServer("http://127.0.0.1:3213/films");
   for (const route of ["/", "/films", "/films/the-truman-show/article?spoilers=full", "/films/the-truman-show/making"]) {
-    report.phase = `native iOS route ${route}`;
+    markPhase(`native iOS route ${route}`);
     await safari.goto(`http://127.0.0.1:3213${route}`);
     const box = await waitForStableNativeTarget(deadline => safari.execute(`const el=document.querySelector('.menuButton');
       const nav=document.getElementById('site-menu'), r=el?.getBoundingClientRect();
@@ -400,7 +424,7 @@ try {
   // links to. Inspect its settled geometry here. Input on this deep-scrolled
   // page is exercised independently by normal MobileSafari/XCUITest below:
   // SafariDriver on dff4efc delivered zero events for three W3C attempts.
-  report.phase = "native iOS scene support and evidence";
+  markPhase("native iOS scene support and evidence");
   await safari.goto(`http://127.0.0.1:3213${sceneRoute}`);
   const supportSelector = "#scene-truman-sc-day-10909 .filmSceneSupports summary";
   const supportGeometry = await waitForStableNativeTarget(deadline => safari.execute(`const el = document.querySelector(${JSON.stringify(supportSelector)}), wrap = el?.closest('.filmSceneTableWrap');
@@ -421,7 +445,7 @@ try {
   // Close the isolated SafariDriver automation window before XCUITest drives
   // normal MobileSafari. Both the earlier projection checks and this separate
   // native touch + scroll + post-scroll input remain required for the job.
-  report.phase = "closing SafariDriver before independent native gesture test";
+  markPhase("closing SafariDriver before independent native gesture test");
   report.safariVersion = safari.version;
   // close() no longer throws (see native-safari.mjs): a driver that could not be
   // asked to leave is a diagnostic, not a verdict, and it must not discard the
@@ -429,9 +453,15 @@ try {
   const sessionCloseDiagnostic = await safari.close();
   if (sessionCloseDiagnostic) report.sessionCloseDiagnostic = sessionCloseDiagnostic;
   safari = undefined;
-  report.phase = "XCUITest native menus, scroll, scene and spoiler input on independent iPhone";
+  markPhase("XCUITest native menus, scroll, scene and spoiler input on independent iPhone");
   await runNativeGestureOnIndependentSimulator();
 } catch (error) {
+  // Say where the time went. Run 48794858010 spent 1692 s in this step with a
+  // 900 s test ceiling, so 792 s were consumed outside the test and no record
+  // said by what. The summary names every phase, its duration, and the longest,
+  // in the same message that reports the failure.
+  report.phaseTimings = [...phaseTimings, { phase: phaseName, elapsedMs: Math.round(performance.now() - phaseStarted) }];
+  console.error(workflowError(`iOS phase timings: ${phaseSummary()}`, "iOS Safari simulator"));
   // These are bounded, boolean/timing-only samples from the failed passive
   // readiness wait; they do not turn the earlier failure into a passing scan.
   if (error?.nativeTargetDiagnostics) {
