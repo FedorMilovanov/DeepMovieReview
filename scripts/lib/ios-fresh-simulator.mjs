@@ -68,7 +68,19 @@ export async function withFreshGestureSimulator({ original, simulatorApp, ci, di
       diagnostic({ phase: "deleted", udid });
     } catch (error) { cleanupError = error; }
   }
-  if (primaryError && cleanupError) throw new AggregateError([primaryError, cleanupError], "Fresh Simulator test and cleanup both failed");
+  if (primaryError && cleanupError) {
+    // Measured on run 48849788983: the annotation read only
+    //   AggregateError: Fresh Simulator test and cleanup both failed
+    // and neither of the two causes appeared, because the annotation path
+    // prints error.message and AggregateError keeps its reasons in .errors.
+    // Both are needed and they answer different questions: the primary error is
+    // why the run failed, the cleanup error is why the disposable device was
+    // left behind. A message that says "both failed" without either is the
+    // least useful form of a two-failure report.
+    const describe = error => String(error?.message ?? error).split("\n")[0].slice(0, 200);
+    throw new AggregateError([primaryError, cleanupError],
+      `Fresh Simulator test and cleanup both failed: test: ${describe(primaryError)}; cleanup: ${describe(cleanupError)}`);
+  }
   if (primaryError) throw primaryError;
   if (cleanupError) throw cleanupError;
   return result;
