@@ -12,8 +12,24 @@
  * second attempt is a fact about the runner, not a clean first attempt.
  *
  * Only ETIMEDOUT is retried. Any other failure is a real one and is thrown.
+ *
+ * Measured on run 48643009482 (head c5682bf): both 30 s attempts expired and the
+ * step died after 66 s having discovered nothing - 60 s of budget plus 6 s of
+ * process start. The 60 s was the whole discovery allowance on a cold hosted
+ * runner, where every other simctl call in the same job is given far more room:
+ * `simctl shutdown`, `create` and `boot` use 120000 ms and `simctl bootstatus`
+ * uses 480000 ms (ios-fresh-simulator.mjs). A read-only list was the most tightly
+ * bounded call in a job that boots a Simulator.
+ *
+ * 120 s matches the sibling calls rather than raising the ceiling: two attempts
+ * are still required, a hung call is still bounded, and a daemon that never
+ * answers still fails the step. This widens the floor for a cold start; it does
+ * not make a broken host pass.
  */
-export function listDevicesWithRetry({ run, timeout = 30000, attempts = 2 }) {
+// One source of truth: the audit records this number, so it must not be able to
+// drift from the timeout actually used.
+export const SIMCTL_LIST_TIMEOUT_MS = 120000;
+export function listDevicesWithRetry({ run, timeout = SIMCTL_LIST_TIMEOUT_MS, attempts = 2 }) {
   const made = [];
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     const started = performance.now();

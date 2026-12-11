@@ -9,7 +9,7 @@ import { simulatorAutomation } from "./lib/simulator-automation.mjs";
 import { nativeSafari, waitForStableNativeTarget } from "./lib/native-safari.mjs";
 import { runNativeGestureXCTest, shouldRunGestureAfterDriverFailure } from "./lib/ios-xctest-gesture.mjs";
 import { retryableSimulatorCancellation } from "./lib/ios-cancellation-retry.mjs";
-import { listDevicesWithRetry } from "./lib/simctl-devices.mjs";
+import { listDevicesWithRetry, SIMCTL_LIST_TIMEOUT_MS } from "./lib/simctl-devices.mjs";
 import { withFreshGestureSimulator } from "./lib/ios-fresh-simulator.mjs";
 import { parseArticleSectionIds } from "./lib/ios-spoiler-observation.mjs";
 import { workflowError } from "./lib/audit-report.mjs";
@@ -236,12 +236,12 @@ try {
   try {
     discovery = listDevicesWithRetry({ run: execFileSync });
   } catch (error) {
-    report.deviceDiscoveryTiming = { timeoutMs: 30000, elapsedMs: Math.round(performance.now() - deviceDiscoveryStarted),
+    report.deviceDiscoveryTiming = { timeoutMs: SIMCTL_LIST_TIMEOUT_MS, elapsedMs: Math.round(performance.now() - deviceDiscoveryStarted),
       failed: true, ...(error.deviceDiscovery ?? {}) };
     throw error;
   }
   const devices = discovery.devices;
-  report.deviceDiscoveryTiming = { timeoutMs: 30000, elapsedMs: Math.round(performance.now() - deviceDiscoveryStarted),
+  report.deviceDiscoveryTiming = { timeoutMs: SIMCTL_LIST_TIMEOUT_MS, elapsedMs: Math.round(performance.now() - deviceDiscoveryStarted),
     failed: false, attempts: discovery.attempts, recoveredFromTimeout: discovery.recoveredFromTimeout,
     attemptTimings: discovery.attemptTimings };
   report.availableRuntimes = Object.keys(devices.devices);

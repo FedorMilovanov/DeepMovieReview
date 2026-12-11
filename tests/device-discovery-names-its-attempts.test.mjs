@@ -104,3 +104,37 @@ test("a successful discovery is marked as not failed", () => {
   assert.match(AUDIT, /failed: false/, "the success record must be distinguishable from the failure record");
   assert.match(AUDIT, /failed: true/, "and the failure record too");
 });
+
+// --- the timeout floor, measured rather than guessed ------------------------
+
+import { SIMCTL_LIST_TIMEOUT_MS } from "../scripts/lib/simctl-devices.mjs";
+
+const FRESH_SIM = readFileSync(new URL("../scripts/lib/ios-fresh-simulator.mjs", import.meta.url), "utf8");
+
+test("device discovery is not the most tightly bounded simctl call in the job", () => {
+  // Run 48643009482: both 30 s attempts expired, the step died after 66 s having
+  // discovered nothing, while the same job gives `simctl bootstatus` 480 s and
+  // `simctl shutdown/create/boot` 120 s. A read-only list should not be the
+  // least patient call in a job that boots a Simulator.
+  const timeouts = [...FRESH_SIM.matchAll(/simctl[^\n]*timeout:\s*(\d+)/g)].map(m => Number(m[1]));
+  assert.ok(timeouts.length >= 2, "the sibling simctl calls must still carry explicit bounds");
+  const smallestSibling = Math.min(...timeouts);
+  assert.ok(SIMCTL_LIST_TIMEOUT_MS >= smallestSibling,
+    `discovery is bounded at ${SIMCTL_LIST_TIMEOUT_MS} ms but a heavier simctl call gets ${smallestSibling} ms`);
+});
+
+test("the discovery budget is still finite and still retried", () => {
+  // Raising the floor must not turn into an unbounded wait: two attempts and a
+  // real deadline, so a daemon that never answers still fails the step.
+  assert.ok(Number.isFinite(SIMCTL_LIST_TIMEOUT_MS) && SIMCTL_LIST_TIMEOUT_MS <= 300000,
+    "a hung call must still be bounded");
+  const source = readFileSync(new URL("../scripts/lib/simctl-devices.mjs", import.meta.url), "utf8");
+  assert.match(source, /attempts\s*=\s*2\b/, "the retry must stay; one cold start should not need a re-run");
+});
+
+test("the audit reports the timeout it actually used, not a copy of the number", () => {
+  assert.match(AUDIT, /timeoutMs:\s*SIMCTL_LIST_TIMEOUT_MS/,
+    "a hardcoded 30000 in the report would silently disagree with the call");
+  assert.doesNotMatch(AUDIT, /timeoutMs:\s*30000/,
+    "the report must not keep a stale copy of the timeout");
+});

@@ -104,8 +104,18 @@ test("host-side Git revision and CoreSimulator discovery commands are bounded", 
   const discovery = readFileSync(DISCOVERY, "utf8");
   assert.match(discovery, /\["simctl",\s*"list",\s*"devices",\s*"available",\s*"-j"\]/,
     "the helper must run the bounded device list");
-  assert.match(discovery, /timeout:\s*30000|timeout = 30000/,
-    "device discovery must keep its 30 s ceiling");
+  // The number moved from 30 s to 120 s in 7f87de8: on run 48643009482 both 30 s
+  // attempts expired and the step died after 66 s having discovered nothing,
+  // while the same job gives `simctl bootstatus` 480 s. This assertion pins the
+  // property that actually mattered - a finite, explicit bound that cannot drift
+  // silently - rather than the value a cold runner outgrew.
+  assert.match(discovery, /SIMCTL_LIST_TIMEOUT_MS\s*=\s*(\d+)/,
+    "device discovery must declare its ceiling in one named place");
+  const ceiling = Number(/SIMCTL_LIST_TIMEOUT_MS\s*=\s*(\d+)/.exec(discovery)[1]);
+  assert.ok(ceiling > 0 && ceiling <= 300000,
+    `device discovery must stay finite; found ${ceiling} ms`);
+  assert.match(discovery, /timeout = SIMCTL_LIST_TIMEOUT_MS/,
+    "the default must use that ceiling, not a second copy of the number");
   assert.match(discovery, /maxBuffer:\s*4\s*\*\s*1024\s*\*\s*1024/,
     "device discovery must keep its buffer ceiling");
   assert.match(source, /listDevicesWithRetry\(\{\s*run:\s*execFileSync\s*\}\)/,
