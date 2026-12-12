@@ -215,7 +215,11 @@ jobs:
 
           curl --fail --silent --show-error 'http://127.0.0.1:3210/films/the-truman-show?spoilers=FULL' > /tmp/truman-full.html
           grep -Fq 'Труман Бёрбанк' /tmp/truman-full.html
-          grep -Fq 'Труман и Мэрил: брак как контракт' /tmp/truman-full.html
+          # W29 renamed the relationship module's heading in the canonical scene
+          # inventory: the article now prints "брак внутри шоу". This gate asserts the
+          # rendered page, so it must assert what the page prints today — otherwise the
+          # job reddens on a change that is correct and the failure reads as a leak.
+          grep -Fq 'Труман и Мэрил: брак внутри шоу' /tmp/truman-full.html
           grep -Fq 'Уйти или остаться' /tmp/truman-full.html
 
           curl --fail --silent --show-error http://127.0.0.1:3210/films/the-fast-and-the-furious > /tmp/fast-draft.html
