@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { captureSimulatorScreenshot } from "../scripts/lib/simulator-screenshot.mjs";
 
 // Measured on run 48877990241 (head c4765c3), job Native iOS Safari:
@@ -42,8 +43,13 @@ test("an exhausted capture names the device and the file", () => {
     catch (e) { return e; }
   })();
   assert.ok(error, "the capture must fail");
-  assert.match(error.message, new RegExp(UDID), "the device must be named");
-  assert.match(error.message, new RegExp(FILE.replace(/[/.]/g, "\\$&")), "the file must be named");
+  // Assert with includes(), never `new RegExp(<dynamic string>)`: CodeQL's
+  // js/regex-injection query reports a RegExp built from a variable as a finding,
+  // and this repository's Full CodeQL gate fails closed on any finding
+  // (scripts/check-full-codeql.mjs, `results.length === 0`). Run 48918858881
+  // failed exactly there on the first version of this line.
+  assert.ok(error.message.includes(UDID), "the device must be named");
+  assert.ok(error.message.includes(FILE), "the file must be named");
 });
 
 test("both attempts and their cost appear", () => {
@@ -94,4 +100,18 @@ test("a non-timeout command failure is not retried and is labelled", () => {
   assert.match(error.message, /1 attempt of 2/);
   assert.match(error.message, /only ETIMEDOUT is transient/, "the reason it was not retried must be stated");
   assert.match(error.message, /ENOENT/);
+});
+
+test("the assertions themselves avoid the CodeQL regex-injection finding", () => {
+  // scripts/check-full-codeql.mjs fails closed on any SARIF result, and
+  // js/regex-injection fires on `new RegExp(x)` where x is not a literal. This
+  // test is a guard against reintroducing the pattern that broke run 48918858881,
+  // which is a cheaper check than a 12-minute CI round trip to rediscover it.
+  const source = readFileSync(new URL(import.meta.url), "utf8");
+  const code = source
+    .split("\n")
+    .filter(line => !line.trimStart().startsWith("//"))
+    .join("\n");
+  assert.ok(!/new RegExp\(/.test(code),
+    "assert with includes(): a RegExp built from a variable is a CodeQL finding here");
 });
