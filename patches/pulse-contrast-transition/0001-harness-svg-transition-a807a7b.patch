@@ -1,0 +1,83 @@
+diff --git a/scripts/lib/contrast-calibration.mjs b/scripts/lib/contrast-calibration.mjs
+index a848cfe..40388fc 100644
+--- a/scripts/lib/contrast-calibration.mjs
++++ b/scripts/lib/contrast-calibration.mjs
+@@ -26,6 +26,10 @@ export async function calibrateRenderedContrast(browser, directory, name) {
+     { name: "vertical-own-scrollport", html: '<div id="target" style="height:25px;width:130px;overflow-y:auto;color:white;background:black">One two three four five</div>', pass: true, verticalSelector: "#target", initialVerticalScroll: 3, mustMeasure: true, mustVerticalMove: 1 },
+     { name: "vertical-clipped", html: '<div id="viewport" style="height:90px;width:300px;overflow-y:hidden"><div style="height:160px"></div><span id="target" style="color:white;background:black">Clipped target</span><div style="height:180px"></div></div>', pass: false, mustRemainMissing: true },
+     { name: "vertical-own-clipped", html: '<div id="target" style="height:25px;width:130px;overflow-y:hidden;color:white;background:black">One two three four five</div>', pass: false, mustRemainMissing: true },
++    // Same SVG fill transition and active delay as the movie tag in PR #184.
++    // Pair with low contrast so a broken mask cannot turn into a false pass.
++    { name: "svg-fill-transition-high", html: '<style>.movieTag{fill:rgb(145,185,209);transition:fill .55s ease}.movieTag.active{transition-delay:.30s}</style><svg width="350" height="80"><text id="target" class="movieTag active" x="5" y="45" style="font-size:30px;transition-property:fill !important">MASK CHECK</text></svg>', pass: true, mustMeasure: true, verifyTransition: true },
++    { name: "svg-fill-transition-low", html: '<style>body{background:#eee!important}.movieTag{fill:rgb(145,185,209);transition:fill .55s ease}.movieTag.active{transition-delay:.30s}</style><svg width="350" height="80"><text id="target" class="movieTag active" x="5" y="45" style="font-size:30px;transition-property:fill !important">MASK CHECK</text></svg>', pass: false, mustMeasure: true, mustFailContrast: true, verifyTransition: true },
+     { name: "transitioned-text-mask", html: '<p id="target" style="color:white;background:black;transition:all 0.01ms">Deferred text paint must settle</p>', pass: true },
+     { name: "moving-high-contrast", html: '<div style="height:2000px"></div><p id="target" style="color:white;background:black">Moving text must settle before the paired capture</p><script>addEventListener("scroll",()=>document.querySelector("#target").animate([{transform:"translateY(40px)"},{transform:"translateY(0)"}],{duration:700}),{once:true})</script>', pass: true, bounded: true, mustMeasure: true },
+     { name: "moving-low-contrast", html: '<div style="height:2000px"></div><p id="target" style="color:white;background:#eee">Moving text must still fail on a pale background</p><script>addEventListener("scroll",()=>document.querySelector("#target").animate([{transform:"translateY(40px)"},{transform:"translateY(0)"}],{duration:700}),{once:true})</script>', pass: false, bounded: true, mustMeasure: true },
+@@ -69,12 +73,30 @@ export async function calibrateRenderedContrast(browser, directory, name) {
+           return bytes;
+         };
+       }
++      const transitionBefore = fixture.verifyTransition ? await page.locator("#target").evaluate(element => ({
++        value: element.style.getPropertyValue("transition-property"), priority: element.style.getPropertyPriority("transition-property"),
++        computed: getComputedStyle(element).transition, fill: getComputedStyle(element).fill,
++      })) : null;
+       const assessment = await renderedContrast(page, [{ target: ["#target"] }], `${directory}/calibration-pairs`, `${name}-${fixture.name}`, {
+         restrictToTargetBounds: fixture.bounded, ...(fixture.warmup === undefined ? {} : { warmupFirstCapture: fixture.warmup }),
+       });
+       receipt.actions.push({ label: `Synthetic harness only: ${fixture.name}`, expectedPass: fixture.pass, assessment });
+       writeFileSync(file, JSON.stringify(receipt, null, 2));
+       assert.equal(assessment.pass, fixture.pass, `${name}: calibration ${fixture.name}`);
++      if (fixture.verifyTransition) {
++        const after = await page.locator("#target").evaluate(element => ({
++          value: element.style.getPropertyValue("transition-property"), priority: element.style.getPropertyPriority("transition-property"),
++          computed: getComputedStyle(element).transition, fill: getComputedStyle(element).fill,
++        }));
++        assert.deepEqual(after, transitionBefore, `${name}: ${fixture.name} must restore paint and transition`);
++        assert.ok(!assessment.maskValidation.some(item => item.unmasked?.length), `${name}: ${fixture.name} left foreground paint`);
++        const transitionResumes = await page.locator("#target").evaluate(async element => {
++          element.style.fill = "rgb(255, 255, 255)";
++          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
++          return element.getAnimations().some(animation => animation.transitionProperty === "fill");
++        });
++        assert.ok(transitionResumes, `${name}: ${fixture.name} must still animate a subsequent fill change`);
++      }
+       if (fixture.mustMeasure) assert.ok(assessment.ranges.some(range => Number.isFinite(range.minimum) && !range.issues.length),
+         `${name}: ${fixture.name} must actually measure the settled background`);
+       if (fixture.mustMove) {
+diff --git a/scripts/lib/rendered-contrast.mjs b/scripts/lib/rendered-contrast.mjs
+index 328b50c..abe204a 100644
+--- a/scripts/lib/rendered-contrast.mjs
++++ b/scripts/lib/rendered-contrast.mjs
+@@ -21,8 +21,12 @@ export function maskTextPaint(s) {
+   for (const element of elements) for (let parent = element; parent; parent = parent.parentElement) {
+     if (getComputedStyle(parent).textDecorationLine !== "none") decorations.add(parent);
+   }
+-  s.saved = [...new Set([...elements, ...decorations])].map(element => ({ element, properties: ["-webkit-text-fill-color", "text-shadow", "fill", "text-decoration-color", "visibility"].map(name => ({ name, value: element.style.getPropertyValue(name), priority: element.style.getPropertyPriority(name) })) }));
++  s.saved = [...new Set([...elements, ...decorations])].map(element => ({ element, properties: ["-webkit-text-fill-color", "text-shadow", "fill", "text-decoration-color", "visibility", "transition-property"].map(name => ({ name, value: element.style.getPropertyValue(name), priority: element.style.getPropertyPriority(name) })) }));
+   for (const { element } of s.saved) {
++    // Prevent the mask itself from starting a foreground transition, including
++    // author !important rules. Preserve the original inline declaration below.
++    element.style.setProperty("transition-property", "none", "important");
++    element.getBoundingClientRect?.(); // commit the transition override first
+     if (decorations.has(element)) element.style.setProperty("text-decoration-color", "transparent");
+     if (!elements.has(element)) continue;
+     element.style.setProperty("-webkit-text-fill-color", "transparent");
+@@ -31,8 +35,16 @@ export function maskTextPaint(s) {
+   }
+ }
+ export function restoreTextPaint(s) {
+-  for (const { element, properties } of s.saved) for (const { name, value, priority } of properties) {
+-    if (value) element.style.setProperty(name, value, priority); else element.style.removeProperty(name);
++  for (const { element, properties } of s.saved) {
++    // Restore paint while transitions are still disabled, otherwise removing the
++    // temporary mask starts a second transition from transparent to foreground.
++    for (const { name, value, priority } of properties.filter(property => property.name !== "transition-property")) {
++      if (value) element.style.setProperty(name, value, priority); else element.style.removeProperty(name);
++    }
++    element.getBoundingClientRect?.(); // commit restored paint before re-enabling transitions
++    const transition = properties.find(property => property.name === "transition-property");
++    if (transition.value) element.style.setProperty(transition.name, transition.value, transition.priority);
++    else element.style.removeProperty(transition.name);
+   }
+   s.saved = [];
+ }
