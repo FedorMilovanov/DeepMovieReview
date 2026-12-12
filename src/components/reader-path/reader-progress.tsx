@@ -57,7 +57,7 @@ function readSnapshot(slug: string): ReaderProgressState | null {
   }
 }
 
-function writeSnapshot(
+export function writeSnapshot(
   slug: string,
   value: ReaderProgressState | null
 ): void {
@@ -75,21 +75,67 @@ function writeSnapshot(
     // sessionStorage может быть недоступен (private mode, квота) —
     // прогресс просто не сохраняется, функционал чтения не ломается.
   }
+
+  // Уведомляем подписчиков о изменении хранилища для данного slug.
+  const subs = subscribers.get(slug);
+  if (subs) {
+    subs.forEach((fn) => fn());
+  }
 }
+
+/** Реестр подписчиков по slug для уведомления об изменении sessionStorage. */
+const subscribers = new Map<string, Set<() => void>>();
+
+/**
+ * Кэш последнего снэпшота для стабильности ссылки: useSyncExternalStore
+ * требует, чтобы повторный вызов getSnapshot возвращал ту же ссылку,
+ * если данные не изменились (Object.is сравнение).
+ */
+let cachedSnapshot: ReaderProgressState | null = null;
+let cachedSlug: string | null = null;
 
 /**
  * Hook для использования прогресса чтения.
- * Возвращает сохранённое состояние и функцию сохранения.
+ * Возвращает сохранённое состояние (снэпшот с стабильной ссылкой).
+ * Запись ведётся через отдельную функцию writeSnapshot(slug, value).
  */
 export function useReaderProgress(slug: string) {
-  const getSnapshot = useCallback(() => readSnapshot(slug), [slug]);
+  const getSnapshot = useCallback((): ReaderProgressState | null => {
+    const raw = readSnapshot(slug);
+    // Возвращаем кэшированную ссылку, если данные не изменились.
+    if (
+      cachedSlug === slug &&
+      cachedSnapshot &&
+      raw &&
+      cachedSnapshot.sectionId === raw.sectionId &&
+      cachedSnapshot.scrollY === raw.scrollY &&
+      cachedSnapshot.updatedAt === raw.updatedAt
+    ) {
+      return cachedSnapshot;
+    }
+    cachedSlug = slug;
+    cachedSnapshot = raw;
+    return raw;
+  }, [slug]);
+
   const subscribe: (callback: () => void) => () => void = useCallback(
-    () => {
+    (onStoreChange: () => void) => {
       // sessionStorage не émits change-события внутри одной вкладки.
-      // Внешняя запись через writeSnapshot вызывается из useEffect напрямую.
-      return () => {};
+      // Внешняя запись через writeSnapshot вызывает onStoreChange напрямую.
+      let subs = subscribers.get(slug);
+      if (!subs) {
+        subs = new Set();
+        subscribers.set(slug, subs);
+      }
+      subs.add(onStoreChange);
+      return () => {
+        subs.delete(onStoreChange);
+        if (subs.size === 0) {
+          subscribers.delete(slug);
+        }
+      };
     },
-    []
+    [slug]
   );
 
   const snapshot = useSyncExternalStore(subscribe, getSnapshot);

@@ -1,7 +1,7 @@
 /**
  * SpoilerThreshold — изолированный прототип «порога спойлеров» внутри статьи.
  *
- * Назначение: показывает заголовки скрытых секций с их уровнями спойлеров,
+ * Назначение: показывает нейтральные метки скрытых секций с их уровнями спойлеров,
  * предлагает кнопку «Читать всё, включая финал». Не меняет спойлер-модель —
  * кнопка просто переводит URL на ?spoilers=full, серверная фильтрация остаётся.
  *
@@ -13,7 +13,7 @@
 
 export interface SpoilerSection {
   id: string;
-  heading: string;
+  levelLabel: string;
   spoilerLevel: "NONE" | "MINOR" | "MAJOR" | "ENDING" | "FULL";
 }
 
@@ -55,9 +55,11 @@ export function SpoilerThreshold({
           </span>
         </p>
         <ul className="spoilerThreshold__list">
-          {hiddenSections.map((section) => (
+          {hiddenSections.map((section, index) => (
             <li key={section.id} className="spoilerThreshold__item">
-              <span className="spoilerThreshold__heading">{section.heading}</span>
+              <span className="spoilerThreshold__heading">
+                Раздел {index + 1}
+              </span>
               <span className="spoilerThreshold__level">
                 {SPOILER_LABELS[section.spoilerLevel] || section.spoilerLevel}
               </span>
@@ -72,7 +74,7 @@ export function SpoilerThreshold({
           Читать всё, включая финал
         </button>
         <p className="spoilerThreshold__note">
-          Следующий уровень:{nextHiddenLevel ? ` {nextHiddenLevel}` : " нет"}
+          Следующий уровень:{nextHiddenLevel ? ` ${nextHiddenLevel}` : " нет"}
         </p>
       </div>
     </section>

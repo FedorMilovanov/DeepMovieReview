@@ -11,12 +11,15 @@
  */
 
 import Link from "next/link";
+import styles from "./reader-entry-cta.module.css";
 
 export interface ReaderEntryCTAProps {
   filmSlug: string;
   filmTitle: string;
   premise: string;
   firstFrameSrc?: string;
+  // Альтернативный текст кадра должен поставляться из зарегистрированной
+  // записи ассета/происхождения (provenance record), а не изобретаться здесь.
   firstFrameAlt?: string;
 }
 
@@ -25,35 +28,32 @@ export function ReaderEntryCTA({
   filmTitle,
   premise,
   firstFrameSrc,
-  firstFrameAlt = `Кадр из фильма «${filmTitle}»`,
+  firstFrameAlt,
 }: ReaderEntryCTAProps) {
   return (
-    <section
-      className="readerEntryCTA"
-      aria-label="Вход в разбор фильма"
-    >
-      <div className="readerEntryCTA__wrapper">
-        <div className="readerEntryCTA__text">
-          <h2 className="readerEntryCTA__heading">Начните с разбора</h2>
-          <p className="readerEntryCTA__premise">{premise}</p>
+    <section className={styles.readerEntryCTA} aria-label="Вход в разбор фильма">
+      <div className={styles.wrapper}>
+        <div className={styles.text}>
+          <h2 className={styles.heading}>Начните с разбора</h2>
+          <p className={styles.premise}>{premise}</p>
           <Link
             href={`/films/${filmSlug}/article`}
-            className="readerEntryCTA__button"
+            className={styles.button}
           >
             Читать разбор «{filmTitle}»
           </Link>
         </div>
         {firstFrameSrc && (
-          <figure className="readerEntryCTA__frame">
+          <figure className={styles.frame}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={firstFrameSrc}
-              alt={firstFrameAlt}
+              alt={firstFrameAlt ?? ""}
               loading="lazy"
               width="480"
               height="270"
             />
-            <figcaption className="readerEntryCTA__frameCaption">
+            <figcaption className={styles.frameCaption}>
               Первая точка входа — кадр из фильма
             </figcaption>
           </figure>
