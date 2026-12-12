@@ -16,6 +16,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const GESTURE = new URL("../scripts/lib/ios-xctest-gesture.mjs", import.meta.url);
+const AUDIT = new URL("../scripts/ios-safari-audit.mjs", import.meta.url);
+const DISCOVERY = new URL("../scripts/lib/simctl-devices.mjs", import.meta.url);
 
 test("the captured xcodebuild tail is printed, not only stored", () => {
   const source = readFileSync(GESTURE, "utf8");
@@ -70,4 +72,55 @@ test("the XCTest ceiling fits inside the job budget with room to report", () => 
   // The audit can take the isolated retry path, so count the ceiling twice.
   assert.ok(everythingElse + 2 * ceilingMinutes + publishingAfter <= cap,
     `${ceilingMinutes} min ceiling counted twice does not fit the ${cap} min job cap`);
+});
+
+test("the XCTest ceiling is above every ceiling measured to be insufficient", () => {
+  // The check above is an upper bound only: it is satisfied by 8, 11 and 15
+  // minutes alike, so by itself it silently permits shrinking the ceiling until
+  // the test can never pass. Verified by mutation: setting 15 -> 8 minutes keeps
+  // all three tests green.
+  //
+  // The lower bound is evidence, not taste. docs/90 records a ceiling of
+  // 660000 ms (11 min) ending in BUILD INTERRUPTED while still preparing the
+  // UI-test runner frameworks - the suite had not begun. docs/92 records 660000
+  // ms interrupting the suite after testNativeScrollAndRail. A ceiling that has
+  // measurably killed the run before completion twice cannot be the ceiling.
+  const source = readFileSync(GESTURE, "utf8");
+  const ceilingMinutes = Number(source.match(/const timeoutMs = (\d+) \* 60 \* 1000;/)?.[1]);
+  assert.ok(Number.isFinite(ceilingMinutes), "the XCTest ceiling must be readable as whole minutes");
+  const MEASURED_INSUFFICIENT_MINUTES = 11; // 660000 ms, docs/90 and docs/92
+  assert.ok(ceilingMinutes > MEASURED_INSUFFICIENT_MINUTES,
+    `a ${ceilingMinutes} min ceiling is not above the ${MEASURED_INSUFFICIENT_MINUTES} min ` +
+    "ceiling that already killed the run twice before the suite finished");
+});
+test("host-side Git revision and CoreSimulator discovery commands are bounded", () => {
+  const source = readFileSync(AUDIT, "utf8");
+  assert.match(source, /execFileSync\("git",\s*\["rev-parse",\s*"HEAD"\],\s*\{[^}]*timeout:\s*10000/,
+    "the git revision probe must stay bounded");
+
+  // Device discovery moved into a helper so a cold-start timeout can be retried
+  // once, but it must not escape the bound by moving: the 30 s deadline and the
+  // 4 MB buffer are still required, and the audit must still use the helper.
+  const discovery = readFileSync(DISCOVERY, "utf8");
+  assert.match(discovery, /\["simctl",\s*"list",\s*"devices",\s*"available",\s*"-j"\]/,
+    "the helper must run the bounded device list");
+  // The number moved from 30 s to 120 s in 7f87de8: on run 48643009482 both 30 s
+  // attempts expired and the step died after 66 s having discovered nothing,
+  // while the same job gives `simctl bootstatus` 480 s. This assertion pins the
+  // property that actually mattered - a finite, explicit bound that cannot drift
+  // silently - rather than the value a cold runner outgrew.
+  assert.match(discovery, /SIMCTL_LIST_TIMEOUT_MS\s*=\s*(\d+)/,
+    "device discovery must declare its ceiling in one named place");
+  const ceiling = Number(/SIMCTL_LIST_TIMEOUT_MS\s*=\s*(\d+)/.exec(discovery)[1]);
+  assert.ok(ceiling > 0 && ceiling <= 300000,
+    `device discovery must stay finite; found ${ceiling} ms`);
+  assert.match(discovery, /timeout = SIMCTL_LIST_TIMEOUT_MS/,
+    "the default must use that ceiling, not a second copy of the number");
+  assert.match(discovery, /maxBuffer:\s*4\s*\*\s*1024\s*\*\s*1024/,
+    "device discovery must keep its buffer ceiling");
+  assert.match(source, /listDevicesWithRetry\(\{\s*run:\s*execFileSync\s*\}\)/,
+    "the audit must discover devices through the bounded, retrying helper");
+  // The unguarded inline form is what turned a cold start into a dead job.
+  assert.doesNotMatch(source, /execFileSync\("xcrun",\s*\["simctl",\s*"list"/,
+    "an unbounded or single-attempt inline discovery call must not come back");
 });

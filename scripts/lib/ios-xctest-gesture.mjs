@@ -6,6 +6,7 @@ import { createWriteStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rm
 import { resolve, join } from "node:path";
 import { tmpdir } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
+import { workflowError } from "./audit-report.mjs";
 import { promisify } from "node:util";
 import { nativeArticlePath, nativeMenuRoutes, nativeMenuStages, nativeScenePath, selectNativeGestureAttachments, startNativeObservationProxy,
   validateNativeGestureTrace, validateNativeMenuSequence, validateNativeMenuTrace, validateNativeSceneTrace, validateNativeSpoilerTrace, validateXCTestSummary } from "./ios-gesture-probe.mjs";
@@ -25,15 +26,61 @@ export function validateNativeRouteMarker(html, marker) {
 // Preserve the exact failing baseline and nested fetch cause. Never retry or
 // accept cached/synthetic HTML when an independent production response fails.
 export const NATIVE_BASELINE_TIMEOUT_MS = 60000;
-export async function nativeBaselineHtml(url, { request = fetch } = {}) {
-  try {
-    const response = await request(url, { signal: AbortSignal.timeout(NATIVE_BASELINE_TIMEOUT_MS) });
-    assert.equal(response.status, 200, `Native baseline must be a real response: ${url}`);
-    assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
-    return await response.text();
-  } catch (cause) {
-    throw new Error(`Native HTML baseline failed: ${url}`, { cause });
+// How long a baseline fetch may keep hitting a refused connection before it is a
+// real failure. `next start` puts the listening socket up long before it can
+// serve, so a single attempt that lands in that window is a race, not a defect.
+export const NATIVE_BASELINE_ATTEMPTS = 20;
+export const NATIVE_BASELINE_RETRY_MS = 300;
+// Retry ONLY a connection-level failure. A 500, a non-HTML body or a missing
+// marker is a real answer from a live server and must fail on the first attempt,
+// exactly as before.
+const refused = cause => ["ECONNREFUSED", "ECONNRESET", "ECONNABORTED", "UND_ERR_SOCKET", "EAI_AGAIN"].includes(cause?.cause?.code ?? cause?.code);
+// `{ cause }` is preserved for programmatic readers, but the annotation only
+// ever shows error.message, so the reason has to be in the text as well.
+// A barrier URL carries a token that is a capability for the loopback proxy.
+// It must not travel into an annotation: those are readable by anyone watching
+// the pull request, and the run that made this necessary (48780366554) printed
+// ?token=REDACTED-FIXTURE-NOT-A-SECRET verbatim. Everything else about the
+// URL is exactly what triage needs, so redact the value and keep the shape.
+export function redactBarrierToken(text) {
+  return String(text ?? "").replace(/([?&]token=)[^&\s"')\]}]+/g, "$1<redacted>");
+}
+
+export function describeCause(cause) {
+  if (!cause) return "no cause captured";
+  const code = cause?.cause?.code ?? cause?.code;
+  const message = cause?.cause?.message ?? cause?.message ?? String(cause);
+  return code ? `${code}: ${message}` : message;
+}
+export async function nativeBaselineHtml(url, { request = fetch,
+  attempts = NATIVE_BASELINE_ATTEMPTS, retryMs = NATIVE_BASELINE_RETRY_MS } = {}) {
+  let lastRefusal;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      const response = await request(url, { signal: AbortSignal.timeout(NATIVE_BASELINE_TIMEOUT_MS) });
+      assert.equal(response.status, 200, `Native baseline must be a real response: ${url}`);
+      assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
+      return await response.text();
+    } catch (cause) {
+      // An assertion from inside the try above means the server answered and the
+      // answer was wrong; that is never retried.
+      if (cause?.code === "ERR_ASSERTION" || !refused(cause)) {
+        // Measured on run 48479524981: the annotation read
+        //   Native HTML baseline failed: http://127.0.0.1:3213/films/
+        //     the-truman-show?spoilers=full
+        // with no reason at all. The cause was attached and never printed,
+        // because the annotation path reports error.message. A named URL and no
+        // reason is exactly the shape this work exists to remove.
+        throw new Error(`Native HTML baseline failed: ${url} (${describeCause(cause)})`, { cause });
+      }
+      lastRefusal = cause;
+      if (attempt < attempts) await new Promise(resolve => setTimeout(resolve, retryMs));
+    }
   }
+  // Exhausted: the server never accepted a connection. Report that as itself,
+  // with the original cause preserved rather than flattened.
+  throw new Error(`Native HTML baseline failed: ${url} (no connection after ${attempts} attempts over ${attempts * retryMs} ms; last: ${describeCause(lastRefusal)})`,
+    { cause: lastRefusal });
 }
 async function routeMarkerBaseline(base, route, marker) {
   validateNativeRouteMarker(await nativeBaselineHtml(`${base}${route}`), marker);
@@ -292,10 +339,31 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
     //
     // Fifteen minutes is the largest sensible value that keeps the job's own
     // declared worst case inside its cap: the audit can take the isolated retry
-    // path, so tests/ci-ios-budget.test.mjs counts TWO attempts — 2 x (480 s
-    // boot + this + 5 s grace) + 900 s overhead = 62 of the job's 75 minutes.
-    // The hard limit is 21.9 min, which would leave no room for the publish
-    // steps that run even when the audit fails.
+    // path, so the worst case counts TWO attempts — 2 x (480 s boot + this +
+    // 5 s grace) + 900 s overhead = 62 minutes.
+    //
+    // Corrected 2026-12-10: this comment used to cite a budget test under
+    // tests/ that does not exist, and to quote a job budget of seventy-five
+    // minutes. The real cap is the one declared by job `native-ios` in ci.yml:
+    // timeout-minutes 50.
+    // A comment that cites a test which is not there is false evidence, so the
+    // arithmetic above is now checked by
+    // tests/ios-job-budget-cites-real-evidence.test.mjs against the real cap in
+    // ci.yml instead of a remembered one.
+    //
+    // The ordinary path - one boot, one test - is 38 minutes, which fits.
+    //
+    // The two-attempt path does not fit, and saying so is the point: 2 x
+    // (480 s boot + this + 5 s grace) + 900 s overhead is 61 minutes against a
+    // 50 minute cap, so a run that took the isolated retry would overrun by 11
+    // minutes. That retry requires xcodebuild exit 65 with timedOut:false and
+    // exactly one specific assertion (ios-cancellation-retry.mjs); every failure
+    // observed on this branch was timedOut:true with SIGTERM or SIGKILL, so it
+    // has never fired. If those criteria ever widen, the job dies with no
+    // evidence - which is why this is written down rather than left implicit.
+    //
+    // The hard limit for `xcodebuild` alone is 21.9 min, which would leave no
+    // room for the publish steps that run even when the audit fails.
     //
     // This retries no input, asserts nothing less, and still fails closed at the
     // ceiling. It is a measurement replacing a guess: a nil-touching timeout
@@ -318,6 +386,14 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
       console.error(`::group::xcodebuild tail (${run.timedOut ? `timed out at ${timeoutMs} ms` : `exit ${run.code}`})`);
       console.error(run.tail || "(no xcodebuild output captured)");
       console.error("::endgroup::");
+      // A step log is not readable from where this failure is triaged: the
+      // job log endpoint redirects to blob storage and returns no body here,
+      // and `gh run view --log` prints nothing. Measured on run 48552518365:
+      // the annotation carried "XCUITest failed or timed out: {...}" and none
+      // of the tail above, although it had been printed. An annotation is the
+      // one channel that survives, so the reason for the timeout goes there
+      // too - escaped through workflowError so newlines cannot split it.
+      console.error(workflowError(`xcodebuild ${run.timedOut ? `timed out at ${timeoutMs} ms` : `exit ${run.code}`}; tail: ${redactBarrierToken(run.tail || "(no xcodebuild output captured)").slice(-1500)}`, "iOS Safari simulator"));
     }
     assert.equal(run.code, 0,
       `XCUITest failed or timed out: ${JSON.stringify({ code: run.code, signal: run.signal, timedOut: run.timedOut, timeoutMs })}`);
@@ -395,6 +471,32 @@ export async function runNativeGestureXCTest({ device, directory, report, eviden
         const result = await exec("xcrun", ["xcresulttool", "get", "test-results", "summary", "--path", bundle], { timeout: 60000, maxBuffer: 4 * 1024 * 1024 });
         report.xctestSummary = JSON.parse(result.stdout);
       } catch (error) { report.summaryDiagnostic = error.message; }
+    }
+    // The summary holds the failing assertion's own words, and on the failure
+    // path it was collected only into summary.json - an artifact in blob
+    // storage that is not always reachable from where the failure is read.
+    // Measured on run 48526216871: the annotation said only
+    //   XCUITest failed or timed out: {"code":65,...,"timedOut":false}
+    // which names no assertion at all. Print it before the process exits, the
+    // same way the xcodebuild tail is printed before its assert.
+    if (primaryError && report.xctestSummary) {
+      const failures = report.xctestSummary.testFailures ?? [];
+      console.error("::group::XCTest failing assertions");
+      for (const failure of failures) {
+        console.error(`${failure.testName ?? "(unnamed test)"}: ${failure.failureText ?? "(no failure text)"}`);
+      }
+      if (!failures.length) console.error("(summary reported no testFailures)");
+      const tally = `result: ${report.xctestSummary.result ?? "(none)"}, ` +
+        `total ${report.xctestSummary.totalTestCount ?? "?"}, failed ${report.xctestSummary.failedTests ?? "?"}`;
+      console.error(tally);
+      console.error("::endgroup::");
+      // Same reason as the tail above: the annotation is the channel that is
+      // actually readable after the run, so the assertion's own words belong in
+      // it rather than only in a log nobody can fetch.
+      const named = failures.length
+        ? failures.map(f => `${f.testName ?? "(unnamed test)"}: ${f.failureText ?? "(no failure text)"}`).join(" | ")
+        : "(summary reported no testFailures)";
+      console.error(workflowError(`XCTest assertions: ${redactBarrierToken(named).slice(-1500)}; ${redactBarrierToken(tally)}`, "iOS Safari simulator"));
     }
     if (primaryError && existsSync(bundle) && !existsSync(attachments)) {
       try { await exec("xcrun", ["xcresulttool", "export", "attachments", "--path", bundle, "--output-path", attachments], { timeout: 60000 }); }
