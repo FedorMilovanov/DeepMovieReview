@@ -1,0 +1,213 @@
+{
+  "chromium": "158.0.8127.0",
+  "out": [
+    {
+      "reducedMotion": "no-preference",
+      "focused": {
+        "ms": 50,
+        "top": 4802,
+        "bottom": 4900,
+        "scrollY": 21,
+        "active": true,
+        "outline": "auto",
+        "visible": false
+      },
+      "visible": {
+        "ms": 633,
+        "top": 706,
+        "bottom": 804,
+        "scrollY": 4083,
+        "active": true,
+        "outline": "auto",
+        "visible": true
+      },
+      "selected": [
+        {
+          "ms": 0,
+          "top": 4823,
+          "bottom": 4921,
+          "scrollY": 0,
+          "active": false,
+          "outline": "none",
+          "visible": false
+        },
+        {
+          "ms": 100,
+          "top": 4722,
+          "bottom": 4820,
+          "scrollY": 101,
+          "active": true,
+          "outline": "auto",
+          "visible": false
+        },
+        {
+          "ms": 300,
+          "top": 2676,
+          "bottom": 2774,
+          "scrollY": 2147,
+          "active": true,
+          "outline": "auto",
+          "visible": false
+        },
+        {
+          "ms": 500,
+          "top": 1148,
+          "bottom": 1246,
+          "scrollY": 3675,
+          "active": true,
+          "outline": "auto",
+          "visible": false
+        },
+        {
+          "ms": 700,
+          "top": 573,
+          "bottom": 671,
+          "scrollY": 4216,
+          "active": true,
+          "outline": "auto",
+          "visible": true
+        },
+        {
+          "ms": 1000,
+          "top": 296,
+          "bottom": 394,
+          "scrollY": 4493,
+          "active": true,
+          "outline": "auto",
+          "visible": true
+        },
+        {
+          "ms": 1500,
+          "top": 277,
+          "bottom": 375,
+          "scrollY": 4512,
+          "active": true,
+          "outline": "auto",
+          "visible": true
+        },
+        {
+          "ms": 2000,
+          "top": 277,
+          "bottom": 375,
+          "scrollY": 4512,
+          "active": true,
+          "outline": "auto",
+          "visible": true
+        },
+        {
+          "ms": 2500,
+          "top": 277,
+          "bottom": 375,
+          "scrollY": 4512,
+          "active": true,
+          "outline": "auto",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "reducedMotion": "reduce",
+      "focused": {
+        "ms": 50,
+        "top": 311,
+        "bottom": 409,
+        "scrollY": 4478,
+        "active": true,
+        "outline": "auto",
+        "visible": true
+      },
+      "visible": {
+        "ms": 50,
+        "top": 311,
+        "bottom": 409,
+        "scrollY": 4478,
+        "active": true,
+        "outline": "auto",
+        "visible": true
+      },
+      "selected": [
+        {
+          "ms": 0,
+          "top": 4789,
+          "bottom": 4887,
+          "scrollY": 0,
+          "active": false,
+          "outline": "none",
+          "visible": false
+        },
+        {
+          "ms": 100,
+          "top": 311,
+          "bottom": 409,
+          "scrollY": 4478,
+          "active": true,
+          "outline": "auto",
+          "visible": true
+        },
+        {
+          "ms": 300,
+          "top": 311,
+          "bottom": 409,
+          "scrollY": 4478,
+          "active": true,
+          "outline": "auto",
+          "visible": true
+        },
+        {
+          "ms": 500,
+          "top": 311,
+          "bottom": 409,
+          "scrollY": 4478,
+          "active": true,
+          "outline": "auto",
+          "visible": true
+        },
+        {
+          "ms": 700,
+          "top": 311,
+          "bottom": 409,
+          "scrollY": 4478,
+          "active": true,
+          "outline": "auto",
+          "visible": true
+        },
+        {
+          "ms": 1000,
+          "top": 311,
+          "bottom": 409,
+          "scrollY": 4478,
+          "active": true,
+          "outline": "auto",
+          "visible": true
+        },
+        {
+          "ms": 1500,
+          "top": 311,
+          "bottom": 409,
+          "scrollY": 4478,
+          "active": true,
+          "outline": "auto",
+          "visible": true
+        },
+        {
+          "ms": 2000,
+          "top": 311,
+          "bottom": 409,
+          "scrollY": 4478,
+          "active": true,
+          "outline": "auto",
+          "visible": true
+        },
+        {
+          "ms": 2500,
+          "top": 311,
+          "bottom": 409,
+          "scrollY": 4478,
+          "active": true,
+          "outline": "auto",
+          "visible": true
+        }
+      ]
+    }
+  ]
+}
