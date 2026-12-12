@@ -1291,9 +1291,135 @@ index 0000000..5d75635
 +  type ReaderProgressProps,
 +  type ReaderProgressState,
 +} from "./reader-progress";
+diff --git a/src/components/reader-path/reader-entry-cta.module.css b/src/components/reader-path/reader-entry-cta.module.css
+new file mode 100644
+index 0000000..28da1f7
+--- /dev/null
++++ b/src/components/reader-path/reader-entry-cta.module.css
+@@ -0,0 +1,120 @@
++.readerEntryCTA {
++  display: flex;
++  flex-direction: column;
++  align-items: center;
++  gap: 1.5rem;
++  padding: 2rem 1rem;
++  border-top: 1px solid var(--color-border, #e5e5e5);
++}
++
++.wrapper {
++  display: flex;
++  flex-direction: column;
++  align-items: center;
++  gap: 1rem;
++  max-width: 480px;
++  width: 100%;
++  text-align: center;
++}
++
++.text {
++  display: flex;
++  flex-direction: column;
++  gap: 0.75rem;
++}
++
++.heading {
++  margin: 0;
++  font-size: 1.25rem;
++  font-weight: 600;
++  color: var(--color-foreground, #111);
++}
++
++.premise {
++  margin: 0;
++  font-size: 0.95rem;
++  color: var(--color-muted, #666);
++  line-height: 1.5;
++}
++
++.button {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  gap: 0.5rem;
++  padding: 0.75rem 1.5rem;
++  font-size: 0.95rem;
++  font-weight: 500;
++  color: var(--color-foreground, #111);
++  background: var(--color-background, #fff);
++  border: 1px solid var(--color-border, #e5e5e5);
++  border-radius: 0.5rem;
++  text-decoration: none;
++  cursor: pointer;
++  transition: border-color 0.2s, box-shadow 0.2s;
++}
++
++.button:hover {
++  border-color: var(--color-primary, #2563eb);
++  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
++}
++
++.frame {
++  margin: 0;
++  display: flex;
++  flex-direction: column;
++  align-items: center;
++  gap: 0.5rem;
++}
++
++.frame img {
++  display: block;
++  border-radius: 0.5rem;
++  overflow: hidden;
++  background: var(--color-muted-bg, #f3f4f6);
++}
++
++.frameCaption {
++  margin: 0;
++  font-size: 0.75rem;
++  color: var(--color-muted, #666);
++}
++
++@media (min-width: 768px) {
++  .readerEntryCTA {
++    flex-direction: row;
++    justify-content: center;
++    padding: 3rem 2rem;
++    gap: 3rem;
++  }
++
++  .wrapper {
++    flex-direction: row;
++    align-items: flex-start;
++    text-align: left;
++    max-width: none;
++    width: auto;
++    gap: 2rem;
++  }
++
++  .text {
++    align-items: flex-start;
++  }
++
++  .heading {
++    font-size: 1.5rem;
++  }
++
++  .premise {
++    font-size: 1rem;
++  }
++
++  .button {
++    padding: 0.875rem 1.75rem;
++    font-size: 1rem;
++  }
++
++  .frame {
++    width: 480px;
++  }
++}
 diff --git a/src/components/reader-path/reader-entry-cta.tsx b/src/components/reader-path/reader-entry-cta.tsx
 new file mode 100644
-index 0000000..514ff66
+index 0000000..fe787be
 --- /dev/null
 +++ b/src/components/reader-path/reader-entry-cta.tsx
 @@ -0,0 +1,64 @@
@@ -1310,12 +1436,15 @@ index 0000000..514ff66
 + */
 +
 +import Link from "next/link";
++import styles from "./reader-entry-cta.module.css";
 +
 +export interface ReaderEntryCTAProps {
 +  filmSlug: string;
 +  filmTitle: string;
 +  premise: string;
 +  firstFrameSrc?: string;
++  // Альтернативный текст кадра должен поставляться из зарегистрированной
++  // записи ассета/происхождения (provenance record), а не изобретаться здесь.
 +  firstFrameAlt?: string;
 +}
 +
@@ -1324,35 +1453,32 @@ index 0000000..514ff66
 +  filmTitle,
 +  premise,
 +  firstFrameSrc,
-+  firstFrameAlt = `Кадр из фильма «${filmTitle}»`,
++  firstFrameAlt,
 +}: ReaderEntryCTAProps) {
 +  return (
-+    <section
-+      className="readerEntryCTA"
-+      aria-label="Вход в разбор фильма"
-+    >
-+      <div className="readerEntryCTA__wrapper">
-+        <div className="readerEntryCTA__text">
-+          <h2 className="readerEntryCTA__heading">Начните с разбора</h2>
-+          <p className="readerEntryCTA__premise">{premise}</p>
++    <section className={styles.readerEntryCTA} aria-label="Вход в разбор фильма">
++      <div className={styles.wrapper}>
++        <div className={styles.text}>
++          <h2 className={styles.heading}>Начните с разбора</h2>
++          <p className={styles.premise}>{premise}</p>
 +          <Link
 +            href={`/films/${filmSlug}/article`}
-+            className="readerEntryCTA__button"
++            className={styles.button}
 +          >
 +            Читать разбор «{filmTitle}»
 +          </Link>
 +        </div>
 +        {firstFrameSrc && (
-+          <figure className="readerEntryCTA__frame">
++          <figure className={styles.frame}>
 +            {/* eslint-disable-next-line @next/next/no-img-element */}
 +            <img
 +              src={firstFrameSrc}
-+              alt={firstFrameAlt}
++              alt={firstFrameAlt ?? ""}
 +              loading="lazy"
 +              width="480"
 +              height="270"
 +            />
-+            <figcaption className="readerEntryCTA__frameCaption">
++            <figcaption className={styles.frameCaption}>
 +              Первая точка входа — кадр из фильма
 +            </figcaption>
 +          </figure>
@@ -1363,10 +1489,10 @@ index 0000000..514ff66
 +}
 diff --git a/src/components/reader-path/reader-progress.tsx b/src/components/reader-path/reader-progress.tsx
 new file mode 100644
-index 0000000..06fd7b3
+index 0000000..dc3f9df
 --- /dev/null
 +++ b/src/components/reader-path/reader-progress.tsx
-@@ -0,0 +1,143 @@
+@@ -0,0 +1,189 @@
 +/**
 + * ReaderProgress — изолированный прототип сохранения прогресса чтения.
 + *
@@ -1426,7 +1552,7 @@ index 0000000..06fd7b3
 +  }
 +}
 +
-+function writeSnapshot(
++export function writeSnapshot(
 +  slug: string,
 +  value: ReaderProgressState | null
 +): void {
@@ -1444,21 +1570,67 @@ index 0000000..06fd7b3
 +    // sessionStorage может быть недоступен (private mode, квота) —
 +    // прогресс просто не сохраняется, функционал чтения не ломается.
 +  }
++
++  // Уведомляем подписчиков о изменении хранилища для данного slug.
++  const subs = subscribers.get(slug);
++  if (subs) {
++    subs.forEach((fn) => fn());
++  }
 +}
++
++/** Реестр подписчиков по slug для уведомления об изменении sessionStorage. */
++const subscribers = new Map<string, Set<() => void>>();
++
++/**
++ * Кэш последнего снэпшота для стабильности ссылки: useSyncExternalStore
++ * требует, чтобы повторный вызов getSnapshot возвращал ту же ссылку,
++ * если данные не изменились (Object.is сравнение).
++ */
++let cachedSnapshot: ReaderProgressState | null = null;
++let cachedSlug: string | null = null;
 +
 +/**
 + * Hook для использования прогресса чтения.
-+ * Возвращает сохранённое состояние и функцию сохранения.
++ * Возвращает сохранённое состояние (снэпшот с стабильной ссылкой).
++ * Запись ведётся через отдельную функцию writeSnapshot(slug, value).
 + */
 +export function useReaderProgress(slug: string) {
-+  const getSnapshot = useCallback(() => readSnapshot(slug), [slug]);
++  const getSnapshot = useCallback((): ReaderProgressState | null => {
++    const raw = readSnapshot(slug);
++    // Возвращаем кэшированную ссылку, если данные не изменились.
++    if (
++      cachedSlug === slug &&
++      cachedSnapshot &&
++      raw &&
++      cachedSnapshot.sectionId === raw.sectionId &&
++      cachedSnapshot.scrollY === raw.scrollY &&
++      cachedSnapshot.updatedAt === raw.updatedAt
++    ) {
++      return cachedSnapshot;
++    }
++    cachedSlug = slug;
++    cachedSnapshot = raw;
++    return raw;
++  }, [slug]);
++
 +  const subscribe: (callback: () => void) => () => void = useCallback(
-+    () => {
++    (onStoreChange: () => void) => {
 +      // sessionStorage не émits change-события внутри одной вкладки.
-+      // Внешняя запись через writeSnapshot вызывается из useEffect напрямую.
-+      return () => {};
++      // Внешняя запись через writeSnapshot вызывает onStoreChange напрямую.
++      let subs = subscribers.get(slug);
++      if (!subs) {
++        subs = new Set();
++        subscribers.set(slug, subs);
++      }
++      subs.add(onStoreChange);
++      return () => {
++        subs.delete(onStoreChange);
++        if (subs.size === 0) {
++          subscribers.delete(slug);
++        }
++      };
 +    },
-+    []
++    [slug]
 +  );
 +
 +  const snapshot = useSyncExternalStore(subscribe, getSnapshot);
@@ -1512,14 +1684,14 @@ index 0000000..06fd7b3
 +}
 diff --git a/src/components/reader-path/spoiler-threshold.tsx b/src/components/reader-path/spoiler-threshold.tsx
 new file mode 100644
-index 0000000..c073300
+index 0000000..2d17602
 --- /dev/null
 +++ b/src/components/reader-path/spoiler-threshold.tsx
-@@ -0,0 +1,80 @@
+@@ -0,0 +1,82 @@
 +/**
 + * SpoilerThreshold — изолированный прототип «порога спойлеров» внутри статьи.
 + *
-+ * Назначение: показывает заголовки скрытых секций с их уровнями спойлеров,
++ * Назначение: показывает нейтральные метки скрытых секций с их уровнями спойлеров,
 + * предлагает кнопку «Читать всё, включая финал». Не меняет спойлер-модель —
 + * кнопка просто переводит URL на ?spoilers=full, серверная фильтрация остаётся.
 + *
@@ -1531,7 +1703,7 @@ index 0000000..c073300
 +
 +export interface SpoilerSection {
 +  id: string;
-+  heading: string;
++  levelLabel: string;
 +  spoilerLevel: "NONE" | "MINOR" | "MAJOR" | "ENDING" | "FULL";
 +}
 +
@@ -1573,9 +1745,11 @@ index 0000000..c073300
 +          </span>
 +        </p>
 +        <ul className="spoilerThreshold__list">
-+          {hiddenSections.map((section) => (
++          {hiddenSections.map((section, index) => (
 +            <li key={section.id} className="spoilerThreshold__item">
-+              <span className="spoilerThreshold__heading">{section.heading}</span>
++              <span className="spoilerThreshold__heading">
++                Раздел {index + 1}
++              </span>
 +              <span className="spoilerThreshold__level">
 +                {SPOILER_LABELS[section.spoilerLevel] || section.spoilerLevel}
 +              </span>
@@ -1590,7 +1764,7 @@ index 0000000..c073300
 +          Читать всё, включая финал
 +        </button>
 +        <p className="spoilerThreshold__note">
-+          Следующий уровень:{nextHiddenLevel ? ` {nextHiddenLevel}` : " нет"}
++          Следующий уровень:{nextHiddenLevel ? ` ${nextHiddenLevel}` : " нет"}
 +        </p>
 +      </div>
 +    </section>
