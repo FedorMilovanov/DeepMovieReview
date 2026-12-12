@@ -20,7 +20,9 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
   // must still report that the first attempt timed out — the recovery is a fact
   // about the capture, not about the attempt that happened to return bytes.
   let timedOut = false;
+  const made = [];
   for (let attempt = 1; attempt <= 2; attempt += 1) {
+    const started = Date.now();
     let commandError;
     try {
       run("xcrun", ["simctl", "io", udid, "screenshot", file], { timeout });
@@ -28,6 +30,7 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
       commandError = error;
       lastError = error;
     }
+    made.push({ attempt, elapsedMs: Date.now() - started, timedOut: commandError?.code === "ETIMEDOUT", code: commandError?.code ?? null });
 
     let bytes = null;
     try {
@@ -36,7 +39,16 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
       if (error?.code !== "ENOENT") throw error;
     }
 
-    if (commandError && commandError.code !== "ETIMEDOUT") throw commandError;
+    if (commandError && commandError.code !== "ETIMEDOUT") {
+      // A non-timeout failure is thrown on the first attempt, so it never
+      // reached the labelled throw below and stayed a bare `simctl exploded`
+      // with no device and no file. It needs the same context as a timeout,
+      // including the fact that it was deliberately not retried.
+      const detail = `native simulator screenshot for ${udid} -> ${file}: 1 attempt of 2, ` +
+        `#${attempt} ${commandError.code ?? "error"} after ${made.at(-1).elapsedMs} ms; not retried because only ETIMEDOUT is transient`;
+      commandError.message = `${commandError.message} (${detail})`;
+      throw commandError;
+    }
     if (commandError) timedOut = true;
     if (bytes && Buffer.isBuffer(bytes) && bytes.length > PNG_HEADER.length &&
       bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)) {
@@ -49,7 +61,20 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
       assert.ok(bytes.subarray(0, PNG_HEADER.length).equals(PNG_HEADER),
         "Native simulator display capture must be a real PNG");
     }
-    if (attempt === 2) throw commandError ?? new Error("Native simulator display capture failed without a valid PNG");
+    if (attempt === 2) {
+      // Measured on run 48877990241: the annotation read only
+      //   spawnSync xcrun ETIMEDOUT  at captureSimulatorScreenshot
+      // which names neither the device, nor the file, nor how long the two
+      // attempts took. Every other diagnostic in this audit names its subject;
+      // this one named its stack frame.
+      const spent = made.map(entry => `#${entry.attempt} ${entry.timedOut ? "timeout" : entry.code ?? "error"} after ${entry.elapsedMs} ms`).join(", ");
+      const detail = `native simulator screenshot for ${udid} -> ${file}: ${made.length} attempt(s) of 2, ${spent}`;
+      if (commandError) {
+        commandError.message = `${commandError.message} (${detail})`;
+        throw commandError;
+      }
+      throw new Error(`Native simulator display capture failed without a valid PNG (${detail})`);
+    }
   }
   throw lastError ?? new Error("Native simulator display capture failed without a valid PNG");
 }
