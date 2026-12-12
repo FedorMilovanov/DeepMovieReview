@@ -77,6 +77,7 @@ try {
       buildDir + "/tests/spoiler-level-names-single-source.test.js",
       buildDir + "/tests/module-projection-leaks-no-higher-level.test.js",
       buildDir + "/tests/every-module-kind-is-projected.test.js",
+      buildDir + "/tests/glass-count-claim.test.js",
     ];
     const inventory = assertTestInventory(runnerPaths);
     status = run(process.execPath, [
