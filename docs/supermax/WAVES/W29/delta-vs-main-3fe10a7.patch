@@ -2906,7 +2906,7 @@ diff -ruN a/src/components/spoiler-level-control.tsx b/src/components/spoiler-le
  
  type SpoilerLevelControlProps = {
    pathname: string;
-@@ -14,6 +14,16 @@
+@@ -14,6 +14,22 @@
    FULL: "Полный разбор",
  };
  
@@ -2917,13 +2917,19 @@ diff -ruN a/src/components/spoiler-level-control.tsx b/src/components/spoiler-le
 +// two-promises defect tests/spoiler-level-names-single-source guards against.
 +function warningFor(level: SpoilerLevel, current: SpoilerLevel): string | undefined {
 +  if (level === current || level === "NONE") return undefined;
-+  return SPOILER_LEVEL_NAMES[level];
++  const warning = SPOILER_LEVEL_NAMES[level];
++  // Measured on the rendered panel: ENDING printed "Финал" and beneath it "финал".
++  // A second line that repeats the label tells the reader nothing and costs a line
++  // of the control, so it is not printed. Other levels keep it: "Значительные /
++  // середина фильма" names the band, the label names the degree.
++  if (warning.toLowerCase() === LABELS[level].toLowerCase()) return undefined;
++  return warning;
 +}
 +
  // Use ordinary document navigation for a spoiler boundary: the next view is the
  // independently projected response, even before hydration or when scripts fail.
  export function SpoilerLevelControl({ pathname, current, ariaLabel = "Уровень спойлеров" }: SpoilerLevelControlProps) {
-@@ -27,11 +37,17 @@
+@@ -27,11 +43,17 @@
              href={withSpoilerQuery(pathname, level)}
              className={level === current ? "spoilerOption spoilerOptionActive" : "spoilerOption"}
              aria-current={level === current ? "true" : undefined}

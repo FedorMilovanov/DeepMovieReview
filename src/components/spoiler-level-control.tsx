@@ -21,7 +21,13 @@ const LABELS: Record<SpoilerLevel, string> = {
 // two-promises defect tests/spoiler-level-names-single-source guards against.
 function warningFor(level: SpoilerLevel, current: SpoilerLevel): string | undefined {
   if (level === current || level === "NONE") return undefined;
-  return SPOILER_LEVEL_NAMES[level];
+  const warning = SPOILER_LEVEL_NAMES[level];
+  // Measured on the rendered panel: ENDING printed "Финал" and beneath it "финал".
+  // A second line that repeats the label tells the reader nothing and costs a line
+  // of the control, so it is not printed. Other levels keep it: "Значительные /
+  // середина фильма" names the band, the label names the degree.
+  if (warning.toLowerCase() === LABELS[level].toLowerCase()) return undefined;
+  return warning;
 }
 
 // Use ordinary document navigation for a spoiler boundary: the next view is the
