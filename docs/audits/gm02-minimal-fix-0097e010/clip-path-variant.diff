@@ -1,0 +1,23 @@
+diff --git a/src/styles/home/cover-reel.css b/src/styles/home/cover-reel.css
+index 0cf4848..ff0b33f 100644
+--- a/src/styles/home/cover-reel.css
++++ b/src/styles/home/cover-reel.css
+@@ -35,11 +35,13 @@
+ .coverReelTrack:has(.coverReelLink:focus-visible) { margin-inline:-5px; padding-inline:5px; scroll-padding-inline:5px; }
+ .coverReelTrack:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:4px; border-radius:16px; }
+ .coverReelCard { scroll-snap-align:start; }
+-/* The card outline is an inset box-shadow, not a physical border: it is
+-   composited with the card on the GPU and cannot flicker or round away at
+-   sub-pixel positions. translate3d + backface-visibility promote the card to
+-   its own layer so the rounded clip never re-rasterises mid-animation. */
+-.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:hidden; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:hidden; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
++/* The card outline is an inset box-shadow, not a physical border. The rounded
++   clip is clip-path, NOT overflow:hidden: on sub-pixel frame edges overflow
++   let the media and the inset ring composite one device px OUTSIDE the frame
++   (GM-02: 306-451 changed px on the top edge, 295 on the left at 486 CSS px
++   @DPR1.25). clip-path on the un-promoted box holds every edge. Because the
++   clip no longer depends on layer promotion, backface-visibility is visible. */
++.coverReelLink { position:relative; display:block; aspect-ratio:2.39/1; border-radius:14px; overflow:visible; border:none; background:#0d0d0d; color:#f4f0e9; text-decoration:none; transform:translate3d(0,0,0); -webkit-backface-visibility:visible; backface-visibility:visible; clip-path:inset(0 round 14px); box-shadow:inset 0 0 0 1px rgba(232,203,161,.28),0 4px 16px rgba(0,0,0,.35); transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); will-change:box-shadow; }
+ .coverReelLink:is(:hover,:focus-visible) { transform:translate3d(0,-4px,0); box-shadow:inset 0 0 0 1px rgba(232,203,161,.85),0 20px 44px -8px rgba(0,0,0,.75); }
+ .coverReelIndex { position:absolute; inset:.7rem auto auto .85rem; font:500 .6rem var(--font-meta); letter-spacing:.18em; color:#f2eee6; padding:.3em .55em; border:1px solid rgba(232,203,161,.5); border-radius:5px; background:#03080e; pointer-events:none; }
+ .coverReelLink:focus-visible { outline:2px solid var(--instrument-gold); outline-offset:3px; }
