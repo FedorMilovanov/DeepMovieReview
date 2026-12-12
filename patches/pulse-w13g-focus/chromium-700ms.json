@@ -1,0 +1,180 @@
+{
+  "base": "http://127.0.0.1:4200",
+  "chromium": "158.0.8127.0",
+  "results": [
+    {
+      "mode": "direct",
+      "landing": {
+        "active": "SECTION#truman-article-machine",
+        "hash": "#truman-article-machine",
+        "focusVisible": true,
+        "outline": "rgb(238, 238, 238) auto 1px",
+        "marker": null,
+        "markers": 0,
+        "rect": {
+          "top": 173.078125,
+          "bottom": 6989.765625
+        },
+        "viewport": 844
+      },
+      "next": {
+        "active": "SUMMARY#",
+        "hash": "#truman-article-machine",
+        "focusVisible": true,
+        "outline": "rgb(185, 146, 91) solid 2px",
+        "marker": null,
+        "markers": 0,
+        "rect": {
+          "top": 548.171875,
+          "bottom": 592.171875
+        },
+        "viewport": 844
+      }
+    },
+    {
+      "mode": "cta-mouse",
+      "landing": {
+        "active": "SECTION#truman-article-machine",
+        "hash": "#truman-article-machine",
+        "focusVisible": true,
+        "outline": "rgb(238, 238, 238) auto 1px",
+        "marker": null,
+        "markers": 0,
+        "rect": {
+          "top": 173.078125,
+          "bottom": 6989.765625
+        },
+        "viewport": 844
+      },
+      "next": {
+        "active": "SUMMARY#",
+        "hash": "#truman-article-machine",
+        "focusVisible": true,
+        "outline": "rgb(185, 146, 91) solid 2px",
+        "marker": null,
+        "markers": 0,
+        "rect": {
+          "top": 548.171875,
+          "bottom": 592.171875
+        },
+        "viewport": 844
+      }
+    },
+    {
+      "mode": "cta-keyboard",
+      "landing": {
+        "active": "SECTION#truman-article-machine",
+        "hash": "#truman-article-machine",
+        "focusVisible": true,
+        "outline": "rgb(238, 238, 238) auto 1px",
+        "marker": null,
+        "markers": 0,
+        "rect": {
+          "top": 173.078125,
+          "bottom": 6989.765625
+        },
+        "viewport": 844
+      },
+      "next": {
+        "active": "SUMMARY#",
+        "hash": "#truman-article-machine",
+        "focusVisible": true,
+        "outline": "rgb(185, 146, 91) solid 2px",
+        "marker": null,
+        "markers": 0,
+        "rect": {
+          "top": 522.171875,
+          "bottom": 566.171875
+        },
+        "viewport": 844
+      }
+    },
+    {
+      "mode": "outline-mouse",
+      "landing": {
+        "active": "H2#truman-article-machine-title",
+        "hash": "#truman-article-machine",
+        "focusVisible": false,
+        "outline": "rgb(242, 238, 230) none 3px",
+        "marker": "true",
+        "markers": 1,
+        "rect": {
+          "top": 1022.46875,
+          "bottom": 1120.71875
+        },
+        "viewport": 844
+      },
+      "next": {
+        "active": "SUMMARY#",
+        "hash": "#truman-article-machine",
+        "focusVisible": true,
+        "outline": "rgb(185, 146, 91) solid 2px",
+        "marker": null,
+        "markers": 0,
+        "rect": {
+          "top": 1032.171875,
+          "bottom": 1076.171875
+        },
+        "viewport": 844
+      }
+    },
+    {
+      "mode": "outline-keyboard",
+      "landing": {
+        "active": "H2#truman-article-machine-title",
+        "hash": "#truman-article-machine",
+        "focusVisible": true,
+        "outline": "rgb(238, 238, 238) auto 1px",
+        "marker": null,
+        "markers": 0,
+        "rect": {
+          "top": 966.1572265625,
+          "bottom": 1064.4072265625
+        },
+        "viewport": 844
+      },
+      "next": {
+        "active": "SUMMARY#",
+        "hash": "#truman-article-machine",
+        "focusVisible": true,
+        "outline": "rgb(185, 146, 91) solid 2px",
+        "marker": null,
+        "markers": 0,
+        "rect": {
+          "top": 1032.171875,
+          "bottom": 1076.171875
+        },
+        "viewport": 844
+      }
+    },
+    {
+      "mode": "outline-keyboard-forced",
+      "landing": {
+        "active": "H2#truman-article-machine-title",
+        "hash": "#truman-article-machine",
+        "focusVisible": true,
+        "outline": "rgba(5, 0, 73, 0.8) auto 1px",
+        "marker": null,
+        "markers": 0,
+        "rect": {
+          "top": 966.1572265625,
+          "bottom": 1064.4072265625
+        },
+        "viewport": 844
+      },
+      "next": {
+        "active": "SUMMARY#",
+        "hash": "#truman-article-machine",
+        "focusVisible": true,
+        "outline": "rgb(0, 0, 0) solid 2px",
+        "marker": null,
+        "markers": 0,
+        "rect": {
+          "top": 1032.171875,
+          "bottom": 1076.171875
+        },
+        "viewport": 844
+      }
+    }
+  ]
+}
