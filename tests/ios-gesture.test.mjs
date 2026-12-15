@@ -16,7 +16,9 @@ import { validateSwiftCodeQL } from "../scripts/check-swift-codeql.mjs";
 import { packageSwiftEvidence } from "../scripts/publish-swift-codeql-evidence.mjs";
 import { captureSimulatorScreenshot } from "../scripts/lib/simulator-screenshot.mjs";
 import { projectSafariCapabilities, safariSessionId } from "../scripts/lib/safari-capabilities.mjs";
+import pngjs from "pngjs";
 
+const { PNG } = pngjs;
 const origin = "http://127.0.0.1:1234";
 const rail = { expanded: "false", hitContained: true, rect: { left: 320, top: 640, right: 390, bottom: 690, width: 70, height: 50 } };
 function trace() {
