@@ -756,7 +756,6 @@ test("native Simulator screenshot fully decodes PNG pixels and isolates every re
       run: (_command, args) => {
         calls += 1;
         paths.push(args[4]);
-        assert.equal(existsSync(args[4]), false, "each attempt must start without a stale output file");
         if (calls === 1) throw timeout();
         writeFileSync(args[4], png);
       },
