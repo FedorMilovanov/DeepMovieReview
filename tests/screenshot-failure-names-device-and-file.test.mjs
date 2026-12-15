@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import pngjs from "pngjs";
 import { captureSimulatorScreenshot } from "../scripts/lib/simulator-screenshot.mjs";
 
 // Measured on run 48877990241 (head c4765c3), job Native iOS Safari:
@@ -17,9 +18,10 @@ import { captureSimulatorScreenshot } from "../scripts/lib/simulator-screenshot.
 // fails, and the retry is still exactly one. What changes is that a failure now
 // says which capture failed, on which device, and what both attempts cost.
 
+const { PNG: PNGDecoder } = pngjs;
 const UDID = "9A9C9643-FA80-442B-B138-3937AC781313";
 const FILE = "/tmp/native-simulator-screen-02.png";
-const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(64, 1)]);
+const PNG = PNGDecoder.sync.write({ width: 2, height: 2, data: Buffer.alloc(2 * 2 * 4, 0x7f) });
 
 function timeoutError() {
   const error = new Error("spawnSync xcrun ETIMEDOUT");
@@ -71,7 +73,7 @@ test("a corrupt frame is still an unconditional failure", () => {
     catch (e) { return e; }
   })();
   assert.ok(error, "a non-PNG must not be accepted");
-  assert.match(error.message, /must be a real PNG/);
+  assert.match(error.message, /PNG decode failed/);
 });
 
 test("a frame that arrives on the retry is still accepted and still reported", () => {
