@@ -6,6 +6,18 @@ on:
   push:
     # Exact integration candidate; do not borrow checks from the older PR HEAD.
     branches: [main, arena/b698036e-deepmoviereview]
+  # Re-check a commit that is already pushed. Measured on 2026-12-09: the head
+  # `e17d7b7` got 4 CodeQL checks and NO CI run at all, because a pull_request
+  # sync is not emitted for every push when the previous one is still queued or
+  # running. Without this trigger the only way to test an unchanged commit is to
+  # push a commit that changes nothing - which cancels the very run it wants.
+  # secret-scan.yml, session-evidence.yml and study-evidence.yml already declare
+  # workflow_dispatch; the main gate was the one that could not be re-run.
+  #
+  # Every `github.event.pull_request.*` use in this file is written as
+  # `... || github.sha` or guarded by `github.event_name`, so a manual run
+  # behaves like a push run: PR-only steps are skipped, not failed.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,7 +26,13 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
   # Preserve measured native evidence on the integration branch. A new candidate
   # queues behind the running one; PR/main keep normal supersession behavior.
-  cancel-in-progress: ${{ github.ref != 'refs/heads/arena/b698036e-deepmoviereview' }}
+  #
+  # A manual dispatch never cancels work in flight. It exists to re-check a commit
+  # that is already pushed, and cancelling a live run to do that loses exactly the
+  # evidence the re-run is meant to produce. Measured cost of getting this wrong
+  # on 2026-12-09: seven CI runs cancelled by their successor, and the one run
+  # that reached iOS only did so because the branch was left alone for 33 minutes.
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' && github.ref != 'refs/heads/arena/b698036e-deepmoviereview' }}
 
 jobs:
   app-shell:
@@ -419,8 +437,16 @@ jobs:
           # exits 1 into an annotation that says nothing about which of the four
           # gates fired, which is why three intermittent reds stayed undiagnosed.
           for gate in investigation-audit investigation-acts-audit canonical-reader-audit reader-gate-mutation-audit; do
-            if ! node "scripts/$gate.mjs" http://127.0.0.1:3219; then
-              echo "::error title=Investigation gate::$gate failed (exit $?)"
+            # Capture the status BEFORE the branch is entered. Inside `then`, $?
+            # is the status of the `!` inversion, not of node, so the original
+            # form always printed "failed (exit 0)" - measured on run 48464387541,
+            # annotation: "canonical-reader-audit failed (exit 0)". The gate was
+            # red with a message that contradicted itself, which is precisely the
+            # undiagnosable red the comment above this loop exists to prevent.
+            status=0
+            node "scripts/$gate.mjs" http://127.0.0.1:3219 || status=$?
+            if [ "$status" -ne 0 ]; then
+              echo "::error title=Investigation gate::$gate failed (exit $status)"
               exit 1
             fi
           done
@@ -489,9 +515,12 @@ jobs:
             statuses=("${PIPESTATUS[@]}")
             status=${statuses[0]}
             set -e
-            if [[ "$status" -eq 0 && "${statuses[1]}" -ne 0 ]]; then
+            # This used to `exit` here, which made an unwritable log abort the
+            # fan-out it was written to protect: firefox, webkit and both later
+            # audits never ran. Collect it like everything else in the loop.
+            if [[ "${statuses[1]}" -ne 0 ]]; then
               echo "::error title=Reader diagnostics::Could not record $engine output (exit ${statuses[1]})"
-              exit "${statuses[1]}"
+              engine_failures+=("reader $engine tee (exit ${statuses[1]})")
             fi
             if [[ "$status" -ne 0 ]]; then
               echo "::error title=Reader engine::$engine failed or exceeded its deadline (exit $status)"
@@ -502,18 +531,36 @@ jobs:
             timeout 3m env BASE_URL=http://127.0.0.1:3212 MOBILE_BROWSER="$engine" MOBILE_AUDIT_DIR="browser-audit/mobile-$engine" node scripts/mobile-path-audit.mjs 2>&1 | tee "/tmp/dmr-mobile-$engine.log"
             statuses=("${PIPESTATUS[@]}"); status=${statuses[0]}; set -e
             if [[ "$status" -ne 0 ]]; then engine_failures+=("mobile $engine (exit $status)"); fi
+            if [[ "${statuses[1]}" -ne 0 ]]; then engine_failures+=("mobile $engine tee (exit ${statuses[1]})"); fi
             echo "::notice title=Reading and print::Checking $engine navigation, disclosures and viewport behaviour"
             set +e
             timeout 10m env BASE_URL=http://127.0.0.1:3212 READING_BROWSER="$engine" READING_AUDIT_DIR="browser-audit/reading-$engine" node scripts/reading-quality-audit.mjs 2>&1 | tee "/tmp/dmr-reading-$engine.log"
             statuses=("${PIPESTATUS[@]}"); status=${statuses[0]}; set -e
             if [[ "$status" -ne 0 ]]; then engine_failures+=("reading $engine (exit $status)"); fi
+            if [[ "${statuses[1]}" -ne 0 ]]; then engine_failures+=("reading $engine tee (exit ${statuses[1]})"); fi
             if [[ "$engine" == "chromium" ]]; then
               echo '::notice title=PDF inspection::Extracting text and rendering paper pages; PNGs require visual review'
+              # The fan-out principle is "collect, never abort". A bare `tee`
+              # here runs under `set -e`, so an unwritable or full /tmp ends the
+              # step before `engine_failures` is reported - measured on run
+              # 48468261909: `reading chromium (exit 1)` plus
+              # `Failed command (exit 1): tee "/tmp/dmr-reading-$engine.log"`.
+              # Bounded and collected like every other command in the loop.
+              set +e
               timeout 3m python3 scripts/inspect-reading-pdf.py browser-audit/reading-chromium --prune 2>&1 | tee /tmp/dmr-pdf-inspection.log
+              statuses=("${PIPESTATUS[@]}"); set -e
+              if [[ "${statuses[0]}" -ne 0 ]]; then engine_failures+=("pdf inspection (exit ${statuses[0]})"); fi
+              if [[ "${statuses[1]}" -ne 0 ]]; then engine_failures+=("pdf inspection tee (exit ${statuses[1]})"); fi
             fi
           done
           echo '::notice title=CI progress::Reader regression finished; starting browser audit'
+          # Same reasoning as the PDF inspection above: an unguarded tee under
+          # `set -e` turns a disk problem into a lost audit and an unlabelled red.
+          set +e
           BASE_URL=http://127.0.0.1:3212 node scripts/browser-audit.mjs 2>&1 | tee /tmp/dmr-browser-audit.log
+          statuses=("${PIPESTATUS[@]}"); set -e
+          if [[ "${statuses[0]}" -ne 0 ]]; then engine_failures+=("browser audit (exit ${statuses[0]})"); fi
+          if [[ "${statuses[1]}" -ne 0 ]]; then engine_failures+=("browser audit tee (exit ${statuses[1]})"); fi
           echo '::notice title=CI progress::Browser and reader audits finished; axe runs independently'
 
           # The step must still fail if any engine failed, but only AFTER the rest

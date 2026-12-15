@@ -81,3 +81,59 @@ test("all three engines remain in the fan-out", () => {
   assert.match(step, /for engine in chromium firefox webkit; do/,
     "dropping an engine would hide failures rather than isolate them");
 });
+
+test("every pipe inside the fan-out is bounded, including the tees", () => {
+  // Measured on run 48468261909: the step reported
+  //   reading chromium (exit 1)
+  //   Failed command (exit 1): tee "/tmp/dmr-reading-$engine.log"
+  // A bare `tee` runs under `set -e`, so a disk or permission problem ends the
+  // step BEFORE engine_failures is reported - one unwritable log file costs the
+  // rest of the audit, which is exactly the loss the fan-out exists to prevent.
+  const lines = browserAuditStep().split("\n");
+  const offenders = [];
+
+  for (let index = 0; index < lines.length; index += 1) {
+    if (!/\|\s*tee\b/.test(lines[index])) continue;
+    const pipe = lines[index].trim().slice(0, 60);
+    const problems = [];
+
+    // `set +e` must be the nearest toggle above the pipe. A progress `echo` may
+    // separate them; a `set -e` may not.
+    let lastToggle = null;
+    for (let above = index - 1; above >= 0; above -= 1) {
+      if (/^\s*set [+-]e\s*$/.test(lines[above])) { lastToggle = lines[above].trim(); break; }
+    }
+    if (lastToggle !== "set +e") problems.push(`bounded by ${lastToggle ?? "no toggle"}`);
+
+    // PIPESTATUS describes only the pipeline just finished, so it must be read
+    // on the immediately following line.
+    if (!/statuses=\(/.test(lines[index + 1] ?? "")) problems.push("PIPESTATUS not captured");
+
+    // The block runs until the loop's next guarded command. Both statuses must
+    // reach engine_failures, and nothing in the block may abort the fan-out.
+    //
+    // Note: a block may legitimately write `status=${statuses[0]}` on the
+    // capture line and then branch on `$status`, so the producer side is
+    // checked as "either literal form", not as `statuses[0]` specifically.
+    // The block ends at the next guarded command, or at the step's final
+    // failure report - whichever comes first. Without the second boundary the
+    // last pipe's window runs into the legitimate `exit 1` that ends the step
+    // and reports a false "aborts the fan-out".
+    let end = index + 2;
+    while (end < lines.length
+      && !/^\s*set \+e\s*$/.test(lines[end])
+      && !/\$\{#engine_failures\[@\]\}/.test(lines[end])) end += 1;
+    const block = lines.slice(index + 1, end).join("\n");
+    const producerRecorded = /statuses\[0\]/.test(block) || /\$\{?status\}?/.test(block);
+    const teeRecorded = /statuses\[1\]/.test(block);
+    if (!producerRecorded) problems.push("the audit status is not recorded");
+    if (!teeRecorded) problems.push("the tee status is not recorded");
+    if (/engine_failures\+=|exit /.test(block) === false) problems.push("no failure path");
+    if (/^\s*exit /m.test(block)) problems.push("aborts the fan-out instead of collecting");
+
+    if (problems.length) offenders.push(`${pipe} -> ${problems.join("; ")}`);
+  }
+
+  assert.deepEqual(offenders, [],
+    "a pipe under set -e aborts the fan-out instead of collecting a failure");
+});

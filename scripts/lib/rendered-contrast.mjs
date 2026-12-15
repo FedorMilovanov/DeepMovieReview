@@ -2,11 +2,25 @@
 import { PNG } from "pngjs";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { rectangleContrast } from "./contrast-pixels.mjs";
+import { assertOpaqueBackground, rectangleContrast, textPaintLeaked } from "./contrast-pixels.mjs";
 
 // Scoped axe scans only need tiles intersecting their own live text ranges.
 // Whole-document scans still traverse the document, except the explicitly
 // reported comparison-only assessment. Coverage remains checked independently.
+// The complete list of reasons a rendered-contrast pass did not happen.
+// Shared with the failure message so the two can never drift apart.
+export function reasonsForFailure({ missing = [], failed = [], tileLimit = false,
+  deferred = [], uncovered = [], ranges = [] } = {}) {
+  const reasons = [];
+  if (missing.length) reasons.push(`missing owners=${missing.length}`);
+  if (failed.length) reasons.push(`failed ranges=${failed.length}`);
+  if (tileLimit) reasons.push("tile limit reached");
+  if (deferred.length) reasons.push(`deferred still-settling=${deferred.length}`);
+  if (uncovered.length) reasons.push(`uncovered owners=${uncovered.length}`);
+  if (!ranges.length) reasons.push("no text ranges measured");
+  return reasons;
+}
+
 export function restrictContrastToTargets(scope, comparisonOnly = false) {
   return comparisonOnly || scope !== "document";
 }
@@ -382,6 +396,10 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
     return { records, owners, saved: [], textChanges: [], horizontalScroll: new Map(), verticalScroll: new Map(), snapSuspended: new Map(), ctx: canvas.getContext("2d", { willReadFrequently: true }) };
   }, nodes.map(node => node.target));
   const previousScroll = await page.evaluate(() => scrollY);
+  // Captures that could not answer the text-leak question because the compositor
+  // left translucent pixels in them. Recorded per tile and failed strictly at the
+  // end, after every recovery attempt the pass owns.
+  const nonOpaque = [];
   const measurements = new Map(), frames = [], deferred = [], maskEscalations = [], verifications = [], maskValidation = [], geometryWaits = [], screenshotWarmups = [], captureTrace = [], horizontalRevisits = [], verticalRevisits = [];
   // WebKit's first paired capture has coincided with a scroll-anchor shift;
   // its cause is not established. Warm the actual capture path before taking
@@ -492,8 +510,23 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
           // band is (almost) exactly the text colour, the compositor kept the text
           // paint; hide the paint owner instead (visibility keeps every box in
           // place) and capture again. Both facts are recorded, never papered over.
-          const leaked = (image, boxes) => boxes.filter(box => !box.issue && !box.backgroundExplainable &&
-            rectangleContrast(image, box.sample, box.foreground).minimum < 1.05).map(box => box.id);
+          // Keep every box. A capture with translucent pixels cannot answer the
+          // "did the text paint survive" question; it is reported as
+          // inconclusive and fails the route later through the strict gate,
+          // instead of throwing from this predicate and destroying the pass.
+          const leaked = (image, boxes) => {
+            const ids = [], inconclusive = [];
+            for (const box of boxes) {
+              if (box.issue || box.backgroundExplainable) continue;
+              const measured = rectangleContrast(image, box.sample, box.foreground);
+              const verdict = textPaintLeaked(measured);
+              if (verdict.inconclusive) inconclusive.push({ id: box.id, reason: verdict.reason,
+                alphaDefects: verdict.alphaDefects ?? null });
+              else if (verdict.leaked) ids.push(box.id);
+            }
+            if (inconclusive.length) nonOpaque.push({ tile, boxes: inconclusive });
+            return ids;
+          };
           if (leaked(PNG.sync.read(background), snapshot.boxes).length) {
             await page.evaluate(hardMaskTextPaint, state);
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -739,9 +772,31 @@ export async function renderedContrast(page, nodes, directory, id, options = {})
             hit(rect.left + 0.5, rect.bottom - 0.5), hit(rect.right - 0.5, rect.bottom - 0.5)],
         })) };
     }), { s: state, absent: [...absent] }) : [];
+    // Strictness is unchanged, only its position: a translucent capture still
+    // fails the pass, but it is judged once, after every recovery attempt, and
+    // it no longer deletes the boxes measured beside it.
+    for (const capture of nonOpaque) {
+      const defects = capture.boxes.find(box => box.alphaDefects)?.alphaDefects;
+      if (!defects) continue;
+      assertOpaqueBackground({ alphaDefects: defects },
+        `tile ${capture.tile} (recovery: hard mask, 1px nudge, second capture)`);
+    }
     const failed = ranges.filter(range => !range.pass);
     return { restrictedToTargetBounds: Boolean(extent), method: "finite conservative full text-rectangle background pixel bounds; original foreground; paired original/masked frames; below-threshold bounds re-measured with the measured glyphs hidden", maskEscalations, verifications, coverageRounds, revisits: [...revisitAttempts], horizontalRevisits, verticalRevisits, uncovered, owners: owners.length, targets: owners, ranges, frames, deferred, textChanges,
-      missing, tileLimit, maskValidation, geometryWaits, screenshotWarmups, captureTrace, pass: !missing.length && !failed.length && !tileLimit && ranges.length > 0 };
+      missing, tileLimit, maskValidation, geometryWaits, screenshotWarmups, captureTrace, nonOpaque,
+      // `deferred` boxes were dropped from their tile as still settling and are
+      // never revisited, and `uncovered` owners have no measured line. Both are
+      // recorded; leaving them out of `pass` let a run report success while a
+      // third of its ranges were never bounded. A pass now means every range was
+      // actually measured, not that no error was raised.
+      pass: !missing.length && !failed.length && !tileLimit && !deferred.length && !uncovered.length && ranges.length > 0,
+      // Name every condition that failed, not a subset. Measured on 855dea0:
+      // "0 ranges, 0 missing owners, tileLimit=true" — three numbers, and the
+      // run was red for a reason those numbers cannot express. Four of the six
+      // inputs to `pass` (failed, deferred, uncovered, empty ranges) were
+      // invisible in the message, so the log said "requires review" without
+      // saying what needed review. A red gate must name its cause.
+      failures: reasonsForFailure({ missing, failed, tileLimit, deferred, uncovered, ranges }) };
   } finally {
     // Leave the reader's horizontal and vertical positions as we found them.
     await page.evaluate(s => {

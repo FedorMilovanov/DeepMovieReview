@@ -1107,8 +1107,20 @@ test("axe CI gate is independent of reader and native observer failures", () => 
   const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
   const axeJob = workflow.match(/^  accessibility-axe:\n([\s\S]*?)(?=^  [\w-]+:|$(?![\s\S]))/m)?.[1];
   assert.ok(axeJob, "dedicated accessibility job must exist");
-  assert.ok(workflow.includes("cancel-in-progress: ${{ github.ref != 'refs/heads/arena/b698036e-deepmoviereview' }}"),
+  // Pin the property, not one spelling of it. The integration branch must never
+  // cancel in progress, and a hand-dispatched re-run must never cancel either
+  // (it exists to collect evidence, not to destroy it). Any extra condition is
+  // fine as long as those two hold; this was a literal string comparison until
+  // 2026-12-09, so a strictly narrower guard failed as if the evidence rule were
+  // broken - measured: seven CI cancellations, one run reaching the iOS lane.
+  const cancellation = workflow.match(/^\s*cancel-in-progress:\s*(.+)$/m)?.[1] ?? "";
+  assert.ok(cancellation.length > 0, "concurrency.cancel-in-progress must exist");
+  assert.match(cancellation, /refs\/heads\/arena\/b698036e-deepmoviereview/,
+    "the integration branch must still be named by the cancellation rule");
+  assert.match(cancellation, /github\.ref\s*!=\s*'refs\/heads\/arena\/b698036e-deepmoviereview'/,
     "new integration candidates must queue rather than cancel running native evidence");
+  assert.match(cancellation, /workflow_dispatch/,
+    "a hand-dispatched re-run must not cancel the evidence it was started to collect");
   assert.doesNotMatch(axeJob, /^    needs:/m);
   assert.doesNotMatch(axeJob, /continue-on-error:|ios-observer-smoke|reader-regression/);
   assert.match(axeJob, /ref: \$\{\{ github.event.pull_request.head.sha \|\| github.sha \}\}/);
