@@ -737,49 +737,113 @@ test("loopback proxy distinguishes client-aborted navigations from upstream rese
   }
 });
 
-test("native Simulator screenshot retries only ETIMEDOUT and still requires a valid PNG", () => {
+test("native Simulator screenshot fully decodes PNG pixels and isolates every retry output", () => {
   const udid = "01234567-89ab-cdef-0123-456789abcdef";
-  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x01]);
+  const png = PNG.sync.write({ width: 2, height: 3, data: Buffer.alloc(2 * 3 * 4, 0x7f) });
   const timeout = () => Object.assign(new Error("simctl timed out"), { code: "ETIMEDOUT" });
-  const missing = () => Object.assign(new Error("capture not written"), { code: "ENOENT" });
+  const temp = mkdtempSync(join(tmpdir(), "dmr-native-screenshot-"));
 
-  let calls = 0;
-  const recovered = captureSimulatorScreenshot({
-    run: () => { calls += 1; if (calls === 1) throw timeout(); },
-    read: () => { if (calls === 1) throw missing(); return png; },
-    udid, file: "capture.png",
-  });
-  assert.equal(calls, 2);
-  assert.equal(recovered.attempts, 2);
-  assert.equal(recovered.recoveredFromTimeout, true);
-  assert.deepEqual(recovered.bytes, png);
+  try {
+    const file = join(temp, "capture.png");
+    const firstAttemptFile = file + ".attempt-1.png";
+    writeFileSync(firstAttemptFile, png); // stale output from an earlier invocation
 
-  calls = 0;
-  const writtenDespiteTimeout = captureSimulatorScreenshot({
-    run: () => { calls += 1; throw timeout(); },
-    read: () => png, udid, file: "capture.png",
-  });
-  assert.equal(calls, 1);
-  assert.equal(writtenDespiteTimeout.attempts, 1);
-  assert.equal(writtenDespiteTimeout.recoveredFromTimeout, true);
+    let calls = 0;
+    const paths = [];
+    const recovered = captureSimulatorScreenshot({
+      run: (_command, args) => {
+        calls += 1;
+        paths.push(args[4]);
+        assert.equal(existsSync(args[4]), false, "each attempt must start without a stale output file");
+        if (calls === 1) throw timeout();
+        writeFileSync(args[4], png);
+      },
+      read: path => readFileSync(path),
+      udid,
+      file,
+    });
+    assert.equal(calls, 2);
+    assert.notEqual(paths[0], paths[1], "each retry must use a distinct output path");
+    assert.equal(recovered.file, paths[1]);
+    assert.equal(recovered.attempts, 2);
+    assert.equal(recovered.recoveredFromTimeout, true);
+    assert.equal(recovered.width, 2);
+    assert.equal(recovered.height, 3);
+    assert.deepEqual(recovered.bytes, png);
 
-  calls = 0;
-  assert.throws(() => captureSimulatorScreenshot({
-    run: () => { calls += 1; throw Object.assign(new Error("permission denied"), { code: "EPERM" }); },
-    read: () => png, udid, file: "capture.png",
-  }), /permission denied/);
-  assert.equal(calls, 1);
+    const timeoutFile = join(temp, "written-during-timeout.png");
+    const writtenDespiteTimeout = captureSimulatorScreenshot({
+      run: (_command, args) => {
+        writeFileSync(args[4], png);
+        throw timeout();
+      },
+      read: path => readFileSync(path),
+      udid,
+      file: timeoutFile,
+    });
+    assert.equal(writtenDespiteTimeout.attempts, 1);
+    assert.equal(writtenDespiteTimeout.recoveredFromTimeout, true);
+    assert.equal(writtenDespiteTimeout.width, 2);
+    assert.equal(writtenDespiteTimeout.height, 3);
 
-  calls = 0;
-  assert.throws(() => captureSimulatorScreenshot({
-    run: () => { calls += 1; throw timeout(); },
-    read: () => { throw missing(); }, udid, file: "capture.png",
-  }), /simctl timed out/);
-  assert.equal(calls, 2);
+    const permissionFile = join(temp, "permission.png");
+    const stalePermissionOutput = permissionFile + ".attempt-1.png";
+    writeFileSync(stalePermissionOutput, png);
+    const permissionDenied = Object.assign(new Error("permission denied"), { code: "EPERM" });
+    let permissionReads = 0;
+    assert.throws(() => captureSimulatorScreenshot({
+      run: () => { throw permissionDenied; },
+      read: path => { permissionReads += 1; return readFileSync(path); },
+      udid,
+      file: permissionFile,
+    }), /permission denied/);
+    assert.equal(permissionReads, 0, "a non-timeout command failure must not consume output");
+    assert.equal(existsSync(stalePermissionOutput), false, "stale output must be removed before the command");
 
-  assert.throws(() => captureSimulatorScreenshot({
-    run: () => {}, read: () => Buffer.from("not a PNG"), udid, file: "capture.png",
-  }), /real PNG/);
+    const truncated = png.subarray(0, png.length - 12);
+    const malformed = Buffer.concat([
+      Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+      Buffer.from("not-a-PNG-chunk"),
+    ]);
+    for (const [index, invalid] of [truncated, malformed].entries()) {
+      const invalidFile = join(temp, "invalid-" + index + ".png");
+      assert.throws(() => captureSimulatorScreenshot({
+        run: (_command, args) => writeFileSync(args[4], invalid),
+        read: path => readFileSync(path),
+        udid,
+        file: invalidFile,
+      }), /PNG decode failed/);
+    }
+
+    const retryFile = join(temp, "corrupt-then-valid.png");
+    let retryCalls = 0;
+    const retryResult = captureSimulatorScreenshot({
+      run: (_command, args) => {
+        retryCalls += 1;
+        writeFileSync(args[4], retryCalls === 1 ? truncated : png);
+        if (retryCalls === 1) throw timeout();
+      },
+      read: path => readFileSync(path),
+      udid,
+      file: retryFile,
+    });
+    assert.equal(retryCalls, 2);
+    assert.equal(retryResult.recoveredFromTimeout, true);
+    assert.equal(retryResult.width, 2);
+    assert.equal(retryResult.height, 3);
+
+    const missingFile = join(temp, "missing.png");
+    assert.throws(() => captureSimulatorScreenshot({
+      run: () => { throw timeout(); },
+      read: path => readFileSync(path),
+      udid,
+      file: missingFile,
+    }), error => error.code === "ETIMEDOUT" &&
+      error.message.includes("2 attempt(s) of 2") &&
+      error.message.includes(missingFile));
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
 });
 
 // Updated 09.12.2026: a connection refusal is now retried, because `next start`
