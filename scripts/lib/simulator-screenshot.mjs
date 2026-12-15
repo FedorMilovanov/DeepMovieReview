@@ -51,8 +51,9 @@ export function captureSimulatorScreenshot({ run, read, udid, file, timeout = 45
     made.push({ attempt, file: outputFile, elapsedMs, timedOut: didTimeout, code: commandError?.code ?? null });
 
     if (commandError && !didTimeout) {
+      const attemptLabel = made.length === 1 ? "1 attempt of 2" : made.length + " attempt(s) of 2";
       const detail = "native simulator screenshot for " + udid + " -> " + outputFile +
-        ": " + made.length + " attempt(s) of 2; #" + attempt + " " +
+        ": " + attemptLabel + "; #" + attempt + " " +
         (commandError.code ?? "error") + " after " + elapsedMs +
         " ms; not retried because only ETIMEDOUT is transient";
       commandError.message = commandError.message + " (" + detail + ")";
