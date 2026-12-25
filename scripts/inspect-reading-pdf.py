@@ -22,6 +22,51 @@ except ImportError:
     fitz = None
 
 
+# Independent expectation of the 17-file Chromium matrix produced by
+# reading-quality-audit.mjs: 8 light/dark x backgrounds x open/closed PDFs
+# (FULL with JavaScript), plus 9 spoiler/no-JS PDFs (FULL+JavaScript is already
+# covered by the 8). It is written here, not read from pdf-manifest.json, so a
+# manifest that mislabels a file cannot certify itself.
+EXPECTED_MATRIX = {
+    f"{theme}-{background}-{state}.pdf": ("FULL", True)
+    for theme in ("dark", "light")
+    for background in ("backgrounds", "no-backgrounds")
+    for state in ("open", "closed")
+}
+EXPECTED_MATRIX.update({
+    f"level-{level.lower()}-{'js' if javascript else 'nojs'}.pdf": (level, javascript)
+    for level in ("NONE", "MINOR", "MAJOR", "ENDING", "FULL")
+    for javascript in (True, False)
+    if not (level == "FULL" and javascript)
+})
+
+
+def matrix_identity_errors(files):
+    """Compare manifest entries with the independent 17-file expectation."""
+    errors = []
+    names = [entry.get("file") for entry in files]
+    duplicates = sorted({name for name in names if names.count(name) > 1})
+    if duplicates:
+        errors.append(f"duplicate matrix entries: {duplicates}")
+    missing = sorted(set(EXPECTED_MATRIX) - set(names))
+    unexpected = sorted(set(names) - set(EXPECTED_MATRIX))
+    if missing:
+        errors.append(f"missing matrix files: {missing}")
+    if unexpected:
+        errors.append(f"unexpected matrix files: {unexpected}")
+    for entry in files:
+        name = entry.get("file")
+        if name not in EXPECTED_MATRIX:
+            continue
+        level, javascript = EXPECTED_MATRIX[name]
+        if entry.get("level") != level or entry.get("javascript") is not javascript:
+            errors.append(
+                f"{name}: manifest declares level={entry.get('level')!r} "
+                f"javascript={entry.get('javascript')!r}; expected level={level!r} javascript={javascript!r}"
+            )
+    return errors
+
+
 def norm(value):
     return "".join(char for char in unicodedata.normalize("NFKC", value).casefold() if char.isalnum())
 
@@ -95,6 +140,7 @@ def main():
     assert len(full_titles) >= 10, "The full article's section manifest is incomplete"
     output = {"rasterizer": "PyMuPDF" if fitz else "Poppler", "files": [], "errors": [], "matrixTextHashes": {}, "matrixPageHashes": {}}
     all_files = manifest["files"]
+    output["errors"].extend({"file": "matrix", "error": message} for message in matrix_identity_errors(all_files))
     for entry in all_files:
         file = entry["file"]
         path = directory / file
