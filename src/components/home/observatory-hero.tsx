@@ -11,7 +11,7 @@ import type { CoverReelEntry } from "@/data/cover-reel";
 
 import { Bench } from "./booth/bench";
 import type { BoothFilm, Prop } from "./booth/types";
-import { watchPath } from "@/lib/movie-path";
+import { SLATE_NUMBER, SLATE_SCENE, watchPath } from "@/lib/movie-path";
 import { WatchLink } from "@/components/movie/watch-link";
 
 type Issue = BoothFilm & { slug: string };
@@ -27,7 +27,7 @@ const opening = {
   ],
   slate: [
     "Для съёмочной группы это первый дубль. А для человека по ту сторону объектива?",
-    "Снято. Можно повторить дубль. А можно ли вернуть человеку прожитое утро?",
+    "Снято. За столом двое. Как заметить в кадре третьего?",
   ],
 };
 
@@ -43,6 +43,7 @@ export function ObservatoryHero({
   const [line, setLine] = useState<{ object: Prop; detail: boolean }>({ object: "camera", detail: false });
   const watch = issue && watchPath(issue.slug);
   const inscription = line.object === "lamp" && line.detail;
+  const clapped = line.object === "slate" && line.detail;
   const hydrated = useHydrated();
   // One owner for optional video: the experience provider folds reduced
   // motion, Lite, forced colors, visibility AND Save-Data / 2g into
@@ -180,8 +181,8 @@ export function ObservatoryHero({
             <div className="observatoryActions">
               {issue && watch && (
                 <WatchLink
-                  href={watch + (inscription ? "#scene-1-2" : "")}
-                  label={inscription ? "Сверить версию" : undefined}
+                  href={watch + (inscription ? "#scene-1-2" : clapped ? `#scene-${SLATE_SCENE}-1` : "")}
+                  label={inscription ? "Сверить версию" : clapped ? `К сцене ${SLATE_NUMBER}` : undefined}
                   title={issue.title}
                 />
               )}

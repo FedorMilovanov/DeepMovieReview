@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-/** Enter the scene reader at its spoiler-free opening, even from a full article. */
+/** The reader always starts with the safe edition. Later fragments require consent. */
 export function WatchLink({ href, title, label }: { href: string; title: string; label?: string }) {
   return (
     <Link

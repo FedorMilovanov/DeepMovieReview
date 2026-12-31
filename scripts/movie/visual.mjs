@@ -1,4 +1,5 @@
 import { chromium } from "playwright-core";
+import { PNG } from "pngjs";
 import { mkdir } from "node:fs/promises";
 import { resolve, join } from "node:path";
 const base = process.env.BASE_URL ?? "http://127.0.0.1:3000";
@@ -35,12 +36,37 @@ try {
       console.log(n, dims);
     };
     const close = () => p.keyboard.press("Escape");
+    const turnAndRelease = async (name) => {
+      const canvas = p.locator(".art." + name + "[data-live=true] canvas");
+      const pixels = async () => PNG.sync.read(await canvas.screenshot()).data;
+      const first = await pixels();
+      const delta = async () => {
+        const next = await pixels();
+        assert.equal(next.length, first.length);
+        let changed = 0;
+        for (let i = 0; i < first.length; i += 4) {
+          if (Math.abs(first[i] - next[i]) > 25) changed++;
+        }
+        return (4 * changed) / first.length;
+      };
+      const r = await canvas.boundingBox();
+      const x = r.x + r.width / 2,
+        y = r.y + r.height / 2;
+      await p.mouse.move(x, y);
+      await p.mouse.down();
+      await p.mouse.move(x + r.width * 0.32, y, { steps: 5 });
+      assert((await delta()) > 0.035, name + " rotates under the pointer");
+      await p.mouse.up();
+      await p.waitForTimeout(1400);
+      assert.equal(await p.locator(".art").getAttribute("data-look"), "0");
+      assert((await delta()) < 0.015, name + " returns to the reading angle after dragging");
+    };
     const choose = async (i) => {
       await p.locator(".menu").click();
       await p.locator(".contents button").nth(i).click();
       if ([1, 2, 4, 9].includes(i)) await p.locator(".gate .forward").click();
       await p.locator('[data-part="' + i + '"]').waitFor();
-      if ([1, 2, 4, 5, 9].includes(i)) await p.waitForSelector(".art[data-live=true]");
+      if ([1, 2, 3, 4, 5, 7, 9].includes(i)) await p.waitForSelector(".art[data-live=true]");
     };
     await p.waitForSelector(".art[data-live=true]");
     await shot("new");
@@ -60,6 +86,12 @@ try {
     await shot("fiji");
     await choose(3);
     await shot("kitchen");
+    await turnAndRelease("kitchen");
+    for (const n of ["cocoa", "lens"]) {
+      await p.locator(".kitchen .inspect:not(.pairAction)").click();
+      await p.waitForTimeout(900);
+      await shot(n);
+    }
     await p.locator(".pairAction").click();
     await shot("pair");
     await close();
@@ -84,6 +116,12 @@ try {
     await shot("reply");
     await choose(7);
     await shot("seats");
+    await turnAndRelease("seat");
+    for (const n of ["neighbor", "ticket"]) {
+      await p.locator(".seat .inspect:not(.pairAction)").click();
+      await p.waitForTimeout(900);
+      await shot(n);
+    }
     await choose(8);
     await shot("study");
     await p.locator(".pairAction").click();

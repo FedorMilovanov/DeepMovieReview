@@ -26,6 +26,8 @@ async function prepare(kind: Kind) {
   if (kind === "theatre") return (await import("./scene/theatre")).mountTheatre;
   if (kind === "rain") return (await import("./scene/rain")).mountRain;
   if (kind === "globe") return (await import("./scene/globe")).mountGlobe;
+  if (kind === "kitchen") return (await import("./scene/kitchen")).mountKitchen;
+  if (kind === "seat") return (await import("./scene/seat")).mountSeat;
   throw Error("No 3D surface");
 }
 export function Art({
@@ -55,9 +57,9 @@ export function Art({
   const viewAtStart = useRef(view);
   const canvas = useRef<HTMLCanvasElement>(null);
   const model = useRef<Visual | null>(null);
-  const previous = useRef<number | null>(null);
   const angle = useRef(lampPoses[view]);
-  const drag = useRef<{ x: number; angle: number; pid: number } | null>(null);
+  const drag = useRef<{ x: number; angle: number; pid: number; moved: boolean } | null>(null);
+  const tabletop = kind === "kitchen" || kind === "seat";
   const current = part.cues[view];
   const image = images[current.img];
   const spin = (delta: number, instant = false) => {
@@ -93,6 +95,7 @@ export function Art({
   }, [enabled, kind, reportRendererFailure]);
   useEffect(() => {
     viewAtStart.current = view;
+    drag.current = null;
     angle.current = lampPoses[view];
     model.current?.focus(view);
   }, [view]);
@@ -118,19 +121,36 @@ export function Art({
             ref={canvas}
             aria-hidden="true"
             onPointerDown={(e) => {
-              if (kind !== "lamp" || !e.isPrimary || e.button !== 0) return;
+              if (!model.current?.turn || !e.isPrimary || e.button !== 0) return;
               e.currentTarget.setPointerCapture(e.pointerId);
-              previous.current = e.clientX;
-              drag.current = { x: e.clientX, angle: angle.current, pid: e.pointerId };
+              drag.current = {
+                x: e.clientX,
+                angle: tabletop ? 0 : angle.current,
+                pid: e.pointerId,
+                moved: false,
+              };
             }}
             onPointerMove={(e) => {
-              if (!drag.current || drag.current.pid !== e.pointerId || previous.current === null) return;
-              spin(((previous.current - e.clientX) * 300) / e.currentTarget.clientWidth, true);
-              previous.current = e.clientX;
+              const start = drag.current;
+              if (!start || start.pid !== e.pointerId) return;
+              const dx = e.clientX - start.x;
+              if (!start.moved && Math.abs(dx) < 5) return;
+              start.moved = true;
+              const degrees = (300 * dx) / e.currentTarget.clientWidth;
+              angle.current = start.angle + (tabletop ? degrees : -degrees);
+              model.current?.turn?.(angle.current, true);
             }}
-            onLostPointerCapture={() => {
+            onPointerUp={(e) => {
+              const start = drag.current;
+              if (!start || start.pid !== e.pointerId) return;
               drag.current = null;
-              previous.current = null;
+              if (!start.moved) select(tabletop ? (view + 1) % 3 : view === 1 ? 0 : 1);
+              else if (tabletop) model.current?.focus(view);
+            }}
+            onLostPointerCapture={(e) => {
+              if (drag.current?.pid !== e.pointerId) return;
+              drag.current = null;
+              if (tabletop) model.current?.focus(view);
             }}
           />
         )}
@@ -188,6 +208,13 @@ export function Art({
             {["Переключить канал", "Выключить телевизор", "Вернуть эфир"][view]}　⏻
           </button>
         )}
+        {tabletop && (
+          <button type="button" className="inspect" onClick={() => select((view + 1) % 3)}>
+            {kind === "kitchen"
+              ? ["К зрителю", "За этикетку", "К столу"][view]
+              : ["Сесть рядом", "Поднять сиденье", "На своё место"][view]}
+          </button>
+        )}
         {(kind === "theatre" || kind === "projector") && (
           <button type="button" className="inspect" onClick={() => select((view + 1) % 3)}>
             {kind === "theatre"
@@ -219,11 +246,13 @@ export function Art({
           )
         )}
         <span className="origin">
-          {active
-            ? "Авторская 3D-сцена"
-            : kind === "plate"
-              ? "Редакционная иллюстрация"
-              : "Авторская иллюстрация"}
+          {kind === "kitchen" && view === 2
+            ? "Объектив за этикеткой — образ автора"
+            : active
+              ? "Авторская 3D-сцена"
+              : kind === "plate"
+                ? "Редакционная иллюстрация"
+                : "Авторская иллюстрация"}
         </span>
       </figcaption>
     </figure>

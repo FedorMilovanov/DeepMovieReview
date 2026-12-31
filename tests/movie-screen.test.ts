@@ -18,7 +18,20 @@ test("the scene reader follows the locked, published article and no preview film
 
 for (const [i, level] of SPOILER_LEVELS.entries()) {
   test("movie projection at " + level + " contains only the permitted edition", () => {
-    const { stops, images, records } = project(level, true);
+    const { stops, images, records, joins } = project(level, true);
+    const pairs = [[1, 2], [3, 5], [4, 8], [1, 10]];
+    assert.deepEqual(
+      joins.map(({ points }) => points.map(({ part }) => part + 1)),
+      pairs.slice(0, [0, 1, 1, 3, 4][i]),
+    );
+    assert.deepEqual(project(level, false).joins, joins);
+    for (const { points } of joins) {
+      for (const { part, view } of points) {
+        const cue = stops[part].cues[view];
+        assert(cue.refs.length > 0);
+        assert(images[cue.img].src.startsWith("/movie/objects/"));
+      }
+    }
     const pkg = getFilmPackageBySlug(SCREENING_SLUG)!;
     const visible = pkg.article!.sections.filter((s) => canRevealSpoiler(level, s.spoilerLevel));
     assert.deepEqual(
@@ -74,7 +87,10 @@ test("every observation can be read even when the frame service is disabled", ()
       Object.values(images).filter((i) => i.src.startsWith("/film-stills/")).length,
       enabled ? 17 : 0,
     );
-    assert.equal(stops.filter((s) => s.object !== "plate").length, 6);
+    assert.deepEqual(
+      stops.filter((s) => s.object !== "plate").map((s) => s.object),
+      ["lamp", "rain", "globe", "kitchen", "theatre", "projector", "seat", "television"],
+    );
     const reachable = new Set(
       stops.flatMap((s) => [
         ...s.shots,

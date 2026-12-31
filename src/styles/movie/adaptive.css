@@ -144,7 +144,8 @@
     gap: 6px;
   }
   .movieReader .art .origin {
-    font-size: 0.52rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.065em;
   }
   .movieReader .art.plate figcaption {
     min-height: 16px;

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type KeyboardEventHandler, type ReactNode } from "react";
 import { I } from "./icons";
 
 // In-memory only. Store positions and open notes, never the reader's text.
@@ -7,6 +7,8 @@ export function Modal({
   label,
   close,
   children,
+  toolbar,
+  onKeyDown,
   variant,
   mark,
   remember,
@@ -14,6 +16,8 @@ export function Modal({
   label: string;
   close: () => void;
   children: ReactNode;
+  toolbar?: ReactNode;
+  onKeyDown?: KeyboardEventHandler<HTMLDialogElement>;
   variant: string;
   mark?: Bookmark;
   remember?: (mark: Bookmark) => void;
@@ -23,6 +27,17 @@ export function Modal({
     const dialog = element.current!;
     const prior = document.activeElement;
     dialog.showModal();
+    if (variant === "index") {
+      const current = dialog.querySelector<HTMLElement>(".contents [aria-current=step]");
+      if (current) {
+        const row = current.getBoundingClientRect();
+        const bounds = dialog.getBoundingClientRect();
+        const edge = dialog.querySelector(".panelHead")?.getBoundingClientRect().bottom ?? bounds.top;
+        if (row.top < edge || row.bottom > bounds.bottom)
+          dialog.scrollTop += row.top + row.height / 2 - (edge + bounds.bottom) / 2;
+        current.focus({ preventScroll: true });
+      }
+    }
     if (mark) {
       dialog.querySelectorAll("details").forEach((detail, i) => {
         detail.open = mark.open.includes(i);
@@ -33,7 +48,7 @@ export function Modal({
       dialog.close();
       if (prior instanceof HTMLElement && prior.isConnected) prior.focus({ preventScroll: true });
     };
-  }, [mark]);
+  }, [mark, variant]);
   const dismiss = () => {
     const dialog = element.current;
     if (dialog && remember) {
@@ -49,6 +64,7 @@ export function Modal({
       ref={element}
       className={"panel " + variant}
       aria-label={label}
+      onKeyDown={onKeyDown}
       onCancel={(e) => {
         e.preventDefault();
         dismiss();
@@ -59,7 +75,7 @@ export function Modal({
     >
       <div className="paper">
         <div className="panelHead">
-          <p>{label}</p>
+          {toolbar ?? <p>{label}</p>}
           <button className="icon" aria-label="Закрыть" onClick={dismiss}>
             <I name="close" />
           </button>

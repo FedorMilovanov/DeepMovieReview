@@ -25,6 +25,17 @@ for (const [i, l] of levels.entries()) {
   assert.match(r.headers.get("cache-control"), /no-store/);
   const ed = await r.json();
   assert.equal(ed.stops.length, [1, 2, 4, 9, 10][i]);
+  assert.equal(ed.joins.length, [0, 1, 1, 3, 4][i]);
+  if (i < 3) assert.doesNotMatch(JSON.stringify(ed.joins), /Лишний|Фиджи/);
+  if (i < 4) assert.doesNotMatch(JSON.stringify(ed.joins), /Погасить/);
+  for (const { points } of ed.joins) {
+    assert.equal(points.length, 2);
+    assert.notEqual(points[0].part, points[1].part);
+    for (const { part, view } of points) {
+      const illustration = ed.images[ed.stops[part].cues[view].img];
+      assert.match(illustration.src, /^\/movie\/objects\//);
+    }
+  }
   assert.equal(Object.keys(ed.records).length, [7, 20, 41, 52, 53][i]);
   if (!rights) assert.doesNotMatch(JSON.stringify(ed), /\/film-stills\//);
   editions.push(ed);
@@ -162,10 +173,7 @@ try {
           await p.locator(".pairAction").click();
           await p.locator(".cut .look").last().click();
           const selected = full.records[s.pair.ids[1]];
-          assert.equal(
-            await p.locator(".note > h3").innerText(),
-            selected.caption?.title ?? selected.title,
-          );
+          assert.equal(await p.locator(".note > h3").innerText(), selected.caption?.title ?? selected.title);
           if (!pairs) await inspect(p, "Paired stills " + w);
           if (i === 8) {
             assert.match(await p.locator(".interpretation").innerText(), /Псалом 138/);
@@ -195,6 +203,7 @@ try {
       }
     }
     await p.waitForSelector("dialog.end");
+    await inspect(p, "Montage " + w);
     assert.equal(pairs, rights ? 6 : 0);
     assert.deepEqual(
       requests(traffic),

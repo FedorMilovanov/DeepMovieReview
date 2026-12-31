@@ -4,19 +4,23 @@ Open `/films/the-truman-show/watch` or use **Смотреть по сценам*
 
 ## Home studio
 
-The MOVIE mark becomes a three-dimensional camera over the existing Depth cover. The shot list comes from the published registry. Use **Навести резкость** to find the object reflected in the glass. Select **Свет** and **Прочесть надпись** to read its label. **Сверить версию** now opens viewpoint two of the opening scene. This is still the NONE edition. Choosing any other object returns the entry to the beginning. **Хлопушка** is an editorial illustration.
+The MOVIE mark becomes a three-dimensional camera over the existing Depth cover. The shot list comes from the published registry. Use **Навести резкость** to find the object reflected in the glass. Select **Свет** and **Прочесть надпись** to read its label. **Сверить версию** now opens viewpoint two of the opening scene. This is still the NONE edition. Choose **Хлопушка** and **Хлопнуть** to mark scene 04. **К сцене 04** requests a jump to the kitchen. The reader asks before loading this edition. Changing objects resets the entry point.
 
 One WebGL context draws the selected model only on demand. The small image reflected in the lens is rendered from the same lamp geometry used in the reading. The six static WebPs come from that same stage. The background keeps the owner's video and stills. The large illustration under the reel now accompanies six native questions. Each magnification uses the same illustration. The former emblem and superseded plates remain together under assets/entrance-history, outside public.
 
 ## What to try
 
-Start by turning the light. Read the label, then compare what the picture shows with what the subtitles explain. Move through the rain and the Pacific. In the kitchen, alternate between two stills. Look for the frame of the monitor. Each still keeps its own time and credit.
+Start by turning the light. Read the label, then compare what the picture shows with what the subtitles explain. Move through the rain and the Pacific.
 
+- In scene 4, present the cocoa label and look behind it. The hidden camera is an editorial metaphor. For evidence, use **Кухня и монитор** to compare the two credited stills.
 - In scene 5, turn the small theatre around, then part the painted sky.
 - In scene 6, run the projector and stop it. The model illustrates the act of looking. Its speed is not a measurement of the film's editing.
 - In scene 7, select **Голос** and offer advice. The opening question in scene 8 changes. Selecting the advice again clears it. Skipping the choice also works. Nothing is submitted.
+- In scene 8, take the neighbouring seat and turn up the folding seat to find the ticket. Open **Сцены** and **Как связаны сцены** to see how the kitchen and auditorium fit together.
 - In scene 9, check the two inscriptions separately. The note distinguishes the numbering of the psalm from a claim about authorial intent.
-- In scene 10, change channels, turn the television off, and read the closing reflection. **Начать заново** clears the answer, bookmarks and permission to show later acts.
+- In scene 10, change channels, turn the television off, and read the closing reflection. **Завершить** opens the editing table. **Начать заново** clears the answer, bookmarks and permission to show later acts.
+
+The editing table pairs original illustrations only when both viewpoints are available. Swipe the strip or use the arrow keys to select a pair. Open either frame to visit its exact viewpoint and choose **К монтажной** to return. You can unlock each act in turn or explicitly choose **Открыть весь разбор с финалом** at the first prompt.
 
 The arrow keys change viewpoints and move between scenes. Escape closes a panel. **Читать глубже** remembers the selected chapter length, expanded notes and scroll position when dismissed. The chapter link opens the original section at the permitted spoiler level.
 
@@ -53,6 +57,7 @@ export CHROME_BIN=/path/to/chromium
 node scripts/movie/booth.mjs
 node scripts/movie/entries.mjs
 node scripts/movie/verify.mjs
+node scripts/movie/montage.mjs
 node scripts/movie/contrast.mjs
 node scripts/movie/visual.mjs
 ```

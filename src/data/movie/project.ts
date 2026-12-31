@@ -1,4 +1,4 @@
-import { SCREENING_SLUG as slug } from "@/lib/movie-path";
+import { SCREENING_SLUG as slug, SLATE_SCENE } from "@/lib/movie-path";
 import { getFilmPackageBySlug } from "@/data/film-registry";
 import { getArticleIllustration } from "@/data/film-illustrations";
 import { getFilmHomeAsset } from "@/data/film-home-assets";
@@ -9,7 +9,7 @@ import { projectFilmModules } from "@/lib/film-module-projection";
 import { canRevealSpoiler, SPOILER_LEVELS, type SpoilerLevel } from "@/lib/spoilers";
 import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "@/lib/presentation-labels";
 import { formatTimecode } from "@/lib/timecode";
-import { score, diptychs, echoes, details, captions } from "./score";
+import { score, diptychs, echoes, details, captions, parallels } from "./score";
 import { revisions, selection } from "./selection";
 
 export function hasScreening(candidate: string) {
@@ -32,6 +32,7 @@ export function publication() {
   const levels = article.sections.map((s) => SPOILER_LEVELS.indexOf(s.spoilerLevel));
   if (
     article.sections.length !== score.length ||
+    score[SLATE_SCENE - 1]?.object !== "kitchen" ||
     article.sections.some(
       (s, i) => s.id !== "truman-article-" + score[i].section || levels[i] < (levels[i - 1] ?? 0),
     )
@@ -108,9 +109,7 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
     const id = "illu-truman-" + name;
     if (!visibleArt.has(id)) throw Error("Illustration outside projection: " + name);
     const asset = getArticleIllustration(id)!;
-    const v = asset.variants.find(
-      (t) => t.purpose === "display" && t.width === 1200 && t.format === "jpg",
-    )!;
+    const v = asset.variants.find((t) => t.purpose === "display" && t.width === 1200 && t.format === "jpg")!;
     images[name] ??= { src: v.src, alt: asset.alt };
     return name;
   }
@@ -133,6 +132,16 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
         ],
         rain: ["Дождь падает узкой струёй", "Круги на воде под дождём", "Круг дождя с высоты"],
         globe: ["Австралия и Тихий океан", "Метка Фиджи крупным планом", "Простор Тихого океана"],
+        kitchen: [
+          "Банка какао и фарфоровая чашка",
+          "Этикетка с надписью «Какао» обращена к зрителю",
+          "На обратной стороне авторской модели виден объектив",
+        ],
+        seat: [
+          "Пустое кресло в кинозале",
+          "Два соседних кресла с красной обивкой",
+          "Кресло с поднятым сиденьем и билет в первый ряд на место 08",
+        ],
         theatre: [
           "Сцена в миниатюре с нарисованным горизонтом",
           "Изнанка декорации и опоры неба",
@@ -185,7 +194,7 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
       words,
       refs: checked(refs.map((id) => "truman-ev-" + id)),
       img: part.object === "plate" ? art((image || part.art)!) : render(part.object, i),
-      backdrop: part.object === "television" ? art((image || part.art)!) : undefined,
+      backdrop: part.art && part.object !== "plate" ? art(image || part.art) : undefined,
     }));
     const appraisal =
       part.section === "verdict" && synthesis && level === "FULL"
@@ -213,6 +222,16 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
       shots: checked(shots),
     };
   });
-  return { stops, images, records };
+  const joins = parallels.flatMap(({ title, question, cuts }) => {
+    const points = cuts.map(([section, label]) => {
+      const part = score.findIndex((s) => s.section === section);
+      const view = score[part]?.cues.findIndex(([name]) => name === label);
+      if (part < 0 || view < 0) throw Error("Unknown viewpoint " + section + "/" + label);
+      return { part, view };
+    });
+    if (points.some(({ part }) => !stops[part])) return [];
+    return [{ title, question, points }];
+  });
+  return { stops, images, records, joins };
 }
 export type Edition = ReturnType<typeof project>;

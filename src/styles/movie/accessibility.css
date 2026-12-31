@@ -53,6 +53,47 @@
     margin-top: 0;
   }
 }
+@media (orientation: landscape) and (max-width: 519px) {
+  .movieReader .stage {
+    /* The mobile header keeps the film name in the first row below it. */
+    padding-top: 48px;
+  }
+}
+@media (min-width: 520px) and (max-width: 610px) and (orientation: landscape) {
+  .movieReader .mast .by {
+    top: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .movieReader .mast .by span {
+    display: none;
+  }
+  .movieReader .intro h1 {
+    font-size: 6.2vw;
+    max-width: 74%;
+    margin-bottom: 8px;
+  }
+  .movieReader .over {
+    top: 28px;
+  }
+  .movieReader :is(.hall-kitchen, .hall-seat) .stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "intro intro" "script art";
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+  }
+  .movieReader :is(.hall-kitchen, .hall-seat) .art {
+    margin: 0 -3vw 0 0;
+  }
+  .movieReader :is(.hall-kitchen, .hall-seat) .inspect {
+    padding-inline: 8px;
+    font-size: 0.705rem;
+  }
+  .movieReader :is(.hall-kitchen, .hall-seat) .options {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .movieReader * {
     animation: none !important;

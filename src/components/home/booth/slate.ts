@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { SLATE_NUMBER } from "@/lib/movie-path";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
@@ -24,6 +25,7 @@ const strokes: Record<string, [number, string]> = {
   У: [85, "M7 3 Q-4 86 41 45 L77 5 Q35 119 -4 88"],
   "0": [74, "M49 8 C12 -3 -20 98 21 93 C55 96 87 5 45 8"],
   "1": [52, "M6 38 L39 8 L19 93"],
+  "4": [72, "M38 6 L3 61 Q35 57 62 60 M57 9 L38 94"],
   "9": [67, "M53 22 C33 -16 -12 54 18 56 Q46 53 55 15 Q42 69 7 95"],
   "8": [68, "M30 46 C-14 3 81 -6 54 25 C28 53 -21 71 10 92 C46 106 75 66 30 46"],
 };
@@ -108,7 +110,7 @@ function face(c: Brush, film: Film) {
   label("РЕЖИССЁР", 244, 438, 45);
   chalk(c, film.director, 833, 369, 662, 80);
   for (const [x, title, result] of [
-    [233, "СЦЕНА", "01"], [590, "ДУБЛЬ", "01"], [994, "ГОД", String(film.year)],
+    [233, "СЦЕНА", SLATE_NUMBER], [590, "ДУБЛЬ", "01"], [994, "ГОД", String(film.year)],
   ] as const) {
     label(title, x, 547, 41);
     chalk(c, result, x, 562, 330, 94);
