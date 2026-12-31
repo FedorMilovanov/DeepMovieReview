@@ -1,0 +1,273 @@
+@media (max-width: 1040px) {
+  .movieReader {
+    --mv-edge: 4vw;
+  }
+  .movieReader .by span {
+    display: none;
+  }
+  .movieReader .stage {
+    grid-template-columns: 48% 52%;
+  }
+  .movieReader h1 {
+    font-size: 7.85vw;
+  }
+  .movieReader .words {
+    font-size: 1.14rem;
+  }
+  .movieReader .options,
+  .movieReader .views {
+    gap: 16px;
+  }
+  .movieReader .options button {
+    font-size: 0.8rem;
+  }
+  .movieReader .brand .movieWordmark {
+    width: 106px;
+  }
+  .movieReader .brand .movieCamera {
+    width: 34px;
+  }
+  .movieReader .art .volume {
+    height: 39vw;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 610px) {
+  .movieReader {
+    --mv-edge: 5.2vw;
+  }
+  .movieReader .hall {
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .movieReader .mast {
+    min-height: 63px;
+  }
+  .movieReader .brand .movieWordmark {
+    width: 91px;
+  }
+  .movieReader .brand .movieCamera {
+    width: 28px;
+  }
+  .movieReader .movieBrandMark {
+    gap: 5px;
+  }
+  .movieReader .by {
+    top: calc(100% + 17px);
+    left: 0;
+    transform: none;
+    display: flex;
+    gap: 12px;
+  }
+  .movieReader .by b {
+    font: 550 0.77rem/1.35 var(--font-body);
+    letter-spacing: 0.025em;
+  }
+  .movieReader .by span {
+    display: block;
+    letter-spacing: 0.08em;
+    font-size: 0.6rem;
+    padding-left: 12px;
+  }
+  .movieReader .wide {
+    display: none;
+  }
+  .movieReader .mast nav {
+    gap: 0;
+    margin-right: -9px;
+    font-size: 0.8rem;
+  }
+  .movieReader .menu {
+    margin: 0;
+    gap: 8px;
+  }
+  .movieReader .stage {
+    grid-template-columns: 100%;
+    grid-template-areas: "intro" "art" "script";
+    grid-template-rows: auto auto auto;
+    padding: 52px 0 12px;
+  }
+  .movieReader .intro {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .movieReader .over {
+    position: absolute;
+    top: 21px;
+    right: 0;
+    font-size: 0.55rem;
+    letter-spacing: 0.085em;
+    gap: 4px;
+  }
+  .movieReader .over i {
+    display: none;
+  }
+  .movieReader .intro h1 {
+    font-size: clamp(40px, 10.7vw, 72px);
+    line-height: 1.03;
+    letter-spacing: -0.045em;
+    margin: 0 0 4px;
+    text-wrap: balance;
+  }
+  .movieReader h1 em {
+    display: inline;
+  }
+  .movieReader .set img {
+    object-fit: cover;
+    object-position: 72% 45%;
+  }
+  .movieReader .set::after {
+    background: linear-gradient(
+      #050b10e8 0%,
+      #091014bf 14%,
+      #0003 29%,
+      #060c1077 44%,
+      #060c10fa 63%,
+      #060c10
+    );
+  }
+  .movieReader .art {
+    margin: 0 -4vw;
+  }
+  .movieReader .art .volume {
+    height: clamp(180px, min(62vw, 29svh), 345px);
+  }
+  .movieReader .art.plate {
+    margin: 12px 0 5px;
+  }
+  .movieReader .art.plate .volume {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/2;
+  }
+  .movieReader .art figcaption {
+    min-height: 64px;
+    margin: 0;
+    gap: 6px;
+  }
+  .movieReader .art .origin {
+    font-size: 0.52rem;
+  }
+  .movieReader .art.plate figcaption {
+    min-height: 16px;
+    margin-top: 10px;
+  }
+  .movieReader .inspect {
+    font-size: 0.75rem;
+  }
+  .movieReader .views {
+    margin-top: 10px;
+    gap: 22px;
+  }
+  .movieReader .look {
+    font-size: 0.82rem;
+    padding-bottom: 2px;
+  }
+  .movieReader .words {
+    font-size: 1.125rem;
+    line-height: 1.43;
+    min-height: 5.72em;
+    margin-top: 14px;
+  }
+  .movieReader .script {
+    max-width: 100%;
+  }
+  .movieReader .options {
+    gap: 22px;
+    margin-top: 5px;
+  }
+  .movieReader .options button {
+    gap: 7px;
+    font-size: 0.76rem;
+  }
+  .movieReader .options button svg {
+    width: 17px;
+  }
+  .movieReader .deck {
+    gap: 12px;
+    min-height: 80px;
+    grid-row: 4;
+    align-self: end;
+  }
+  .movieReader .strip {
+    display: none;
+  }
+  .movieReader .mini {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 3px;
+    min-width: 44px;
+  }
+  .movieReader .mini i {
+    flex: 1;
+    background: var(--mv-gold);
+    height: 3px;
+  }
+  .movieReader .panel.compare {
+    width: 100%;
+    margin: auto 0 0;
+    max-height: 94dvh;
+    border-radius: 12px 12px 0 0;
+  }
+  .movieReader .contents button {
+    gap: 12px;
+    font-size: 1.23rem;
+  }
+  .movieReader .thumb {
+    width: 52px;
+    height: 40px;
+  }
+  .movieReader .cut h2 {
+    font-size: 1.6rem;
+  }
+  .movieReader .art.plate figcaption:has(button) {
+    min-height: 64px;
+  }
+  .movieReader .frame {
+    align-items: center;
+    padding: 0;
+  }
+  .movieReader .frame span {
+    display: none;
+  }
+  .movieReader .frame::before,
+  .movieReader .frame i {
+    bottom: 20px;
+    height: 3px;
+  }
+  .movieReader .forward {
+    min-height: 46px;
+    font-size: 0.82rem;
+    gap: 10px;
+    padding-inline: 19px;
+  }
+  .movieReader .forward svg {
+    width: 17px;
+  }
+  .movieReader .panel,
+  .movieReader .panel.sources,
+  .movieReader .panel.reading,
+  .movieReader .panel.index {
+    margin: auto 0 0;
+    width: 100%;
+    height: auto;
+    max-height: 93dvh;
+    border-radius: 12px 12px 0 0;
+  }
+  .movieReader .paper {
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  }
+  .movieReader .panelHead {
+    padding-block: 9px;
+  }
+  .movieReader .panel h2 {
+    font-size: 2.25rem;
+  }
+  .movieReader .readingText p,
+  .movieReader .gateText p,
+  .movieReader .note p:not(.slug) {
+    font-size: 1.095rem;
+  }
+  .movieReader .note .slug {
+    font-size: 0.65rem;
+  }
+}

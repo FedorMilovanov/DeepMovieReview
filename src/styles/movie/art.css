@@ -1,0 +1,241 @@
+.movieReader .art {
+  grid-area: art;
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+  margin-inline: -3.2vw -2vw;
+}
+.movieReader .volume {
+  position: relative;
+  width: 100%;
+  height: clamp(345px, min(38vw, 55svh), 780px);
+  overflow: visible;
+  isolation: isolate;
+}
+.movieReader .volume canvas,
+.movieReader .volume .print {
+  position: absolute;
+  display: block;
+  inset: 0;
+  object-fit: contain;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.movieReader .volume canvas {
+  opacity: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.movieReader .art[data-live="true"] canvas {
+  opacity: 1;
+}
+.movieReader .art[data-live="true"] .print {
+  opacity: 0;
+  pointer-events: none;
+}
+.movieReader .art:not([data-live="true"]) canvas {
+  pointer-events: none;
+}
+.movieReader .art.rain canvas {
+  cursor: default;
+}
+.movieReader .art canvas:active {
+  cursor: grabbing;
+}
+.movieReader .lamp .volume {
+  transform: translateY(-3.5%);
+  filter: drop-shadow(3px 22px 24px #0205086b);
+}
+.movieReader .lamp .volume::after {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(ellipse 37% 35% at 33% 63%, black 45%, transparent 89%);
+  background:
+    radial-gradient(ellipse 20% 27% at 33% 69%, #ffe8ab57, transparent),
+    radial-gradient(ellipse 42% 34% at 25% 80%, #ffc47331, transparent);
+  mix-blend-mode: screen;
+}
+.movieReader .lamp .volume::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(226deg, transparent 44%, #ffe2a942 61%, transparent 87%);
+  mask-image: radial-gradient(ellipse 31% 26% at 31% 73%, black 35%, transparent 89%);
+  opacity: 0.4;
+}
+.movieReader .lamp:not([data-look="0"]) .volume::before,
+.movieReader .lamp:not([data-look="0"]) .volume::after {
+  opacity: 0;
+}
+.movieReader .globe .volume,
+.movieReader .rain .volume {
+  height: clamp(356px, min(42vw, 57svh), 810px);
+}
+.movieReader .rain .volume {
+  mask-image: radial-gradient(ellipse 58% 55%, black 45%, transparent 98%);
+}
+.movieReader .globe .volume {
+  mask-image: radial-gradient(ellipse 66% 63%, black 70%, transparent);
+}
+.movieReader .plate .volume {
+  width: 94%;
+  perspective: 1150px;
+}
+.movieReader .plate .print {
+  object-fit: cover;
+  border: 1px solid #edcd923b;
+  box-shadow: 0 40px 80px #0007;
+  transform: rotateY(-7deg);
+  border-radius: 3px;
+}
+.movieReader .plate[data-look="1"] .print {
+  transform: rotateY(0deg);
+}
+.movieReader .plate[data-look="2"] .print {
+  transform: rotateY(6deg);
+}
+.movieReader .art figcaption {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 0.82rem;
+}
+.movieReader .art button {
+  background: #0b141aab;
+  backdrop-filter: blur(10px);
+  border: 1px solid #fdefd356;
+  min-width: 44px;
+  border-radius: 40px;
+}
+.movieReader .spin {
+  font-family: Arial, sans-serif;
+  font-size: 1.45rem;
+  color: var(--mv-gold);
+}
+.movieReader .inspect {
+  padding: 0 18px;
+}
+.movieReader .art .origin {
+  width: 100%;
+  text-align: center;
+  letter-spacing: 0.12em;
+  font-size: 0.6rem;
+  line-height: 1.4;
+  color: #dad2c5;
+}
+.movieReader .art.plate figcaption {
+  min-height: 32px;
+  margin-top: 18px;
+}
+.movieReader .deck {
+  border-top: 1px solid var(--mv-line);
+  gap: clamp(14px, 3vw, 54px);
+  min-height: clamp(84px, 12svh, 120px);
+}
+.movieReader .back {
+  border: 1px solid #d1c9b380;
+  border-radius: 50%;
+  flex: none;
+}
+.movieReader .strip {
+  display: flex;
+  flex: 1;
+  gap: 7px;
+  min-width: 0;
+}
+.movieReader .frame {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 2px 0 0;
+  font-size: 0.73rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.09em;
+  color: var(--mv-muted);
+}
+.movieReader .frame::before,
+.movieReader .frame i {
+  position: absolute;
+  content: "";
+  height: 2px;
+  inset: auto 0 9px;
+  background: #a5afb252;
+}
+.movieReader .frame i {
+  background: var(--mv-gold);
+  transform-origin: left;
+}
+.movieReader .frame[aria-current] {
+  color: var(--mv-gold);
+}
+.movieReader .frame[aria-current] span::after {
+  content: "";
+  background: var(--mv-gold);
+  width: 4px;
+  height: 4px;
+  border-radius: 100%;
+  position: absolute;
+  margin: 6px;
+}
+.movieReader .frame:hover::before {
+  background: #ecdaa9ba;
+}
+.movieReader .forward {
+  border-radius: 40px;
+  min-height: 52px;
+  padding: 0 26px;
+  background: #f1d29e;
+  color: #191810;
+  gap: 24px;
+  font-size: 0.94rem;
+  font-weight: 580;
+  white-space: nowrap;
+}
+.movieReader .forward:enabled:hover {
+  color: #101010;
+  background: #ffe4b9;
+}
+.movieReader .hall[data-motion="true"] .stage {
+  animation: movieEnter 0.6s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+.movieReader .hall[data-motion="true"] .words p {
+  animation: movieEnter 0.36s ease both;
+}
+.movieReader .hall[data-motion="true"] .frame i,
+.movieReader .hall[data-motion="true"] .print {
+  transition: transform 0.65s cubic-bezier(0.24, 0.8, 0.25, 1);
+}
+@keyframes movieEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.movieReader .answers {
+  display: flex;
+  gap: 10px;
+}
+.movieReader .answers [aria-pressed="true"] {
+  background: var(--mv-gold);
+  color: var(--mv-ink);
+  border-color: currentColor;
+}

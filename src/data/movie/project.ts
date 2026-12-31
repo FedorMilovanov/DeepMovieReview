@@ -1,0 +1,212 @@
+import { SCREENING_SLUG as slug } from "@/lib/movie-path";
+import { getFilmPackageBySlug } from "@/data/film-registry";
+import { getArticleIllustration } from "@/data/film-illustrations";
+import { getFilmHomeAsset } from "@/data/film-home-assets";
+import { getProductionDossier } from "@/data/films/production-dossiers";
+import { filmStillsServable } from "@/data/site-config";
+import { projectArticleSections } from "@/lib/film-article";
+import { projectFilmModules } from "@/lib/film-module-projection";
+import { canRevealSpoiler, SPOILER_LEVELS, type SpoilerLevel } from "@/lib/spoilers";
+import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "@/lib/presentation-labels";
+import { formatTimecode } from "@/lib/timecode";
+import { score, diptychs, echoes } from "./score";
+import { revisions, selection } from "./selection";
+
+export function hasScreening(candidate: string) {
+  if (candidate !== slug) return false;
+  const pkg = getFilmPackageBySlug(slug);
+  return (
+    !!pkg?.article &&
+    !!pkg.evidence &&
+    pkg.film.status === "published" &&
+    pkg.ingest?.edition?.state === "LOCKED"
+  );
+}
+function screening() {
+  const pkg = getFilmPackageBySlug(slug);
+  if (!pkg?.article || !pkg.evidence || !hasScreening(slug)) throw Error("No canonical edition");
+  return { film: pkg.film, article: pkg.article, evidence: pkg.evidence, modules: pkg.modules };
+}
+export function publication() {
+  const { film, article } = screening();
+  const levels = article.sections.map((s) => SPOILER_LEVELS.indexOf(s.spoilerLevel));
+  if (
+    article.sections.length !== score.length ||
+    article.sections.some(
+      (s, i) => s.id !== "truman-article-" + score[i].section || levels[i] < (levels[i - 1] ?? 0),
+    )
+  )
+    throw Error("Scene ordering does not match the edition");
+  return {
+    slug,
+    catalog: "/#films",
+    title: film.title,
+    year: film.year,
+    director: film.director,
+    levels,
+    labels: ["Начало", "Первые события", "Повороты сюжета", "Финал фильма", "Весь разбор"],
+  };
+}
+export type Publication = ReturnType<typeof publication>;
+export function project(level: SpoilerLevel, stills = filmStillsServable()) {
+  const pkg = screening();
+  const { article } = pkg;
+  const dossier = getProductionDossier(slug);
+  const { visibleSections: sections } = projectArticleSections(article, level, { stills });
+  const evidence = pkg.evidence.filter((e) => canRevealSpoiler(level, e.spoilerLevel));
+  const modules = projectFilmModules(pkg.modules, level);
+  const synthesis = modules.find((m) => m.kind === "final-synthesis");
+  const sources = modules.flatMap((m) => (m.kind === "sources-method" ? m.sources : []));
+  const frames = new Map(
+    sections.flatMap((s) =>
+      s.blocks.flatMap((b) =>
+        b.kind === "timeline"
+          ? b.items.flatMap((i) => (i.still ? [[i.evidenceId, i.still] as const] : []))
+          : [],
+      ),
+    ),
+  );
+  const images: Record<string, { src: string; alt: string }> = {};
+  const records = Object.fromEntries(
+    evidence.map((e) => {
+      const still = frames.get(e.id);
+      const basis = e.basis;
+      const source = sources.find((s) => e.sourceIds?.includes(s.id));
+      if (!source || !basis) throw Error("Missing check for " + e.id);
+      if (still) images[e.id] = { src: still.src, alt: still.alt };
+      return [
+        e.id,
+        {
+          id: e.id,
+          title: e.label,
+          time: formatTimecode(e.timestampSeconds),
+          observation: e.observation,
+          material: evidenceBasisMaterialLabels[basis.material],
+          outcome: evidenceBasisOutcomeLabels[basis.outcome],
+          approximate: !!basis.windowApproximate || !!still,
+          note: basis.note,
+          source: source.label,
+          credit: still?.credit,
+        },
+      ];
+    }),
+  );
+  function checked(ids: string[]) {
+    for (const id of ids) if (!records[id]) throw Error("Evidence outside projection: " + id);
+    return ids;
+  }
+  const visibleArt = new Set(
+    sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "illustration" ? [b.assetId] : []))),
+  );
+  function art(name: string) {
+    const id = "illu-truman-" + name;
+    if (!visibleArt.has(id)) throw Error("Illustration outside projection: " + name);
+    const asset = getArticleIllustration(id)!;
+    const v = asset.variants.find(
+      (t) => t.purpose === "display" && t.width === 1200 && t.format === "jpg",
+    )!;
+    images[name] ??= { src: v.src, alt: asset.alt };
+    return name;
+  }
+  const street = getFilmHomeAsset(slug)!;
+  images.street = {
+    src: street.variants.find((t) => t.purpose === "display")!.src,
+    alt: street.alt,
+  };
+  const stops = sections.map((s, index) => {
+    const part = score[index];
+    if ("truman-article-" + part.section !== s.id) throw Error("Incompatible chapter " + s.id);
+    function render(kind: Exclude<typeof part.object, "plate">, i: number) {
+      const key = kind + i;
+      const name = kind === "lamp" ? "sirius" : kind;
+      const alt = {
+        lamp: [
+          "Синий театральный прожектор",
+          "На корпусе от руки написано Sirius",
+          "Стекло прожектора со стороны зала",
+        ],
+        rain: ["Дождь падает узкой струёй", "Круги на воде под дождём", "Круг дождя с высоты"],
+        globe: ["Австралия и Тихий океан", "Метка Фиджи крупным планом", "Простор Тихого океана"],
+        theatre: [
+          "Сцена в миниатюре с нарисованным горизонтом",
+          "Изнанка декорации и опоры неба",
+          "Раздвинутый занавес и свет за сценой",
+        ],
+        projector: [
+          "Проектор с двумя катушками",
+          "Киноплёнка проходит между катушками",
+          "Остановленный проектор, объектив направлен в зал",
+        ],
+        television: ["На экране горит 10909", "Помехи на экране", "Погасший экран и красный огонёк"],
+      };
+      images[key] = { src: `/movie/objects/${name}${i || ""}.webp`, alt: alt[kind][i] };
+      return key;
+    }
+    const manuscript = s.blocks
+      .flatMap((t) => (t.kind === "paragraph" ? [t.id] : []))
+      .map((id) => {
+        const b = s.blocks.find((b) => b.id === id);
+        if (!b || b.kind !== "paragraph") throw Error("Invalid excerpt " + id);
+        const context = (b.contextSourceIds ?? []).map((id) => {
+          const item = dossier?.sources.find((t) => t.id === id);
+          if (!item) throw Error("Missing contextual source");
+          return { url: item.url, label: item.label };
+        });
+        return {
+          id,
+          text: b.text,
+          refs: checked(b.support?.evidenceIds ?? []),
+          counters: checked(b.support?.counterevidenceIds ?? []),
+          context,
+        };
+      });
+    const prose = selection[s.id].map((id) => {
+      const b = manuscript.find((p) => p.id === id);
+      if (!b) throw Error("Invalid excerpt " + id);
+      return { ...b, text: revisions[id] ?? b.text };
+    });
+    const duo = diptychs[part.section];
+    const pair = duo && stills ? { ...duo, ids: checked(duo.ids.map((x) => "truman-ev-" + x)) } : undefined;
+    if (pair && !pair.ids.every((k) => images[k])) throw Error("Missing frame in " + s.id);
+    const shots = [
+      ...new Set([
+        ...s.blocks.flatMap((b) => (b.kind === "timeline" ? b.items.map((i) => i.evidenceId) : [])),
+        ...(echoes[part.section] ?? []).map((id) => "truman-ev-" + id),
+      ]),
+    ];
+    const cues = part.cues.map(([label, words, refs, image], i) => ({
+      label,
+      words,
+      refs: checked(refs.map((id) => "truman-ev-" + id)),
+      img: part.object === "plate" ? art((image || part.art)!) : render(part.object, i),
+      backdrop: part.object === "television" ? art((image || part.art)!) : undefined,
+    }));
+    const appraisal =
+      part.section === "verdict" && synthesis && level === "FULL"
+        ? {
+            verdict: synthesis.verdict,
+            facets: synthesis.facets,
+            qualifications: synthesis.qualifications,
+            refs: checked(synthesis.support?.evidenceIds ?? []),
+            counters: checked(synthesis.support?.counterevidenceIds ?? []),
+            closing: article.closing,
+          }
+        : undefined;
+    return {
+      id: s.id,
+      appraisal,
+      title: part.title,
+      prompt: part.prompt,
+      afterthoughts: part.afterthoughts,
+      object: part.object,
+      heading: s.heading,
+      cues,
+      prose,
+      manuscript,
+      pair,
+      shots: checked(shots),
+    };
+  });
+  return { stops, images, records };
+}
+export type Edition = ReturnType<typeof project>;

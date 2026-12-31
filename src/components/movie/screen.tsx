@@ -1,0 +1,554 @@
+"use client";
+import { useState, useRef, useEffect, useEffectEvent, useCallback } from "react";
+import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
+import type { Edition, Publication } from "@/data/movie/project";
+import { SPOILER_LEVELS, withSpoilerQuery } from "@/lib/spoilers";
+import { useHydrated } from "@/lib/use-hydrated";
+import { loadEdition } from "./load-edition";
+import { MovieBrandMark } from "@/components/movie-brand-mark";
+import { Modal, type Bookmark } from "./modal";
+import { Art } from "./art";
+
+import { pad, I } from "./icons";
+import { Reading, Note, Compare, Check } from "./reading";
+type Position = { part: number; view: number; access: number };
+type Panel = "compare" | "index" | "gate" | "reading" | "sources" | "settings" | "end";
+const start: Position = { part: 0, view: 0, access: 0 };
+const previews = [
+  "Утро в Сихейвене",
+  "Странная погода",
+  "Далёкий берег",
+  "За семейным столом",
+  "Горизонт",
+  "Время в кадре",
+  "Право выбирать",
+  "Мы в зале",
+  "Библейский взгляд",
+  "Послесловие",
+];
+function save(pos: Position, replace = false) {
+  try {
+    const hash = "#scene-" + (pos.part + 1) + "-" + (pos.view + 1);
+    if (replace) history.replaceState({ movie: pos }, "", hash);
+    else history.pushState({ movie: pos }, "", hash);
+  } catch {
+    /* Embedded offline previews may not allow URL changes. */
+  }
+}
+const names: Record<Panel, string> = {
+  compare: "Два кадра",
+  gate: "Дальше по сюжету",
+  index: "Сцены фильма",
+  sources: "Сверка с фильмом",
+  reading: "Читать глубже",
+  settings: "Режим просмотра",
+  end: "Конец сеанса",
+};
+export function Screen({ book, initial }: { book: Publication; initial: Edition }) {
+  const { experienceMode, setExperienceMode, ambientMedia, reducedMotion, forcedColors, backend } =
+    useExperienceQuality();
+  const hydrated = useHydrated();
+  const interactive =
+    hydrated &&
+    typeof HTMLDialogElement !== "undefined" &&
+    typeof HTMLDialogElement.prototype.showModal === "function";
+  const controller = useRef<AbortController | null>(null);
+  const [bookmarks, setBookmarks] = useState<Record<string, Bookmark>>({});
+  const [reply, setReply] = useState<number | null>(null);
+  const [data, setData] = useState(initial);
+  const activeEdition = useRef(initial);
+  const [position, setPosition] = useState(start);
+  const [panel, setPanel] = useState<Panel | null>(null);
+  const [target, setTarget] = useState(0);
+  const pendingView = useRef(0);
+  const allowed = useRef(0);
+  const [hover, setHover] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const heading = useRef<HTMLHeadingElement>(null);
+  const serial = useRef(0);
+  const { part, view, access } = position;
+  const scene = data.stops[part];
+  const cue = scene.cues[view];
+  const count = book.levels.length;
+  const close = useCallback(() => {
+    serial.current++;
+    controller.current?.abort();
+    setPanel(null);
+    setBusy(false);
+    setError("");
+  }, []);
+  const show = useCallback(
+    async (pos: Position, push = true) => {
+      const seq = ++serial.current;
+      try {
+        setBusy(true);
+        controller.current?.abort();
+        controller.current = new AbortController();
+        // Keep only the active edition. Returning to NONE drops all later evidence.
+        const next =
+          pos.access === 0
+            ? initial
+            : pos.access === allowed.current
+              ? activeEdition.current
+              : await loadEdition(book.slug, pos.access, controller.current.signal);
+        if (seq !== serial.current) return;
+        if (!next.stops[pos.part] || !next.stops[pos.part].cues[pos.view]) throw Error("Invalid cut");
+        if (push) save(pos, location.hash === `#scene-${pos.part + 1}-${pos.view + 1}`);
+        activeEdition.current = next;
+        if (pos.access === 0 && allowed.current !== pos.access) {
+          setBookmarks({});
+          setReply(null);
+        }
+        allowed.current = pos.access;
+        setData(next);
+        setPosition(pos);
+        setBusy(false);
+        setError("");
+        setPanel(null);
+        requestAnimationFrame(() => {
+          if (seq !== serial.current) return;
+          window.scrollTo({ top: 0, behavior: "instant" });
+          heading.current?.focus({ preventScroll: true });
+        });
+      } catch {
+        if (seq === serial.current) {
+          setError("Не удалось открыть сцену. Можно попробовать ещё раз.");
+          setBusy(false);
+        }
+      }
+    },
+    [book.slug, initial],
+  );
+  useEffect(() => {
+    if (!interactive) return;
+    const restore = () => {
+      const match = location.hash.match(/^#scene-(10|[1-9])-([1-3])$/);
+      if (!match) {
+        void show({ ...start, access: allowed.current }, false);
+        return;
+      }
+      const to = Number(match[1]) - 1,
+        look = Number(match[2]) - 1;
+      const required = book.levels[to];
+      if (required > allowed.current) {
+        serial.current++;
+        controller.current?.abort();
+        setError("");
+        pendingView.current = look;
+        setBusy(false);
+        setTarget(to);
+        setPanel("gate");
+        return;
+      }
+      void show({ part: to, view: look, access: allowed.current }, false);
+    };
+    const frame = location.hash ? requestAnimationFrame(restore) : 0;
+    if (document.activeElement === document.body) heading.current?.focus({ preventScroll: true });
+    window.addEventListener("popstate", restore);
+    return () => {
+      controller.current?.abort();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("popstate", restore);
+    };
+  }, [show, book, interactive]);
+  const choose = (to: number, look = 0) => {
+    if (to < 0 || busy) return;
+    if (to >= count) {
+      setPanel("end");
+      return;
+    }
+    if (book.levels[to] > access) {
+      pendingView.current = look;
+      setTarget(to);
+      setPanel("gate");
+      return;
+    }
+    if (to === part && !panel) {
+      if (look !== view) {
+        const pos = { part, view: look, access };
+        save(pos, true);
+        setPosition(pos);
+      }
+    } else void show({ part: to, view: look, access });
+  };
+  const advance = () => (view === 2 ? choose(part + 1) : choose(part, view + 1));
+  const rewind = () => (view === 0 ? choose(part - 1, 2) : choose(part, view - 1));
+  // The disabled back button and a click on the backdrop can both send focus
+  // outside the stage. Support the same arrows there, never inside a modal.
+  const chooseByKey = useEffectEvent((e: KeyboardEvent) => {
+    if (
+      panel ||
+      e.altKey ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.shiftKey ||
+      e.defaultPrevented ||
+      (e.key !== "ArrowLeft" && e.key !== "ArrowRight") ||
+      (e.target instanceof HTMLElement &&
+        (e.target.isContentEditable || e.target.closest("input,textarea,select,dialog,[role=slider]"))) ||
+      window.getSelection()?.isCollapsed === false
+    )
+      return;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      advance();
+    }
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      rewind();
+    }
+  });
+  useEffect(() => {
+    if (!interactive) return;
+    const onKey = (e: KeyboardEvent) => chooseByKey(e);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [interactive]);
+  const moveAllowed =
+    interactive &&
+    backend !== "unknown" &&
+    backend !== "none" &&
+    ambientMedia &&
+    !reducedMotion &&
+    !forcedColors;
+  const requested = book.levels[target];
+  const conclusion = target !== part && requested === 4 && access === 3;
+  const sourceIds = cue.refs;
+  const reflection =
+    reply === null
+      ? undefined
+      : scene.prompt?.view === view
+        ? scene.prompt.answers[reply].response
+        : view === 0
+          ? scene.afterthoughts?.[reply]
+          : undefined;
+  const article = withSpoilerQuery(`/films/${book.slug}#${scene.id}`, SPOILER_LEVELS[access]);
+  return (
+    <div
+      className={"hall hall-" + scene.object}
+      data-part={part}
+      data-motion={moveAllowed}
+      data-ready={interactive}
+    >
+      <div className="set" aria-hidden="true">
+        {(scene.object === "plate" || scene.object === "lamp" || cue.backdrop) && (
+          <picture>
+            <img
+              src={data.images[scene.object === "lamp" ? "street" : (cue.backdrop ?? cue.img)].src}
+              alt=""
+            />
+          </picture>
+        )}
+      </div>
+      <header className="mast">
+        {/* Full navigation avoids Next appending the same fragment twice when
+            the screening was entered from an already anchored home. */}
+        <a
+          href={book.catalog}
+          className="brand"
+          aria-label="MOVIE · КИНО · ЧЕЛОВЕК · ИСТИНА. К фильмам"
+          onPointerEnter={() => setHover(true)}
+          onPointerLeave={() => setHover(false)}
+          onFocus={() => setHover(true)}
+          onBlur={() => setHover(false)}
+        >
+          <MovieBrandMark active={hover} motionAllowed={moveAllowed} />
+        </a>
+        <div className="by">
+          <b>{book.title}</b>
+          <span>
+            {book.director} · {book.year}
+          </span>
+        </div>
+        <nav aria-label="Просмотр">
+          <button className="menu" onClick={() => setPanel("index")}>
+            <I name="list" /> Сцены
+          </button>
+          <button
+            className="icon"
+            aria-label="Режим просмотра"
+            title="Режим просмотра"
+            onClick={() => setPanel("settings")}
+          >
+            <I name={moveAllowed ? "pause" : "play"} />
+          </button>
+          {interactive && document.fullscreenEnabled && (
+            <button
+              className="icon wide"
+              aria-label="Полный экран"
+              onClick={() => {
+                (document.fullscreenElement
+                  ? document.exitFullscreen()
+                  : document.documentElement.requestFullscreen()
+                ).catch(() => setError("Полный экран недоступен в этом окне."));
+              }}
+            >
+              <I name="expand" />
+            </button>
+          )}
+        </nav>
+      </header>
+      <section className="stage" key={scene.id}>
+        <div className="intro">
+          <p className="over">
+            <i />
+            Сцена {pad(part + 1)} <span>/ {count}</span>
+          </p>
+          <h1 ref={heading} tabIndex={-1}>
+            {scene.title[0]} <em>{scene.title[1]}</em>
+          </h1>
+        </div>
+        <Art
+          key={String(moveAllowed)}
+          reply={reply}
+          respond={(n) => setReply(reply === n ? null : n)}
+          compare={() => setPanel("compare")}
+          part={scene}
+          view={view}
+          images={data.images}
+          paused={!!panel}
+          select={(n) => choose(part, n)}
+        />
+        <div className="script">
+          <div className="views" role="group" aria-label="Сменить ракурс">
+            {scene.cues.map((step, i) => (
+              <button
+                type="button"
+                className="look"
+                aria-pressed={i === view}
+                key={i}
+                onClick={() => choose(part, i)}
+              >
+                {step.label}
+              </button>
+            ))}
+          </div>
+          <div className="words" aria-live="polite" aria-atomic="true">
+            <p key={view}>{reflection ?? cue.words}</p>
+          </div>
+          <div className="options">
+            <button onClick={() => setPanel("sources")}>
+              <I name="shot" />
+              {part === 0 && view === 1
+                ? "Проверить версию"
+                : sourceIds.some((id) => data.images[id])
+                  ? "Кадр и источник"
+                  : "К источникам"}
+            </button>
+            <button onClick={() => setPanel("reading")}>
+              <I name="book" />
+              Читать глубже
+            </button>
+          </div>
+        </div>
+      </section>
+      {!interactive && (
+        <a className="chapterLink fallbackLink" href={article}>
+          Читать исследование без интерактива <I name="right" />
+        </a>
+      )}
+      <footer className="deck">
+        <button
+          className="back icon"
+          disabled={part === 0 && view === 0}
+          onClick={rewind}
+          aria-label="Назад"
+        >
+          <I name="left" />
+        </button>
+        <div className="strip" role="group" aria-label="Перейти к сцене">
+          {book.levels.map((tier, i) => (
+            <button
+              key={i}
+              className="frame"
+              onClick={() => choose(i)}
+              title={data.stops[i]?.title.join(" ") ?? previews[i]}
+              aria-label={`Сцена ${pad(i + 1)}. ${data.stops[i]?.title.join(" ") ?? previews[i]}`}
+              aria-current={i === part ? "step" : undefined}
+              data-lock={tier > access}
+              data-past={i < part}
+            >
+              <span>{pad(i + 1)}</span>
+              <i style={{ transform: `scaleX(${i === part ? (view + 1) / 3 : i < part ? 1 : 0})` }} />
+            </button>
+          ))}
+        </div>
+        <button className="mini" onClick={() => setPanel("index")} aria-label="Выбрать сцену">
+          {book.levels.map((_, i) => (
+            <i key={i} style={{ opacity: i > part ? 0.23 : 1 }} />
+          ))}
+        </button>
+        <button className="forward" onClick={advance}>
+          {view === 2 ? (part === count - 1 ? "Завершить" : "Следующая сцена") : "Дальше"}
+          <I name="right" />
+        </button>
+      </footer>
+      {error && !panel && <p role="alert">{error}</p>}
+      {panel && (
+        <Modal
+          key={panel}
+          label={names[panel]}
+          close={() => {
+            if (panel === "gate") save(position, true);
+            close();
+          }}
+          variant={panel}
+          mark={panel === "reading" ? bookmarks[scene.id] : undefined}
+          remember={
+            panel === "reading"
+              ? (mark) => setBookmarks((old) => ({ ...old, [scene.id]: mark }))
+              : undefined
+          }
+        >
+          {panel === "compare" && <Compare data={data} index={part} />}
+          {panel === "sources" &&
+            (part === 0 && view === 1 ? (
+              <Check data={data} ids={sourceIds} />
+            ) : (
+              <div className="notes">
+                {sourceIds.map((id) => (
+                  <Note data={data} key={id} id={id} />
+                ))}
+              </div>
+            ))}
+          {panel === "reading" && (
+            <Reading startLong={bookmarks[scene.id]?.long} data={data} index={part} article={article} />
+          )}
+          {panel === "index" && (
+            <section className="contents">
+              <h2>{book.title}</h2>
+              {book.levels.map((tier, i) => (
+                <button key={i} aria-current={i === part ? "step" : undefined} onClick={() => choose(i)}>
+                  <span>{pad(i + 1)}</span>
+                  {data.stops[i] && (
+                    <picture className="thumb">
+                      <img alt="" src={data.images[data.stops[i].cues[0].img].src} />
+                    </picture>
+                  )}
+                  <span className="sceneName">
+                    {data.stops[i]?.title.join(" ") ?? previews[i]}
+                    {tier > access && <small>{book.labels[tier]}</small>}
+                  </span>
+                  <I name={tier > access ? "lock" : "right"} />
+                </button>
+              ))}
+              <a className="chapterLink" href={article}>
+                К тексту исследования <I name="book" />
+              </a>
+              {access !== 4 && (
+                <button
+                  className="all"
+                  onClick={() => {
+                    setTarget(part);
+                    setPanel("gate");
+                  }}
+                >
+                  Открыть все сцены, включая финал
+                </button>
+              )}
+              {access > 0 && (
+                <button className="all" onClick={() => void show(start)}>
+                  К началу без спойлеров
+                </button>
+              )}
+            </section>
+          )}
+          {panel === "gate" && (
+            <section className="gateText">
+              <p className="slug">
+                {book.title}　/　{target === part ? "Весь фильм" : `Сцена ${pad(target + 1)}`}
+              </p>
+              <h2>
+                {conclusion
+                  ? "После эфира"
+                  : target === part || requested === 4
+                    ? "Открыть весь разбор?"
+                    : requested === 3
+                      ? "Дальше — финал"
+                      : requested === 2
+                        ? "Сюжетный поворот"
+                        : "Первые события фильма"}
+              </h2>
+              <p>
+                {conclusion
+                  ? "Финал уже открыт. Дальше — последняя реплика фильма и вывод автора о зрителе."
+                  : target === part || requested >= 3
+                    ? "Вы увидите развязку. Можно вернуться к текущей сцене и сохранить интригу."
+                    : requested === 2
+                      ? "В этой части открываются подробности отношений Трумана с близкими. Финал останется закрытым."
+                      : "Дальше мы разбираем ещё несколько событий начала фильма. Главные повороты и финал останутся закрыты."}
+              </p>
+              <button
+                className="forward"
+                disabled={busy}
+                onClick={() =>
+                  void show({
+                    access: target === part ? 4 : requested,
+                    part: target,
+                    view: target === part ? view : pendingView.current,
+                  })
+                }
+              >
+                {conclusion
+                  ? "Открыть послесловие"
+                  : target === part
+                    ? "Открыть все сцены"
+                    : requested >= 3
+                      ? "Открыть финал"
+                      : "Продолжить"}
+                <I name="right" />
+              </button>
+              <button
+                className="stay"
+                onClick={() => {
+                  save(position, true);
+                  close();
+                }}
+              >
+                Остаться здесь
+              </button>
+            </section>
+          )}
+          {panel === "settings" && (
+            <section className="gateText">
+              <h2>Движение и свет</h2>
+              <p>
+                {moveAllowed
+                  ? "Остановите движение, чтобы рассмотреть иллюстрации. Тексты и источники останутся доступны."
+                  : "Сейчас открыты неподвижные иллюстрации. Меняйте ракурсы кнопками под изображением."}
+              </p>
+              {(moveAllowed || experienceMode === "lite") && (
+                <button
+                  className="forward"
+                  onClick={() => setExperienceMode(experienceMode === "lite" ? "auto" : "lite")}
+                >
+                  {experienceMode === "lite" ? "Автоматический режим" : "Остановить движение"}
+                </button>
+              )}
+              <p className="hint">
+                {reducedMotion || forcedColors
+                  ? "Приоритет у системных настроек доступности."
+                  : "Стрелки клавиатуры меняют ракурс. Esc закрывает окно."}
+              </p>
+            </section>
+          )}
+          {panel === "end" && (
+            <section className="gateText">
+              <p className="slug">MOVIE　 /　 Кино. Человек. Истина.</p>
+              <h2>Зал пустеет.</h2>
+              <p>К какому моменту теперь хочется вернуться?</p>
+              <button className="forward" onClick={() => setPanel("index")}>
+                Выбрать сцену <I name="right" />
+              </button>
+              <button className="stay" onClick={() => void show(start)}>
+                Начать заново
+              </button>
+            </section>
+          )}
+          {error && <p role="alert">{error}</p>}
+        </Modal>
+      )}
+    </div>
+  );
+}
