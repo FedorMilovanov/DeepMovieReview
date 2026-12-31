@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LivingFrame } from "@/components/living-frame";
+import { WatchLink } from "@/components/movie/watch-link";
 import type { CoverReelEntry } from "@/data/cover-reel";
+import { watchPath } from "@/lib/movie-path";
+import { accessibleImageAlt } from "@/lib/presentation-labels";
 
 /** Editorial showcase: one film at a time, no autoplay, no draft links.
  * Reuses the original Living Frame instead of another motion engine. */
@@ -25,6 +28,7 @@ export function FeaturedFilm({ films, motion }: { films: CoverReelEntry[]; motio
   }, [film?.slug, motion]);
   if (!film) return null;
   const published = Boolean(film.href);
+  const watchHref = published ? watchPath(film.slug) : null;
   const artwork = film.featuredArt;
   const label = String(position + 1).padStart(2, "0") + " / " + String(films.length).padStart(2, "0");
   function showUnavailable() {
@@ -55,7 +59,7 @@ export function FeaturedFilm({ films, motion }: { films: CoverReelEntry[]; motio
         <div className="featuredFilmVisual">
           <div className="featuredFilmArtwork" ref={artworkRef}>
           <LivingFrame key={film.slug} className="featuredFilmFrame" art={artwork?.src ?? film.poster}
-            alt={artwork?.alt ?? ("Иллюстрация к фильму «" + film.title + "», не кадр из фильма")}
+            alt={accessibleImageAlt(artwork?.alt ?? `Обложка фильма «${film.title}».`)}
             sizes="(max-width: 760px) 90vw, (max-width: 1440px) 55vw, 800px"
             objectPosition={artwork ? (artwork.focalX * 100) + "% " + (artwork.focalY * 100) + "%" : undefined}
             tilt={published && motion} parallax={published && motion}
@@ -64,14 +68,17 @@ export function FeaturedFilm({ films, motion }: { films: CoverReelEntry[]; motio
             <span className="visuallyHidden">Проверить доступность разбора «{film.title}»</span>
           </button> : null}
           </div>
-          <p className="featuredFilmCredit">Редакционная иллюстрация, не кадр из фильма.</p>
+          <p className="featuredFilmCredit" aria-hidden="true">Редакционная иллюстрация, не кадр из фильма.</p>
         </div>
         <div className="featuredFilmCopy">
           <p className="featuredFilmMeta">{film.year} <span aria-hidden="true">·</span> {film.statusLabel}</p>
           <h2 id="featured-film-title">{film.title}</h2>
           {published && film.teaser ? <p className="featuredFilmTeaser">{film.teaser}</p> : null}
           {film.href
-            ? <Link className="featuredFilmRead" href={film.href}>Открыть разбор <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5"/></svg></Link>
+            ? <div className="featuredFilmActions">
+                {watchHref ? <WatchLink href={watchHref} title={film.title} /> : null}
+                <Link className="featuredFilmRead" href={film.href}>{watchHref ? "Читать статью" : "Открыть разбор"} <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5"/></svg></Link>
+              </div>
             : <p id="featured-film-pending" ref={pendingRef} className="featuredFilmPending">Разбор готовится к публикации.</p>}
           <span className="visuallyHidden" role="status">{!published && attemptedSlug === film.slug ? "Разбор пока недоступен." : ""}</span>
           <div className="featuredFilmNav" role="group" aria-label="Выбор избранного фильма">

@@ -108,6 +108,39 @@
 .filmEntryPlateCopy > *:nth-child(2) { animation-delay: 90ms; }
 .filmEntryPlateCopy > *:nth-child(3) { animation-delay: 180ms; }
 
+/* Let the caption determine the minimum height when it carries an action.
+   The cover keeps its full width even if the reader enlarges the type. */
+.filmEntryPlate:has(.movieWatchLink) {
+  display: grid;
+  align-items: end;
+  aspect-ratio: auto;
+}
+.filmEntryPlate:has(.movieWatchLink)::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  pointer-events: none;
+}
+.filmEntryPlateCopy:has(.movieWatchLink) {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  container: plate-caption / inline-size;
+  gap: var(--space-3);
+  margin-top: clamp(5rem, 12vw, 9rem);
+}
+.filmEntryPlateCopy:has(.movieWatchLink) p { margin: 0; }
+.filmEntryPlateCopy .movieWatchLink { margin-top: .5rem; }
+@container plate-caption (max-width: 12.5rem) {
+  .filmEntryPlateCopy .movieWatchVerb { display: none; }
+  .filmEntryPlateCopy .movieWatchLink { padding-inline: .5rem; }
+}
+@container plate-caption (max-width: 7rem) {
+  .filmEntryPlateCopy .movieWatchLink svg { display: none; }
+}
+@media print { .filmEntryPlateCopy .movieWatchLink { display: none; } }
+
 @keyframes film-plate-rise {
   from { opacity: 0; transform: translateY(0.9rem); }
   to { opacity: 1; transform: translateY(0); }

@@ -3,13 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SeamlessLoop } from "@/components/home/seamless-loop";
+import { WatchLink } from "@/components/movie/watch-link";
 import type { CoverReelEntry } from "@/data/cover-reel";
+import { watchPath } from "@/lib/movie-path";
 
 /** One cover card: the owner's poster is the always-present face; a seamless
  * crossfade loop fades in over it only while the card is on screen and motion is
  * allowed. preload="none" + a lazily attached src keep lite/reduced-motion
  * readers and save-data connections on the still poster — no video bytes. */
 function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boolean; index: number }) {
+  const watchHref = film.href ? watchPath(film.slug) : null;
   const cardRef = useRef<HTMLLIElement>(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {
@@ -48,14 +51,15 @@ function ReelCard({ film, motion, index }: { film: CoverReelEntry; motion: boole
         </span>
       </span>
       {film.href
-        ? <span className="coverReelCta">Открыть разбор<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg></span>
+        ? <span className="coverReelCta">{watchHref ? "Читать статью" : "Открыть разбор"}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg></span>
         : <span className="coverReelStatus">{film.statusLabel}</span>}
     </span>
   </>;
-  return <li ref={cardRef} className="coverReelCard">
+  return <li ref={cardRef} className="coverReelCard" data-watch={watchHref ? true : undefined}>
     {film.href
       ? <Link className="coverReelLink filmRow" href={film.href}>{body}</Link>
       : <div className="coverReelLink filmRow" data-upcoming="true" role="group" aria-label={`${film.title} (${film.year}) — ${film.statusLabel.toLowerCase()}`}>{body}</div>}
+    {watchHref ? <WatchLink href={watchHref} title={film.title} /> : null}
   </li>;
 }
 

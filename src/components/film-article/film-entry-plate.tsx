@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { WatchLink } from "@/components/movie/watch-link";
 import { getFilmHomeAsset } from "@/data/film-home-assets";
 import type { FilmPackage } from "@/lib/film-package";
+import { watchPath } from "@/lib/movie-path";
 
 /**
  * The film's opening image: a cinematic plate that carries the reader from the
@@ -19,6 +21,7 @@ export function FilmEntryPlate({ filmPackage }: { filmPackage: FilmPackage }) {
   const asset = getFilmHomeAsset(film.slug);
   const art = asset?.variants.find((variant) => variant.purpose === "display");
   if (!art) return null;
+  const watchHref = film.status === "published" ? watchPath(film.slug) : null;
   const runtimeSeconds = filmPackage.article?.edition.measuredRuntimeSeconds;
   const runtime = runtimeSeconds
     ? `${Math.floor(runtimeSeconds / 60)} мин ${Math.round(runtimeSeconds % 60)} с издания`
@@ -38,6 +41,7 @@ export function FilmEntryPlate({ filmPackage }: { filmPackage: FilmPackage }) {
           <span>{runtime}</span>
           <span>Редакционная иллюстрация · не кадр фильма</span>
         </p>
+        {watchHref ? <WatchLink href={watchHref} title={film.title} /> : null}
       </figcaption>
     </figure>
   );

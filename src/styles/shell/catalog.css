@@ -164,3 +164,75 @@
  .filmList .filmRow[data-has-cover="false"] .filmRowMeta { grid-row:2; }
  .filmList .filmRowTeaser { font-size:.94rem; }
 }
+
+/* One invitation shared by the reel, featured film, catalogue and article. */
+.movieWatchLink {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #e8cba1;
+  color: var(--ink-inverse);
+  font: 650 .76rem/1.35 var(--font-meta);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.movieWatchLink svg { width: .9rem; height: .9rem; flex: none; }
+.movieWatchLink:is(:hover, :focus-visible) { background: #ffe4ba; }
+.movieWatchLink:focus-visible { outline: 2px solid var(--ink-1); outline-offset: 3px; }
+@media (forced-colors: active) {
+  .movieWatchLink { border-color: LinkText; }
+  .movieWatchLink:focus-visible { outline-color: Highlight; }
+}
+
+/* Two sibling links share the bottom row. Their grid tracks reserve real
+   space for both targets as fonts and captions change. */
+.filmList:has(.filmRowPair) { container: film-catalog / inline-size; }
+.filmRowPair {
+  --pair-pad: clamp(.85rem, 2vw, 1.5rem);
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr) max-content;
+  grid-template-rows: 1fr auto;
+  max-width: 76rem;
+  gap: .65rem 1rem;
+}
+.filmList .filmRowPair .filmRow {
+  grid-area: 1 / 1 / -1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  gap: inherit;
+  padding: var(--pair-pad);
+}
+.filmRowPair .filmRowTitle { grid-column-end: -1; }
+.filmRowPair .movieWatchLink {
+  position: relative;
+  grid-area: 2 / 3;
+  align-self: center;
+  margin: 0 var(--pair-pad) var(--pair-pad) 0;
+}
+.filmList .filmRowPair .filmRowRead { gap: .5em; }
+@container film-catalog (max-width: 42rem) {
+  .filmRowPair .movieWatchVerb { display: none; }
+  .filmRowPair .movieWatchLink { padding-inline: .75rem; }
+}
+@container film-catalog (max-width: 37.5rem) {
+  .filmRowPair { grid-template-columns: minmax(0, 1fr) max-content; grid-template-rows: auto auto auto; }
+  .filmRowPair .movieWatchLink { grid-area: 3 / 2; }
+  .filmList .filmRowPair .filmMediaFrameIndex { grid-area: 1 / 1 / 2 / -1; }
+  .filmList .filmRowPair .filmRowTitle { grid-area: 2 / 1 / 3 / -1; }
+  .filmList .filmRowPair .filmRowMeta { grid-area: 3 / 1; }
+  .filmList .filmRowPair .filmRowRead { margin-inline-start: 0; }
+}
+@container film-catalog (min-width: 22rem) and (max-width: 37.5rem) {
+  .filmRowPair .movieWatchVerb { display: inline; }
+}
+@container film-catalog (max-width: 17rem) {
+  .filmRowPair { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(4, auto); }
+  .filmRowPair .movieWatchLink { grid-area: 4 / 1; margin-inline-start: var(--pair-pad); }
+}

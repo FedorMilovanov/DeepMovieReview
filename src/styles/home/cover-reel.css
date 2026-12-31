@@ -62,6 +62,70 @@
 .coverReelAvailability[data-state="published"] { color:#e8cba1; }
 .coverReelAvailability[data-state="draft"] { color:#9aa1a9; }
 .coverReelStatus { flex:none; padding:.42em .8em; border:1px solid rgba(232,203,161,.55); border-radius:999px; font:500 .6rem var(--font-meta); letter-spacing:.18em; text-transform:uppercase; color:#f2eee6; background:rgba(6,16,24,.85); }
+/* The watch target owns its own column. The article remains the cover link,
+   including its visible label on the same baseline as the play button. */
+.coverReelCard[data-watch] {
+  --reel-edge: clamp(.8rem, 2.2vw, 1.25rem);
+  container: reel-choice / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+}
+.coverReelCard[data-watch] .coverReelLink {
+  grid-area: 1 / 1 / 2 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-content: end;
+  padding: 0;
+  width: 100%;
+}
+.coverReelCard[data-watch] .coverReelCaption {
+  position: relative;
+  inset: auto;
+  grid-column: 1;
+  align-items: center;
+  padding: var(--reel-edge);
+}
+.coverReelCard[data-watch] .coverReelCta { min-height: max(44px, 2.5rem); }
+.coverReelCard .movieWatchLink {
+  grid-area: 1 / 2;
+  align-self: end;
+  z-index: 1;
+  margin: 0 var(--reel-edge) var(--reel-edge) 0;
+}
+@container reel-choice (max-width: 35rem) {
+  .coverReelCard[data-watch] .coverReelLink { aspect-ratio: 16 / 11; }
+  .coverReelCard[data-watch] .coverReelCaption {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    row-gap: .6rem;
+  }
+  .coverReelCard[data-watch] .coverReelTitle { grid-column: 1 / -1; }
+}
+@container reel-choice (max-width: 23rem) {
+  .coverReelCard .movieWatchVerb { display: none; }
+  .coverReelCard .movieWatchLink { padding-inline: .7rem; }
+  .coverReelCard[data-watch] .coverReelCta { letter-spacing: .05em; }
+  .coverReelCard[data-watch] .coverReelCta svg { display: none; }
+}
+@container reel-choice (max-width: 15.5rem) {
+  .coverReelCard[data-watch] .coverReelLink {
+    grid-row: 1 / 3;
+    grid-template-rows: subgrid;
+    aspect-ratio: auto;
+  }
+  .coverReelCard[data-watch] .coverReelCaption {
+    grid-area: 1 / 1 / 2 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding-block: 5rem .3rem;
+  }
+  .coverReelCard .movieWatchLink {
+    grid-area: 2 / 1 / 3 / -1;
+    margin-inline-start: var(--reel-edge);
+  }
+}
 @media (max-width:760px) {
   .coverReelTrack { grid-auto-columns:min(420px, 90%); }
   /* РЕД.86 (GM-02, W13 batch) — no fixed min-height here: with aspect-ratio
@@ -74,6 +138,9 @@
   .coverReelLink { aspect-ratio:16/11; }
   .coverReelCaption { flex-wrap:wrap; gap:.6rem; }
   .coverReelScrim { background:linear-gradient(180deg,transparent 10%,rgba(3,8,14,.75) 38%,rgba(3,8,14,.96) 66%,#03080e 95%); }
+}
+@media (max-width: 360px) {
+  .coverReelKicker > span { display: none; }
 }
 @media (prefers-reduced-motion:reduce),(forced-colors:active) { .coverReelMediaContent,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelMediaContent,.coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { box-shadow:0 4px 16px rgba(0,0,0,.35); } }
 /* System colors replace the same physical border without changing geometry. */

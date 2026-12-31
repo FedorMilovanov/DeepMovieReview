@@ -28,6 +28,21 @@
 .featuredFilmTeaser,.featuredFilmPending { margin:0; color:#c2c7ce; font:400 clamp(1rem,1.4vw,1.15rem)/1.65 var(--font-body); max-width:42ch; }
 .featuredFilmRead { display:inline-flex; align-items:center; justify-self:start; gap:.8rem; min-height:44px; color:#f4f0e9; text-decoration:none; border-bottom:1px solid rgba(232,203,161,.65); font:500 .78rem var(--font-meta); text-transform:uppercase; letter-spacing:.08em; }
 .featuredFilmRead:is(:hover,:focus-visible) { color:#e8cba1; }
+.featuredFilmActions {
+  container: feature-actions / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem clamp(.75rem, 1.6vw, 1.25rem);
+}
+@container feature-actions (max-width: 24rem) {
+  .featuredFilmActions .movieWatchVerb { display: none; }
+  .featuredFilmActions .movieWatchLink { padding-inline: .75rem; }
+  .featuredFilmActions .featuredFilmRead { font-size: .7rem; gap: .35rem; }
+}
+@container feature-actions (max-width: 17rem) {
+  .featuredFilmActions .featuredFilmRead svg { display: none; }
+}
 .featuredFilmGrid[data-availability="upcoming"] .featuredFilmFrame .lfImage { filter:saturate(.38) brightness(.66); }
 .featuredFilmGrid[data-availability="upcoming"] .lfLight { display:none; }
 .featuredFilmGrid[data-availability="upcoming"] .featuredFilmMeta { color:#b9bfc7; }
