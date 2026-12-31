@@ -1,3 +1,4 @@
+import { homeMeetings } from "./meetings";
 import { SCREENING_SLUG as slug, SLATE_SCENE } from "@/lib/movie-path";
 import { getFilmPackageBySlug } from "@/data/film-registry";
 import { getArticleIllustration } from "@/data/film-illustrations";
@@ -49,6 +50,29 @@ export function publication() {
   };
 }
 export type Publication = ReturnType<typeof publication>;
+// Margin notes belong to viewpoints. Empty cells leave a shot alone.
+const conversations: Record<string, string[]> = {
+  method: ["morning", "morning", "morning"],
+  machine: ["", "", "morning"],
+  cast: ["album", "beach", "beach"],
+  bonds: ["kitchen", "kitchen", "kitchen*"],
+  props: ["kitchen", "album", ""],
+  craft: ["morning", "", "power"],
+  decision: ["power", "power*", "power"],
+  morality: ["kitchen", "friend*", "power"],
+  biblical: ["power", "", "friend"],
+  verdict: ["morning", "power", "morning"],
+};
+function marginalia(section: string, view: number, level: SpoilerLevel) {
+  const ref = conversations[section]?.[view];
+  if (!ref) return;
+  const meeting = homeMeetings.find((m) => m.key === ref.replace("*", ""));
+  if (!meeting) throw Error("Unknown character study: " + ref);
+  if (!canRevealSpoiler(level, meeting.level)) return;
+  const citation = ref.endsWith("*") ? meeting.passage?.[0] : undefined;
+  const names = meeting.sides.map((s) => s[1]).join(" и ");
+  return { key: meeting.key, names, citation };
+}
 export function project(level: SpoilerLevel, stills = filmStillsServable()) {
   const pkg = screening();
   const { article } = pkg;
@@ -202,6 +226,7 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
     const cues = part.cues.map(([label, words, refs, image], i) => ({
       label,
       words,
+      conversation: marginalia(part.section, i, level),
       refs: checked(refs.map((id) => "truman-ev-" + id)),
       img: render(part.object, i),
       backdrop: part.art ? art(image || part.art) : undefined,

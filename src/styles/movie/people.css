@@ -1,0 +1,550 @@
+/* This dialog can open from the screening or the journal. Both keep their own
+   typography and position when the reader closes it. */
+html:has(dialog.encounters[open]) {
+  overflow: hidden;
+}
+body .peopleLink,
+.movieReader .afterShow .peopleLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  padding: 0.32rem 0;
+  color: #f5d6a4;
+  font: 500 0.9rem/1.35 var(--font-body);
+  cursor: pointer;
+}
+body .peopleLink:is(:hover, :focus-visible) {
+  color: #fff7e6;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+body .peopleLink span {
+  font-size: 1.04em;
+}
+.movieReader .options {
+  column-gap: clamp(14px, 1.55vw, 24px);
+  row-gap: 0;
+}
+.movieReader .options .sideReading {
+  color: var(--mv-gold);
+}
+.movieReader .afterShow:has(.peopleLink) {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.movieReader .afterShow .peopleLink {
+  flex-basis: 100%;
+}
+
+body dialog.panel.encounters {
+  --honey: #f1ce97;
+  --frost: #91d6db;
+  --rule: #ecdbbd35;
+  --serif: "Movie Garamond", Georgia, serif;
+  --encounter-gutter: clamp(24px, 3.8vw, 60px);
+  background: radial-gradient(ellipse at 9% 22%, #182d33, transparent 58%), #0b1216;
+  color: #f7f1e7;
+  color-scheme: dark;
+  margin: auto;
+  padding: 0;
+  width: min(1136px, 95vw);
+  max-width: 100vw;
+  max-height: 92svh;
+  overscroll-behavior: contain;
+  scrollbar-color: #826e50 #111a1f;
+  font: 400 16px/1.45 var(--font-body);
+  box-shadow: 0 35px 140px #000b;
+  border: 1px solid #d5bd8c55;
+  border-radius: 12px;
+}
+body dialog.panel.encounters::backdrop {
+  background: #010609d6;
+  backdrop-filter: blur(8px);
+}
+body dialog.encounters * {
+  box-sizing: border-box;
+}
+body dialog.encounters .paper {
+  padding: 0;
+}
+body dialog.encounters :is(p, h2, h3, aside, article) {
+  margin: 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+body dialog.encounters :is(a, button, summary) {
+  cursor: pointer;
+  touch-action: manipulation;
+  font: 500 0.88rem/1.43 var(--font-body);
+  min-height: 44px;
+  color: var(--honey);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+body dialog.encounters :is(button, a) {
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.5em;
+  text-align: left;
+}
+body dialog.encounters :is(button, a, summary):hover {
+  color: white;
+}
+body dialog.encounters :is(button, a, summary):focus-visible {
+  outline: 2px solid #ffdb9f;
+  outline-offset: 3px;
+}
+body dialog.encounters :is(a, button, summary, h2) {
+  scroll-margin-top: 82px;
+}
+body dialog.encounters .panelHead {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 7px var(--encounter-gutter);
+  margin: 0;
+  background: #0b1418fa;
+  border-bottom: 1px solid var(--rule);
+  min-height: 60px;
+}
+body dialog.encounters .panelHead :is(p, span) {
+  color: var(--honey);
+  font: 500 0.76rem/1.35 var(--font-body);
+}
+body dialog.encounters .panelHead span {
+  color: #d1d6d3;
+  margin-left: auto;
+}
+body dialog.encounters .panelHead button {
+  justify-content: center;
+  flex: none;
+}
+body dialog.encounters .panelHead p {
+  margin-right: auto;
+}
+body dialog.encounters .panelHead .icon {
+  width: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: #fff;
+  margin-right: -9px;
+}
+body dialog.encounters .panelHead svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+body dialog.encounters .encounterBody {
+  padding: 0 var(--encounter-gutter) 30px;
+}
+body dialog.encounters .castDisclaimer {
+  color: #edceb1;
+  font: 400 0.82rem/1.55 var(--font-body);
+  padding-top: 18px;
+}
+body dialog.encounters .shotSpread {
+  display: grid;
+  grid-template-columns: minmax(0, 49fr) minmax(0, 51fr);
+  align-items: start;
+  gap: clamp(23px, 3.45vw, 55px);
+  padding: clamp(25px, 4.2vw, 55px) 0 30px;
+}
+body dialog.encounters .setFocus {
+  position: sticky;
+  top: 82px;
+  margin-top: 8px;
+  isolation: isolate;
+}
+body dialog.encounters .conversationStage {
+  position: relative;
+  aspect-ratio: 896/480;
+  margin-inline: -6%;
+  pointer-events: none;
+}
+body dialog.encounters .conversationStage::before {
+  content: "";
+  position: absolute;
+  inset: -15% -3% -5%;
+  z-index: -1;
+  background:
+    radial-gradient(closest-side at 38% 50%, #42637395, transparent),
+    radial-gradient(closest-side at 70% 50%, #7135265c, transparent);
+}
+body dialog.encounters .conversationStage :is(img, canvas) {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  display: block;
+}
+body dialog.encounters .conversationStage canvas {
+  opacity: 0;
+}
+body dialog.encounters .conversationStage canvas[data-live="true"] {
+  opacity: 1;
+}
+body dialog.encounters .conversationStage:has(canvas[data-live="true"]) img {
+  visibility: hidden;
+}
+body dialog.encounters .chairs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(10px, 1vw, 22px);
+  margin-top: 7px;
+}
+body dialog.encounters .chairs button {
+  position: static;
+  justify-content: center;
+  padding: 0.5rem 0.3rem;
+  color: #dbddda;
+  border-bottom: 2px solid var(--rule);
+  text-align: center;
+  flex: 1;
+  font-size: 0.81rem;
+}
+body dialog.encounters .chairs button[aria-pressed="true"] {
+  color: var(--honey);
+  border-color: currentColor;
+}
+body dialog.encounters .chairs :first-child[aria-pressed="true"] {
+  color: var(--frost);
+}
+body dialog.encounters .chairs :last-child[aria-pressed="true"] {
+  color: #ffb5a2;
+}
+body dialog.encounters .castEyebrow,
+body dialog.encounters .castRail > p {
+  color: var(--honey);
+  font: 500 0.69rem/1.5 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+body dialog.encounters h2 {
+  font: 500 clamp(2.45rem, 3.75vw, 3.75rem)/0.99 var(--serif);
+  letter-spacing: -0.043em;
+  margin: 0.67rem 0 1.12rem;
+  text-wrap: balance;
+  color: #fff4e5;
+  outline: none;
+}
+body dialog.encounters article {
+  color: #ece8dd;
+  font:
+    400 clamp(1.06rem, 1.38vw, 1.21rem)/1.56 Georgia,
+    serif;
+  min-width: 0;
+}
+body dialog.encounters .witnessLine {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--honey);
+}
+body dialog.encounters .shotSpread[data-side="1"] .witnessLine {
+  border-color: var(--frost);
+}
+body dialog.encounters .shotSpread[data-side="2"] .witnessLine {
+  border-color: #ffb5a2;
+}
+body dialog.encounters .witnessLine h3 {
+  margin-bottom: 0.32em;
+  font: 600 0.85rem/1.2 var(--font-body);
+  color: var(--honey);
+}
+body dialog.encounters .portraitQuestion {
+  color: var(--honey);
+  font: italic 500 clamp(1.55rem, 2.1vw, 2rem)/1.12 var(--serif);
+  letter-spacing: -0.013em;
+  text-wrap: pretty;
+}
+body dialog.encounters details {
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  font: 400 0.94rem/1.52 var(--font-body);
+  color: #ccd6d6;
+}
+body dialog.encounters summary {
+  padding: 12px 0;
+}
+body dialog.encounters details + details {
+  margin-top: 0;
+}
+body dialog.encounters details[open] {
+  padding-bottom: 0.9rem;
+}
+body dialog.encounters .portraitEvidence :is(summary, a) {
+  color: #d5e0e1;
+}
+body dialog.encounters .portraitEvidence div + div {
+  margin-top: 1.25rem;
+}
+body dialog.encounters .portraitEvidence :is(a, small) {
+  display: block;
+  font: 400 0.83rem/1.45 var(--font-body);
+  color: var(--frost);
+  padding-block: 7px;
+}
+body dialog.encounters .portraitEvidence strong {
+  display: block;
+  color: #fffbf3;
+  margin: 0.5rem 0;
+}
+body dialog.encounters .castJunction {
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1.25rem;
+  padding-top: 20px;
+}
+body dialog.encounters .castJunction .threadList {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 22px;
+}
+body dialog.encounters .threadList h3 {
+  color: #cbcfcb;
+  width: 100%;
+  font: 400 0.85rem/1.4 var(--font-body);
+}
+body dialog.encounters :is(.threadList, .crossing) button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  max-width: 100%;
+}
+body dialog.encounters .threadList button {
+  max-width: 22%;
+  flex: 1 1 19%;
+}
+body dialog.encounters .threadList button span,
+body dialog.encounters .crossing button {
+  color: #eee9df;
+  font:
+    400 1rem/1.48 Georgia,
+    serif;
+}
+body dialog.encounters .crossing:empty {
+  display: none;
+}
+body dialog.encounters .crossing button span {
+  font: 500 0.84rem/1.42 var(--font-body);
+  color: var(--frost);
+}
+body dialog.encounters .allPeople {
+  max-width: 390px;
+}
+body dialog.encounters :is(.allPeople, .crossing) details {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+/* The labels and their chairs share one focus target. */
+body dialog.encounters .chairs button::before {
+  content: "";
+  position: absolute;
+  inset: 9% 55% 27% 12%;
+  cursor: pointer;
+}
+body dialog.encounters .chairs button:nth-child(2)::before {
+  inset-inline: 45% 45%;
+}
+body dialog.encounters .chairs button:last-child::before {
+  inset-inline: 55% 12%;
+}
+body dialog.encounters .chairs button:is(:hover, :focus-visible) {
+  color: #fff;
+  border-color: currentColor;
+}
+body dialog.encounters .allPeople button,
+body dialog.encounters .portraitMoves .followOther {
+  padding: 0.69rem 1.1rem;
+  border-radius: 26px;
+  background: #edd1a4;
+  color: #101619;
+}
+body dialog.encounters .allPeople p {
+  margin-bottom: 0.8rem;
+}
+body dialog.encounters .portraitSpread {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 105px);
+  padding: 38px 0 8px;
+}
+body dialog.encounters .castRail {
+  position: sticky;
+  align-self: start;
+  top: 90px;
+}
+body dialog.encounters .castRail > div {
+  display: grid;
+  gap: 2px;
+  margin-top: 1.2rem;
+}
+body dialog.encounters .castRail button {
+  font: 500 1.45rem/1.25 var(--serif);
+  padding-block: 10px;
+  border-bottom: 1px solid var(--rule);
+  color: #e0e2dc;
+}
+body dialog.encounters .castRail [aria-pressed="true"] {
+  color: var(--honey);
+  font-style: italic;
+  border-color: currentColor;
+}
+body dialog.encounters .portraitPage {
+  max-width: 59ch;
+}
+body dialog.encounters .portraitPage > p + p {
+  margin-top: 0.7rem;
+}
+body dialog.encounters .portraitPage .qualification {
+  color: #cbd2d0;
+}
+body dialog.encounters .portraitPage aside {
+  margin: 1.4rem 0;
+  border-left: 2px solid var(--honey);
+  padding-left: clamp(15px, 2vw, 32px);
+}
+body dialog.encounters .portraitPage aside h3 {
+  font: 500 1rem/1.45 var(--font-body);
+  color: var(--honey);
+  margin-bottom: 0.6rem;
+}
+body dialog.encounters .portraitPage .portraitQuestion {
+  margin-top: 1rem;
+}
+body dialog.encounters .portraitMoves {
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 0.8rem;
+}
+body dialog.encounters .castWaiting {
+  padding-block: 60px;
+  display: grid;
+  justify-items: center;
+}
+@media (max-width: 790px) {
+  body dialog.panel.encounters {
+    --encounter-gutter: clamp(17px, 5.5vw, 36px);
+    width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  body dialog.encounters .panelHead {
+    padding-block: 4px;
+    gap: 12px;
+    min-height: 54px;
+  }
+  body dialog.encounters .panelHead p,
+  body dialog.encounters .panelHead span,
+  body dialog.encounters .panelHead button {
+    font-size: 0.76rem;
+  }
+  body dialog.encounters .shotSpread {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: stretch;
+    padding: 10px 0 16px;
+  }
+  body dialog.encounters .setFocus {
+    position: relative;
+    top: 0;
+    margin: 0;
+  }
+  body dialog.encounters .conversationStage {
+    width: min(100%, 435px);
+    margin: auto;
+  }
+  body dialog.encounters .chairs {
+    margin-top: 0;
+  }
+  body dialog.encounters .chairs button {
+    font-size: 0.78rem;
+  }
+  body dialog.encounters h2 {
+    font-size: clamp(2rem, 8.5vw, 2.75rem);
+    margin: 0.42rem 0 0.85rem;
+  }
+  body dialog.encounters .castJunction {
+    padding-top: 12px;
+    gap: 9px;
+  }
+  body dialog.encounters .allPeople {
+    max-width: none;
+    order: -1;
+  }
+  body dialog.encounters .castJunction .threadList {
+    gap: 10px 18px;
+  }
+  body dialog.encounters .threadList button {
+    max-width: none;
+    flex-basis: 44%;
+  }
+  body dialog.encounters .portraitSpread {
+    display: block;
+    padding: 18px 0;
+  }
+  body dialog.encounters .castRail {
+    position: static;
+    margin-bottom: 1.45rem;
+  }
+  body dialog.encounters .castRail > div {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+    margin-top: 4px;
+  }
+  body dialog.encounters .castRail button {
+    font-size: 1.15rem;
+    min-height: 44px;
+  }
+  body dialog.encounters .castDisclaimer {
+    padding-top: 12px;
+    font-size: 0.76rem;
+  }
+  .movieReader .options {
+    column-gap: 16px;
+  }
+}
+@media (max-width: 379px) {
+  .movieReader .options {
+    column-gap: 10px;
+  }
+  .movieReader .options button {
+    font-size: 0.71rem;
+  }
+  .movieReader .options button svg {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  body dialog.encounters button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}

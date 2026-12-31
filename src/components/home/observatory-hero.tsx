@@ -6,6 +6,7 @@ import { useExperienceQuality } from "@/components/experience/experience-quality
 import { FilmSelection, useReel } from "@/components/home/film-selection";
 import { FirstAct } from "./first-act";
 import { Parallel } from "./parallel";
+import { People } from "@/components/movie/people";
 import { useHydrated } from "@/lib/use-hydrated";
 import type { CoverReelEntry } from "@/data/cover-reel";
 
@@ -43,6 +44,7 @@ export function ObservatoryHero({
   issue: Issue | null;
 }) {
   const [reading, setReading] = useState<CoverReelEntry | null>(null);
+  const [people, setPeople] = useState<string | null>(null);
   const reel = useReel(films, preview);
   const choices = reel.filter((f) => f.slug === issue?.slug || f.parallel?.instrument === "dial");
   const [slug, setSlug] = useState(issue?.slug);
@@ -123,9 +125,9 @@ export function ObservatoryHero({
         </div>
         <div className="observatoryMain">
           <div className="boothTitle">
-            <p className="observatoryKicker">Журнал о кино</p>
+            <p className="observatoryKicker">Разборы фильмов · Поступки и вера</p>
             <h1 id="hero-title">
-              За пределами <em>кадра</em>
+              На чьей <em>мы стороне?</em>
             </h1>
             {choices.length > 1 && (
               <div className="filmPicker" role="group" aria-label="Выберите фильм">
@@ -157,6 +159,16 @@ export function ObservatoryHero({
                 ))}
               </div>
             )}
+            {current && (
+              <div className="observatoryPromise" aria-live="polite">
+                {choices.length < 2 && (
+                  <strong>
+                    {current.title} · {current.year}
+                  </strong>
+                )}
+                <p>{current.parallel?.subject ?? current.teaser}</p>
+              </div>
+            )}
           </div>
           {issue && (
             <Bench
@@ -164,23 +176,11 @@ export function ObservatoryHero({
               film={issue}
               racing={racing}
               prints={prints}
-              visible={inView}
+              visible={inView && !people}
               onPose={(object, detail) => setPose({ object, detail })}
             />
           )}
           <div className="observatoryEditorial">
-            <p className="observatoryPromise">
-              {current ? (
-                <>
-                  <strong>{choices.length > 1 ? current.parallel?.director : current.title}</strong>
-                  <span>
-                    {choices.length > 1 ? current.parallel?.subject : issue?.director + " · " + current.year}
-                  </span>
-                </>
-              ) : (
-                "Кино. Человек. Истина."
-              )}
-            </p>
             <p aria-live="polite" aria-atomic="true" className="observatoryIntro">
               {issue
                 ? (pose.object === "dial" ? current?.parallel?.prompts : opening[pose.object])?.[
@@ -201,6 +201,11 @@ export function ObservatoryHero({
                   Первая гонка
                 </button>
               )}
+              {hydrated && current && (
+                <button className="peopleLink" type="button" onClick={() => setPeople(current.slug)}>
+                  Герои и выбор <span aria-hidden="true">↗</span>
+                </button>
+              )}
               {racing ? (
                 <a href="#parallel" className="observatoryCta">
                   Сравнить фильмы ↓
@@ -217,9 +222,12 @@ export function ObservatoryHero({
           </div>
         </div>
       </section>
-      {reading && <FirstAct film={reading} offline={!!preview} close={() => setReading(null)} />}
+      {reading && (
+        <FirstAct film={reading} offline={!!preview} close={() => setReading(null)} onPeople={setPeople} />
+      )}
       <FilmSelection onRead={setReading} films={reel} motion={motion && documentVisible} />
-      <Parallel films={reel} offline={!!preview} />
+      <Parallel films={reel} offline={!!preview} onPeople={setPeople} />
+      {people && <People slug={people} close={() => setPeople(null)} />}
     </>
   );
 }

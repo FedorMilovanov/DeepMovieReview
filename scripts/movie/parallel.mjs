@@ -12,9 +12,13 @@ const base = offline ? pathToFileURL(resolve(output, "MOVIE-Parallel.html")).hre
 const gpu = process.argv.includes("--gpu");
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
-  args: gpu
-    ? ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"]
-    : ["--disable-webgl", "--disable-gpu"],
+  args: [
+    "--disable-dev-shm-usage",
+    "--num-raster-threads=1",
+    ...(gpu
+      ? ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"]
+      : ["--disable-webgl", "--disable-gpu"]),
+  ],
 });
 try {
   for (const [width, height] of gpu
@@ -29,7 +33,7 @@ try {
       viewport: { width, height },
       reducedMotion: gpu ? "no-preference" : "reduce",
     });
-    page.setDefaultTimeout(18000);
+    page.setDefaultTimeout(45000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message.slice(0, 180)));
     page.on("request", (r) => {
@@ -86,7 +90,9 @@ try {
       assert.equal(await page.locator(".booth").getAttribute("data-prop"), "camera");
       assert.equal(await page.locator(".boothAction").getAttribute("aria-pressed"), "false");
       if (!offline && !gpu && width === 1440) {
-        const links = await page.locator(".parallelPair a").evaluateAll((nodes) => nodes.map((n) => n.href));
+        const links = await page
+          .locator(".parallelPair article > a")
+          .evaluateAll((nodes) => nodes.map((n) => n.href));
         assert.equal(links.length, 2);
         for (const url of links) {
           const res = await page.request.get(url);

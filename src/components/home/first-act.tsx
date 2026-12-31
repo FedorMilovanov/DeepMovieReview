@@ -4,15 +4,18 @@ import Link from "next/link";
 import { useState } from "react";
 import type { CoverReelEntry } from "@/data/cover-reel";
 import { Modal } from "@/components/movie/modal";
+import { StudyNotes } from "./parallel";
 
 export function FirstAct({
   film,
   close,
   offline,
+  onPeople,
 }: {
   film: CoverReelEntry;
   close: () => void;
   offline: boolean;
+  onPeople?: (slug: string) => void;
 }) {
   const [selected, setSelected] = useState(0);
   const study = film.parallel;
@@ -39,15 +42,18 @@ export function FirstAct({
           <p>{essay.views[selected].text}</p>
         </div>
         <p>{essay.conclusion}</p>
-        <details>
-          <summary>Проверить основание</summary>
-          {study.notes.map((n) => (
-            <p key={n.id}>
-              <strong>{n.label}.</strong> {n.text}
-            </p>
-          ))}
-          <p>Порядок событий и детали ещё предстоит сверить с копией фильма.</p>
-        </details>
+        <StudyNotes evidence={essay} provisional={study.provisional} summary="Проверить основание" />
+        {onPeople && (
+          <button
+            type="button"
+            className="peopleLink"
+            onClick={() => {
+              onPeople(film.slug);
+            }}
+          >
+            Герои и выбор
+          </button>
+        )}
         {!offline && (
           <Link prefetch={false} href={study.dive}>
             Все четыре части исследования ↗

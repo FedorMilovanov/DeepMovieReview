@@ -46,16 +46,17 @@
   margin:0; max-width:none; font:500 clamp(3.55rem,6.65vw,7.5rem)/.95 var(--booth-serif);
   text-transform:none; letter-spacing:-.052em; color:inherit;
 }
-.observatoryHero h1 em { display:block; font-size:1.26em; font-weight:500; color:var(--booth-gold); line-height:.97; }
-.observatoryEditorial {align-self:start; margin-top:clamp(1.15rem,3.8svh,3rem); min-width:0;}
-.observatoryPromise {
-  display:flex;align-items:center; flex-wrap:wrap; gap:.3rem .95rem;
-  color:#faf2e5; margin:0;
+.observatoryHero h1 em { display:block; font-size:1.04em; font-weight:500; color:var(--booth-gold); line-height:.97; }
+.observatoryEditorial {align-self:start; margin-top:clamp(12px,2.4svh,32px); min-width:0;}
+
+.observatoryPromise p {
+ font:400 clamp(1.1rem,1.52vw,1.45rem)/1.44 Georgia,serif;
+ max-width:42ch; margin:0; color:#f3ecde; text-wrap:pretty;
 }
-.observatoryPromise strong {font:500 clamp(1.2rem,1.65vw,1.65rem)/1.25 var(--font-body); letter-spacing:-.035em;}
-.observatoryPromise span {border-inline-start:1px solid #e8cc9957; padding-inline-start:.95rem; font:400 .8rem/1.2 var(--font-body);color:#e0d6cb;}
-.observatoryIntro {font:400 clamp(1rem,1.23vw,1.22rem)/1.54 var(--font-body);margin:.95rem 0 0;color:#d4d7d6;max-width:min(39ch,94%);text-wrap:pretty;min-height:4.62em}
-.observatoryActions {display:flex;align-items:center;gap:.45rem clamp(1rem,2.4vw,2.6rem); flex-wrap:wrap; margin-top:1.15rem;}
+.observatoryPromise {display:block;margin-top:clamp(15px,2.4vh,30px)}
+.observatoryPromise strong {display:block;color:var(--booth-gold);margin-bottom:.55rem;}
+.observatoryIntro {font:400 clamp(1rem,1.23vw,1.22rem)/1.54 var(--font-body);margin:0;color:#d4d7d6;max-width:min(39ch,94%);text-wrap:pretty;min-height:3.1em}
+.observatoryActions {display:flex;align-items:center;gap:.4rem clamp(16px,1.75vw,28px); flex-wrap:wrap; margin-top:1.15rem;}
 .observatoryActions .movieWatchLink,.observatoryCta {font:500 .94rem/1.32 var(--font-body);letter-spacing:-.015em;text-transform:none;text-decoration:none}
 .observatoryActions .movieWatchLink {background:var(--booth-gold); min-height:54px;padding-inline:1.55rem;border:0;cursor:pointer;gap:.8rem;color:#171513;}
 .observatoryCta {min-height:46px;color:#f8f2e7; display:inline-flex; align-items:center;gap:.5rem;}
@@ -118,9 +119,7 @@
   .boothSwitch {gap:clamp(.8rem,5vw,2.3rem);}
   .boothChoice svg {width:1.1rem;height:1.1rem}
   .observatoryEditorial {margin-top:clamp(1.05rem,3svh,2.25rem);}
-  .observatoryPromise {justify-content:center;gap:.35rem .7rem;}
   .observatoryPromise strong {font-size:1.07rem;}
-  .observatoryPromise span {font-size:.72rem;padding-left:.7rem}
   .observatoryIntro {margin:.65rem auto 0;max-width:38ch;min-height:4.35em;font-size:.93rem;line-height:1.45;text-wrap:balance;}
   .observatoryActions {justify-content:center;gap:.25rem 1.15rem;margin-top:.7rem;}
   .observatoryActions .movieWatchLink,.observatoryCta {font-size:.845rem;}
@@ -163,9 +162,7 @@
   .observatoryHero h1 {font-size:4.7vw;line-height:1;}
   .observatoryHero h1 em {display:inline;font-size:1em;}
   .observatoryEditorial {margin-top:1.15rem;}
-  .observatoryPromise {justify-content:start;gap:.45rem;}
   .observatoryPromise strong {font-size:1rem;}
-  .observatoryPromise span {font-size:.7rem;padding-left:.6rem;}
   .observatoryIntro {font-size:.84rem;margin:.5rem 0 0;max-width:92%;line-height:1.4;min-height:4.2em;text-wrap:pretty;}
   .observatoryActions {justify-content:start;gap:.6rem;margin-top:.6rem;}
   .observatoryActions .movieWatchVerb {display:none;}
@@ -214,8 +211,6 @@
 }
 @media(max-width:760px) {
   .observatoryMain {padding-block:1rem}
-  .observatoryMain:has(.filmPicker) h1 {font-size:clamp(1.85rem,9vw,3rem)}
-  .observatoryMain:has(.filmPicker) h1 em {display:inline;font-size:1em}
   .filmPicker {justify-content:center;margin-top:.6rem;gap:.6rem}
   .filmPicker button {font-size:.875rem;gap:.45rem;padding:.38rem .15rem .4rem}
   .filmPicker small {font-size:.67rem}
@@ -238,7 +233,6 @@
   .filmPicker picture {display:none}
   .filmPicker {justify-content:start}
   .observatoryMain:has(.filmPicker) .boothTable {width:min(92%,65svh)}
-  .observatoryMain:has(.filmPicker) h1 {font-size:4.7vw}
   .observatoryEditorial {margin-top:.75rem}
 }
 @media(forced-colors:active){
@@ -262,4 +256,50 @@
   .observatoryMain:has(.filmPicker) .boothTable {width:min(88%,58svh)}
   .observatoryIntro {min-height:0;font-size:.79rem}
   .observatoryEditorial {margin-top:.4rem}
+}
+.observatoryHero .observatoryActions .peopleLink {font-size:.92rem;color:#f5d6a4;}
+.observatoryCta {font-size:.84rem;color:#d4dfdf;}
+.observatoryKicker {font-size:clamp(.59rem,.74vw,.7rem);letter-spacing:.17em}
+.observatoryHero h1 em {font-size:1.04em}
+@media(min-width:761px) and (max-width:1180px){
+ .observatoryHero h1 {font-size:6.25vw}
+ .observatoryActions {column-gap:1.2rem}
+ .observatoryActions .observatoryCta {flex-basis:100%;}
+}
+@media(max-width:760px){
+ .observatoryHero .observatoryMain h1 {font-size:clamp(1.85rem,9vw,3rem)}
+ .observatoryHero .observatoryMain h1 em {display:inline;font-size:1em}
+ .observatoryPromise p {font-size:clamp(.97rem,3.8vw,1.13rem);line-height:1.4;margin:auto;text-wrap:balance;}
+ .observatoryHero .observatoryPromise {margin-top:.95rem;}
+ .observatoryMain {padding-block:clamp(14px,2.6svh,30px)}
+ .observatoryHero .observatoryKicker {font-size:.56rem;letter-spacing:.12em}
+ .observatoryMain .boothTable,.observatoryMain:has(.filmPicker) .boothTable{width:min(90%,33svh,380px)}
+ .observatoryHero .observatoryActions .peopleLink{font-size:.835rem}
+ .observatoryActions .observatoryCta{width:100%;justify-content:center;min-height:40px;font-size:.81rem}
+ .observatoryActions {row-gap:0;margin-top:8px;}
+ .observatoryEditorial {margin-top:.85rem}
+ .observatoryIntro{min-height:0;margin-block:0;line-height:1.45}
+}
+@media(max-width:374px) {
+ .observatoryHero .observatoryActions .peopleLink {font-size:.76rem}
+ .observatoryActions .movieWatchLink {font-size:.78rem;padding-inline:.74rem}
+ .observatoryActions {column-gap:.85rem}
+ .observatoryIntro {font-size:.84rem}
+}
+@media(max-height:540px) and (max-width:567px){
+ .observatoryHero .observatoryMain h1 {font-size:1.72rem;}
+ .observatoryPromise p{font-size:.9rem}
+ .observatoryHero .observatoryPromise{margin-top:.6rem}
+ .observatoryMain:has(.filmPicker) .boothTable {width:39%}
+}
+@media(max-height:520px) and (min-width:568px) and (orientation:landscape){
+ .observatoryHero .observatoryMain h1 {font-size:4.7vw;}
+ .observatoryPromise p{font-size:.94rem;text-wrap:pretty;}
+ .observatoryHero .observatoryPromise{margin-top:.62rem}
+ .observatoryIntro{margin-inline:0;text-wrap:pretty;}
+ .observatoryMain:has(.filmPicker) .boothTable {width:min(86%,55svh)}
+ .observatoryActions .observatoryCta {justify-content:start}
+ .observatoryActions {column-gap:.8rem;margin-top:6px}
+ .observatoryActions .movieWatchLink {font-size:.74rem}
+ .observatoryHero .observatoryActions .peopleLink{font-size:.74rem}
 }

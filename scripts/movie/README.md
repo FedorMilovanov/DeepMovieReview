@@ -1,5 +1,15 @@
 # MOVIE · По сценам
 
+[Замысел MOVIE и находки из архивных веток](INTENT.md) covers the original 62 directions, editorial decisions and remaining gaps. Contains spoilers.
+
+## Герои и выбор
+
+The studio opens a conversation without revealing the ending. Pick a chair or its caption. Each position changes what the reader knows and which question is at stake. The centre light restores the two-shot. Selected viewpoints have a short Scripture reading. In the kitchen, try **Граница**. The late portrait directory is also available from the closing montage. Follow someone back to their own scene or to the other person. Back keeps the selected perspective. Escape returns to the underlying reading.
+
+An alternate film is a separate choice. In preview, **Мэрил** leads to a question of trust in Mia's relationship with Brian. The other film opens at its own minimum disclosure level after consent. Public responses to `/api/movie-people/[slug]` omit unpublished entries, including their links. The self-contained HTML embeds all levels and both films for private review only.
+
+Run `node scripts/movie/people.mjs` with `BASE_URL` and `CHROME_BIN` against a running build. Set `DMR_PREVIEW_CONTENT_ENABLED=true` when testing preview. For the private export, run `node scripts/movie/preview.mjs` followed by `node scripts/movie/people.mjs --offline`. Repeat either check with `--gpu` to require a live WebGL canvas. The default check verifies the poster path with reduced motion.
+
 Open `/films/the-truman-show/watch` or use **Разбор по сценам** in the opening studio, cover reel, catalogue or article. **Читать статью** keeps the original reading path. The canonical article, DIVE, making-of dossier, studies and sessions retain their own addresses. The scene reader does not embed any of those screens.
 
 ## Home studio

@@ -34,6 +34,7 @@ async function prepare(kind: Kind) {
   throw Error("No 3D surface");
 }
 export function Art({
+  suspended,
   splice,
   part,
   view,
@@ -45,6 +46,7 @@ export function Art({
   respond,
 }: {
   splice: Splice | null;
+  suspended: boolean;
   compare: () => void;
   reply: number | null;
   respond: (i: number) => void;
@@ -58,7 +60,12 @@ export function Art({
   const { ambientMedia, backend, forcedColors, reducedMotion, reportRendererFailure } =
     useExperienceQuality();
   const enabled =
-    ambientMedia && backend !== "unknown" && backend !== "none" && !forcedColors && !reducedMotion;
+    !suspended &&
+    ambientMedia &&
+    backend !== "unknown" &&
+    backend !== "none" &&
+    !forcedColors &&
+    !reducedMotion;
   const [delivery, setDelivery] = useState<"static" | "live" | "lost">("static");
   if (!enabled && delivery === "live") setDelivery("static");
   const viewAtStart = useRef(view);

@@ -9,7 +9,11 @@ const req = createRequire(resolve("package.json")),
   { build } = req("esbuild");
 const read = (f) => file(f, "utf8");
 const res = await build({
-  entryPoints: ["src/data/movie/project.ts"],
+  stdin: {
+    contents:
+      'export { project, publication } from "./src/data/movie/project";export {projectPeople} from "./src/data/movie/people"',
+    resolveDir: process.cwd(),
+  },
   bundle: true,
   format: "cjs",
   platform: "node",
@@ -17,7 +21,7 @@ const res = await build({
 });
 const ref = { exports: {} };
 new Function("module", "require", res.outputFiles[0].text)(ref, req);
-const { project, publication } = ref.exports;
+const { project, publication, projectPeople } = ref.exports;
 const book = { ...publication(), catalog: "#films" };
 const data = (mime, path) => "data:" + mime + ";base64," + file(path).toString("base64");
 const lookup = {};
@@ -81,10 +85,18 @@ const emit = (_, value) => {
   );
   return "@" + id;
 };
-const archive = JSON.stringify({ book, shots, lookup, drafts, films, booth }, emit).replaceAll(
-  "<",
-  "\\u003c",
+const cast = [...films, ...drafts]
+  .flatMap((f) =>
+    ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"].map((level) => projectPeople(f.slug, level, true)),
+  )
+  .filter(Boolean);
+const countershots = ["", "1", "2"].map((n) =>
+  data("image/webp", "public/movie/objects/countershot" + n + ".webp"),
 );
+const archive = JSON.stringify(
+  { book, shots, lookup, drafts, films, booth, cast, countershots },
+  emit,
+).replaceAll("<", "\\u003c");
 const loader = `
 const root=document.querySelector("#archive");
 const storage=JSON.parse(root.textContent, (_, value) => {
@@ -140,6 +152,11 @@ const buildResult = await build({
                 : 'import {book} from "@/components/movie/load-edition"; export default function LocalLink({prefetch,href,...rest}){const target=href==="/"? "#home":href==="/#films"?"#films":href==="/methodology"?"#method":href.includes("/watch")?(href.includes("#")?"#"+href.split("#")[1]:"#scene-1-1"):href==="/films/"+book.slug?"#read":href;return <a href={target} {...rest}>{href==="/methodology" && rest.className==="methodChainLink" ? "Как мы смотрим кино ↑" : rest.children}</a>;}',
         }));
         b.onLoad({ filter: /load-edition\.ts$/ }, () => ({ contents: loader }));
+        b.onLoad({ filter: /load-people\.ts$/ }, () => ({
+          contents:
+            'import {archive} from "@/components/movie/load-edition"; export const countershotPrint=i=>archive.countershots[i]; export async function loadPeople(slug,level){const study=archive.cast.find(c=>c.slug===slug&&c.level===level);if(!study)throw Error("Unavailable film");return study;}',
+          resolveDir: process.cwd(),
+        }));
       },
     },
   ],
@@ -209,7 +226,7 @@ const backup =
   intro.manuscript.map((b) => "<p>" + safe(b.text) + "</p>").join("") +
   "</article>";
 const html =
-  '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e11"><title>MOVIE · За пределами кадра</title><style>' +
+  '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e11"><title>MOVIE · На чьей мы стороне?</title><style>' +
   css +
   '</style></head><body><div id="movie">' +
   backup +

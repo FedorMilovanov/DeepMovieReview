@@ -1,30 +1,32 @@
 import { requireFilmPackageBySlug } from "@/data/film-registry";
+import { projectFilmModules } from "@/lib/film-module-projection";
 
 // Editorial prompts are paired deliberately. A new film does not silently
 // inherit the previous film's argument, staging, or publishing permissions.
 const race = {
   title: "За кого мы болеем?",
-  lead: "У Брайана нет денег на ставку. Он предлагает собственную машину. Теперь мы можем следить за одной и той же гонкой с двух мест.",
+  lead: "У Брайана нет двух тысяч долларов на ставку. Он предлагает собственную машину. Посмотрим на ту же гонку с двух мест.",
   views: [
     {
       label: "За рулём",
-      heading: "Сколько ему осталось?",
-      text: "У Брайана есть соперник и есть предел прочности мотора. Стоит принять его цель, и любой признак опасности превращается в спортивный вопрос. Выдержит ли машина ещё несколько секунд?",
+      heading: "Дотянет ли до финиша?",
+      text: "На экране ноутбука в машине Брайана появляется предупреждение. Пора бы сбросить скорость. А я ловлю себя на том, что прошу мотор продержаться ещё несколько секунд.",
     },
     {
       label: "У обочины",
       heading: "А кто согласился рисковать?",
-      text: "Представьте на этой улице человека, который просто едет домой. Для него ловкость гонщика важна совсем по другой причине. Он надеется, что тот успеет затормозить. Это мысленный опыт. Мы не утверждаем, что фильм показывает такого прохожего.",
+      text: "Представьте, что вы едете с работы и сворачиваете на эту улицу. Вам тоже важно, насколько хорош Брайан за рулём. Только теперь вы надеетесь, что он успеет затормозить. Такого водителя мы мысленно добавили в сцену.",
     },
   ],
   conclusion:
-    "Ставку Брайан сделал сам. Но кто разрешил ему ставить на кон чужую безопасность? В этом и кроется ловушка для зрителя. Можно восхищаться мастерством водителя и на минуту забыть, что право рисковать за другого из этого мастерства не следует.",
+    "Свою машину Брайан поставил на кон сам. А кто дал ему право распорядиться безопасностью тех, кто оказался рядом?",
 };
 
 const trust = {
   "the-truman-show": {
     instrument: "camera",
-    subject: "Право на правду",
+    subject:
+      "Труман живёт в тихом приморском городке. Он один не знает, что за его жизнью следят телезрители.",
     heading: "Утреннее приветствие",
     evidence: ["truman-ev-daycount", "truman-ev-greeting", "truman-ev-light", "truman-ev-light-explanation"],
     readings: [
@@ -35,19 +37,28 @@ const trust = {
   },
   "the-fast-and-the-furious": {
     instrument: "dial",
-    subject: "Риск и верность",
+    subject:
+      "Полицейский Брайан под чужим именем входит в круг уличных гонщиков, чтобы раскрыть серию ограблений.",
     essay: race,
     prompts: [
       "Брайан ставит на кон свою машину. Почему нам так хочется, чтобы он выиграл уличную гонку?",
       "Стрелка у красной черты. Мы следим за оборотами. А кто сейчас думает о людях на дороге?",
     ],
     heading: "Заказ без корок",
-    evidence: ["ff-ev-cover", "ff-ev-race"],
+    evidence: ["ff-ev-cover", "ff-ev-team"],
     readings: [
-      "Брайан снова заходит в лавку Торетто за сэндвичем с тунцом. Каждый день он просит срезать корки. С такого пустяка легко начинается знакомство.",
-      "Мия узнаёт посетителя. Мы знаем о нём ещё кое-что. Он полицейский и представился чужим именем. Для него этот разговор ещё и часть работы.",
+      "За прилавком лавки Торетто стоит Мия. Брайан приходит сюда каждый день и просит сэндвич с тунцом без корок. Сколько таких разговоров нужно, чтобы стать своим?",
+      "Мия знает, как приготовить ему сэндвич. А мы знаем, зачем он приходит в эту лавку под чужим именем. Для Брайана разговор с ней ещё и часть полицейской работы.",
       "Что именно Мия вправе узнать о Брайане? Можно ли оберегать тайну расследования, когда другой человек начинает доверять тебе как другу?",
     ],
+    comparison: {
+      partner: "the-truman-show",
+      title: "Чем различаются эти тайны?",
+      judgment:
+        "От Трумана скрывают, кто распоряжается его жизнью. Брайан скрывает своё имя, расследуя преступление. Но если Мия доверится ему как другу, где закончится его служебное задание и начнётся личное обязательство перед ней?",
+      scripture:
+        "«Говорите истину каждый ближнему своему» (Еф. 4:25). Павел напоминает верующим, что они члены одного тела. Когда я болею за Брайана, легко ли мне по-прежнему видеть в Мии ближнего?",
+    },
   },
 } as const;
 
@@ -57,20 +68,41 @@ export function projectParallel(slug: string) {
   const pkg = requireFilmPackageBySlug(slug);
   const act = pkg.investigation?.acts.find((a) => a.spoilerLevel === "NONE");
   if (!act) return;
-  const notes = item.evidence.map((id) => {
-    const record = pkg.evidence?.find((e) => e.id === id && e.spoilerLevel === "NONE");
-    if (!record || !pkg.scenes?.some((s) => s.id === record.sceneId && s.spoilerLevel === "NONE"))
-      throw Error("Missing spoiler-free observation: " + id);
-    return { id, label: record.label, text: record.observation };
-  });
+  const sources = projectFilmModules(pkg.modules, "NONE").flatMap((m) =>
+    m.kind === "sources-method" ? m.sources : [],
+  );
+  // Only include reviewed, opening-safe sources attached to this particular
+  // scene. Keep the outcome of the race out of both the shop and the exercise.
+  function references(ids: readonly string[]) {
+    const cited = new Set<string>();
+    const notes = ids.map((id) => {
+      const record = pkg.evidence?.find((e) => e.id === id && e.spoilerLevel === "NONE");
+      if (!record || !pkg.scenes?.some((s) => s.id === record.sceneId && s.spoilerLevel === "NONE"))
+        throw Error("Missing spoiler-free observation: " + id);
+      record.sourceIds?.forEach((source) => cited.add(source));
+      const text =
+        id === "ff-ev-race"
+          ? "На старт выходят четыре машины. Брайан ставит свой Eclipse. Во время заезда на экране появляется предупреждение «Danger to Manifold»."
+          : record.observation;
+      return { id, label: record.label, text };
+    });
+    const links = sources.filter((s) => cited.has(s.id)).map(({ id, label, href }) => ({ id, label, href }));
+    return { notes, links };
+  }
   return {
-    ...("essay" in item ? { essay: item.essay, prompts: item.prompts } : {}),
+    ...("essay" in item
+      ? {
+          essay: { ...item.essay, ...references(["ff-ev-race"]) },
+          prompts: item.prompts,
+          comparison: item.comparison,
+        }
+      : {}),
     topic: "trust",
     subject: item.subject,
     instrument: item.instrument,
     heading: item.heading,
     readings: item.readings,
-    notes,
+    ...references(item.evidence),
     director: pkg.film.director,
     dive: "/films/" + slug + "/dive?act=" + act.slug,
     provisional: pkg.research?.state === "SECONDARY_SOURCES",

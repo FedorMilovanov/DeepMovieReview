@@ -10,6 +10,7 @@ import { Modal, type Bookmark } from "./modal";
 import { Art } from "./art";
 import { takeFrame, type Splice } from "./optics";
 import { Montage } from "./montage";
+import { People } from "./people";
 
 import { pad, I } from "./icons";
 import { Reading, Note, Compare, Check } from "./reading";
@@ -46,8 +47,16 @@ const names: Record<Exclude<Panel, "end" | "montage">, string> = {
   reading: "Читать глубже",
   settings: "Режим просмотра",
 };
-export function Screen({ book, initial, localChapters = false, openChapter = false }: {
-  book: Publication; initial: Edition; localChapters?: boolean; openChapter?: boolean;
+export function Screen({
+  book,
+  initial,
+  localChapters = false,
+  openChapter = false,
+}: {
+  book: Publication;
+  initial: Edition;
+  localChapters?: boolean;
+  openChapter?: boolean;
 }) {
   const { experienceMode, setExperienceMode, ambientMedia, reducedMotion, forcedColors, backend } =
     useExperienceQuality();
@@ -63,6 +72,7 @@ export function Screen({ book, initial, localChapters = false, openChapter = fal
   const activeEdition = useRef(initial);
   const [position, setPosition] = useState(start);
   const [panel, setPanel] = useState<Panel | null>(null);
+  const [conversation, setConversation] = useState<"here" | "directory" | null>(null);
   const [target, setTarget] = useState(0);
   const [cut, setCut] = useState(0);
   const [splice, setSplice] = useState<Splice | null>(null);
@@ -120,6 +130,7 @@ export function Screen({ book, initial, localChapters = false, openChapter = fal
         );
         allowed.current = pos.access;
         setData(next);
+        setConversation(null);
         setPosition(pos);
         setBusy(false);
         setError("");
@@ -384,6 +395,7 @@ export function Screen({ book, initial, localChapters = false, openChapter = fal
           </h1>
         </div>
         <Art
+          suspended={!!conversation}
           splice={splice}
           reply={reply}
           respond={(n) => setReply(reply === n ? null : n)}
@@ -420,6 +432,19 @@ export function Screen({ book, initial, localChapters = false, openChapter = fal
                   ? "Кадр и источник"
                   : "К источникам"}
             </button>
+            {cue.conversation && (
+              <button
+                className="sideReading"
+                aria-label={
+                  cue.conversation.citation
+                    ? cue.conversation.citation + " · " + cue.conversation.names
+                    : "Герои и выбор · " + cue.conversation.names
+                }
+                onClick={() => setConversation("here")}
+              >
+                {cue.conversation.citation ?? "Герои"}
+              </button>
+            )}
             <button onClick={() => setPanel("reading")}>
               <I name="book" />
               Читать глубже
@@ -486,6 +511,22 @@ export function Screen({ book, initial, localChapters = false, openChapter = fal
           }}
           index={() => setPanel("index")}
           reset={() => void show(start)}
+          people={() => setConversation("directory")}
+        />
+      )}
+      {conversation && (
+        <People
+          slug={book.slug}
+          level={SPOILER_LEVELS[access]}
+          meeting={cue.conversation?.key}
+          passage={!!cue.conversation?.citation && conversation === "here"}
+          directory={conversation === "directory"}
+          close={() => setConversation(null)}
+          visit={(to, look) => {
+            setConversation(null);
+            setPanel(null);
+            choose(to, look);
+          }}
         />
       )}
       {panel && panel !== "end" && panel !== "montage" && (
@@ -521,7 +562,12 @@ export function Screen({ book, initial, localChapters = false, openChapter = fal
               </div>
             ))}
           {panel === "reading" && (
-            <Reading startLong={bookmarks[scene.id]?.long ?? openChapter} data={data} index={part} article={localChapters ? undefined : article} />
+            <Reading
+              startLong={bookmarks[scene.id]?.long ?? openChapter}
+              data={data}
+              index={part}
+              article={localChapters ? undefined : article}
+            />
           )}
           {panel === "index" && (
             <section className="contents">
@@ -543,10 +589,14 @@ export function Screen({ book, initial, localChapters = false, openChapter = fal
                 </button>
               ))}
               {localChapters ? (
-                <button className="chapterLink" onClick={() => setPanel("reading")}>К тексту главы <I name="book" /></button>
-              ) : <a className="chapterLink" href={article}>
-                К тексту исследования <I name="book" />
-              </a>}
+                <button className="chapterLink" onClick={() => setPanel("reading")}>
+                  К тексту главы <I name="book" />
+                </button>
+              ) : (
+                <a className="chapterLink" href={article}>
+                  К тексту исследования <I name="book" />
+                </a>
+              )}
               {access !== 4 && (
                 <button
                   className="all"

@@ -353,7 +353,7 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
     record("MOVIE studio has no background video",
       comp.arch === 0 && comp.switch === 0 && comp.art === "studio" && comp.backgroundVideos === 0);
     record("MOVIE cover: headline, introduction and two entrances",
-      comp.headline === "За пределами кадра" && comp.copy && comp.choose === "#films" &&
+      comp.headline === "На чьей мы стороне?" && comp.copy && comp.choose === "#films" &&
       comp.watch === "/films/the-truman-show/watch", comp.headline);
     record("РЕД.54 biblical view: position, not excuses — no verse, no defensive caveats",
       comp.monument === 0 && comp.aside && comp.verseElements === 0 &&

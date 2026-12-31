@@ -36,6 +36,7 @@ try {
       buildDir + "/tests/docs-numbering.test.js",
       buildDir + "/tests/preview-cover-reel-gate.test.js",
       buildDir + "/tests/movie-screen.test.js",
+      buildDir + "/tests/movie-people.test.js",
     ]);
   }
 } finally {

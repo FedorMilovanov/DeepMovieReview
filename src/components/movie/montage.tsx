@@ -11,6 +11,7 @@ export function Montage({
   visit,
   index,
   reset,
+  people,
   close,
   variant,
 }: {
@@ -21,6 +22,7 @@ export function Montage({
   visit: (pair: number, point: Point) => void;
   index: () => void;
   reset: () => void;
+  people: () => void;
 }) {
   const count = data.joins.length;
   const stripId = useId();
@@ -130,6 +132,11 @@ export function Montage({
         </div>
         <p className="contactHint">Нажмите на иллюстрацию, чтобы вернуться к сцене.</p>
         <div className="afterShow">
+          {variant === "end" && (
+            <button type="button" className="peopleLink" onClick={people}>
+              Все герои и библейский разбор ↗
+            </button>
+          )}
           <button className="forward" onClick={index}>
             <I name="list" />
             Все сцены
