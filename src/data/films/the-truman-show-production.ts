@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/data/site-identity";
 import type { ProductionDossier } from "../../lib/production-dossier";
 import {
   trumanProductionClaims,
@@ -34,7 +35,7 @@ export const theTrumanShowProductionDossier: ProductionDossier = {
   seoDescription:
     "Сделка с Никколом, выбор режиссёра и создание Сихейвена: история «Шоу Трумана» с пометкой, что подтверждено, а что нет.",
   byline: {
-    author: "Редакция Caustics",
+    author: `Редакция ${SITE_NAME}`,
     editorialRevision: "production-v1",
     draftedAt: "2026-10-28",
     reviewedAt: "2026-10-28",

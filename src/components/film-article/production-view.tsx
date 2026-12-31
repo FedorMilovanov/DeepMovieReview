@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/data/site-identity";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import type {
@@ -201,7 +202,7 @@ export function ProductionDossierView({
               />
             </picture>
             <figcaption className="microLabel">
-              Оригинальная иллюстрация Caustics · не кадр из фильма
+              Оригинальная иллюстрация {SITE_NAME} · не кадр из фильма
             </figcaption>
           </figure>
         ) : null}

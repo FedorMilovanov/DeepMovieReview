@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_NAME } from "@/data/site-identity";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -143,7 +144,7 @@ export function FilmQuestEngine({
     <article className={styles.engine} aria-labelledby="investigation-title">
       <header className={styles.header}>
         <p className={styles.eyebrow}>
-          CAUSTICS / ИССЛЕДОВАТЕЛЬСКАЯ ОБСЕРВАТОРИЯ
+          {SITE_NAME} / ИССЛЕДОВАТЕЛЬСКАЯ ОБСЕРВАТОРИЯ
         </p>
         <Link href={data.contextNavigation.articleHref}>
           ← Вернуться к чтению

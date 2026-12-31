@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/data/site-identity";
 import { trumanArticleStills } from "./the-truman-show-stills";
 import type { FilmArticle } from "@/lib/film-package";
 
@@ -32,7 +33,7 @@ export const theTrumanShowArticle: FilmArticle = {
   seoDescription:
     "Иллюстрированный разбор «Шоу Трумана»: как привычный мир, доверие и страх становятся предметом исследования. Сюжет раскрывается постепенно.",
   byline: {
-    author: "Редакция Caustics",
+    author: `Редакция ${SITE_NAME}`,
     editorialRevision: "article-v2",
     draftedAt: "2026-10-28",
     // Signed on delegated authority: the editor authorised the date in advance

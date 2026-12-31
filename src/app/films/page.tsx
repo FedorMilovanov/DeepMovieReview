@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/data/site-identity";
 import type { Metadata } from "next";
 import { projectFilmIndex } from "@/lib/film-index";
 import { FilmIndexFilter } from "@/components/film-index-filter";
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Фильмы",
-  description: "Разборы фильмов Caustics.",
+  description: `Разборы фильмов ${SITE_NAME}.`,
   alternates: { canonical: "/films" },
 };
 
