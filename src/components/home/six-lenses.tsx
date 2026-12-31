@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { CoverReelEntry } from "@/data/cover-reel";
 import { sixLenses } from "@/data/six-lenses";
 import { ProverbsAside } from "./proverbs-plaque";
+import { LensQuestion } from "./lens-question";
 import { LivingFrame } from "@/components/living-frame";
 import { accessibleImageAlt } from "@/lib/presentation-labels";
 
@@ -72,7 +73,7 @@ export function SixLenses({ film }: { film?: CoverReelEntry }) {
           <ol className="sixLensesGrid">
             {sixLenses.map((lens) => (
               <li className="sixLensCard" key={lens.code} data-optic={lens.number}>
-                <details name="movie-lens">
+                <LensQuestion>
                   <summary>
                     <span className="sixLensNumber" aria-hidden="true">
                       {lens.number}
@@ -81,7 +82,7 @@ export function SixLenses({ film }: { film?: CoverReelEntry }) {
                     <span className="sixLensQuestion">{lens.question}</span>
                   </summary>
                   <p className="sixLensSummary">{art ? examples[lens.code] : lens.summary}</p>
-                </details>
+                </LensQuestion>
               </li>
             ))}
           </ol>

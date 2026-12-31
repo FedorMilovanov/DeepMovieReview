@@ -114,6 +114,7 @@ try {
   for (const [width, height] of [
     [320, 480],
     [390, 844],
+    [568, 320],
     [844, 390],
     [1440, 900],
   ]) {
@@ -167,6 +168,27 @@ try {
       await p.waitForFunction(() => document.querySelector("#films").getBoundingClientRect().top < 115);
       await p.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     }
+    // Exercise a low tap, then a change of question. Closing its predecessor
+    // changes the scroll position even when the new summary was fully visible.
+    const questions = p.locator(".sixLensCard summary");
+    assert.equal(await questions.count(), 6);
+    for (const index of [5, 0, 1, 2, 3, 4, 5]) {
+      const question = questions.nth(index);
+      await question.evaluate((el) => {
+        window.scrollBy({ top: el.getBoundingClientRect().bottom + 10 - innerHeight, behavior: "instant" });
+      });
+      await question.click();
+      await p.waitForFunction((i) => {
+        const open = document.querySelectorAll(".sixLensCard details")[i];
+        if (!open.open) return false;
+        const box = open.getBoundingClientRect();
+        const head = document.querySelector(".siteHeader").getBoundingClientRect();
+        const art = document.querySelector(".lensStreet").getBoundingClientRect();
+        const start = art.right > box.left ? Math.max(head.bottom, art.bottom) : head.bottom;
+        return box.top >= start - 1 && box.bottom <= innerHeight + 1;
+      }, index);
+    }
+    console.log("Six questions and answers in view", width);
     await p.close();
   }
   assert.deepEqual(issues, []);

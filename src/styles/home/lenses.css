@@ -64,6 +64,16 @@
   .lensPlate {max-width:min(100%,100svh);}
   .sixLensCard,.sixLensCard summary {scroll-margin-top:75px;}
 }
+/* On a short screen the opened passage uses the entire column below the
+   question. Keep the text at reading size and leave the picture in view. */
+@media(max-width:760px) and (max-height:560px) {
+  .sixLensCard summary {padding-block:.65rem;}
+  .sixLensQuestion {grid-column:2 / -1;}
+  .sixLensSummary {padding:0 0 .75rem;font-size:1rem;line-height:1.45;}
+}
+@media(max-width:567px) and (max-height:520px) {
+  .lensPlate {max-width:49svh;}
+}
 @media(max-height:400px) and (max-width:567px) { .lensStreet {position:relative;top:0;} }
 
 @media(prefers-reduced-motion:no-preference) {
