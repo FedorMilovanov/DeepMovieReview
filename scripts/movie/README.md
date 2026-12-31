@@ -1,6 +1,12 @@
 # MOVIE · По сценам
 
-Open `/films/the-truman-show/watch` or use **Смотреть по сценам** on the cover reel, featured film, catalogue or article. **Читать статью** keeps the original reading path. The canonical article, DIVE, making-of dossier, studies and sessions retain their own addresses. The scene reader does not embed any of those screens.
+Open `/films/the-truman-show/watch` or use **Смотреть по сценам** in the opening studio, cover reel, catalogue or article. **Читать статью** keeps the original reading path. The canonical article, DIVE, making-of dossier, studies and sessions retain their own addresses. The scene reader does not embed any of those screens.
+
+## Home studio
+
+The MOVIE mark becomes a three-dimensional camera over the existing Depth cover. The shot list comes from the published registry. Use **Навести резкость** to find the object reflected in the glass. Select **Свет** and **Прочесть надпись** to read its label. **Сверить версию** now opens viewpoint two of the opening scene. This is still the NONE edition. Choosing any other object returns the entry to the beginning. **Хлопушка** is an editorial illustration.
+
+One WebGL context draws the selected model only on demand. The small image reflected in the lens is rendered from the same lamp geometry used in the reading. The six static WebPs come from that same stage. The background keeps the owner's video and stills. The large illustration under the reel now accompanies six native questions. Each magnification uses the same illustration. The former emblem and superseded plates remain together under assets/entrance-history, outside public.
 
 ## What to try
 
@@ -44,6 +50,7 @@ In another shell run the following checks from the repository root.
 ```sh
 export BASE_URL=http://127.0.0.1:3181
 export CHROME_BIN=/path/to/chromium
+node scripts/movie/booth.mjs
 node scripts/movie/entries.mjs
 node scripts/movie/verify.mjs
 node scripts/movie/contrast.mjs
@@ -54,4 +61,4 @@ Restart the server with `DMR_FILM_STILLS_ENABLED=false` and run `node scripts/mo
 
 The contrast pass uses the repository's paired original and masked captures to resolve text over layered backgrounds at 320, 390 and 1440 pixels. It samples one viewpoint per scene and holds the pointer on the selected response. Inspect the live 3D compositions separately. Browser emulation does not establish physical-device GPU performance.
 
-After changing a 3D model, regenerate its three lightweight views with `node scripts/movie/posters.mjs theatre projector`, substituting the relevant model names. Review the resulting files before committing.
+Run `node scripts/movie/booth-posters.mjs` after changing the home studio, the lamp geometry or the featured edition. For a reader model, regenerate its three lightweight views with `node scripts/movie/posters.mjs theatre projector`, substituting the relevant model names. Review the resulting files before committing.

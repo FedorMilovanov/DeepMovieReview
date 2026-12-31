@@ -136,6 +136,7 @@
   text-align: center;
 }
 .movieReader .globe[data-look="1"] .volume {
+  -webkit-mask-image: linear-gradient(transparent, black 10%, black 89%, transparent);
   mask-image: linear-gradient(transparent, black 10%, black 89%, transparent);
 }
 @media (max-width: 365px) {

@@ -1,4 +1,4 @@
-import { SITE_NAME } from "@/data/site-identity";
+import { SITE_NAME } from "../site-identity";
 import { trumanArticleStills } from "./the-truman-show-stills";
 import type { FilmArticle } from "@/lib/film-package";
 

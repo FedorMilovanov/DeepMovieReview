@@ -1,4 +1,4 @@
-import { SITE_NAME } from "@/data/site-identity";
+import { SITE_NAME } from "../site-identity";
 import type { ProductionDossier } from "../../lib/production-dossier";
 import {
   trumanProductionClaims,

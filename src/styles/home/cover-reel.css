@@ -2,14 +2,17 @@
    Posters are the static face; loops fade in only while motion is allowed.
    The reel sits on its own dark plane BELOW the start cover, so the cover art
    stays a clean standalone screen and the cards never overlap it. */
-.coverReelSection { --obs-edge:clamp(1rem,5.6vw,6.6rem); position:relative; background:#0a0a0a; padding-block:clamp(2rem,5vh,3.6rem) clamp(2.4rem,6vh,4.2rem); }
+.coverReelSection { --obs-edge:clamp(1rem,5.6vw,6.6rem); position:relative; background:#080e12; padding-block:clamp(2rem,5vh,3.6rem) clamp(2.4rem,6vh,4.2rem); }
 /* A soft gold hairline seams the cover plane into the reel plane, fading at the
    edges instead of a hard rule — a quieter, more cinematic transition. */
 .coverReelSection::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(232,203,161,.32) 18%,rgba(232,203,161,.32) 82%,transparent); pointer-events:none; }
 /* The reel is the #films fragment target; programmatic focus from the CTA is a
    landmark move, not a framed control, so it carries no outline. */
+/* The shell already reserves 72/86px with scroll-padding. Do not count
+   the sticky masthead again via the general article anchor margin. */
+#films.journalFilms { scroll-margin-block-start:0; }
 .coverReelSection:focus, .journalFilms:focus, .journalFilms:focus-visible { outline:none; }
-.coverReel { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; gap:.85rem; }
+.coverReel { width:min(87%,1480px); margin-inline:auto; display:grid; gap:.85rem; }
 .coverReelHead { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
 .coverReelKicker { position:relative; margin:0; display:flex; align-items:center; gap:.7rem; font:500 .68rem var(--font-meta); letter-spacing:.13em; color:#e9d5b9; }
 .coverReelKicker > span { width:2.1rem; height:1px; flex:none; background:#e3c18f; }
@@ -145,3 +148,32 @@
 @media (prefers-reduced-motion:reduce),(forced-colors:active) { .coverReelMediaContent,.coverReelVideo,.coverReelLink,.coverReelNav button,.coverReelCta svg { transition:none; } .coverReelLink:is(:hover,:focus-visible) .coverReelMediaContent,.coverReelLink:is(:hover,:focus-visible) .coverReelCta svg { transform:none; } .coverReelLink:is(:hover,:focus-visible) { box-shadow:0 4px 16px rgba(0,0,0,.35); } }
 /* System colors replace the same physical border without changing geometry. */
 @media (forced-colors:active) { .coverReelLink,.coverReelLink:is(:hover,:focus-visible) { border-color:CanvasText; } .coverReelAvailability { color:CanvasText; } .coverReelAvailability::before { background:CanvasText; } }
+
+.coverReel .coverReelKicker {font:500 clamp(2.3rem,4.6vw,5rem)/1.12 "Movie Garamond",Georgia,serif;letter-spacing:-.045em;color:#f8f2e7}
+.coverReelKicker > span {display:none;}
+.coverReelTrack:has(>li:only-child) {grid-auto-columns:100%;}
+.coverReelTitle strong {font:500 clamp(1.08rem,2.6vw,2.6rem)/1.2 var(--font-body);text-transform:none;letter-spacing:-.03em;}
+.coverReelCta,.coverReelCard .movieWatchLink {font:500 .9rem/1.2 var(--font-body);text-transform:none;letter-spacing:0;}
+.coverReelCard[data-watch] .coverReelLink {aspect-ratio:2.39/1;}
+.coverReelCard[data-watch] .coverReelScrim {background:linear-gradient(180deg,transparent 38%,#03080e66 62%,#03080ef7 100%);}
+.coverReelCard[data-watch] .coverReelCaption {padding:clamp(1rem,2.6vw,3rem);align-items:end;}
+.coverReelCard[data-watch] .movieWatchLink {margin:0 clamp(1rem,2.6vw,3rem) clamp(1rem,2.6vw,3rem) 0;}
+.coverReelTitle {gap:.6rem;}
+@container reel-choice (max-width:35rem) {
+  .coverReelCard[data-watch] .coverReelLink {aspect-ratio:16/11;}
+  .coverReelCard[data-watch] .coverReelScrim {background:linear-gradient(180deg,transparent 10%,#03080e99 42%,#03080eef 75%,#03080e 97%);}
+  .coverReelCard[data-watch] .coverReelCaption {padding:.8rem;}
+  .coverReelCard[data-watch] .movieWatchLink {margin:0 .8rem .8rem 0}
+  .coverReelCta,.coverReelCard .movieWatchLink {font-size:.82rem;}
+}
+@container reel-choice (max-width:15.5rem) {
+ .coverReelCard[data-watch] .coverReelLink {aspect-ratio:auto;}
+ .coverReelCard[data-watch] .coverReelCaption {padding-block:5rem .3rem;}
+ .coverReelCard[data-watch] .movieWatchLink {margin-inline:.8rem;}
+}
+@media(max-width:760px) {
+ .coverReel {width:89%;}
+ .coverReelHead {flex-wrap:wrap;}
+ .coverReel .coverReelKicker {font-size:clamp(1.7rem,8vw,2.4rem);}
+ .coverReelNav button {width:44px;height:44px;}
+}

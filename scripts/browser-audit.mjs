@@ -602,7 +602,7 @@ try {
   }
 
   // The lens stage that snapped with display:none is gone: the home renders the
-  // six lenses as static cards, so every one must be laid out and readable.
+  // six lenses as native disclosures, so every one must be laid out and readable.
   const lensBoard = JSON.parse(await evaluate(
     "JSON.stringify((() => {" +
       "const cards=[...document.querySelectorAll('.sixLenses .sixLensCard')];" +
@@ -611,7 +611,7 @@ try {
       "laidOut:cards.filter(card=>{const rect=card.getBoundingClientRect();return rect.width>0&&rect.height>0;}).length};" +
     "})())"
   ));
-  assertCheck("home lenses: six static lens cards, each with a title and a question", lensBoard.count === 6 && lensBoard.titled === 6 && lensBoard.laidOut === 6, lensBoard);
+  assertCheck("home lenses: six visible lens summaries, each with a title and a question", lensBoard.count === 6 && lensBoard.titled === 6 && lensBoard.laidOut === 6, lensBoard);
   if (workbenchState.exists) await capture("home-workbench", true);
   await capture("home-desktop", true);
 
@@ -687,14 +687,14 @@ try {
   await waitForExpression("document.documentElement.dataset.reducedMotion === 'true'");
   const homeReducedSettled = JSON.parse(await evaluate(
     "JSON.stringify((() => { const media=matchMedia('(prefers-reduced-motion: reduce)').matches;" +
-      "const lens=document.querySelector('.sixLenses .sixLensCard');" +
+      "const lens=document.querySelector('.sixLenses .lensGlass');" +
       "const durations=lens?getComputedStyle(lens).transitionDuration.split(',').map((value)=>parseFloat(value)||0):[];" +
       "return {media,dataset:document.documentElement.dataset.reducedMotion,lensDurations:durations};})())"
   ));
   assertCheck("home reduced motion: media preference is active", homeReducedSettled.media && homeReducedSettled.dataset === "true", homeReducedSettled);
-  // The lens stage became six static cards; their hover transitions must still
+  // The enlarger and its controls must still
   // collapse to nothing when the OS asks for reduced motion.
-  assertCheck("home reduced motion: lens card transitions are disabled", homeReducedSettled.lensDurations.length > 0 && homeReducedSettled.lensDurations.every((value) => value <= 0.00001), homeReducedSettled);
+  assertCheck("home reduced motion: optical transitions are disabled", homeReducedSettled.lensDurations.length > 0 && homeReducedSettled.lensDurations.every((value) => value <= 0.00001), homeReducedSettled);
   if (workbenchState.exists) {
     await evaluate("document.querySelectorAll('[data-analysis-workbench] [role=tab]')[2]?.click()");
     await waitForExpression("Boolean(document.querySelector('[data-analysis-workbench] [data-knowledge-veil]'))");

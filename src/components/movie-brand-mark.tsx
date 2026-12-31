@@ -20,15 +20,21 @@ export function MovieBrandMark({ active, motionAllowed }: { active: boolean; mot
     }
     if (!active && state.speed === 0) return;
     let frame = 0;
-    let last = 0;
+    let last = performance.now();
     function tick(now: number) {
-      const dt = last ? Math.min((now - last) / 1000, .05) : 0;
+      // Integrate the motor over elapsed time. Capping the braking interval
+      // made both reels coast indefinitely on a busy GPU.
+      const elapsed = Math.max(0, (now - last) / 1000);
+      const dt = active ? Math.min(elapsed, .05) : elapsed;
       last = now;
       const target = active ? 1 : 0;
-      state.speed += (target - state.speed) * (1 - Math.exp(-dt * (active ? 5.5 : 3.4)));
+      const rate = active ? 5.5 : 3.4;
+      const change = (target - state.speed) * -Math.expm1(-dt * rate);
+      const travel = target * dt - change / rate;
+      state.speed += change;
       if (!active && state.speed < .008) state.speed = 0;
       reels!.forEach((reel, index) => {
-        const angle = (state.angles[index] + dt * state.speed * (index === 0 ? 104 : 77)) % 360;
+        const angle = (state.angles[index] + travel * (index === 0 ? 104 : 77)) % 360;
         state.angles[index] = angle;
         reel.setAttribute("transform", `rotate(${angle.toFixed(3)} ${reel.dataset.cx} ${reel.dataset.cy})`);
       });

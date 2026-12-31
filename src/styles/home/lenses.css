@@ -1,74 +1,73 @@
-/* РЕД.49 — the CAUSTICS method block in the owner's epic black-and-white
-   instrument voice: condensed uppercase display titles over a sharp 1px table
-   grid (the same board language as the original «Выберите, с чего начать»
-   paths grid). White on black; gold is allowed elsewhere but this board stays
-   monochrome. The Proverbs note sits to the side, not across the showcase. */
-.sixLenses { --obs-edge:clamp(1rem,5.6vw,6.6rem); position:relative; background:#0a0a0a; padding-block:clamp(2.4rem,6vh,4.2rem) clamp(2.6rem,6vh,4.4rem); }
-.sixLenses::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(244,240,233,.18) 18%,rgba(244,240,233,.18) 82%,transparent); pointer-events:none; }
-.sixLensesInner { width:min(calc(100% - 2*var(--obs-edge)),1440px); margin-inline:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,320px); gap:clamp(1.6rem,3vw,3rem); align-items:start; }
-.sixLensesMain { display:grid; gap:1.1rem; min-width:0; }
-.sixLensesTitle { margin:0; font:600 clamp(1.9rem,3.6vw,3.1rem)/1.08 var(--font-display); letter-spacing:.04em; text-transform:uppercase; color:#f4f0e9; }
-.sixLensesTitle em { font-style:normal; color:#f4f0e9; }
-.sixLensesIntro { margin:0; max-width:46rem; font:400 clamp(.95rem,1.4vw,1.05rem)/1.65 var(--font-body); color:#b9bfc7; }
-/* The table grid: 1px gaps over a stroke-coloured ground draw the rules, each
-   card sits on the canvas — sharp corners, no rounded gold panels. */
-.sixLensesGrid { list-style:none; margin:.6rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; border:1px solid var(--stroke-default); background:var(--stroke-default); }
-.sixLensCard { position:relative; display:flex; flex-direction:column; gap:.6rem; min-width:0; min-height:150px; padding:1.25rem; background:var(--surface-canvas); transition:background .3s var(--ease-standard); }
-/* РЕД.53 — a passive attention response in the board's own monochrome voice:
-   the attended cell lifts a tone and a white hairline draws across its top while
-   the index/code brighten. No pointer cursor and no link — the lenses stay
-   informational; this is the panel acknowledging the reader's eye, not a control. */
-.sixLensCard::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:#f4f0e9; transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease-standard); pointer-events:none; }
-.sixLensCard:is(:hover,:focus-within) { background:#0e0e0e; }
-.sixLensCard:is(:hover,:focus-within)::before { transform:scaleX(1); }
-.sixLensCard:is(:hover,:focus-within) :is(.sixLensNumber,.sixLensCode) { color:#f4f0e9; }
-.sixLensNumber { font:500 .62rem var(--font-meta); letter-spacing:.2em; color:#8f969e; transition:color .3s var(--ease-standard); }
-.sixLensCode { position:absolute; inset:1.25rem 1.25rem auto auto; font:500 .56rem var(--font-meta); letter-spacing:.18em; color:#8f969e; transition:color .3s var(--ease-standard); }
-.sixLensTitle { margin:0; font:500 1.18rem/1.2 var(--font-display); letter-spacing:.06em; text-transform:uppercase; color:#f4f0e9; }
-.sixLensQuestion { margin:0; font:400 .92rem/1.5 var(--font-body); color:#e6e1d8; }
-.sixLensSummary { margin:auto 0 0; font:400 .8rem/1.55 var(--font-body); color:#9aa1a9; }
-.sixLensesApply { margin:.4rem 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; font:400 .85rem/1.6 var(--font-body); color:#b9bfc7; }
-.sixLensesLink { display:inline-flex; align-items:center; gap:.4rem; font:600 .72rem var(--font-meta); letter-spacing:.12em; text-transform:uppercase; color:#f4f0e9; text-decoration:none; border-bottom:1px solid rgba(244,240,233,.4); padding-bottom:.15em; transition:border-color .25s ease,color .25s ease; }
-.sixLensesLink:is(:hover,:focus-visible) { color:#fff; border-color:#f4f0e9; }
-.sixLensesLink:focus-visible { outline:2px solid #f4f0e9; outline-offset:3px; }
-.sixLensesLink svg { width:15px; height:15px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; transition:transform .3s var(--ease-standard); }
-.sixLensesLink:is(:hover,:focus-visible) svg { transform:translateX(3px); }
-/* РЕД.54 — the judgment chain: a quiet full-width flow under the board showing
-   HOW a verdict is reached (observation → thesis → evidence → counter-evidence →
-   confidence → norm → synthesis). Same monochrome meta voice; depth is visible in
-   the order, not declared. Spans both columns of the board grid. */
-.methodChain { position:relative; grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.1rem; margin-top:.4rem; padding-top:1.1rem; }
-/* РЕД.55 — the chain's top seam uses the board's own fading hairline (the same
-   gradient .sixLenses::before draws), not a hard rule: a quieter, cinematic
-   transition that matches the reel and board seams. */
-.methodChain::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:linear-gradient(90deg,transparent,rgba(244,240,233,.18) 18%,rgba(244,240,233,.18) 82%,transparent); pointer-events:none; }
-.methodChainLabel { margin:0; font:500 .62rem var(--font-meta); letter-spacing:.2em; text-transform:uppercase; color:#8f969e; }
-.methodChainSteps { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .5rem; }
-.methodChainStep { display:inline-flex; align-items:center; gap:.5rem; font:500 .66rem var(--font-meta); letter-spacing:.08em; text-transform:uppercase; color:#b9bfc7; }
-.methodChainStep:not(:last-child)::after { content:"→"; color:#6f767e; font-size:.8em; }
-.methodChainLink { margin-left:auto; display:inline-flex; align-items:center; gap:.4rem; font:600 .68rem var(--font-meta); letter-spacing:.12em; text-transform:uppercase; color:#f4f0e9; text-decoration:none; border-bottom:1px solid rgba(244,240,233,.4); padding-bottom:.15em; transition:border-color .25s ease,color .25s ease; }
-.methodChainLink:is(:hover,:focus-visible) { color:#fff; border-color:#f4f0e9; }
-.methodChainLink:focus-visible { outline:2px solid #f4f0e9; outline-offset:3px; }
-.methodChainLink svg { width:15px; height:15px; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; transition:transform .3s var(--ease-standard); }
-.methodChainLink:is(:hover,:focus-visible) svg { transform:translateX(3px); }
-@media (max-width:1100px) { .sixLensesInner { grid-template-columns:1fr; } }
-@media (max-width:1000px) { .sixLensesGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width:640px) { .sixLensesGrid { grid-template-columns:1fr; } }
-@media (forced-colors:active) { .sixLensesGrid { border-color:CanvasText; background:CanvasText; } .sixLensCard { background:Canvas; animation:none; } .sixLensCard::before { background:CanvasText; } .sixLensesLink { border-color:CanvasText; } .sixLensesLink:focus-visible { outline-color:CanvasText; } .methodChain::before { background:CanvasText; } .methodChain,.proverbsAside { animation:none; } .methodChainLabel,.methodChainStep,.methodChainStep:not(:last-child)::after { color:CanvasText; } .methodChainLink { border-color:CanvasText; } .methodChainLink:focus-visible { outline-color:CanvasText; } }
-@media (prefers-reduced-motion:reduce) { .sixLensCard,.sixLensCard::before,.sixLensNumber,.sixLensCode,.sixLensesLink,.sixLensesLink svg,.methodChainLink,.methodChainLink svg { transition:none; } .sixLensCard,.methodChain,.proverbsAside { animation:none; } .sixLensesLink:is(:hover,:focus-visible) svg,.methodChainLink:is(:hover,:focus-visible) svg { transform:none; } }
-/* РЕД.53/55 — a cinematic staggered reveal as the method block scrolls into
-   view, in the same rise language as the hero entrance. РЕД.55 extends it from
-   the six cards to the judgment chain and the position note, so the WHOLE block
-   reveals in one motion language instead of half animating. Progressive
-   enhancement: only where scroll-driven animations exist AND motion is allowed;
-   every other engine (and reduced-motion / forced-colors) sees everything fully
-   present, never hidden. Each element reveals on its own view() timeline, so the
-   stagger follows the reader's scroll. */
-@keyframes lensReveal { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    /* Scroll timelines do not stop when animation-duration is shortened.
-       Use the existing quality provider state to omit the animation entirely. */
-    html:not([data-reduced-motion="true"]) :is(.sixLensCard,.methodChain,.proverbsAside) { animation:lensReveal .8s var(--ease-standard) both; animation-timeline:view(); animation-range:entry 8% entry 52%; }
-  }
+/* Each native disclosure selects a point in the same editorial illustration.
+   The glass reuses its decoded image. No extra crop or control script. */
+.sixLenses {background:#080e12; color:#f8f2e7;padding:clamp(2rem,4.2vw,5rem) 0}
+.sixLensesInner {width:min(87%,1480px);margin:auto}
+.sixLensesMain {margin-bottom:clamp(1.5rem,3vw,3rem);}
+.sixLenses .sectionIndex {font:500 .68rem/1.5 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:#cfbaa1}
+.sixLensesTitle {text-transform:none;max-width:none;font:500 clamp(2.4rem,4.6vw,5rem)/1.07 "Movie Garamond",Georgia,serif;letter-spacing:-.04em;margin:.55rem 0;}
+.sixLensesTitle em {color:#f5ce92;font-weight:500;white-space:nowrap;}
+.sixLensesIntro {margin:.8rem 0 0;color:#c5c6c7;font:400 1rem/1.56 var(--font-body);}
+.lensWorkshop {display:grid;grid-template-columns: minmax(0,1.14fr) minmax(0,1fr);align-items:start;gap:clamp(2rem,5vw,5.7rem);}
+.lensStreet {position:sticky;top:calc(var(--header-height,78px) + 1.5rem);isolation:isolate;}
+.lensPlate {position:relative;}
+.lensStreet .lensStreetFrame,.lensGlass {margin:0;aspect-ratio:1376/768;min-height:0;border:0;border-radius:4px;}
+.lensStreet .lensStreetFrame .lfMedia {transform:none;}
+.lensStreet p {color:#bcc4c7;font:400 .78rem/1.5 var(--font-body);margin:.7rem 0 0;}
+.lensGlass {position:absolute;inset:0 0 auto;overflow:hidden;pointer-events:none;opacity:0}
+.lensWorkshop:has(details[open]) .lensGlass {opacity:1;}
+.lensGlass img {transform-origin:var(--x) var(--sy,var(--y));transform:translateY(calc(var(--y) - var(--sy,var(--y)))) scale(1.65);clip-path:circle(9.4% at var(--x) var(--sy,var(--y)));}
+.lensGlass::after {content:"";position:absolute;left:var(--x);top:var(--y);width:25%;aspect-ratio:1;border:1px solid #fff3d4;border-radius:50%;box-shadow:0 0 0 3px #241d1880, 0 0 0 200vmax #0205094d,inset 0 0 15px #16120db5;transform:translate(-50%,-50%);background:linear-gradient(130deg,#ffffff80,transparent 35%);}
+.lensWorkshop:has([data-optic="01"] details[open]) {--x:70%;--y:24%;--sy:18%;}
+.lensWorkshop:has([data-optic="02"] details[open]) {--x:71%;--y:76%;}
+.lensWorkshop:has([data-optic="03"] details[open]) {--x:16%;--y:45%;}
+.lensWorkshop:has([data-optic="04"] details[open]) {--x:50%;--y:64%;}
+.lensWorkshop:has([data-optic="05"] details[open]) {--x:70%;--y:62%;}
+.lensWorkshop:has([data-optic="06"] details[open]) {--x:81%;--y:24%;--sy:13.6%;}
+.sixLensesGrid {margin:0;padding:0;list-style:none;border-block-start:1px solid #f6e5cb3b;}
+.sixLensCard {border-bottom:1px solid #f6e5cb3b;}
+.sixLensCard summary {list-style:none;display:grid;grid-template-columns:2.6rem minmax(0,1fr) 1.6rem;align-items:center;row-gap:.3rem;cursor:pointer;padding:1rem 0;}
+.sixLensCard summary::-webkit-details-marker {display:none;}
+.sixLensCard summary:focus-visible {outline:2px solid #f5ce92;outline-offset:3px;}
+.sixLensTitle {font:500 1.15rem/1.3 var(--font-body);letter-spacing:-.025em;}
+.sixLensNumber {font:400 .79rem var(--font-meta);color:#e1c59c;}
+.sixLensQuestion {grid-area:2/2;color:#bec6ca;font:400 .9rem/1.44 var(--font-body);}
+.sixLensCard summary::after {grid-area:1/3;content:"+";justify-self:end;font:350 1.4rem/1 var(--font-body);color:#f5ce92;}
+.sixLensCard details[open] summary::after {content:"−";}
+.sixLensCard details[open] .sixLensTitle,.sixLensCard summary:hover .sixLensTitle {color:#f5ce92;}
+.sixLensSummary {font:400 1.17rem/1.53 Georgia,serif;color:#f8f2e7;padding:0 1.6rem 1.4rem 2.6rem;margin:0;}
+.judgment {display:grid;grid-template-columns:1.14fr 1fr;gap:clamp(2rem,5vw,5.7rem);margin-block-start:clamp(2rem,5.6vw,6rem);padding-top:2rem;border-top:1px solid #f6e5cb3b;}
+.judgment .proverbsAsideIndex {display:none}
+.judgment .proverbsAsideTitle,.methodChainLabel {font:500 clamp(1.7rem,2.4vw,2.7rem)/1.1 "Movie Garamond",Georgia,serif;color:inherit;margin:0;text-transform:none;letter-spacing:-.025em;}
+.methodChainSteps {list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.45rem;color:#c7cdd0;font:400 .93rem/1.55 var(--font-body);}
+.methodChainStep:not(:last-child)::after {content:"›";margin-left:.5rem;color:#f5ce92;}
+.methodChainLink {display:inline-flex;align-items:center;gap:.7rem;min-height:44px;font:500 .94rem var(--font-body);color:#f5ce92;}
+@media(max-width:760px) {
+  .sixLensesInner {width:89%}
+  .lensWorkshop,.judgment {grid-template-columns:1fr;gap:1.25rem}
+  .lensStreet {top:62px;background:#080e12;z-index:2;padding-top:.45rem}
+  .lensStreet p {font-size:.68rem;margin:.5rem auto;padding-bottom:.35rem}
+  .sixLensCard {scroll-margin-top:calc(118px + 50vw)}
+  .sixLensCard summary {grid-template-columns:2.2rem minmax(0,1fr) 1.4rem;scroll-margin-top:calc(118px + 50vw);}
+  .sixLensSummary {padding-left:2.2rem;font-size:1.06rem}
+  .sixLensTitle {font-size:1.02rem}
+  .sixLensQuestion {font-size:.86rem;}
+  .sixLensesIntro {font-size:.92rem;}
 }
+@media (max-width:760px) and (max-height:620px) {
+  .lensPlate {max-width:56svh;margin:auto;}
+  .lensStreet p {text-align:center;font-size:.62rem;}
+  .sixLensCard,.sixLensCard summary {scroll-margin-top:calc(120px + 31svh)}
+}
+@media(min-width:568px) and (max-height:520px) {
+  .lensWorkshop {grid-template-columns: minmax(0, .94fr) minmax(0, 1fr);}
+  .lensStreet {top:62px;}
+  .lensPlate {max-width:min(100%,100svh);}
+  .sixLensCard,.sixLensCard summary {scroll-margin-top:75px;}
+}
+@media(max-height:400px) and (max-width:567px) { .lensStreet {position:relative;top:0;} }
+
+@media(prefers-reduced-motion:no-preference) {
+  html[data-reduced-motion="false"] .lensGlass {transition:opacity .25s ease;}
+}
+@media(forced-colors:active) { .sixLensCard,.sixLensesGrid {border-color:CanvasText;} .sixLensCard summary:focus-visible {outline-color:Highlight;} }
+.judgment h3 {text-transform:none;}

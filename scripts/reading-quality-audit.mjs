@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium, firefox, webkit } from "playwright-core";
+import { renderedContrast } from "./lib/rendered-contrast.mjs";
 import { isDeliveredStatic } from "./lib/settled-requests.mjs";
 
 const base = (process.env.BASE_URL ?? "http://127.0.0.1:3212").replace(/\/$/, "");
@@ -425,6 +426,52 @@ async function tabTo(page, selector, limit = 16) {
   }
   throw new Error(`Tab did not reach ${selector}`);
 }
+const watchSelector = '.observatoryHero a.movieWatchLink';
+const journalSelector = 'a.observatoryCta[href="#films"]';
+
+async function checkEntranceFocus(page, selector) {
+  await tabTo(page, selector);
+  // Even the reduced-motion rule has a nonzero duration. On the keydown
+  // frame Chromium still reports the previous 0px outline.
+  await page.waitForFunction(target => {
+    const el = document.activeElement;
+    if (!el.matches(target + ":focus-visible")) return false;
+    const r = el.getBoundingClientRect();
+    const css = getComputedStyle(el);
+    return css.outlineStyle !== "none" &&
+      parseFloat(css.outlineWidth) >= 2 && css.outlineColor !== "transparent" &&
+      css.outlineColor !== "rgba(0, 0, 0, 0)" &&
+      el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+  }, selector, { timeout: 2500 });
+}
+
+async function checkHomeActions(page, label) {
+  const watch = page.locator(watchSelector);
+  const journal = page.locator(journalSelector);
+  assert.equal(await watch.count(), 1);
+  assert.equal(await watch.getAttribute("href"), article + "/watch");
+  assert.match(await watch.getAttribute("aria-label"), /по сценам.*Шоу Трумана/i);
+  assert.equal(await journal.count(), 1);
+  assert.match(await journal.innerText(), /Выбрать фильм/i);
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const reachable = await watch.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    const header = document.querySelector(".siteHeader").getBoundingClientRect();
+    return scrollY === 0 && r.height >= 44 && r.top >= header.bottom - 1 &&
+      r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth &&
+      el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+  });
+  assert.ok(reachable, "the direct scene link is fully visible and usable before scrolling");
+  // The secondary link can sit directly on the photographic backdrop. Test
+  // the painted pixels under both labels, including any nested text spans.
+  const contrast = await renderedContrast(page,
+    [watchSelector, journalSelector].map(selector => ({ target: [selector] })),
+    dir + "/entrance-contrast", label, { restrictToTargetBounds: true });
+  assert.ok(contrast.pass, "home action contrast: " + JSON.stringify({
+    missing: contrast.missing, failed: contrast.ranges.filter(r => !r.pass),
+  }));
+}
+
 async function menuNavigation(page, source, input) {
   await page.goto(`${base}${source}`, { waitUntil: "load" });
   await page.locator(".menuButton").waitFor({ state: "visible" });
@@ -546,36 +593,56 @@ try {
         await page.locator('.diveStandalone[data-room="sirius"]').waitFor();
       }));
 
+    await check("home to first scene and back by keyboard " + viewport.label, () =>
+      withPage({ viewport: { width: viewport.width, height: viewport.height } }, "watch-" + viewport.label, async page => {
+        await page.goto(base, { waitUntil: "load" });
+        await page.locator(".boothAction[aria-pressed]").waitFor();
+        await checkHomeActions(page, viewport.label);
+        await checkEntranceFocus(page, watchSelector);
+        await page.keyboard.press("Enter");
+        await page.waitForURL(base + article + "/watch");
+        await page.locator('.hall[data-ready="true"][data-part="0"]').waitFor();
+        assert.equal(await page.locator("main h1").textContent(), "Звезда на тротуаре");
+        assert.equal(await page.locator("dialog[open]").count(), 0, "safe entry requires no consent");
+        await page.goBack({ waitUntil: "load" });
+        await page.waitForURL(base + "/");
+        await page.locator(watchSelector).waitFor();
+        assert.equal(await page.locator(".hall").count(), 0);
+      }));
+
     await check(`reader journey ${viewport.label}: entry, opening, evidence, full text and legacy links`, () =>
       withPage({ viewport: { width: viewport.width, height: viewport.height } }, `reader-${viewport.label}`, async page => {
         await page.goto(base, { waitUntil: "load" });
-        const entry = page.locator('a.observatoryCta[href="#films"]').filter({ hasText: "Выбрать фильм" });
-        assert.equal(await entry.count(), 1, "one primary immersive entry");
-        // РЕД.49: the owner asked for no trailing period on the headline.
-        assert.equal(await page.locator(".observatoryHero h1").innerText().then(s=>s.replace(/\s+/g," ").trim()),"Look beyond the frame");
-        assert.equal(await page.locator(".observatoryPromise").textContent(),"Здесь кино становится исследованием.");
+        const title = page.locator(".observatoryHero h1#hero-title");
+        assert.equal((await title.innerText()).replace(/\s+/g," ").trim(), "За пределами кадра");
+        for (const selector of [".observatoryPromise", ".observatoryIntro"]) {
+          const copy = page.locator(selector);
+          assert.ok(await copy.isVisible() && (await copy.innerText()).trim(), selector + " is readable");
+        }
         assert.equal(await page.locator(".observatoryHero").getAttribute("data-art"),"observatory","the final hero art is present");
         await page.locator(".observatoryPicture img").evaluate(img=>img.decode());
         const artSrc=await page.locator(".observatoryPicture img").evaluate(img=>img.currentSrc);
         assert.ok(viewport.width<=760 ? /-mobile\.webp/.test(artSrc) : /kling-hypnotic\.webp/.test(artSrc),
           `responsive artwork selected: ${artSrc}`);
-        assert.ok(await entry.evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),"primary CTA remains above fold");
-        // The owner's contract (РЕД.40): both hero designs play the owner's own
-        // films — the Gemini arch and the Kling depth — through the seamless
-        // crossfade loop. The still plate underneath never drifts, and no
-        // programmatic light layers substitute for the owner's footage.
+        // The cover keeps the owner's Depth loop behind the film equipment.
+        // Reduced motion gets the initial camera still without media requests.
+        const camera = page.locator("img.boothPrint");
+        await camera.evaluate(img => img.decode());
+        assert.equal(await camera.getAttribute("src"), "/movie/booth/camera.webp");
+        assert.ok(await camera.isVisible());
         assert.equal(await page.locator(".observatoryVideo").count(),0,"no legacy background video");
         const plateAnim=await page.locator(".observatoryPicture img").evaluate(img=>getComputedStyle(img).animationName);
         assert.equal(plateAnim,"none","the artwork plate is never animated");
         assert.equal(await page.locator(".observatoryCaustics").count(),0,"no programmatic caustic substitute: the owner's film is the motion");
         assert.equal(await page.locator(".heroDepthVideo").count(),2,"depth plays the owner's Kling film as a seamless two-copy loop");
+        assert.equal(await page.locator(".heroDepthVideo[src]").count(), 0);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true,"hero fits viewport");
         await assertNeutralSurface(page.locator(".siteHeader"), "observatory header");
-        await assertNeutralSurface(entry, "observatory primary action");
         await page.screenshot({path:`${dir}/observatory-${viewport.label}.png`});
         assert.equal(await page.locator(".siteHeader a[href$='/dive']").count(), 0, "global navigation must not pick a film");
         assert.equal(await page.locator(".lensStageSection, .characterGrid, .articleSection").count(),0,"journal does not embed a selected film's analysis");
-        await entry.click();
+        await checkEntranceFocus(page, journalSelector);
+        await page.keyboard.press("Enter");
         await page.waitForURL(url => url.pathname === "/" && url.hash === "#films");
         await page.waitForFunction(() => document.activeElement?.id === "films");
         const sectionFocus = await page.locator("#films").evaluate(el=>({ outline:getComputedStyle(el).outlineStyle, marker:getComputedStyle(el.querySelector("h2"),"::before").borderInlineStartWidth, keyboard:el.matches(":focus-visible") }));
@@ -890,61 +957,74 @@ try {
       assert.match(depthSrc,/^\/covers\/kling-hypnotic-motion\.mp4(\?|$)/,"depth source is the owner's Kling film");
       return {plateAnim,depthSrc};
     }));
-  await check("journal emblem is a single frozen video surface with natural playback", () =>
-    withPage({ viewport: { width: 1440, height: 900 }, reducedMotion:"no-preference" }, "emblem-hover", async page => {
-      await page.goto(base, { waitUntil:"load" });
-      const brand=page.locator(".siteHeader .brand");
-      const video=page.locator(".brandEmblemVideo");
-      assert.equal(await video.count(),1,"one surface even before hover");
-      assert.equal(await video.getAttribute("src"),null,"no video requested on cold entry");
-      assert.equal(await video.getAttribute("poster"),"/art/caustics-emblem.png");
-      assert.equal(await brand.locator("img").count(),0,"no mismatched overlaid image");
-      await page.waitForFunction(()=>Boolean(document.documentElement.dataset.experienceMode));
-      const bounds=await video.boundingBox();
-      await brand.hover();
-      await page.waitForFunction(()=>{const v=document.querySelector(".brandEmblemVideo");return v && !v.paused && v.currentTime>.6;});
-      const details=await video.evaluate(v=>({muted:v.muted,loop:v.loop,width:v.videoWidth,height:v.videoHeight,duration:v.duration,opacity:getComputedStyle(v).opacity,transform:getComputedStyle(v).transform,filter:getComputedStyle(v).filter}));
-      assert.ok(details.muted && details.loop && details.width===144 && details.height===144);
-      assert.ok(details.duration >= 10.6 && details.duration <= 10.9,"full motion plus encoded seam");
-      assert.equal(details.opacity,"1");
-      assert.equal(details.transform,"none");
-      assert.equal(details.filter,"none");
-      assert.deepEqual(await video.boundingBox(),bounds,"hover cannot change position or size");
-      await video.screenshot({path:`${dir}/emblem-playing.png`});
-      await page.waitForFunction(()=>{const v=document.querySelector(".brandEmblemVideo");return v && !v.paused && v.currentTime>9.7;},undefined,{timeout:15000});
-      await page.waitForFunction(()=>{const v=document.querySelector(".brandEmblemVideo");return v && !v.paused && v.currentTime<1;});
-      await page.waitForFunction(()=>document.querySelector(".brandEmblemVideo").currentTime>1.5);
-      await page.mouse.move(400,200);
-      await page.waitForFunction(()=>document.querySelector(".brandEmblemVideo").paused);
-      const frozen=await video.evaluate(v=>v.currentTime);
-      await page.waitForTimeout(300);
-      assert.ok(Math.abs((await video.evaluate(v=>v.currentTime))-frozen)<.04,"frame freezes without a seek or substitution");
-      await video.screenshot({path:`${dir}/emblem-frozen.png`});
-      await brand.hover();
-      await page.waitForFunction(t=>{const v=document.querySelector(".brandEmblemVideo");return v && !v.paused && v.currentTime>t+.2;},frozen);
-      await page.mouse.move(400,200);
-      for(let i=0;i<5;i++){await brand.hover();await page.mouse.move(400,200);}
-      await brand.hover();
-      await page.waitForFunction(()=>!document.querySelector(".brandEmblemVideo").paused);
-      await page.emulateMedia({reducedMotion:"reduce"});
-      await page.waitForFunction(()=>document.querySelector(".brandEmblemVideo").paused);
-      await page.emulateMedia({reducedMotion:"no-preference"});
-      await page.waitForFunction(()=>document.documentElement.dataset.reducedMotion==="false");
-      assert.ok(await video.evaluate(v=>v.paused),"restoring motion cannot restart an old hover");
-      await page.mouse.move(400,200);
-      return details;
-    }));
-  await check("touch and reduced-motion entry keep the emblem as its poster", () =>
-    withPage({ viewport:{width:390,height:844},hasTouch:true,reducedMotion:"reduce" },"emblem-static-mobile",async page=>{
-      await page.goto(base,{waitUntil:"load"});
-      const brand=page.locator(".siteHeader .brand"), video=page.locator(".brandEmblemVideo");
-      await brand.hover();
-      assert.equal(await video.getAttribute("src"),null);
-      assert.ok(await video.evaluate(v=>v.paused));
-      const rect=await brand.boundingBox();
-      assert.ok(rect.width>=44 && rect.height>=44,"mobile link remains a usable target");
-      await video.screenshot({path:`${dir}/emblem-mobile.png`});
-    }));
+  // The MOVIE camera and five letters are vectors. A video or overlaid
+  // image would reintroduce the old emblem and bypass the site's motion policy.
+  for (const mobile of [false, true]) {
+    const label = mobile ? "emblem-static-mobile" : "emblem-hover";
+    await check("MOVIE mark: " + (mobile ? "touch and reduced motion" : "hover, coast and stop"), () =>
+      withPage({
+        viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+        hasTouch: mobile, reducedMotion: mobile ? "reduce" : "no-preference",
+      }, label, async page => {
+        const obsolete = [];
+        page.on("request", r => { if (/caustics-(?:emblem|hover)/.test(r.url())) obsolete.push(r.url()); });
+        await page.goto(base, { waitUntil: "load" });
+        await page.waitForFunction(reduce => document.documentElement.dataset.reducedMotion === String(reduce), mobile);
+        await page.evaluate(() => document.fonts.ready.then(() => true));
+        const brand = page.locator(".siteHeader .movieBrand");
+        const mark = brand.locator(".movieBrandMark");
+        const reels = mark.locator(".movieReel");
+        const angles = () => reels.evaluateAll(parts => parts.map(el => el.getAttribute("transform")));
+        const bounds = await brand.boundingBox();
+        assert.ok(bounds && bounds.width >= 44 && bounds.height >= 44);
+        assert.match(await brand.getAttribute("aria-label"), /^MOVIE КИНО · ЧЕЛОВЕК · ИСТИНА/);
+        assert.equal(await brand.locator("video,img").count(), 0);
+        assert.equal(await reels.count(), 2);
+        assert.ok(await mark.locator(".movieWordmark").evaluate(word => {
+          const letters = word.querySelector(".movieLetters");
+          const text = word.querySelector(".movieTag");
+          const a = letters.getBBox(), b = text.getBBox();
+          return letters.querySelectorAll(".movieLetter").length === 5 &&
+            word.getBoundingClientRect().width >= 100 && b.width > 0 &&
+            b.x >= a.x - 1 && b.x + b.width <= a.x + a.width + 1 &&
+            text.textContent === "КИНО · ЧЕЛОВЕК · ИСТИНА";
+        }), "the MOVIE subtitle stays within the wordmark");
+        const initial = await angles();
+        if (mobile) {
+          await brand.hover();
+          await page.waitForTimeout(300);
+          assert.equal(await mark.getAttribute("data-motion-allowed"), null);
+          assert.equal(await mark.getAttribute("data-active"), null);
+          assert.deepEqual(await angles(), initial);
+        } else {
+          await page.locator(".siteHeader .movieBrandMark[data-motion-allowed]").waitFor();
+          await brand.hover();
+          await page.waitForFunction(before => {
+            const nodes = document.querySelectorAll(".siteHeader .movieBrandMark[data-active] .movieReel");
+            return nodes.length === 2 && [...nodes].every((el, i) => el.getAttribute("transform") !== before[i]);
+          }, initial);
+          await brand.screenshot({path: dir + "/emblem-playing.png"});
+          await page.mouse.move(900, 600);
+          await page.locator(".siteHeader .movieBrandMark[data-active]").waitFor({ state: "detached" });
+          // Allow the inertial animation to slow, then prove it came to rest.
+          await page.waitForTimeout(1800);
+          const settled = await angles();
+          await page.waitForTimeout(300);
+          assert.deepEqual(await angles(), settled);
+          await brand.hover();
+          await page.waitForFunction(before => [...document.querySelectorAll(".siteHeader .movieReel")]
+            .some((el, i) => el.getAttribute("transform") !== before[i]), settled);
+          await page.emulateMedia({ reducedMotion: "reduce" });
+          await page.locator(".siteHeader .movieBrandMark[data-motion-allowed]").waitFor({ state: "detached" });
+          const frozen = await angles();
+          await page.waitForTimeout(300);
+          assert.deepEqual(await angles(), frozen, "motion preference stops both reels immediately");
+        }
+        assert.deepEqual(await brand.boundingBox(), bounds, "motion does not shift the brand link");
+        assert.deepEqual(obsolete, []);
+        await brand.screenshot({path: dir + "/" + label + ".png"});
+      }));
+  }
   await check("desktop navigation reselects the journal fragment with keyboard focus", () =>
     withPage({ viewport: { width: 1440, height: 900 } }, "journal-desktop-navigation", async page => {
       await page.goto(`${base}/#films`, { waitUntil: "load" });
@@ -1070,7 +1150,11 @@ try {
           context.waitForEvent("page"),
           page.locator('.readingOutlinePanel a[href^="#"]').first().click({ modifiers: ["Control"] }),
         ]);
-        await newPage.waitForLoadState("domcontentloaded");
+        // The popup event can arrive while the new tab still reports
+        // about:blank. Wait for the actual article navigation, including its
+        // fragment, before asserting either tab's independent location.
+        await newPage.waitForURL(url => url.pathname === article && url.hash === hash,
+          { waitUntil: "domcontentloaded", timeout: 12000 });
         const original = new URL(page.url());
         const opened = new URL(newPage.url());
         assert.equal(original.hash, "", "modified click changed the original tab");

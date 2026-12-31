@@ -57,6 +57,7 @@
   content: "";
   position: absolute;
   inset: 0;
+  -webkit-mask-image: radial-gradient(ellipse 37% 35% at 33% 63%, black 45%, transparent 89%);
   mask-image: radial-gradient(ellipse 37% 35% at 33% 63%, black 45%, transparent 89%);
   background:
     radial-gradient(ellipse 20% 27% at 33% 69%, #ffe8ab57, transparent),
@@ -69,6 +70,7 @@
   inset: 0;
   z-index: -1;
   background: linear-gradient(226deg, transparent 44%, #ffe2a942 61%, transparent 87%);
+  -webkit-mask-image: radial-gradient(ellipse 31% 26% at 31% 73%, black 35%, transparent 89%);
   mask-image: radial-gradient(ellipse 31% 26% at 31% 73%, black 35%, transparent 89%);
   opacity: 0.4;
 }
@@ -81,9 +83,11 @@
   height: clamp(356px, min(42vw, 57svh), 810px);
 }
 .movieReader .rain .volume {
+  -webkit-mask-image: radial-gradient(ellipse 58% 55%, black 45%, transparent 98%);
   mask-image: radial-gradient(ellipse 58% 55%, black 45%, transparent 98%);
 }
 .movieReader .globe .volume {
+  -webkit-mask-image: radial-gradient(ellipse 66% 63%, black 70%, transparent);
   mask-image: radial-gradient(ellipse 66% 63%, black 70%, transparent);
 }
 .movieReader .plate .volume {
@@ -115,6 +119,7 @@
 }
 .movieReader .art button {
   background: #0b141aab;
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border: 1px solid #fdefd356;
   min-width: 44px;

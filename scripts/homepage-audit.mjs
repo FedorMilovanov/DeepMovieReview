@@ -1,14 +1,9 @@
 import { hasUnprefixedDeclaration } from "./lib/style-compat.mjs";
 import { readStylesheet, listStyles } from "./lib/style-sources.mjs";
 /**
- * Homepage audit: the front door, both of its states.
- *
- * The site has two homepage personalities — a prelaunch landing and a preview
- * build with a featured film — and they share one component tree. This script
- * opens both, reads the rendered markup, and checks the things that quietly rot:
- * duplicated ids, buttons that turn into menu toggles without `type`, numbers
- * typed into prose that no longer match the package, a tilt that never turns
- * off for the reader who asked for stillness.
+ * The server-rendered MOVIE cover always contains published films only.
+ * Preview cards arrive later through a separately gated endpoint. Audit
+ * the initial HTML, its two entrances and the data sent during hydration.
  *
  * It also audits the pointer-facing effects, because "3D tilt" is the kind of
  * feature that looks expensive in a demo and cheap in production when nobody
@@ -24,7 +19,7 @@ import { resolve } from "node:path";
 import { normaliseSpace, stripScripts, stripTags } from "./lib/html-scan.mjs";
 import { checkPageCanonical, checkPageIndexability } from "./lib/page-indexability.mjs";
 
-const buildDir = ".audit-build";
+const buildDir = ".audit-build/homepage";
 const tsc = resolve("node_modules", "@typescript", "native", "bin", "tsc");
 const args = process.argv.slice(2);
 const baseIndex = args.indexOf("--base");
@@ -49,7 +44,7 @@ const read = (path) => readFileSync(path, "utf8");
 
 /* ── Compile the data layer once ──────────────────────────────────────── */
 
-const compile = spawnSync(process.execPath, [tsc, "-p", "tsconfig.audit.json"], { stdio: "inherit" });
+const compile = spawnSync(process.execPath, [tsc, "-p", "tsconfig.audit.json", "--outDir", buildDir], { stdio: "inherit" });
 if (compile.status !== 0) {
   console.error("audit compile failed");
   process.exit(2);
@@ -61,12 +56,11 @@ const { theTrumanShowCanonicalPackage } = await import(
 const { theFastAndTheFuriousDraftPackage } = await import(
   `../${buildDir}/src/data/films/the-fast-and-the-furious.js`
 );
+const { filmPackages: fixtures } = await import(`../${buildDir}/src/data/film-fixtures.js`);
 const { projectFilmIndex } = await import(`../${buildDir}/src/lib/film-index.js`);
-
-const packages = new Map([
-  [theTrumanShowCanonicalPackage.film.slug, theTrumanShowCanonicalPackage],
-  [theFastAndTheFuriousDraftPackage.film.slug, theFastAndTheFuriousDraftPackage],
-]);
+const { watchPath } = await import(`../${buildDir}/src/lib/movie-path.js`);
+const { SITE_NAME, SITE_SUBTITLE } = await import(`../${buildDir}/src/data/site-identity.js`);
+const packages = [...fixtures, theTrumanShowCanonicalPackage, theFastAndTheFuriousDraftPackage];
 
 /* ── Source-level checks ──────────────────────────────────────────────── */
 
@@ -89,7 +83,7 @@ check("SRC", "S03", "главная не зависит от избранног�
   return !/featuredFilmPackage|homepageFeaturedFilmSlug|requireFilmPackageBySlug|LensStage|DataSections/.test(page);
 });
 check("SRC", "S04", "публичная карточка не выводит аналитические модули и сцены", () => {
-  const rows = projectFilmIndex([...packages.values()]);
+  const rows = projectFilmIndex(packages);
   return rows.every(row=>!["modules","scenes","evidence","article","premise"].some(key=>key in row));
 });
 check("SRC", "S05", "клиентский фильтр получает обложку из безопасной проекции", () => {
@@ -370,14 +364,15 @@ check("SSR", "R21", "якоря не прячутся под липкой шап
 
 check("VIS", "V07", "имя ссылки-логотипа содержит её видимый текст", () => {
   const header = read("src/components/site-header.tsx");
-  const mark = read("src/components/movie-brand-mark.tsx");
-  const identity = read("src/data/site-identity.ts");
-  // The actual browser check below/Study evidence checks the rendered name.
-  return header.includes('aria-label={`$'+'{SITE_NAME} $'+'{SITE_SUBTITLE} — на главную`}')
-    && mark.includes("<title>{SITE_NAME}</title>")
-    && mark.includes(">{SITE_SUBTITLE}</text>")
-    && identity.includes('SITE_NAME = "MOVIE"')
-    && identity.includes('SITE_SUBTITLE = "КИНО · ЧЕЛОВЕК · ИСТИНА"')
+  // The SVG letters are paths. The subtitle is the only visible text node.
+  // An extra <title> in this decorative mark duplicates the accessible name.
+  const mark = read("src/components/movie-brand-mark.tsx").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
+  return SITE_NAME === "MOVIE" && SITE_SUBTITLE === "КИНО · ЧЕЛОВЕК · ИСТИНА"
+    && /className="brand[^"]*"[^>]*aria-label=\{`\$\{SITE_NAME\} \$\{SITE_SUBTITLE\}/.test(header)
+    && /className="movieBrandMark"[^>]*aria-hidden="true"/.test(mark)
+    && (mark.match(/className="movieLetterFace"/g) ?? []).length === SITE_NAME.length
+    && /className="movieTag"[^>]*>\{SITE_SUBTITLE\}<\/text>/.test(mark)
+    && !/<title\b/i.test(mark)
     || "видимый знак и имя ссылки должны использовать единую идентичность";
 });
 
@@ -396,7 +391,8 @@ function summarise(html) {
 if (base) {
   let pageHtml = "";
   try {
-    const response = await fetch(`${base}/`);
+    const response = await fetch(`${base}/`, { redirect: "manual" });
+    if (response.status !== 200) throw new Error("HTTP " + response.status);
     pageHtml = await response.text();
   } catch (error) {
     results.push({ group: "SSR", id: "R00", title: "главная отвечает", passed: false, detail: error.message });
@@ -415,8 +411,7 @@ if (base) {
   } catch (error) {
     indexFetchError = error.message;
   }
-  // The homepage has two personalities; only one of them shows the film cards.
-  const publishedRows = projectFilmIndex([...packages.values()]);
+  const publishedRows = projectFilmIndex(packages);
   const links = [...new Set([...body.matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]))];
 
   check("SSR", "R01", "главная отдаёт непустой HTML", () => pageHtml.length > 1000 && body.includes("observatoryHero") || `${pageHtml.length} байт`);
@@ -522,8 +517,22 @@ if (base) {
     return brokenImages.length === 0 || brokenImages.join(",");
   });
 
-  check("VIS", "V06", "главная ведёт к выбору фильма, а не к заранее выбранному DIVE", () => {
-    return body.includes('href="#films"') && body.includes('id="films"') && !/href="\/films\/[^"]+\/dive"/.test(body);
+  check("VIS", "V08", "у логотипа MOVIE единое доступное имя в HTML", () => {
+    const brand = /<a\b[^>]*class="[^"]*\bmovieBrand\b[^"]*"[^>]*>/.exec(body);
+    if (!brand) return "нет ссылки MOVIE";
+    const end = body.indexOf("</a>", brand.index);
+    const mark = body.slice(brand.index + brand[0].length, end);
+    return end > brand.index && brand[0].includes('aria-label="' + SITE_NAME + " " + SITE_SUBTITLE)
+      && /class="movieBrandMark"[^>]*aria-hidden="true"/.test(mark)
+      && normaliseSpace(stripTags(mark)) === SITE_SUBTITLE && !/<title\b/i.test(mark);
+  });
+  check("VIS", "V06", "обложка открывает первую сцену и выбор фильма", () => {
+    const hero = /<section\b[^>]*class="observatoryHero"[^>]*>/.exec(body);
+    if (!hero) return "нет обложки";
+    const content = body.slice(hero.index, body.indexOf("</section>", hero.index));
+    const watch = publishedRows.map(row => watchPath(row.slug)).find(Boolean);
+    return Boolean(watch) && content.includes('href="' + watch + '"') &&
+      content.includes('href="#films"') && body.includes('id="films"') && !/href="\/films\/[^"]+\/dive"/.test(body);
   });
   // РЕД.49: the film-choice journal is the cover reel under the Depth cover;
   // `journalFilms` was the pre-РЕД.49 container. The safety intent is unchanged —
@@ -552,15 +561,16 @@ if (base) {
 
   check("DATA", "D01", "опубликованные фильмы открываются по собственному URL", () =>
     publishedRows.every(row=>body.includes(`href="/films/${row.slug}"`) && body.includes(row.title)));
-  check("DATA", "D02", "черновики не выдаются за публикации на главной", () =>
-    [...packages.values()].filter(pkg=>pkg.film.status!=="published").every(pkg=>!body.includes(`href="/films/${pkg.film.slug}"`)));
+  check("DATA", "D02", "в исходном HTML и RSC нет черновиков и фикстур", () =>
+    packages.filter(pkg => pkg.film.status !== "published")
+      .every(({ film }) => !pageHtml.includes(film.slug) && !pageHtml.includes(film.title)));
   // РЕД.49: the cover reel renders only public card metadata (poster, title,
   // year, status) — no teaser and no article body. The leak guard is now direct:
   // a package's protected article title must never reach the homepage HTML.
   // projectFilmIndex already refuses to project scene/article/module data; this
   // asserts the rendered page agrees with that projection.
   check("DATA", "D03", "обложка не показывает защищённый анализ", () =>
-    [...packages.values()].every(pkg => !pkg.article?.title || !body.includes(pkg.article.title)));
+    !pageHtml.includes("/film-stills/") && packages.every(pkg => !pkg.article?.title || !pageHtml.includes(pkg.article.title)));
 } else {
   results.push({ group: "—", id: "HTML", title: "проверки разметки пропущены: запустите с --base URL", passed: true, detail: "" });
 }

@@ -3,6 +3,7 @@
 // ephemeral sandbox URLs. Uses the playwright-core chromium installed by CI.
 // Local override: CHROMIUM_PATH=/path/to/chrome BASE_URL=http://127.0.0.1:3000
 import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -56,17 +57,17 @@ await shot("/films/the-truman-show/study/kitchen?spoilers=major", 1440, 900, fal
   try {
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await page.locator(".observatoryCta").click();
-    await page.waitForSelector("#films", { timeout: 8000 });
-    await page.locator('#films a[href*="/films/the-truman-show"]').first().click();
-    await page.waitForURL("**/films/the-truman-show**", { timeout: 8000 });
+    await page.waitForURL(BASE + "/#films", { timeout: 8000 });
+    await page.locator('#films a.filmRow[href="/films/the-truman-show"]').click();
+    await page.waitForURL(BASE + "/films/the-truman-show", { timeout: 8000 });
     await page.waitForSelector(".articleShell", { timeout: 8000 });
     await page.goBack();
-    await page.waitForTimeout(800);
+    await page.waitForURL(BASE + "/#films", { timeout: 8000 });
+    await page.locator("#films .filmRow").first().waitFor();
     const films = await page.locator("#films").count();
-    const cards = await page.locator('#films a[href*="/films/the-truman-show"]').count();
+    const cards = await page.locator('#films a.filmRow[href="/films/the-truman-show"]').count();
     const article = await page.locator(".articleShell").count();
-    const title = await page.title();
-    record("back-nav restores #films", films === 1 && cards >= 1 && article === 0 && !/Шоу Трумана/.test(title), `films=${films} cards=${cards} article=${article}`);
+    record("back-nav restores #films", films === 1 && cards === 1 && article === 0, `films=${films} cards=${cards} article=${article}`);
   } catch (e) {
     record("back-nav restores #films", false, String(e).split("\n")[0]);
   }
@@ -181,7 +182,8 @@ await tapTargets(320, 1, "none", "320-gate");
         hasTimecode: !!(el && tc && el.contains(tc)),
         hasProse: !!(el && prose && el.contains(prose)),
         nested: el ? el.querySelectorAll("[aria-live]").length : -1,
-        text: (el?.textContent || "").replace(/\s+/g, " ").trim(),
+        // The name is drawn by five SVG paths. Only the subtitle is a text node.
+        text: el?.querySelector(".movieTag")?.textContent ?? "",
       };
     });
     const before = live.text;
@@ -212,12 +214,15 @@ for (const width of [390, 320]) {
       const style = el ? getComputedStyle(el) : null;
       return {
         text: (el?.textContent || "").replace(/\s+/g, " ").trim(),
+        label: el?.closest("a")?.getAttribute("aria-label") ?? "",
+        letters: el?.querySelectorAll(".movieLetterFace").length ?? 0,
         w: Math.round(box?.width || 0), h: Math.round(box?.height || 0),
         display: style?.display, visibility: style?.visibility,
       };
     });
     record(`publication name stays visible at ${width}px`,
-      name.display !== "none" && name.visibility !== "hidden" && name.w > 10 && name.h > 5 && /MOVIE/i.test(name.text) && /КИНО · ЧЕЛОВЕК · ИСТИНА/.test(name.text),
+      name.display !== "none" && name.visibility !== "hidden" && name.w >= 100 && name.h > 5 &&
+      name.letters === 5 && name.text === "КИНО · ЧЕЛОВЕК · ИСТИНА" && name.label.startsWith("MOVIE " + name.text),
       `text="${name.text}" ${name.w}x${name.h} display=${name.display}`);
   } catch (e) {
     record(`publication name stays visible at ${width}px`, false, String(e).split("\n")[0]);
@@ -297,53 +302,58 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
   await ctx.close();
 }
 
-// РЕД.49 composition contract (owner's design decisions, guarded so a future
-// edit cannot quietly revert them): Depth is the one start cover, the Arch and
-// the scene switch are gone from the homepage, the headline carries no trailing
-// period, the biblical view (РЕД.54) is a plain side note stating the position —
-// no verse, no monument, no defensive caveats («если разбирать нечего», «чаще,
-// чем тяжёлые» are both struck) — the judgment chain shows the order of judgment
-// (observation first, synthesis last), and the six lenses keep the epic
-// black-and-white board.
+// The Depth film remains behind the camera. The two entrances lead to
+// different places: the opening scene and the complete film selection.
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const page = await ctx.newPage();
   try {
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await page.waitForSelector(".observatoryHero", { timeout: 10000 });
+    const response = await page.request.get(BASE + "/api/preview-cover-reel");
+    assert.ok(response.ok(), "preview availability endpoint responded");
+    const { entries } = await response.json();
     const comp = await page.evaluate(() => {
       const hero = document.querySelector(".observatoryHero");
-      const title = document.querySelector("#six-lenses-title");
-      const grid = document.querySelector(".sixLensesGrid");
       const h1 = document.querySelector("#hero-title");
       const aside = document.querySelector(".proverbsAside");
       return {
         arch: document.querySelectorAll(".heroSceneArch").length,
         switch: document.querySelectorAll(".heroSceneSwitch").length,
-        scene: hero?.getAttribute("data-scene"),
+        art: hero?.getAttribute("data-art"),
         depthCopies: document.querySelectorAll(".heroDepthVideo").length,
-        headline: (h1?.textContent || "").replace(/\s+/g, " ").trim(),
+        headline: (h1?.innerText || "").replace(/\s+/g, " ").trim(),
+        watch: hero.querySelector(".movieWatchLink")?.getAttribute("href"),
+        choose: hero.querySelector(".observatoryCta")?.getAttribute("href"),
+        copy: [".observatoryPromise", ".observatoryIntro"].every(selector => {
+          const el = hero.querySelector(selector);
+          return el && el.getClientRects().length && el.innerText.trim().length > 0;
+        }),
         monument: document.querySelectorAll(".proverbsSection").length,
         aside: !!aside,
         asideWhy: [...(aside?.querySelectorAll(".proverbsAsideWhy") || [])].map((p) => p.textContent).join(" "),
         verseElements: document.querySelectorAll(".proverbsCell,.proverbsQuote,.proverbsRef,.proverbsRivet").length,
-        lensCards: document.querySelectorAll(".sixLensCard").length,
-        lensTitleColor: title ? getComputedStyle(title).color : "",
-        lensTitleFont: title ? getComputedStyle(title).fontFamily : "",
-        gridGap: grid ? getComputedStyle(grid).rowGap : "",
         chainSteps: [...document.querySelectorAll(".methodChainStep")].map((li) => (li.textContent || "").trim()),
         chainHref: document.querySelector(".methodChainLink")?.getAttribute("href") || "",
         chainPresent: (() => { const c = document.querySelector(".methodChain"); if (!c) return null; const s = getComputedStyle(c); return { opacity: s.opacity, animation: s.animationName }; })(),
         asidePresent: (() => { const a = document.querySelector(".proverbsAside"); if (!a) return null; const s = getComputedStyle(a); return { opacity: s.opacity, animation: s.animationName }; })(),
-        reelAvailability: [...document.querySelectorAll(".coverReelAvailability")].map((el) => ({ state: el.getAttribute("data-state"), text: (el.textContent || "").trim() })),
+        published: [...document.querySelectorAll("#films a.filmRow")].map(el => ({
+          href: el.getAttribute("href"),
+          status: el.querySelector('.coverReelAvailability[data-state="published"]')?.innerText.trim(),
+        })),
+        drafts: [...document.querySelectorAll('#films .coverReelLink[data-upcoming="true"]')].map(el => ({
+          title: el.querySelector(".coverReelTitle strong")?.textContent.trim(),
+          status: el.querySelector(".coverReelStatus")?.innerText.trim(),
+          statusCount: el.querySelectorAll(".coverReelStatus,.coverReelAvailability").length,
+          links: el.closest(".coverReelCard").querySelectorAll("a[href],button").length,
+        })),
       };
     });
-    record("РЕД.49 Depth is the only start cover (no Arch, no switch)",
-      comp.arch === 0 && comp.switch === 0 && comp.scene === "depth" && comp.depthCopies === 2,
-      `arch=${comp.arch} switch=${comp.switch} scene=${comp.scene} depthCopies=${comp.depthCopies}`);
-    record("РЕД.49 headline carries no trailing period",
-      /the frame/i.test(comp.headline) && !/frame\./.test(comp.headline),
-      `headline="${comp.headline}"`);
+    record("MOVIE cover retains the owner's Depth loop",
+      comp.arch === 0 && comp.switch === 0 && comp.art === "observatory" && comp.depthCopies === 2);
+    record("MOVIE cover: headline, introduction and two entrances",
+      comp.headline === "За пределами кадра" && comp.copy && comp.choose === "#films" &&
+      comp.watch === "/films/the-truman-show/watch", comp.headline);
     record("РЕД.54 biblical view: position, not excuses — no verse, no defensive caveats",
       comp.monument === 0 && comp.aside && comp.verseElements === 0 &&
       /не скрываем библейскую оценку/i.test(comp.asideWhy) &&
@@ -359,108 +369,133 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
       !!comp.chainPresent && comp.chainPresent.opacity === "1" && comp.chainPresent.animation === "none" &&
       !!comp.asidePresent && comp.asidePresent.opacity === "1" && comp.asidePresent.animation === "none",
       `chain=${JSON.stringify(comp.chainPresent)} aside=${JSON.stringify(comp.asidePresent)}`);
-    record("РЕД.56 reel states honest availability: published «Опубликовано», draft «В разработке»",
-      comp.reelAvailability.some((a) => a.state === "published" && /Опубликовано/i.test(a.text)) &&
-      comp.reelAvailability.some((a) => a.state === "draft" && /В разработке/i.test(a.text)),
-      JSON.stringify(comp.reelAvailability));
-    record("РЕД.49 six lenses keep the epic black-and-white board",
-      comp.lensCards === 6 && comp.lensTitleColor === "rgb(244, 240, 233)" && /Oswald/i.test(comp.lensTitleFont) && comp.gridGap === "1px",
-      `cards=${comp.lensCards} color=${comp.lensTitleColor} gap=${comp.gridGap}`);
+    // Both endpoints can be broken at once. The preview workflow must prove
+    // the known draft was actually delivered before accepting the UI result.
+    const preview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
+    if (preview === "true") assert.ok(entries.some(e => e.slug === "the-fast-and-the-furious"));
+    if (preview === "false") assert.equal(entries.length, 0);
+    record("РЕД.56 published cover links to the article; each permitted draft has one status and no action",
+      comp.published.some(a => a.href === "/films/the-truman-show" && /опубликовано/i.test(a.status)) &&
+      comp.drafts.length === entries.length && entries.every(e => comp.drafts.some(d =>
+        d.title === e.title && /в разработке/i.test(d.status) && d.statusCount === 1 && d.links === 0)),
+      JSON.stringify({ published: comp.published, drafts: comp.drafts }));
   } catch (e) {
-    record("РЕД.49 homepage composition contract", false, String(e).split("\n")[0]);
+    record("MOVIE homepage composition", false, String(e).split("\n")[0]);
   }
   await ctx.close();
 }
-// W06: the unpublished feature responds to a deliberate activation, not navigation.
-for (const reducedMotion of ["no-preference", "reduce"]) {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion });
+// A failed script must leave a picture and two real entrances. The
+// native disclosures also work on this version of the page.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
   const page = await ctx.newPage();
   try {
-    await page.goto(BASE + "/", { waitUntil: "networkidle" });
-    const next = page.getByRole("button", { name: "Следующий избранный фильм" });
-    const navLayout = await page.evaluate(() => {
-      const nav = document.querySelector(".featuredFilmNav");
-      const copy = document.querySelector(".featuredFilmCopy");
-      const action = document.querySelector(".featuredFilmRead");
-      if (!nav || !copy || !action || nav.parentElement !== copy) return false;
-      const n = nav.getBoundingClientRect(), c = copy.getBoundingClientRect(), a = action.getBoundingClientRect();
-      return n.top >= a.bottom && Math.abs(n.left - c.left) <= 1 && n.right <= c.right + 1 &&
-        [...nav.querySelectorAll("button")].every(button => {
-          const box = button.getBoundingClientRect();
-          return box.width >= 44 && box.height >= 44 && button.querySelector("svg")?.getBoundingClientRect().width <= 16;
-        });
-    });
-    record("W08 compact featured navigation inside editorial copy (" + reducedMotion + ")", navLayout);
-    await next.click({ timeout: 10000 });
-    const trigger = page.locator(".featuredFilmUnavailable");
-    await trigger.waitFor({ timeout: 8000 });
-    const before = page.url();
-    const allowed = await page.locator(".observatoryHero").getAttribute("data-motion") === "on" && reducedMotion !== "reduce";
-    const snapshot = () => page.evaluate(() => {
-      const area = document.querySelector(".featuredFilmGrid");
-      return {
-        poster: area?.querySelector(".featuredFilmArtwork")?.getAnimations().length ?? 0,
-        text: area?.querySelector(".featuredFilmPending")?.getAnimations().length ?? 0,
-        feedback: area?.getAttribute("data-feedback"),
-        links: area?.querySelectorAll('a[href]').length,
-      };
-    });
-    await trigger.click();
-    const first = await snapshot();
-    await page.waitForTimeout(450);
-    await trigger.focus();
-    await page.keyboard.press("Enter");
-    const repeated = await snapshot();
-    const valid = value => value.feedback === "true" && value.links === 0 &&
-      (allowed ? value.poster > 0 && value.text > 0 : value.poster === 0 && value.text === 0);
-    const stayed = page.url() === before;
-    await next.click();
-    const reset = await page.locator(".featuredFilmGrid").getAttribute("data-feedback") === null;
-    record("W06 unavailable featured film feedback (" + reducedMotion + ")",
-      valid(first) && valid(repeated) && stayed && reset,
-      JSON.stringify({ allowed, first, repeated, stayed, reset }));
+    await page.goto(BASE + "/", { waitUntil: "load" });
+    const still = page.locator("img.boothPrint");
+    await still.evaluate(img => img.decode());
+    assert.equal(await still.getAttribute("src"), "/movie/booth/camera.webp");
+    assert.ok(await still.isVisible());
+    assert.equal(await page.locator(".boothAction,.boothChoice").count(), 0);
+    for (const href of ["/films/the-truman-show/watch", "#films"]) {
+      assert.ok(await page.locator('.observatoryHero a[href="' + href + '"]').isVisible(), href);
+    }
+    const summaries = page.locator(".sixLenses .sixLensCard summary");
+    assert.equal(await summaries.count(), 6);
+    const answers = new Set(), views = new Set();
+    const glass = page.locator(".lensGlass img");
+    await glass.scrollIntoViewIfNeeded();
+    await glass.evaluate(img => img.decode());
+    for (const summary of await summaries.all()) {
+      for (const selector of [".sixLensTitle", ".sixLensQuestion"]) {
+        const part = summary.locator(selector);
+        assert.ok(await part.isVisible() && (await part.innerText()).trim(), selector);
+      }
+      const details = summary.locator("..");
+      const wasOpen = await details.evaluate(el => el.open);
+      if (wasOpen) await summary.press("Enter");
+      assert.ok(!await details.evaluate(el => el.open));
+      await summary.press("Enter");
+      assert.ok(await details.evaluate(el => el.open));
+      const answer = details.locator(".sixLensSummary");
+      assert.ok(await answer.isVisible() && (await answer.innerText()).trim(), "the answer is readable");
+      answers.add((await answer.innerText()).trim());
+      const view = await glass.evaluate(img => {
+        const css = getComputedStyle(img);
+        const active = getComputedStyle(img.parentElement).opacity === "1";
+        return active && css.transform !== "none" && css.clipPath !== "none" ? css.transformOrigin : "";
+      });
+      assert.ok(view, "the open lens enlarges part of the editorial illustration");
+      views.add(view);
+      if (!wasOpen) await summary.press("Enter");
+    }
+    assert.equal(answers.size, 6);
+    assert.equal(views.size, 6, "each lens examines a different detail");
+    record("No JavaScript: camera, both entrances and six keyboard disclosures", true);
   } catch (e) {
-    record("W06 unavailable featured film feedback (" + reducedMotion + ")", false, String(e).split("\n")[0]);
+    record("No JavaScript: camera, both entrances and six keyboard disclosures", false, String(e));
   }
   await ctx.close();
 }
 
-// W09: slide copy may shorten, but the heading and image stay anchored.
+// Navigate all three objects in the static rendition. A pressed button
+// without the corresponding decoded picture cannot pass this test.
 for (const width of [1440, 1024, 390, 320]) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
   const page = await ctx.newPage();
+  page.setDefaultTimeout(8000);
   try {
-    await page.goto(BASE + "/", { waitUntil: "networkidle" });
-    await page.evaluate(() => document.fonts.ready);
-    const next = page.getByRole("button", { name: "Следующий избранный фильм" });
-    const previous = page.getByRole("button", { name: "Предыдущий избранный фильм" });
-    const title = page.locator("#featured-film-title");
-    const geometry = () => page.evaluate(() => {
-      const rect = selector => {
-        const box = document.querySelector(selector).getBoundingClientRect();
-        return { x: box.x + window.scrollX, y: box.y + window.scrollY, w: box.width, h: box.height };
-      };
-      return { title: rect("#featured-film-title"), image: rect(".featuredFilmArtwork"),
-        meta: rect(".featuredFilmMeta"), nav: rect(".featuredFilmNav") };
-    });
-    const before = await geometry();
-    await next.click({ timeout: 10000 });
-    await page.locator(".featuredFilmUnavailable").waitFor({ timeout: 8000 });
-    const upcoming = await geometry();
-    await previous.click();
-    await page.locator(".featuredFilmRead").waitFor({ timeout: 8000 });
-    const after = await geometry();
-    const stable = (a, b) => ["title", "image", "meta"].every(key =>
-      Math.abs(a[key].x - b[key].x) <= 1 && Math.abs(a[key].y - b[key].y) <= 1);
-    const imageStable = [upcoming, after].every(g =>
-      Math.abs(g.image.w - before.image.w) <= 1 && Math.abs(g.image.h - before.image.h) <= 1);
-    const navFollows = upcoming.nav.y <= before.nav.y + 1 &&
-      Math.abs(after.nav.y - before.nav.y) <= 1;
-    record("W09 fixed feature title, natural pagination (" + width + "px)",
-      stable(before, upcoming) && stable(before, after) && imageStable && navFollows,
-      JSON.stringify({ before, upcoming, after, title: await title.innerText() }));
+    await page.goto(BASE + "/", { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    const choices = page.locator("button.boothChoice");
+    const action = page.locator("button.boothAction");
+    await action.waitFor();
+    assert.equal(await choices.count(), 3);
+    const introductions = new Set();
+    const current = async () => {
+      const still = page.locator("img.boothPrint");
+      const line = page.locator(".observatoryIntro[aria-live=polite]");
+      const text = (await line.innerText()).trim();
+      assert.ok(text && await line.isVisible());
+      introductions.add(text);
+      return still.evaluate(async img => {
+        await img.decode();
+        const r = img.getBoundingClientRect();
+        if (!img.naturalWidth || !img.alt.trim() || !r.width || !r.height || getComputedStyle(img).opacity === "0") {
+          throw new Error("Missing object illustration or description");
+        }
+        return img.currentSrc;
+      });
+    };
+    const seen = new Set();
+    for (const [index, choice] of (await choices.all()).entries()) {
+      await choice.click();
+      const pressed = await choices.evaluateAll(buttons => buttons.map(button => button.getAttribute("aria-pressed")));
+      assert.deepEqual(pressed, [0, 1, 2].map(n => String(n === index)));
+      const front = await current();
+      const initial = await action.getAttribute("aria-pressed");
+      assert.match(initial, /^(true|false)$/);
+      await action.press("Enter");
+      assert.equal(await action.getAttribute("aria-pressed"), String(initial !== "true"));
+      const other = await current();
+      assert.notEqual(other, front);
+      seen.add(front);
+      seen.add(other);
+      await action.click();
+      assert.equal(await action.getAttribute("aria-pressed"), initial);
+      assert.equal(await current(), front);
+      assert.equal(await choice.getAttribute("aria-pressed"), "true");
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert.equal(await page.locator(".observatoryHero .movieWatchLink").getAttribute("href"),
+        "/films/the-truman-show/watch", "the film entrance survives an angle change");
+    }
+    assert.equal(seen.size, 6, "each object has two distinct illustrations");
+    assert.equal(introductions.size, 6, "every view changes the question for the viewer");
+    await choices.first().click();
+    assert.equal(new URL(await current()).pathname, "/movie/booth/camera.webp");
+    assert.equal(page.url(), BASE + "/");
+    record("MOVIE cover: three objects, six reversible views at " + width + "px", true);
   } catch (e) {
-    record("W09 fixed feature title (" + width + "px)", false, String(e).split("\n")[0]);
+    record("MOVIE cover at " + width + "px", false, String(e));
   }
   await ctx.close();
 }

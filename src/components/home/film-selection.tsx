@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { CoverReel } from "@/components/home/cover-reel";
-import { FeaturedFilm } from "@/components/home/featured-film";
+
 import type { CoverReelEntry } from "@/data/cover-reel";
 
-/** Both film-choice surfaces consume one request-time projection. The public
+/** A single list gives each film one place in the journal. The public
  * server markup still contains published films only; no draft analysis travels
  * through the gated endpoint. */
 export function FilmSelection({ films, motion }: { films: CoverReelEntry[]; motion: boolean }) {
@@ -23,15 +23,18 @@ export function FilmSelection({ films, motion }: { films: CoverReelEntry[]; moti
       .then((data: { entries?: CoverReelEntry[] }) => {
         if (Array.isArray(data.entries) && data.entries.length) setDraftFilms(data.entries);
       })
-      .catch(() => { /* no draft layer without an explicit open gate */ });
+      .catch(() => {
+        /* no draft layer without an explicit open gate */
+      });
     return () => controller.abort();
   }, []);
   const allFilms = draftFilms.length ? [...films, ...draftFilms] : films;
   if (!allFilms.length) return null;
-  return <>
-    <div id="films" tabIndex={-1} className="journalFilms coverReelSection" aria-label="Выбор фильма">
-      <CoverReel films={allFilms} motion={motion} />
-    </div>
-    <FeaturedFilm films={allFilms} motion={motion} />
-  </>;
+  return (
+    <>
+      <div id="films" tabIndex={-1} className="journalFilms coverReelSection" aria-label="Выбор фильма">
+        <CoverReel films={allFilms} motion={motion} />
+      </div>
+    </>
+  );
 }

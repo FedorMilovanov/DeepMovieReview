@@ -30,7 +30,7 @@ try {
       await p.screenshot({ path: join(out, n + width + ".jpg"), quality: 90 });
     };
     for (const [path, parent, label] of [
-      ["/", " .featuredFilm", "featured"],
+      ["/", ".observatoryHero", "studio"],
       ["/#films", ".coverReelCard[data-watch]", "cover"],
       ["/films", ".filmRowPair", "catalog"],
       ["/films/the-truman-show", ".filmEntryPlate", "article"],

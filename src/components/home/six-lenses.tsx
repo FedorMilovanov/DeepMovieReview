@@ -1,61 +1,106 @@
 import Link from "next/link";
-import { SITE_NAME } from "@/data/site-identity";
+import Image from "next/image";
+import type { CoverReelEntry } from "@/data/cover-reel";
 import { sixLenses } from "@/data/six-lenses";
-import { ProverbsAside } from "@/components/home/proverbs-plaque";
+import { ProverbsAside } from "./proverbs-plaque";
+import { LivingFrame } from "@/components/living-frame";
+import { accessibleImageAlt } from "@/lib/presentation-labels";
 
-// РЕД.54 — the lenses say WHAT we examine; this chain shows HOW a verdict is
-// reached, so depth is visible in the order of judgment rather than declared.
-// The same seven steps the methodology page documents, in the board's meta voice.
 const judgmentChain = [
-  "Наблюдение", "Тезис", "Доказательства", "Контрдоказательства",
-  "Уверенность", "Норма", "Синтез",
-] as const;
+  "Наблюдение",
+  "Тезис",
+  "Доказательства",
+  "Контрдоказательства",
+  "Уверенность",
+  "Норма",
+  "Синтез",
+];
 
-// РЕД.49: the method block keeps the owner's epic black-and-white instrument
-// style — condensed uppercase display titles over a sharp 1px table grid, the
-// same voice as the original «Выберите, с чего начать» paths board. The six
-// lenses are informational, not interactive. To the side, the Proverbs note
-// explains the biblical lens quietly instead of a full-width monument.
-export function SixLenses() {
+// A close reading of the journal illustration, never a claim about a shot
+// in the film. The six method questions retain their canonical order.
+const examples: Record<string, string> = {
+  STORY:
+    "Закройте рукой верхний край рисунка. Человек идёт на работу. Верните в поле зрения прожектор. Теперь у этой прогулки есть тайна.",
+  PEOPLE:
+    "По походке человека с портфелем мы угадываем цель. О чём он думает, нам пока неизвестно. Где кончается наблюдение и начинается наша догадка?",
+  RELATIONSHIPS:
+    "В окнах не видно людей. И всё же, глядя на эти дома, мы легко воображаем соседей. Кому из них человек с портфелем доверил бы свою тайну?",
+  IDEAS:
+    "Дорога уходит за поворот. Художник оставляет нам возможность представить, что там целый мир. А что, если за поворотом ничего нет?",
+  "MORAL WORLD":
+    "Глядя со стороны, мы замечаем больше, чем прохожий. Даёт ли это нам право и дальше наблюдать за ним без его ведома?",
+  CRAFT:
+    "Проследите взглядом за чёрным кабелем. Он провисает между лампами. В какой момент утреннее небо превращается в потолок студии?",
+};
+export function SixLenses({ film }: { film?: CoverReelEntry }) {
+  const art = film?.featuredArt;
+  const sizes = "(max-width:760px) 140vw, (max-width:1600px) 70vw, 1200px";
   return (
     <section className="sixLenses" aria-labelledby="six-lenses-title">
       <div className="sixLensesInner">
         <div className="sixLensesMain">
-          <div className="sectionIndex">Журнал / Метод</div>
-          <h2 id="six-lenses-title" className="sixLensesTitle">Один фильм. <em>Шесть линз.</em></h2>
+          <div className="sectionIndex">Как мы смотрим кино</div>
+          <h2 id="six-lenses-title" className="sixLensesTitle">
+            Один фильм. <em>Шесть линз.</em>
+          </h2>
           <p className="sixLensesIntro">
-            Каждый разбор {SITE_NAME} проходит через шесть линз — от истории к форме.
-            Они собирают свет сцены в одну картину смысла, прежде чем будет вынесен вердикт.
+            {art
+              ? "Откройте вопрос и посмотрите, какая деталь меняет смысл рисунка."
+              : "Шесть вопросов к каждому фильму."}
           </p>
+        </div>
+        <div className="lensWorkshop">
+          {art && (
+            <div className="lensStreet">
+              <div className="lensPlate">
+                <LivingFrame
+                  art={art.src}
+                  alt={accessibleImageAlt(art.alt)}
+                  sizes={sizes}
+                  className="lensStreetFrame"
+                  tilt={false}
+                  parallax={false}
+                  objectPosition="50% 50%"
+                />
+                <div className="lensGlass" aria-hidden="true">
+                  <Image src={art.src} alt="" fill sizes={sizes} />
+                </div>
+              </div>
+              <p>Редакционная иллюстрация к фильму «{film.title}»</p>
+            </div>
+          )}
           <ol className="sixLensesGrid">
             {sixLenses.map((lens) => (
-              <li key={lens.code} className="sixLensCard">
-                <span className="sixLensNumber" aria-hidden="true">{lens.number}</span>
-                <span className="sixLensCode">{lens.code}</span>
-                <h3 className="sixLensTitle">{lens.title}</h3>
-                <p className="sixLensQuestion">{lens.question}</p>
-                <p className="sixLensSummary">{lens.summary}</p>
+              <li className="sixLensCard" key={lens.code} data-optic={lens.number}>
+                <details name="movie-lens">
+                  <summary>
+                    <span className="sixLensNumber" aria-hidden="true">
+                      {lens.number}
+                    </span>
+                    <span className="sixLensTitle">{lens.title}</span>
+                    <span className="sixLensQuestion">{lens.question}</span>
+                  </summary>
+                  <p className="sixLensSummary">{art ? examples[lens.code] : lens.summary}</p>
+                </details>
               </li>
             ))}
           </ol>
-          <p className="sixLensesApply">
-            Метод в действии — исследование № 1 «День 10 909»:
-            <Link className="sixLensesLink" href="/films/the-truman-show">
-              «Шоу Трумана»
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
-            </Link>
-          </p>
         </div>
-        <ProverbsAside />
-        <div className="methodChain">
-          <p className="methodChainLabel">Как строится суждение</p>
-          <ol className="methodChainSteps">
-            {judgmentChain.map((step) => <li key={step} className="methodChainStep">{step}</li>)}
-          </ol>
-          <Link className="methodChainLink" href="/methodology">
-            Вся методология
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
-          </Link>
+        <div className="judgment">
+          <ProverbsAside />
+          <div className="methodChain">
+            <h3 className="methodChainLabel">Как строится суждение</h3>
+            <ol className="methodChainSteps">
+              {judgmentChain.map((step) => (
+                <li key={step} className="methodChainStep">
+                  {step}
+                </li>
+              ))}
+            </ol>
+            <Link className="methodChainLink" href="/methodology">
+              Читать о методе <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>
