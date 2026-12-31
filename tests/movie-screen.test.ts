@@ -63,6 +63,13 @@ test("every observation can be read even when the frame service is disabled", ()
     assert.equal(stops.flatMap((s) => s.manuscript).length, 83);
     assert.equal(stops.at(-1)?.appraisal?.facets.length, 6);
     assert.equal(stops.filter((s) => s.pair).length, enabled ? 6 : 0);
+    const windows = Object.values(records).filter((n) => n.detail);
+    assert.equal(windows.length, enabled ? 6 : 0);
+    for (const n of windows) {
+      assert(images[n.id]);
+      assert(n.detail!.scale > 1 && [n.detail!.x, n.detail!.y].every((v) => v >= 0 && v <= 100));
+      if (n.detail!.reading) assert(n.commentary?.url.startsWith("https://"));
+    }
     assert.equal(
       Object.values(images).filter((i) => i.src.startsWith("/film-stills/")).length,
       enabled ? 17 : 0,

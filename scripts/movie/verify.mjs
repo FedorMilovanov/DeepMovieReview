@@ -78,6 +78,10 @@ try {
     const { page: p, traffic } = await open(w, h);
     await p.waitForFunction(() => document.activeElement?.tagName === "H1");
     assert.equal(await p.locator(".art").getAttribute("data-live"), "false");
+    assert.equal(await p.locator(".stage h1").evaluate((el) => getComputedStyle(el).outlineStyle), "none");
+    await p.keyboard.press("Tab");
+    assert(await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== "none"));
+    await p.locator(".stage h1").focus();
     assert.equal(requests(traffic).length, 0);
     await inspect(p, "Opening " + w);
     await p.locator(".mast [aria-label='Режим просмотра']").click();
@@ -98,6 +102,18 @@ try {
     const from = await p.evaluate(() => scrollY);
     await p.locator(".options button").first().click();
     assert.equal(await p.locator(".note img").count(), Number(rights));
+    assert.equal(await p.locator(".stillDetail").count(), Number(rights));
+    if (rights) {
+      const image = p.locator(".stillWindow img");
+      const original = await image.getAttribute("src");
+      await p.locator(".stillDetail").click();
+      assert.equal(await image.getAttribute("src"), original);
+      assert((await image.evaluate((el) => el.getBoundingClientRect().width / el.offsetWidth)) > 2);
+      await p.locator(".stillDetail").click();
+      assert(
+        await image.evaluate((el) => Math.abs(el.getBoundingClientRect().width - el.offsetWidth) <= 0.5),
+      );
+    }
     await close();
     assert.equal(await p.evaluate(() => scrollY), from);
     const read = p.locator(".options button").last();
@@ -145,8 +161,18 @@ try {
         if (j === 0 && s.pair) {
           await p.locator(".pairAction").click();
           await p.locator(".cut .look").last().click();
-          assert.equal(await p.locator(".note h3").innerText(), full.records[s.pair.ids[1]].title);
+          const selected = full.records[s.pair.ids[1]];
+          assert.equal(
+            await p.locator(".note > h3").innerText(),
+            selected.caption?.title ?? selected.title,
+          );
           if (!pairs) await inspect(p, "Paired stills " + w);
+          if (i === 8) {
+            assert.match(await p.locator(".interpretation").innerText(), /Псалом 138/);
+            await p.locator(".stillDetail").click();
+            await p.locator(".cut .look").first().click();
+            assert.equal(await p.locator(".stillDetail").getAttribute("aria-pressed"), "false");
+          }
           await close();
           pairs++;
         }

@@ -234,7 +234,7 @@
   display: flex;
   gap: 10px;
 }
-.movieReader .answers [aria-pressed="true"] {
+.movieReader .answers button.inspect[aria-pressed="true"] {
   background: var(--mv-gold);
   color: var(--mv-ink);
   border-color: currentColor;

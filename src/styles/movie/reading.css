@@ -220,3 +220,42 @@ html:has(.movieReader dialog[open]) {
 .movieReader .pairAction {
   padding-inline: 19px;
 }
+.movieReader .stillWindow {
+  display: block;
+  overflow: hidden;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.movieReader .cut .stillWindow {
+  max-width: calc(42svh * 16 / 9);
+}
+.movieReader .stillDetail,
+.movieReader .interpretation a {
+  font: 500 0.88rem/1.5 var(--font-body);
+  color: var(--mv-gold);
+}
+.movieReader .stillDetail {
+  border-bottom: 1px solid var(--mv-line);
+  width: 100%;
+  justify-content: flex-start;
+}
+.movieReader .interpretation {
+  border-left: 2px solid var(--mv-gold);
+  padding-left: 1rem;
+  margin-block: 1.6rem;
+}
+.movieReader .note .interpretation p {
+  font-size: 1.06rem;
+}
+.movieReader .interpretation a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.movieReader .interpretation a svg {
+  transform: rotate(-45deg);
+  width: 16px;
+}

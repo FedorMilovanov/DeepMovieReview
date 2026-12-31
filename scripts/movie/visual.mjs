@@ -86,6 +86,11 @@ try {
     await shot("seats");
     await choose(8);
     await shot("study");
+    await p.locator(".pairAction").click();
+    await p.locator(".cut .look").last().click();
+    await p.locator(".stillDetail").click();
+    await shot("sail");
+    await close();
     await choose(9);
     await shot("tv");
     await p.locator(".menu").click();

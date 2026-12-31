@@ -262,6 +262,9 @@
   font: 500 clamp(62px, min(7.85vw, 13.2svh), 147px)/0.93 var(--mv-serif);
   letter-spacing: -0.043em;
   margin: clamp(22px, 3.8svh, 48px) 0 clamp(21px, 4.2svh, 55px) -0.033em;
+}
+/* Focus follows the scene title for screen readers. It isn't a control. */
+.movieReader h1[tabindex="-1"]:focus {
   outline: none;
 }
 .movieReader h1 em {

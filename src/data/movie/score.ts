@@ -288,7 +288,7 @@ export const diptychs: Record<
     ids: ["wall", "exit"],
     label: "Стена и дверь",
     question: "Мы уже знаем, что за небом стена. Зачем Уир оставляет нам ещё столько времени до поклона?",
-    angles: ["Стена", "Поклон"],
+    angles: ["Стена", "У двери"],
   },
   decision: {
     ids: ["setting-sail", "exit"],
@@ -307,7 +307,7 @@ export const diptychs: Record<
     ids: ["setting-sail", "sail-139"],
     label: "Что написано на лодке",
     question:
-      "Разглядите имя и номер. Сходство с нумерацией псалма допускает толкование. Можем ли мы по двум кадрам судить о намерении автора?",
+      "На корме есть имя. На парусе — номер. Что из этого можно увидеть в фильме, а что мы привносим в него сами?",
     angles: ["На корме", "На парусе"],
   },
 };
@@ -318,4 +318,38 @@ export const echoes: Record<string, string[]> = {
   cast: ["bridge", "plant"],
   bonds: ["tools-subtitles", "conception"],
   craft: ["cuesun"],
+};
+
+// Static viewing windows on verified stills. The complete frame is always the
+// default. Coordinates refer to the displayed edition, not to the source master.
+export const details: Record<
+  string,
+  { label: string; x: number; y: number; scale: number; reading?: string }
+> = {
+  "truman-ev-light": { label: "Надпись на корпусе", x: 31, y: 23, scale: 2.1 },
+  "truman-ev-knife-tools": { label: "Что в руках у Мэрил", x: 55, y: 81, scale: 1.75 },
+  "truman-ev-meryl-held": { label: "Край монитора", x: 0, y: 8, scale: 2 },
+  "truman-ev-wall": { label: "Ладонь и тень", x: 37, y: 39, scale: 2.3 },
+  "truman-ev-setting-sail": { label: "Имя на корме", x: 85, y: 98, scale: 1.8 },
+  "truman-ev-sail-139": {
+    label: "Цифры у края паруса",
+    x: 20,
+    y: 100,
+    scale: 2.6,
+    reading:
+      "В обзоре Lozier Institute рядом с числом 139 вспоминают слова о крае моря. В Синодальном переводе это Псалом 138, стихи 9–10. Мы можем проверить номер на парусе. Зачем его выбрали, кадр не объясняет.",
+  },
+};
+
+// Keep the technical observation in the disclosure, with a shorter reading
+// immediately next to the still. These captions also work when stills are off.
+export const captions: Record<string, { title: string; text: string }> = {
+  "truman-ev-setting-sail": {
+    title: "Имя на корме",
+    text: "На корме читается SANTA MARIA. Номер паруса мы увидим позже, уже с другой точки.",
+  },
+  "truman-ev-sail-139": {
+    title: "Число на парусе",
+    text: "У нижнего края кадра различимы цифры 139. Чуть выше видны те же цифры в зеркальном отражении.",
+  },
 };

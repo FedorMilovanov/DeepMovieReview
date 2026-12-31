@@ -6,6 +6,8 @@
 
 The repository is now in **Film 001 vertical-slice production**. **The Truman Show (1998)** is marked `published` and uses a **`LOCKED` canonical edition**. Its evidence register distinguishes transcript, frame and pending checks; the recorded master identity does not imply that every scene has been independently rewatched with sound. Search indexing depends on the deployment policy and is disabled for previews. Structural fixture content remains separate and is not a published film judgment.
 
+**MOVIE · По сценам** — open `/films/the-truman-show/watch` after starting the app. See the [scene reader guide](scripts/movie/README.md) for the narrative sequence, how it follows the locked article, and the Chromium checks.
+
 ## Core thesis
 
 DeepMovieReview is intentionally **not** a sin counter, parental-content checklist, or Christian reskin of a conventional movie-rating platform.

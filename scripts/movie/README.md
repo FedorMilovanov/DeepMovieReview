@@ -1,0 +1,57 @@
+# MOVIE · По сценам
+
+Open `/films/the-truman-show/watch` or use **Смотреть по сценам** on the cover reel, featured film, catalogue or article. **Читать статью** keeps the original reading path. The canonical article, DIVE, making-of dossier, studies and sessions retain their own addresses. The scene reader does not embed any of those screens.
+
+## What to try
+
+Start by turning the light. Read the label, then compare what the picture shows with what the subtitles explain. Move through the rain and the Pacific. In the kitchen, alternate between two stills. Look for the frame of the monitor. Each still keeps its own time and credit.
+
+- In scene 5, turn the small theatre around, then part the painted sky.
+- In scene 6, run the projector and stop it. The model illustrates the act of looking. Its speed is not a measurement of the film's editing.
+- In scene 7, select **Голос** and offer advice. The opening question in scene 8 changes. Selecting the advice again clears it. Skipping the choice also works. Nothing is submitted.
+- In scene 9, check the two inscriptions separately. The note distinguishes the numbering of the psalm from a claim about authorial intent.
+- In scene 10, change channels, turn the television off, and read the closing reflection. **Начать заново** clears the answer, bookmarks and permission to show later acts.
+
+The arrow keys change viewpoints and move between scenes. Escape closes a panel. **Читать глубже** remembers the selected chapter length, expanded notes and scroll position when dismissed. The chapter link opens the original section at the permitted spoiler level.
+
+## Data and rendering
+
+The MOVIE mark and homepage follow the V7 work in [#184](https://github.com/FedorMilovanov/DeepMovieReview/pull/184). The share image and touch icon originated in the [PRISM raster work](https://github.com/FedorMilovanov/DeepMovieReview/commit/7c7e66fd3c2bd4301c5a461f90c038cdc9b92c2f). The registered edition of The Truman Show is the only one with a staging score.
+
+- [Projection](../../src/data/movie/project.ts) joins the locked package, article, dossier and evidence. [Score](../../src/data/movie/score.ts) supplies the authored reading and [selection](../../src/data/movie/selection.ts) supplies the short essays. The long version keeps the registered paragraphs. Interpretations and technical observations remain separable.
+- The initial document contains the first scene at NONE. The server projects each subsequent edition after a positive choice. The level is a reader preference, not authentication. Duplicate or malformed level parameters are rejected. The fragment `#scene-5-2` names a scene and a view only. Following a shared link still asks before revealing later events. A reader without JavaScript or native dialogs gets the opening and a direct link to the article.
+- The film stills route remains the only source of critical stills. Zoom changes the viewing window on the same image. There are no additional frame binaries. With stills disabled the comparison and zoom controls disappear, and the reader keeps the text, observations and source notes.
+- Original models load by scene under the site's media policy. On devices that limit motion or lack WebGL, the stills show the same poses. The globe credits Natural Earth via world-atlas and [GeoNames](https://www.geonames.org/2198148/suva.html) in [globe.ts](../../src/components/movie/scene/globe.ts). The local Cormorant Garamond licence is in [OFL.txt](../../public/movie/fonts/OFL.txt).
+
+## Reproduce
+
+Use the repository's Node 24 setup and a local Chromium executable. Run the server with the same preview and indexing flags used for the build. Repeat once with preview enabled and once with it disabled.
+
+```sh
+npm ci
+npm run typecheck
+npm run lint
+npm test
+export DMR_SITE_INDEXING_ENABLED=true
+export DMR_PREVIEW_CONTENT_ENABLED=false
+export DMR_SITE_URL=https://deepwaters.example.test
+npm run build
+npm run start -- -p 3181
+```
+
+In another shell run the following checks from the repository root.
+
+```sh
+export BASE_URL=http://127.0.0.1:3181
+export CHROME_BIN=/path/to/chromium
+node scripts/movie/entries.mjs
+node scripts/movie/verify.mjs
+node scripts/movie/contrast.mjs
+node scripts/movie/visual.mjs
+```
+
+Restart the server with `DMR_FILM_STILLS_ENABLED=false` and run `node scripts/movie/verify.mjs --without-stills`. The visual run expects stills enabled. The scripts use the ignored `.audit-build/movie/` folder for local visual review. Keep captures local, particularly those containing film stills.
+
+The contrast pass uses the repository's paired original and masked captures to resolve text over layered backgrounds at 320, 390 and 1440 pixels. It samples one viewpoint per scene and holds the pointer on the selected response. Inspect the live 3D compositions separately. Browser emulation does not establish physical-device GPU performance.
+
+After changing a 3D model, regenerate its three lightweight views with `node scripts/movie/posters.mjs theatre projector`, substituting the relevant model names. Review the resulting files before committing.

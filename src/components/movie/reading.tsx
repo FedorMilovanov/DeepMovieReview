@@ -4,25 +4,79 @@ import { pad, I } from "./icons";
 export function Note({ data, id }: { data: Edition; id: string }) {
   const note = data.records[id];
   const image = data.images[id];
+  const detail = note.detail;
+  const [zoom, setZoom] = useState(false);
   return (
     <section className="note">
       <p className="slug">
         {note.approximate ? "около " : ""}
         {note.time}　·　{note.material}
       </p>
-      <h3>{note.title}</h3>
+      <h3>{note.caption?.title ?? note.title}</h3>
       {image && (
         <figure>
-          <picture>
-            <img alt={image.alt} width="800" height="450" src={image.src} />
+          <picture className="stillWindow">
+            <img
+              alt={image.alt}
+              width="800"
+              height="450"
+              src={image.src}
+              loading="lazy"
+              style={
+                detail
+                  ? {
+                      transformOrigin: `${detail.x}% ${detail.y}%`,
+                      transform: `scale(${zoom ? detail.scale : 1})`,
+                    }
+                  : undefined
+              }
+            />
           </picture>
+          {detail && (
+            <button
+              className="stillDetail"
+              type="button"
+              aria-pressed={zoom}
+              aria-label={zoom ? "Весь кадр" : detail.label}
+              onClick={() => setZoom(!zoom)}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="m15 15 6 6M6.5 10h7" />
+                {!zoom && <path d="M10 6.5v7" />}
+              </svg>
+              {zoom ? "Весь кадр" : detail.label}
+            </button>
+          )}
           <figcaption>{note.credit}</figcaption>
         </figure>
       )}
-      <p>{note.observation}</p>
+      <p>{note.caption?.text ?? note.observation}</p>
       <small>{note.outcome}</small>
+      {detail?.reading && note.commentary && (
+        <aside className="interpretation">
+          <h3>Почему два номера?</h3>
+          <p>{detail.reading}</p>
+          <a href={note.commentary.url} target="_blank" rel="noreferrer">
+            Обзор Lozier Institute <I name="right" />
+          </a>
+        </aside>
+      )}
       <details>
         <summary>Как это проверяли</summary>
+        {note.caption && (
+          <p>
+            <strong>{note.title}</strong> · {note.observation}
+          </p>
+        )}
         <p>{note.source}</p>
         {note.approximate && (
           <p>Время указано для ориентира. Точный момент появления кадра не установлен.</p>

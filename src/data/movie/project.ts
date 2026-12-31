@@ -9,7 +9,7 @@ import { projectFilmModules } from "@/lib/film-module-projection";
 import { canRevealSpoiler, SPOILER_LEVELS, type SpoilerLevel } from "@/lib/spoilers";
 import { evidenceBasisMaterialLabels, evidenceBasisOutcomeLabels } from "@/lib/presentation-labels";
 import { formatTimecode } from "@/lib/timecode";
-import { score, diptychs, echoes } from "./score";
+import { score, diptychs, echoes, details, captions } from "./score";
 import { revisions, selection } from "./selection";
 
 export function hasScreening(candidate: string) {
@@ -73,12 +73,16 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
       const basis = e.basis;
       const source = sources.find((s) => e.sourceIds?.includes(s.id));
       if (!source || !basis) throw Error("Missing check for " + e.id);
+      const detail = still && details[e.id];
+      const commentary = detail?.reading ? dossier?.sources.find((t) => t.id === "src-lozier") : undefined;
+      if (detail?.reading && !commentary) throw Error("No supporting interpretation for " + e.id);
       if (still) images[e.id] = { src: still.src, alt: still.alt };
       return [
         e.id,
         {
           id: e.id,
           title: e.label,
+          caption: captions[e.id],
           time: formatTimecode(e.timestampSeconds),
           observation: e.observation,
           material: evidenceBasisMaterialLabels[basis.material],
@@ -87,6 +91,8 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
           note: basis.note,
           source: source.label,
           credit: still?.credit,
+          detail,
+          commentary: commentary ? { url: commentary.url, label: commentary.label } : undefined,
         },
       ];
     }),
