@@ -1,3 +1,4 @@
+import { projectParallel } from "@/data/movie/parallel";
 import { getFilmPackageBySlug } from "@/data/film-registry";
 import { getFilmHomeAsset } from "@/data/film-home-assets";
 
@@ -5,6 +6,7 @@ import { getFilmHomeAsset } from "@/data/film-home-assets";
  * generated loops (Seedance / MiniMax); the registry stays the only source of
  * titles, years and availability — the reel never invents film facts. */
 export type CoverReelEntry = {
+  parallel?: ReturnType<typeof projectParallel>;
   slug: string;
   title: string;
   year: number;
@@ -46,6 +48,7 @@ function reelEntry(media: (typeof reelMedia)[number], published: boolean): Cover
       src: display.src, alt: artwork.alt,
       focalX: artwork.focalPoint.x, focalY: artwork.focalPoint.y,
     } } : {}),
+    parallel: projectParallel(media.slug),
     slug: media.slug,
     title: filmPackage.film.title,
     year: filmPackage.film.year,

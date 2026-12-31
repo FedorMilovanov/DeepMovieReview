@@ -50,8 +50,7 @@ try {
       }
       return (delta * 4) / a.length;
     };
-    // Hold the moving background still for optical comparisons.
-    await page.addStyleTag({ content: ".heroDepthVideo{visibility:hidden}" });
+    assert.equal(await page.locator(".observatoryHero video").count(), 0);
     const views = page.locator(".boothChoice"),
       action = page.locator(".boothAction");
     const ready = async () => {

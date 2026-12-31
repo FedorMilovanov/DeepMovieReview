@@ -149,7 +149,7 @@ export function Reading({
   startLong?: boolean;
   data: Edition;
   index: number;
-  article: string;
+  article?: string;
 }) {
   const scene = data.stops[index];
   const [long, setLong] = useState(startLong);
@@ -245,9 +245,9 @@ export function Reading({
           ))}
         </section>
       )}
-      <a className="chapterLink" href={article}>
+      {article && <a className="chapterLink" href={article}>
         Эта глава в полном исследовании <I name="right" />
-      </a>
+      </a>}
     </article>
   );
 }

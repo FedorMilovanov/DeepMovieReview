@@ -22,6 +22,7 @@ new Function("module", "require", await bundle("src/data/movie/project.ts", "nod
 );
 const { title, director, year } = mod.exports.publication();
 const stage = await bundle("src/components/home/booth/stage.ts", "browser", "iife", "studio");
+const dial = await bundle("src/components/home/booth/dial.ts", "browser", "iife", "gauge");
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
   args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"],
@@ -30,6 +31,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1100, height: 820 } });
   await page.setContent("<style>body{margin:0}canvas{width:1100px;height:820px}</style><canvas></canvas>");
   await page.addScriptTag({ content: stage });
+  await page.addScriptTag({ content: dial });
   const images = await page.evaluate(
     (film) => {
       const canvas = document.querySelector("canvas");
@@ -44,11 +46,19 @@ try {
         }
       }
       bench.dispose();
+      const meter = canvas.cloneNode();
+      canvas.replaceWith(meter);
+      const tach = window.gauge.mountDial(meter, () => { throw Error("Tachometer unavailable"); });
+      for (const high of [false, true]) {
+        tach.pose(high, true);
+        result[high ? "dial-detail" : "dial"] = meter.toDataURL("image/webp", 0.9);
+      }
+      tach.dispose();
       return result;
     },
     { title, director, year },
   );
-  assert.equal(new Set(Object.values(images)).size, 6);
+  assert.equal(new Set(Object.values(images)).size, 8);
   await mkdir("public/movie/booth", { recursive: true });
   for (const [name, url] of Object.entries(images)) {
     assert(url.startsWith("data:image/webp;base64,") && url.length > 5000);

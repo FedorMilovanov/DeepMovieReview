@@ -4,51 +4,50 @@
 .siteHeader[data-observatory] .siteNav a { position:relative; }
 .siteHeader[data-observatory] .siteNav a:is(:hover,:focus-visible,[aria-current="page"]) { color:var(--instrument-gold); }
 .siteHeader[data-observatory] .siteNav a[aria-current="page"]::after { content:""; position:absolute; inset:auto 0 3px; height:1px; background:#e9c79d; }
-.observatoryScene,.observatoryPicture,.observatoryPicture img,.observatoryShade { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.observatoryScene { z-index:-1; overflow:hidden; }
-.heroScene { position:absolute; inset:0; opacity:0; transition:opacity .8s ease; }
-.heroScene[data-active="true"] { opacity:1; }
-.heroDepthVideo { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0; transition:opacity .8s ease; }
-.heroDepthVideo[data-playing] { opacity:1; }
-.heroDepthVideo { object-fit:cover; object-position:50% 56%; }
-.heroVignette,.heroGrain { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.heroVignette { background:radial-gradient(ellipse 125% 95% at 50% 42%,transparent 50%,rgba(2,6,11,.4) 100%); }
+.observatoryScene,.heroGrain {position:absolute;inset:0;pointer-events:none}
+.observatoryScene {
+  z-index:-1;overflow:hidden;
+  background:radial-gradient(ellipse 42% 72% at 73% 37%,#3a5261,transparent 84%),
+    radial-gradient(ellipse 75% 55% at 82% -6%,#243946,transparent),#080f14;
+}
+.observatoryScene::before {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(122deg,transparent 39%,#ccedff05 48%,#cee4ff0d 56%,transparent 68%);
+}
+.observatoryHero[data-art=garage] .observatoryScene {
+  background:radial-gradient(ellipse 37% 56% at 82% 39%,#643434,transparent),
+    radial-gradient(ellipse 52% 72% at 65% 32%,#21364e,transparent),#080e13;
+}
 .heroGrain { opacity:.05; mix-blend-mode:overlay; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size:160px 160px; }
-.observatoryPicture img { object-fit:cover; object-position:50% 56%; }
-/* MOVIE • The original light plate now illuminates the camera. All poses
-   reserve their final space before hydration and while WebGL is starting. */
 .observatoryHero {
+  scroll-margin-block-start:0;
   position:relative; isolation:isolate; display:grid;
   min-height:min(960px,calc(100vh - 78px));
   min-height:min(960px,calc(100svh - 78px));
   color:#faf6ed; background:#080f13;
   --booth-serif:"Movie Garamond",Georgia,serif;
-  --booth-gold:#f5ce92;
-}
-.observatoryShade {
-  background:linear-gradient(90deg,rgba(6,13,18,.97),rgba(6,14,19,.78) 32%,rgba(9,17,22,.20) 70%),
-    linear-gradient(180deg,#07101645,transparent 39%,#080f14ac 73%,#080e12);
+  --booth-gold:#e7d2a7;
 }
 .observatoryMain {
   display:grid; grid-template-columns:47% minmax(0,1fr);
   grid-template-rows:auto auto;
   align-content:center; width:min(87%,1480px);
-  margin:auto; padding-block:clamp(2rem,6svh,5rem);
+  margin:auto; padding-block:clamp(1.6rem,4svh,4rem);
 }
 .boothTitle { align-self:end; min-width:0; }
 .observatoryKicker {
-  margin:0 0 clamp(1.4rem,3.8svh,3rem);
+  margin:0 0 clamp(.85rem,2.4svh,2rem);
   display:flex; align-items:center; gap:1rem;
   color:var(--booth-gold); text-transform:uppercase;
   font:500 .69rem/1.5 var(--font-body); letter-spacing:.22em;
 }
 .observatoryKicker::before { content:""; width:2.4rem; height:1px; background:currentColor; }
 .observatoryHero h1 {
-  margin:0; max-width:none; font:500 clamp(3.55rem,7.05vw,7.5rem)/.95 var(--booth-serif);
+  margin:0; max-width:none; font:500 clamp(3.55rem,6.65vw,7.5rem)/.95 var(--booth-serif);
   text-transform:none; letter-spacing:-.052em; color:inherit;
 }
 .observatoryHero h1 em { display:block; font-size:1.26em; font-weight:500; color:var(--booth-gold); line-height:.97; }
-.observatoryEditorial {align-self:start; margin-top:clamp(2rem,6svh,4.7rem); min-width:0;}
+.observatoryEditorial {align-self:start; margin-top:clamp(1.15rem,3.8svh,3rem); min-width:0;}
 .observatoryPromise {
   display:flex;align-items:center; flex-wrap:wrap; gap:.3rem .95rem;
   color:#faf2e5; margin:0;
@@ -58,7 +57,7 @@
 .observatoryIntro {font:400 clamp(1rem,1.23vw,1.22rem)/1.54 var(--font-body);margin:.95rem 0 0;color:#d4d7d6;max-width:min(39ch,94%);text-wrap:pretty;min-height:4.62em}
 .observatoryActions {display:flex;align-items:center;gap:.45rem clamp(1rem,2.4vw,2.6rem); flex-wrap:wrap; margin-top:1.15rem;}
 .observatoryActions .movieWatchLink,.observatoryCta {font:500 .94rem/1.32 var(--font-body);letter-spacing:-.015em;text-transform:none;text-decoration:none}
-.observatoryActions .movieWatchLink {background:#f4d19c; min-height:54px;padding-inline:1.55rem;gap:.8rem;color:#171513;}
+.observatoryActions .movieWatchLink {background:var(--booth-gold); min-height:54px;padding-inline:1.55rem;border:0;cursor:pointer;gap:.8rem;color:#171513;}
 .observatoryCta {min-height:46px;color:#f8f2e7; display:inline-flex; align-items:center;gap:.5rem;}
 .observatoryCta svg {width:18px;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
 .observatoryCta:hover {color:var(--booth-gold)}
@@ -107,7 +106,6 @@
   .siteHeader[data-observatory] {min-height:62px;}
   .observatoryHero {min-height:calc(100svh - 62px);}
   .observatoryMain {grid-template-columns:100%; grid-template-rows:auto auto auto; width:min(91%,540px);padding-block:clamp(1.1rem,3svh,2.5rem);text-align:center;}
-  .observatoryShade {background:linear-gradient(180deg,#060e14f5 0%,#070d11bc 21%,#0a11153d 38%,#071016eb 60%,#080e12 90%)}
   .observatoryKicker {justify-content:center;gap:.7rem;font-size:.57rem;letter-spacing:.2em; margin-bottom:.72rem;}
   .observatoryKicker::before,.observatoryKicker::after {content:"";width:1.6rem;height:1px;background:currentColor;}
   .observatoryHero h1 {font-size:clamp(2.4rem,min(13.6vw,6.8svh),4.4rem);line-height:.96;}
@@ -149,9 +147,6 @@
   .observatoryIntro {font-size:.84rem;margin-top:.38rem;}
   .observatoryActions {margin-top:.5rem;}
 }
-@media (prefers-reduced-motion:reduce),(forced-colors:active){
-  .heroDepthVideo,.heroScene {transition:none;}
-}
 @media(forced-colors:active) {
   .observatoryScene {display:none;}
   .boothAction,.observatoryHero .movieWatchLink {border:1px solid ButtonText;}
@@ -184,7 +179,6 @@
   .boothChoice {font-size:.77rem;gap:.3rem}
   .boothSwitch {gap:.5rem;}
   .boothAction {font-size:.78rem; min-height:44px;}
-  .observatoryShade {background:linear-gradient(90deg,#070e13fa,#071017b8 48%,#07101645 75%),linear-gradient(0deg,#070e13f6,transparent 46%);}
 }
 @media(min-width:568px) and (max-width:687px) and (max-height:520px) {
   .boothChoice svg {display:none;}
@@ -200,4 +194,72 @@
 @media (max-width:380px) { .observatoryActions {column-gap:.9rem;} }
 @media (min-width:761px) and (max-height:600px) {
   .observatoryMain {padding-block:1.1rem;}
+}
+.boothNote {margin:0;color:#d4d7d6;font:400 .82rem/1.5 var(--font-body)}
+.booth[data-prop=dial] .boothCanvas[data-ready=true] {cursor:pointer}
+.filmPicker {display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:clamp(1.35rem,4svh,3.1rem)}
+.filmPicker button {
+  display:flex;align-items:center;text-align:left;gap:.7rem;
+  font:500 clamp(.9rem,1.22vw,1.2rem)/1.3 var(--font-body);
+  padding:.55rem .65rem .65rem 0;border:none;border-bottom:1px solid #ffffff44;
+  color:#e4e6e9;cursor:pointer;background:transparent;
+}
+.filmPicker small {display:block;font:400 .72rem/1.4 var(--font-body);color:#bfccd5;margin-top:.17rem}
+.filmPicker img {display:block;object-fit:cover;border-radius:.2rem;opacity:.72}
+.filmPicker :is([aria-pressed=true], button:hover) img {opacity:1}
+.filmPicker button[aria-pressed=true] {color:var(--booth-gold);border-color:currentColor;box-shadow:0 1px currentColor}
+@media(min-width:761px) and (max-width:1100px) {
+  .filmPicker img {width:52px;height:40px}
+  .filmPicker button {gap:.4rem;padding-right:.1rem}
+}
+@media(max-width:760px) {
+  .observatoryMain {padding-block:1rem}
+  .observatoryMain:has(.filmPicker) h1 {font-size:clamp(1.85rem,9vw,3rem)}
+  .observatoryMain:has(.filmPicker) h1 em {display:inline;font-size:1em}
+  .filmPicker {justify-content:center;margin-top:.6rem;gap:.6rem}
+  .filmPicker button {font-size:.875rem;gap:.45rem;padding:.38rem .15rem .4rem}
+  .filmPicker small {font-size:.67rem}
+  .filmPicker img {width:51px;height:39px}
+  .observatoryScene,.observatoryHero[data-art=garage] .observatoryScene {background:radial-gradient(ellipse 80% 47% at 55% 40%,var(--light,#354e5f),transparent),#080f14}
+  .observatoryHero[data-art=garage] {--light:#613235}
+  .observatoryMain:has(.filmPicker) .boothTable {width:min(97%,39svh,410px)}
+}
+@media(max-width:365px) {
+  .filmPicker img {width:38px;height:34px}
+  .filmPicker button {font-size:.81rem}
+}
+@media(max-width:760px) and (max-height:700px) {
+  .observatoryMain:has(.filmPicker) .observatoryKicker {display:none}
+  .filmPicker {margin-top:.4rem}
+  .observatoryMain:has(.filmPicker) .boothTable {width:min(96%,34svh)}
+}
+@media(min-width:568px) and (max-height:520px) and (orientation:landscape) {
+  .filmPicker button {font-size:.82rem;padding:.3rem 0}
+  .filmPicker picture {display:none}
+  .filmPicker {justify-content:start}
+  .observatoryMain:has(.filmPicker) .boothTable {width:min(92%,65svh)}
+  .observatoryMain:has(.filmPicker) h1 {font-size:4.7vw}
+  .observatoryEditorial {margin-top:.75rem}
+}
+@media(forced-colors:active){
+  .filmPicker button[aria-pressed=true] {border-bottom:3px solid Highlight}
+}
+@media(max-width:567px) and (max-height:540px) {
+  .observatoryMain:has(.filmPicker) .booth {display:flex;align-items:center;justify-content:center;gap:.45rem}
+  .observatoryMain:has(.filmPicker) .boothTable {width:43%}
+  .boothControls {align-self:center;gap:0}
+  .observatoryMain:has(.filmPicker) .booth {margin-top:.5rem}
+  .boothChoice svg {display:none}
+  .boothChoice {padding:.1rem;font-size:.72rem}
+  .boothSwitch {gap:.22rem}
+  .boothAction {font-size:.77rem;padding:.3rem .6rem}
+  .boothAction svg {display:none}
+  .boothNote {max-width:16ch}
+  .observatoryIntro {min-height:0}
+}
+@media(min-width:568px) and (max-height:360px) {
+  .observatoryMain {padding-block:.3rem}
+  .observatoryMain:has(.filmPicker) .boothTable {width:min(88%,58svh)}
+  .observatoryIntro {min-height:0;font-size:.79rem}
+  .observatoryEditorial {margin-top:.4rem}
 }

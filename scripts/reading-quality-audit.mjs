@@ -619,23 +619,14 @@ try {
           const copy = page.locator(selector);
           assert.ok(await copy.isVisible() && (await copy.innerText()).trim(), selector + " is readable");
         }
-        assert.equal(await page.locator(".observatoryHero").getAttribute("data-art"),"observatory","the final hero art is present");
-        await page.locator(".observatoryPicture img").evaluate(img=>img.decode());
-        const artSrc=await page.locator(".observatoryPicture img").evaluate(img=>img.currentSrc);
-        assert.ok(viewport.width<=760 ? /-mobile\.webp/.test(artSrc) : /kling-hypnotic\.webp/.test(artSrc),
-          `responsive artwork selected: ${artSrc}`);
-        // The cover keeps the owner's Depth loop behind the film equipment.
-        // Reduced motion gets the initial camera still without media requests.
+        assert.equal(await page.locator(".observatoryHero").getAttribute("data-art"),"studio");
+        assert.equal(await page.locator(".observatoryHero video,.observatoryPicture").count(),0);
         const camera = page.locator("img.boothPrint");
         await camera.evaluate(img => img.decode());
         assert.equal(await camera.getAttribute("src"), "/movie/booth/camera.webp");
         assert.ok(await camera.isVisible());
         assert.equal(await page.locator(".observatoryVideo").count(),0,"no legacy background video");
-        const plateAnim=await page.locator(".observatoryPicture img").evaluate(img=>getComputedStyle(img).animationName);
-        assert.equal(plateAnim,"none","the artwork plate is never animated");
-        assert.equal(await page.locator(".observatoryCaustics").count(),0,"no programmatic caustic substitute: the owner's film is the motion");
-        assert.equal(await page.locator(".heroDepthVideo").count(),2,"depth plays the owner's Kling film as a seamless two-copy loop");
-        assert.equal(await page.locator(".heroDepthVideo[src]").count(), 0);
+        assert.equal(await page.locator(".boothCanvas[data-ready=true]").count(), 0, "still on reduced motion");
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true,"hero fits viewport");
         await assertNeutralSurface(page.locator(".siteHeader"), "observatory header");
         await page.screenshot({path:`${dir}/observatory-${viewport.label}.png`});
@@ -934,28 +925,18 @@ try {
       assert.ok(await catalogueCard.locator(".filmRowTeaser").isVisible(), "jacket copy is visible in the catalogue");
       return {jacket};
     }));
-  // The hero motion contract is proven with motion ON (the reader journey above
-  // runs under reduced motion, where the plate is still by definition). Here the
-  // caustic light must animate while the plate itself never does: a scaling or
-  // translating plate would make the whale swim, the exact regression the owner
-  // rejected. No background video is shipped — motion is lighter than the image.
-  await check("hero motion contract: still plate, owner's films via seamless loop", () =>
+  await check("studio remains video-free while the reel plays on demand", () =>
     withPage({ viewport: { width: 1440, height: 900 }, reducedMotion:"no-preference" }, "hero-motion", async page => {
       await page.goto(base, { waitUntil:"load" });
       await page.locator(".observatoryHero[data-motion='on']").waitFor();
-      assert.equal(await page.locator(".observatoryVideo").count(),0,"no legacy background video");
-      const plateAnim=await page.locator(".observatoryPicture img").evaluate(img=>getComputedStyle(img).animationName);
-      assert.equal(plateAnim,"none","the artwork plate is never animated");
-      assert.equal(await page.locator(".observatoryCaustics").count(),0,"no programmatic caustic substitute: the owner's film is the motion");
-      // РЕД.49: Depth is the sole start cover — the arch film and its switcher
-      // were removed at the owner's request, so exactly one film ships twice.
-      assert.equal(await page.locator(".heroSceneVideo").count(),0,"no arch film remains");
-      assert.equal(await page.locator(".heroSceneSwitch").count(),0,"no cover switcher remains");
-      assert.equal(await page.locator(".heroDepthVideo").count(),2,"depth plays the owner's Kling film as a seamless two-copy loop");
-      await page.locator(".heroDepthVideo[data-playing]").first().waitFor({timeout:8000});
-      const depthSrc=await page.locator(".heroDepthVideo").first().evaluate(v=>v.getAttribute("src"));
-      assert.match(depthSrc,/^\/covers\/kling-hypnotic-motion\.mp4(\?|$)/,"depth source is the owner's Kling film");
-      return {plateAnim,depthSrc};
+      assert.equal(await page.locator(".observatoryHero video,.observatoryPicture").count(),0);
+      await page.locator("#films").scrollIntoViewIfNeeded();
+      const loops = page.locator(".coverReelCard").first().locator("video.coverReelVideo");
+      assert.equal(await loops.count(),2);
+      await page.locator(".coverReelVideo[src]").first().waitFor({state:"attached",timeout:8000});
+      const src=await loops.first().getAttribute("src");
+      assert.match(src,/^\/covers\/truman-show-motion\.mp4/);
+      return { src };
     }));
   // The MOVIE camera and five letters are vectors. A video or overlaid
   // image would reintroduce the old emblem and bypass the site's motion policy.

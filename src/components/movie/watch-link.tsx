@@ -7,7 +7,7 @@ export function WatchLink({ href, title, label }: { href: string; title: string;
       href={href}
       prefetch={false}
       className="movieWatchLink"
-      aria-label={`${label ?? "Смотреть по сценам"} — разбор фильма «${title}»`}
+      aria-label={`${label ?? "Разбор по сценам"} — разбор фильма «${title}»`}
     >
       <svg viewBox="0 0 16 16" aria-hidden="true">
         <path
@@ -17,7 +17,7 @@ export function WatchLink({ href, title, label }: { href: string; title: string;
       </svg>
       {label ?? (
         <span>
-          <span className="movieWatchVerb">Смотреть </span>по сценам
+          <span className="movieWatchVerb">Разбор </span>по сценам
         </span>
       )}
     </Link>

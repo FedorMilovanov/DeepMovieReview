@@ -46,7 +46,9 @@ const names: Record<Exclude<Panel, "end" | "montage">, string> = {
   reading: "Читать глубже",
   settings: "Режим просмотра",
 };
-export function Screen({ book, initial }: { book: Publication; initial: Edition }) {
+export function Screen({ book, initial, localChapters = false, openChapter = false }: {
+  book: Publication; initial: Edition; localChapters?: boolean; openChapter?: boolean;
+}) {
   const { experienceMode, setExperienceMode, ambientMedia, reducedMotion, forcedColors, backend } =
     useExperienceQuality();
   const hydrated = useHydrated();
@@ -139,6 +141,10 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
   useEffect(() => {
     if (!interactive) return;
     const restore = () => {
+      if (openChapter && location.hash === "#read") {
+        setPanel("reading");
+        return;
+      }
       const match = location.hash.match(/^#scene-(10|[1-9])-([1-3])$/);
       if (!match) {
         void show({ ...start, access: allowed.current }, false);
@@ -184,7 +190,7 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
       cancelAnimationFrame(frame);
       window.removeEventListener("popstate", restore);
     };
-  }, [show, book, interactive]);
+  }, [show, book, interactive, openChapter]);
   function arrive(to: number, look: number, level: number, approach?: Approach) {
     const origin = approach?.origin;
     const afterAdvice =
@@ -421,7 +427,7 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
           </div>
         </div>
       </section>
-      {!interactive && (
+      {!interactive && !localChapters && (
         <a className="chapterLink fallbackLink" href={article}>
           Читать исследование без интерактива <I name="right" />
         </a>
@@ -515,7 +521,7 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
               </div>
             ))}
           {panel === "reading" && (
-            <Reading startLong={bookmarks[scene.id]?.long} data={data} index={part} article={article} />
+            <Reading startLong={bookmarks[scene.id]?.long ?? openChapter} data={data} index={part} article={localChapters ? undefined : article} />
           )}
           {panel === "index" && (
             <section className="contents">
@@ -536,9 +542,11 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
                   <I name={tier > access ? "lock" : "right"} />
                 </button>
               ))}
-              <a className="chapterLink" href={article}>
+              {localChapters ? (
+                <button className="chapterLink" onClick={() => setPanel("reading")}>К тексту главы <I name="book" /></button>
+              ) : <a className="chapterLink" href={article}>
                 К тексту исследования <I name="book" />
-              </a>
+              </a>}
               {access !== 4 && (
                 <button
                   className="all"

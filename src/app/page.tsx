@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { hasScreening, publication } from "@/data/movie/project";
 import { ObservatoryHero } from "@/components/home/observatory-hero";
 import { SixLenses } from "@/components/home/six-lenses";
-import { getObservatoryArtwork } from "@/data/observatory-artwork";
 import { getCoverReel } from "@/data/cover-reel";
 
 // Keep the runtime visibility contract. Only published covers enter the
@@ -24,7 +23,7 @@ export default function HomePage() {
     : null;
   return (
     <>
-      <ObservatoryHero artwork={getObservatoryArtwork()} films={films} issue={issue} />
+      <ObservatoryHero films={films} issue={issue} />
       <SixLenses film={selected} />
     </>
   );

@@ -33,10 +33,19 @@ export function mountBooth(canvas: HTMLCanvasElement, film: BoothFilm, onLost: (
     const source = new T.DirectionalLight(color, strength);
     source.position.set(x, y, z);
     scene.add(source);
+    return source;
   }
-  light(0xffe6c6, 3.2, -4, 6, 3);
+  const keyLight = light(0xffe6c6, 3.2, -4, 6, 3);
   light(0x9bcaff, 3.2, -3, 1, -3);
-  light(0xffaf5a, 5, 3, 5, -4);
+  const rimLight = light(0xffaf5a, 5, 3, 5, -4);
+  // Keep the practical lamp and slate under their tungsten lights. The
+  // camera's satin metals need a neutral soft key and a cool edge light.
+  function lightSubject(subject: Prop) {
+    const silver = subject === "camera";
+    keyLight.color.setHex(silver ? 0xfff6e8 : 0xffe6c6);
+    rimLight.color.setHex(silver ? 0xd7e9ff : 0xffaf5a);
+    rimLight.intensity = silver ? 3.4 : 5;
+  }
   const camera = makeCamera();
   const group = new T.Group();
   scene.add(group);
@@ -76,6 +85,7 @@ export function mountBooth(canvas: HTMLCanvasElement, film: BoothFilm, onLost: (
     reflection = new T.WebGLRenderTarget(384, 384, { samples: 2 });
     renderer.setRenderTarget(reflection);
     renderer.setClearColor(0x102336, 0);
+    lightSubject("lamp");
     renderer.render(scene, inset);
     renderer.setClearColor(0, 0);
     renderer.setRenderTarget(null);
@@ -122,6 +132,7 @@ export function mountBooth(canvas: HTMLCanvasElement, film: BoothFilm, onLost: (
       const mix = focus * focus * (3 - 2 * focus);
       eye.position.lerp(center.setZ(center.z + 3.35 / narrow), mix);
     }
+    lightSubject(selected);
     renderer.render(scene, eye);
   }
   function tick(now: number) {
@@ -195,6 +206,9 @@ export function mountBooth(canvas: HTMLCanvasElement, film: BoothFilm, onLost: (
       reflection?.dispose();
       environment.dispose();
       renderer.dispose();
+      // React replaces the canvas on film or quality changes. Retire that
+      // context now, without invalidating a connected canvas on effect replay.
+      if (!canvas.isConnected) renderer.forceContextLoss();
     },
   };
 }

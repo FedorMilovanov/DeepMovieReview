@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
-import { FilmSelection } from "@/components/home/film-selection";
-import { SeamlessLoop } from "@/components/home/seamless-loop";
+import { FilmSelection, useReel } from "@/components/home/film-selection";
+import { FirstAct } from "./first-act";
+import { Parallel } from "./parallel";
 import { useHydrated } from "@/lib/use-hydrated";
-import type { ObservatoryArtwork } from "@/data/observatory-artwork";
 import type { CoverReelEntry } from "@/data/cover-reel";
 
 import { Bench } from "./booth/bench";
@@ -32,32 +32,33 @@ const opening = {
 };
 
 export function ObservatoryHero({
-  artwork,
+  preview,
+  prints,
   films,
   issue,
 }: {
-  artwork: ObservatoryArtwork;
+  preview?: CoverReelEntry[];
+  prints?: Record<string, string>;
   films: CoverReelEntry[];
   issue: Issue | null;
 }) {
-  const [line, setLine] = useState<{ object: Prop; detail: boolean }>({ object: "camera", detail: false });
-  const watch = issue && watchPath(issue.slug);
-  const inscription = line.object === "lamp" && line.detail;
-  const clapped = line.object === "slate" && line.detail;
+  const [reading, setReading] = useState<CoverReelEntry | null>(null);
+  const reel = useReel(films, preview);
+  const choices = reel.filter((f) => f.slug === issue?.slug || f.parallel?.instrument === "dial");
+  const [slug, setSlug] = useState(issue?.slug);
+  const current = choices.find((f) => f.slug === slug) ?? choices[0];
+  const racing = current?.parallel?.instrument === "dial";
+  const [pose, setPose] = useState<{ object: Prop | "dial"; detail: boolean }>({
+    object: "camera",
+    detail: false,
+  });
+  const watch = current && watchPath(current.slug);
+  const inscription = pose.object === "lamp" && pose.detail;
+  const clapped = pose.object === "slate" && pose.detail;
   const hydrated = useHydrated();
-  // One owner for optional video: the experience provider folds reduced
-  // motion, Lite, forced colors, visibility AND Save-Data / 2g into
-  // `ambientMedia`. The hero never re-derives that decision locally.
   const { ambientMedia, documentVisible } = useExperienceQuality();
-  // Start off-screen until the IntersectionObserver confirms visibility: this
-  // also lets the experience provider settle reduced-motion before any loop is
-  // allowed to fetch a frame, so a reduce reader never downloads video bytes.
   const [visible, setVisible] = useState(false);
   const root = useRef<HTMLElement>(null);
-  // Motion is governed by the reader's system preference, the site-wide
-  // quality widget (lite stops it) and the connection — no per-hero pause
-  // button is needed. `ambientMedia` is false until the provider has read
-  // the connection, so no bytes move in the hydration gap.
   const motion = hydrated && ambientMedia;
   const inView = visible && documentVisible;
   useEffect(() => {
@@ -109,45 +110,15 @@ export function ObservatoryHero({
       <section
         ref={root}
         className="observatoryHero"
-        data-art={artwork.original ? "observatory" : "fallback"}
+        id="studio"
+        tabIndex={-1}
+        data-art={racing ? "garage" : "studio"}
         data-scene="studio"
         data-motion={motion ? "on" : "off"}
         data-visible={inView}
         aria-labelledby="hero-title"
       >
         <div className="observatoryScene" aria-hidden="true">
-          <div className="heroScene heroSceneDepth" data-active="true">
-            <picture className="observatoryPicture">
-              {artwork.mobile ? (
-                <source media="(max-width:760px)" srcSet={artwork.mobile} sizes="100vw" />
-              ) : null}
-              {/* Native art direction: each WebP is already encoded and sized; do not generate a second optimization or preload both crops. */}
-              <img
-                src={artwork.src}
-                srcSet={artwork.desktop}
-                sizes="100vw"
-                alt=""
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
-            {artwork.video ? (
-              <SeamlessLoop
-                className="heroDepthVideo"
-                src={artwork.video.src}
-                poster={artwork.src}
-                width={artwork.video.width}
-                height={artwork.video.height}
-                playing={motion && inView}
-              />
-            ) : null}
-            <div className="observatoryShade" />
-          </div>
-          {/* Cinematic finishing: a gentle vignette deepens the frame and a fine
-          film-grain texture gives the image analog body. Both are static
-          textures (the owner's film supplies the motion), so they never
-          substitute for the footage and cost no extra bytes. */}
-          <div className="heroVignette" />
           <div className="heroGrain" />
         </div>
         <div className="observatoryMain">
@@ -156,17 +127,54 @@ export function ObservatoryHero({
             <h1 id="hero-title">
               За пределами <em>кадра</em>
             </h1>
+            {choices.length > 1 && (
+              <div className="filmPicker" role="group" aria-label="Выберите фильм">
+                {choices.map((f) => (
+                  <button
+                    type="button"
+                    key={f.slug}
+                    aria-pressed={current === f}
+                    onClick={() => {
+                      if (current === f) return;
+                      setSlug(f.slug);
+                      setPose({
+                        object: f.parallel?.instrument === "dial" ? "dial" : "camera",
+                        detail: false,
+                      });
+                    }}
+                  >
+                    <picture>
+                      <img src={f.poster} width={74} height={48} alt="" />
+                    </picture>
+                    <span>
+                      {f.title}
+                      <small>
+                        {f.year}
+                        {!f.href && " · Черновик"}
+                      </small>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           {issue && (
-            <Bench film={issue} visible={inView} onPose={(object, detail) => setLine({ object, detail })} />
+            <Bench
+              key={current?.slug}
+              film={issue}
+              racing={racing}
+              prints={prints}
+              visible={inView}
+              onPose={(object, detail) => setPose({ object, detail })}
+            />
           )}
           <div className="observatoryEditorial">
             <p className="observatoryPromise">
-              {issue ? (
+              {current ? (
                 <>
-                  <strong>{issue.title}</strong>
+                  <strong>{choices.length > 1 ? current.parallel?.director : current.title}</strong>
                   <span>
-                    {issue.director} · {issue.year}
+                    {choices.length > 1 ? current.parallel?.subject : issue?.director + " · " + current.year}
                   </span>
                 </>
               ) : (
@@ -175,7 +183,9 @@ export function ObservatoryHero({
             </p>
             <p aria-live="polite" aria-atomic="true" className="observatoryIntro">
               {issue
-                ? opening[line.object][Number(line.detail)]
+                ? (pose.object === "dial" ? current?.parallel?.prompts : opening[pose.object])?.[
+                    Number(pose.detail)
+                  ]
                 : "Как устроена сцена и почему мы верим герою?"}
             </p>
             <div className="observatoryActions">
@@ -186,17 +196,30 @@ export function ObservatoryHero({
                   title={issue.title}
                 />
               )}
-              <Link className="observatoryCta" href="#films" onClick={focusJournal}>
-                Выбрать фильм
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M10 3v14m-6-6 6 6 6-6" />
-                </svg>
-              </Link>
+              {racing && current && (
+                <button className="movieWatchLink" type="button" onClick={() => setReading(current)}>
+                  Первая гонка
+                </button>
+              )}
+              {racing ? (
+                <a href="#parallel" className="observatoryCta">
+                  Сравнить фильмы ↓
+                </a>
+              ) : (
+                <Link className="observatoryCta" href="#films" onClick={focusJournal}>
+                  Выбрать фильм
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 3v14m-6-6 6 6 6-6" />
+                  </svg>
+                </Link>
+              )}
             </div>
           </div>
         </div>
       </section>
-      <FilmSelection films={films} motion={motion && documentVisible} />
+      {reading && <FirstAct film={reading} offline={!!preview} close={() => setReading(null)} />}
+      <FilmSelection onRead={setReading} films={reel} motion={motion && documentVisible} />
+      <Parallel films={reel} offline={!!preview} />
     </>
   );
 }

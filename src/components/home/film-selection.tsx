@@ -8,7 +8,7 @@ import type { CoverReelEntry } from "@/data/cover-reel";
 /** A single list gives each film one place in the journal. The public
  * server markup still contains published films only; no draft analysis travels
  * through the gated endpoint. */
-export function FilmSelection({ films, motion }: { films: CoverReelEntry[]; motion: boolean }) {
+export function useReel(films: CoverReelEntry[], preview?: CoverReelEntry[]) {
   // Shape-(1) preview fix (docs/77): `films` is the static published projection
   // — a draft card can never be frozen into the served bytes. The draft layer
   // arrives per request through the runtime-gated handler and is appended here,
@@ -17,6 +17,7 @@ export function FilmSelection({ films, motion }: { films: CoverReelEntry[]; moti
   // card, a draft title or its slug.
   const [draftFilms, setDraftFilms] = useState<CoverReelEntry[]>([]);
   useEffect(() => {
+    if (preview) return;
     const controller = new AbortController();
     fetch("/api/preview-cover-reel", { cache: "no-store", signal: controller.signal })
       .then((response) => (response.ok ? response.json() : { entries: [] }))
@@ -27,13 +28,25 @@ export function FilmSelection({ films, motion }: { films: CoverReelEntry[]; moti
         /* no draft layer without an explicit open gate */
       });
     return () => controller.abort();
-  }, []);
-  const allFilms = draftFilms.length ? [...films, ...draftFilms] : films;
+  }, [preview]);
+  const extra = preview ?? draftFilms;
+  return extra.length ? [...films, ...extra] : films;
+}
+
+export function FilmSelection({
+  films: allFilms,
+  motion,
+  onRead,
+}: {
+  films: CoverReelEntry[];
+  motion: boolean;
+  onRead: (film: CoverReelEntry) => void;
+}) {
   if (!allFilms.length) return null;
   return (
     <>
       <div id="films" tabIndex={-1} className="journalFilms coverReelSection" aria-label="Выбор фильма">
-        <CoverReel films={allFilms} motion={motion} />
+        <CoverReel onRead={onRead} films={allFilms} motion={motion} />
       </div>
     </>
   );

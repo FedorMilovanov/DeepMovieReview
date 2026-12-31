@@ -1,12 +1,34 @@
 # MOVIE · По сценам
 
-Open `/films/the-truman-show/watch` or use **Смотреть по сценам** in the opening studio, cover reel, catalogue or article. **Читать статью** keeps the original reading path. The canonical article, DIVE, making-of dossier, studies and sessions retain their own addresses. The scene reader does not embed any of those screens.
+Open `/films/the-truman-show/watch` or use **Разбор по сценам** in the opening studio, cover reel, catalogue or article. **Читать статью** keeps the original reading path. The canonical article, DIVE, making-of dossier, studies and sessions retain their own addresses. The scene reader does not embed any of those screens.
 
 ## Home studio
 
-The MOVIE mark becomes a three-dimensional camera over the existing Depth cover. The shot list comes from the published registry. Use **Навести резкость** to find the object reflected in the glass. Select **Свет** and **Прочесть надпись** to read its label. **Сверить версию** now opens viewpoint two of the opening scene. This is still the NONE edition. Choose **Хлопушка** and **Хлопнуть** to mark scene 04. **К сцене 04** requests a jump to the kitchen. The reader asks before loading this edition. Changing objects resets the entry point.
+The studio has no background video. The graphite camera and coated lens use a neutral key and rim. The slate and lamp retain their own warm lighting. The camera opens the published study. Use **Навести резкость** to find the object reflected in the glass. Select **Свет** and **Прочесть надпись** to read its label. **Сверить версию** now opens viewpoint two of the opening scene. This is still the NONE edition. Choose **Хлопушка** and **Хлопнуть** to mark scene 04. **К сцене 04** requests a jump to the kitchen. The reader asks before loading this edition. Changing objects resets the entry point.
 
-One WebGL context draws the selected model only on demand. The small image reflected in the lens is rendered from the same lamp geometry used in the reading. The six static WebPs come from that same stage. The background keeps the owner's video and stills. The large illustration under the reel now accompanies six native questions. Each magnification uses the same illustration. The former emblem and superseded plates remain together under assets/entrance-history, outside public.
+One WebGL context draws the selected model only on demand. The small image reflected in the lens is rendered from the same lamp geometry used in the reading. The eight static WebPs are renders of the two stages. The editor’s film-cover loops are only attached when their reel cards come into view and motion is allowed. The large illustration under the reel now accompanies six native questions. Each magnification uses the same illustration. The former emblem and superseded plates remain together under assets/entrance-history, outside public.
+
+## Two films and one question
+
+Use **Форсаж** in the opening selector, then **Добавить газ** and **Первая гонка**. The tachometer illustrates a shift of attention. It does not report film telemetry. Read the wager from the driver's position and then from the roadside. The second viewpoint is explicitly counterfactual. The lower draft cover opens the same reading. Use **Сравнить фильмы** to change perspective for both openings at once. The parallel asks what is seen, who knows more and how that knowledge changes responsibility. Each column has its own evidence. The final question cites Ephesians 4:25 with its original audience distinguished from the application.
+
+The live site delivers draft material only through the request-time preview gate. A public visitor sees the published study alone. Neither a draft nor its source list is a verified edition. The four-act investigation is reachable on the preview site. The private HTML includes its opening exercise and the comparison, plus the ten-scene Truman reader. It omits server-only research routes. Its archive contains later scenes and unverified material. Do not distribute that file as a public deployment.
+
+Build the private review file in the ignored audit directory and exercise both rendering paths:
+
+```sh
+node scripts/movie/preview.mjs
+node scripts/movie/parallel.mjs --offline
+node scripts/movie/parallel.mjs --offline --gpu
+```
+
+With a live server and the matching environment below, run `node scripts/movie/parallel.mjs` to check the published or preview route. The generator and the site share the registry projections, scene reader, editorial text, components and styles. The generator embeds media locally and supplies the private draft list explicitly. It never simulates a preview endpoint.
+
+## Product scope and gaps
+
+- [Charter](../../docs/00-PROJECT-CHARTER.md) and [roadmap](../../docs/07-ROADMAP.md). Story, relationships, form, moral judgment, biblical reasoning and the limits of the evidence belong together. This pair tests a single shared theme. It does not yet support topic search, comparison across a larger catalogue, audience responses or personal collections.
+- [Film 002](../../docs/31-FILM-002-INGEST-STATUS.md). An identified edition and scene-by-scene verification are still needed before promoting the research notes. Do not transfer the ten-scene score from the first film.
+- [Launch cut](../../docs/14-HOMEPAGE-LAUNCH-CUT-V1.md) and [data contracts](../../docs/15-HOMEPAGE-DATA-CONTRACTS.md). A useful next test is a relationship trace across several turning points, keeping the spectator's knowledge distinct from the character's and exposing later events only on request.
 
 ## What to try
 

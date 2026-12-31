@@ -302,7 +302,7 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
   await ctx.close();
 }
 
-// The Depth film remains behind the camera. The two entrances lead to
+// The camera sits on a static studio background. The two entrances lead to
 // different places: the opening scene and the complete film selection.
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
@@ -321,7 +321,7 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
         arch: document.querySelectorAll(".heroSceneArch").length,
         switch: document.querySelectorAll(".heroSceneSwitch").length,
         art: hero?.getAttribute("data-art"),
-        depthCopies: document.querySelectorAll(".heroDepthVideo").length,
+        backgroundVideos: hero.querySelectorAll("video").length,
         headline: (h1?.innerText || "").replace(/\s+/g, " ").trim(),
         watch: hero.querySelector(".movieWatchLink")?.getAttribute("href"),
         choose: hero.querySelector(".observatoryCta")?.getAttribute("href"),
@@ -345,12 +345,13 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
           title: el.querySelector(".coverReelTitle strong")?.textContent.trim(),
           status: el.querySelector(".coverReelStatus")?.innerText.trim(),
           statusCount: el.querySelectorAll(".coverReelStatus,.coverReelAvailability").length,
-          links: el.closest(".coverReelCard").querySelectorAll("a[href],button").length,
+          links: el.closest(".coverReelCard").querySelectorAll("a[href]").length,
+          local: el.matches("button"),
         })),
       };
     });
-    record("MOVIE cover retains the owner's Depth loop",
-      comp.arch === 0 && comp.switch === 0 && comp.art === "observatory" && comp.depthCopies === 2);
+    record("MOVIE studio has no background video",
+      comp.arch === 0 && comp.switch === 0 && comp.art === "studio" && comp.backgroundVideos === 0);
     record("MOVIE cover: headline, introduction and two entrances",
       comp.headline === "За пределами кадра" && comp.copy && comp.choose === "#films" &&
       comp.watch === "/films/the-truman-show/watch", comp.headline);
@@ -374,10 +375,10 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
     const preview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
     if (preview === "true") assert.ok(entries.some(e => e.slug === "the-fast-and-the-furious"));
     if (preview === "false") assert.equal(entries.length, 0);
-    record("РЕД.56 published cover links to the article; each permitted draft has one status and no action",
+    record("РЕД.56 published cover links to the article; each permitted draft has one status and no public link",
       comp.published.some(a => a.href === "/films/the-truman-show" && /опубликовано/i.test(a.status)) &&
       comp.drafts.length === entries.length && entries.every(e => comp.drafts.some(d =>
-        d.title === e.title && /в разработке/i.test(d.status) && d.statusCount === 1 && d.links === 0)),
+        d.title === e.title && /в разработке/i.test(d.status) && d.statusCount === 1 && d.links === 0 && d.local === !!e.parallel?.essay)),
       JSON.stringify({ published: comp.published, drafts: comp.drafts }));
   } catch (e) {
     record("MOVIE homepage composition", false, String(e).split("\n")[0]);

@@ -66,3 +66,20 @@ test("featured film projects original illustration only for published entries", 
     assert.equal(draft.featuredArt, undefined);
   }
 });
+
+test("the trust comparison keeps its two perspectives and provenance separate", () => {
+  const released = getCoverReel()[0].parallel!;
+  const candidate = getDraftCoverReelEntries()[0].parallel!;
+  assert.equal(released.topic, candidate.topic);
+  assert.equal(released.instrument, "camera");
+  assert.equal(released.essay, undefined);
+  assert.equal(candidate.instrument, "dial");
+  assert.equal(candidate.provisional, true);
+  assert.equal(candidate.essay?.views.length, 2);
+  assert.equal(candidate.dive, "/films/the-fast-and-the-furious/dive?act=heist");
+  assert.equal(released.readings.length, 3);
+  assert.equal(candidate.readings.length, 3);
+  assert(!JSON.stringify(released).includes("Брайан"));
+  assert(candidate.notes.every(n => n.id.startsWith("ff-")));
+  assert(released.notes.every(n => n.id.startsWith("truman-")));
+});

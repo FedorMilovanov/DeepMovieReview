@@ -4,10 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
 import { useHydrated } from "@/lib/use-hydrated";
 import type { BoothFilm, Prop } from "./types";
-import type { mountBooth } from "./stage";
+type Instrument = Prop | "dial";
+type Display = {
+  pose: (id: Instrument, close: boolean, angle?: number, instant?: boolean) => void;
+  dispose: () => void;
+};
 
 type Tool = {
-  id: Prop;
+  id: Instrument;
   label: string;
   action: [string, string];
   description: [string, string];
@@ -20,7 +24,7 @@ const tools: Tool[] = [
     label: "Камера",
     action: ["Навести резкость", "Общий план"],
     description: [
-      "Кинокамера с двумя кассетами и латунным объективом.",
+      "Кинокамера с двумя кассетами и серебристым ободом объектива.",
       "В глубине объектива виден синий прожектор.",
     ],
     path: "M3 11h12v10H3z M15 14l6-3v10l-6-3 M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M16 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
@@ -41,20 +45,32 @@ const tools: Tool[] = [
   },
 ];
 
+const dial: Tool = {
+  id: "dial",
+  label: "Тахометр",
+  action: ["Добавить газ", "Сбросить газ"],
+  description: ["Тахометр на холостом ходу.", "Стрелка у красной черты."],
+  path: "M3 17a10 10 0 1 1 18 0 M12 14l5-6 M4 17h16",
+};
+
 export function Bench({
   film,
+  racing = false,
+  prints,
   visible,
   onPose,
 }: {
   film: BoothFilm;
+  racing?: boolean;
+  prints?: Record<string, string>;
   visible: boolean;
-  onPose: (prop: Prop, detail: boolean) => void;
+  onPose: (prop: Instrument, detail: boolean) => void;
 }) {
   const { ambientMedia, backend, forcedColors, reportRendererFailure } = useExperienceQuality();
   const hydrated = useHydrated();
   const ref = useRef<HTMLCanvasElement>(null);
-  const model = useRef<ReturnType<typeof mountBooth> | null>(null);
-  const [tool, setTool] = useState(tools[0]);
+  const model = useRef<Display | null>(null);
+  const [tool, setTool] = useState(racing ? dial : tools[0]);
   const [close, setClose] = useState(false);
 
   const [lost, setLost] = useState(false);
@@ -76,15 +92,33 @@ export function Bench({
       setLost(true);
       reportRendererFailure("movie-booth");
     };
-    void import("./stage")
-      .then(({ mountBooth }) => {
-        if (cancelled) return;
-        const bench = mountBooth(canvas, film, fallback);
-        model.current = bench;
-        bench.pose(latest.current.id, latest.current.close, 0, true);
-        canvas.dataset.ready = "true";
-      })
-      .catch(fallback);
+    const attach = (display: Display) => {
+      model.current = display;
+      display.pose(latest.current.id, latest.current.close, 0, true);
+      canvas.dataset.ready = "true";
+    };
+    if (racing) {
+      void import("./dial")
+        .then(({ mountDial }) => {
+          if (cancelled) return;
+          const gauge = mountDial(canvas, fallback);
+          attach({ pose: (_, high, _angle, instant) => gauge.pose(high, instant), dispose: gauge.dispose });
+        })
+        .catch(fallback);
+    } else {
+      void import("./stage")
+        .then(({ mountBooth }) => {
+          if (cancelled) return;
+          const bench = mountBooth(canvas, film, fallback);
+          attach({
+            pose: (id, zoom, angle, instant) => {
+              if (id !== "dial") bench.pose(id, zoom, angle, instant);
+            },
+            dispose: bench.dispose,
+          });
+        })
+        .catch(fallback);
+    }
     return () => {
       cancelled = true;
       delete canvas.dataset.ready;
@@ -92,7 +126,7 @@ export function Bench({
       model.current = null;
       drag.current = null;
     };
-  }, [enabled, film, reportRendererFailure]);
+  }, [enabled, film, racing, reportRendererFailure]);
   function select(next: Tool, detail: boolean) {
     drag.current = null;
     setTool(next);
@@ -100,6 +134,7 @@ export function Bench({
     onPose(next.id, detail);
   }
   const action = tool.action[Number(close)];
+  const print = "/movie/booth/" + tool.id + (close ? "-detail" : "") + ".webp";
   const desc = tool.description[Number(close)];
   return (
     <div className="booth" data-prop={tool.id} data-detail={close}>
@@ -112,7 +147,7 @@ export function Bench({
             height={820}
             fetchPriority="high"
             draggable={false}
-            src={"/movie/booth/" + tool.id + (close ? "-detail" : "") + ".webp"}
+            src={prints?.[print] ?? print}
           />
         </picture>
         <canvas
@@ -130,6 +165,7 @@ export function Bench({
             if (!start || start.id !== e.pointerId) return;
             const dx = e.clientX - start.x;
             if (Math.abs(dx) > 5) start.moved = true;
+            if (racing) return;
             if (start.moved)
               model.current?.pose(
                 tool.id,
@@ -166,22 +202,26 @@ export function Bench({
               </svg>
               {action}
             </button>
-            <div role="group" aria-label="Предметы на съёмочной площадке" className="boothSwitch">
-              {tools.map((t) => (
-                <button
-                  type="button"
-                  className="boothChoice"
-                  key={t.id}
-                  aria-pressed={t.id === tool.id}
-                  onClick={() => select(t, false)}
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d={t.path} />
-                  </svg>
-                  {t.label}
-                </button>
-              ))}
-            </div>
+            {racing ? (
+              <p className="boothNote">Иллюстрация · показания условны</p>
+            ) : (
+              <div role="group" aria-label="Предметы на съёмочной площадке" className="boothSwitch">
+                {tools.map((t) => (
+                  <button
+                    type="button"
+                    className="boothChoice"
+                    key={t.id}
+                    aria-pressed={t.id === tool.id}
+                    onClick={() => select(t, false)}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={t.path} />
+                    </svg>
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </>
         )}
       </div>

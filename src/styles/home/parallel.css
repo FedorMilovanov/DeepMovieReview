@@ -1,0 +1,224 @@
+.parallel {
+  scroll-margin-block-start: 0;
+  padding: clamp(2rem, 6vw, 6rem) max(6.5%, (100% - 1480px)/2);
+  background: #0b141a;
+  color: #ecedf0;
+  --booth-gold: #e7d2a7;
+  font: 400 clamp(1rem, 1.28vw, 1.25rem)/1.62 var(--font-body);
+}
+.parallel h2,
+.parallel h3 {
+  font:
+    500 clamp(2.4rem, 5.1vw, 6rem)/1.06 "Movie Garamond",
+    Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0;
+  text-transform: none;
+  text-wrap: balance;
+}
+.parallel h2 em,
+.parallel a,
+.parallel summary {
+  color: var(--booth-gold);
+}
+.parallel h3 {
+  font-size: clamp(1.9rem, 3.1vw, 3.6rem);
+}
+.parallel a,
+.parallel summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 500 0.92rem/1.45 var(--font-body);
+  cursor: pointer;
+}
+.parallel summary::before {
+  content: "+";
+  font-size: 1.35rem;
+  margin-right: 0.65rem;
+}
+.parallel details[open] summary::before {
+  content: "−";
+}
+.parallel details {
+  border-block: 1px solid #ffffff30;
+  color: #d3dce2;
+  font-size: 0.94rem;
+  margin-bottom: 0.75rem;
+}
+.parallel :is(summary, a):hover {
+  text-decoration: underline;
+}
+.parallelSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 2rem;
+  border-bottom: 1px solid #ffffff33;
+  margin-block: 1.7rem;
+}
+.parallelSteps button {
+  font: 500 0.96rem/1.4 var(--font-body);
+  color: #dde7ee;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  min-height: 48px;
+  cursor: pointer;
+  padding: 0;
+}
+.parallelSteps span {
+  font: 400 0.73rem var(--font-meta);
+  margin-right: 0.42rem;
+}
+.parallelSteps button:is([aria-pressed="true"], :hover) {
+  border-color: currentColor;
+  color: var(--booth-gold);
+}
+.parallelPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4vw;
+  margin-bottom: 1.25rem;
+}
+.parallelPair article:only-child {
+  grid-column: 1/-1;
+  max-width: 76ch;
+}
+.parallelPair img {
+  display: block;
+  aspect-ratio: 2.55;
+  width: 100%;
+  object-fit: cover;
+}
+.parallelCredit {
+  color: #cedae4;
+  font-size: 0.84rem;
+  margin: 1.2rem 0 0.45rem;
+}
+.parallelQuestion {
+  margin: 1rem 0 1.55rem;
+  font-size: 1.1em;
+}
+.parallelCoda {
+  max-width: 66ch;
+  margin: 2.5rem auto;
+  border-inline-start: 1px solid var(--booth-gold);
+  padding-inline-start: 5%;
+}
+@media (max-width: 760px) {
+  .parallelPair {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .parallelSteps {
+    gap: 0.4rem;
+    justify-content: space-between;
+  }
+  .parallelSteps button {
+    font-size: 0.78rem;
+    max-width: 30%;
+    text-align: left;
+    text-wrap: balance;
+  }
+  .parallelSteps span {
+    display: none;
+  }
+  .parallel .observatoryKicker {
+    justify-content: start;
+  }
+}
+html:has(dialog.firstAct[open]) {
+  overflow: hidden;
+}
+dialog.firstAct {
+  color: #eeeae2;
+  background: #10181e;
+  padding: 0;
+  width: min(92vw, 700px);
+  max-height: 92svh;
+  margin: auto;
+  border: 1px solid #625e59;
+  border-radius: 0.5rem;
+  overscroll-behavior: contain;
+}
+.firstAct::backdrop {
+  background: #02060ad9;
+}
+.firstAct .panelHead {
+  position: sticky;
+  top: 0;
+  background: #10181ef7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 5%;
+  font-weight: 550;
+}
+.firstAct .panelHead p {
+  margin: 0;
+}
+.firstAct .icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+}
+.firstAct .icon svg {
+  width: 23px;
+}
+.firstAct img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 2.33;
+  object-fit: cover;
+}
+.firstAct article {
+  padding: 1.5rem 6%;
+  font: 400 1.04rem/1.65 var(--font-body);
+}
+.firstAct h2,
+.firstAct h3 {
+  font:
+    500 clamp(2.4rem, 5vw, 3.8rem)/1.04 "Movie Garamond",
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  margin: 0;
+  text-transform: none;
+  text-wrap: balance;
+}
+.firstAct h3 {
+  font-size: 2rem;
+}
+.firstAct .actStatus {
+  font-size: 0.87rem;
+  color: #e7d2a7;
+  margin: 0 0 0.85rem;
+}
+.firstAct .parallelSteps button {
+  max-width: none;
+  flex: 1;
+}
+.firstAct details {
+  border-block: 1px solid #ffffff36;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+.firstAct summary,
+.firstAct article a {
+  display: block;
+  padding: 0.7rem 0;
+  color: #e7d2a7;
+  cursor: pointer;
+}
+.firstAct article a {
+  margin-bottom: 1rem;
+}
+.firstAct .boothAction {
+  --booth-gold: #e7d2a7;
+}

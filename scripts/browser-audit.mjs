@@ -706,7 +706,7 @@ try {
   await capture("home-reduced-motion", false);
 
   // Save-Data: the experience provider owns one decision for every ambient
-  // loop (hero depth video, cover reel, brand emblem). With the Network
+  // loop in the cover reel. With the Network
   // Information API reporting saveData the homepage must attach no video
   // source and send no .mp4 request, even with the reel scrolled into view;
   // the same page without the flag is the positive control, so a silently
@@ -724,7 +724,7 @@ try {
   const saveDataHome = JSON.parse(await evaluate(
     "JSON.stringify((() => ({dataSaver:document.documentElement.dataset.dataSaver,heroMotion:document.querySelector('.observatoryHero')?.getAttribute('data-motion') ?? null," +
       "videos:document.querySelectorAll('video').length,videosWithSource:[...document.querySelectorAll('video')].filter((video)=>video.getAttribute('src')).length," +
-      "posters:document.querySelectorAll('.observatoryPicture img, .coverReelPoster img').length}))())"
+      "posters:document.querySelectorAll('img.boothPrint, .coverReelPoster img').length}))())"
   ));
   const saveDataRequests = ambientMediaRequests.filter((entry) => entry.scenario === "save-data");
   assertCheck("home save-data: the provider reads the connection and reports data saver", Boolean(saveDataSettled) && saveDataHome.dataSaver === "true", saveDataHome);
@@ -744,22 +744,20 @@ try {
   const reelOverflows = reelEdges.cards >= 2 && reelEdges.scrollWidth > reelEdges.clientWidth + 4;
   assertCheck("home cover reel: next arrow is enabled once the hydrated track overflows", !reelOverflows || reelEdges.nextDisabled === false, reelEdges);
 
-  // Positive control: the same homepage without Save-Data still attaches the
-  // hero loop, otherwise the zero above would also hold for a dead feature.
+  // Positive control on the same visible reel, with Save-Data disabled.
   ambientMediaScenario = "full-data";
   await navigate("/", 1280, 900);
-  // The control deliberately does not read the data-saver attribute: it must
-  // pass on any build whose hero loop works, so that the four checks above
-  // are the only ones that distinguish a fixed build from a leaking one.
+  assertCheck("studio has no background video", await evaluate("document.querySelectorAll('.observatoryHero video').length === 0"));
+  await evaluate("document.getElementById('films')?.scrollIntoView({block:'start',behavior:'instant'})");
   const fullDataSettled = await waitForExpression(
-    "[...document.querySelectorAll('video.heroDepthVideo')].some((video)=>video.getAttribute('src'))", 80,
+    "[...document.querySelectorAll('video.coverReelVideo')].some((video)=>video.getAttribute('src'))", 80,
   ).catch(() => false);
   const fullDataHome = JSON.parse(await evaluate(
     "JSON.stringify((() => ({dataSaver:document.documentElement.dataset.dataSaver,heroMotion:document.querySelector('.observatoryHero')?.getAttribute('data-motion') ?? null," +
-      "heroWithSource:[...document.querySelectorAll('video.heroDepthVideo')].filter((video)=>video.getAttribute('src')).length}))())"
+      "reelWithSource:[...document.querySelectorAll('video.coverReelVideo')].filter((video)=>video.getAttribute('src')).length}))())"
   ));
   const fullDataRequests = ambientMediaRequests.filter((entry) => entry.scenario === "full-data");
-  assertCheck("home full data (control): the hero loop attaches its source and requests media", Boolean(fullDataSettled) && fullDataHome.heroMotion === "on" && fullDataHome.heroWithSource > 0 && fullDataRequests.length > 0, { ...fullDataHome, requests: fullDataRequests.length });
+  assertCheck("home full data (control): the reel attaches its source and requests media", Boolean(fullDataSettled) && fullDataHome.heroMotion === "on" && fullDataHome.reelWithSource > 0 && fullDataRequests.length > 0, { ...fullDataHome, requests: fullDataRequests.length });
   ambientMediaScenario = "untagged";
 
   await navigate("/labs/living-frame", 1280, 900);
