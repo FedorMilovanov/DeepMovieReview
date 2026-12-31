@@ -16,6 +16,8 @@ try {
     ["theatre", "mountTheatre"],
     ["kitchen", "mountKitchen"],
     ["seat", "mountSeat"],
+    ["vessel", "mountVessel"],
+    ["mirror", "mountMirror"],
   ]) {
     if (process.argv.length > 2 && !process.argv.slice(2).includes(name)) continue;
     const bundle = await build({

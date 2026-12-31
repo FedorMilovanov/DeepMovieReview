@@ -114,11 +114,6 @@
   filter: blur(3px) saturate(0.72);
   transform: scale(1.025);
 }
-.movieReader .hall-plate .set img {
-  filter: blur(22px) saturate(0.82);
-  transform: scale(1.16);
-  opacity: 0.54;
-}
 .movieReader .hall-rain .set {
   background: radial-gradient(ellipse at 71% 56%, #132930, #060d11 65%);
 }

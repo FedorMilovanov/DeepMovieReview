@@ -76,20 +76,20 @@
   .movieReader .over {
     top: 28px;
   }
-  .movieReader :is(.hall-kitchen, .hall-seat) .stage {
+  .movieReader :is(.hall-kitchen, .hall-seat, .hall-vessel, .hall-mirror) .stage {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas: "intro intro" "script art";
     grid-template-rows: auto auto;
     column-gap: 12px;
   }
-  .movieReader :is(.hall-kitchen, .hall-seat) .art {
+  .movieReader :is(.hall-kitchen, .hall-seat, .hall-vessel, .hall-mirror) .art {
     margin: 0 -3vw 0 0;
   }
-  .movieReader :is(.hall-kitchen, .hall-seat) .inspect {
+  .movieReader :is(.hall-kitchen, .hall-seat, .hall-vessel, .hall-mirror) .inspect {
     padding-inline: 8px;
     font-size: 0.705rem;
   }
-  .movieReader :is(.hall-kitchen, .hall-seat) .options {
+  .movieReader :is(.hall-kitchen, .hall-seat, .hall-vessel, .hall-mirror) .options {
     gap: 12px;
     flex-wrap: wrap;
   }

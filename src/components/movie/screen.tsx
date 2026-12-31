@@ -8,11 +8,13 @@ import { loadEdition } from "./load-edition";
 import { MovieBrandMark } from "@/components/movie-brand-mark";
 import { Modal, type Bookmark } from "./modal";
 import { Art } from "./art";
+import { takeFrame, type Splice } from "./optics";
 import { Montage } from "./montage";
 
 import { pad, I } from "./icons";
 import { Reading, Note, Compare, Check } from "./reading";
-type Position = { part: number; view: number; access: number };
+type Position = { part: number; view: number; access: number; pair?: number; afterAdvice?: boolean };
+type Approach = { origin?: Position; pair?: number };
 type Panel = "compare" | "index" | "gate" | "reading" | "sources" | "settings" | "end" | "montage";
 const start: Position = { part: 0, view: 0, access: 0 };
 const previews = [
@@ -61,8 +63,8 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
   const [panel, setPanel] = useState<Panel | null>(null);
   const [target, setTarget] = useState(0);
   const [cut, setCut] = useState(0);
-  const [fromPair, setFromPair] = useState<{ part: number; index: number } | null>(null);
-  const pendingView = useRef(0);
+  const [splice, setSplice] = useState<Splice | null>(null);
+  const pending = useRef<{ view: number; approach?: Approach }>({ view: 0 });
   const allowed = useRef(0);
   const [hover, setHover] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -81,7 +83,7 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
     setError("");
   }, []);
   const show = useCallback(
-    async (pos: Position, push = true) => {
+    async (pos: Position, push = true, origin?: Position) => {
       const seq = ++serial.current;
       try {
         setBusy(true);
@@ -102,8 +104,18 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
           setBookmarks({});
           setReply(null);
           setCut(0);
-          setFromPair(null);
         }
+        // Only a deliberate step through the deck has a preceding frame.
+        // Neither the URL nor remembered state grants access to an edition.
+        setSplice(
+          origin && Math.abs(origin.part - pos.part) === 1
+            ? takeFrame(
+                heading.current,
+                next.stops[Math.min(origin.part, pos.part)].object,
+                origin.part > pos.part,
+              )
+            : null,
+        );
         allowed.current = pos.access;
         setData(next);
         setPosition(pos);
@@ -139,13 +151,30 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
         serial.current++;
         controller.current?.abort();
         setError("");
-        pendingView.current = look;
+        pending.current = { view: look };
         setBusy(false);
         setTarget(to);
         setPanel("gate");
         return;
       }
-      void show({ part: to, view: look, access: allowed.current }, false);
+      const state = history.state?.movie;
+      const sameEntry = state?.part === to && state?.view === look;
+      const pair =
+        sameEntry &&
+        Number.isInteger(state.pair) &&
+        activeEdition.current.joins[state.pair]?.points.some((point) => point.part === to)
+          ? state.pair
+          : undefined;
+      void show(
+        {
+          part: to,
+          view: look,
+          access: allowed.current,
+          pair,
+          afterAdvice: sameEntry && state.afterAdvice === true,
+        },
+        false,
+      );
     };
     const frame = location.hash ? requestAnimationFrame(restore) : 0;
     if (document.activeElement === document.body) heading.current?.focus({ preventScroll: true });
@@ -156,7 +185,13 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
       window.removeEventListener("popstate", restore);
     };
   }, [show, book, interactive]);
-  const choose = (to: number, look = 0) => {
+  function arrive(to: number, look: number, level: number, approach?: Approach) {
+    const origin = approach?.origin;
+    const afterAdvice =
+      origin !== undefined && origin.part + 1 === to && !!data.stops[origin.part].prompt && reply !== null;
+    void show({ part: to, view: look, access: level, pair: approach?.pair, afterAdvice }, true, origin);
+  }
+  const choose = (to: number, look = 0, approach?: Approach) => {
     if (to < 0 || busy) return;
     if (to >= count) {
       setCut(data.joins.length - 1);
@@ -164,7 +199,7 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
       return;
     }
     if (book.levels[to] > access) {
-      pendingView.current = look;
+      pending.current = { view: look, approach };
       setTarget(to);
       setPanel("gate");
       return;
@@ -172,8 +207,9 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
     if (to === part && !panel) {
       if (look !== view) {
         const origin = document.activeElement;
-        const pos = { part, view: look, access };
+        const pos = { ...position, view: look };
         save(pos, true);
+        setSplice(null);
         setPosition(pos);
         const current = heading.current;
         requestAnimationFrame(() => {
@@ -190,7 +226,7 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
           if (shift > 1) window.scrollBy({ top: -shift, behavior: "instant" });
         });
       }
-    } else void show({ part: to, view: look, access });
+    } else arrive(to, look, access, approach);
   };
   function fromIndex(next: number) {
     if (next !== part) choose(next);
@@ -198,18 +234,15 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
   }
   function openMontage() {
     const related = data.joins.findIndex((pair) => pair.points.some((p) => p.part === part));
-    setCut(fromPair?.part === part ? fromPair.index : related >= 0 ? related : data.joins.length - 1);
+    setCut(position.pair ?? (related >= 0 ? related : data.joins.length - 1));
     setPanel("montage");
   }
   function openEdition(level: number) {
-    void show({
-      access: level,
-      part: target,
-      view: target === part ? view : pendingView.current,
-    });
+    if (target === part) void show({ ...position, access: level });
+    else arrive(target, pending.current.view, level, pending.current.approach);
   }
-  const advance = () => (view === 2 ? choose(part + 1) : choose(part, view + 1));
-  const rewind = () => (view === 0 ? choose(part - 1, 2) : choose(part, view - 1));
+  const advance = () => (view === 2 ? choose(part + 1, 0, { origin: position }) : choose(part, view + 1));
+  const rewind = () => (view === 0 ? choose(part - 1, 2, { origin: position }) : choose(part, view - 1));
   // The disabled back button and a click on the backdrop can both send focus
   // outside the stage. Support the same arrows there, never inside a modal.
   const chooseByKey = useEffectEvent((e: KeyboardEvent) => {
@@ -256,10 +289,11 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
       ? undefined
       : scene.prompt?.view === view
         ? scene.prompt.answers[reply].response
-        : view === 0
+        : view === 0 && position.afterAdvice
           ? scene.afterthoughts?.[reply]
           : undefined;
   const article = withSpoilerQuery(`/films/${book.slug}#${scene.id}`, SPOILER_LEVELS[access]);
+  const following = view === 2 && part + 1 < count;
   return (
     <div
       className={"hall hall-" + scene.object}
@@ -268,7 +302,7 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
       data-ready={interactive}
     >
       <div className="set" aria-hidden="true">
-        {(scene.object === "plate" || scene.object === "lamp" || cue.backdrop) && (
+        {(scene.object === "lamp" || cue.backdrop) && (
           <picture>
             <img
               src={data.images[scene.object === "lamp" ? "street" : (cue.backdrop ?? cue.img)].src}
@@ -328,7 +362,7 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
       <section className="stage" key={scene.id}>
         <div className="intro">
           <p className="over">
-            {fromPair?.part === part && data.joins[fromPair.index] ? (
+            {position.pair !== undefined && data.joins[position.pair] ? (
               <button type="button" className="returnToPair" onClick={openMontage}>
                 <I name="left" /> К монтажной
               </button>
@@ -344,7 +378,7 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
           </h1>
         </div>
         <Art
-          key={String(moveAllowed)}
+          splice={splice}
           reply={reply}
           respond={(n) => setReply(reply === n ? null : n)}
           compare={() => setPanel("compare")}
@@ -418,8 +452,19 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
             <i key={i} style={{ opacity: i > part ? 0.23 : 1 }} />
           ))}
         </button>
-        <button className="forward" onClick={advance}>
-          {view === 2 ? (part === count - 1 ? "Завершить" : "Следующая сцена") : "Дальше"}
+        <button className={following ? "forward destination" : "forward"} onClick={advance}>
+          {following ? (
+            <span>
+              <small>Сцена {pad(part + 2)}</small>
+              {data.stops[part + 1]?.title.join(" ") ?? previews[part + 1]}
+            </span>
+          ) : view === 2 ? (
+            "Завершить"
+          ) : scene.object === "vessel" && view === 1 ? (
+            "Открыть бутылку"
+          ) : (
+            "Дальше"
+          )}
           <I name="right" />
         </button>
       </footer>
@@ -431,8 +476,7 @@ export function Screen({ book, initial }: { book: Publication; initial: Edition 
           data={data}
           start={cut}
           visit={(pair, point) => {
-            setFromPair({ part: point.part, index: pair });
-            choose(point.part, point.view);
+            choose(point.part, point.view, { pair });
           }}
           index={() => setPanel("index")}
           reset={() => void show(start)}

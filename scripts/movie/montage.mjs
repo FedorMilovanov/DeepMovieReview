@@ -40,6 +40,7 @@ try {
         if (/^https?:/.test(r.url())) errors.push(r.url().slice(0, 100));
       });
     const shot = async (n) => {
+      assert.equal(await p.locator(".exposureLight").count(), 0);
       await p.evaluate(async () => {
         await document.fonts.ready;
         await Promise.all(
@@ -99,12 +100,15 @@ try {
     }
     await open(7);
     await at(7, 1);
+    await shot("vessel");
     await look.nth(1).click();
+    await shot("voice");
     const answer = p.locator(".answers button").last();
     await answer.focus();
     await p.keyboard.press("Enter");
     await p.keyboard.press("ArrowRight");
     await at(7, 3);
+    await shot("sea");
     await p.waitForSelector(".look[aria-pressed=true]:focus");
     await p.locator(".deck .forward").click();
     await at(8, 1);
@@ -169,6 +173,7 @@ try {
     assert.equal(await title.innerText(), "Лишний стул");
     for (const [name, text] of [
       ["chair", "Лишний стул"],
+      ["choice", "Право советовать"],
       ["night", "Погасить свет"],
       ["sky", "Личное небо"],
       ["wall", "Край земли"],
@@ -188,6 +193,16 @@ try {
     await p.locator(".returnToPair").click();
     assert.equal(await title.innerText(), "Лишний стул");
     await pair.last().click();
+    await at(8, 1);
+    assert.match(await p.locator(".words").innerText(), /кухне/);
+    await open(6);
+    await at(6, 1);
+    await open(8);
+    await at(8, 1);
+    assert.equal(await p.locator(".returnToPair").count(), 0);
+    await p.goBack();
+    await at(6, 1);
+    await p.goBack();
     await at(8, 1);
     await p.locator(".returnToPair").click();
     await p.locator(".shuttle button").first().click();
@@ -212,7 +227,17 @@ try {
       await p.mouse.move(x - rect.width * 0.55, y, { steps: 5 });
       await p.mouse.up();
     }
-    await p.waitForFunction(() => document.querySelector(".splice h2")?.innerText === "Погасить свет");
+    await p.waitForFunction(() => document.querySelector(".splice h2")?.innerText === "Право советовать");
+    await pair.last().click();
+    await at(9, 1);
+    for (const [view, name] of ["mirror", "psalm", "hall"].entries()) {
+      await look.nth(view).click();
+      await shot(name);
+    }
+    await p.locator(".returnToPair").click();
+    assert.equal(await title.innerText(), "Право советовать");
+    await p.locator(".shuttle button").last().click();
+    assert.equal(await title.innerText(), "Погасить свет");
     await pair.last().click();
     await at(10, 3);
     await p.locator(".deck .forward").click();
@@ -232,7 +257,7 @@ try {
     assert.equal(await title.innerText(), "Личное небо");
     if (!portable) assert.deepEqual(requests, ["full", "minor"]);
     assert.deepEqual(errors, []);
-    console.log(width, "clapper, choice, revisit, four pairs, swipe, keyboard, reset OK");
+    console.log(width, "clapper, choice, revisit, five pairs, swipe, keyboard, reset OK");
     await p.close();
   }
 } finally {

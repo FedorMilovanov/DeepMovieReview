@@ -576,10 +576,10 @@ export function mountSeat(canvas: HTMLCanvasElement, onLost: () => void) {
   observer.observe(canvas);
   resize();
   return {
-    focus(i: number) {
+    focus(i: number, immediate = false) {
       if (!alive || !Number.isInteger(i) || i < 0 || i > 2) return;
       index = i;
-      animate(0, false);
+      animate(0, immediate);
     },
     turn(angle: number, immediate: boolean) {
       if (Number.isFinite(angle)) animate(T.MathUtils.degToRad(angle), immediate);

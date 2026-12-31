@@ -212,7 +212,7 @@ export function mountRain(
   canvas: HTMLCanvasElement,
   onLost: () => void,
 ): {
-  focus: (index: number) => void;
+  focus: (index: number, immediate?:boolean) => void;
   pause: (value: boolean) => void;
   dispose: () => void;
 } {
@@ -384,10 +384,10 @@ export function mountRain(
       paused = value;
       schedule();
     },
-    focus(index) {
+    focus(index, immediate = false) {
       if (!running || !Number.isInteger(index) || !cameras[index]) return;
       selected = index;
-      if (reduced.matches) {
+      if (immediate || reduced.matches) {
         for (let i = 0; i < pose.length; i++) pose[i] = cameras[index][i];
         render();
       }

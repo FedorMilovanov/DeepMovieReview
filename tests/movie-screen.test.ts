@@ -1,10 +1,21 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
+import { exposureClock } from "@/components/movie/optics";
 import { getFilmPackageBySlug } from "@/data/film-registry";
 import { hasScreening, project, publication } from "@/data/movie/project";
 import { SCREENING_SLUG, watchPath } from "@/lib/movie-path";
 import { SPOILER_LEVELS, canRevealSpoiler } from "@/lib/spoilers";
+
+test("an optical cut starts on its first paint and recovers after a dropped frame", () => {
+  const clock = exposureClock(800);
+  assert.deepEqual([5030, 5130, 5830, 5846, 5862, 5878].map(clock), [0, 0.125, 0.375, 0.625, 0.875, 1]);
+  const normal = exposureClock(600);
+  assert.deepEqual([0, 150, 300, 450, 600].map(normal), [0, 0.25, 0.5, 0.75, 1]);
+  const stalled = exposureClock(700);
+  assert.equal(stalled(1120), 0);
+  assert.equal(stalled(2900), 1);
+});
 
 test("the scene reader follows the locked, published article and no preview film", () => {
   assert(hasScreening(SCREENING_SLUG));
@@ -19,10 +30,16 @@ test("the scene reader follows the locked, published article and no preview film
 for (const [i, level] of SPOILER_LEVELS.entries()) {
   test("movie projection at " + level + " contains only the permitted edition", () => {
     const { stops, images, records, joins } = project(level, true);
-    const pairs = [[1, 2], [3, 5], [4, 8], [1, 10]];
+    const pairs = [
+      [1, 2],
+      [3, 5],
+      [4, 8],
+      [7, 9],
+      [1, 10],
+    ];
     assert.deepEqual(
       joins.map(({ points }) => points.map(({ part }) => part + 1)),
-      pairs.slice(0, [0, 1, 1, 3, 4][i]),
+      pairs.slice(0, [0, 1, 1, 4, 5][i]),
     );
     assert.deepEqual(project(level, false).joins, joins);
     for (const { points } of joins) {
@@ -88,8 +105,8 @@ test("every observation can be read even when the frame service is disabled", ()
       enabled ? 17 : 0,
     );
     assert.deepEqual(
-      stops.filter((s) => s.object !== "plate").map((s) => s.object),
-      ["lamp", "rain", "globe", "kitchen", "theatre", "projector", "seat", "television"],
+      stops.map((s) => s.object),
+      ["lamp", "rain", "globe", "kitchen", "theatre", "projector", "vessel", "seat", "mirror", "television"],
     );
     const reachable = new Set(
       stops.flatMap((s) => [

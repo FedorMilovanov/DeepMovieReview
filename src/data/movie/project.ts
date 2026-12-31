@@ -121,7 +121,7 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
   const stops = sections.map((s, index) => {
     const part = score[index];
     if ("truman-article-" + part.section !== s.id) throw Error("Incompatible chapter " + s.id);
-    function render(kind: Exclude<typeof part.object, "plate">, i: number) {
+    function render(kind: typeof part.object, i: number) {
       const key = kind + i;
       const name = kind === "lamp" ? "sirius" : kind;
       const alt = {
@@ -141,6 +141,16 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
           "Пустое кресло в кинозале",
           "Два соседних кресла с красной обивкой",
           "Кресло с поднятым сиденьем и билет в первый ряд на место 08",
+        ],
+        vessel: [
+          "Парусник на волнах внутри закупоренной бутылки",
+          "Паруса за узким горлышком",
+          "Парусник уходит в открытое море, бутылка осталась позади",
+        ],
+        mirror: [
+          "Объектив в круглой латунной оправе",
+          "Раскрытая книга у зеркала. Псалом 138",
+          "В поворотном зеркале отражается зрительный зал",
         ],
         theatre: [
           "Сцена в миниатюре с нарисованным горизонтом",
@@ -193,8 +203,8 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
       label,
       words,
       refs: checked(refs.map((id) => "truman-ev-" + id)),
-      img: part.object === "plate" ? art((image || part.art)!) : render(part.object, i),
-      backdrop: part.art && part.object !== "plate" ? art(image || part.art) : undefined,
+      img: render(part.object, i),
+      backdrop: part.art ? art(image || part.art) : undefined,
     }));
     const appraisal =
       part.section === "verdict" && synthesis && level === "FULL"

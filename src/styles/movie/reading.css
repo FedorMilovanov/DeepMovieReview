@@ -214,10 +214,6 @@ html:has(.movieReader dialog[open]) {
   object-fit: contain;
   background: #090e10;
 }
-.movieReader .art.plate figcaption {
-  margin-top: 12px;
-  min-height: 75px;
-}
 .movieReader .pairAction {
   padding-inline: 19px;
 }

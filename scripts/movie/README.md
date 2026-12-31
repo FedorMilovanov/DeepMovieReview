@@ -15,12 +15,14 @@ Start by turning the light. Read the label, then compare what the picture shows 
 - In scene 4, present the cocoa label and look behind it. The hidden camera is an editorial metaphor. For evidence, use **Кухня и монитор** to compare the two credited stills.
 - In scene 5, turn the small theatre around, then part the painted sky.
 - In scene 6, run the projector and stop it. The model illustrates the act of looking. Its speed is not a measurement of the film's editing.
-- In scene 7, select **Голос** and offer advice. The opening question in scene 8 changes. Selecting the advice again clears it. Skipping the choice also works. Nothing is submitted.
+- In scene 7, turn the bottle towards its neck and offer advice. Choose **Открыть бутылку** to let the ship out. Going straight to the empty seat in scene 8 changes its opening question. Choosing the same answer again clears it. You can also skip the question. Nothing is submitted.
 - In scene 8, take the neighbouring seat and turn up the folding seat to find the ticket. Open **Сцены** and **Как связаны сцены** to see how the kitchen and auditorium fit together.
-- In scene 9, check the two inscriptions separately. The note distinguishes the numbering of the psalm from a claim about authorial intent.
+- In scene 9, open the book, then turn the mirror towards the auditorium. The reflection is a model of the seats. This uses no camera input. Check the two inscriptions separately. The note distinguishes the numbering of the psalm from a claim about authorial intent.
 - In scene 10, change channels, turn the television off, and read the closing reflection. **Завершить** opens the editing table. **Начать заново** clears the answer, bookmarks and permission to show later acts.
 
-The editing table pairs original illustrations only when both viewpoints are available. Swipe the strip or use the arrow keys to select a pair. Open either frame to visit its exact viewpoint and choose **К монтажной** to return. You can unlock each act in turn or explicitly choose **Открыть весь разбор с финалом** at the first prompt.
+The editing table includes up to five pairs of original illustrations. Each appears once both viewpoints are available. **Право советовать** puts the bottle and the lens side by side. Swipe the strip or use the arrow keys to select a pair. Open either frame to visit its exact viewpoint and choose **К монтажной** to return. You can unlock each act in turn or explicitly choose **Открыть весь разбор с финалом** at the first prompt.
+
+The deck plays eight short optical transitions in either direction. The ship cuts directly to the empty seat. Each transition uses the two local model renders, releasing the previous WebGL scene before the next one starts. A key, touch, tab switch or resize interrupts the effect. Index jumps, history, shared links, reduced motion and static mode skip it altogether.
 
 The arrow keys change viewpoints and move between scenes. Escape closes a panel. **Читать глубже** remembers the selected chapter length, expanded notes and scroll position when dismissed. The chapter link opens the original section at the permitted spoiler level.
 
@@ -60,6 +62,7 @@ node scripts/movie/verify.mjs
 node scripts/movie/montage.mjs
 node scripts/movie/contrast.mjs
 node scripts/movie/visual.mjs
+node scripts/movie/optics.mjs
 ```
 
 Restart the server with `DMR_FILM_STILLS_ENABLED=false` and run `node scripts/movie/verify.mjs --without-stills`. The visual run expects stills enabled. The scripts use the ignored `.audit-build/movie/` folder for local visual review. Keep captures local, particularly those containing film stills.

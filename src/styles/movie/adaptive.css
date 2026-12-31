@@ -130,14 +130,6 @@
   .movieReader .art .volume {
     height: clamp(180px, min(62vw, 29svh), 345px);
   }
-  .movieReader .art.plate {
-    margin: 12px 0 5px;
-  }
-  .movieReader .art.plate .volume {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3/2;
-  }
   .movieReader .art figcaption {
     min-height: 64px;
     margin: 0;
@@ -146,10 +138,6 @@
   .movieReader .art .origin {
     font-size: 0.625rem;
     letter-spacing: 0.065em;
-  }
-  .movieReader .art.plate figcaption {
-    min-height: 16px;
-    margin-top: 10px;
   }
   .movieReader .inspect {
     font-size: 0.75rem;
@@ -219,9 +207,6 @@
   }
   .movieReader .cut h2 {
     font-size: 1.6rem;
-  }
-  .movieReader .art.plate figcaption:has(button) {
-    min-height: 64px;
   }
   .movieReader .frame {
     align-items: center;

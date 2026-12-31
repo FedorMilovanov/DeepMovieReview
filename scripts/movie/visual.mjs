@@ -66,7 +66,7 @@ try {
       await p.locator(".contents button").nth(i).click();
       if ([1, 2, 4, 9].includes(i)) await p.locator(".gate .forward").click();
       await p.locator('[data-part="' + i + '"]').waitFor();
-      if ([1, 2, 3, 4, 5, 7, 9].includes(i)) await p.waitForSelector(".art[data-live=true]");
+      await p.waitForSelector(".art[data-live=true]");
     };
     await p.waitForSelector(".art[data-live=true]");
     await shot("new");
@@ -111,9 +111,13 @@ try {
     }
     await choose(6);
     await shot("decision");
-    await p.locator(".script .look").nth(1).click();
+    await turnAndRelease("vessel");
+    await p.locator(".vessel .inspect:not(.pairAction)").click();
     await p.locator(".answers button").last().click();
     await shot("reply");
+    await p.locator(".script .look").last().click();
+    await p.waitForTimeout(1400);
+    await shot("atSea");
     await choose(7);
     await shot("seats");
     await turnAndRelease("seat");
@@ -124,6 +128,12 @@ try {
     }
     await choose(8);
     await shot("study");
+    await turnAndRelease("mirror");
+    for (const n of ["psalm", "reflection"]) {
+      await p.locator(".mirror .inspect:not(.pairAction)").click();
+      await p.waitForTimeout(900);
+      await shot(n);
+    }
     await p.locator(".pairAction").click();
     await p.locator(".cut .look").last().click();
     await p.locator(".stillDetail").click();

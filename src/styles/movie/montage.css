@@ -6,12 +6,12 @@
 .movieReader .hall-seat .set {
   background: radial-gradient(ellipse at 70% 40%, #884934 0%, #3b2021 39%, #0c0f13 74%);
 }
-.movieReader :is(.hall-kitchen, .hall-seat) .set img {
+.movieReader :is(.hall-kitchen, .hall-seat, .hall-vessel, .hall-mirror) .set img {
   filter: blur(19px) saturate(0.72);
   opacity: 0.34;
   transform: scale(1.12);
 }
-.movieReader :is(.seat, .kitchen) .volume:before {
+.movieReader :is(.seat, .kitchen, .vessel, .mirror) .volume:before {
   content: "";
   pointer-events: none;
   position: absolute;
@@ -306,7 +306,7 @@
   .movieReader .over .returnToPair {
     font-size: 0.76rem;
   }
-  .movieReader :is(.seat, .kitchen) .inspect {
+  .movieReader :is(.seat, .kitchen, .vessel, .mirror) .inspect {
     font-size: 0.69rem;
     padding-inline: 0.57rem;
   }
@@ -394,7 +394,8 @@
   .movieReader .panel:is(.end, .montage) .paper {
     padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
   }
-  .movieReader .splice, .movieReader .afterShow {
+  .movieReader .splice,
+  .movieReader .afterShow {
     margin-top: 0.4rem;
   }
   .movieReader .contactHint {

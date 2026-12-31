@@ -632,10 +632,10 @@ export function mountKitchen(canvas: HTMLCanvasElement, onLost: () => void) {
     else if (Math.abs(delta) > 0.0001 || pitch !== target.pitch || power !== target.light)
       frame = requestAnimationFrame(tick);
   }
-  function focus(index: number) {
+  function focus(index: number, immediate = false) {
     if (!Number.isInteger(index) || !poses[index]) return;
     active = index;
-    turn(0, false);
+    turn(0, immediate);
   }
   function settle() {
     turn(0, true);

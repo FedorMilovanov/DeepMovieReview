@@ -549,7 +549,7 @@ export function mountTheatre(canvas: HTMLCanvasElement, onLost: () => void) {
     draw();
   }
   let drag: { id: number; x: number; yaw: number } | null = null;
-  function focus(index: number) {
+  function focus(index: number, immediate = false) {
     if (!alive || !Number.isInteger(index) || index < 0 || index >= angles.length) return;
     drag = null;
     cancelAnimationFrame(raf);
@@ -562,7 +562,7 @@ export function mountTheatre(canvas: HTMLCanvasElement, onLost: () => void) {
       draw();
       return;
     }
-    turn(start);
+    turn(immediate ? start + 1050 : start);
   }
   function down(e: PointerEvent) {
     if (!e.isPrimary || e.button !== 0) return;

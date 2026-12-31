@@ -447,11 +447,18 @@ export function mountGlobe(canvas: HTMLCanvasElement, onLost: () => void) {
   observer.observe(canvas);
   resize();
   return {
-    focus(index: number) {
+    focus(index: number, immediate = false) {
       const target = index === 1 ? suva[0] : index === 2 ? 214 : 145;
       goalLon = target + 360 * Math.round((lon - target) / 360);
       goalLat = index === 1 ? suva[1] : index === 2 ? -7 : -5;
       goalZoom = index === 1 ? 1.36 : index === 2 ? 0.91 : 1;
+      if (immediate) {
+        lon = goalLon;
+        lat = goalLat;
+        zoom = goalZoom;
+        draw();
+        return;
+      }
       schedule();
     },
     dispose() {

@@ -25,8 +25,9 @@ for (const [i, l] of levels.entries()) {
   assert.match(r.headers.get("cache-control"), /no-store/);
   const ed = await r.json();
   assert.equal(ed.stops.length, [1, 2, 4, 9, 10][i]);
-  assert.equal(ed.joins.length, [0, 1, 1, 3, 4][i]);
-  if (i < 3) assert.doesNotMatch(JSON.stringify(ed.joins), /Лишний|Фиджи/);
+  assert.equal(ed.joins.length, [0, 1, 1, 4, 5][i]);
+  if (i < 3) assert.doesNotMatch(JSON.stringify(ed.joins), /Лишний|Фиджи|советовать/);
+  if (i < 3) assert.doesNotMatch(JSON.stringify(ed), /objects\/(vessel|mirror)/);
   if (i < 4) assert.doesNotMatch(JSON.stringify(ed.joins), /Погасить/);
   for (const { points } of ed.joins) {
     assert.equal(points.length, 2);

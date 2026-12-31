@@ -1,10 +1,11 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import { playSplice, type Splice } from "./optics";
 import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
 import type { Edition } from "@/data/movie/project";
 
 type Visual = {
   dispose: () => void;
-  focus: (index: number) => void;
+  focus: (index: number, immediate?: boolean) => void;
   turn?: (angle: number, immediate: boolean) => void;
 };
 type Kind = Edition["stops"][number]["object"];
@@ -16,7 +17,7 @@ async function prepare(kind: Kind) {
       const model = mountLamp(canvas, lost);
       return {
         dispose: model.dispose,
-        focus: (i) => model.pose(lampPoses[i], i === 1, false),
+        focus: (i, immediate = false) => model.pose(lampPoses[i], i === 1, immediate),
         turn: (a, now) => model.pose(a, false, now),
       };
     };
@@ -28,9 +29,12 @@ async function prepare(kind: Kind) {
   if (kind === "globe") return (await import("./scene/globe")).mountGlobe;
   if (kind === "kitchen") return (await import("./scene/kitchen")).mountKitchen;
   if (kind === "seat") return (await import("./scene/seat")).mountSeat;
+  if (kind === "mirror") return (await import("./scene/mirror")).mountMirror;
+  if (kind === "vessel") return (await import("./scene/vessel")).mountVessel;
   throw Error("No 3D surface");
 }
 export function Art({
+  splice,
   part,
   view,
   images,
@@ -40,6 +44,7 @@ export function Art({
   reply,
   respond,
 }: {
+  splice: Splice | null;
   compare: () => void;
   reply: number | null;
   respond: (i: number) => void;
@@ -50,22 +55,38 @@ export function Art({
   select: (n: number) => void;
 }) {
   const kind = part.object;
-  const { ambientMedia, backend, forcedColors, reportRendererFailure } = useExperienceQuality();
+  const { ambientMedia, backend, forcedColors, reducedMotion, reportRendererFailure } =
+    useExperienceQuality();
   const enabled =
-    ambientMedia && backend !== "unknown" && backend !== "none" && !forcedColors && kind !== "plate";
+    ambientMedia && backend !== "unknown" && backend !== "none" && !forcedColors && !reducedMotion;
   const [delivery, setDelivery] = useState<"static" | "live" | "lost">("static");
+  if (!enabled && delivery === "live") setDelivery("static");
   const viewAtStart = useRef(view);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const print = useRef<HTMLImageElement>(null);
+  const exposure = useRef<ReturnType<typeof playSplice>>(null);
+  const arrival = useRef(enabled ? splice : null);
   const model = useRef<Visual | null>(null);
   const angle = useRef(lampPoses[view]);
   const drag = useRef<{ x: number; angle: number; pid: number; moved: boolean } | null>(null);
-  const tabletop = kind === "kitchen" || kind === "seat";
+  const tabletop = kind === "kitchen" || kind === "seat" || kind === "vessel" || kind === "mirror";
   const current = part.cues[view];
   const image = images[current.img];
   const spin = (delta: number, instant = false) => {
     angle.current += delta;
     model.current?.turn?.(angle.current, instant);
   };
+  // The keyed stage owns the splice. Opening a dialog or enabling motion
+  // partway through a shot must never replay it.
+  useLayoutEffect(() => {
+    if (!arrival.current || !print.current) return;
+    const film = playSplice(print.current, arrival.current);
+    exposure.current = film;
+    return () => film?.finish();
+  }, []);
+  useLayoutEffect(() => {
+    if (!enabled || paused || !splice) exposure.current?.finish();
+  }, [enabled, paused, splice]);
   useEffect(() => {
     const target = canvas.current;
     if (!target || !enabled) return;
@@ -78,12 +99,23 @@ export function Art({
         reportRendererFailure("movie-" + kind);
       }
     };
-    prepare(kind)
-      .then((mount) => {
+    // Load code during the cut, defer synchronous GPU setup until the
+    // destination is visible. A late import never paints an obsolete pose.
+    const film = exposure.current;
+    const painted = film?.done.then(
+      () =>
+        new Promise<void>((resolve) => {
+          // The final poster should paint before even a slow GPU starts compiling.
+          if (closed || document.hidden) resolve();
+          else requestAnimationFrame(() => resolve());
+        }),
+    );
+    Promise.all([prepare(kind), painted])
+      .then(([mount]) => {
         if (closed) return;
         model.current = mount(target, lost);
         if (failed) return;
-        model.current.focus(viewAtStart.current);
+        model.current.focus(viewAtStart.current, true);
         setDelivery("live");
       })
       .catch(lost);
@@ -93,7 +125,7 @@ export function Art({
       model.current = null;
     };
   }, [enabled, kind, reportRendererFailure]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     viewAtStart.current = view;
     drag.current = null;
     angle.current = lampPoses[view];
@@ -113,47 +145,52 @@ export function Art({
     <figure className={"art " + kind} data-live={active} data-look={view}>
       <div className="volume">
         <picture>
-          <img key={current.img} className="print" src={image.src} alt={image.alt} draggable={false} />
-        </picture>
-        {kind !== "plate" && (
-          <canvas
-            key={String(enabled)}
-            ref={canvas}
-            aria-hidden="true"
-            onPointerDown={(e) => {
-              if (!model.current?.turn || !e.isPrimary || e.button !== 0) return;
-              e.currentTarget.setPointerCapture(e.pointerId);
-              drag.current = {
-                x: e.clientX,
-                angle: tabletop ? 0 : angle.current,
-                pid: e.pointerId,
-                moved: false,
-              };
-            }}
-            onPointerMove={(e) => {
-              const start = drag.current;
-              if (!start || start.pid !== e.pointerId) return;
-              const dx = e.clientX - start.x;
-              if (!start.moved && Math.abs(dx) < 5) return;
-              start.moved = true;
-              const degrees = (300 * dx) / e.currentTarget.clientWidth;
-              angle.current = start.angle + (tabletop ? degrees : -degrees);
-              model.current?.turn?.(angle.current, true);
-            }}
-            onPointerUp={(e) => {
-              const start = drag.current;
-              if (!start || start.pid !== e.pointerId) return;
-              drag.current = null;
-              if (!start.moved) select(tabletop ? (view + 1) % 3 : view === 1 ? 0 : 1);
-              else if (tabletop) model.current?.focus(view);
-            }}
-            onLostPointerCapture={(e) => {
-              if (drag.current?.pid !== e.pointerId) return;
-              drag.current = null;
-              if (tabletop) model.current?.focus(view);
-            }}
+          <img
+            ref={print}
+            key={current.img}
+            className="print"
+            src={image.src}
+            alt={image.alt}
+            draggable={false}
           />
-        )}
+        </picture>
+        <canvas
+          key={String(enabled)}
+          ref={canvas}
+          aria-hidden="true"
+          onPointerDown={(e) => {
+            if (!model.current?.turn || !e.isPrimary || e.button !== 0) return;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            drag.current = {
+              x: e.clientX,
+              angle: tabletop ? 0 : angle.current,
+              pid: e.pointerId,
+              moved: false,
+            };
+          }}
+          onPointerMove={(e) => {
+            const start = drag.current;
+            if (!start || start.pid !== e.pointerId) return;
+            const dx = e.clientX - start.x;
+            if (!start.moved && Math.abs(dx) < 5) return;
+            start.moved = true;
+            const degrees = (300 * dx) / e.currentTarget.clientWidth;
+            angle.current = start.angle + (tabletop ? degrees : -degrees);
+            model.current?.turn?.(angle.current, true);
+          }}
+          onPointerUp={(e) => {
+            const start = drag.current;
+            if (!start || start.pid !== e.pointerId) return;
+            drag.current = null;
+            if (!start.moved) select(tabletop ? (view + 1) % 3 : view === 1 ? 0 : 1);
+            else if (tabletop) model.current?.focus(view);
+          }}
+          onLostPointerCapture={(e) => {
+            if (drag.current?.pid !== e.pointerId) return;
+            drag.current = null;
+            if (tabletop) model.current?.focus(view);
+          }}
+        />
       </div>
       <figcaption>
         {kind === "lamp" && (
@@ -208,11 +245,15 @@ export function Art({
             {["Переключить канал", "Выключить телевизор", "Вернуть эфир"][view]}　⏻
           </button>
         )}
-        {tabletop && (
+        {tabletop && part.prompt?.view !== view && (
           <button type="button" className="inspect" onClick={() => select((view + 1) % 3)}>
             {kind === "kitchen"
               ? ["К зрителю", "За этикетку", "К столу"][view]
-              : ["Сесть рядом", "Поднять сиденье", "На своё место"][view]}
+              : kind === "seat"
+                ? ["Сесть рядом", "Поднять сиденье", "На своё место"][view]
+                : kind === "vessel"
+                  ? ["К горлышку", "", "К началу бури"][view]
+                  : ["Открыть книгу", "Взглянуть в зеркало", "К объективу"][view]}
           </button>
         )}
         {(kind === "theatre" || kind === "projector") && (
@@ -225,7 +266,8 @@ export function Art({
           </button>
         )}
         {part.prompt?.view === view ? (
-          <div className="answers" role="group" aria-label={part.prompt.question}>
+          <div className="answers" role="group" aria-labelledby="movie-question">
+            <span id="movie-question">{part.prompt.question}</span>
             {part.prompt.answers.map((answer, i) => (
               <button
                 type="button"
@@ -248,11 +290,13 @@ export function Art({
         <span className="origin">
           {kind === "kitchen" && view === 2
             ? "Объектив за этикеткой — образ автора"
-            : active
-              ? "Авторская 3D-сцена"
-              : kind === "plate"
-                ? "Редакционная иллюстрация"
-                : "Авторская иллюстрация"}
+            : kind === "vessel" && view === 1
+              ? "Можно пропустить и идти дальше"
+              : kind === "mirror" && view === 2
+                ? "Отражение зала — образ автора"
+                : active
+                  ? "Авторская 3D-сцена"
+                  : "Авторская иллюстрация"}
         </span>
       </figcaption>
     </figure>

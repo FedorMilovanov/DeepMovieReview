@@ -406,11 +406,18 @@ export function mountProjector(
     cancelAnimationFrame(frame);
     frame = 0;
   }
-  function focus(index: number) {
+  function focus(index: number, immediate = false) {
     if (!alive || !Number.isInteger(index) || index < 0 || index >= angles.length) return;
     stop();
     active = index;
     end();
+    if (immediate) {
+      yaw = angles[index];
+      zoom = scale[index];
+      distance = index === 0 ? 0 : 5.23;
+      paint();
+      return;
+    }
     const a = yaw,
       b = zoom,
       start = performance.now(),
