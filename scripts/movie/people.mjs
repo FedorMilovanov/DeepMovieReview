@@ -169,7 +169,7 @@ try {
     await p.locator(".passage[open]").waitFor();
     await escape();
     await p.locator(".menu").click();
-    await p.locator(".contents button").last().click();
+    await p.locator(".contents button:has(.sceneName)").last().click();
     await p.locator(".hall[data-part='9'] .script .look").last().click();
     await p.locator(".deck .forward").click();
     await p.locator(".afterShow .peopleLink").click();

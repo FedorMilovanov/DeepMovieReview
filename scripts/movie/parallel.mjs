@@ -71,7 +71,7 @@ try {
       await ready();
       assert.match(await page.locator(".observatoryIntro").innerText(), /красной черты/);
       await check("redline");
-      await page.locator(".observatoryActions button").click();
+      await page.locator(".observatoryActions button.movieWatchLink").click();
       await page.locator(".firstAct .parallelSteps button").last().click();
       assert.match(await page.locator(".firstAct h3").innerText(), /рисковать/);
       await check("race");
