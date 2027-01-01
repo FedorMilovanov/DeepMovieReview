@@ -1,3 +1,4 @@
+import { portraitIndex } from "./long-portraits";
 import { readerSource } from "./reader-source";
 import { filmStillsServable } from "@/data/site-config";
 import { projectArticleSections } from "@/lib/film-article";
@@ -208,6 +209,7 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
       detail.refs.forEach(check);
     }
   }
+  const essays = portraitIndex(slug);
   const people = cast.map((c) => {
     const note = level === "FULL" ? portraits[c.id] : undefined;
     const motive = note && motives[c.id];
@@ -219,7 +221,9 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
       if (!view.evidence.length) throw Error("Unsupported reading: " + c.id);
       view.evidence.forEach(check);
     }
-    return { id: c.id, name: c.name.split(" / ")[0], portrait };
+    const essay = essays.find(item => item.character === c.id);
+    return { id: c.id, name: c.name.split(" / ")[0], portrait,
+      essay: essay && "/films/" + slug + "/heroes/" + essay.person };
   });
   return {
     slug,

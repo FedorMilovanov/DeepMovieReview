@@ -1,3 +1,4 @@
+import { portraitIndex } from "@/data/movie/long-portraits";
 import { ArticleCinema } from "./article-cinema";
 import { BridgeMeeting, CharacterGallery, SceneInvitation } from "./scene-invitation";
 import { hasScreening, publication } from "@/data/movie/project";
@@ -427,6 +428,7 @@ export function ArticleView({
   const nextSection = article.sections[visibleSections.length];
   const readingMinutes = articleReadingMinutes(article, projection);
   const complete = hiddenSections === 0;
+  const essays = portraitIndex(filmSlug);
   const book = hasScreening(filmSlug) ? publication() : undefined;
   const readingSections = [
     ...visibleSections.map(({ id, number, heading }) => ({ id, number, heading })),
@@ -456,6 +458,7 @@ export function ArticleView({
         <div className="articleHeaderLinks">
           {filmSlug === "the-truman-show" && evidenceById?.has("truman-ev-light") && evidenceById.has("truman-ev-light-explanation") ? <Link href={diveHref}>Осмотреть прожектор ↗</Link> : null}
           <Link href={`/films/${filmSlug}/making`}>Как это снимали ↗</Link>
+          {essays.length > 0 && <a href={withSpoilerQuery(pathname + "/heroes", spoilerLevel)}>Герои и поступки ↗</a>}
           {complete && book && spoilerLevel === "FULL" && <a href="#movie-portraits">Герои ↓</a>}
         </div>
         </div>
@@ -484,6 +487,12 @@ export function ArticleView({
                   sessionInvite={sessionInvite} bondsInvite={bondsInvite}
                   describeMeasurement={describeMeasurement} evidenceById={evidenceById}
                   contextSourcesById={contextSourcesById} formatTimecode={formatTimecode} />
+                {essays.filter(item => item.anchor === block.id).map(item => (
+                  <a key={item.person} className="bridgeMeeting"
+                    href={withSpoilerQuery(pathname + "/heroes/" + item.person + "?from=article", spoilerLevel)}>
+                    <span>{item.name} · Герои и поступки</span>{item.title} <span aria-hidden="true">→</span>
+                  </a>
+                ))}
                 {sceneStudyEntry && sceneStudyEntry.anchorBlockId === block.id ? (
                   <StudyEntry href={sceneStudyEntry.href} title={sceneStudyEntry.title} standfirst={sceneStudyEntry.standfirst} />
                 ) : null}

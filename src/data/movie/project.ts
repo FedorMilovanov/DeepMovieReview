@@ -52,7 +52,8 @@ export function publication() {
 }
 export type Publication = ReturnType<typeof publication>;
 // Margin notes belong to viewpoints. Empty cells leave a shot alone.
-const conversations: Record<string, string[]> = {
+type Conversation = string | { key: string; label: string; moment: number };
+const conversations: Record<string, Conversation[]> = {
   method: ["morning", "morning", "morning"],
   machine: ["", "", "morning"],
   cast: ["album", "beach", "beach"],
@@ -60,21 +61,22 @@ const conversations: Record<string, string[]> = {
   props: ["kitchen", "album", ""],
   craft: ["morning", "", "power"],
   decision: ["power", "power*", "power"],
-  morality: ["kitchen", "friend*", "power"],
+  morality: ["kitchen", { key: "friend", label: "Марлон", moment: 1 }, "power"],
   biblical: ["power", "", ""],
   verdict: ["morning", "power", "morning"],
 };
 function marginalia(section: string, view: number, level: SpoilerLevel) {
   const ref = conversations[section]?.[view];
   if (!ref) return;
-  const meeting = homeMeetings.find((m) => m.key === ref.replace("*", ""));
-  if (!meeting) throw Error("Unknown character study: " + ref);
+  const key = typeof ref === "string" ? ref.replace("*", "") : ref.key;
+  const meeting = homeMeetings.find((m) => m.key === key);
+  if (!meeting) throw Error("Unknown character study: " + key);
   if (!canRevealSpoiler(level, meeting.level)) return;
-  const citation = ref.endsWith("*")
+  const citation = typeof ref === "string" && ref.endsWith("*")
     ? meeting.passage?.ref.replace("Ефесянам", "Еф.").replace("Марк", "Мк.")
     : undefined;
   const names = meeting.sides.map((s) => s[1]).join(" и ");
-  return { key: meeting.key, names, citation };
+  return { key, names, citation, ...(typeof ref !== "string" && { label: ref.label, moment: ref.moment }) };
 }
 export function scenePrint(kind: (typeof score)[number]["object"], view: number) {
   return `/movie/objects/${kind === "lamp" ? "sirius" : kind}${view || ""}.webp`;

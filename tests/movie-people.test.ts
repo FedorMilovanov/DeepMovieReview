@@ -5,6 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { essayHash, parseEssayHash, withView } from "@/lib/movie/bookmark";
 import { projectParallel } from "@/data/movie/parallel";
+import { portraitIndex, portraitReading } from "@/data/movie/long-portraits";
 import { projectPeople } from "@/data/movie/people";
 import { project } from "@/data/movie/project";
 import { getFilmPackageBySlug } from "@/data/film-registry";
@@ -16,6 +17,37 @@ import { motives } from "@/data/movie/motives";
 
 const film = "the-truman-show";
 const draft = "the-fast-and-the-furious";
+
+test("a cover is independent of the protected portrait and only finished manuscripts have an address", () => {
+  assert.deepEqual(portraitIndex(draft), []);
+  assert.equal(portraitReading(film, "meryl", "FULL"), undefined);
+  assert.equal(portraitReading(draft, "marlon", "FULL"), undefined);
+  const card = portraitIndex(film).find(item => item.person === "marlon")!;
+  assert.equal("chapters" in card, false);
+  const article = getFilmPackageBySlug(film)!.article!;
+  assert(article.sections.some(section => section.blocks.some(block => block.id === card.anchor)));
+  for (const level of SPOILER_LEVELS) {
+    const item = portraitReading(film, card.person, level)!;
+    const cast = projectPeople(film, level, false)!;
+    assert(item.chapters.every(ch => canRevealSpoiler(level, ch.level)));
+    if (!canRevealSpoiler(level, "MAJOR")) {
+      assert.deepEqual(item.next, { id: "evening", level: "MAJOR" });
+      assert.doesNotMatch(JSON.stringify(item), /truman-ev-|даёт слово|встречи с отцом/);
+      continue;
+    }
+    assert.equal(item.next, undefined);
+    assert.equal(cast.people.find(c => c.id === card.character)?.essay, "/films/" + film + "/heroes/marlon");
+    const visits = item.chapters.flatMap(ch => ch.paragraphs.flatMap(block =>
+      typeof block === "object" && "meeting" in block ? [block.meeting] : []));
+    assert.deepEqual(visits, [0, 1, 2]);
+    assert(visits.every(index => cast.moments?.[index]));
+    for (const chapter of item.chapters) {
+      for (const block of chapter.paragraphs) {
+        if (typeof block === "object" && "reference" in block) assert(chapterUrl(block.reference));
+      }
+    }
+  }
+});
 
 test("a complete portrait can end with the author’s reading without a personal question or passage", () => {
   const { title, moment, reading, caution, evidence, other } = projectPeople(film, "FULL", false)!.people[0].portrait!;
@@ -145,11 +177,15 @@ test("the selected marginal references lead to the matching permitted readings",
       if (n.citation)
         assert.equal(n.citation, m.passage?.ref.replace("Ефесянам", "Еф.").replace("Марк", "Мк."));
     }
-    if (l === "FULL")
-      assert.deepEqual(
-        notes.filter((n) => n?.citation).map((n) => n!.key),
-        ["power", "friend"],
-      );
+    if (l === "FULL") {
+      assert.deepEqual(notes.filter(n => n?.citation).map(n => n!.key), ["power"]);
+      const bridge = edition.stops[7].cues[1].conversation;
+      assert.equal(bridge?.key, "friend");
+      assert.equal(bridge?.label, "Марлон");
+      assert.equal(bridge?.moment, 1);
+      assert.equal(bridge?.citation, undefined);
+      assert.equal(meet.find(m => m.key === "friend")?.passage?.ref, "Ефесянам 4:20–25");
+    }
   }
 });
 test("a draft profile must not disclose what happens in the final act", () => {

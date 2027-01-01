@@ -462,13 +462,11 @@ export function Screen({
               <button
                 className="sideReading"
                 aria-label={
-                  cue.conversation.citation
-                    ? cue.conversation.citation + " · " + cue.conversation.names
-                    : "Герои и выбор · " + cue.conversation.names
+                  (cue.conversation.citation ?? "Герои и выбор") + " · " + cue.conversation.names
                 }
                 onClick={() => setConversation("here")}
               >
-                {cue.conversation.citation ?? "Герои"}
+                {cue.conversation.label ?? cue.conversation.citation ?? "Герои"}
               </button>
             )}
             <button onClick={() => setPanel("reading")}>
@@ -545,6 +543,7 @@ export function Screen({
           slug={book.slug}
           level={SPOILER_LEVELS[access]}
           meeting={cue.conversation?.key}
+          moment={cue.conversation?.moment}
           passage={!!cue.conversation?.citation && conversation === "here"}
           directory={conversation === "directory"}
           close={() => setConversation(null)}

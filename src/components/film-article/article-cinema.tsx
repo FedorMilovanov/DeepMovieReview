@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { readingPlace } from "./reading-place";
 import { createPortal } from "react-dom";
 import type { Publication } from "@/data/movie/project";
-import { SPOILER_LEVELS, type SpoilerLevel } from "@/lib/spoilers";
+import { canRevealSpoiler, SPOILER_LEVELS, type SpoilerLevel } from "@/lib/spoilers";
 import { parseStudyHash } from "@/lib/movie/bookmark";
 import { watchPath } from "@/lib/movie-path";
 import type { CinemaStage, Destination } from "./cinema-stage";
@@ -23,7 +23,9 @@ function destination(link: HTMLAnchorElement, book: Publication, level: SpoilerL
   const study = parseStudyHash(link.hash);
   if (!study || study.slug !== book.slug) return null;
   if ("person" in study && level === "FULL") return { person: study.person };
-  if ("key" in study && study.key === "friend") return { meeting: study.key };
+  if ("key" in study && study.key === "friend" && canRevealSpoiler(level, "MAJOR")) {
+    return { meeting: study.key, moment: study.moment, side: study.side, backstage: study.backstage };
+  }
   return null;
 }
 

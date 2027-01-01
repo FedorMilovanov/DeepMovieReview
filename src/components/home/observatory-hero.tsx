@@ -40,12 +40,14 @@ const opening = {
 
 export function ObservatoryHero({
   artwork,
+  portraits,
   preview,
   prints,
   films,
   issue,
 }: {
   artwork: ObservatoryArtwork;
+  portraits?: React.ReactNode;
   preview?: CoverReelEntry[];
   prints?: Record<string, string>;
   films: CoverReelEntry[];
@@ -128,6 +130,7 @@ export function ObservatoryHero({
     <>
       <Prologue artwork={artwork} motion={motion && documentVisible} covered={!!(people || linked || reading)} articles={!preview} />
       <FilmSelection offline={!!preview} onRead={openEssay} films={reel} motion={motion && documentVisible} />
+      {portraits}
       <section
         ref={root}
         className="observatoryHero"

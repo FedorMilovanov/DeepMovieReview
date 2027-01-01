@@ -234,6 +234,7 @@
  .siteMenuFallback nav { background:var(--instrument-base); }
 }
 @media (max-width:360px) {
+ .siteHeader:has(.readingOutlineTrigger) { padding-inline:max(.625rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
  .siteHeader .menuButton { font-size:.66rem; padding:.5rem; gap:.25rem; }
  .siteHeader .menuButton svg { width:14px; }
 }

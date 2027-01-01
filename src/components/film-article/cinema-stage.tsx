@@ -10,7 +10,7 @@ import "@/styles/movie/fonts.css";
 import "@/styles/movie.css";
 
 type Scene = { part: number; view: number };
-export type Destination = Scene | { person: string } | { meeting: string };
+export type Destination = Scene | { person: string } | { meeting: string; moment: number; side: number; backstage?: boolean };
 type StageProps = {
   book: Publication;
   level: SpoilerLevel;
@@ -72,7 +72,7 @@ export function CinemaStage({ book, level, target, scene, close, visit }: StageP
   const point = direct ? target : scene;
   return <>
     {!direct && <People slug={book.slug} level={level} close={close} visit={visit}
-      meeting={"meeting" in target ? target.meeting : undefined}
+      {...("meeting" in target ? target : {})}
       initialPerson={"person" in target ? target.person : undefined} />}
     {point && <SceneVisit book={book} level={level} point={point} close={close} nested={!direct} />}
   </>;

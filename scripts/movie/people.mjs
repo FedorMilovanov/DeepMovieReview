@@ -257,7 +257,10 @@ try {
     await p.locator(".menu").click();
     await p.locator(".contents button:has(.sceneName)").nth(7).click();
     await p.locator(".hall[data-part='7'] .script .look").nth(1).click();
-    await p.locator(".sideReading").filter({ hasText: "Еф." }).click();
+    await p.locator(".sideReading").filter({ hasText: "Марлон" }).click();
+    await p.locator(".passage summary").waitFor();
+    assert.equal(await p.locator(".passage[open]").count(), 0);
+    await p.locator(".passage summary").click();
     await p.locator(".passage[open]").waitFor();
     assert.equal(await track.nth(1).getAttribute("aria-pressed"), "true");
     assert.equal(await p.locator(".passage a").getAttribute("rel"), "noopener noreferrer");

@@ -259,3 +259,17 @@ body dialog.encounters .portraitEvidence h4 {
     fill: ButtonText;
   }
 }
+
+.portraitEssay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .85rem;
+  align-items: baseline;
+  padding-block: .9rem;
+  margin-top: .75rem;
+  min-height: 44px;
+  color: #efd2a1;
+  border-top: 1px solid #e8cba14a;
+  text-underline-offset: .24em;
+}
+.portraitEssay small { color: #d3d5d4; font-size: .85rem; }

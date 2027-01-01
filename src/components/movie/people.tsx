@@ -6,7 +6,7 @@ import { ConversationStage } from "./conversation-stage";
 import type { PeopleStudy } from "@/data/movie/people";
 import type { Motive } from "@/data/movie/motives";
 import { watchPath } from "@/lib/movie-path";
-import { spoilerLevelName, type SpoilerLevel } from "@/lib/spoilers";
+import { withSpoilerQuery, spoilerLevelName, type SpoilerLevel } from "@/lib/spoilers";
 import { loadPeople } from "./load-people";
 import { DoubleFrame } from "./double-frame";
 import { MomentLens } from "./moment-lens";
@@ -183,7 +183,7 @@ function Evidence({ study, ids, selected }: {
 export function People({
   slug,
   level = "NONE",
-  meeting,
+  meeting, moment, side: initialSide, backstage: initialBackstage,
   destination,
   passage,
   directory = false,
@@ -194,6 +194,9 @@ export function People({
   slug: string;
   level?: SpoilerLevel;
   meeting?: string;
+  moment?: number;
+  side?: number;
+  backstage?: boolean;
   destination?: StudyBookmark;
   passage?: boolean;
   directory?: boolean;
@@ -204,7 +207,8 @@ export function People({
   const [trail, setTrail] = useState<Target[]>([
     {
       slug, level, key: meeting, passage, person: initialPerson ?? (directory ? "first" : undefined),
-      landing: !!destination, moment: meeting === "friend" && passage ? 1 : 0,
+      landing: !!destination, moment: moment ?? 0,
+      side: initialSide, backstage: initialBackstage,
     },
   ]);
   const target = trail[trail.length - 1];
@@ -304,6 +308,15 @@ export function People({
   const place: StudyBookmark | undefined = person
     ? { slug: target.slug, person: person.id, reverse: target.reverse }
     : frame && { slug: target.slug, key: frame.key, moment: index, side, backstage: backstage || undefined };
+  const author = person ?? (moments && study?.people.find(c => c.essay && frame?.sides.some(s => s.id === c.id)));
+  // Leave the live staging (including a nested screening, side and camera)
+  // untouched. The downloadable screening has no server routes.
+  const essay = author?.essay && study && typeof location !== "undefined" &&
+    location.protocol !== "file:" && !location.pathname.includes("/heroes/") ? (
+      <a className="portraitEssay" href={withSpoilerQuery(author.essay, study.level)} target="_blank" rel="noopener">
+        {author.name} · Читать портрет ↗ <small>В новой вкладке</small>
+      </a>
+    ) : null;
   const note = secondLook?.passage;
   const landingLevel = destination && study && destination.slug === study.slug
     ? "reconsider" in destination ? "MAJOR" : "person" in destination
@@ -477,6 +490,7 @@ export function People({
                         </aside>
                       </details>
                     )}
+                    {essay}
                     {place && <StudyLink key={"share-" + face} place={place} />}
                   </div>
                   <div className="portraitMoves" key={"links-" + person.id}>
@@ -691,6 +705,7 @@ export function People({
                         {previous?.reconsider && previous.slug === target.slug ? "Вернуться к своей оценке" : "Как сочувствие меняет мой взгляд?"} →
                       </button>
                     )}
+                    {essay}
                     {place && <StudyLink key={study.slug + frame.key + index + "-" + side + "-" + backstage} place={place} />}
                   </article>
                 </div>
