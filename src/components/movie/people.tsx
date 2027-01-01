@@ -9,6 +9,8 @@ import { spoilerLevelName, type SpoilerLevel } from "@/lib/spoilers";
 import { countershotPrint, loadPeople } from "./load-people";
 import { Modal } from "./modal";
 import { I } from "./icons";
+import { ChapterLink } from "@/components/scripture-text";
+import type { Passage } from "@/lib/scripture";
 
 function Stage({ angle }: { angle: number }) {
   const { ambientMedia, backend, forcedColors, reducedMotion, reportRendererFailure } =
@@ -62,7 +64,19 @@ type Target = {
   person?: string;
   side?: number;
   passage?: boolean;
+  moment?: number;
+  impression?: number;
 };
+
+function ReadingNote({ passage }: { passage: Passage }) {
+  return (
+    <div className="readingNote">
+      <p>{passage.context}</p>
+      <ChapterLink reference={passage.ref} label="Читать главу целиком ↗" />
+      <p className="application">{passage.application}</p>
+    </div>
+  );
+}
 const bridges: Record<string, string> = {
   morning: "Когда я становлюсь соучастником зрелища?",
   kitchen: "Что двое вправе знать друг о друге?",
@@ -174,17 +188,22 @@ export function People({
       : undefined;
   const portrait = person?.portrait;
   const side = target.side ?? 0;
-  const current = side === 0 ? undefined : frame?.sides[side - 1];
+  const moments = frame?.key === "friend" ? study?.moments : undefined;
+  const index = target.moment ?? 1;
+  const shot = moments?.[index] ?? frame;
+  const current = side === 0 ? undefined : shot?.sides[side - 1];
   const other = study?.people.find((c) => c.id === portrait?.other);
   const path = study && watchPath(study.slug);
   const linked = portrait?.scene;
   const partner = study?.partner;
   const bridge = frame && bridges[frame.key];
   const canRead = study?.level === "FULL";
-  const read = (id?: string) =>
-    go({ ...target, level: "FULL", person: id ?? "first", side: 0, passage: false });
+  const read = (id?: string) => go({ slug: target.slug, level: "FULL", person: id ?? "first" });
+  function revise(changes: Partial<Target>) {
+    setTrail((old) => [...old.slice(0, -1), { ...old[old.length - 1], ...changes }]);
+  }
   function setAngle(next: number) {
-    setTrail((old) => [...old.slice(0, -1), { ...target, side: next }]);
+    revise({ side: next });
   }
   const required = frame && partner?.levels[frame.key];
   const known = pages.find((p) => p.slug === partner?.slug && p.encounters.some((m) => m.key === frame?.key));
@@ -205,7 +224,7 @@ export function People({
   return (
     <Modal label="Герои и выбор" variant="encounters" close={close} toolbar={toolbar}>
       <section ref={box} className="encounterBody">
-        {!study || !frame ? (
+        {!study || !frame || !shot ? (
           <div className="castWaiting" role="status">
             {failure ? (
               <>
@@ -256,11 +275,13 @@ export function People({
                   <p>{portrait.moment}</p>
                   <p>{portrait.reading}</p>
                   <p className="qualification">{portrait.caution}</p>
-                  <aside>
-                    <h3>{portrait.scripture}</h3>
-                    <p>{portrait.context}</p>
-                    <p className="portraitQuestion">{portrait.reflection}</p>
-                  </aside>
+                  {portrait.passage && (
+                    <aside>
+                      <h3>{portrait.passage.ref}</h3>
+                      <ReadingNote passage={portrait.passage} />
+                    </aside>
+                  )}
+                  <p className="portraitQuestion">{portrait.reflection}</p>
                   <Evidence study={study} ids={portrait.evidence} />
                   <div className="portraitMoves">
                     {study.encounters
@@ -330,8 +351,29 @@ export function People({
                             ? "Без спойлеров"
                             : "По ходу фильма"}
                     </p>
-                    <h2 tabIndex={-1}>{frame.title}</h2>
-                    <p>{frame.lead}</p>
+                    {moments && (
+                      <div
+                        className="storyTrack"
+                        role="group"
+                        aria-label="Дружба Трумана и Марлона. Выберите момент"
+                      >
+                        {moments.map((m, i) => (
+                          <button
+                            type="button"
+                            key={m.time}
+                            aria-pressed={i === index}
+                            onClick={() => revise({ moment: i, passage: false })}
+                          >
+                            <time>{m.time}</time>
+                            {m.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    <div aria-live="polite">
+                      <h2 tabIndex={-1}>{shot.title}</h2>
+                      <p>{shot.lead}</p>
+                    </div>
                     <div aria-live="polite" aria-atomic="true" className="witnessLine">
                       {current ? (
                         <>
@@ -339,16 +381,54 @@ export function People({
                           <p>{current.text}</p>
                         </>
                       ) : (
-                        <p className="portraitQuestion">{frame.question}</p>
+                        <p className="portraitQuestion">{shot.question}</p>
                       )}
                     </div>
-                    {frame.passage && (
-                      <details className="passage" key={study.slug + frame.key} open={target.passage}>
-                        <summary>{frame.passage[0]} · Взгляд Писания</summary>
-                        <p>{frame.passage[1]}</p>
+                    {moments && index === 0 && (
+                      <div className="firstLook" role="group" aria-label="Что вы заметили первым?">
+                        <h3>Что вы заметили первым?</h3>
+                        {["Близость", "Рекламу", "И то и другое"].map((label, i) => (
+                          <button
+                            key={i}
+                            type="button"
+                            aria-pressed={target.impression === i}
+                            onClick={() => revise({ impression: target.impression === i ? undefined : i })}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    {moments && index === 2 && target.impression !== undefined && (
+                      <div className="memoryNote">
+                        <button type="button" onClick={() => revise({ moment: 0 })}>
+                          ← К первому разговору
+                        </button>
+                        <p>
+                          {
+                            [
+                              "На мосту вы прежде всего заметили близость. Меняет ли её смысл то, что за объятием отца и сына наблюдали в аппаратной?",
+                              "На мосту вы сразу заметили рекламу. Значит ли это, что и в объятии отца и сына вы видите только работу на камеру?",
+                              "На мосту вы увидели и близость, и рекламу. Могло ли шоу воспользоваться тем, что для самого Трумана по-настоящему дорого?",
+                            ][target.impression]
+                          }
+                        </p>
+                      </div>
+                    )}
+                    {shot.passage && (
+                      <details
+                        className="passage"
+                        key={study.slug + frame.key}
+                        open={target.passage}
+                        onToggle={({ currentTarget: note }) => {
+                          if (note.open) note.scrollIntoView({ block: "nearest", behavior: "instant" });
+                        }}
+                      >
+                        <summary>{shot.passage.heading} <span>{shot.passage.ref}</span></summary>
+                        <ReadingNote passage={shot.passage} />
                       </details>
                     )}
-                    <Evidence key={"e" + frame.key} study={study} ids={frame.refs} />
+                    <Evidence key={study.slug + frame.key + index} study={study} ids={shot.refs} />
                   </article>
                 </div>
                 <div className="castJunction">
@@ -361,7 +441,7 @@ export function People({
                           <button
                             type="button"
                             key={m.key}
-                            onClick={() => go({ ...target, key: m.key, side: 0, passage: false })}
+                            onClick={() => go({ slug: target.slug, level: target.level, key: m.key })}
                           >
                             {m.sides.map((s) => s.name).join(" и ")}
                             <span>{m.title}</span>
@@ -382,6 +462,20 @@ export function People({
                     )}
                   </div>
                   <div className="allPeople">
+                    {study.storyLevel && !study.moments && (
+                      <details className="storyInvite">
+                        <summary>Как меняется доверие?</summary>
+                        <p>Три эпизода о дружбе. Откроются события до середины фильма «{study.title}».</p>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            go({ slug: study.slug, level: study.storyLevel!, key: "friend", moment: 0 })
+                          }
+                        >
+                          К первому разговору →
+                        </button>
+                      </details>
+                    )}
                     {canRead ? (
                       <button type="button" onClick={() => read(current?.id ?? undefined)}>
                         {current?.id ? "Портрет · " + current.name : "Все портреты"} →

@@ -1,3 +1,4 @@
+import { ScriptureText } from "@/components/scripture-text";
 import { useState } from "react";
 import type { Edition } from "@/data/movie/project";
 import { pad, I } from "./icons";
@@ -168,7 +169,7 @@ export function Reading({
       <div key={String(long)}>
         {(long ? scene.manuscript : scene.prose).map((b) => (
           <div key={b.id} id={b.id}>
-            <p>{b.text}</p>
+            <p><ScriptureText text={b.text} references={b.scriptureRefs}/></p>
             {b.context.map((c) => (
               <a href={c.url} key={c.url} target="_blank" rel="noreferrer">
                 {c.label} ↗
@@ -196,6 +197,10 @@ export function Reading({
           </div>
         ))}
       </div>
+      {scene.aside && <details className="inlineNote gospelNote">
+        <summary>{scene.aside.label}</summary>
+        <p><ScriptureText text={scene.aside.text} references={scene.aside.scriptureRefs} /></p>
+      </details>}
       {scene.appraisal && (
         <section>
           <h3>Оценка редакции</h3>

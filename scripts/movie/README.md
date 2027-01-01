@@ -4,7 +4,7 @@
 
 ## Герои и выбор
 
-The studio opens a conversation without revealing the ending. Pick a chair or its caption. Each position changes what the reader knows and which question is at stake. The centre light restores the two-shot. Selected viewpoints have a short Scripture reading. In the kitchen, try **Граница**. The late portrait directory is also available from the closing montage. Follow someone back to their own scene or to the other person. Back keeps the selected perspective. Escape returns to the underlying reading.
+The studio opens a conversation without revealing the ending. Pick a chair or its caption. Each position changes what the reader knows and which question is at stake. The centre light restores the two-shot. Selected viewpoints have a short Scripture reading. Try **Место в зале → Друг** for the promise, or **Как меняется доверие?** in the opening conversation for three moments of friendship. The kitchen intentionally leaves the question open. A portrait may carry an editorial application and a link to the full chapter. No portrait requires a verse. The late portrait directory is also available from the closing montage. Follow someone back to their own scene or to the other person. Back keeps the selected perspective. Escape returns to the underlying reading.
 
 An alternate film is a separate choice. In preview, **Мэрил** leads to a question of trust in Mia's relationship with Brian. The other film opens at its own minimum disclosure level after consent. Public responses to `/api/movie-people/[slug]` omit unpublished entries, including their links. The self-contained HTML embeds all levels and both films for private review only.
 

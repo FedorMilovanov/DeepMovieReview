@@ -5627,7 +5627,8 @@ test("An aside may speak for the site's conviction, but never as a reading of th
   // Every Scripture reference is declared, appears verbatim, and is resolved by
   // the same prose rules as the rest of the article.
   const refs = aside.scriptureRefs ?? [];
-  assert.equal(refs.length >= 2, true);
+  assert.deepEqual(refs, ["Иоанн 8:31–36"]);
+  assert.match(aside.text, /пребывании в Его слове.*раб греха.*Освобождает Сын/);
   for (const ref of refs) assert.ok(aside.text.includes(ref), `${ref} appears in the text`);
 
   // Fail closed: the moment an aside starts citing the master, it stops being an
@@ -7402,7 +7403,9 @@ test("confirmed sail number and stern name do not prove authorial Psalm intent o
   assert.equal(direct.basis?.outcome, "seen");
   assert.equal(direct.basis?.observations, 3);
   assert.match(direct.observation, /139.*отдельно подтверждают кадры 4980–4982 с.*не доказывают намеренную отсылку/i);
-  assert.match(voice.text, /субтитрах.*не устанавливает говорящего или звучание.*если сцена подтвердит/i);
+  assert.match(voice.text, /субтитрах.*не устанавливает говорящего или звучание/i);
+  assert.doesNotMatch(voice.text, /Хорив|Второзаконие|говорит Бог/i);
+  assert.deepEqual(voice.scriptureRefs ?? [], []);
   assert.equal(pkg.evidence?.find((record) => record.id === "truman-ev-setting-sail")?.basis?.outcome, "seen");
   assert.equal(pkg.evidence?.find((record) => record.id === "truman-ev-dialog")?.basis?.material, "subtitle-track");
 

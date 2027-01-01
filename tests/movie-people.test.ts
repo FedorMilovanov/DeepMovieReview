@@ -1,3 +1,5 @@
+import { trumanDoorSession } from "@/data/films/the-truman-show-session";
+import { chapterUrl } from "@/lib/scripture";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { projectPeople } from "@/data/movie/people";
@@ -64,7 +66,7 @@ for (const [slug, count] of [
     }
     for (const c of full.people) {
       const note = c.portrait!;
-      assert(note.scripture && note.context && note.caution && note.reflection);
+      assert(note.caution && note.reflection);
       assert(note.evidence.length > 0 && note.evidence.every((id) => full.records[id]));
       assert(full.people.some((x) => x.id === note.other && x.id !== c.id));
       assert(full.encounters.some((m) => m.sides.some((s) => s.id === c.id)));
@@ -75,7 +77,7 @@ for (const [slug, count] of [
     }
   });
 }
-test("the three marginal references lead to the matching permitted readings", () => {
+test("the selected marginal references lead to the matching permitted readings", () => {
   for (const l of SPOILER_LEVELS) {
     const edition = project(l);
     const meet = projectPeople(film, l, false)!.encounters;
@@ -84,12 +86,13 @@ test("the three marginal references lead to the matching permitted readings", ()
       if (!n) continue;
       const m = meet.find((frame) => frame.key === n.key);
       assert(m);
-      if (n.citation) assert.equal(n.citation, m.passage?.[0]);
+      if (n.citation)
+        assert.equal(n.citation, m.passage?.ref.replace("Ефесянам", "Еф.").replace("Марк", "Мк."));
     }
     if (l === "FULL")
       assert.deepEqual(
         notes.filter((n) => n?.citation).map((n) => n!.key),
-        ["kitchen", "power", "friend"],
+        ["power", "friend"],
       );
   }
 });
@@ -102,4 +105,75 @@ test("a draft profile must not disclose what happens in the final act", () => {
   assert(!("arcSummary" in dom));
   const mia = cast.find((c) => c.id === "ff-ch-mia")!;
   assert.doesNotMatch(mia.fears ?? "", /гибел|смерт|убийств/i);
+});
+
+test("a friendship is a reading of three evidenced events, after permission only", () => {
+  for (const l of SPOILER_LEVELS) {
+    const study = projectPeople(film, l, false)!;
+    if (!canRevealSpoiler(l, "MAJOR")) {
+      assert.equal(study.moments, undefined);
+      assert.doesNotMatch(JSON.stringify(study), /Марлон|Обещание|truman-ev-marlon|обнимает отца/);
+      continue;
+    }
+    const moments = study.moments!;
+    assert.deepEqual(
+      moments.map((m) => m.time),
+      ["09:47", "57:39", "59:51"],
+    );
+    assert.deepEqual(
+      moments.map((m) => m.refs.length),
+      [1, 2, 1],
+    );
+    assert.deepEqual(
+      moments.map((m) => m.passage?.ref),
+      [undefined, "Ефесянам 4:20–25", undefined],
+    );
+    for (const m of moments) {
+      assert(m.refs.every((ref) => study.records[ref]));
+      assert.deepEqual(
+        m.sides.map((s) => s.id),
+        ["truman-ch-truman", "truman-ch-marlon"],
+      );
+    }
+  }
+  assert.equal(projectPeople(draft, "FULL", true)?.moments, undefined);
+});
+test("references remain optional, distinct from application and resolve to whole Synodal chapters", () => {
+  for (const id of [film, draft]) {
+    const study = projectPeople(id, "FULL", true)!;
+    for (const paragraph of [...study.people.map((p) => p.portrait!), ...study.encounters]) {
+      const { passage } = paragraph;
+      if (!passage) continue;
+      assert.ok(passage.context && passage.application && passage.context !== passage.application);
+      assert.match(chapterUrl(passage.ref)!, /^https:\/\/bible\.by\/syn\/\d+\/\d+\/$/);
+    }
+    for (const c of study.people.filter((c) =>
+      ["truman-ch-mother", "truman-ch-meryl", "ff-ch-letty"].includes(c.id),
+    ))
+      assert.equal(c.portrait!.passage, undefined);
+    assert.equal(study.encounters.find((m) => m.key === "kitchen")!.passage, undefined);
+  }
+  for (const s of project("FULL").stops) {
+    for (const block of [...s.manuscript, ...s.prose, ...(s.aside ? [s.aside] : [])])
+      for (const ref of block.scriptureRefs ?? []) {
+        assert.ok(block.text.includes(ref));
+        assert.ok(chapterUrl(ref));
+      }
+    for (const cue of s.cues)
+      for (const ref of cue.scriptureRefs ?? []) {
+        assert(cue.words.includes(ref));
+        assert.ok(chapterUrl(ref));
+      }
+  }
+  assert.equal(chapterUrl("Псалом 138:9–10"), "https://bible.by/syn/19/138/");
+  assert.equal(chapterUrl("Иоанн 8:31–36"), "https://bible.by/syn/43/8/");
+  assert.equal(chapterUrl("unknown:2"), undefined);
+});
+
+test("the session keeps the disciples' request and Christ's answer together", () => {
+  const aside = trumanDoorSession.threshold.questions.find((q) => q.aside)?.aside;
+  assert.ok(aside);
+  assert.deepEqual(aside.scriptureRefs, ["Марк 10:35–45"]);
+  assert.match(aside.text, /Иаков и Иоанн.*искупления многих.*Марк 10:35–45/);
+  assert.equal(chapterUrl(aside.scriptureRefs[0]), "https://bible.by/syn/41/10/");
 });

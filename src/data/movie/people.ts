@@ -2,7 +2,8 @@ import { getFilmPackageBySlug } from "@/data/film-registry";
 import { projectFilmModules } from "@/lib/film-module-projection";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import { SCREENING_SLUG } from "@/lib/movie-path";
-import { homeMeetings, raceMeetings } from "./meetings";
+import { friendship, homeMeetings, raceMeetings } from "./meetings";
+import { formatTimecode } from "@/lib/timecode";
 import { portraits } from "./portraits";
 
 // Keep the draft key, all late material and the joins on the server. An
@@ -67,6 +68,33 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
       passage: m.passage,
       refs: m.refs.map((s) => check(item.prefix + "-ev-" + s)),
     }));
+  const relationship = modules.find((m) => m.kind === "relationship" && m.id === "truman-mod-friendship");
+  const episode = encounters.find((m) => m.key === "friend");
+  // The early shot on its own is MINOR. The arc, including its participants,
+  // is protected by the relationship's own MAJOR boundary.
+  const moments =
+    relationship?.kind === "relationship" && episode
+      ? friendship.map((beat) => {
+          const event = relationship.events.find((e) => e.id === beat.id);
+          const refs = event?.support?.evidenceIds?.map(check);
+          if (!refs?.length) throw Error("No permitted event: " + beat.id);
+          const seconds = Math.min(
+            ...refs.map((id) => pkg.evidence!.find((e) => e.id === id)!.timestampSeconds ?? Infinity),
+          );
+          if (!Number.isFinite(seconds)) throw Error("Untimed event: " + beat.id);
+          const alternate = "sides" in beat ? beat : undefined;
+          return {
+            label: beat.label,
+            time: formatTimecode(seconds).replace(/^00:/, ""),
+            title: alternate?.title ?? episode.title,
+            question: alternate?.question ?? episode.question,
+            lead: alternate?.lead ?? episode.lead,
+            sides: episode.sides.map((s, i) => ({ ...s, text: alternate?.sides[i] ?? s.text })),
+            passage: alternate ? undefined : episode.passage,
+            refs,
+          };
+        })
+      : undefined;
   const people = cast.map((c) => {
     const portrait = level === "FULL" ? portraits[c.id] : undefined;
     if (level === "FULL" && (!portrait || !ids.has(portrait.other) || !portrait.evidence.length))
@@ -80,6 +108,9 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
     level,
     provisional,
     people,
+    moments,
+    storyLevel:
+      item.slug === SCREENING_SLUG ? item.meetings.find((m) => m.key === "friend")?.level : undefined,
     encounters,
     records,
     partner:

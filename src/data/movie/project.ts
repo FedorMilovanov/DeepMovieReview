@@ -55,7 +55,7 @@ const conversations: Record<string, string[]> = {
   method: ["morning", "morning", "morning"],
   machine: ["", "", "morning"],
   cast: ["album", "beach", "beach"],
-  bonds: ["kitchen", "kitchen", "kitchen*"],
+  bonds: ["kitchen", "kitchen", "kitchen"],
   props: ["kitchen", "album", ""],
   craft: ["morning", "", "power"],
   decision: ["power", "power*", "power"],
@@ -69,7 +69,9 @@ function marginalia(section: string, view: number, level: SpoilerLevel) {
   const meeting = homeMeetings.find((m) => m.key === ref.replace("*", ""));
   if (!meeting) throw Error("Unknown character study: " + ref);
   if (!canRevealSpoiler(level, meeting.level)) return;
-  const citation = ref.endsWith("*") ? meeting.passage?.[0] : undefined;
+  const citation = ref.endsWith("*")
+    ? meeting.passage?.ref.replace("Ефесянам", "Еф.").replace("Марк", "Мк.")
+    : undefined;
   const names = meeting.sides.map((s) => s[1]).join(" и ");
   return { key: meeting.key, names, citation };
 }
@@ -204,6 +206,7 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
         return {
           id,
           text: b.text,
+          scriptureRefs: b.scriptureRefs,
           refs: checked(b.support?.evidenceIds ?? []),
           counters: checked(b.support?.counterevidenceIds ?? []),
           context,
@@ -223,10 +226,11 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
         ...(echoes[part.section] ?? []).map((id) => "truman-ev-" + id),
       ]),
     ];
-    const cues = part.cues.map(([label, words, refs, image], i) => ({
+    const cues = part.cues.map(([label, words, refs, image, scriptureRefs], i) => ({
       label,
       words,
       conversation: marginalia(part.section, i, level),
+      scriptureRefs,
       refs: checked(refs.map((id) => "truman-ev-" + id)),
       img: render(part.object, i),
       backdrop: part.art ? art(image || part.art) : undefined,
@@ -250,6 +254,7 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
       afterthoughts: part.afterthoughts,
       object: part.object,
       heading: s.heading,
+      aside: s.blocks.find((block) => block.kind === "aside"),
       cues,
       prose,
       manuscript,

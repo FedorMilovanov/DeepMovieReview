@@ -1,3 +1,4 @@
+import { ScriptureText } from "@/components/scripture-text";
 import { Fragment, type ReactNode } from "react";
 import type { ProductionSource } from "@/lib/production-dossier";
 import { EvidenceBasisLine } from "@/components/evidence-basis";
@@ -198,7 +199,7 @@ function ArticleBlockView({
       const counter = records(block.support?.counterevidenceIds ?? []);
       return (
         <>
-          <p id={block.id} data-reading-block className="articleParagraph">{block.text}</p>
+          <p id={block.id} data-reading-block className="articleParagraph"><ScriptureText text={block.text} references={block.scriptureRefs} /></p>
           <ClaimLedgerNote support={block.support} evidenceById={evidenceById} />
           {supports.length || counter.length ? (
             <details className="articleSupport">
@@ -226,7 +227,7 @@ function ArticleBlockView({
       return (
         <aside id={block.id} className="articleAside" role="note" aria-label={block.label}>
           <p className="microLabel">{block.label}</p>
-          <p>{block.text}</p>
+          <p><ScriptureText text={block.text} references={block.scriptureRefs} /></p>
         </aside>
       );
     case "illustration":

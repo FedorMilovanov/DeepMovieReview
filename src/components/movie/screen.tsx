@@ -1,4 +1,5 @@
 "use client";
+import { ScriptureText } from "@/components/scripture-text";
 import { useState, useRef, useEffect, useEffectEvent, useCallback } from "react";
 import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
 import type { Edition, Publication } from "@/data/movie/project";
@@ -421,7 +422,9 @@ export function Screen({
             ))}
           </div>
           <div className="words" aria-live="polite" aria-atomic="true">
-            <p key={view}>{reflection ?? cue.words}</p>
+            <p key={view}>
+              {reflection ?? <ScriptureText text={cue.words} references={cue.scriptureRefs} />}
+            </p>
           </div>
           <div className="options">
             <button onClick={() => setPanel("sources")}>

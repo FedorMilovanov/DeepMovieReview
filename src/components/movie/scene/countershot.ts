@@ -574,6 +574,9 @@ export function mountCountershot(canvas: HTMLCanvasElement, onLost: () => void) 
     for (const t of textures) t.dispose();
     env.dispose();
     renderer.dispose();
+    // The portrait directory and each new encounter can replace the canvas.
+    // Release only a detached stage. React can still reuse a connected one.
+    if (!canvas.isConnected) renderer.forceContextLoss();
   }
   function lost() {
     dispose();

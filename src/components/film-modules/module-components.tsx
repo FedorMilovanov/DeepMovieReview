@@ -1,3 +1,4 @@
+import { ChapterList } from "@/components/scripture-text";
 import type {
   AutopsyModule,
   ClaimSupport,
@@ -520,7 +521,7 @@ export function BiblicalSynthesisModuleView({ module }: { module: BiblicalSynthe
       <ol className="synthesisSteps">
         <li><span>Наблюдение</span><p>{module.observation}</p></li>
         <li><span>Принцип</span><p>{module.principle}</p></li>
-        <li><span>Писание</span><p>{module.scriptureRefs.join(" · ")}</p></li>
+        <li><span>Писание</span><p><ChapterList references={module.scriptureRefs} /></p></li>
         <li><span>Применение</span><p>{module.application}</p></li>
         <li><span>Оговорка</span><p>{module.qualification}</p></li>
       </ol>

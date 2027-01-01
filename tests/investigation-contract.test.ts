@@ -316,7 +316,7 @@ test("monotonic spoiler progression unlocks Wave 2 mechanics cleanly with zero c
   if (isMoralSynthesisMechanic(synthesisAct.mechanic)) {
     assert.ok(synthesisAct.mechanic.moralAnalysis);
     assert.ok(synthesisAct.mechanic.biblicalSynthesis);
-    assert.equal(synthesisAct.mechanic.biblicalSynthesis.scriptureRefs.length, 11);
+    assert.deepEqual(synthesisAct.mechanic.biblicalSynthesis.scriptureRefs, ["Бытие 1:26–27", "Псалом 138:1–12", "Марк 10:35–45"]);
     assert.ok(synthesisAct.mechanic.finalSynthesis);
     assert.equal(synthesisAct.mechanic.finalSynthesis.facets.length, 6);
     assert.equal(
@@ -1066,7 +1066,7 @@ test("Wave 3: investigation-registry provides zero-hardcode route projection and
   assert.equal(ffNone.lockedActs.length, 3);
   assert.equal(isEvidenceTriangulationMechanic(ffNone.visibleActs[0]!.mechanic), true);
   assert.equal(JSON.stringify(ffNone).includes("Ключи от Supra"), false);
-  assert.equal(JSON.stringify(ffNone).includes("Стол с благодатью"), false);
+  assert.equal(JSON.stringify(ffNone).includes("Кому решать, что делать с виновным?"), false);
 
   const ffFull = projectFilmInvestigationForSlug("the-fast-and-the-furious", "FULL", {
     includePreview: true,
@@ -1077,7 +1077,11 @@ test("Wave 3: investigation-registry provides zero-hardcode route projection and
   assert.equal(ffFull.activeActSlug, "table");
   assert.equal(isRelationshipObservatoryMechanic(ffFull.visibleActs[1]!.mechanic), true);
   assert.equal(isDecisionFogMechanic(ffFull.visibleActs[2]!.mechanic), true);
-  assert.equal(isMoralSynthesisMechanic(ffFull.visibleActs[3]!.mechanic), true);
+  const finish = ffFull.visibleActs[3]!.mechanic;
+  assert.equal(isMoralSynthesisMechanic(finish), true);
+  if (isMoralSynthesisMechanic(finish)) {
+    assert.deepEqual(finish.biblicalSynthesis?.scriptureRefs, ["Римлянам 12:17–21", "Римлянам 13:1–4"]);
+  }
 });
 
 test("Wave 3: projectFilmInvestigationEntry builds spoiler-safe bidirectional article sectionAnchors and localized spoiler labels", () => {

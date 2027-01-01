@@ -77,8 +77,8 @@ try {
       await ready();
     };
     const all = async (count) => {
-      await p.locator(".allPeople summary").click();
-      await p.locator(".allPeople button").click();
+      await p.locator(".allPeople details:not(.storyInvite) summary").click();
+      await p.locator(".allPeople details:not(.storyInvite) button").click();
       await p.locator(".portraitPage").waitFor();
       assert.equal(await cast.count(), count);
     };
@@ -100,6 +100,42 @@ try {
     await chairs.first().click();
     await p.waitForTimeout(gpu ? 1100 : 75);
     assert.equal(await chairs.first().getAttribute("aria-pressed"), "true");
+    const track = p.locator(".storyTrack button");
+    assert.equal(await track.count(), 0);
+    const calls = fetched.length;
+    await p.locator(".storyInvite summary").click();
+    assert.equal(fetched.length, calls);
+    await p.locator(".storyInvite button").click();
+    await track.first().waitFor();
+    assert.equal(await track.count(), 3);
+    assert.equal(await dialog.locator(".passage").count(), 0);
+    if (!offline) assert.match(fetched.at(-1), /spoilers=major/);
+    await p.locator(".firstLook button").nth(1).click();
+    await shot("bridge");
+    await track.last().click();
+    assert.match(await p.locator(".memoryNote").innerText(), /сразу заметили рекламу/);
+    await chairs.last().click();
+    await shot("return");
+    await p.locator(".memoryNote button").click();
+    assert.equal(await p.locator(".firstLook button").nth(1).getAttribute("aria-pressed"), "true");
+    await track.nth(1).click();
+    assert.match(await p.locator(".passage summary").innerText(), /Почему говорить правду/);
+    await p.locator(".passage summary").click();
+    await p.waitForFunction(() => {
+      const el = document.querySelector(".passage .readingNote");
+      if (!el) return false;
+      const { top } = el.getBoundingClientRect();
+      const header = el.closest("dialog").querySelector(".panelHead").getBoundingClientRect();
+      return top >= header.bottom && top + 90 < window.innerHeight;
+    });
+    assert.equal(
+      await p.locator(".passage .scriptureLink").getAttribute("href"),
+      "https://bible.by/syn/56/4/",
+    );
+    assert.match(await p.locator(".readingNote").innerText(), /одного тела/);
+    await shot("promise");
+    await p.locator(".portraitBack").click();
+    assert.equal(await chairs.first().getAttribute("aria-pressed"), "true");
     if (!offline) assert.equal(fetched.filter((u) => u.includes("spoilers=full")).length, 0);
     if (!preview) assert.equal(await p.locator(".crossing button").count(), 0);
     if (preview) {
@@ -111,7 +147,13 @@ try {
       for (let i = 0; i < 5; i++) {
         await cast.nth(i).click();
         assert.equal(await cast.nth(i).getAttribute("aria-pressed"), "true");
-        assert((await p.locator(".portraitPage aside p").first().innerText()).length > 40);
+        assert((await p.locator(".portraitPage .portraitQuestion").innerText()).length > 20);
+        assert.equal(
+          await p.locator(".portraitPage .scriptureLink").count(),
+          /Торетто/.test(await cast.nth(i).innerText()) && /Доминик/.test(await cast.nth(i).innerText())
+            ? 1
+            : 0,
+        );
       }
       await shot("garage");
       await escape();
@@ -121,7 +163,10 @@ try {
     for (let i = 0; i < 6; i++) {
       await cast.nth(i).click();
       assert.equal(await cast.nth(i).getAttribute("aria-pressed"), "true");
-      assert.equal(await p.locator(".portraitPage aside p").count(), 2);
+      const name = await cast.nth(i).innerText();
+      assert.equal(await p.locator(".portraitPage aside p").count(), /Мэрил|Мать/.test(name) ? 0 : 2);
+      assert.equal(await p.locator(".portraitPage .scriptureLink").count(), /Мэрил|Мать/.test(name) ? 0 : 1);
+      if (/Марлон/.test(name)) await shot("friend");
       await p.locator(".portraitEvidence summary").click();
       assert((await p.locator(".portraitEvidence strong").count()) > 0);
       await p.locator(".portraitEvidence summary").click();
@@ -130,7 +175,7 @@ try {
     await shot("portrait");
     await p.locator(".portraitMoves button").first().click();
     await ready();
-    await p.locator(".passage summary").click();
+    assert.equal(await p.locator(".passage").count(), 0);
     await shot("kitchen");
     if (preview) {
       const before = fetched.length;
@@ -165,9 +210,37 @@ try {
     await p.locator(".portraitMoves button").filter({ hasText: "К сцене" }).click();
     await p.locator(".hall[data-part='3'] .art[data-look='2']").waitFor();
     assert.equal(await dialog.count(), 0);
-    await p.locator(".sideReading").filter({ hasText: "Ин. 7" }).click();
-    await p.locator(".passage[open]").waitFor();
+    await p.locator(".sideReading").filter({ hasText: "Герои" }).click();
+    await ready();
+    assert.equal(await p.locator(".passage").count(), 0);
     await escape();
+    await p.locator(".menu").click();
+    await p.locator(".contents button:has(.sceneName)").nth(7).click();
+    await p.locator(".hall[data-part='7'] .script .look").nth(1).click();
+    await p.locator(".sideReading").filter({ hasText: "Еф." }).click();
+    await p.locator(".passage[open]").waitFor();
+    assert.equal(await track.nth(1).getAttribute("aria-pressed"), "true");
+    assert.equal(await p.locator(".passage a").getAttribute("rel"), "noopener noreferrer");
+    await escape();
+    if (!gpu) {
+      await p.locator(".menu").click();
+      await p.locator(".contents button:has(.sceneName)").nth(8).click();
+      const script = p.locator(".hall[data-part='8'] .script");
+      for (const [view, chapter] of [[1, "19/138"], [2, "40/7"]]) {
+        await script.locator(".look").nth(view).click();
+        await script.locator(`a[href="https://bible.by/syn/${chapter}/"]`).waitFor();
+      }
+      await p.locator(".options button").last().click();
+      for (const option of await p.locator(".readingText .views button").all()) {
+        await option.click();
+        const aside = p.locator(".gospelNote");
+        if (!(await aside.evaluate((el) => el.open))) await aside.locator("summary").click();
+        assert.match(await aside.innerText(), /раб греха.*Освобождает Сын/);
+        assert.equal(await aside.locator("a").getAttribute("href"), "https://bible.by/syn/43/8/");
+      }
+      await shot("gospel");
+      await escape();
+    }
     await p.locator(".menu").click();
     await p.locator(".contents button:has(.sceneName)").last().click();
     await p.locator(".hall[data-part='9'] .script .look").last().click();

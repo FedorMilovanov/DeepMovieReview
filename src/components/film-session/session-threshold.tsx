@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ScriptureText } from "@/components/scripture-text";
 import type { FilmSessionProjection } from "@/lib/film-session";
 import { canRevealSpoiler, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
 import styles from "./session.module.css";
@@ -94,7 +95,7 @@ export function SessionThreshold({
           {active.aside ? (
             <aside className={styles.aside}>
               <strong>{active.aside.label}</strong>
-              <p>{active.aside.text}</p>
+              <p><ScriptureText text={active.aside.text} references={active.aside.scriptureRefs} /></p>
             </aside>
           ) : null}
           <dl className={styles.evidenceRecords}>

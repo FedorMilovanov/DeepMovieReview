@@ -74,7 +74,7 @@ export type SessionQuestion = {
   argument: string;
   objection: string;
   uncertainty: string;
-  aside?: { label: string; text: string };
+  aside?: { label: string; text: string; scriptureRefs?: readonly string[] };
   articleAnchor: string;
   articleAnchorLabel: string;
   evidenceIds: string[];

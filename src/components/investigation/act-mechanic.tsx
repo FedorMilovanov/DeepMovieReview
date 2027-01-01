@@ -1,5 +1,6 @@
 "use client";
 
+import { ChapterList } from "@/components/scripture-text";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { ProjectedInvestigationMechanic } from "@/lib/film-investigation";
@@ -474,7 +475,7 @@ export function ActMechanic({
               <summary>Библейское основание редакции</summary>
               <p>{m.biblicalSynthesis.observation}</p>
               <p>{m.biblicalSynthesis.principle}</p>
-              <p>{m.biblicalSynthesis.scriptureRefs.join(" · ")}</p>
+              <p><ChapterList references={m.biblicalSynthesis.scriptureRefs} /></p>
               <p>{m.biblicalSynthesis.application}</p>
               <p className={styles.limit}>
                 {m.biblicalSynthesis.qualification}
@@ -501,7 +502,7 @@ export function ActMechanic({
             <details key={guardrail.id}>
               <summary>{guardrail.temptation}</summary>
               <p>{guardrail.correction}</p>
-              <p>{guardrail.scriptureRefs.join(" · ")}</p>
+              <p><ChapterList references={guardrail.scriptureRefs} /></p>
             </details>
           ))}
         </section>

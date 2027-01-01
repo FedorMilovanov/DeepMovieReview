@@ -131,7 +131,6 @@ export function Parallel({
         <div className="parallelCoda">
           <h3>{comparison.title}</h3>
           <p>{comparison.judgment}</p>
-          <p>{comparison.scripture}</p>
         </div>
       )}
       <a href="#studio">↑ Вернуться к выбору фильма</a>
