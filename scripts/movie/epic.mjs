@@ -21,13 +21,13 @@ const browser = await chromium.launch({
 });
 try {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: motion ? "no-preference" : "reduce" });
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(gpu ? 45000 : 15000);
   const errors = [], calls = [];
   page.on("pageerror", e => errors.push(e.message));
   page.on("request", r => calls.push(r.url()));
   const find = selector => page.locator(selector);
   const loop = find(".openingLoop");
-  const cards = find(".openingStories a");
+  const cards = find(".parallelPair .pairStory");
   const gate = find(".studyGate button").first();
   const toggle = find(".reverseView button");
   const track = find(".storyTrack button");
@@ -38,7 +38,7 @@ try {
   async function shot(key) {
     await page.evaluate(() => document.fonts.ready.then(() => true));
     const overflow = await page.evaluate(() =>
-      [...document.querySelectorAll("html,.prologue,.openingStories,.openingRail,dialog[open],.shotCopy,.chairs,.reverseView,.storyTrack")]
+      [...document.querySelectorAll("html,.prologue,.openingCopy,.openingRail,dialog[open],.shotCopy,.chairs,.reverseView,.storyTrack")]
         .filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.className || e.tagName));
     assert.deepEqual(overflow, []);
     await page.screenshot({path:resolve(dir, "epic-" + key + "-" + width + ".jpg"), quality:87});
@@ -61,11 +61,25 @@ try {
     await find(".shotCopy .lookInvite").click();
     assert.equal(await track.first().getAttribute("aria-pressed"), "true");
   }
+  if (!offline && !motion) {
+    const plain = await browser.newPage({ javaScriptEnabled: false, viewport: { width, height } });
+    await plain.goto(base, {waitUntil:"domcontentloaded"});
+    assert.equal(await plain.locator(".pairStory").count(), 0);
+    const anchors = await plain.locator(".openingRail a").evaluateAll(links =>
+      links.map(link => document.getElementById(link.hash.slice(1))?.id));
+    assert.deepEqual(anchors, ["studio", "films"]);
+    assert(await plain.locator('.parallelPair a[href*="/dive?act="]').count());
+    await plain.close();
+  }
   await page.goto(base, {waitUntil:"domcontentloaded"});
   await cards.nth(preview ? 1 : 0).waitFor();
   assert.equal(await cards.count(), preview ? 2 : 1);
   assert.equal(await find("h1").count(), 1);
   assert.equal(await loop.count(), 2);
+  assert.equal(await find("#hero-title").textContent(), "За пределами кадра");
+  assert.match(await find(".prologue").innerText(), /кино под капотом/i);
+  assert.doesNotMatch(await find(".prologue").innerText(), /Труман|Форсаж|психолог|Черновик/i);
+  assert.equal(await find(".prologue button,.prologue [aria-haspopup],.filmPicker img").count(), 0);
   if (motion) {
     await running();
     const first = loop.first();
@@ -73,15 +87,21 @@ try {
     if (!offline) assert.match(await first.getAttribute("src"), /kling-hypnotic-motion\.mp4/);
     await first.evaluate(v => { v.currentTime = v.duration - .55; });
     await page.waitForFunction(() => document.querySelectorAll(".openingLoop")[1].currentTime > .7);
-    await find(".openingPause").click();
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await resting();
-    await find(".openingPause").click();
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await running();
   } else {
     await resting();
-    assert.equal(await find(".openingPause").count(), 0);
   }
   await shot("home");
+  if (!motion) {
+    for (const id of ["films", "loyalty"]) {
+      await find('.openingRail a[href="#' + id + '"]').click();
+      await page.waitForFunction(key => location.hash === "#" + key && document.activeElement?.id === key, id);
+      await page.evaluate(() => window.scrollTo({top:0, behavior:"instant"}));
+    }
+  }
   await find('.openingRail a[href$="#studio"]').click();
   await page.waitForFunction(() => Math.abs(document.querySelector("#studio").getBoundingClientRect().top) < 120);
   await resting();
@@ -89,6 +109,18 @@ try {
   await shot("studio");
   await page.evaluate(() => window.scrollTo({top:0, behavior:"instant"}));
   if (motion) await running();
+  await find("#parallel").evaluate(e => e.scrollIntoView({block:"start",behavior:"instant"}));
+  await resting();
+  const images = await find(".parallelPair img").evaluateAll(imgs =>
+    Promise.all(imgs.map(async img => { await img.decode(); return img.src; })));
+  assert.equal(new Set(images).size, preview ? 2 : 1);
+  const covers = await find(".coverReel img").evaluateAll(imgs => imgs.map(img => img.src));
+  assert(covers.length && images.every(src => !covers.includes(src)));
+  await shot("parallel");
+  await find(".parallelPair details").evaluateAll(els => els.forEach(e => e.open = true));
+  const citations = await find(".parallelPair").innerText();
+  assert.doesNotMatch(citations, /BDRip|Viewing master|MKV|\(EN\)/i);
+  assert.match(citations, /Фильм «Шоу Трумана»/);
   await cards.first().click();
   await gate.waitFor();
   await resting();

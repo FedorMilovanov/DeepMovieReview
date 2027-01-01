@@ -90,8 +90,13 @@ try {
       assert.equal(await page.locator(".booth").getAttribute("data-prop"), "camera");
       assert.equal(await page.locator(".boothAction").getAttribute("aria-pressed"), "false");
       if (!offline && !gpu && width === 1440) {
+        const stories = await page.locator(".parallelPair article > .pairStory")
+          .evaluateAll(nodes => nodes.map(n => n.hash));
+        assert.equal(stories.length, 2);
+        assert.equal(new Set(stories).size, 2);
+        for (const hash of stories) assert.match(hash, /^#study\/.+\/friend\//);
         const links = await page
-          .locator(".parallelPair article > a")
+          .locator('.parallelPair article > a[href*="/dive?act="]')
           .evaluateAll((nodes) => nodes.map((n) => n.href));
         assert.equal(links.length, 2);
         for (const url of links) {

@@ -1,3 +1,4 @@
+import { relationshipMasterAsset } from "@/data/visual-assets";
 import type { Metadata } from "next";
 import { hasScreening, publication } from "@/data/movie/project";
 import { getObservatoryArtwork } from "@/data/observatory-artwork";
@@ -25,7 +26,7 @@ export default function HomePage() {
   return (
     <>
       <ObservatoryHero artwork={getObservatoryArtwork()} films={films} issue={issue} />
-      <SixLenses film={selected} />
+      <SixLenses illustration={{ src: relationshipMasterAsset.variants[0].src, alt: relationshipMasterAsset.alt }} />
     </>
   );
 }

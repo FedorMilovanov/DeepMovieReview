@@ -1,3 +1,4 @@
+import { readerSource } from "./reader-source";
 import { filmStillsServable } from "@/data/site-config";
 import { projectArticleSections } from "@/lib/film-article";
 import { getFilmPackageBySlug } from "@/data/film-registry";
@@ -89,10 +90,10 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
     records[key] = {
       research,
       additional: sources.filter((s) => s !== source && e.sourceIds?.includes(s.id))
-        .map(({ label, href }) => ({ label, href })),
+        .map(s => ({ label: readerSource(s, pkg.film), href: s.href })),
       title: e.label,
       observation: provisional ? undefined : e.observation,
-      source: source?.label,
+      source: source && readerSource(source, pkg.film),
       href: source?.href,
     };
     return key;

@@ -87,7 +87,8 @@
 }
 .parallelPair img {
   display: block;
-  aspect-ratio: 2.55;
+  height: auto;
+  aspect-ratio: 2.22;
   width: 100%;
   object-fit: cover;
 }

@@ -32,7 +32,7 @@ export function FirstAct({
         <img src={film.poster} alt="" />
       </picture>
       <article>
-        <p className="actStatus">Черновик по вторичным источникам · Без финала</p>
+        <p className="actStatus">Черновик · Без финала</p>
         <h2>{essay.title}</h2>
         <p>{essay.lead}</p>
         <div className="parallelSteps" role="group" aria-label="Две точки зрения">

@@ -1,3 +1,4 @@
+import { readerSource } from "./reader-source";
 import { requireFilmPackageBySlug } from "@/data/film-registry";
 import { projectFilmModules } from "@/lib/film-module-projection";
 
@@ -24,9 +25,11 @@ const race = {
     "Свою машину Брайан поставил на кон сам. А кто дал ему право распорядиться безопасностью тех, кто оказался рядом?",
 };
 
+// These are editorial illustrations, never stills or evidence.
 const trust = {
   "the-truman-show": {
     instrument: "camera",
+    illustration: "/art/morning-letter.webp",
     pairTitle: "Труман и Марлон",
     care: { image: "camera", prompt: "Трумана хотят уберечь от опасности. А кто спросил его, какой жизни он хочет?" },
     sympathy: { image: "cocoa", prompt: "Труман пытается поговорить с женой. Кому из двоих вы поверите сначала?" },
@@ -47,6 +50,7 @@ const trust = {
   },
   "the-fast-and-the-furious": {
     instrument: "dial",
+    illustration: "/art/counter-at-dusk.webp",
     pairTitle: "Брайан и Доминик",
     care: { image: "wrench", prompt: "Брайану хочется выручить друга. Перед кем ещё он в ответе?" },
     sympathy: { image: "garage", prompt: "Доминик рассказывает о своём прошлом. Какую подробность легко упустить, когда жалеешь рассказчика?" },
@@ -78,6 +82,17 @@ const trust = {
   },
 } as const;
 
+// Short descriptions of precisely the details used in the comparison.
+const details: Record<string, [string, string]> = {
+  "truman-ev-daycount": ["Один день из многих", "Зрителю показывают титр «День 10 909». Сам Труман этого титра не видит."],
+  "truman-ev-greeting": ["Приветствие", "Труман заранее желает соседям доброго дня, вечера и ночи на случай, если они сегодня больше не увидятся."],
+  "truman-ev-light": ["На улице", "С неба падает прожектор. На крупном плане видна часть наклейки с надписью «Sirius»."],
+  "truman-ev-light-explanation": ["Объяснение", "В английских субтитрах речь идёт об обломках самолёта. Зритель уже видел прожектор. Поверит ли он такому объяснению?"],
+  "ff-ev-cover": ["Постоянный посетитель", "Брайан каждый день заказывает один и тот же сэндвич. В лавке его знают под чужой фамилией."],
+  "ff-ev-team": ["Семья", "За прилавком работает Мия, сестра Доминика. В лавке Брайан знакомится и с людьми из его команды."],
+  "ff-ev-race": ["Ставка", "На старт выходят четыре машины. Брайан ставит свой автомобиль. Во время заезда на экране появляется предупреждение о неисправности."],
+};
+
 export function projectParallel(slug: string) {
   if (!Object.hasOwn(trust, slug)) return;
   const item = trust[slug as keyof typeof trust];
@@ -96,13 +111,11 @@ export function projectParallel(slug: string) {
       if (!record || !pkg.scenes?.some((s) => s.id === record.sceneId && s.spoilerLevel === "NONE"))
         throw Error("Missing spoiler-free observation: " + id);
       record.sourceIds?.forEach((source) => cited.add(source));
-      const text =
-        id === "ff-ev-race"
-          ? "На старт выходят четыре машины. Брайан ставит свой Eclipse. Во время заезда на экране появляется предупреждение «Danger to Manifold»."
-          : record.observation;
-      return { id, label: record.label, text };
+      const [label, text] = details[id] ?? [record.label, record.observation];
+      return { id, label, text };
     });
-    const links = sources.filter((s) => cited.has(s.id)).map(({ id, label, href }) => ({ id, label, href }));
+    const links = sources.filter(s => cited.has(s.id))
+      .map(s => ({ id: s.id, label: readerSource(s, pkg.film), href: s.href }));
     return { notes, links };
   }
   return {
@@ -114,6 +127,7 @@ export function projectParallel(slug: string) {
         }
       : {}),
     topic: "trust",
+    illustration: item.illustration,
     subject: item.subject,
     dilemma: item.dilemma,
     sympathy: item.sympathy,

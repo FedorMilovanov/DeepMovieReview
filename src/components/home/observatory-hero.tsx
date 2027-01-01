@@ -122,11 +122,7 @@ export function ObservatoryHero({
   }, []);
   return (
     <>
-      <Prologue artwork={artwork} films={choices} motion={motion && documentVisible}
-        covered={!!(people || linked || reading)} onRead={film => {
-          selectFilm(film);
-          setDestination({ slug: film.slug, key: "friend", moment: 0, side: 0 });
-        }} />
+      <Prologue artwork={artwork} motion={motion && documentVisible} covered={!!(people || linked || reading)} />
       <section
         ref={root}
         className="observatoryHero"
@@ -143,20 +139,18 @@ export function ObservatoryHero({
         </div>
         <div className="observatoryMain">
           <div className="boothTitle">
-            <p className="observatoryKicker">Киностудия · 3D</p>
+            <p className="observatoryKicker">Киностудия</p>
             <h2 id="studio-title">Внутри <em>сцены</em></h2>
             {choices.length > 1 && (
               <div className="filmPicker" role="group" aria-label="Выберите фильм">
-                {choices.map((f) => (
+                {choices.map((f, index) => (
                   <button
                     type="button"
                     key={f.slug}
                     aria-pressed={current === f}
                     onClick={() => selectFilm(f)}
                   >
-                    <picture>
-                      <img src={f.poster} width={74} height={48} alt="" />
-                    </picture>
+                    <span className="filmNumber" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                     <span>
                       {f.title}
                       <small>
@@ -237,7 +231,10 @@ export function ObservatoryHero({
       )}
       {hydrated && <Dilemma films={choices} onSelect={setDestination} />}
       <FilmSelection offline={!!preview} onRead={openEssay} films={reel} motion={motion && documentVisible} />
-      <Parallel films={reel} offline={!!preview} onPeople={setPeople} />
+      <Parallel films={reel} offline={!!preview} onPeople={setPeople} onStory={film => {
+        selectFilm(film);
+        setDestination({ slug: film.slug, key: "friend", moment: 0, side: 0 });
+      }} />
       {linked ? (
         <People key={JSON.stringify(linked)} slug={linked.slug} close={dismiss} destination={linked} />
       ) : people && <People slug={people} close={dismiss} />}

@@ -623,7 +623,7 @@ try {
       withPage({ viewport: { width: viewport.width, height: viewport.height } }, `reader-${viewport.label}`, async page => {
         await page.goto(base, { waitUntil: "load" });
         const title = page.locator(".prologue h1#hero-title");
-        assert.equal((await title.innerText()).replace(/\s+/g," ").trim(), "На чьей мы стороне?");
+        assert.equal((await title.innerText()).replace(/\s+/g," ").trim(), "За пределами кадра");
         for (const selector of [".observatoryPromise", ".observatoryIntro"]) {
           const copy = page.locator(selector);
           assert.ok(await copy.isVisible() && (await copy.innerText()).trim(), selector + " is readable");

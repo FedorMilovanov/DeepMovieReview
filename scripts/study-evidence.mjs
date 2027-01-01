@@ -353,7 +353,7 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
     record("MOVIE studio has no background video",
       comp.arch === 0 && comp.switch === 0 && comp.art === "studio" && comp.backgroundVideos === 0);
     record("MOVIE cover: headline, introduction and two entrances",
-      comp.headline === "На чьей мы стороне?" && comp.copy && comp.choose === "#films" &&
+      comp.headline === "За пределами кадра" && comp.copy && comp.choose === "#films" &&
       comp.watch === "/films/the-truman-show/watch", comp.headline);
     record("РЕД.54 biblical view: position, not excuses — no verse, no defensive caveats",
       comp.monument === 0 && comp.aside && comp.verseElements === 0 &&
@@ -364,7 +364,7 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
       !/если разбирать нечего/i.test(comp.asideWhy) && !/чаще, чем тяж/i.test(comp.asideWhy),
       `monument=${comp.monument} aside=${comp.aside} verseElements=${comp.verseElements}`);
     record("РЕД.54 judgment chain shows the order: observation first, synthesis last",
-      comp.chainSteps.length === 7 && comp.chainSteps[0] === "Наблюдение" && comp.chainSteps[6] === "Синтез" && comp.chainHref === "/methodology",
+      comp.chainSteps.length === 7 && comp.chainSteps[0] === "Замечаем деталь" && comp.chainSteps[6] === "Делаем вывод" && comp.chainHref === "/methodology",
       `steps=${comp.chainSteps.join("→")} href=${comp.chainHref}`);
     record("РЕД.55 method block reveals safely: chain + position fully present under reduced-motion",
       !!comp.chainPresent && comp.chainPresent.opacity === "1" && comp.chainPresent.animation === "none" &&

@@ -1,3 +1,4 @@
+import { readerSource } from "./reader-source";
 import { homeMeetings } from "./meetings";
 import { SCREENING_SLUG as slug, SLATE_SCENE } from "@/lib/movie-path";
 import { getFilmPackageBySlug } from "@/data/film-registry";
@@ -116,7 +117,7 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
           outcome: evidenceBasisOutcomeLabels[basis.outcome],
           approximate: !!basis.windowApproximate || !!still,
           note: basis.note,
-          source: source.label,
+          source: readerSource(source, pkg.film),
           credit: still?.credit,
           detail,
           commentary: commentary ? { url: commentary.url, label: commentary.label } : undefined,

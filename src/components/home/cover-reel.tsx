@@ -67,7 +67,7 @@ function ReelCard({ film, motion, index, onRead, offline }: PreviewAction & { fi
   </li>;
 }
 
-/** The first-screen film choice: a 2.39:1 reel of animated covers. Desktop
+/** The journal’s film selection: a 2.39:1 reel of animated covers. Desktop
  * scrolls (buttons or wheel), mobile swipes; scroll-snap keeps cards aligned.
  * Posters render without scripting, so the choice survives a no-JS reader. */
 export function CoverReel({ films, motion, onRead, offline }: PreviewAction & { films: CoverReelEntry[]; motion: boolean }) {
@@ -106,7 +106,7 @@ export function CoverReel({ films, motion, onRead, offline }: PreviewAction & { 
   }
   return <section className="coverReel" aria-label="Выбор фильма — оживлённые обложки">
     <div className="coverReelHead">
-      <h2 className="coverReelKicker"><span aria-hidden="true" />Выбор фильма</h2>
+      <h2 className="coverReelKicker"><span aria-hidden="true" />Статьи о фильмах</h2>
       {films.length > 1 && <div className="coverReelNav">
         <button type="button" tabIndex={-1} aria-label="Предыдущая обложка" disabled={edges.start} onClick={() => nudge(-1)}>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 5-5-5 5-5" /></svg>

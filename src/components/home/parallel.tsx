@@ -1,5 +1,6 @@
 "use client";
 
+import { studyHash } from "@/lib/movie/bookmark";
 import Link from "next/link";
 import { useState } from "react";
 import type { CoverReelEntry } from "@/data/cover-reel";
@@ -26,8 +27,7 @@ export function StudyNotes({
       <summary>{summary}</summary>
       {provisional && (
         <p>
-          Пока опираемся на вторичные источники. Порядок событий и детали ещё предстоит сверить с копией
-          фильма.
+          Этот разбор пока основан на рецензиях и пересказах. Детали сцен ещё предстоит сверить с фильмом.
         </p>
       )}
       {evidence.notes.map((n) => (
@@ -55,9 +55,11 @@ export function Parallel({
   films,
   offline,
   onPeople,
+  onStory,
 }: {
   films: CoverReelEntry[];
   offline: boolean;
+  onStory: (film: CoverReelEntry) => void;
   onPeople?: (slug: string) => void;
 }) {
   const [step, setStep] = useState(0);
@@ -86,11 +88,12 @@ export function Parallel({
         <p className="parallelQuestion">{questions[step]}</p>
         <div className="parallelPair">
           {pair.map(
-            ({ parallel: p, title, poster, slug }) =>
-              p && (
+            film => {
+              const { parallel: p, title, slug } = film;
+              return p && (
                 <article key={slug}>
                   <picture>
-                    <img src={poster} loading="lazy" alt="" />
+                    <img src={p.illustration} loading="lazy" width={1254} height={606} alt="" />
                   </picture>
                   <p className="parallelCredit">
                     {title}
@@ -106,6 +109,17 @@ export function Parallel({
                         <p>{p.readings[i + 1]}</p>
                       </details>
                     ))}
+                  {interactive && (
+                    <a className="pairStory" aria-haspopup="dialog"
+                      href={studyHash({ slug, key: "friend", moment: 0, side: 0 })}
+                      onClick={event => {
+                        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+                        event.preventDefault();
+                        onStory(film);
+                      }}>
+                      {p.pairTitle} · История дружбы ↗
+                    </a>
+                  )}
                   <StudyNotes evidence={p} provisional={p.provisional} summary="На чём основан разбор" />
                   {interactive && onPeople && (
                     <button
@@ -123,7 +137,8 @@ export function Parallel({
                     </Link>
                   )}
                 </article>
-              ),
+              );
+            },
           )}
         </div>
       </div>

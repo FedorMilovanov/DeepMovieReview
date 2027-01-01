@@ -480,3 +480,20 @@ test("care compares separate events and quotations only after the chosen ending"
     else process.env.DMR_FILM_STILLS_ENABLED = original;
   }
 });
+
+test("opening comparisons use distinct artwork and keep edition metadata out of reader citations", () => {
+  const opening = projectParallel(film)!;
+  const shop = projectParallel(draft)!;
+  assert.notEqual(opening.illustration, shop.illustration);
+  assert(opening.links.some(s => s.label === "Фильм «Шоу Трумана» (1998)"));
+  assert(shop.links.length >= 2 && shop.links.every(s => s.href?.startsWith("https://")));
+  const labels = [
+    ...[...opening.links, ...shop.links].map(link => link.label),
+    ...Object.values(project("FULL").records).map(record => record.source),
+    ...[film, draft].flatMap(slug => Object.values(projectPeople(slug, "FULL", true)!.records)
+      .flatMap(record => [record.source, ...record.additional.map(link => link.label)])),
+  ];
+  for (const label of labels) {
+    if (label) assert.doesNotMatch(label, /Viewing master|BDRip|\bMKV\b|\(EN\)/i);
+  }
+});

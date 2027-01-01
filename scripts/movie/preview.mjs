@@ -38,7 +38,7 @@ const shots = ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"].map((l) => {
 });
 const coverBundle = await build({
   stdin: {
-    contents: 'export { getCoverReel, getDraftCoverReelEntries } from "./src/data/cover-reel";export {getObservatoryArtwork} from "./src/data/observatory-artwork"',
+    contents: 'export { getCoverReel, getDraftCoverReelEntries } from "./src/data/cover-reel";export {getObservatoryArtwork} from "./src/data/observatory-artwork";export {relationshipMasterAsset} from "./src/data/visual-assets"',
     resolveDir: process.cwd(),
   },
   bundle: true,
@@ -64,6 +64,7 @@ function supply(p) {
   );
 }
 const opening = home.exports.getObservatoryArtwork();
+const workshop = home.exports.relationshipMasterAsset;
 const artwork = {
   original: opening.original,
   src: supply(opening.src),
@@ -73,7 +74,7 @@ const artwork = {
 for (const film of [...films, ...drafts]) {
   film.poster = supply(film.poster);
   film.video = supply(film.video);
-  if (film.featuredArt) film.featuredArt.src = supply(film.featuredArt.src);
+  if (film.parallel) film.parallel.illustration = supply(film.parallel.illustration);
 }
 // Keep binary payloads out of the UTF-16 editorial JSON. Decode by asset
 // and reuse each blob URL across the picker, cover reel and comparison.
@@ -119,7 +120,7 @@ const decisions = Object.fromEntries([...new Set([
   ...[...films, ...drafts].flatMap(f => f.parallel ? [f.parallel.care.image, f.parallel.sympathy.image] : []),
 ])].map((name) => [name, supply("/movie/decisions/" + name + ".webp")]));
 const archive = JSON.stringify(
-  { book, shots, lookup, drafts, films, artwork, booth, cast, countershots, reverseShots, decisions },
+  { book, shots, lookup, drafts, films, workshop: {src: supply(workshop.variants[0].src), alt: workshop.alt}, artwork, booth, cast, countershots, reverseShots, decisions },
   emit,
 ).replaceAll("<", "\\u003c");
 const loader = `
@@ -249,7 +250,7 @@ const backup =
   intro.manuscript.map((b) => "<p>" + safe(b.text) + "</p>").join("") +
   "</article>";
 const html =
-  '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e11"><title>MOVIE · На чьей мы стороне?</title><style>' +
+  '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e11"><title>MOVIE · За пределами кадра</title><style>' +
   css +
   '</style></head><body><div id="movie">' +
   backup +

@@ -118,8 +118,8 @@ html:has(.prologue) {
   color:#e4e6e9;cursor:pointer;background:transparent;
 }
 .filmPicker small {display:block;font:400 .72rem/1.4 var(--font-body);color:#bfccd5;margin-top:.17rem}
-.filmPicker img {display:block;object-fit:cover;border-radius:.2rem;opacity:.72}
-.filmPicker :is([aria-pressed=true], button:hover) img {opacity:1}
+.filmNumber {font:italic 400 clamp(1.6rem,2.4vw,2.5rem)/1 var(--booth-serif);color:#9eaeb7}
+.filmPicker button[aria-pressed=true] .filmNumber {color:inherit}
 .filmPicker button[aria-pressed=true] {color:var(--booth-gold);border-color:currentColor;box-shadow:0 1px currentColor}
 
 @media (min-width:761px) and (max-width:1180px) {
@@ -129,7 +129,6 @@ html:has(.prologue) {
   .observatoryActions .movieWatchLink {padding-inline:1rem;min-height:46px;font-size:.84rem}
   .observatoryActions .movieWatchVerb {display:none}
   .boothChoice {font-size:.8rem}
-  .filmPicker img {width:52px;height:40px}
   .filmPicker button {gap:.4rem;padding-right:.1rem}
 }
 
@@ -153,7 +152,6 @@ html:has(.prologue) {
   .filmPicker {justify-content:center;margin-top:.6rem;gap:.6rem}
   .filmPicker button {font-size:.875rem;gap:.45rem;padding:.38rem .15rem .4rem}
   .filmPicker small {font-size:.67rem}
-  .filmPicker img {width:51px;height:39px}
   .observatoryPromise {margin-top:.95rem}
   .observatoryPromise strong {font-size:1.07rem}
   .observatoryPromise p {font-size:clamp(.97rem,3.8vw,1.13rem);line-height:1.4;margin:auto;text-wrap:balance}
@@ -172,7 +170,6 @@ html:has(.prologue) {
   .observatoryCta {width:100%;justify-content:center;min-height:44px;font-size:.81rem}
 }
 @media (max-width:380px) {
-  .filmPicker img {width:38px;height:34px}
   .filmPicker button {font-size:.81rem}
   .observatoryIntro {font-size:.84rem}
   .observatoryActions {column-gap:.85rem}
@@ -212,7 +209,7 @@ html:has(.prologue) {
     padding-block:6px;
   }
   .boothTitle {align-self:center}
-  .observatoryKicker,.filmPicker picture,.observatoryActions .movieWatchVerb {display:none}
+  .observatoryKicker,.filmNumber,.observatoryActions .movieWatchVerb {display:none}
   .observatoryHero h2 {font-size:clamp(1.65rem,4.7vw,2.8rem);line-height:1}
   .observatoryHero h2 em {display:inline;font-size:1em}
   .filmPicker {justify-content:start;margin-top:4px}

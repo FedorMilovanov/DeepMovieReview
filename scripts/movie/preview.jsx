@@ -46,7 +46,7 @@ function Studio({ initial }) {
       <main>
         <ObservatoryHero artwork={archive.artwork} films={films} issue={book} prints={booth} preview={drafts} />
         <div id="method" tabIndex={-1}>
-          <SixLenses film={films.find((f) => f.slug === book.slug)} />
+          <SixLenses illustration={archive.workshop} />
         </div>
       </main>
     </div>
