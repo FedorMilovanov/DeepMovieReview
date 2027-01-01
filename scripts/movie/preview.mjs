@@ -98,15 +98,16 @@ for (const study of cast) {
     still.src = id;
   }
   for (const meeting of study.encounters)
-    for (const trace of meeting.traces ?? []) bind(trace.still, trace.id);
+    for (const trace of [...(meeting.traces ?? []), ...(meeting.pair ?? [])]) bind(trace.still, trace.id);
   for (const { lens } of study.moments ?? []) bind(lens?.still, lens?.source);
 }
 const countershots = ["", "1", "2"].map((n) =>
   data("image/webp", "public/movie/objects/countershot" + n + ".webp"),
 );
-const decisions = Object.fromEntries([...new Set(cast.flatMap((c) =>
-  c.secondLook?.details.map((d) => d.image) ?? [],
-))].map((name) => [name, supply("/movie/decisions/" + name + ".webp")]));
+const decisions = Object.fromEntries([...new Set([
+  ...cast.flatMap(c => c.secondLook?.details.map(d => d.image) ?? []),
+  ...[...films, ...drafts].flatMap(f => f.parallel ? [f.parallel.care.image, f.parallel.sympathy.image] : []),
+])].map((name) => [name, supply("/movie/decisions/" + name + ".webp")]));
 const archive = JSON.stringify(
   { book, shots, lookup, drafts, films, booth, cast, countershots, decisions },
   emit,
@@ -168,7 +169,7 @@ const buildResult = await build({
         b.onLoad({ filter: /load-edition\.ts$/ }, () => ({ contents: loader }));
         b.onLoad({ filter: /load-people\.ts$/ }, () => ({
           contents:
-            'import {archive} from "@/components/movie/load-edition"; export const decisionArt=name=>archive.decisions[name]; export const countershotPrint=i=>archive.countershots[i]; export async function loadPeople(slug,level){const study=archive.cast.find(c=>c.slug===slug&&c.level===level);if(!study)throw Error("Unavailable film");for(const m of study.encounters)for(const trace of m.traces??[])if(trace.still)trace.still.src=archive.lookup[trace.id];for(const {lens} of study.moments??[])if(lens?.still)lens.still.src=archive.lookup[lens.source];return study;}',
+            'import {archive} from "@/components/movie/load-edition"; export const decisionArt=name=>archive.decisions[name]; export const countershotPrint=i=>archive.countershots[i]; export async function loadPeople(slug,level){const study=archive.cast.find(c=>c.slug===slug&&c.level===level);if(!study)throw Error("Unavailable film");for(const m of study.encounters)for(const trace of [...(m.traces??[]),...(m.pair??[])])if(trace.still)trace.still.src=archive.lookup[trace.id];for(const {lens} of study.moments??[])if(lens?.still)lens.still.src=archive.lookup[lens.source];return study;}',
           resolveDir: process.cwd(),
         }));
       },

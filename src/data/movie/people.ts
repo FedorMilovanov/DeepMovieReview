@@ -4,7 +4,7 @@ import { getFilmPackageBySlug } from "@/data/film-registry";
 import { projectFilmModules } from "@/lib/film-module-projection";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import { SCREENING_SLUG } from "@/lib/movie-path";
-import { loyalty, homeMeetings, raceMeetings } from "./meetings";
+import { type Trace, loyalty, homeMeetings, raceMeetings } from "./meetings";
 import { formatTimecode } from "@/lib/timecode";
 import { portraits } from "./portraits";
 import { motives } from "./motives";
@@ -117,28 +117,40 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
     if (record.basis?.material !== "clip-frames") throw Error("Unverified monitor view");
     return { ...lens, time: formatTimecode(record.timestampSeconds), still: articleStill(lens.source) };
   }
+  function projectTrace(refs: string[], { ref, caption, words }: Trace) {
+    if (!refs.includes(ref)) throw Error("Uncited angle " + ref);
+    const id = check(item.prefix + "-ev-" + ref);
+    const evidence = pkg.evidence!.find((e) => e.id === id)!;
+    return { id, caption, words, time: formatTimecode(evidence.timestampSeconds), still: articleStill(id) };
+  }
   const encounters = item.meetings
     .filter((m) => canRevealSpoiler(level, m.level))
-    .map((m) => ({
-      key: m.key,
-      title: m.title,
-      lead: m.lead,
-      traces: m.traces?.map(({ ref, caption, words }) => {
-        if (!m.refs.includes(ref)) throw Error("Uncited angle " + ref);
-        const id = check(item.prefix + "-ev-" + ref);
-        const evidence = pkg.evidence!.find((e) => e.id === id)!;
-        return { id, caption, words, time: formatTimecode(evidence.timestampSeconds),
-          still: articleStill(id) };
-      }),
-      sides: m.sides.map(([suffix, name, text]) => {
-        const id = item.prefix + "-ch-" + suffix;
-        if (suffix !== "viewer" && !ids.has(id)) throw Error("Participant outside the reading: " + id);
-        return { id: suffix === "viewer" ? null : id, name, text };
-      }),
-      question: m.question,
-      passage: m.passage,
-      refs: m.refs.map((s) => check(item.prefix + "-ev-" + s)),
-    }));
+    .map((m) => {
+      if (m.revisit && !m.refs.includes(m.revisit.ref)) throw Error("Uncited return " + m.revisit.ref);
+      return {
+        key: m.key,
+        title: m.title,
+        lead: m.lead,
+        traces: m.traces?.map(t => projectTrace(m.refs, t)),
+        pair: m.pair?.map(t => {
+          if (!m.refs.includes(t.line.ref)) throw Error("Uncited line " + t.line.ref);
+          const id = check(item.prefix + "-ev-" + t.line.ref);
+          const record = pkg.evidence!.find(e => e.id === id)!;
+          if (!record.observation?.includes(t.line.excerpt)) throw Error("Unverified line " + id);
+          const line = { id, excerpt: t.line.excerpt, time: formatTimecode(record.timestampSeconds) };
+          return { ...projectTrace(m.refs, t), line };
+        }),
+        revisit: m.revisit && { ...m.revisit, ref: check(item.prefix + "-ev-" + m.revisit.ref) },
+        sides: m.sides.map(([suffix, name, text]) => {
+          const id = item.prefix + "-ch-" + suffix;
+          if (suffix !== "viewer" && !ids.has(id)) throw Error("Participant outside the reading: " + id);
+          return { id: suffix === "viewer" ? null : id, name, text };
+        }),
+        question: m.question,
+        passage: m.passage,
+        refs: m.refs.map((s) => check(item.prefix + "-ev-" + s)),
+      };
+    });
   const relationship = modules.find((m) => m.kind === "relationship" && m.id === moduleId);
   const episode = encounters.find((m) => m.key === "friend");
   // Both the characters and the relationship need to be visible. A single

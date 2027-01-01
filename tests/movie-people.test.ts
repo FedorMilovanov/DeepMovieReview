@@ -432,3 +432,44 @@ test("family and bridge judgments respect the edited evidence and leave personal
   assert(!album.support?.evidenceIds.includes("truman-ev-conception"));
   assert.doesNotMatch(album.claim, /по команде/);
 });
+
+test("care compares separate events and quotations only after the chosen ending", () => {
+  for (const slug of [film, draft]) {
+    const preview = slug === draft;
+    for (const level of SPOILER_LEVELS) {
+      const study = projectPeople(slug, level, preview)!;
+      const frame = study.encounters.find(m => m.key === "power");
+      if (!canRevealSpoiler(level, "ENDING")) {
+        assert(!frame);
+        assert(!study.encounters.some(m => m.pair || m.revisit));
+        continue;
+      }
+      assert(frame?.revisit && frame.refs.includes(frame.revisit.ref));
+      assert(study.records[frame.revisit.ref]);
+      if (preview) {
+        assert.equal(frame.pair, undefined);
+        assert.equal(frame.revisit.ref, "ff-ev-hijack");
+        continue;
+      }
+      assert(frame.pair);
+      assert.equal(frame.revisit.ref, "truman-ev-ferry");
+      assert.deepEqual(frame.pair.map(t => t.id), ["truman-ev-exit", "truman-ev-seahaven-design"]);
+      assert.deepEqual(frame.pair.map(t => t.line.time), ["01:33:16", "01:07:59"]);
+      for (const t of frame.pair) {
+        assert(frame.refs.includes(t.id) && frame.refs.includes(t.line.id));
+        assert(study.records[t.line.id].observation?.includes(t.line.excerpt));
+        assert.notEqual(t.time, t.line.time);
+        if (t.still) assert(t.still.credit && t.still.alt);
+      }
+    }
+  }
+  const original = process.env.DMR_FILM_STILLS_ENABLED;
+  try {
+    process.env.DMR_FILM_STILLS_ENABLED = "false";
+    const frame = projectPeople(film, "ENDING", false)!.encounters.find(m => m.key === "power");
+    assert(frame?.pair?.every(t => !t.still && t.caption && t.line.excerpt));
+  } finally {
+    if (original === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
+    else process.env.DMR_FILM_STILLS_ENABLED = original;
+  }
+});

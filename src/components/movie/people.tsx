@@ -8,6 +8,7 @@ import type { Motive } from "@/data/movie/motives";
 import { watchPath } from "@/lib/movie-path";
 import { spoilerLevelName, type SpoilerLevel } from "@/lib/spoilers";
 import { countershotPrint, loadPeople } from "./load-people";
+import { DoubleFrame } from "./double-frame";
 import { MomentLens } from "./moment-lens";
 import { Modal } from "./modal";
 import { I } from "./icons";
@@ -71,6 +72,8 @@ type Target = {
   person?: string;
   reverse?: true;
   side?: number;
+  split?: number;
+  revisited?: boolean;
   passage?: boolean;
   moment?: number;
   revealed?: Record<string, boolean>;
@@ -329,7 +332,7 @@ export function People({
     setTrail((old) => [...old.slice(0, -1), { ...old[old.length - 1], ...changes }]);
   }
   function setAngle(next: number) {
-    revise({ side: next });
+    revise({ side: next, split: undefined });
   }
   const required = frame && partner?.levels[frame.key];
   const known = [...pages].reverse().find((p) => p.slug === partner?.slug && p.encounters.some((m) => m.key === frame?.key));
@@ -360,8 +363,10 @@ export function People({
             <p className="castEyebrow">{study.title}{study.provisional ? " · Черновик" : ""}</p>
             <h2 tabIndex={-1}>{"reconsider" in destination ? "Что меняет одна деталь?" :
               "person" in destination ? (destination.person === "first" ? "Мотивы героев" : "Портрет героя") :
+              destination.key === "power" ? "Когда пора отпустить?" :
               destination.key === "friend" ? "Когда верность становится соучастием?" : "Разговор о сцене"}</h2>
             <p>{landingLevel === "FULL" ? "Один поступок можно понять по-разному. Сравните две версии и проверьте, на чём каждая основана. В портретах обсуждается весь фильм, включая финал."
+              : landingLevel === "ENDING" ? "Разбор раскрывает финал фильма «" + study.title + "»."
               : landingLevel === "MAJOR" ? "В разборе есть важные повороты сюжета. Финал откроется только с вашего согласия."
               : landingLevel === "NONE" ? "Можно читать без спойлеров."
               : "В разбор войдут события фильма. Уровень раскрытия — " + spoilerLevelName(landingLevel) + "."}</p>
@@ -564,7 +569,10 @@ export function People({
                 )}
                 <div className="shotSpread" data-side={side}>
                   <div className="setFocus">
-                    {lens ? (
+                    {frame.pair ? (
+                      <DoubleFrame pair={frame.pair} side={side} split={target.split ?? [50, 100, 0][side]}
+                        onSplit={split => revise({ split, side: split > 60 ? 1 : split < 40 ? 2 : 0 })} />
+                    ) : lens ? (
                       <MomentLens key={lens.source} lens={lens} revealed={!!target.revealed?.[lens.source]}
                         onChange={() => revise({ revealed: {
                           ...target.revealed, [lens.source]: !target.revealed?.[lens.source],
@@ -572,7 +580,7 @@ export function People({
                     ) : trace ? <Witness trace={trace} key={trace.id} /> : <Stage angle={side} />}
                     <div className="chairs" role="group" aria-label={trace ? "Моменты ссоры" : "С чьего места посмотреть"}>
                       {(trace ? ["До просьбы", "Просьба", "После"] :
-                        [frame.sides[0].name, "Общий план", frame.sides[1].name]).map((label, i) => {
+                        [frame.sides[0].name, frame.pair ? "Сравнить" : "Общий план", frame.sides[1].name]).map((label, i) => {
                         const n = [1, 0, 2][i];
                         return (
                           <button type="button" key={n} aria-pressed={side === n} onClick={() => setAngle(n)}>
@@ -623,6 +631,20 @@ export function People({
                         <p className="portraitQuestion">{shot.question}</p>
                       )}
                     </div>
+                    {frame.revisit && (
+                      <div className="earlierMoment">
+                        <button type="button" aria-expanded={!!target.revisited}
+                          onClick={() => revise({ revisited: !target.revisited })}>
+                          <span aria-hidden="true">{target.revisited ? "−" : "↶"}</span> {frame.revisit.label}
+                        </button>
+                        {target.revisited && (
+                          <div>
+                            <p>{frame.revisit.observation}</p>
+                            <p>{frame.revisit.question}</p>
+                          </div>
+                        )}
+                      </div>
+                    )}
                     {story && index === 2 && (
                       <div className="memoryNote">
                         {impression !== undefined && <p>{story.answers[impression]}</p>}
@@ -688,6 +710,12 @@ export function People({
                     </div>
                   )}
                   <div className="crossing">
+                    {returning && frame.key === "power" && (
+                      <aside className="twoCases">
+                        <h3>Что значит «отпустить»?</h3>
+                        <p>Труман хочет распоряжаться собственной жизнью. Когда Брайан отпускает друга, он принимает решение и за тех, кого должен защищать. Кто из этих людей мог бы сказать «нет» и быть услышанным?</p>
+                      </aside>
+                    )}
                     {comparison && across.story && story && (
                       <aside className="twoCases">
                         <h3>Где кончается сходство?</h3>

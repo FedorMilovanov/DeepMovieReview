@@ -139,27 +139,15 @@ test("a shared object is audited once, not once per reference", () => {
 });
 
 test("the published film's stated confidence is measured against its own register", () => {
-  // Not a snapshot of 44 values — a ratchet. The gap may close; it may not grow.
-  // Both answers to the open question (rewrite the stored values, or show the
-  // derived one beside them) make this number fall, so the guard is neutral
-  // between them. What it forbids is a new claim typed HIGH over records that
-  // do not carry it.
   const audit = auditFilmEvidence(requireFilmPackageBySlug("the-truman-show"));
 
   assert.equal(audit.status, "published");
   assert.equal(audit.claims.length, 44);
   assert.equal(audit.counts.ungradable, 0, "every claim in the published film cites an examined record");
   assert.equal(audit.counts.understated, 0);
-  // Re-based from 42 to 43 when the rulings in 7256944353 were applied: an
-  // approximate anchor is now a ceiling of LOW, which moves three claims one
-  // step weaker and turns one of the two agreements into an overstatement.
-  // The ratchet still forbids what it was written to forbid — a new claim
-  // typed HIGH over records that do not carry it — and the number only moves
-  // again when a decision moves it.
-  assert.ok(
-    audit.counts.overstated <= 43,
-    `overstated claims must not grow beyond the 43 measured on 8a6bbda, found ${audit.counts.overstated}`,
-  );
+  // After reviewing the individual claims, keep each explicit grade within
+  // its evidence. This does not certify the other, ungraded interpretations.
+  assert.equal(audit.counts.overstated, 0);
   assert.equal(audit.register.withBasis, audit.register.total);
   assert.deepEqual(audit.register.dangling, [], "a claim may not cite a record the register lacks");
 

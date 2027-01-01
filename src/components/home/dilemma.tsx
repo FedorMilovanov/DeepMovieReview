@@ -108,7 +108,8 @@ export function Dilemma({ films, onSelect }: {
   onSelect: (target: StudyBookmark) => void;
 }) {
   const [moment, setMoment] = useState(0);
-  const [sympathy, setSympathy] = useState(false);
+  const [topic, setTopic] = useState<"loyalty" | "sympathy" | "care">("loyalty");
+  const care = topic === "care";
   const routes = films.filter((film) => film.parallel?.dilemma);
   if (!routes.length) return null;
   return (
@@ -116,16 +117,23 @@ export function Dilemma({ films, onSelect }: {
       <div className="atlasTopics">
         <p><span aria-hidden="true">◈</span> Атлас дилемм</p>
         <div role="group" aria-label="Выберите тему">
-          <button type="button" aria-pressed={!sympathy} onClick={() => setSympathy(false)}>Верность</button>
-          <button type="button" aria-pressed={sympathy} onClick={() => setSympathy(true)}>Сочувствие</button>
+          <button type="button" aria-pressed={topic === "loyalty"} onClick={() => setTopic("loyalty")}>Верность</button>
+          <button type="button" aria-pressed={topic === "sympathy"} onClick={() => setTopic("sympathy")}>Сочувствие</button>
+          <button type="button" aria-pressed={care} onClick={() => setTopic("care")}>Забота</button>
         </div>
       </div>
       <div className="dilemmaIntro">
-        <h2 id="loyalty-title" aria-live="polite">{sympathy
+        <h2 id="loyalty-title" aria-live="polite">{care
+          ? <>Когда пора <em>отпустить?</em></>
+          : topic === "sympathy"
           ? <>Что меняет <em>одна деталь?</em></>
           : <>Когда верность становится <em>соучастием?</em></>}</h2>
       </div>
-      {sympathy ? (
+      {care ? (
+        <p className="atlasLead">{routes.length > 1
+          ? "Два финала и один вопрос. Когда отпустить человека значит уважать его выбор, а когда — оставить другого без защиты?"
+          : "Как отличить заботу о человеке от желания решать за него?"}</p>
+      ) : topic === "sympathy" ? (
         <p className="atlasLead">Выберите историю. В середине появится ещё одна деталь. Посмотрите, изменится ли ваш первый ответ.</p>
       ) : <div className="dilemmaPick">
         <div role="group" aria-label="С чего начать исследование">
@@ -141,19 +149,21 @@ export function Dilemma({ films, onSelect }: {
         {routes.map(({ slug, title, parallel }) => (
           <div className="caseEntry" key={slug}>
             <span className="caseArt">
-              {sympathy && parallel
-                ? <Image unoptimized src={decisionArt(parallel.sympathy.image)} alt="" width="828" height="465" />
+              {topic !== "loyalty" && parallel
+                ? <Image unoptimized src={decisionArt(parallel[topic].image)} alt="" width="828" height="465" />
                 : <Crossing road={parallel?.instrument === "dial"} />}
             </span>
-            <button type="button" className="caseEpisode" onClick={() => onSelect(sympathy
+            <button type="button" className="caseEpisode" onClick={() => onSelect(care
+              ? { slug, key: "power", moment: 0, side: 0 }
+              : topic === "sympathy"
               ? { slug, reconsider: true } : { slug, key: "friend", moment, side: 0 })}>
               <span className="caseStory">
                 <strong>{title}{parallel?.provisional && <small>Черновик</small>}</strong>
-                <span>{sympathy ? parallel?.sympathy.prompt : parallel?.dilemma[moment]}</span>
-                <b>{sympathy ? "Составить своё мнение" : "К эпизоду 0" + (moment + 1)} <span aria-hidden="true">↗</span></b>
+                <span>{topic !== "loyalty" ? parallel?.[topic].prompt : parallel?.dilemma[moment]}</span>
+                <b>{care ? "К выбору героев" : topic === "sympathy" ? "Составить своё мнение" : "К эпизоду 0" + (moment + 1)} <span aria-hidden="true">↗</span></b>
               </span>
             </button>
-            {!sympathy && (
+            {topic === "loyalty" && (
               <button type="button" className="caseProfiles" aria-label={"Мотивы героев · " + title}
                 onClick={() => onSelect({ slug, person: "first" })}>
                 Мотивы героев <span aria-hidden="true">↗</span>
@@ -162,7 +172,9 @@ export function Dilemma({ films, onSelect }: {
           </div>
         ))}
       </div>
-      <p className="caseWarning">{sympathy
+      <p className="caseWarning">{care
+        ? "Разбор раскрывает финал выбранного фильма. Перед входом можно выбрать чтение без спойлеров."
+        : topic === "sympathy"
         ? "Ответы остаются только в открытом окне. Иллюстрации созданы для разбора."
         : "В каждом разборе три эпизода. Перед раскрытием сюжета можно выбрать чтение без спойлеров."}</p>
     </section>

@@ -39,9 +39,14 @@
   vertical-align: middle;
   margin-right: 6px;
 }
+.dilemma .atlasTopics [role="group"] {
+  display: flex;
+  gap: clamp(10px, 3.8vw, 22px);
+  flex-wrap: wrap;
+}
 .dilemma .atlasTopics button {
   color: #b6cace;
-  margin-right: 22px;
+  min-height: 44px;
   border-bottom: 2px solid transparent;
 }
 .dilemma .atlasTopics button:is(:hover, [aria-pressed="true"]) {

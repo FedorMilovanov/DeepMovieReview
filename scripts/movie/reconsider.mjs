@@ -105,7 +105,7 @@ try {
     await shot(label + "-result");
   }
   await page.goto(base + "#loyalty", {waitUntil:"domcontentloaded"});
-  const topic = q(".atlasTopics button").last();
+  const topic = q(".atlasTopics button").filter({ hasText: "Сочувствие" });
   await topic.waitFor();
   await page.waitForFunction(() => Math.abs(document.getElementById("loyalty")?.getBoundingClientRect().top ?? 500) < 105);
   await shot("index");
