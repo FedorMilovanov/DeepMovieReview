@@ -194,7 +194,7 @@ try {
     assert.equal(await title.innerText(), "Лишний стул");
     await pair.last().click();
     await at(8, 1);
-    assert.match(await p.locator(".words").innerText(), /кухне/);
+    assert.match(await p.locator(".words").innerText(), /[Кк]ухн[ею]/);
     await open(6);
     await at(6, 1);
     await open(8);
@@ -230,7 +230,7 @@ try {
     await p.waitForFunction(() => document.querySelector(".splice h2")?.innerText === "Право советовать");
     await pair.last().click();
     await at(9, 1);
-    for (const [view, name] of ["mirror", "psalm", "hall"].entries()) {
+    for (const [view, name] of ["mirror", "storyboard", "hall"].entries()) {
       await look.nth(view).click();
       await shot(name);
     }

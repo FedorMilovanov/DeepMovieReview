@@ -833,7 +833,7 @@ export const trumanProductionSources: ProductionSource[] = [
   },
   {
     id: "src-cinephilia-weir",
-    label: "The Truman Show at 28: Weir and Niccol's dystopian satire (перепечатка интервью Уира Дэну Либаргеру, Pitch Weekly, июнь 1998)",
+    label: "Интервью Питера Уира для Pitch Weekly, июнь 1998 года. Перепечатка Cinephilia & Beyond",
     publisher: "Cinephilia & Beyond",
     url: "https://cinephiliabeyond.org/truman-show-weir-niccols-uplifting-yet-prophetically-disturbing-dystopian-satire/",
     tier: "SECONDARY",
@@ -1501,7 +1501,7 @@ export const trumanProductionClaims: ProductionClaim[] = [
   },
   {
     id: "claim-audience-complicity",
-    text: "Академические и критические разборы сходятся: аудитория «Шоу Трумана» эмоционально вовлечена и при этом остаётся соучастником — сочувствие не переходит в действие и тем самым поддерживает конструкцию.",
+    text: "В разборах фильма обсуждают, как сочувствие Труману уживается с интересом к передаче, которая держится на его неведении. Это одно из прочтений роли публики внутри сюжета.",
     sourceIds: ["src-thinking-sociologically", "src-intechopen", "src-highonfilms"],
     status: "CONFIRMED",
   },
@@ -1603,7 +1603,7 @@ export const trumanProductionClaims: ProductionClaim[] = [
   },
   {
     id: "claim-cinema-prank",
-    text: "Уир рассказывал, что хотел поставить видеокамеру в каждом кинозале, где шёл фильм, и в какой-то момент выключить проектор, чтобы переключиться на зрителей в зале и вернуться обратно; идею он оставил непроверенной, потому что технически она была невыполнима.",
+    text: "Уир рассказывал о неосуществлённой идее на несколько секунд вывести на экран изображение зрителей в самом кинозале.",
     sourceIds: ["src-cinephilia-weir", "src-medium-remember"],
     status: "CONFIRMED",
   },

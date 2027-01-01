@@ -464,9 +464,72 @@ export function mountMirror(canvas: HTMLCanvasElement, onLost: () => void) {
       }
       c.textAlign = "center";
       c.textBaseline = "middle";
-      c.fillStyle = side < 0 ? "#3e2219" : "#7b251a";
-      c.font = side < 0 ? "bold 139px Georgia, serif" : "bold 199px Georgia, serif";
-      c.fillText(side < 0 ? "Псалом" : "138", 320, 390, 461);
+      // A matched pair of imagined shots, sketched on the album's curved leaves.
+      const ink = "#332126";
+      const red = "#8b3021";
+      c.font = "bold 62px Georgia, serif";
+      c.fillStyle = red;
+      c.fillText(side < 0 ? "I" : "II", 320, 138);
+      c.fillRect(84, 242, 472, 276);
+      c.save();
+      c.beginPath();
+      c.rect(92, 250, 456, 260);
+      c.clip();
+      const wash = c.createLinearGradient(0, 250, 0, 510);
+      if (side < 0) {
+        wash.addColorStop(0, "#396072");
+        wash.addColorStop(1, "#f9e4b7");
+        c.fillStyle = wash;
+        c.fillRect(92, 250, 456, 260);
+        c.fillStyle = "#416571";
+        c.fillRect(92, 442, 456, 68);
+        c.fillStyle = "#fff2cc";
+        c.beginPath();
+        c.arc(197, 344, 36, 0, tau);
+        c.fill();
+        for (let i = 0; i < 80; i++)
+          c.fillRect(90 + noise() * 450, 448 + noise() * 64, 4 + noise() * 66, 2);
+        c.fillStyle = ink;
+        c.fillRect(390, 282, 64, 119);
+        for (let i = 0; i < 8; i++) {
+          const x = 363 - i * 27, y = 401 + i * 14;
+          c.fillStyle = "#fff2cc";
+          c.fillRect(x, y, 102, 14);
+          c.fillStyle = ink;
+          c.fillRect(x, y, 102, 3);
+          c.fillRect(x + 97, y, 5, 14);
+        }
+      } else {
+        wash.addColorStop(0, ink);
+        wash.addColorStop(1, "#b16b43");
+        c.fillStyle = wash;
+        c.fillRect(92, 250, 456, 260);
+        c.fillStyle = "#ffda8b";
+        c.beginPath();
+        c.arc(320, 284, 12, 0, tau);
+        c.fill();
+        c.fillStyle = "#ffedbb48";
+        c.beginPath();
+        c.moveTo(320, 284);
+        c.lineTo(580, 455);
+        c.lineTo(60, 455);
+        c.fill();
+        for (let row = 0; row < 4; row++) {
+          const size = 41 + row * 18;
+          for (let j = -6; j <= 6; j++) {
+            const x = 320 + (j + (row % 2) / 2) * size;
+            const y = 335 + 26 * row + 6 * row ** 2 + Math.abs(x - 320) * 0.06;
+            c.beginPath();
+            c.roundRect(x - size * 0.46, y, size * 0.92, size, size * 0.21);
+            c.fillStyle = row === 3 ? ink : red;
+            c.fill();
+            c.lineWidth = 4;
+            c.strokeStyle = "#edb66c";
+            c.stroke();
+          }
+        }
+      }
+      c.restore();
     });
     function bend(g: T.BufferGeometry) {
       const p = g.getAttribute("position");

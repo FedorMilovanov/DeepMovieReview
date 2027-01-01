@@ -118,3 +118,22 @@ test("every observation can be read even when the frame service is disabled", ()
     assert.deepEqual(reachable, new Set(Object.keys(records)));
   }
 });
+
+test("the imagined screening has its own source and the optional psalm belongs to the sail", () => {
+  for (const frames of [false, true]) {
+    const { stops, records } = project("ENDING", frames);
+    const [camera, idea, audience] = stops[8].cues;
+    assert.ok(camera.refs.includes("truman-ev-nocamera"));
+    assert.deepEqual(idea.refs, []);
+    assert.match(idea.source?.url ?? "", /cinephiliabeyond\.org/);
+    assert.ok(audience.refs.includes("truman-ev-born-live"));
+    assert.ok(stops[8].cues.every((cue) => !cue.scriptureRefs?.length));
+    assert.ok(stops[6].cues[0].refs.includes("truman-ev-sail-139"));
+    const sail = records["truman-ev-sail-139"];
+    if (frames) {
+      assert.equal(sail.detail?.passage, "Псалом 138:9–10");
+      assert.ok(sail.commentary?.url);
+    }
+    assert.ok(sail.observation);
+  }
+});

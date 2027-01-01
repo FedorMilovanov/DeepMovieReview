@@ -61,7 +61,7 @@ const conversations: Record<string, string[]> = {
   craft: ["morning", "", "power"],
   decision: ["power", "power*", "power"],
   morality: ["kitchen", "friend*", "power"],
-  biblical: ["power", "", "friend"],
+  biblical: ["power", "", ""],
   verdict: ["morning", "power", "morning"],
 };
 function marginalia(section: string, view: number, level: SpoilerLevel) {
@@ -85,6 +85,11 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
   const { article } = pkg;
   const dossier = getProductionDossier(slug);
   const { visibleSections: sections } = projectArticleSections(article, level, { stills });
+  function contextLink(id: string) {
+    const item = dossier?.sources.find((t) => t.id === id);
+    if (!item) throw Error("Missing contextual source " + id);
+    return { url: item.url, label: item.label };
+  }
   const evidence = pkg.evidence.filter((e) => canRevealSpoiler(level, e.spoilerLevel));
   const modules = projectFilmModules(pkg.modules, level);
   const synthesis = modules.find((m) => m.kind === "final-synthesis");
@@ -179,7 +184,7 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
         ],
         mirror: [
           "Объектив в круглой латунной оправе",
-          "Раскрытая книга у зеркала. Псалом 138",
+          "Альбом с двумя эскизами. Вид на экран и обратный взгляд в зал",
           "В поворотном зеркале отражается зрительный зал",
         ],
         theatre: [
@@ -202,11 +207,7 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
       .map((id) => {
         const b = s.blocks.find((b) => b.id === id);
         if (!b || b.kind !== "paragraph") throw Error("Invalid excerpt " + id);
-        const context = (b.contextSourceIds ?? []).map((id) => {
-          const item = dossier?.sources.find((t) => t.id === id);
-          if (!item) throw Error("Missing contextual source");
-          return { url: item.url, label: item.label };
-        });
+        const context = (b.contextSourceIds ?? []).map(contextLink);
         return {
           id,
           text: b.text,
@@ -230,7 +231,8 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
         ...(echoes[part.section] ?? []).map((id) => "truman-ev-" + id),
       ]),
     ];
-    const cues = part.cues.map(([label, words, refs, image, scriptureRefs], i) => ({
+    const cues = part.cues.map(([label, words, refs, image, scriptureRefs, context], i) => ({
+      source: context ? { ...contextLink(context.id), note: context.note } : undefined,
       label,
       words,
       conversation: marginalia(part.section, i, level),

@@ -1,6 +1,6 @@
 "use client";
 import { ScriptureText } from "@/components/scripture-text";
-import { useState, useRef, useEffect, useEffectEvent, useCallback } from "react";
+import { useState, useRef, useEffect, useLayoutEffect, useEffectEvent, useCallback } from "react";
 import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
 import type { Edition, Publication } from "@/data/movie/project";
 import { SPOILER_LEVELS, withSpoilerQuery } from "@/lib/spoilers";
@@ -93,6 +93,33 @@ export function Screen({
   const scene = data.stops[part];
   const cue = scene.cues[view];
   const count = book.levels.length;
+  // Restore focus once the incoming controls exist. A frame callback can run
+  // before React commits the new view, or after the reader opens another panel.
+  const movement = useRef<
+    { position: Position; kind: "scene" } | { position: Position; kind: "view"; origin: Element | null } | null
+  >(null);
+  useLayoutEffect(() => {
+    const move = movement.current;
+    if (move?.position !== position) return;
+    movement.current = null;
+    const current = heading.current;
+    if (!current || panel || conversation) return;
+    const scroller = current.closest("dialog") ?? window;
+    if (move.kind === "scene") {
+      scroller.scrollTo({ top: 0, behavior: "instant" });
+      current.focus({ preventScroll: true });
+      return;
+    }
+    const stage = current.closest(".stage");
+    if (move.origin && !move.origin.isConnected && document.activeElement === document.body)
+      stage?.querySelector<HTMLElement>('.look[aria-pressed="true"]')?.focus({ preventScroll: true });
+    const volume = stage?.querySelector(".volume")?.getBoundingClientRect();
+    const words = stage?.querySelector(".words")?.getBoundingClientRect();
+    if (!volume || !words || volume.top >= 0) return;
+    // On short screens reveal the picture again, keeping the passage in view.
+    const shift = Math.min(-volume.top + 6, innerHeight - words.bottom - 8);
+    if (shift > 1) scroller.scrollBy({ top: -shift, behavior: "instant" });
+  }, [position, panel, conversation]);
   const close = useCallback(() => {
     serial.current++;
     controller.current?.abort();
@@ -137,16 +164,11 @@ export function Screen({
         allowed.current = pos.access;
         setData(next);
         setConversation(null);
+        movement.current = { position: pos, kind: "scene" };
         setPosition(pos);
         setBusy(false);
         setError("");
         setPanel(null);
-        requestAnimationFrame(() => {
-          if (seq !== serial.current) return;
-          const scroller = heading.current?.closest("dialog") ?? window;
-          scroller.scrollTo({ top: 0, behavior: "instant" });
-          heading.current?.focus({ preventScroll: true });
-        });
       } catch {
         if (seq === serial.current) {
           setError("Не удалось открыть сцену. Можно попробовать ещё раз.");
@@ -238,21 +260,8 @@ export function Screen({
         const pos = { ...position, view: look };
         if (!embedded) save(pos, true);
         setSplice(null);
+        movement.current = { position: pos, kind: "view", origin };
         setPosition(pos);
-        const current = heading.current;
-        requestAnimationFrame(() => {
-          if (!current?.isConnected || document.querySelector(".movieReader dialog[open]")) return;
-          const stage = current.closest(".stage");
-          // A choice can disappear with its question when using the arrow keys.
-          if (origin && !origin.isConnected && document.activeElement === document.body)
-            stage?.querySelector<HTMLElement>('.look[aria-pressed="true"]')?.focus({ preventScroll: true });
-          const volume = stage?.querySelector(".volume")?.getBoundingClientRect();
-          const words = stage?.querySelector(".words")?.getBoundingClientRect();
-          if (!volume || !words || volume.top >= 0) return;
-          // On short screens reveal the picture again, keeping the passage in view.
-          const shift = Math.min(-volume.top + 6, innerHeight - words.bottom - 8);
-          if (shift > 1) (current.closest("dialog") ?? window).scrollBy({ top: -shift, behavior: "instant" });
-        });
       }
     } else arrive(to, look, access, approach);
   };
@@ -441,11 +450,13 @@ export function Screen({
           <div className="options">
             <button onClick={() => setPanel("sources")}>
               <I name="shot" />
-              {part === 0 && view === 1
-                ? "Проверить версию"
-                : sourceIds.some((id) => data.images[id])
-                  ? "Кадр и источник"
-                  : "К источникам"}
+              {cue.source && !sourceIds.length
+                ? "Рассказ режиссёра"
+                : part === 0 && view === 1
+                  ? "Проверить версию"
+                  : sourceIds.some((id) => data.images[id])
+                    ? "Кадр и источник"
+                    : "К источникам"}
             </button>
             {cue.conversation && (
               <button
@@ -547,7 +558,7 @@ export function Screen({
       {panel && panel !== "end" && panel !== "montage" && (
         <Modal
           key={panel}
-          label={names[panel]}
+          label={panel === "sources" && cue.source ? "За кадром" : names[panel]}
           toolbar={
             panel === "index" && data.joins.length > 0 ? (
               <button type="button" className="pairShortcut" onClick={openMontage}>
@@ -571,6 +582,15 @@ export function Screen({
               <Check data={data} ids={sourceIds} />
             ) : (
               <div className="notes">
+                {cue.source && (
+                  <section className="note">
+                    <h3>{cue.label}</h3>
+                    <p>{cue.source.note}</p>
+                    <a href={cue.source.url} target="_blank" rel="noopener noreferrer">
+                      {cue.source.label} <I name="right" />
+                    </a>
+                  </section>
+                )}
                 {sourceIds.map((id) => (
                   <Note data={data} key={id} id={id} />
                 ))}

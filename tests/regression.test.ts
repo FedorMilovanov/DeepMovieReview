@@ -5799,13 +5799,13 @@ test("Every registered illustration is placed, and a vignette stays a vignette",
   }
 });
 
-test("The moral account names the grey zones and the complicity of watching", () => {
+test("The moral account distinguishes sympathy from the power to intervene", () => {
   const morality = theTrumanShowArticle.sections.find(
     (section) => section.id === "truman-article-morality",
   );
   assert.ok(morality);
   const subheads = morality.blocks.filter((block) => block.kind === "subhead").map((block) => block.text);
-  assert.deepEqual(subheads, ["Серые зоны", "Созерцание вместо помощи"]);
+  assert.deepEqual(subheads, ["Серые зоны", "У кого есть возможность вмешаться?"]);
 
   const paragraphs = morality.blocks.filter((block) => block.kind === "paragraph");
   assert.ok(paragraphs.length >= 12, `the section grew: ${paragraphs.length} paragraphs`);
@@ -5815,9 +5815,11 @@ test("The moral account names the grey zones and the complicity of watching", ()
   for (const name of ["Бауман", "Бонхёффер", "Гавел", "Солженицын", "Милгрэм"]) {
     assert.ok(text.includes(name), `the section names ${name}`);
   }
-  // And the two things the reader must not miss: feeling is not helping, and a
-  // person is judged by acts without being reduced to them.
-  assert.match(text, /сочувствие как способ не помогать|не переходит в действие|заменой/);
+  const storm = paragraphs.find((block) => block.id === "truman-article-morality-audience-action");
+  assert.ok(storm?.kind === "paragraph");
+  assert.match(storm.text, /по телевизору/);
+  assert.match(storm.text, /только в аппаратной.*прекратить бурю/);
+  assert.ok(storm.support?.evidenceIds?.includes("truman-ev-storm"));
   assert.match(text, /оценивай поступок, не перечёркивая человека|не перечёркивая/);
 
   // The register behind it carries the actual documents, not paraphrases of them.

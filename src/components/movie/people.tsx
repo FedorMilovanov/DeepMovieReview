@@ -59,7 +59,7 @@ function ReadingNote({ passage }: { passage: Passage }) {
   );
 }
 const bridges: Record<string, string> = {
-  morning: "Когда я становлюсь соучастником зрелища?",
+  morning: "Кто знает, что утро Трумана идёт в эфире?",
   kitchen: "Что двое вправе знать друг о друге?",
   album: "Кто в семье решает за остальных?",
   friend: "Когда верность становится соучастием?",

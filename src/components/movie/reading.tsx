@@ -64,7 +64,7 @@ export function Note({ data, id }: { data: Edition; id: string }) {
       {detail?.reading && note.commentary && (
         <aside className="interpretation">
           <h3>Почему два номера?</h3>
-          <p>{detail.reading}</p>
+          <p><ScriptureText text={detail.reading} references={detail.passage ? [detail.passage] : undefined} /></p>
           <a href={note.commentary.url} target="_blank" rel="noreferrer">
             Обзор Lozier Institute <I name="right" />
           </a>

@@ -129,7 +129,7 @@ try {
     await choose(8);
     await shot("study");
     await turnAndRelease("mirror");
-    for (const n of ["psalm", "reflection"]) {
+    for (const n of ["storyboard", "reflection"]) {
       await p.locator(".mirror .inspect:not(.pairAction)").click();
       await p.waitForTimeout(900);
       await shot(n);
