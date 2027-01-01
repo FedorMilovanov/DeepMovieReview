@@ -17,7 +17,7 @@ export function FilmEntryPlate({ filmPackage }: { filmPackage: FilmPackage }) {
         priority fetchPriority="high" />
       <figcaption className="filmEntryPlateCopy">
         <span>Иллюстрация MOVIE</span>
-        {watchHref ? <WatchLink href={watchHref} title={film.title} /> : null}
+        {watchHref ? <WatchLink inArticle href={watchHref} title={film.title} /> : null}
       </figcaption>
     </figure>
   );

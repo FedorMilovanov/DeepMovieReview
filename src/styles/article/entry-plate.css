@@ -56,5 +56,12 @@
   .leadCopy .articleByline { letter-spacing:.04em; font-size:.64rem; }
   .leadCopy .articleHeaderLinks { column-gap:1rem; }
   .leadCopy .articleHeaderLinks a { font-size:.79rem; }
+  .leadCopy .articleHeaderLinks:has(a:nth-child(3)) {
+    display:grid;
+    grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) auto;
+    column-gap:clamp(.45rem,2.4vw,1.25rem);
+    align-items:stretch;
+  }
+  .leadCopy .articleHeaderLinks:has(a:nth-child(3)) a { text-wrap:balance; }
 }
 @media print { .filmEntryPlate { display:none; } }

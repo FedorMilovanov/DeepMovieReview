@@ -145,12 +145,14 @@ export function Reading({
   data,
   index,
   article,
+  embedded = false,
   startLong = false,
 }: {
   startLong?: boolean;
   data: Edition;
   index: number;
   article?: string;
+  embedded?: boolean;
 }) {
   const scene = data.stops[index];
   const [long, setLong] = useState(startLong);
@@ -168,7 +170,7 @@ export function Reading({
       </div>
       <div key={String(long)}>
         {(long ? scene.manuscript : scene.prose).map((b) => (
-          <div key={b.id} id={b.id}>
+          <div key={b.id} id={embedded ? undefined : b.id}>
             <p><ScriptureText text={b.text} references={b.scriptureRefs}/></p>
             {b.context.map((c) => (
               <a href={c.url} key={c.url} target="_blank" rel="noreferrer">

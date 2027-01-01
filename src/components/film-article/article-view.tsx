@@ -1,3 +1,6 @@
+import { ArticleCinema } from "./article-cinema";
+import { BridgeMeeting, CharacterGallery, SceneInvitation } from "./scene-invitation";
+import { hasScreening, publication } from "@/data/movie/project";
 import { Conversation } from "./conversation";
 import { ReadingNote } from "./reading-note";
 import { ScriptureText } from "@/components/scripture-text";
@@ -161,14 +164,15 @@ function ArticleDuel({
       </div>
   );
   return (
-    <section id={block.id} className={staged ? "bridgeReading" : "articleDuel"} aria-label={block.label}>
+    <section id={block.id} className={staged ? "bridgeReading" : "articleDuel"} aria-labelledby={block.id + "-title"}>
       <p className="articleDuelLabel">{block.label}</p>
-      <h3 className="articleDuelQuestion">{block.question}</h3>
+      <h3 className="articleDuelQuestion" id={block.id + "-title"}>{block.question}</h3>
       {staged ? <Conversation>{sides}</Conversation> : sides}
       <details className="articleSupport">
         <summary>{staged ? "Что можно услышать на записи?" : "Что остаётся под вопросом?"}</summary>
         <p>{block.open}</p>
       </details>
+      {staged && <BridgeMeeting />}
     </section>
   );
 }
@@ -426,6 +430,7 @@ export function ArticleView({
   const nextSection = article.sections[visibleSections.length];
   const readingMinutes = articleReadingMinutes(article, projection);
   const complete = hiddenSections === 0;
+  const book = hasScreening(filmSlug) ? publication() : undefined;
   const readingSections = [
     ...visibleSections.map(({ id, number, heading }) => ({ id, number, heading })),
     ...(complete && synthesis ? [{ id: "article-verdict", number: article.sections.length + 1, heading: synthesis.heading }] : []),
@@ -454,6 +459,7 @@ export function ArticleView({
         <div className="articleHeaderLinks">
           {filmSlug === "the-truman-show" && evidenceById?.has("truman-ev-light") && evidenceById.has("truman-ev-light-explanation") ? <Link href={diveHref}>Осмотреть прожектор ↗</Link> : null}
           <Link href={`/films/${filmSlug}/making`}>Как это снимали ↗</Link>
+          {complete && book && spoilerLevel === "FULL" && <a href="#movie-portraits">Герои ↓</a>}
         </div>
         </div>
       </header>
@@ -486,6 +492,7 @@ export function ArticleView({
                 ) : null}
               </Fragment>
             ))}
+            {book && <SceneInvitation section={section} book={book} />}
             {section.moduleIds?.length ? (
               <details className="articleSupport">
                 <summary>Подробнее в аналитическом досье</summary>
@@ -534,6 +541,7 @@ export function ArticleView({
         </section>
       ) : null}
 
+      {complete && book && spoilerLevel === "FULL" && <CharacterGallery slug={book.slug} />}
       {article.closing && complete ? (
         <footer className="sectionShell sectionRule articleClosing">
           <details className="articleVerdictContext">
@@ -542,6 +550,7 @@ export function ArticleView({
           </details>
         </footer>
       ) : null}
+      {book && <ArticleCinema key={book.slug + spoilerLevel} book={book} level={spoilerLevel} />}
       <ReadingNote key={spoilerLevel} />
     </article>
   );

@@ -76,6 +76,10 @@ function marginalia(section: string, view: number, level: SpoilerLevel) {
   const names = meeting.sides.map((s) => s[1]).join(" и ");
   return { key: meeting.key, names, citation };
 }
+export function scenePrint(kind: (typeof score)[number]["object"], view: number) {
+  return `/movie/objects/${kind === "lamp" ? "sirius" : kind}${view || ""}.webp`;
+}
+
 export function project(level: SpoilerLevel, stills = filmStillsServable()) {
   const pkg = screening();
   const { article } = pkg;
@@ -150,7 +154,6 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
     if ("truman-article-" + part.section !== s.id) throw Error("Incompatible chapter " + s.id);
     function render(kind: typeof part.object, i: number) {
       const key = kind + i;
-      const name = kind === "lamp" ? "sirius" : kind;
       const alt = {
         lamp: [
           "Синий театральный прожектор",
@@ -191,7 +194,7 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
         ],
         television: ["На экране горит 10909", "Помехи на экране", "Погасший экран и красный огонёк"],
       };
-      images[key] = { src: `/movie/objects/${name}${i || ""}.webp`, alt: alt[kind][i] };
+      images[key] = { src: scenePrint(kind, i), alt: alt[kind][i] };
       return key;
     }
     const manuscript = s.blocks

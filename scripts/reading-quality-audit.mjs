@@ -579,6 +579,65 @@ try {
   // #152: follow the reader journey on both viewport classes, not an isolated
   // component fixture. Screenshots are taken only after the actual actions.
   for (const viewport of viewports.filter(item => item.label === "phone" || item.label === "desktop")) {
+    await check(`chapter, scene and character keep the reading position on ${viewport.label}`, () =>
+      withPage({ viewport: { width: viewport.width, height: viewport.height } }, "scene-visit-" + viewport.label, async page => {
+        const original = base + article + "?spoilers=FULL#truman-article-decision";
+        await page.goto(original, {waitUntil:"load"});
+        const ship = page.locator('.sceneInvitation[data-prop="vessel"][aria-haspopup=dialog]');
+        const place = async link => {
+          await link.focus();
+          await link.evaluate(el => el.scrollIntoView({ block:"center", behavior:"instant" }));
+          // Measure at activation. A browser may finish a previous keyboard
+          // scroll between focus and the real click dispatched by Enter.
+          await link.evaluate(el => el.addEventListener("click", () => {
+            window.__cinemaTop = el.getBoundingClientRect().top;
+          }, { once:true }));
+          await page.keyboard.press("Enter");
+          return page.evaluate(() => window.__cinemaTop);
+        };
+        const returned = async (link, start) => {
+          await page.locator("dialog[open]").first().waitFor({ state:"detached" });
+          await page.waitForFunction(() => document.activeElement?.hasAttribute("data-cinema"));
+          await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+          const result = await link.evaluate(el => ({
+            top:el.getBoundingClientRect().top, focused:document.activeElement === el,
+          }));
+          assert.ok(result.focused && Math.abs(result.top - start) < 2, JSON.stringify({ start, result }));
+          assert.equal(page.url(), original);
+        };
+        await ship.waitFor();
+        await page.keyboard.press("Tab");
+        const top = await place(ship);
+        const stage = page.locator(".cinemaVisit[open]");
+        await stage.locator('.hall[data-part="6"][data-ready=true]').waitFor();
+        await stage.locator(".look").last().click();
+        await stage.locator(".art.vessel[data-look='2']").waitFor();
+        await stage.getByRole("button",{name:"Читать глубже"}).click();
+        await stage.locator("dialog.reading[open]").waitFor();
+        assert.equal(await page.evaluate(() => {
+          const ids = [...document.querySelectorAll("[id]")].map(el=>el.id);
+          return ids.length - new Set(ids).size;
+        }),0,"embedded reading must not duplicate chapter IDs");
+        await page.keyboard.press("Escape");
+        await stage.locator("dialog.reading").waitFor({state:"detached"});
+        await stage.getByRole("button",{name:"К тексту",exact:true}).click();
+        await returned(ship, top);
+
+        const portraits = page.locator(".castChoices a");
+        assert.equal(await portraits.count(),6);
+        const friend = portraits.filter({hasText:"Марлон"});
+        const origin = await place(friend);
+        const second = page.locator(".portraitPage .turnChoices button").last();
+        await second.click();
+        await page.locator(".portraitMoves button").filter({hasText:"К сцене"}).click();
+        await stage.locator('.hall[data-part="7"] .art[data-look="1"]').waitFor();
+        await page.goBack();
+        await stage.waitFor({state:"detached"});
+        assert.equal(await second.getAttribute("aria-pressed"),"true");
+        await page.keyboard.press("Escape");
+        await returned(friend,origin);
+        return { viewpoint: "7-3", portrait: "Марлон", linkedScene: "8-2" };
+      }));
     await check(`full article and SIRIUS round trip on ${viewport.label}`, () =>
       withPage({ viewport: { width: viewport.width, height: viewport.height } }, `reader-dive-${viewport.label}`, async page => {
         await page.goto(`${base}${article}?spoilers=full`);

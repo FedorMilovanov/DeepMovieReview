@@ -53,11 +53,14 @@ export function Screen({
   initial,
   localChapters = false,
   openChapter = false,
+  visit,
 }: {
   book: Publication;
   initial: Edition;
   localChapters?: boolean;
   openChapter?: boolean;
+  /** A temporary visit from the article. Its parent owns focus and history. */
+  visit?: { position: Position; back: () => void; label: string };
 }) {
   const { experienceMode, setExperienceMode, ambientMedia, reducedMotion, forcedColors, backend } =
     useExperienceQuality();
@@ -71,14 +74,16 @@ export function Screen({
   const [reply, setReply] = useState<number | null>(null);
   const [data, setData] = useState(initial);
   const activeEdition = useRef(initial);
-  const [position, setPosition] = useState(start);
+  const [position, setPosition] = useState(visit?.position ?? start);
+  const initialAccess = visit?.position.access ?? 0;
+  const embedded = !!visit;
   const [panel, setPanel] = useState<Panel | null>(null);
   const [conversation, setConversation] = useState<"here" | "directory" | null>(null);
   const [target, setTarget] = useState(0);
   const [cut, setCut] = useState(0);
   const [splice, setSplice] = useState<Splice | null>(null);
   const pending = useRef<{ view: number; approach?: Approach }>({ view: 0 });
-  const allowed = useRef(0);
+  const allowed = useRef(initialAccess);
   const [hover, setHover] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -104,14 +109,14 @@ export function Screen({
         controller.current = new AbortController();
         // Keep only the active edition. Returning to NONE drops all later evidence.
         const next =
-          pos.access === 0
+          pos.access === initialAccess
             ? initial
             : pos.access === allowed.current
               ? activeEdition.current
               : await loadEdition(book.slug, pos.access, controller.current.signal);
         if (seq !== serial.current) return;
         if (!next.stops[pos.part] || !next.stops[pos.part].cues[pos.view]) throw Error("Invalid cut");
-        if (push) save(pos, location.hash === `#scene-${pos.part + 1}-${pos.view + 1}`);
+        if (push && !embedded) save(pos, location.hash === `#scene-${pos.part + 1}-${pos.view + 1}`);
         activeEdition.current = next;
         if (pos.access === 0 && allowed.current !== pos.access) {
           setBookmarks({});
@@ -138,7 +143,8 @@ export function Screen({
         setPanel(null);
         requestAnimationFrame(() => {
           if (seq !== serial.current) return;
-          window.scrollTo({ top: 0, behavior: "instant" });
+          const scroller = heading.current?.closest("dialog") ?? window;
+          scroller.scrollTo({ top: 0, behavior: "instant" });
           heading.current?.focus({ preventScroll: true });
         });
       } catch {
@@ -148,10 +154,14 @@ export function Screen({
         }
       }
     },
-    [book.slug, initial],
+    [book.slug, initial, initialAccess, embedded],
   );
   useEffect(() => {
     if (!interactive) return;
+    if (embedded) {
+      heading.current?.focus({ preventScroll: true });
+      return () => { controller.current?.abort(); };
+    }
     const restore = () => {
       if (openChapter && location.hash === "#read") {
         setPanel("reading");
@@ -202,7 +212,7 @@ export function Screen({
       cancelAnimationFrame(frame);
       window.removeEventListener("popstate", restore);
     };
-  }, [show, book, interactive, openChapter]);
+  }, [show, book, interactive, openChapter, embedded]);
   function arrive(to: number, look: number, level: number, approach?: Approach) {
     const origin = approach?.origin;
     const afterAdvice =
@@ -226,7 +236,7 @@ export function Screen({
       if (look !== view) {
         const origin = document.activeElement;
         const pos = { ...position, view: look };
-        save(pos, true);
+        if (!embedded) save(pos, true);
         setSplice(null);
         setPosition(pos);
         const current = heading.current;
@@ -241,7 +251,7 @@ export function Screen({
           if (!volume || !words || volume.top >= 0) return;
           // On short screens reveal the picture again, keeping the passage in view.
           const shift = Math.min(-volume.top + 6, innerHeight - words.bottom - 8);
-          if (shift > 1) window.scrollBy({ top: -shift, behavior: "instant" });
+          if (shift > 1) (current.closest("dialog") ?? window).scrollBy({ top: -shift, behavior: "instant" });
         });
       }
     } else arrive(to, look, access, approach);
@@ -265,7 +275,7 @@ export function Screen({
   // outside the stage. Support the same arrows there, never inside a modal.
   const chooseByKey = useEffectEvent((e: KeyboardEvent) => {
     if (
-      panel ||
+      panel || conversation ||
       e.altKey ||
       e.ctrlKey ||
       e.metaKey ||
@@ -273,7 +283,7 @@ export function Screen({
       e.defaultPrevented ||
       (e.key !== "ArrowLeft" && e.key !== "ArrowRight") ||
       (e.target instanceof HTMLElement &&
-        (e.target.isContentEditable || e.target.closest("input,textarea,select,dialog,[role=slider]"))) ||
+        (e.target.isContentEditable || e.target.closest("input,textarea,select,dialog:not(.cinemaVisit),[role=slider]"))) ||
       window.getSelection()?.isCollapsed === false
     )
       return;
@@ -330,9 +340,11 @@ export function Screen({
         )}
       </div>
       <header className="mast">
-        {/* Full navigation avoids Next appending the same fragment twice when
-            the screening was entered from an already anchored home. */}
-        <a
+        {visit ? (
+          <button type="button" className="backToArticle" onClick={visit.back}>
+            <I name="left" />{visit.label}
+          </button>
+        ) : <a
           href={book.catalog}
           className="brand"
           aria-label="MOVIE · КИНО · ЧЕЛОВЕК · ИСТИНА. К фильмам"
@@ -342,7 +354,7 @@ export function Screen({
           onBlur={() => setHover(false)}
         >
           <MovieBrandMark active={hover} motionAllowed={moveAllowed} />
-        </a>
+        </a>}
         <div className="by">
           <b>{book.title}</b>
           <span>
@@ -544,7 +556,7 @@ export function Screen({
             ) : undefined
           }
           close={() => {
-            if (panel === "gate") save(position, true);
+            if (panel === "gate" && !embedded) save(position, true);
             close();
           }}
           variant={panel}
@@ -570,6 +582,7 @@ export function Screen({
               data={data}
               index={part}
               article={localChapters ? undefined : article}
+              embedded={embedded}
             />
           )}
           {panel === "index" && (
@@ -667,7 +680,7 @@ export function Screen({
               <button
                 className="stay"
                 onClick={() => {
-                  save(position, true);
+                  if (!embedded) save(position, true);
                   close();
                 }}
               >

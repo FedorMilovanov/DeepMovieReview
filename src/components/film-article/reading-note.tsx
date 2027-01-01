@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { readingPlace } from "./reading-place";
 import { flushSync } from "react-dom";
 
 type Note = {
@@ -47,13 +48,13 @@ export function ReadingNote() {
     const links = Array.from(article.querySelectorAll<HTMLAnchorElement>(selector))
       .filter(link => document.getElementById(link.hash.slice(1))?.hasAttribute("data-reading-note"));
     for (const link of links) link.setAttribute("aria-haspopup", "dialog");
-    let origin: HTMLAnchorElement | undefined;
+    let returnToText: (() => void) | undefined;
     let closing = false;
     const show = (link: HTMLAnchorElement) => {
       const current = readNote(link, article);
       if (!current || modal.open) return false;
       flushSync(() => setNote(current));
-      origin = link;
+      returnToText = readingPlace(link);
       modal.showModal();
       modal.scrollTop = 0;
       return true;
@@ -61,8 +62,8 @@ export function ReadingNote() {
     const hide = () => {
       closing = false;
       modal.close();
-      origin?.focus({ preventScroll: true });
-      origin = undefined;
+      returnToText?.();
+      returnToText = undefined;
       setNote(undefined);
     };
     // Same URL, one transient entry. The Next router adds its own state.

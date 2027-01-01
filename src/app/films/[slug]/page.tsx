@@ -136,7 +136,7 @@ export default async function FilmPage({ params, searchParams }: FilmPageProps) 
           />
         ) : null}
         <FilmMediaFrame slug={film.slug} variant="hero" />
-        <div className="sectionIndex">Фильм / {researchDraft ? "исследовательский черновик" : statusLabels[film.status]} / Схема {filmPackage.schemaVersion}</div>
+        <div className="sectionIndex">Фильм / {researchDraft ? "исследовательский черновик" : statusLabels[film.status]}</div>
         {filmPackage.article ? <h2 id="film-title">{film.title}: аналитическое досье</h2> : <h1 id="film-title">{film.title}</h1>}
         <p className="sectionIntro">{film.premise}</p>
         <div className="meaningGrid">

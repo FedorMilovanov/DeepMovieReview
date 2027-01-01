@@ -1,11 +1,14 @@
 import Link from "next/link";
 
-/** The reader always starts with the safe edition. Later fragments require consent. */
-export function WatchLink({ href, title, label }: { href: string; title: string; label?: string }) {
+/** Standalone links always start with the safe edition. The journal can also open its current projection in place. */
+export function WatchLink({ href, title, label, inArticle }: {
+  href: string; title: string; label?: string; inArticle?: boolean;
+}) {
   return (
     <Link
       href={href}
       prefetch={false}
+      data-cinema={inArticle ? "" : undefined}
       className="movieWatchLink"
       aria-label={`${label ?? "Разбор по сценам"} — разбор фильма «${title}»`}
     >

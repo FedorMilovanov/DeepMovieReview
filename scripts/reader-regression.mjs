@@ -74,6 +74,13 @@ async function verifyArticleReturnNavigation(page) {
       assert.ok(href.includes(`spoilers=${level.toLowerCase()}`) || level === "NONE",
         `${level}: ${href} loses the reader's choice`);
     }
+    // A native link is still useful if the dialog code never arrives. A
+    // scene or portrait cannot be advertised ahead of its projected chapter.
+    const cues = { NONE: [], MINOR: [2], MAJOR: [2,3], ENDING: [2,3,6,7,8], FULL: [2,3,6,7,8] };
+    const sceneLinks = await page.locator("a.sceneInvitation").evaluateAll(links => links.map(link => link.getAttribute("href")));
+    assert.deepEqual(sceneLinks, cues[level].map(n => slug + "/watch#scene-" + n + "-1"), level + ": unexpected scene");
+    assert.equal(await page.locator(".castChoices a").count(), level === "FULL" ? 6 : 0);
+    assert.equal(await page.locator(".bridgeMeeting").count(), cues[level].includes(3) ? 1 : 0);
     // The apparatus still reports the level that arrived, and says so accessibly.
     const active = page.locator(".spoilerControl .spoilerOptionActive");
     assert.equal(await active.getAttribute("href"), `${slug}${query}`, `${level}: the level control marks the arriving level`);

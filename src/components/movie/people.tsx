@@ -143,6 +143,7 @@ export function People({
   destination,
   passage,
   directory = false,
+  initialPerson,
   close,
   visit,
 }: {
@@ -152,12 +153,13 @@ export function People({
   destination?: StudyBookmark;
   passage?: boolean;
   directory?: boolean;
+  initialPerson?: string;
   close: () => void;
   visit?: (part: number, look: number) => void;
 }) {
   const [trail, setTrail] = useState<Target[]>([
     {
-      slug, level, key: meeting, passage, person: directory ? "first" : undefined,
+      slug, level, key: meeting, passage, person: initialPerson ?? (directory ? "first" : undefined),
       landing: !!destination, moment: meeting === "friend" && passage ? 1 : 0,
     },
   ]);

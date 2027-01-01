@@ -12,7 +12,12 @@ export function HashTarget() {
       let id: string;
       try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
       if (!id) return;
-      const element = document.getElementById(id);
+      const target = document.getElementById(id);
+      // A section can span dozens of screens. Focus the heading that names
+      // the destination, as the article outline does, not the whole column.
+      const heading = target?.getAttribute("aria-labelledby");
+      const element = heading && target?.matches(".articleSection, .castGallery, .bridgeReading")
+        ? document.getElementById(heading) ?? target : target;
       if (!element || element === document.activeElement) return;
       if (!element.hasAttribute("tabindex")) element.setAttribute("tabindex", "-1");
       element.focus({ preventScroll: true });
