@@ -1215,6 +1215,23 @@ try {
       return { hash, repeated: true };
     }));
 
+  await check("outline: moving on to a disclosure before the next frame retains keyboard focus", () =>
+    withPage({ viewport: { width: 390, height: 844 } }, "outline-next-control", async page => {
+      await openArticle(page);
+      await page.locator(".readingOutlineTrigger").click();
+      const summary = page.locator("#truman-article-craft-windows > summary");
+      await summary.evaluate(control => {
+        window.addEventListener("hashchange", () => control.focus(), { once: true });
+      });
+      await page.locator('.readingOutlinePanel a[href^="#"]').first().click();
+      await page.waitForFunction(() => location.hash.length > 1);
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.ok(await summary.evaluate(el => el === document.activeElement), "chapter navigation stole focus");
+      await page.keyboard.press("Enter");
+      assert.ok(await summary.evaluate(el => el.parentElement.open), "Enter must still open the selected disclosure");
+      return { focusPreserved: true };
+    }));
+
   await check("print media exposes closed support and context without changing screen state", () =>
     withPage({ viewport: { width: 390, height: 844 } }, "print-media", async page => {
       await openArticle(page);

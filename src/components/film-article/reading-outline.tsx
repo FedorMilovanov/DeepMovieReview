@@ -69,6 +69,7 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
 
   function landAfterFragment(id: string, hash: string, sameHash: boolean) {
     pendingLanding.current?.();
+    const origin = document.activeElement;
     let frame = 0;
     let timeout = 0;
     function cleanup() {
@@ -83,8 +84,15 @@ export function ReadingOutline({ sections, fullHref }: { sections: ReadingSectio
         if (window.location.hash === hash) {
           const section = document.getElementById(id);
           const headingId = section?.getAttribute("aria-labelledby");
-          section?.scrollIntoView({ block: "start", inline: "nearest" });
-          if (headingId) document.getElementById(headingId)?.focus({ preventScroll: true });
+          const heading = headingId ? document.getElementById(headingId) : null;
+          // Native fragment navigation and our next animation frame are separate.
+          // Keep the new reading position if the reader already moved to a control.
+          const active = document.activeElement;
+          if (!active || active === document.body || active === origin ||
+              active === section || active === heading) {
+            section?.scrollIntoView({ block: "start", inline: "nearest" });
+            heading?.focus({ preventScroll: true });
+          }
         }
         cleanup();
       });
