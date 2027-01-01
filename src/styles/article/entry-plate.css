@@ -1,161 +1,60 @@
-/* The film's opening plate: a cinematic image that carries the reader down from
-   the journal Observatory into the film's world. Bronze porthole grammar,
-   obsidian shade, thesis question set in the display face. */
-
+/* One title spread. The art and the alternate scene route share the same space. */
 .filmEntryPlate {
   position: relative;
-  width: min(calc(100% - 2 * max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))), var(--container-max));
-  margin: var(--space-5) auto 0;
-  aspect-ratio: 16 / 7;
-  min-height: 18rem;
-  overflow: hidden;
-  border: 1px solid var(--stroke-warm);
-  border-radius: var(--radius-panel);
-  background: var(--surface-1);
-  box-shadow: var(--shadow-dmr-depth, 0 34px 110px rgb(0 0 0 / 0.58));
-}
-
-.filmEntryPlateMedia { position: absolute; inset: 0; }
-
-.filmEntryPlateMedia img { object-fit: cover; object-position: 62% 42%; }
-
-.filmEntryPlateShade {
-  position: absolute;
-  inset: 0;
-  /* The copy sits in the lower half, so that half carries a dense scrim of its
-     own: the question is 20,8 px body text and needs 4,5:1 against whatever the
-     illustration does there (measured 1,31:1 with the old 0.55 stop). The top of
-     the plate keeps the picture — the feather ends before the ring. */
-  background:
-    linear-gradient(to top, rgb(3 3 3 / 0.92) 0%, rgb(3 3 3 / 0.55) 34%, rgb(3 3 3 / 0.12) 62%, rgb(3 3 3 / 0.28) 100%),
-    radial-gradient(120% 90% at 50% 0%, transparent 55%, rgb(3 3 3 / 0.5) 100%);
-}
-
-/* A thin bronze porthole hairline inside the plate edge. The inner radius is
-   the outer radius minus the inset, so the two frames stay parallel and the
-   hairline gap is uniform — concentric rounded rects with a mismatched radius
-   bulge at the corners and read as crooked. */
-.filmEntryPlateRing {
-  position: absolute;
-  inset: 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--accent-restoration-soft) 42%, transparent);
-  border-radius: calc(var(--radius-panel) - 0.5rem);
-  pointer-events: none;
-}
-
-.filmEntryPlateCopy {
-  position: absolute;
-  inset: auto 0 0 0;
-  display: grid;
-  gap: var(--space-2);
-  padding: clamp(var(--space-4), 4vw, var(--space-6));
+  margin: 0;
   isolation: isolate;
-}
-
-/* The words need 4,5:1 against whatever the illustration does underneath: the
-   question is 20,8 px body text and met a bright seam at 1,31:1. The scrim
-   belongs to the copy block itself, so it always covers the kicker line at the
-   top as well as the last meta line, and feathers out above the block instead of
-   flattening the whole picture. */
-.filmEntryPlateCopy::before {
-  content: "";
-  position: absolute;
-  inset: calc(-1 * clamp(var(--space-4), 4vw, var(--space-6))) 0 0 0;
-  z-index: -1;
-  background: linear-gradient(
-    to top,
-    rgb(3 3 3 / 0.72) 0%,
-    rgb(3 3 3 / 0.70) 80%,
-    rgb(3 3 3 / 0) 100%
-  );
-  pointer-events: none;
-}
-
-.filmEntryPlateKicker {
-  font-family: var(--font-meta);
-  font-size: var(--type-meta);
-  letter-spacing: var(--tracking-meta);
-  text-transform: uppercase;
-  color: var(--instrument-gold);
-}
-
-.filmEntryPlateQuestion {
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.6vw, 2.2rem);
-  line-height: 1.16;
-  letter-spacing: var(--tracking-display);
-  color: var(--ink-1);
-  max-width: 30ch;
-  text-wrap: balance;
-}
-
-.filmEntryPlateMeta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  font-family: var(--font-meta);
-  font-size: var(--type-meta);
-  letter-spacing: 0.08em;
-  color: var(--ink-3);
-}
-
-/* Arrival choreography: the words rise into the frame. The image itself is
-   owned by the shared-element transition when navigating from the index. */
-.filmEntryPlateCopy > * {
-  animation: film-plate-rise var(--duration-slow) var(--ease-quiet) backwards;
-}
-
-.filmEntryPlateCopy > *:nth-child(2) { animation-delay: 90ms; }
-.filmEntryPlateCopy > *:nth-child(3) { animation-delay: 180ms; }
-
-/* Let the caption determine the minimum height when it carries an action.
-   The cover keeps its full width even if the reader enlarges the type. */
-.filmEntryPlate:has(.movieWatchLink) {
+  min-height: 16rem;
   display: grid;
-  align-items: end;
-  aspect-ratio: auto;
+  align-content: end;
+  background: var(--surface-1);
+  overflow: hidden;
+  border-radius: .4rem;
 }
-.filmEntryPlate:has(.movieWatchLink)::after {
-  content: "";
-  grid-area: 1 / 1;
-  width: 100%;
-  aspect-ratio: 16 / 7;
-  pointer-events: none;
+.filmEntryPlate img { object-fit: cover; z-index: -1; }
+.filmEntryPlateCopy {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.5rem;
+  padding:4rem 1.25rem 1.25rem;
+  background:linear-gradient(transparent, rgb(3 5 8 / .85) 64%, #030508);
 }
-.filmEntryPlateCopy:has(.movieWatchLink) {
-  position: relative;
-  inset: auto;
-  grid-area: 1 / 1;
-  container: plate-caption / inline-size;
-  gap: var(--space-3);
-  margin-top: clamp(5rem, 12vw, 9rem);
+.filmEntryPlateCopy > span {
+  color:var(--ink-2);
+  font: .67rem var(--font-meta);
+  letter-spacing:.06em;
 }
-.filmEntryPlateCopy:has(.movieWatchLink) p { margin: 0; }
-.filmEntryPlateCopy .movieWatchLink { margin-top: .5rem; }
-@container plate-caption (max-width: 12.5rem) {
-  .filmEntryPlateCopy .movieWatchVerb { display: none; }
-  .filmEntryPlateCopy .movieWatchLink { padding-inline: .5rem; }
+.leadCopy > :is(h1,p) { margin:0; }
+.leadCopy { display:grid; align-content:center; gap:1rem; min-width:0; }
+.articleShell .articleHeader.readingLead {
+  max-width:76rem;
+  padding-block:clamp(1.25rem,4vw,3rem);
+  gap:clamp(1.5rem,4vw,4rem);
 }
-@container plate-caption (max-width: 7rem) {
-  .filmEntryPlateCopy .movieWatchLink svg { display: none; }
+.leadCopy .sectionIndex { color:var(--instrument-gold); }
+.articleShell .leadCopy .articleTitle {
+  font-size:clamp(2rem,4.2vw,3.8rem);
+  line-height:1.16;
+  text-wrap:pretty;
 }
-@media print { .filmEntryPlateCopy .movieWatchLink { display: none; } }
-
-@keyframes film-plate-rise {
-  from { opacity: 0; transform: translateY(0.9rem); }
-  to { opacity: 1; transform: translateY(0); }
+.articleShell .leadCopy .articleStandfirst { font-size:clamp(1.1rem,1.8vw,1.4rem); line-height:1.42; }
+.leadCopy .articleReadingNote { font-size:.86rem; }
+.leadCopy .articleHeaderLinks { gap:.25rem 1.2rem; }
+.leadCopy .articleHeaderLinks a { display:inline-flex; align-items:center; min-height:44px; color:var(--instrument-gold); font-size:.88rem; }
+@media (min-width:761px) {
+  .readingLead:has(.filmEntryPlate) { grid-template-columns:1fr 1fr; }
+  .readingLead .filmEntryPlate { grid-area:1/2; }
 }
-
-/* A phone plate is 263px tall at 390px wide while its copy needs 323px, and the
-   frame clips what does not fit: the kicker ("Разбор · 1998 · Питер Уир") was
-   painted above the frame's top edge and never reached the screen. The frame now
-   follows its copy, so the words the plate carries are all on the plate. */
-@media (max-width: 720px) {
-  .filmEntryPlate { aspect-ratio: auto; min-height: 16rem; }
-  .filmEntryPlateCopy { position: relative; inset: auto; }
-  .filmEntryPlateQuestion { max-width: 24ch; }
+@media (max-width:760px) {
+  .articleShell .articleHeader.readingLead { gap:1rem; padding-block:1rem; }
+  .filmEntryPlate { min-height:clamp(10rem,47vw,15rem); }
+  .filmEntryPlateCopy { padding:3rem .85rem .75rem; }
+  .filmEntryPlateCopy > span { max-width:12ch; letter-spacing:0; }
+  .filmEntryPlateCopy .movieWatchVerb { display:none; }
+  .leadCopy { gap:.7rem; }
+  .leadCopy .articleByline { letter-spacing:.04em; font-size:.64rem; }
+  .leadCopy .articleHeaderLinks { column-gap:1rem; }
+  .leadCopy .articleHeaderLinks a { font-size:.79rem; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .filmEntryPlateCopy > * { animation: none; }
-}
+@media print { .filmEntryPlate { display:none; } }

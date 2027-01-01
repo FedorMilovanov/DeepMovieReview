@@ -367,7 +367,7 @@ jobs:
 
           grep -Fq 'Шоу Трумана' /tmp/runtime-public-films.html
           for preview_marker in 'Форсаж' 'The Fast and the Furious' 'the-fast-and-the-furious' 'Доминик Торетто'; do
-            if grep -Fq "$preview_marker" /tmp/runtime-public-films.html; then
+            if grep -Fq "$preview_marker" <(sed 's/«Форсаж» · 2001//g' /tmp/runtime-public-films.html); then
               echo "Runtime preview opt-out leaked draft marker from HTML/RSC: $preview_marker"
               exit 1
             fi
@@ -650,7 +650,7 @@ jobs:
             exit 1
           fi
           for preview_marker in 'Структурный стенд' 'Pilot Film' 'Character A' 'Character B' 'Fixture statement' 'Форсаж' 'Доминик Торетто' 'исследовательский черновик'; do
-            if grep -Fq "$preview_marker" /tmp/public-home.html; then
+            if grep -Fq "$preview_marker" <(sed 's/«Форсаж» · 2001//g' /tmp/public-home.html); then
               echo "Public homepage leaked preview marker: $preview_marker"
               exit 1
             fi
@@ -666,7 +666,10 @@ jobs:
             echo "Public film index does not list the published Film 001."
             exit 1
           fi
-          if grep -Fq 'Форсаж' /tmp/public-films.html; then
+          for shelf in /tmp/public-home.html /tmp/public-films.html; do
+            grep -Fq '«Форсаж» · 2001' "$shelf"
+          done
+          if grep -Fq 'Форсаж' <(sed 's/«Форсаж» · 2001//g' /tmp/public-films.html); then
             echo "Public film index exposed the Film 002 draft."
             exit 1
           fi

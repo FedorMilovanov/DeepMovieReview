@@ -1,3 +1,5 @@
+import { Conversation } from "./conversation";
+import { ReadingNote } from "./reading-note";
 import { ScriptureText } from "@/components/scripture-text";
 import { Fragment, type ReactNode } from "react";
 import type { ProductionSource } from "@/lib/production-dossier";
@@ -131,14 +133,11 @@ function ArticleDuel({
   spoilerLevel: SpoilerLevel;
   formatTimecode: (seconds: number) => string;
 }) {
-  return (
-    <section id={block.id} className="articleDuel" aria-label={block.label}>
-      <p className="articleDuelLabel">{block.label}</p>
-      <p className="articlePerspectiveHint">Откройте разные перспективы и сравните, что меняется в прочтении сцены.</p>
-      <h3 className="articleDuelQuestion">{block.question}</h3>
+  const staged = block.id === "truman-article-duel-promise";
+  const sides = (
       <div className="articleDuelSides">
         {block.sides.map((side) => (
-          <details className="articleDuelSide" key={side.id} id={side.id}>
+          <details className="articleDuelSide" name={staged ? block.id : undefined} key={side.id} id={side.id}>
             <summary>{side.label}</summary>
             <p>{side.reading}</p>
             <ul className="articleDuelEvidence" aria-label="Опора этой стороны">
@@ -160,10 +159,16 @@ function ArticleDuel({
           </details>
         ))}
       </div>
-      <p className="articleDuelOpen">
-        <span className="microLabel">Остаётся открытым</span>
-        {block.open}
-      </p>
+  );
+  return (
+    <section id={block.id} className={staged ? "bridgeReading" : "articleDuel"} aria-label={block.label}>
+      <p className="articleDuelLabel">{block.label}</p>
+      <h3 className="articleDuelQuestion">{block.question}</h3>
+      {staged ? <Conversation>{sides}</Conversation> : sides}
+      <details className="articleSupport">
+        <summary>{staged ? "Что можно услышать на записи?" : "Что остаётся под вопросом?"}</summary>
+        <p>{block.open}</p>
+      </details>
     </section>
   );
 }
@@ -200,9 +205,8 @@ function ArticleBlockView({
       return (
         <>
           <p id={block.id} data-reading-block className="articleParagraph"><ScriptureText text={block.text} references={block.scriptureRefs} /></p>
-          <ClaimLedgerNote support={block.support} evidenceById={evidenceById} />
           {supports.length || counter.length ? (
-            <details className="articleSupport">
+            <details className="articleSupport articleNotes">
               <summary>Сцена и источники</summary>
               <ul>
                 {[...supports.map(record => ({ record, counter: false })), ...counter.map(record => ({ record, counter: true }))].map(({ record, counter }, index) => (
@@ -210,13 +214,12 @@ function ArticleBlockView({
                     <span>{record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>
                     <div>
                       <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>{counter ? "Контрдовод: " : ""}{record.label}</a>
-                      <p>{record.observation}</p>
-                      {record.basis ? <EvidenceBasisLine basis={record.basis} /> : <small>Материал проверки не записан.</small>}
                       {record.id === "truman-ev-rain" && filmSlug === "the-truman-show" ? <a href="https://github.com/FedorMilovanov/DeepMovieReview/blob/main/docs/72-FILM-001-DIRECT-MASTER-RECHECK.md">Дополнительная сверка оригинала от 4 ноября 2026 года</a> : null}
                     </div>
                   </li>
                 ))}
               </ul>
+              <ClaimLedgerNote support={block.support} evidenceById={evidenceById} />
             </details>
           ) : null}
           <ArticleContextSources ids={block.contextSourceIds} sources={contextSourcesById} />
@@ -267,7 +270,7 @@ function ArticleBlockView({
               <figure id={item.id} className="articleSceneStill" key={item.id}>
                 <picture>
                   <source type="image/avif" srcSet={still.avifSrc} />
-                  <img src={still.src} width={still.width} height={still.height} alt={still.alt} loading="lazy" decoding="async" />
+                  <img data-note-frame={`evidence-${item.evidenceId}`} src={still.src} width={still.width} height={still.height} alt={still.alt} loading="lazy" decoding="async" />
                 </picture>
                 <figcaption>
                   <span>Кадр фильма · {still.caption}</span>
@@ -341,47 +344,6 @@ function ArticleBlockView({
   }
 }
 
-/** A visual interpretation of the opening evidence, not a reconstruction of a shot. */
-function OpeningKnowledgeDiagram() {
-  return (
-    <figure className="articleKnowledgeDiagram">
-      <div className="articleDiagramLabel"><span lang="en">FIELD NOTES / 01</span><span>Различить сведения</span></div>
-      <svg viewBox="0 0 320 256" width="100%" role="img" aria-labelledby="truman-opening-diagram-title truman-opening-diagram-desc">
-        <title id="truman-opening-diagram-title">Предмет и объяснение</title>
-        <desc id="truman-opening-diagram-desc">На осветительном приборе видна надпись Sirius. В сообщении предмет объясняется деталью самолёта. Наличие объяснения не доказывает его истинность; требуется проверка.</desc>
-        <g fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M8 24V10h14m276 0h14v14M8 232v14h14m276 0h14v-14" opacity=".38"/>
-          <path d="M160 12v128" strokeDasharray="2 5" opacity=".35"/>
-          <g className="articleDiagramObserved">
-            <path d="m52 26 25-13 30 16-25 16zM52 26v28l30 17 25-16V29M82 45v26"/>
-            <ellipse cx="93" cy="50" rx="9" ry="15" transform="rotate(12 93 50)"/>
-            <path d="M58 31l15 8m-15-3 15 8" opacity=".65"/>
-          </g>
-          <g className="articleDiagramReported">
-            <rect x="204" y="14" width="70" height="52" rx="3"/>
-            <path d="M213 25h18m-18 9h52m-52 8h52m-52 8h34M231 66v7m-12 0h24"/>
-            <circle cx="262" cy="25" r="3"/>
-          </g>
-          <path d="M80 145v12l80 19 80-19v-12" opacity=".75"/>
-          <circle cx="160" cy="176" r="4" fill="currentColor"/>
-          <path d="M160 180v3" opacity=".75"/>
-        </g>
-        <g fill="currentColor" textAnchor="middle" fontSize="12">
-          <text className="articleDiagramObserved" x="80" y="88" fontSize="10" letterSpacing="1.4">НАБЛЮДЕНИЕ</text>
-          <text x="80" y="112" fontSize="17" fontWeight="600">Sirius</text>
-          <text x="80" y="136">Осветительный прибор</text>
-          <text className="articleDiagramReported" x="240" y="88" fontSize="10" letterSpacing="1.4">СООБЩЕНИЕ</text>
-          <text x="240" y="112" fontSize="15" fontWeight="600">Деталь самолёта</text>
-          <text x="240" y="136">Готовое объяснение</text>
-          <text className="articleDiagramReported" x="160" y="214" fontSize="17" fontWeight="600">Точка сомнения</text>
-          <text x="160" y="238">Как проверить объяснение?</text>
-        </g>
-      </svg>
-      <figcaption>Авторская схема прочтения: различие между наблюдением и готовым объяснением. Не план камеры и не кадр фильма.</figcaption>
-    </figure>
-  );
-}
-
 /** Editorial placement, using only items that survived the server spoiler/rights projection. */
 const trumanStillPlacement: Record<string, string> = {
   "truman-article-anchor-rain": "truman-article-machine-rain",
@@ -425,7 +387,6 @@ function ArticleReadingBlock(props: Parameters<typeof ArticleBlockView>[0]) {
   return (
     <>
       <ArticleBlockView {...props} />
-      {props.block.id === "truman-article-method-3" ? <OpeningKnowledgeDiagram /> : null}
       {props.block.id === "truman-article-method-4" && props.evidenceById?.has("truman-ev-light") && props.evidenceById.has("truman-ev-light-explanation") ? (
         <DiveEntry observation={props.evidenceById.get("truman-ev-light")!.observation}
           report={props.evidenceById.get("truman-ev-light-explanation")!.observation} />
@@ -472,8 +433,9 @@ export function ArticleView({
 
   return (
     <article className="articleShell">
-      {entryPlate}
-      <header className="sectionShell articleHeader" id="article-top">
+      <header className="sectionShell articleHeader readingLead" id="article-top">
+        {entryPlate}
+        <div className="leadCopy">
         <Breadcrumbs
           trail={[
             { label: "Фильмы", href: "/films" },
@@ -488,13 +450,11 @@ export function ArticleView({
           <span>{article.byline.author}</span>
           <span>≈ {readingMinutes} мин {complete ? "чтения" : "открытого текста"}</span>
         </div>
-        <p className="articleReadingNote">{complete ? "Открыт весь текст, включая финал." : spoilerLevel === "NONE" ? "Начало без спойлеров. По ходу чтения открывайте следующие главы; весь фильм можно раскрыть через меню «Разделы»." : "Продолжайте чтение; следующие сюжетные повороты открываются отдельно."}</p>
+        <p className="articleReadingNote">{complete ? "Открыт весь текст, включая финал." : spoilerLevel === "NONE" ? "Начало без спойлеров. Когда открыть финал, решаете вы." : "Дальнейшие события можно открыть в конце главы."}</p>
         <div className="articleHeaderLinks">
-          {filmSlug === "the-truman-show" && evidenceById?.has("truman-ev-light") && evidenceById.has("truman-ev-light-explanation") ? <Link className="buttonPrimary" href={diveHref}>Начать погружение →</Link> : null}
-          {sceneStudyEntry ? <Link className="microLabel" href={sceneStudyEntry.href}>Исследовать сцену →</Link> : null}
-          {sessionInvite ? <Link className="microLabel" href={sessionInvite.href}>Сеанс наблюдения →</Link> : null}
-          <Link className="microLabel" href={`/films/${filmSlug}/making`}>Как это снимали →</Link>
-          <a className="microLabel" href="#film-evidence-appendix">Сцены и источники ↓</a>
+          {filmSlug === "the-truman-show" && evidenceById?.has("truman-ev-light") && evidenceById.has("truman-ev-light-explanation") ? <Link href={diveHref}>Осмотреть прожектор ↗</Link> : null}
+          <Link href={`/films/${filmSlug}/making`}>Как это снимали ↗</Link>
+        </div>
         </div>
       </header>
 
@@ -582,6 +542,7 @@ export function ArticleView({
           </details>
         </footer>
       ) : null}
+      <ReadingNote key={spoilerLevel} />
     </article>
   );
 }

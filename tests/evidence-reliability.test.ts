@@ -1240,7 +1240,7 @@ test("a claim published in the article is counted against the reading the articl
       view.indexOf("function ArticleReadingBlock"));
     assert.match(
       blockView,
-      /data-reading-block[^>]*>[\s\S]{0,200}<ClaimLedgerNote\b/,
+      /data-reading-block[^>]*>[^\n]*<\/p>\s*\{supports\.length \|\| counter\.length \? \(\s*<details className="articleSupport articleNotes">[\s\S]*?<\/ul>\s*<ClaimLedgerNote support=\{block\.support\}/,
       "the ledger note is mounted next to the paragraph it belongs to",
     );
     const printed = printedAt("FULL");

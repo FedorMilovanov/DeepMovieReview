@@ -199,9 +199,9 @@
 }
 /* Keep the brand readable; compact the outline control on narrow screens. */
 @media (max-width:420px) {
-  .siteHeader .readingOutlineGlyph { display:block; }
-  .siteHeader .readingOutlineWord,
   .siteHeader .readingOutlineRail { display:none; }
+  .siteHeader:has(.readingOutlineTrigger) .movieWordmark { width:clamp(94px,30vw,126px); }
+  .siteHeader .readingOutlineGlyph { display:none; }
   .siteHeader .readingOutlineTrigger { padding:.5rem .35rem; gap:.2rem; min-width:44px; min-height:44px; }
 }
 /* Reduced motion / forced colors: the overrides below carry the same

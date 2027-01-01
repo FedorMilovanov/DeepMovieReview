@@ -951,7 +951,7 @@ try {
       "count: document.querySelectorAll('.filmRow').length" +
     "})"
   ));
-  assertCheck("film index filter: labelled search control exists", filmIndexInitial.input && filmIndexInitial.label === "Поиск по индексу", filmIndexInitial);
+  assertCheck("film index filter: labelled search control exists", filmIndexInitial.input && filmIndexInitial.label === "Поиск фильма", filmIndexInitial);
   assertCheck("film index filter: result count is a polite live region", filmIndexInitial.live === "polite", filmIndexInitial);
   assertCheck("film index filter: initial SSR list is populated", filmIndexInitial.count > 1, filmIndexInitial);
 

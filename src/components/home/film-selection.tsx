@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { IssueShelf } from "./issue-shelf";
 import { CoverReel } from "@/components/home/cover-reel";
 
 import type { CoverReelEntry } from "@/data/cover-reel";
@@ -49,6 +50,8 @@ export function FilmSelection({
     <>
       <div id="films" tabIndex={-1} className="journalFilms coverReelSection" aria-label="Выбор фильма">
         <CoverReel offline={offline} onRead={onRead} films={allFilms} motion={motion} />
+        {!offline && allFilms.some(f => f.href === "/films/the-truman-show") &&
+          <IssueShelf announce={allFilms.every(f => f.title !== "Форсаж")} />}
       </div>
     </>
   );

@@ -179,3 +179,35 @@
 }
 button.coverReelLink {width:100%;padding:0;text-align:left;cursor:pointer}
 button.coverReelLink .coverReelStatus::after {content:" ↗"}
+
+/* Published companion essay and non-interactive editorial announcement. */
+.issueShelf {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));
+  width:min(87%,1480px);
+  margin:clamp(1.6rem,3vw,3rem) auto 0;
+  gap:clamp(1.5rem,3vw,3.8rem);
+}
+.filmIndexHero .issueShelf { width:100%; }
+.shelfStory {
+  display:grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0,1.3fr);
+  gap:clamp(1rem,1.5vw,2rem);
+  border-top: 1px solid #e8cba14a;
+  padding-top:clamp(1.25rem,2vw,2rem);
+  color:#faf4ea;
+  align-items:stretch;
+  text-decoration:none;
+}
+.shelfStory picture { overflow:hidden; position:relative; border-radius:.4rem; min-height:10rem; }
+.shelfStory img { position:absolute; width:100%; height:100%; object-fit:cover; }
+.shelfStory small { font:500 .68rem var(--font-meta); text-transform:uppercase; letter-spacing:.12em; color:#e8cba1; }
+.shelfStory :is(h2,h3) { margin:.6rem 0; font:normal clamp(1.6rem,2.1vw,2.3rem)/1.08 Georgia,serif; text-transform:none; letter-spacing:-.03em; text-wrap:balance; }
+.shelfStory p { font:normal 1rem/1.53 var(--font-body); color:#c8ced0; max-width:50ch; }
+.shelfStory span { display:inline-block; margin-top:.85rem; color:#efce9e; font-size:.94rem; }
+.shelfStory:is(:hover,:focus-visible) span { text-decoration:underline; text-underline-offset:.25em; }
+@media(max-width:600px) {
+  .issueShelf { width:calc(100% - var(--obs-edge,1rem) * 2); }
+  .shelfStory { grid-template-columns:1fr; }
+  .shelfStory picture { min-height:0; aspect-ratio:2.55; }
+}

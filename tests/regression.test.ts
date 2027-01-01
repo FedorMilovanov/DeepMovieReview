@@ -5193,7 +5193,7 @@ test("Film 001 share art is declared, validated and shaped like a card", () => {
 // source from a new session means adding its date here first.
 // Variety, Gutenberg and the current archive page were reopened on 2026-10-30 UTC.
 // The 2026-11-03 sitting rechecked only these sources (docs/71).
-const RESEARCH_SITTINGS = ["2026-10-28", "2026-10-29", "2026-10-30", "2026-11-03", "2026-11-04"];
+const RESEARCH_SITTINGS = ["2026-10-28", "2026-10-29", "2026-10-30", "2026-11-03", "2026-11-04", "2027-01-01"];
 const RECHECKED_ON_NOVEMBER_3 = new Set(["src-lozier", "src-markpshea"]);
 
 const RECHECKED_ON_NOVEMBER_4 = new Set(["src-niccol-2002-interview","src-dga-weir-carrey","src-latimes-hopper-1997","src-index-hopper-1999","src-denofgeek-harris-role","src-glass-weir-1998-notes","src-glass-bfi-film-notes","src-bafta-1999-results","src-acmi-weir-2023","src-filmgent-10909"]);
@@ -5206,7 +5206,11 @@ test("Film 001 source tiers and confirmed claims use independent research", () =
   for (const source of wikipedia) {
     assert.equal(source.tier, "TERTIARY", source.id + " is a tertiary lead");
   }
-  const nov4 = dossier.sources.filter((source) => source.checkedOn === "2026-11-04");
+  const jan1 = dossier.sources.filter(source => source.checkedOn === "2027-01-01").map(s => s.id);
+  assert.deepEqual(new Set(jan1), new Set(["src-bonhoeffer", "src-solzhenitsyn", "src-havel", "src-rosenbaum", "src-glass-weir-1998-notes"]));
+  // The register carries the latest sitting. Glass was opened on both dates.
+  const nov4 = dossier.sources.filter(source => source.checkedOn === "2026-11-04" ||
+    (source.id === "src-glass-weir-1998-notes" && source.checkedOn === "2027-01-01"));
   assert.equal(nov4.length, RECHECKED_ON_NOVEMBER_4.size);
   for (const source of nov4) {
     assert.ok(RECHECKED_ON_NOVEMBER_4.has(source.id), source.id + " must be documented");
@@ -5554,12 +5558,13 @@ test("Film 001 production dossier records the arguments about the film, not just
   // an advertisement. Rosenbaum is the one voice against the film.
   const text = readings.blocks.map((block) => JSON.stringify(block)).join(" ");
   assert.match(text, /Розенбаум/);
-  assert.match(text, /умный, и глупый|и умный, и глупый/);
+  assert.match(text, /Розенбаум.*сомневался.*поверит.*умнее людей/);
+  assert.doesNotMatch(text, /притворяется дерзким/);
 
   // And the register must contain the actual documents behind those readings:
   // two peer-reviewed articles and a major daily review, not summaries of them.
   const hosts = dossier.sources.map((source) => new URL(source.url).host);
-  for (const host of ["www.semanticscholar.org", "chicagoreader.com", "www.rogerebert.com", "www.theguardian.com"]) {
+  for (const host of ["www.semanticscholar.org", "jonathanrosenbaum.net", "www.rogerebert.com", "www.theguardian.com"]) {
     assert.ok(hosts.includes(host), `the register cites ${host}`);
   }
   assert.ok(
@@ -5618,7 +5623,7 @@ test("An aside may speak for the site's conviction, but never as a reading of th
   assert.equal(asides.length, 1, "the section carries exactly one note of this kind");
   const [aside] = asides;
   assert.ok(aside.label.trim().length > 0, "an aside says where it stands");
-  assert.match(aside.label, /не про фильм/);
+  assert.match(aside.label, /От чего освобождает Христос/);
 
   // The distinction is structural, not tonal: an aside names no evidence, so it
   // cannot be read as a claim about what happens on screen or how to read it.
@@ -5683,7 +5688,7 @@ test("Moral judgement is grounded in Scripture inside the argument, not only in 
   // appendix bolted onto the article.
   const lastParagraph = morality.blocks.filter((block) => block.kind === "paragraph").at(-1);
   assert.ok(lastParagraph && lastParagraph.kind === "paragraph");
-  assert.match(lastParagraph.text, /следующий раздел/i);
+  assert.match(lastParagraph.text, /наблюдал за ним с рождения.*знать человека\?/i);
 });
 
 test("An in-article illustration must be a generated drawing, captioned as not a frame", () => {
@@ -6962,11 +6967,12 @@ test("Film 001 reader distinguishes local master verification from detector reru
   assert.doesNotMatch(cast, /звук и непрерывный монтаж мы не проверяли/);
 
   const relationship = paragraph("truman-article-bonds-friendship-2");
-  assert.match(relationship, /машинное распознавание исходной английской дорожки.*не установило личность говорящего/i);
-  assert.match(relationship, /не удостоверило интонацию/);
+  assert.match(relationship, /проверить слово Марлона/);
   const duel = blocks.find((item) => item.id === "truman-article-duel-promise");
   assert.ok(duel && duel.kind === "duel");
-  assert.match(duel.open, /исходного английского звука.*не удостоверяет.*интонацией/);
+  assert.match(duel.open, /машинное распознавание исходной английской дорожки.*не установило личность говорящего/i);
+  assert.match(duel.open, /не удостоверило интонацию/);
+  assert.match(duel.open, /нельзя решить, кто кому подсказывал/);
 
   const totals = blocks.find((item) => item.id === "truman-article-craft-totals");
   assert.ok(totals && totals.kind === "measurement");
@@ -7390,7 +7396,8 @@ test("confirmed sail number and stern name do not prove authorial Psalm intent o
   const voice = blocks.find((block) => block.id === "truman-article-biblical-voice");
   assert.ok(sail && sail.kind === "paragraph");
   assert.ok(voice && voice.kind === "paragraph");
-  assert.match(sail.text, /Lozier Institute.*Псалом 138:9–10.*SANTA MARIA.*4981 с.*139.*5235 с.*авторский замысел.*не установлены/i);
+  assert.match(sail.text, /SANTA MARIA.*139.*Lozier Institute.*139.*Синодальном переводе.*138.*Намерение режиссёра.*недоказанным/i);
+  assert.equal(pkg.evidence?.find(record => record.id === "truman-ev-setting-sail")?.timestampSeconds, 4981);
   assert.doesNotMatch(sail.text, /надписи отдельно не проверены|установленная отсылка/i);
   assert.deepEqual(sail.contextSourceIds, ["src-lozier"]);
   assert.deepEqual(sail.support?.evidenceIds, ["truman-ev-setting-sail", "truman-ev-sail-139"]);
@@ -7665,7 +7672,7 @@ test("article contextual bibliography is visible, resolved and not scene-proof d
   assert.ok(source);
   const sources = new Map([[source.id, source]]);
   const html = renderToStaticMarkup(createElement(ArticleContextSources, { ids: [source.id, source.id, "missing"], sources }));
-  assert.match(html, /Контекстный источник, не экранная опора:/);
+  assert.match(html, /Для чтения/);
   assert.ok(html.includes(source.url)); assert.ok(html.includes(source.publisher));
   assert.equal((html.match(/<a /g) ?? []).length, 1);
   assert.doesNotMatch(html, /<details|hidden=|missing/);

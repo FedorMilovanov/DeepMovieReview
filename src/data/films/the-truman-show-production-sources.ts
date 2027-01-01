@@ -348,13 +348,13 @@ export const trumanProductionSources: ProductionSource[] = [
   },
   {
     id: "src-bonhoeffer",
-    label: "On Stupidity («Von der Dummheit», 1943)",
-    publisher: "Philosophy Chatter — перевод эссе Бонхёффера",
-    url: "https://philosophychatter.substack.com/p/bonhoeffer-on-stupidity-507",
-    tier: "SECONDARY",
-    checkedOn: "2026-10-28",
+    label: "Дитрих Бонхёффер. «О глупости»",
+    publisher: "Bonhoeffer-Niemöller-Stiftung",
+    url: "https://bonhoeffer-niemoeller-stiftung.de/index.php/dietrich-bonhoeffer/wichtige-orginaltexte/dummheit-ist-ein-gefaehrlicherer-feind-des-guten-als-bosheit",
+    tier: "PRIMARY",
+    checkedOn: "2027-01-01",
     supports:
-      "Бонхёффер: глупость опаснее злобы; это не недостаток ума, а утрата внутренней самостоятельности под давлением силы; «власть одного нуждается в глупости другого»; побеждается не убеждением, а освобождением.",
+      "Раздел из «Спустя десять лет». Фонд датирует текст рубежом 1942 и 1943 годов. Бонхёффер рассматривает утрату самостоятельности под давлением власти.",
   },
   {
     id: "src-havel",
@@ -362,19 +362,19 @@ export const trumanProductionSources: ProductionSource[] = [
     publisher: "Hanover College, History Department",
     url: "https://history.hanover.edu/courses/excerpts/165havel.html",
     tier: "PRIMARY",
-    checkedOn: "2026-10-28",
+    checkedOn: "2027-01-01",
     supports:
       "Гавел: человеку не нужно верить в официальную ложь — достаточно «жить внутри лжи»; лавочник, выставивший лозунг, поддерживает систему самим фактом участия; выход начинается с «жизни в истине».",
   },
   {
     id: "src-solzhenitsyn",
-    label: "The Courage to Refuse: Solzhenitsyn's «Live Not by Lies»",
-    publisher: "Summitborn",
-    url: "https://summitborn.com/live-not-by-lies-essay-review/",
-    tier: "SECONDARY",
-    checkedOn: "2026-10-28",
+    label: "Александр Солженицын. «Жить не по лжи!»",
+    publisher: "Сайт Александра Солженицына",
+    url: "https://solzhenitsyn.ru/proizvedeniya/publizistika/stati_i_rechi/v_sovetskom_soyuze/jzit_ne_po_ljzi.pdf",
+    tier: "PRIMARY",
+    checkedOn: "2027-01-01",
     supports:
-      "Солженицын, февраль 1974: насилию нужна ложь; достаточно личного неучастия в ней, чтобы система начала рассыпаться; не нужно становиться диссидентом — достаточно не повторять неправду.",
+      "В эссе 1974 года Солженицын предлагает каждому начать с личного отказа участвовать во лжи.",
   },
   {
     id: "src-filmdaze",
@@ -473,12 +473,12 @@ export const trumanProductionSources: ProductionSource[] = [
     id: "src-rosenbaum",
     label: "The Audience is Us — рецензия",
     publisher: "Chicago Reader (Jonathan Rosenbaum)",
-    url: "https://chicagoreader.com/film-tv/the-audience-is-us/",
+    url: "https://jonathanrosenbaum.net/2024/07/the-audience-is-us/",
     tier: "SECONDARY",
     publishedAt: "1998-06-04",
-    checkedOn: "2026-10-28",
+    checkedOn: "2027-01-01",
     supports:
-      "Диссидентское чтение: «концепт и умный, и глупый»; фильм сравнивается с рассказами Хайнлайна «They» и Пола «The Tunnel Under the World»; отдельно разбирается, кем фильм изображает публику — официантки, две старухи на диване, японские зрители — и что это говорит о самом фильме.",
+      "Авторский текст рецензии. Критик обсуждает правдоподобие передачи и то, как фильм предлагает относиться к её зрителям.",
   },
   {
     id: "src-knox",
@@ -1067,7 +1067,7 @@ export const trumanProductionSources: ProductionSource[] = [
     publisher: "Philip Glass / Milan Records",
     url: "https://philipglass.com/recordings/truman_show/",
     tier: "PRIMARY",
-    checkedOn: "2026-11-04",
+    checkedOn: "2027-01-01",
     supports:
       "Подлинные заметки Уира к альбому 1998 года: он впервые услышал Далльвица в саундтреке Zone 39 и утвердился в выборе после первого написанного фрагмента; официальный список композиторов.",
   },
@@ -1321,8 +1321,8 @@ export const trumanProductionClaims: ProductionClaim[] = [
   },
   {
     id: "claim-glass-borrowed",
-    text: "Часть партитуры — пьесы Филипа Гласса из «Поваккатси», «Анима Мунди» и «Мисимы»; первая часть «Мисимы» звучит на финальных титрах. Считать их спорят: в альбоме четыре трека Гласса, а в фильме, по некоторым подсчётам, звучит семь его сочинений.",
-    sourceIds: ["src-wikipedia-soundtrack", "src-tunefind", "src-mentalfloss-truths"],
+    text: "В титрах альбома Milan к четырём работам Гласса указаны даты, предшествующие фильму. Речь идёт о треках 6, 7, 12 и 19.",
+    sourceIds: ["src-glass-weir-1998-notes", "src-tunefind", "src-mentalfloss-truths"],
     status: "CONFIRMED",
   },
   {
@@ -1483,7 +1483,7 @@ export const trumanProductionClaims: ProductionClaim[] = [
   },
   {
     id: "claim-bonhoeffer-stupidity",
-    text: "Бонхёффер в 1943 году писал, что глупость опаснее злобы: это не недостаток ума, а утрата внутренней самостоятельности под давлением силы, и побеждается она не убеждением, а освобождением.",
+    text: "В тексте, написанном на рубеже 1942 и 1943 годов, Бонхёффер описывает, как давление власти может лишить человека способности судить самостоятельно.",
     sourceIds: ["src-bonhoeffer"],
     status: "CONFIRMED",
   },
@@ -1531,7 +1531,7 @@ export const trumanProductionClaims: ProductionClaim[] = [
   },
   {
     id: "claim-rosenbaum",
-    text: "Розенбаум в Chicago Reader был самым громким диссидентом: «концепт и умный, и глупый», фильм «притворяется дерзким, повторяя то, что индустрия и так думает о себе и о зрителе». Рядом с ним стоит не враждебная, но сдержанная рецензия Мэслин в The New York Times: «delectably clever», однако «восторги и кульбиты чрезмерны».",
+    text: "Розенбаум спорит с правдоподобием замысла и с тем, как авторы фильма изображают публику телешоу.",
     sourceIds: ["src-rosenbaum", "src-imdb-criticreviews", "src-nytimes"],
     status: "CONFIRMED",
   },
@@ -1765,8 +1765,8 @@ export const trumanProductionClaims: ProductionClaim[] = [
   },
   {
     id: "claim-glass-count-dispute",
-    text: "Сколько музыки Гласса в фильме — считают по-разному: четыре пьесы в альбоме Milan против «семи композиций» в популярных пересказах. Разница в том, что считать: треки на пластинке или фрагменты, звучащие в кадре.",
-    sourceIds: ["src-qobuz-soundtrack", "src-mentalfloss-truths"],
+    text: "Спор о том, сколько раз в фильме звучит музыка Гласса, один альбом не разрешает. В нём семь треков Гласса. Три новые композиции занимают позиции 4, 14 и 17, у остальных четырёх указаны более ранние даты.",
+    sourceIds: ["src-glass-weir-1998-notes", "src-mentalfloss-truths"],
     status: "DISPUTED",
   },
   {

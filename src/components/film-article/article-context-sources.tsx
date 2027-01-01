@@ -12,8 +12,8 @@ export function ArticleContextSources({ ids, sources }: {
   if (!resolved.length) return null;
   return (
     <div className="articleContextSources">
-      <strong>Контекстный источник, не экранная опора:</strong>{" "}
-      {resolved.map(source => <a key={source.id} href={source.url}>{source.label} · {source.publisher}</a>)}
+      <strong>Для чтения</strong>{" "}
+      {resolved.map(source => <a key={source.id} title={source.publisher} href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>)}
     </div>
   );
 }

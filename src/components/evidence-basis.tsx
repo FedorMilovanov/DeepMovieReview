@@ -42,7 +42,7 @@ export function EvidenceBasisLine({ basis }: { basis?: EvidenceReviewBasis }) {
       data-outcome={basis.outcome}
       data-refused-ancestor={basis.refusedAncestor}
     >
-      <span>Основа проверки</span>
+      <span>Основа проверки</span>{" "}
       {evidenceBasisMaterialLabels[basis.material]} · {evidenceBasisOutcomeLabels[basis.outcome]}
       {" · "}{evidenceBasisLimitLabels[basis.material]}
       {nearbyTimes ? ` · отдельные отметки журнала ≈ ${nearbyTimes}` : window ? ` · пределы отметок ${basis.windowApproximate ? "≈ " : ""}${window}` : ""}

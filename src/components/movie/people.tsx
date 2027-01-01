@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
+import { ConversationStage } from "./conversation-stage";
 import type { PeopleStudy } from "@/data/movie/people";
 import type { Motive } from "@/data/movie/motives";
 import { watchPath } from "@/lib/movie-path";
 import { spoilerLevelName, type SpoilerLevel } from "@/lib/spoilers";
-import type { ReverseProp } from "./scene/reverse";
-import { countershotPrint, loadPeople, reversePrint } from "./load-people";
+import { loadPeople } from "./load-people";
 import { DoubleFrame } from "./double-frame";
 import { MomentLens } from "./moment-lens";
 import { Modal } from "./modal";
@@ -19,51 +18,6 @@ import type { StudyBookmark } from "@/lib/movie/bookmark";
 import { StudyLink } from "./study-link";
 import { ProfileTurn } from "./profile-turn";
 import { Reconsider, type Impression } from "./reconsider";
-
-function Stage({ angle, prop }: { angle: number; prop?: ReverseProp }) {
-  const { ambientMedia, backend, forcedColors, reducedMotion, reportRendererFailure } =
-    useExperienceQuality();
-  const enabled =
-    ambientMedia && !forcedColors && !reducedMotion && backend !== "unknown" && backend !== "none";
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const model = useRef<ReturnType<(typeof import("./scene/countershot"))["mountCountershot"]> | null>(null);
-  const latest = useRef(angle);
-  useLayoutEffect(() => {
-    latest.current = angle;
-    model.current?.focus(angle);
-  }, [angle]);
-  useEffect(() => {
-    const el = canvas.current;
-    if (!el || !enabled) return;
-    let cancelled = false;
-    const lost = () => {
-      if (cancelled) return;
-      el.dataset.live = "false";
-      reportRendererFailure("movie-countershot");
-    };
-    import("./scene/countershot")
-      .then(({ mountCountershot }) => {
-        if (cancelled) return;
-        model.current = mountCountershot(el, lost, prop);
-        model.current.focus(latest.current, true);
-        if (el.dataset.live !== "false") el.dataset.live = "true";
-      })
-      .catch(lost);
-    return () => {
-      cancelled = true;
-      model.current?.dispose();
-      model.current = null;
-    };
-  }, [enabled, prop, reportRendererFailure]);
-  return (
-    <div className="conversationStage" aria-hidden="true">
-      <picture>
-        <img src={prop && angle >= 3 ? reversePrint(prop, angle - 3) : countershotPrint(angle)} width="896" height="480" alt="" draggable={false} />
-      </picture>
-      {enabled && <canvas ref={canvas} />}
-    </div>
-  );
-}
 
 type Target = {
   slug: string;
@@ -583,7 +537,7 @@ export function People({
                           onChange={() => revise({ revealed: {
                             ...target.revealed, [lens.source]: !target.revealed?.[lens.source],
                           } })} />
-                      ) : trace ? <Witness trace={trace} key={trace.id} /> : <Stage angle={backstage ? 3 + index : side} prop={story?.reverse.prop} />}
+                      ) : trace ? <Witness trace={trace} key={trace.id} /> : <ConversationStage angle={backstage ? 3 + index : side} prop={story?.reverse.prop} />}
                       <div className="chairs" role="group" aria-label={trace ? "Моменты ссоры" : "С чьего места посмотреть"}>
                         {(backstage ? [2, 0, 1] : [1, 0, 2]).map(n => {
                           // The two seats exchange screen positions when the camera crosses the axis.

@@ -137,3 +137,39 @@
  .articleDuelEvidence li { border-color:var(--instrument-line); background:var(--instrument-base); color:var(--instrument-muted); }
  .articleDuelTime { color:var(--instrument-gold); }
 }
+
+.bridgeReading {
+  margin:2.6rem 0;
+  padding:clamp(1rem, 3vw, 2rem);
+  border-block:1px solid var(--stroke-warm);
+  background:linear-gradient(155deg,#13232c,#0b1115 66%);
+  border-radius:.4rem;
+}
+.bridgeReading .articleDuelLabel { color:var(--instrument-gold); text-align:center; }
+.bridgeReading .articleDuelQuestion { text-transform:none; text-align:center; font:400 clamp(1.6rem,3vw,2.2rem)/1.18 Georgia,serif; margin:0 auto; text-wrap:balance; }
+.conversationView { max-width:30rem; aspect-ratio:896/480; margin-inline:auto; }
+.conversationHint { text-align:center; color:var(--ink-2); font-size:.86rem; line-height:1.55; margin: .75rem 0; }
+.bridgeReading .articleDuelSides { display:block; position:relative; border:none; background:none; }
+.bridgeReading .articleDuelSide { padding:0; background:none; border:none; }
+.bridgeReading .articleDuelSide > summary { color:var(--ink-1); text-align:center; }
+.bridgeReading .articleDuelSide[open] > summary { color:var(--instrument-gold); border-bottom:2px solid currentColor; }
+.bridgeReading .articleDuelSide p { font:400 1.18rem/1.53 Georgia,serif; margin-top:.8rem; }
+.bridgeReading .articleDuelEvidence { gap:0 1rem; }
+.bridgeReading .articleDuelEvidence li { background:none; font:400 .82rem/1.52 var(--font-body); padding:0; border:0; }
+.bridgeReading .articleDuelEvidence a { min-height:44px; color:var(--instrument-gold); text-decoration:underline; text-underline-offset:.2em; display:block; padding:.4rem 0; }
+.bridgeReading .articleSupport { margin:.5rem 0 0; }
+.bridgeReading .articleSupport > summary { background:none; border:none; padding-left:0; }
+@media (scripting:none) { .conversationView { display:none; } }
+.bridgeReading .articleSupport p { line-height:1.6; margin-top:.8rem; }
+@media screen and (min-width:375px) {
+  .bridgeReading .articleDuelSides { padding-top:3rem; }
+  .bridgeReading details.articleDuelSide { position:static; padding:0; }
+  .bridgeReading .articleDuelSide > summary {
+    position:absolute; top:0; width:33.33%; justify-content:center;
+    padding:.3rem .1rem; margin:0; font-size:clamp(.8rem,2.5vw,1rem);
+  }
+  .bridgeReading .articleDuelSide > summary::after { display:none; }
+  .bridgeReading .articleDuelSide:nth-child(2) summary { left:33.33%; }
+  .bridgeReading .articleDuelSide:nth-child(3) summary { left:66.66%; }
+}
+@media print { .conversationView,.conversationHint {display:none;} }

@@ -25,7 +25,7 @@ export function FilmIndexFilter({ films }: { films: FilmIndexEntry[] }) {
     <>
       {films.length > 1 ? <>
       <div className="filmFilter">
-        <label htmlFor="film-filter">Поиск по индексу</label>
+        <label htmlFor="film-filter">Поиск фильма</label>
         <div className="filmFilterField">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
         <input
@@ -47,7 +47,7 @@ export function FilmIndexFilter({ films }: { films: FilmIndexEntry[] }) {
         Показано {visible.length} из {films.length}
       </p>
       </> : null}
-      <div className="filmList">
+      <div className="filmList" data-hydrated={hydrated || undefined}>
         {visible.map((film) => {
           const watchHref = film.published ? watchPath(film.slug) : null;
           const originalTitle = film.originalTitle !== film.title ? film.originalTitle : null;

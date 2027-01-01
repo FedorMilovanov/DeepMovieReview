@@ -67,7 +67,9 @@ async function verifyArticleReturnNavigation(page) {
     // does not implement.
     const siblings = (await page.locator(".articleHeaderLinks a").evaluateAll((links) => links.map((link) => link.getAttribute("href"))))
       .filter((href) => href.startsWith(`${slug}/`) && !href.startsWith(`${slug}/making`));
-    assert.ok(siblings.length >= 2, `${level}: the header offers sibling reading surfaces`);
+    assert.ok(siblings.some(href => href.startsWith(slug + "/dive")), `${level}: the header offers the projector study`);
+    assert.equal(await page.locator(".filmEntryPlate a[href='" + slug + "/watch']").count(), 1);
+    assert.equal(await page.locator(".articleHeaderLinks a[href='" + slug + "/making']").count(), 1);
     for (const href of siblings) {
       assert.ok(href.includes(`spoilers=${level.toLowerCase()}`) || level === "NONE",
         `${level}: ${href} loses the reader's choice`);
@@ -83,15 +85,33 @@ async function verifyArticleReturnNavigation(page) {
   }
 }
 
-async function verifyCorrectedEvidenceNavigation(page) {
+async function verifyCorrectedEvidenceNavigation(page, hydrated = false) {
+  async function visitRecord(link, href) {
+    if (!hydrated) {
+      await link.click();
+    } else {
+      await page.locator('article[data-notes="ready"]').waitFor();
+      await link.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      const start = await page.evaluate(() => scrollY);
+      await link.click();
+      const note = page.locator(".readingNote[open]");
+      await note.waitFor();
+      assert.equal(await page.evaluate(() => scrollY), start);
+      assert.equal(await note.locator("a[href='" + base + href + "'][target=_blank]").count(), 1);
+      await page.keyboard.press("Escape");
+      await note.waitFor({ state: "hidden" });
+      assert.ok(await link.evaluate(el => el === document.activeElement));
+      await page.goto(base + href);
+    }
+    await page.waitForURL(base + href);
+  }
   const film = `${base}/films/the-truman-show`;
   await page.goto(`${film}/article?spoilers=MAJOR`, { waitUntil: "load" });
   const call = page.locator('.articleSupport a[href*="#evidence-truman-ev-knife-call"]').first();
   await reveal(page, call);
   const callHref = await call.getAttribute("href");
   assert.match(callHref ?? "", /spoilers=major#evidence-truman-ev-knife-call/);
-  await call.click();
-  await page.waitForURL(`${base}${callHref}`);
+  await visitRecord(call, callHref);
   const callRecord = page.locator("#evidence-truman-ev-knife-call");
   await callRecord.waitFor({ state: "visible" });
   const callBasis = await readEvidenceBasis(page, callRecord);
@@ -114,8 +134,7 @@ async function verifyCorrectedEvidenceNavigation(page) {
   const link = correction.locator('a[href*="#evidence-truman-ev-escape"]');
   const href = await link.getAttribute("href");
   assert.match(href ?? "", /spoilers=full#evidence-truman-ev-escape/);
-  await link.click();
-  await page.waitForURL(`${base}${href}`);
+  await visitRecord(link, href);
   const escape = page.locator("#evidence-truman-ev-escape");
   await escape.waitFor({ state: "visible" });
   assert.match(await readEvidenceBasis(page, escape),
@@ -254,12 +273,13 @@ for (const engine of requested) {
                 // ENDING shows it too; only the lower two levels must not.
                 assert.equal(raw.includes("truman-ev-escape"), ["ENDING", "FULL"].includes(level));
                 const sailVisible = level === "ENDING" || level === "FULL";
-                assert.equal(raw.includes("Lozier Institute сопоставляет название лодки"), sailVisible, "verified sail source must follow the article spoiler level");
-                assert.equal(raw.includes("В самом фильме независимо подтверждены две надписи"), sailVisible,
+                assert.equal(raw.includes("Автор обзора Lozier Institute услышал здесь отголосок стихов"), sailVisible, "verified sail source must follow the article spoiler level");
+                assert.equal(raw.includes("На корме можно прочесть «SANTA MARIA», на парусе видно число 139"), sailVisible,
                   "both distinct visual witnesses must stay within the ENDING spoiler budget");
                 if (sailVisible) {
-                  assert.match(raw, /SANTA MARIA.*4981 с.*139.*5235 с/);
-                  assert.match(raw, /авторский замысел и намеренная библейская отсылка не установлены/);
+                  assert.match(raw, /4980–4982 с на корме лодки.*SANTA MARIA/);
+                  assert.match(raw, /139.*отдельно подтверждают кадры 4980–4982 с/);
+                  assert.match(raw, /Намерение режиссёра так сослаться на псалом остаётся недоказанным/);
                   assert.equal(await page.locator('.articleContextSources a[href="https://lozierinstitute.org/movie-reviews/the-truman-show-1998/"]').count(), 1);
                 }
               }
@@ -497,7 +517,7 @@ for (const engine of requested) {
       await verifyArticleReturnNavigation(page);
     });
     await check(`${engine} hydrated corrected evidence links keep spoiler level and material`, page, async () => {
-      await verifyCorrectedEvidenceNavigation(page);
+      await verifyCorrectedEvidenceNavigation(page, true);
     });
     await check(`${engine} journal selection works by keyboard`, page, async () => {
       await verifyJournalSelection(page, base, { hydrated: true });
@@ -583,7 +603,7 @@ for (const engine of requested) {
         if (saved.whiteSpace) el.style.setProperty("white-space", saved.whiteSpace, saved.priority);
         else el.style.removeProperty("white-space");
       }, original);
-      assert.ok(await page.getByText("Контекстный источник, не экранная опора:").first().isVisible());
+      assert.ok(await page.locator(".articleContextSources").getByText("Для чтения").first().isVisible());
     });
     await check(`${engine} production dossier source anchor`, page, async () => {
       const response = await page.goto(`${base}/films/the-truman-show/making`, { waitUntil: "domcontentloaded" });
@@ -689,10 +709,8 @@ for (const engine of requested) {
         });
         await check(`${engine} slow client navigation (${motion})`, slowPage, async () => {
           await slowPage.goto(`${base}/films`, { waitUntil: "domcontentloaded" });
-          await slowPage.waitForFunction(() => {
-            const input = document.querySelector('input[type="search"]');
-            return input && !input.disabled;
-          });
+          // A single published film has no search field to initialise.
+          await slowPage.locator('.filmList[data-hydrated="true"]').waitFor();
           const link = slowPage.locator('a.filmRow[href="/films/the-truman-show"]');
           await link.click({ noWaitAfter: true });
           try {

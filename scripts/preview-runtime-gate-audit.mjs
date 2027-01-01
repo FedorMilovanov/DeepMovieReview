@@ -112,6 +112,9 @@ async function fetchPage(baseUrl, route) {
 
 function markerFindings(route, body, { slugs }) {
   const found = [];
+  // Only the literal public announcement on the two shelves. The actual
+  // draft name, its route and the preview analysis remain forbidden.
+  if (route === "/" || route === "/films") body = body.replaceAll("«Форсаж» · 2001", "");
   for (const marker of TITLE_MARKERS) {
     if (body.includes(marker)) found.push(`${route}: body carries preview marker ${JSON.stringify(marker)}`);
   }

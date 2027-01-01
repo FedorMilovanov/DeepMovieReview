@@ -41,7 +41,7 @@ try {
       .locator('#films a[href="/films/the-truman-show"]')
       .first()
       .click();
-    await page.getByRole("link", { name: "Начать погружение →" }).click();
+    await page.getByRole("link", { name: "Осмотреть прожектор ↗" }).click();
     await page
       .getByRole("heading", { name: "Улика на утренней улице" })
       .waitFor();
@@ -68,7 +68,7 @@ try {
       "dialog restores focus",
     );
     await page.getByRole("link", { name: "← Вернуться к чтению" }).click();
-    await page.getByRole("link", { name: "Начать погружение →" }).click();
+    await page.getByRole("link", { name: "Осмотреть прожектор ↗" }).click();
     await page.waitForFunction(
       () => !document.querySelector("textarea")?.disabled,
     );

@@ -61,7 +61,7 @@ function ReelCard({ film, motion, index, onRead, offline }: PreviewAction & { fi
       ? <Link className="coverReelLink filmRow" href={film.href}>{body}</Link>
       : film.parallel?.essay && onRead
         ? <button type="button" className="coverReelLink filmRow" data-upcoming="true"
-            aria-label={film.title + " — открыть черновик разбора"} onClick={() => onRead(film)}>{body}</button>
+            onClick={() => onRead(film)}>{body}<span className="visuallyHidden">Открыть черновик разбора</span></button>
       : <div className="coverReelLink filmRow" data-upcoming="true" role="group" aria-label={`${film.title} (${film.year}) — ${film.statusLabel.toLowerCase()}`}>{body}</div>}
     {watchHref ? <WatchLink href={watchHref} title={film.title} /> : null}
   </li>;

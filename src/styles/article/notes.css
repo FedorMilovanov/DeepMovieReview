@@ -1,0 +1,63 @@
+html:has(.readingNote[open]) { overflow:hidden; }
+.readingNote {
+  width:min(33rem,calc(100% - 1.5rem));
+  max-width:none;
+  max-height: min(86vh, 86dvh);
+  margin:auto;
+  padding:0;
+  border:1px solid var(--stroke-warm);
+  border-radius:1rem;
+  background:#10191e;
+  color:var(--ink-1);
+  box-shadow:0 20px 90px rgb(0 0 0 / .48);
+  overscroll-behavior:contain;
+}
+.readingNote::backdrop { background:rgb(2 5 9 / .77); }
+.notePaper > header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:.45rem .8rem .45rem 1.45rem;
+  font: .75rem var(--font-meta);
+  text-transform: uppercase;
+  letter-spacing:.12em;
+  color:var(--instrument-gold);
+  position:sticky;
+  top:0;
+  background:#10191e;
+  border-bottom:1px solid var(--stroke-subtle);
+}
+.notePaper button {
+  min-height:44px;
+  min-width:44px;
+  font:inherit;
+  border:1px solid var(--stroke-warm);
+  border-radius:.4rem;
+  background:transparent;
+  color:var(--ink-1);
+  cursor:pointer;
+}
+.notePaper header button { font:1.6rem/1 var(--font-body); }
+.notePaper :is(button,summary,a):hover { color:var(--instrument-gold); background:var(--instrument-raised); }
+.notePaper img { width:100%; display:block; max-height:29dvh; object-fit:contain; background:black; }
+.noteCopy { display:grid; padding:1.2rem clamp(1.2rem,4vw,2rem) 1.7rem; overflow-wrap:anywhere; }
+.noteCopy small { color:var(--instrument-gold); line-height:1.6; }
+.noteCopy h2 { text-transform:none; font:normal clamp(1.45rem,4vw,2rem)/1.14 Georgia,serif; margin:.65rem 0; letter-spacing:-.02em; }
+.noteCopy p { line-height:1.65; color:var(--ink-2); margin:0 0 .85rem; }
+.noteCopy :is(a,summary) { color:var(--instrument-gold); font-size:.89rem; line-height:1.5; min-height:44px; padding:.7rem 0; cursor:pointer; }
+.noteCopy details p { font-size:.86rem; }
+.noteCopy button { margin-top:.7rem; background:var(--instrument-selected); }
+.articleShell .articleNotes > summary {
+  border:none;
+  background:var(--instrument-base);
+  padding-inline:.7rem;
+  color:var(--instrument-gold);
+  font-size:.83rem;
+}
+.articleShell .articleNotes li { padding-block:.5rem; }
+.articleNotes li a { display:inline-block; padding-block:.45rem; line-height:1.5; }
+.articleNotes .claimLedger { margin:.75rem 0; }
+@media (max-width:540px) {
+  .readingNote { margin:auto auto max(.5rem, env(safe-area-inset-bottom)); }
+}
+@media print { dialog.readingNote { display:none; } }

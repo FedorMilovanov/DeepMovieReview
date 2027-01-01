@@ -107,7 +107,9 @@ try {
       }
     } else {
       assert.equal(await page.locator(".filmPicker,button.coverReelLink").count(), 0);
-      assert(!/Форсаж|Брайан|the-fast-and-the-furious/.test(await page.content()));
+      assert.equal(await page.locator(".nextStory h3").textContent(), "«Форсаж» · 2001");
+      assert.equal(await page.locator(".nextStory :is(button,a)").count(), 0);
+      assert(!/Форсаж|Брайан|the-fast-and-the-furious/.test((await page.content()).replaceAll("«Форсаж» · 2001", "")));
     }
     await page.locator(".observatoryActions .movieWatchLink").click();
     await page.locator(".hall[data-ready=true]").waitFor();

@@ -183,3 +183,13 @@ test("an inventory with zero gate-evidence rows fails: it cannot witness the fla
   );
   assert.equal(positive.ok, true, JSON.stringify(positive.findings));
 });
+
+test("the public release teaser never permits a draft route, title elsewhere or leaked copy", async () => {
+  const banner = "<h3>«Форсаж» · 2001</h3>";
+  const result = await audit({ "/": { status: 200, body: CLEAN_HOME + banner } }, "off");
+  assert.deepEqual(result.findings, []);
+  for (const extra of ["Форсаж", "the-fast-and-the-furious", "Доминик Торетто"]) {
+    const leaked = await audit({ "/": { status: 200, body: CLEAN_HOME + banner + extra } }, "off");
+    assert.ok(leaked.findings.some(f => f.includes(extra)));
+  }
+});

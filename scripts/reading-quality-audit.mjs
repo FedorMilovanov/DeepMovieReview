@@ -582,7 +582,7 @@ try {
     await check(`full article and SIRIUS round trip on ${viewport.label}`, () =>
       withPage({ viewport: { width: viewport.width, height: viewport.height } }, `reader-dive-${viewport.label}`, async page => {
         await page.goto(`${base}${article}?spoilers=full`);
-        await page.getByRole("link", { name: "Начать погружение" }).click();
+        await page.getByRole("link", { name: "Осмотреть прожектор" }).click();
         await page.waitForURL(url => url.pathname === article + "/dive" && url.searchParams.get("spoilers") === "full" && url.searchParams.get("act") === "sirius");
         // #152: the default dive is the investigation engine. The SIRIUS act
         // announces itself and the return link carries the level back.

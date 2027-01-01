@@ -1,0 +1,35 @@
+.conversationStage {
+  position: relative;
+  aspect-ratio: 896/480;
+  isolation: isolate;
+  pointer-events: none;
+}
+.conversationStage::before {
+  content: "";
+  position: absolute;
+  inset: -15% -3% -5%;
+  z-index: -1;
+  background:
+    radial-gradient(closest-side at 38% 50%, #42637395, transparent),
+    radial-gradient(closest-side at 70% 50%, #7135265c, transparent);
+}
+.conversationStage :is(img, canvas) {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  display: block;
+}
+.conversationStage[data-closeup] :is(img, canvas) {
+  mask-image: linear-gradient(black 80%, transparent);
+}
+.conversationStage canvas {
+  opacity: 0;
+}
+.conversationStage canvas[data-live="true"] {
+  opacity: 1;
+}
+.conversationStage:has(canvas[data-live="true"]) img {
+  visibility: hidden;
+}

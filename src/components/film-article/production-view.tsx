@@ -1,3 +1,4 @@
+import { ReadingNote } from "./reading-note";
 import { SITE_NAME } from "@/data/site-identity";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -66,8 +67,7 @@ function ParagraphClaims({ ids, lookup }: { ids?: string[]; lookup: ProductionLo
   if (!claims.length) return null;
   return (
     <details className="productionParagraphClaims">
-      <summary>Основания абзаца · {claims.length}</summary>
-      <p>Это привязки к отдельным утверждениям, а не подтверждение каждого слова абзаца. Проверяйте содержание и ограничения источника.</p>
+      <summary>На чём основан вывод</summary>
       <ul>
         {claims.map((claim) => (
           <li key={claim.id}>
@@ -176,9 +176,8 @@ export function ProductionDossierView({
         />
         <div className="articleHeaderLinks">
           <Link className="microLabel" href={`/films/${filmSlug}`}>← Разбор фильма</Link>
-          <Link className="microLabel" href={`/films/${filmSlug}/article`}>Читать разбор →</Link>
         </div>
-        <div className="sectionIndex">{dossier.kicker}</div>
+        <div className="sectionIndex">История создания</div>
         <h1 className="articleTitle">{dossier.title}</h1>
         {cover ? (
           <figure className="productionHero">
@@ -209,7 +208,7 @@ export function ProductionDossierView({
         <p className="articleStandfirst">{dossier.standfirst}</p>
         <div className="articleByline">
           <span>{dossier.byline.author}</span>
-          <span>материал {dossier.byline.editorialRevision} · {formatDate(dossier.byline.reviewedAt ?? dossier.byline.draftedAt)}</span>
+          <span>{formatDate(dossier.byline.reviewedAt ?? dossier.byline.draftedAt)}</span>
           <span>{dossier.sections.length} разделов</span>
           <span>{dossier.sources.length} источников</span>
         </div>
@@ -281,12 +280,12 @@ export function ProductionDossierView({
               <p className="microLabel">{tierNotes[tier]}</p>
               <ol>
                 {sources.map((source) => (
-                  <li key={source.id} id={`source-${source.id}`}>
+                  <li key={source.id} id={`source-${source.id}`} data-reading-note>
                     <div className="productionSourceEntry">
-                      <h4><span className="productionSourceNumber">{lookup.sourceNumbers.get(source.id)}.</span> {source.label}</h4>
-                      <small>{source.publisher} · проверено <time dateTime={source.checkedOn}>{formatDate(source.checkedOn)}</time></small>
-                      <p>{source.supports}</p>
-                      <a href={source.url} rel="noreferrer noopener" target="_blank">
+                      <h4 data-note-title><span className="productionSourceNumber">{lookup.sourceNumbers.get(source.id)}.</span> {source.label}</h4>
+                      <small data-note-context>{source.publisher} · проверено <time dateTime={source.checkedOn}>{formatDate(source.checkedOn)}</time></small>
+                      <p data-note-body>{source.supports}</p>
+                      <a data-note-original href={source.url} rel="noreferrer noopener" target="_blank">
                         Открыть источник: {source.publisher} ↗
                       </a>
                     </div>
@@ -297,6 +296,7 @@ export function ProductionDossierView({
           );
         })}
       </section>
+      <ReadingNote />
     </article>
   );
 }

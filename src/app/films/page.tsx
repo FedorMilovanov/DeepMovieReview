@@ -1,6 +1,7 @@
 import { SITE_NAME } from "@/data/site-identity";
 import type { Metadata } from "next";
 import { projectFilmIndex } from "@/lib/film-index";
+import { IssueShelf } from "@/components/home/issue-shelf";
 import { FilmIndexFilter } from "@/components/film-index-filter";
 import { filmPackages } from "@/data/film-registry";
 import { isPreviewContentEnabled } from "@/data/site-config";
@@ -24,14 +25,14 @@ export default function FilmsPage() {
 
   return (
     <section className="sectionShell filmIndexHero" aria-labelledby="films-title">
-      <div className="sectionIndex">Фильмы / Индекс</div>
+      <div className="sectionIndex">Киножурнал MOVIE</div>
       <h1 id="films-title">Фильмы</h1>
       <p className="sectionIntro">
         {previewContentEnabled
           ? "Индекс предпросмотра: статьи, исследовательские черновики и тестовые материалы отмечены отдельно. Наличие страницы фильма не означает, что статья уже написана или опубликована."
           : isPrelaunch
             ? "Опубликованных разборов пока нет."
-            : "Опубликованные разборы связывают историю, людей, отношения, идеи, форму, моральную аргументацию и библейский синтез."}
+            : "Можно прочитать статью целиком или войти в отдельную сцену и посмотреть на неё глазами разных героев."}
       </p>
       {isPrelaunch && previewContentEnabled ? (
         <p className="fixtureNotice">
@@ -45,6 +46,8 @@ export default function FilmsPage() {
           films={visiblePackages}
         />
       )}
+      {publishedPackages.some(p => p.film.slug === "the-truman-show") &&
+        <IssueShelf catalogue announce={!visiblePackages.some(f => f.title === "Форсаж")} />}
     </section>
   );
 }

@@ -353,12 +353,12 @@ function EvidenceRegister({
                   // same record can appear as a card under six claims, and six cards
                   // carrying one id is invalid HTML that lands the reader somewhere
                   // arbitrary. Cards stay visual; the row owns «#evidence-<id>».
-                  id={`evidence-${record.id}`}
+                  id={`evidence-${record.id}`} data-reading-note
                   tabIndex={-1}
                 >
                   <th scope="row">
-                    {record.label}
-                    <p className="evidenceRegisterObservation">{record.observation}</p>
+                    <span data-note-title>{record.label}</span>
+                    <p data-note-body className="evidenceRegisterObservation">{record.observation}</p>
                     <div className="evidenceRegisterMobileMeta">
                       <span>Таймкод: {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>
                       <span>Сцена: {scene ? <a href={`#scene-${scene.id}`}>{scene.shortLabel}</a> : "—"}</span>
@@ -371,15 +371,15 @@ function EvidenceRegister({
                       <span>Итог: {record.basis ? evidenceBasisOutcomeLabels[record.basis.outcome] : "нет записи в журнале"}{record.basis?.refusedAncestor ? ` · ${evidenceBasisCaveatLabels.refusedAncestor}` : ""}</span>
                     </div>
                   </th>
-                  <td className="evidenceRegisterTime evidenceRegisterExtra">
+                  <td data-note-time className="evidenceRegisterTime evidenceRegisterExtra">
                     {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}
                   </td>
-                  <td className="evidenceRegisterExtra">{scene ? <a href={`#scene-${scene.id}`}>{scene.shortLabel}</a> : "—"}</td>
+                  <td data-note-context className="evidenceRegisterExtra">{scene ? <a href={`#scene-${scene.id}`}>{scene.shortLabel}</a> : "—"}</td>
                   <td className="evidenceRegisterExtra">
                     {record.basis ? (
                       <details className="evidenceRegisterBasis">
                         <summary>{evidenceBasisMaterialLabels[record.basis.material]}</summary>
-                        <EvidenceBasisLine basis={record.basis} />
+                        <div data-note-detail><EvidenceBasisLine basis={record.basis} /></div>
                       </details>
                     ) : "не записана"}
                   </td>

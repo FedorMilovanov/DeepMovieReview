@@ -22,14 +22,14 @@ export function StudyEntry({ href, title, standfirst }: { href: string; title: s
         </svg>
       </div>
       <div className="studyEntryCopy">
-        <p className="studyEyebrow"><span lang="en">SCENE STUDY</span> / Исследование сцены</p>
+        <p className="studyEyebrow">Сцена на кухне</p>
         <h3 id="study-entry-title">{title}</h3>
         <p>{standfirst}</p>
         <Link className="studyEntryAction" href={href}>
-          Открыть двойную экспозицию
+          Сопоставить два кадра
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
         </Link>
-        <small>≈ 5–8 минут · значительные спойлеры · интерактивное исследование с опорами</small>
+        <small>5–8 минут · раскрывает события середины фильма</small>
       </div>
     </aside>
   );
