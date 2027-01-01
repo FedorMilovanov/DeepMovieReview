@@ -1,8 +1,10 @@
 "use client";
 
 import { useId, useState } from "react";
+import Image from "next/image";
 import type { CoverReelEntry } from "@/data/cover-reel";
 import type { StudyBookmark } from "@/lib/movie/bookmark";
+import { decisionArt } from "@/components/movie/load-people";
 
 const angles = [
   ["Поступок", "Зачем один человек помогает другому?"],
@@ -106,15 +108,26 @@ export function Dilemma({ films, onSelect }: {
   onSelect: (target: StudyBookmark) => void;
 }) {
   const [moment, setMoment] = useState(0);
+  const [sympathy, setSympathy] = useState(false);
   const routes = films.filter((film) => film.parallel?.dilemma);
   if (!routes.length) return null;
   return (
     <section className="dilemma" id="loyalty" data-beat={moment} aria-labelledby="loyalty-title" tabIndex={-1}>
-      <div className="dilemmaIntro">
+      <div className="atlasTopics">
         <p><span aria-hidden="true">◈</span> Атлас дилемм</p>
-        <h2 id="loyalty-title">Когда верность становится <em>соучастием?</em></h2>
+        <div role="group" aria-label="Выберите тему">
+          <button type="button" aria-pressed={!sympathy} onClick={() => setSympathy(false)}>Верность</button>
+          <button type="button" aria-pressed={sympathy} onClick={() => setSympathy(true)}>Сочувствие</button>
+        </div>
       </div>
-      <div className="dilemmaPick">
+      <div className="dilemmaIntro">
+        <h2 id="loyalty-title" aria-live="polite">{sympathy
+          ? <>Что меняет <em>одна деталь?</em></>
+          : <>Когда верность становится <em>соучастием?</em></>}</h2>
+      </div>
+      {sympathy ? (
+        <p className="atlasLead">Выберите историю. В середине появится ещё одна деталь. Посмотрите, изменится ли ваш первый ответ.</p>
+      ) : <div className="dilemmaPick">
         <div role="group" aria-label="С чего начать исследование">
           {angles.map(([label], i) => (
             <button type="button" key={label} aria-pressed={i === moment} onClick={() => setMoment(i)}>
@@ -123,26 +136,35 @@ export function Dilemma({ films, onSelect }: {
           ))}
         </div>
         <p aria-live="polite">{angles[moment][1]}</p>
-      </div>
+      </div>}
       <div className="dilemmaCases">
         {routes.map(({ slug, title, parallel }) => (
           <div className="caseEntry" key={slug}>
-            <span className="caseArt"><Crossing road={parallel?.instrument === "dial"} /></span>
-            <button type="button" className="caseEpisode" onClick={() => onSelect({ slug, key: "friend", moment, side: 0 })}>
+            <span className="caseArt">
+              {sympathy && parallel
+                ? <Image unoptimized src={decisionArt(parallel.sympathy.image)} alt="" width="828" height="465" />
+                : <Crossing road={parallel?.instrument === "dial"} />}
+            </span>
+            <button type="button" className="caseEpisode" onClick={() => onSelect(sympathy
+              ? { slug, reconsider: true } : { slug, key: "friend", moment, side: 0 })}>
               <span className="caseStory">
                 <strong>{title}{parallel?.provisional && <small>Черновик</small>}</strong>
-                <span>{parallel?.dilemma[moment]}</span>
-                <b>К эпизоду 0{moment + 1} <span aria-hidden="true">↗</span></b>
+                <span>{sympathy ? parallel?.sympathy.prompt : parallel?.dilemma[moment]}</span>
+                <b>{sympathy ? "Составить своё мнение" : "К эпизоду 0" + (moment + 1)} <span aria-hidden="true">↗</span></b>
               </span>
             </button>
-            <button type="button" className="caseProfiles" aria-label={"Мотивы героев · " + title}
-              onClick={() => onSelect({ slug, person: "first" })}>
-              Мотивы героев <span aria-hidden="true">↗</span>
-            </button>
+            {!sympathy && (
+              <button type="button" className="caseProfiles" aria-label={"Мотивы героев · " + title}
+                onClick={() => onSelect({ slug, person: "first" })}>
+                Мотивы героев <span aria-hidden="true">↗</span>
+              </button>
+            )}
           </div>
         ))}
       </div>
-      <p className="caseWarning">В каждом разборе три эпизода. Перед раскрытием сюжета можно выбрать чтение без спойлеров.</p>
+      <p className="caseWarning">{sympathy
+        ? "Ответы остаются только в открытом окне. Иллюстрации созданы для разбора."
+        : "В каждом разборе три эпизода. Перед раскрытием сюжета можно выбрать чтение без спойлеров."}</p>
     </section>
   );
 }

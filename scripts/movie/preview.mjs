@@ -94,8 +94,11 @@ const cast = [...films, ...drafts]
 const countershots = ["", "1", "2"].map((n) =>
   data("image/webp", "public/movie/objects/countershot" + n + ".webp"),
 );
+const decisions = Object.fromEntries([...new Set(cast.flatMap((c) =>
+  c.secondLook?.details.map((d) => d.image) ?? [],
+))].map((name) => [name, supply("/movie/decisions/" + name + ".webp")]));
 const archive = JSON.stringify(
-  { book, shots, lookup, drafts, films, booth, cast, countershots },
+  { book, shots, lookup, drafts, films, booth, cast, countershots, decisions },
   emit,
 ).replaceAll("<", "\\u003c");
 const loader = `
@@ -149,13 +152,13 @@ const buildResult = await build({
             args.path === "next/navigation"
               ? 'export const usePathname=()=>"/"'
               : args.path === "next/image"
-                ? 'export default function Pic({fill,priority,sizes,placeholder,style,...rest}){return <img style={fill?{position:"absolute",inset:"0",width:"100%",height:"100%",...style}:style} {...rest}/>;}'
+                ? 'export default function Pic({fill,priority,sizes,unoptimized,placeholder,style,...rest}){return <img style={fill?{position:"absolute",inset:"0",width:"100%",height:"100%",...style}:style} {...rest}/>;}'
                 : 'import {book} from "@/components/movie/load-edition"; export default function LocalLink({prefetch,href,...rest}){const target=href==="/"? "#home":href==="/#films"?"#films":href==="/methodology"?"#method":href.includes("/watch")?(href.includes("#")?"#"+href.split("#")[1]:"#scene-1-1"):href==="/films/"+book.slug?"#read":href;return <a href={target} {...rest}>{href==="/methodology" && rest.className==="methodChainLink" ? "Как мы смотрим кино ↑" : rest.children}</a>;}',
         }));
         b.onLoad({ filter: /load-edition\.ts$/ }, () => ({ contents: loader }));
         b.onLoad({ filter: /load-people\.ts$/ }, () => ({
           contents:
-            'import {archive} from "@/components/movie/load-edition"; export const countershotPrint=i=>archive.countershots[i]; export async function loadPeople(slug,level){const study=archive.cast.find(c=>c.slug===slug&&c.level===level);if(!study)throw Error("Unavailable film");return study;}',
+            'import {archive} from "@/components/movie/load-edition"; export const decisionArt=name=>archive.decisions[name]; export const countershotPrint=i=>archive.countershots[i]; export async function loadPeople(slug,level){const study=archive.cast.find(c=>c.slug===slug&&c.level===level);if(!study)throw Error("Unavailable film");return study;}',
           resolveDir: process.cwd(),
         }));
       },

@@ -20,17 +20,42 @@
   color: inherit;
   text-wrap: pretty;
 }
-.dilemma .dilemmaIntro p {
+.dilemma .atlasTopics {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 6px clamp(18px, 3vw, 46px);
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e8e3d943;
+}
+.dilemma .atlasTopics p {
   color: var(--brass);
   text-transform: uppercase;
   letter-spacing: 0.19em;
   font: 500 0.72rem/1.6 var(--font-body);
-  margin-bottom: 16px;
 }
-.dilemma .dilemmaIntro p span {
+.dilemma .atlasTopics p span {
   font-size: 1.6em;
   vertical-align: middle;
   margin-right: 6px;
+}
+.dilemma .atlasTopics button {
+  color: #b6cace;
+  margin-right: 22px;
+  border-bottom: 2px solid transparent;
+}
+.dilemma .atlasTopics button:is(:hover, [aria-pressed="true"]) {
+  color: var(--brass);
+  border-color: currentColor;
+}
+.dilemma .atlasLead {
+  font: 400 clamp(1.16rem, 1.74vw, 1.7rem)/1.44 Georgia, serif;
+  max-width: 32em;
+}
+.dilemma .caseArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .dilemma .dilemmaIntro h2 {
   font: 500 clamp(2.4rem, 4.7vw, 5rem)/0.99 "Movie Garamond", Georgia, serif;

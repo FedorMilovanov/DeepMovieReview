@@ -1,6 +1,10 @@
 import type { PeopleStudy } from "@/data/movie/people";
 import { withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
 
+export function decisionArt(name: string) {
+  return "/movie/decisions/" + name + ".webp";
+}
+
 export function countershotPrint(angle: number) {
   return "/movie/objects/countershot" + (angle || "") + ".webp";
 }

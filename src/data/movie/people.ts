@@ -6,12 +6,13 @@ import { loyalty, homeMeetings, raceMeetings } from "./meetings";
 import { formatTimecode } from "@/lib/timecode";
 import { portraits } from "./portraits";
 import { motives } from "./motives";
+import { kitchen, garage } from "./reconsider";
 
 // Keep the draft key, all late material and the joins on the server. An
 // alternative film is a new reading with its own disclosure boundary.
 const films = [
-  { slug: SCREENING_SLUG, prefix: "truman", meetings: homeMeetings, story: loyalty.bridge },
-  { slug: "the-fast-and-the-furious", prefix: "ff", meetings: raceMeetings, story: loyalty.garage },
+  { slug: SCREENING_SLUG, prefix: "truman", meetings: homeMeetings, story: loyalty.bridge, secondLook: kitchen },
+  { slug: "the-fast-and-the-furious", prefix: "ff", meetings: raceMeetings, story: loyalty.garage, secondLook: garage },
 ];
 
 function available(slug: string, preview: boolean) {
@@ -45,7 +46,10 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
       !canRevealSpoiler(level, scene.spoilerLevel)
     )
       throw Error("Outside the selected reading: " + key);
-    const source = sources.find((s) => e.sourceIds?.includes(s.id));
+    // The biographical article specifically documents Linder, unlike the general quote index.
+    const source = (key === "ff-ev-father" && e.sourceIds?.includes("ff-src-vulture")
+      ? sources.find((s) => s.id === "ff-src-vulture") : undefined) ??
+      sources.find((s) => e.sourceIds?.includes(s.id));
     records[key] = {
       title: e.label,
       observation: provisional ? undefined : e.observation,
@@ -102,6 +106,15 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
           };
         })
       : undefined;
+  const secondLook = canRevealSpoiler(level, "MAJOR") ? item.secondLook : undefined;
+  if (secondLook) {
+    if (!encounters.some((m) => m.key === secondLook.meeting) ||
+      (secondLook.moment && !moments?.[secondLook.moment])) throw Error("Missing return scene");
+    for (const detail of secondLook.details) {
+      if (!detail.refs.length) throw Error("Missing basis for " + detail.label);
+      detail.refs.forEach(check);
+    }
+  }
   const people = cast.map((c) => {
     const note = level === "FULL" ? portraits[c.id] : undefined;
     const motive = note && motives[c.id];
@@ -121,6 +134,7 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
     level,
     provisional,
     people,
+    secondLook,
     moments,
     story: moments ? invitation : undefined,
     storyLevel: item.meetings.find((m) => m.key === "friend")?.level,

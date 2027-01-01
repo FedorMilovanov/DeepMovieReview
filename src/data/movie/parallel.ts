@@ -25,6 +25,7 @@ const race = {
 const trust = {
   "the-truman-show": {
     instrument: "camera",
+    sympathy: { image: "cocoa", prompt: "На кухне Труман ждёт ответа от жены. Мэрил начинает рекламировать какао." },
     dilemma: [
       "Труман делится с другом мечтой об отъезде. Кому ещё, кроме Трумана, адресован жест Марлона?",
       "Друг обещает говорить правду. Чего стоит обещание, когда за разговором наблюдает целая студия?",
@@ -42,6 +43,7 @@ const trust = {
   },
   "the-fast-and-the-furious": {
     instrument: "dial",
+    sympathy: { image: "garage", prompt: "В гараже Доминик рассказывает Брайану, что случилось после гибели отца." },
     dilemma: [
       "У Брайана есть служебное задание и возможность помочь гонщику. Можно ли в одном поступке увидеть два мотива?",
       "Доминик готов доверить Брайану семейную историю. А что он сам знает о человеке, который его слушает?",
@@ -108,6 +110,7 @@ export function projectParallel(slug: string) {
     topic: "trust",
     subject: item.subject,
     dilemma: item.dilemma,
+    sympathy: item.sympathy,
     instrument: item.instrument,
     heading: item.heading,
     readings: item.readings,

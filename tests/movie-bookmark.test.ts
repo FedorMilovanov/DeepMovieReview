@@ -87,3 +87,13 @@ test("unsafe identifiers and invalid indices cannot be read or written", () => {
     assert.throws(() => studyHash({ ...place, side: n }), TypeError);
   }
 });
+
+test("the second look starts fresh even when shared from a completed comparison", () => {
+  const place = { slug, reconsider: true } as const;
+  const completed = { ...place, level: "FULL", response: { first: 1, second: 2, step: 2 } };
+  const hash = "#study/film-2/reconsider";
+  assert.equal(studyHash(completed), hash);
+  assert.deepEqual(parseStudyHash(hash), place);
+  for (const suffix of ["/", "/full", "/0/1", "?answer=2", "#2", "/reconsider"])
+    assert.equal(parseStudyHash(hash + suffix), null);
+});

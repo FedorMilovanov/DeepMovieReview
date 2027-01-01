@@ -15,6 +15,7 @@ import type { Passage } from "@/lib/scripture";
 import type { StudyBookmark } from "@/lib/movie/bookmark";
 import { StudyLink } from "./study-link";
 import { ProfileTurn } from "./profile-turn";
+import { Reconsider, type Impression } from "./reconsider";
 
 function Stage({ angle }: { angle: number }) {
   const { ambientMedia, backend, forcedColors, reducedMotion, reportRendererFailure } =
@@ -63,6 +64,8 @@ function Stage({ angle }: { angle: number }) {
 
 type Target = {
   slug: string;
+  reconsider?: true;
+  response?: Impression;
   level: SpoilerLevel;
   key?: string;
   person?: string;
@@ -103,12 +106,29 @@ const bridges: Record<string, string> = {
   power: "Кому служит человек, наделённый властью?",
 };
 
-function Evidence({ study, ids, complete = false }: { study: PeopleStudy; ids: string[]; complete?: boolean }) {
-  const records = ids.map((id) => study.records[id]);
+function Evidence({ study, ids, complete = false, offerLinks = false }: {
+  study: PeopleStudy; ids: string[]; complete?: boolean; offerLinks?: boolean;
+}) {
+  const [extra, setExtra] = useState<"idle" | "loading" | "retry" | PeopleStudy["records"]>("idle");
+  useEffect(() => {
+    if (extra !== "loading") return;
+    const controller = new AbortController();
+    loadPeople(study.slug, "FULL", controller.signal)
+      .then((full) => { if (!controller.signal.aborted) setExtra(full.records); })
+      .catch(() => { if (!controller.signal.aborted) setExtra("retry"); });
+    return () => controller.abort();
+  }, [study.slug, extra]);
+  const records = ids.map((id) => (typeof extra === "object" && extra[id]) || study.records[id]);
   const linked = records.some((r) => r.href);
   return (
     <details className={complete ? "portraitSources" : "portraitEvidence"}>
       <summary>{complete ? "Все источники портрета" : "На чём основан разбор"}</summary>
+      {offerLinks && study.provisional && study.level !== "FULL" && typeof extra === "string" && (
+        <button type="button" className="lookSources" disabled={extra === "loading"} onClick={() => setExtra("loading")}>
+          {extra === "loading" ? "Загружаем ссылки…" : extra === "retry" ? "Не удалось загрузить ссылки. Повторить?" :
+            "Показать ссылки с полными спойлерами, включая финал"}
+        </button>
+      )}
       {linked && <p>Внешние страницы могут раскрывать сюжет.</p>}
       {records.map((r, i) => (
         <div key={ids[i]}>
@@ -184,7 +204,7 @@ export function People({
   useLayoutEffect(() => {
     top();
     if (study) box.current?.querySelector("h2")?.focus({ preventScroll: true });
-  }, [study, target.key, target.person, target.landing]);
+  }, [study, target.key, target.person, target.landing, target.reconsider, target.response?.step]);
   useLayoutEffect(() => {
     const active = rail.current?.querySelector("button[aria-pressed=true]");
     if (rail.current && active) {
@@ -241,8 +261,10 @@ export function People({
   const place: StudyBookmark | undefined = person
     ? { slug: target.slug, person: person.id, reverse: target.reverse }
     : frame && { slug: target.slug, key: frame.key, moment: index, side };
+  const secondLook = study?.secondLook;
+  const note = secondLook?.passage;
   const landingLevel = destination && study && destination.slug === study.slug
-    ? "person" in destination
+    ? "reconsider" in destination ? "MAJOR" : "person" in destination
       ? "FULL"
       : (destination.key === "friend" || destination.moment === 0) &&
           Object.hasOwn(study.levels, destination.key) ? study.levels[destination.key] : undefined
@@ -288,7 +310,8 @@ export function People({
         {study && target.landing && destination && landingLevel ? (
           <section className="studyGate">
             <p className="castEyebrow">{study.title}{study.provisional ? " · Черновик" : ""}</p>
-            <h2 tabIndex={-1}>{"person" in destination ? (destination.person === "first" ? "Мотивы героев" : "Портрет героя") :
+            <h2 tabIndex={-1}>{"reconsider" in destination ? "Что меняет одна деталь?" :
+              "person" in destination ? (destination.person === "first" ? "Мотивы героев" : "Портрет героя") :
               destination.key === "friend" ? "Когда верность становится соучастием?" : "Разговор о сцене"}</h2>
             <p>{landingLevel === "FULL" ? "Один поступок можно понять по-разному. Сравните две версии и проверьте, на чём каждая основана. В портретах обсуждается весь фильм, включая финал."
               : landingLevel === "MAJOR" ? "В разборе есть важные повороты сюжета. Финал откроется только с вашего согласия."
@@ -301,7 +324,7 @@ export function People({
               <button type="button" onClick={() => revise({ landing: false })}>Начать без спойлеров</button>
             )}
           </section>
-        ) : study && (!frame || !shot || (target.person && !person) || target.landing) ? (
+        ) : study && (!frame || !shot || (target.person && !person) || (target.reconsider && !secondLook) || target.landing) ? (
           <div className="studyGate">
             <p>Этого места нет в доступном разборе.</p>
             <button type="button" onClick={close}>К фильмам</button>
@@ -332,7 +355,36 @@ export function People({
                 Рабочее чтение по вторичным источникам. Детали ещё предстоит сверить с фильмом.
               </p>
             )}
-            {person && portrait && version ? (
+            {target.reconsider && secondLook ? (
+              <Reconsider
+                story={secondLook}
+                slug={study.slug}
+                state={target.response ?? { step: 0 }}
+                other={across && across.secondLook && previous?.reconsider && previous.response?.step === 2 ? {
+                  story: across.secondLook, title: across.title, state: previous.response, provisional: across.provisional,
+                } : undefined}
+                change={(response) => revise({ response })}
+                sources={<Evidence key={study.slug} offerLinks study={study} ids={[...new Set(secondLook.details.flatMap((d) => d.refs))]} />}
+                passage={note && (
+                  <details className="passage">
+                    <summary>{note.heading} <span>{note.ref}</span></summary>
+                    <ReadingNote passage={note} />
+                  </details>
+                )}
+              >
+                <button type="button" onClick={() => go({
+                  slug: study.slug, level: study.level, key: secondLook.meeting, moment: secondLook.moment,
+                })}>Посмотреть разговор с двух сторон →</button>
+                {partner && (
+                  <button type="button" className="lookOther"
+                    onClick={() => previous?.reconsider && previous.slug === partner.slug ? back() :
+                      go({ slug: partner.slug, level: "MAJOR", reconsider: true })}>
+                    {previous?.reconsider && previous.slug === partner.slug ? "Вернуться" : "Сравнить со спойлерами"} · {partner.title}
+                    {partner.provisional ? " (черновик)" : ""} →
+                  </button>
+                )}
+              </Reconsider>
+            ) : person && portrait && version ? (
               <div className="portraitSpread">
                 <div className="castChooser" data-expanded={expanded}>
                   <div className="castRail">
@@ -549,6 +601,12 @@ export function People({
                       </details>
                     )}
                     <Evidence key={study.slug + frame.key + index} study={study} ids={shot.refs} />
+                    {secondLook?.meeting === frame.key && secondLook.moment === index && (
+                      <button type="button" className="lookInvite" onClick={() => previous?.reconsider ? back() :
+                        go({ slug: study.slug, level: study.level, reconsider: true })}>
+                        {previous?.reconsider ? "Вернуться к своей оценке" : "Как сочувствие меняет мой взгляд?"} →
+                      </button>
+                    )}
                     {place && <StudyLink key={study.slug + frame.key + index + "-" + side} place={place} />}
                   </article>
                 </div>

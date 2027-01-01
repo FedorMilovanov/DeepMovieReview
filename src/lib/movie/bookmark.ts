@@ -1,5 +1,6 @@
 /** A location only. The reader must still resolve it against the permitted film projection. */
 export type StudyBookmark =
+  | { slug: string; reconsider: true }
   | { slug: string; key: string; moment: number; side: number }
   | { slug: string; person: string; reverse?: true };
 
@@ -19,6 +20,7 @@ function index(value: number) {
 
 export function studyHash(b: StudyBookmark): string {
   if (!identifier(b.slug)) throw new TypeError("Invalid study slug");
+  if ("reconsider" in b) return `#study/${b.slug}/reconsider`;
   if ("person" in b) {
     if (!identifier(b.person)) throw new TypeError("Invalid portrait");
     return `#study/${b.slug}/portrait/${b.person}` + (b.reverse === true ? "/reverse" : "");
@@ -34,7 +36,9 @@ export function parseStudyHash(hash: string): StudyBookmark | null {
   // Six fields at most. A seventh field makes even a trailing slash invalid.
   const parts = hash.split("/", 7);
   const [prefix, slug, kind, id, moment, side] = parts;
-  if (prefix !== "#study" || !identifier(slug) || !identifier(id)) return null;
+  if (prefix !== "#study" || !identifier(slug)) return null;
+  if (kind === "reconsider" && parts.length === 3) return { slug, reconsider: true };
+  if (!identifier(id)) return null;
   if (kind === "portrait" && parts.length === 4) return { slug, person: id };
   if (kind === "portrait" && parts.length === 5 && parts[4] === "reverse")
     return { slug, person: id, reverse: true };

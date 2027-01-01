@@ -271,3 +271,42 @@ test("the session keeps the disciples' request and Christ's answer together", ()
   assert.match(aside.text, /Иаков и Иоанн.*искупления многих.*Марк 10:35–45/);
   assert.equal(chapterUrl(aside.scriptureRefs[0]), "https://bible.by/syn/41/10/");
 });
+
+test("each second look has an accessible scene and supported details from MAJOR onward", () => {
+  assert.equal(projectPeople(draft, "FULL", false), null);
+  for (const slug of [film, draft]) {
+    const story = projectPeople(slug, "FULL", true)!.secondLook!;
+    assert.equal(new Set(story.options).size, 4);
+    assert.equal(new Set(story.details.map((d) => d.image)).size, 2);
+    for (const level of SPOILER_LEVELS) {
+      const study = projectPeople(slug, level, true)!;
+      if (!canRevealSpoiler(level, "MAJOR")) {
+        assert.equal(study.secondLook, undefined);
+        for (const d of story.details) assert(!JSON.stringify(study).includes(d.text));
+        continue;
+      }
+      assert.deepEqual(study.secondLook, story);
+      assert(study.encounters.some((m) => m.key === story.meeting));
+      if (story.moment) assert(study.moments?.[story.moment]);
+      for (const d of story.details) {
+        assert(d.refs.length);
+        for (const id of d.refs) {
+          assert(study.records[id]?.title);
+          if (slug === draft && level !== "FULL") assert.equal(study.records[id].href, undefined);
+          if (slug === draft && level === "FULL") {
+            const host = new URL(study.records[id].href!).hostname;
+            assert.equal(host, id === "ff-ev-father" ? "www.vulture.com" : "www.carsforsale.com");
+          }
+        }
+      }
+    }
+  }
+});
+
+test("only the garage offers an optional reading about hearing and doing", () => {
+  assert.equal(projectPeople(film, "MAJOR", true)!.secondLook!.passage, undefined);
+  const passage = projectPeople(draft, "MAJOR", true)!.secondLook!.passage!;
+  assert.equal(passage.ref, "Иакова 1:18–27");
+  assert.equal(chapterUrl(passage.ref), "https://bible.by/syn/45/1/");
+  assert(!passage.context.includes("Доминик"));
+});

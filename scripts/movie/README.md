@@ -12,6 +12,14 @@ Enter at any moment. Choose an impression in the first episode and return to it 
 
 Run `node scripts/movie/dilemma.mjs` with the same server and preview flags as the character checks below. Set `MOVIE_WIDTH` to 320, 390, 667, 1024 or 1440. Use `--offline` after regenerating the private export. Use `--gpu` to require WebGL in the conversation.
 
+### Сочувствие
+
+At `/#loyalty` choose **Сочувствие**. Compare the earlier loyalty entry at `488e4b78`. Read either account twice, revisit the opening detail, compare or skip the answers, inspect sources, visit the conversation and return. Open the other film in preview. At the end, **Два фильма** puts the questions side by side. The two questions measure different things. No score, storage or telemetry. A fresh `#study/the-truman-show/reconsider` requests consent before fetching the episode on the server. The private HTML already contains the material for both films.
+
+Run `MOVIE_WIDTH=390 node scripts/movie/reconsider.mjs --offline` after regenerating the export. Repeat at 320, 667, 790 and 1440. Use `--gpu` for motion and check the turn midway and at rest. With reduced motion all ten faces must change immediately. Verify the text on the cream button on hover. Omit `--offline` to test the server with the flags below. Only preview may offer the garage and the optional reading from James in this flow.
+
+The four original still lifes under `public/movie/decisions` were generated with OpenAI ImageGen for this prototype. They illustrate the reading. Source evidence is listed separately. The 1672 × 941 contact sheet had SHA-256 `7ec6b09752ce66b5d8bc8e4ceea30b9460450e8f56b41ebc883470ca4c0700a8`. ImageMagick crops were 828 × 465 at +4+1 (cocoa), +840+1 (camera), +4+472 (garage) and +840+472 (wrench), encoded with `+repage -strip -quality 86` as WebP.
+
 ## Мотивы героев
 
 From the atlas choose **Мотивы героев** under a film. Full spoilers require confirmation. Choose **Кристоф** and drag the house slowly sideways. A quarter turn reveals a lock. Try **Доминик** in the draft for a steering wheel and a wrench. The two projections are cut from the same volume. Changing the angle preserves the observation and changes the interpretation and supporting records. Use the buttons to jump to either reading. **Сопоставить обе версии** opens the editorial assessment and its limits. A Scripture note is optional and opens separately.
