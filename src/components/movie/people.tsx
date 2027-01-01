@@ -8,6 +8,7 @@ import type { Motive } from "@/data/movie/motives";
 import { watchPath } from "@/lib/movie-path";
 import { spoilerLevelName, type SpoilerLevel } from "@/lib/spoilers";
 import { countershotPrint, loadPeople } from "./load-people";
+import { MomentLens } from "./moment-lens";
 import { Modal } from "./modal";
 import { I } from "./icons";
 import { ChapterLink, ScriptureText } from "@/components/scripture-text";
@@ -72,6 +73,7 @@ type Target = {
   side?: number;
   passage?: boolean;
   moment?: number;
+  revealed?: Record<string, boolean>;
   landing?: boolean;
 };
 
@@ -300,6 +302,7 @@ export function People({
   const moments = frame?.key === "friend" ? study?.moments : undefined;
   const index = moments ? (target.moment ?? 0) : 0;
   const shot = moments ? moments[index] : frame;
+  const lens = moments?.[index]?.lens;
   const story = moments && study?.story;
   const place: StudyBookmark | undefined = person
     ? { slug: target.slug, person: person.id, reverse: target.reverse }
@@ -536,9 +539,37 @@ export function People({
               </div>
             ) : (
               <>
+                {moments && (
+                  <div
+                    ref={track}
+                    className="storyTrack"
+                    role="group"
+                    aria-label={frame.sides.map((s) => s.name).join(" и ") + ". Выберите момент"}
+                  >
+                    {moments.map((m, i) => (
+                      <button
+                        type="button"
+                        key={m.ordinal}
+                        aria-pressed={i === index}
+                        onClick={() => {
+                          revise({ moment: i, passage: false });
+                          top();
+                        }}
+                      >
+                        <span className="beatNumber">{m.time ? (m.lens?.kind === "subtitle" ? "С " : "") + m.time : "Эпизод " + m.ordinal}</span>
+                        {m.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <div className="shotSpread" data-side={side}>
                   <div className="setFocus">
-                    {trace ? <Witness trace={trace} key={trace.id} /> : <Stage angle={side} />}
+                    {lens ? (
+                      <MomentLens key={lens.source} lens={lens} revealed={!!target.revealed?.[lens.source]}
+                        onChange={() => revise({ revealed: {
+                          ...target.revealed, [lens.source]: !target.revealed?.[lens.source],
+                        } })} />
+                    ) : trace ? <Witness trace={trace} key={trace.id} /> : <Stage angle={side} />}
                     <div className="chairs" role="group" aria-label={trace ? "Моменты ссоры" : "С чьего места посмотреть"}>
                       {(trace ? ["До просьбы", "Просьба", "После"] :
                         [frame.sides[0].name, "Общий план", frame.sides[1].name]).map((label, i) => {
@@ -561,26 +592,6 @@ export function People({
                             ? "Без спойлеров"
                             : study.level === "ENDING" ? "Финал" : "По ходу фильма"}
                     </p>
-                    {moments && (
-                      <div
-                        ref={track}
-                        className="storyTrack"
-                        role="group"
-                        aria-label={frame.sides.map((s) => s.name).join(" и ") + ". Выберите момент"}
-                      >
-                        {moments.map((m, i) => (
-                          <button
-                            type="button"
-                            key={m.ordinal}
-                            aria-pressed={i === index}
-                            onClick={() => revise({ moment: i, passage: false })}
-                          >
-                            <span className="beatNumber">{m.time ?? "Эпизод " + m.ordinal}</span>
-                            {m.label}
-                          </button>
-                        ))}
-                      </div>
-                    )}
                     <div aria-live="polite">
                       <h2 tabIndex={-1}>{shot.title}</h2>
                       <p>{shot.lead}</p>

@@ -493,7 +493,7 @@ body dialog.encounters .storyTrack {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.42rem;
-  margin: 15px 0 1.4rem;
+  margin: 15px 0 .65rem;
 }
 body dialog.encounters .storyTrack button {
   position: relative;
@@ -753,4 +753,191 @@ body dialog.encounters .witnessFrame + .chairs button {
     min-height: 0;
     padding: 0;
   }
+}
+
+body dialog.encounters .storyTrack + .shotSpread {
+  padding-top: 0;
+}
+body dialog.encounters .momentLens {
+  margin: 0 auto;
+  max-width: 32rem;
+}
+body dialog.encounters .momentLens + .chairs {
+  margin: 10px auto 0;
+  max-width: 32rem;
+}
+body dialog.encounters .momentLens + .chairs button {
+  min-height: 44px;
+}
+body dialog.encounters .momentLens figcaption {
+  font: 400 .88rem/1.49 var(--font-body);
+  color: #d3dddb;
+}
+body dialog.encounters .momentLens figcaption button {
+  color: var(--honey);
+  display: flex;
+  gap: .72rem;
+  align-items: center;
+  font: 500 .9rem/1.3 var(--font-body);
+  min-height: 46px;
+  margin-top: 5px;
+}
+body dialog.encounters .momentLens figcaption button:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+body dialog.encounters .momentLens figcaption div > span,
+body dialog.encounters .momentLens small {
+  color: #a9bfbe;
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+}
+body dialog.encounters .momentLens figcaption p {
+  margin: .25rem 0;
+  font: inherit;
+}
+body dialog.encounters .momentLens small { display: block; }
+.boothWindow, .pledgeWindow {
+  position: relative;
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: center;
+  perspective: 700px;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 38% 4%, #485b64, #1d2c33 41%, #060c11 84%);
+}
+.boothWindow::before, .boothWindow::after {
+  content: "";
+  position: absolute;
+  inset: 14% 88% 18% -13%;
+  border: 7px solid #131a1f;
+  border-radius: 6%;
+  box-shadow: 0 -2px 0 #82919670,0 6px 15px #000;
+  background: linear-gradient(30deg,#22363c,#49554c 34%,#9fb5bb);
+  transform: rotateY(25deg);
+  filter: blur(4px);
+}
+.boothWindow::after {
+  inset: 14% -13% 18% 88%;
+  background: linear-gradient(30deg,#70514a,#382522 54%,#edbb75);
+  transform: rotateY(-25deg);
+}
+.boothMonitor {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 50% 65%;
+}
+.boothMonitor::before {
+  content: "";
+  position: absolute;
+  inset: -7% -5% -19%;
+  border-radius: 2%;
+  background: linear-gradient(155deg,#495961,#1a2226 38%,#101418);
+  box-shadow: 0 -2px 1px #91b1bf,0 5px 0 #080c0f,0 18px 26px #000e;
+}
+.boothGlass {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #070b0e;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: 0 0 0 5px #090e10,0 3px 1px 5px #55616a;
+}
+.boothGlass picture, .boothGlass img { width: 100%; display: block; }
+.boothGlass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(143deg,#90c0cc4d,transparent 55%),repeating-linear-gradient(#14363729 0 1px,transparent 1px 4px);
+}
+.boothKeys {
+  position: absolute;
+  top: 107%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 2%;
+}
+.boothKeys::before {
+  content: "";
+  width: 38%;
+  height: 7px;
+  background: repeating-linear-gradient(90deg,#050708 0 2px,#454c50 2px 4px);
+  margin-right: auto;
+}
+.boothKeys i, .boothKeys b {
+  width: 3%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 30% 20%,#657782,#152328 66%);
+  border-radius: 50%;
+  box-shadow: 0 2px 2px #000;
+}
+.boothKeys b {
+  width: 1.65%;
+  margin-left: 4%;
+  background: #ffc073;
+  box-shadow: 0 0 8px #f2732c;
+}
+.momentLens[data-reveal=true] .boothMonitor {
+  transform: translate3d(-1%,-11%,-185px) rotateY(-12deg) scale(.8);
+}
+.momentLens[data-reveal=true] .boothGlass::after { opacity: 1; }
+.pledgeWindow {
+  background: radial-gradient(ellipse at 58% 100%,#154758,#0c161b 76%);
+}
+.pledgeLine, .pledgeCopy {
+  position: relative;
+  grid-area: 1/1;
+  width: 110%;
+  min-height: 70%;
+  padding: 1.42rem 11%;
+  display: grid;
+  align-items: center;
+  background: linear-gradient(100deg,#071419,#143c49,#091317);
+  border-block: 1px solid #a6ced880;
+  box-shadow: 0 15px 26px #0009;
+  transform: rotateY(8deg) rotateZ(-3deg);
+}
+.pledgeLine::after, .pledgeCopy::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  background: repeating-linear-gradient(90deg,#85a3ad80 0 7px, transparent 7px 15px) top/100% 5px no-repeat,
+    repeating-linear-gradient(90deg,#85a3ad80 0 7px, transparent 7px 15px) bottom/100% 5px no-repeat;
+}
+body dialog.encounters :is(.pledgeLine p, .pledgeCopy span, .boothGlass p) {
+  font: italic 500 clamp(1.32rem,2.1vw,1.77rem)/1.08 var(--serif);
+  color: #f7e9d4;
+  text-align: center;
+  text-wrap: balance;
+  margin: 0;
+}
+.pledgeCopy {
+  background: linear-gradient(90deg,#281612,#69432a,#1a1510);
+  border-color: #efbb7166;
+}
+.momentLens[data-reveal=true] .pledgeCopy { transform: translateY(36%) rotateZ(4deg) scale(.89); }
+.momentLens[data-reveal=true] .pledgeLine { transform: translateY(-30%) rotateZ(-3deg) scale(.86); }
+@media (prefers-reduced-motion: no-preference) {
+  .momentLens[data-motion=true] :is(.boothMonitor,.pledgeLine,.pledgeCopy),
+  .momentLens[data-motion=true] .boothGlass::after {
+    transition: transform .68s cubic-bezier(.2,.72,.24,1), opacity .55s;
+  }
+}
+@media (min-width: 560px) and (max-width: 790px) and (max-height: 480px) {
+  body dialog.encounters .momentLens {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 1rem;
+    max-width: none;
+  }
+  body dialog.encounters .momentLens figcaption button { min-height: 38px; }
+}
+@media (forced-colors: active) {
+  .pledgeLine,.pledgeCopy,.boothGlass { border: 1px solid CanvasText; background: Canvas; }
 }

@@ -1,3 +1,4 @@
+import { claimReliability } from "@/lib/evidence-reliability";
 import { trumanDoorSession } from "@/data/films/the-truman-show-session";
 import { chapterUrl } from "@/lib/scripture";
 import { test } from "node:test";
@@ -376,4 +377,58 @@ test("the scene text and the judgment do not infer a location or an exhausted al
   assert.ok(k.motive);
   assert.doesNotMatch(k.motive, /исчерпаны/);
   assert.notEqual(k.confidence, "HIGH");
+});
+
+test("the two bridge readings follow the relationship, the approved image and their own evidence", () => {
+  for (const l of SPOILER_LEVELS) {
+    const study = projectPeople(film, l, false)!;
+    assert(!projectPeople(draft, l, true)!.moments?.some(m => m.lens));
+    if (!canRevealSpoiler(l, "MAJOR")) {
+      assert.doesNotMatch(JSON.stringify(study), /reunion-3591|Проверить повтор|рисунок монитора/i);
+      continue;
+    }
+    const [opening, promise, reunion] = study.moments!;
+    assert.equal(opening.lens, undefined);
+    const sub = promise.lens, view = reunion.lens;
+    assert(sub?.kind === "subtitle" && view?.kind === "monitor");
+    assert.equal(sub.time, "00:57:44");
+    assert(promise.refs.includes(sub.repeat) && promise.refs.includes(sub.source));
+    assert(study.records[sub.source].observation?.includes(sub.excerpt));
+    assert(reunion.refs.includes(view.source));
+    assert.equal(view.time, "00:59:51");
+    if (view.still) {
+      assert.match(view.still.src, /truman-reunion-3591/);
+      assert(view.still.alt && view.still.credit);
+    }
+  }
+  const original = process.env.DMR_FILM_STILLS_ENABLED;
+  try {
+    process.env.DMR_FILM_STILLS_ENABLED = "false";
+    const view = projectPeople(film, "MAJOR", false)!.moments![2].lens;
+    assert(view?.kind === "monitor" && !view.still && view.before && view.after);
+  } finally {
+    if (original === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
+    else process.env.DMR_FILM_STILLS_ENABLED = original;
+  }
+});
+
+test("family and bridge judgments respect the edited evidence and leave personal culpability open", () => {
+  const pkg = getFilmPackageBySlug(film)!;
+  const records = new Map(pkg.evidence!.map(e => [e.id, e]));
+  const family = pkg.modules.flatMap(m => m.kind === "family-youth" ? m.observations : []);
+  const events = pkg.modules.flatMap(m => m.kind === "moral-analysis" ? m.events : []);
+  const stance = pkg.modules.flatMap(m => m.kind === "permission" ? m.assessments : [])
+    .find(s => s.id === "truman-perm-lies");
+  assert(stance && family.length >= 8 && events.length >= 10);
+  for (const claim of [...family, ...events, stance]) {
+    const basis = claimReliability(claim.support, records);
+    assert(basis);
+    assert.equal(claim.confidence, basis.confidence, claim.id);
+  }
+  for (const id of ["drowning", "marlon", "mother", "meryl"])
+    assert.equal(events.find(e => e.id === "truman-moral-" + id)?.culpability, "UNCERTAIN");
+  assert.doesNotMatch(JSON.stringify(events), /последним удерживал|Тридцать лет фобии/);
+  const album = family.find(o => o.id === "truman-fam-mother")!;
+  assert(!album.support?.evidenceIds.includes("truman-ev-conception"));
+  assert.doesNotMatch(album.claim, /по команде/);
 });

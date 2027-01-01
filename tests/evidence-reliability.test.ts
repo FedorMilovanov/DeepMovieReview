@@ -709,6 +709,23 @@ test("every stated confidence on the published film carries its ledger reading",
   assert.doesNotMatch(bare, /claimLedger/);
 });
 
+// A module that states no confidence anywhere renders identically for both
+// values for a trivial reason, and counting it as "silent" would be a free
+// pass. Report how many grades were actually set.
+const graded = (module: FilmModule, value: string): { module: FilmModule; set: number } => {
+  const clone = structuredClone(module);
+  let set = 0;
+  const walk = (node: unknown): void => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) { node.forEach(walk); return; }
+    const record = node as Record<string, unknown>;
+    if (typeof record.confidence === "string") { record.confidence = value; set += 1; }
+    Object.values(record).forEach(walk);
+  };
+  walk(clone);
+  return { module: clone, set };
+};
+
 test("the list of views that never print a stated grade is proven by rendering, not by reading", () => {
   // Review has now twice counted grades the reader cannot see: a claim is
   // reachable only if its view prints it. Rather than trust a list, render
@@ -773,23 +790,6 @@ test("the list of views that never print a stated grade is proven by rendering, 
     }
   };
 
-  // A module that states no confidence anywhere renders identically for both
-  // values for a trivial reason, and counting it as "silent" would be a free
-  // pass. Report how many grades were actually set.
-  const graded = (module: FilmModule, value: string): { module: FilmModule; set: number } => {
-    const clone = structuredClone(module);
-    let set = 0;
-    const walk = (node: unknown): void => {
-      if (!node || typeof node !== "object") return;
-      if (Array.isArray(node)) { node.forEach(walk); return; }
-      const record = node as Record<string, unknown>;
-      if (typeof record.confidence === "string") { record.confidence = value; set += 1; }
-      Object.values(record).forEach(walk);
-    };
-    walk(clone);
-    return { module: clone, set };
-  };
-
   const withoutNotes = (html: string) => html.replace(/<p class="claimLedger"[\s\S]*?<\/p>/g, "");
   const checked = new Set<string>();
 
@@ -839,12 +839,22 @@ test("what a reader reaches is counted from the page, not from the package", () 
   );
   assert.ok(opening.printed <= 2, `the opening page prints ${opening.printed} stated grades`);
   assert.equal(whole.contradicted + whole.agreeing, whole.printed, "every printed grade is read, one way or the other");
-  // The run is the part of this a reader feels: the page asserting the same
-  // grade over and over while its own ledger disagrees underneath.
-  assert.ok(
-    (whole.longestRun?.length ?? 0) >= 10,
-    `the longest stretch of identical stated grades is ${whole.longestRun?.length}`,
-  );
+  // The published book may get better. Check its actual reading order,
+  // then prove we still detect a long run across sections on a copy.
+  const letters = auditFilmEvidence(pkg).claims
+    .filter(row => !["permission", "autopsy"].includes(row.moduleKind))
+    .map(row => row.stored[0]).join("");
+  assert.equal(letters.length, whole.printed);
+  const runs = letters.match(/H+|M+|L+/g) ?? [];
+  assert.equal(whole.longestRun?.length, Math.max(...runs.map(run => run.length)));
+  const uniform = statedConfidenceReach({
+    ...pkg, modules: pkg.modules.map(m => graded(m, "HIGH").module),
+  }, "FULL");
+  assert.equal(uniform.printed, whole.printed);
+  assert.ok(uniform.printed >= 10);
+  assert.equal(uniform.longestRun?.length, uniform.printed);
+  assert.equal(uniform.longestRun?.stated, "HIGH");
+  assert.notEqual(uniform.longestRun?.from, uniform.longestRun?.to);
 });
 
 test("when the page stops printing grades, the gap becomes a defect instead of a disclosure", () => {

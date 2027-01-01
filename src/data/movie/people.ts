@@ -97,6 +97,26 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
     };
     return key;
   }
+  function articleStill(id: string) {
+    const frame = frames.get(id);
+    return frame && { src: frame.src, alt: frame.alt, credit: frame.credit };
+  }
+  const { module: moduleId, beats, ...invitation } = item.story;
+  type Lens = Extract<(typeof beats)[number], { lens: unknown }>["lens"];
+  function projectLens(lens: Lens, refs: string[]) {
+    if (!refs.includes(lens.source)) throw Error("Uncited moment: " + lens.source);
+    const record = pkg.evidence?.find((e) => e.id === lens.source);
+    if (!record) throw Error("Missing record: " + lens.source);
+    if (lens.kind === "subtitle") {
+      const repeat = pkg.evidence?.find((e) => e.id === lens.repeat);
+      if (!refs.includes(lens.repeat) || repeat?.basis?.material !== "subtitle-track" ||
+        record.basis?.material !== "subtitle-track" || !record.observation?.includes(lens.excerpt))
+        throw Error("Unsupported subtitle comparison");
+      return { ...lens, time: formatTimecode(record.timestampSeconds) };
+    }
+    if (record.basis?.material !== "clip-frames") throw Error("Unverified monitor view");
+    return { ...lens, time: formatTimecode(record.timestampSeconds), still: articleStill(lens.source) };
+  }
   const encounters = item.meetings
     .filter((m) => canRevealSpoiler(level, m.level))
     .map((m) => ({
@@ -107,9 +127,8 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
         if (!m.refs.includes(ref)) throw Error("Uncited angle " + ref);
         const id = check(item.prefix + "-ev-" + ref);
         const evidence = pkg.evidence!.find((e) => e.id === id)!;
-        const frame = frames.get(id);
         return { id, caption, words, time: formatTimecode(evidence.timestampSeconds),
-          still: frame && { src: frame.src, alt: frame.alt, credit: frame.credit } };
+          still: articleStill(id) };
       }),
       sides: m.sides.map(([suffix, name, text]) => {
         const id = item.prefix + "-ch-" + suffix;
@@ -120,7 +139,6 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
       passage: m.passage,
       refs: m.refs.map((s) => check(item.prefix + "-ev-" + s)),
     }));
-  const { module: moduleId, beats, ...invitation } = item.story;
   const relationship = modules.find((m) => m.kind === "relationship" && m.id === moduleId);
   const episode = encounters.find((m) => m.key === "friend");
   // Both the characters and the relationship need to be visible. A single
@@ -141,6 +159,7 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
           if (!provisional && !Number.isFinite(seconds)) throw Error("Untimed event: " + beat.id);
           const alternate = "sides" in beat ? beat : undefined;
           return {
+            lens: "lens" in beat ? projectLens(beat.lens, refs) : undefined,
             label: beat.label,
             time: provisional ? null : formatTimecode(seconds).replace(/^00:/, ""),
             ordinal: "0" + (index + 1),

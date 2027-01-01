@@ -91,11 +91,15 @@ const cast = [...films, ...drafts]
     ["NONE", "MINOR", "MAJOR", "ENDING", "FULL"].map((level) => projectPeople(f.slug, level, true)),
   )
   .filter(Boolean);
-for (const study of cast) for (const meeting of study.encounters) {
-  for (const trace of meeting.traces ?? []) if (trace.still) {
-    if (!lookup[trace.id]) throw Error("Missing frame for " + trace.id);
-    trace.still.src = trace.id;
+for (const study of cast) {
+  function bind(still, id) {
+    if (!still) return;
+    if (!lookup[id]) throw Error("Missing frame for " + id);
+    still.src = id;
   }
+  for (const meeting of study.encounters)
+    for (const trace of meeting.traces ?? []) bind(trace.still, trace.id);
+  for (const { lens } of study.moments ?? []) bind(lens?.still, lens?.source);
 }
 const countershots = ["", "1", "2"].map((n) =>
   data("image/webp", "public/movie/objects/countershot" + n + ".webp"),
@@ -164,7 +168,7 @@ const buildResult = await build({
         b.onLoad({ filter: /load-edition\.ts$/ }, () => ({ contents: loader }));
         b.onLoad({ filter: /load-people\.ts$/ }, () => ({
           contents:
-            'import {archive} from "@/components/movie/load-edition"; export const decisionArt=name=>archive.decisions[name]; export const countershotPrint=i=>archive.countershots[i]; export async function loadPeople(slug,level){const study=archive.cast.find(c=>c.slug===slug&&c.level===level);if(!study)throw Error("Unavailable film");for(const m of study.encounters)for(const trace of m.traces??[])if(trace.still)trace.still.src=archive.lookup[trace.id];return study;}',
+            'import {archive} from "@/components/movie/load-edition"; export const decisionArt=name=>archive.decisions[name]; export const countershotPrint=i=>archive.countershots[i]; export async function loadPeople(slug,level){const study=archive.cast.find(c=>c.slug===slug&&c.level===level);if(!study)throw Error("Unavailable film");for(const m of study.encounters)for(const trace of m.traces??[])if(trace.still)trace.still.src=archive.lookup[trace.id];for(const {lens} of study.moments??[])if(lens?.still)lens.still.src=archive.lookup[lens.source];return study;}',
           resolveDir: process.cwd(),
         }));
       },
