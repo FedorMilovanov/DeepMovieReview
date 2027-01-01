@@ -1,18 +1,17 @@
 "use client";
 
-import { useHydrated } from "@/lib/use-hydrated";
 import { focusAnchor } from "./focus-anchor";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { ObservatoryArtwork } from "@/data/observatory-artwork";
 import { SeamlessLoop } from "./seamless-loop";
 
-export function Prologue({ artwork, motion, covered }: {
+export function Prologue({ artwork, motion, covered, articles }: {
   artwork: ObservatoryArtwork;
   motion: boolean;
   covered: boolean;
+  articles: boolean;
 }) {
-  const interactive = useHydrated();
   const opening = useRef<HTMLElement>(null);
   const [present, setPresent] = useState(false);
   useEffect(() => {
@@ -26,7 +25,6 @@ export function Prologue({ artwork, motion, covered }: {
     <section className="prologue" ref={opening} aria-labelledby="hero-title">
       <div className="prologueLight" aria-hidden="true">
         <picture>
-          {artwork.mobile && <source media="(max-width: 700px)" srcSet={artwork.mobile} />}
           <img alt="" fetchPriority="high" src={artwork.src} srcSet={artwork.desktop} width={1280} height={720} />
         </picture>
         {artwork.video && <SeamlessLoop {...artwork.video} poster={artwork.src}
@@ -41,9 +39,9 @@ export function Prologue({ artwork, motion, covered }: {
           сравниваем фильмы и размышляем о добре и зле в свете Писания.
         </p>
         <nav className="openingRail" aria-label="Разделы журнала">
-          <Link onClick={focusAnchor} href="#studio"><span aria-hidden="true">↓</span> В киностудию</Link>
-          <Link onClick={focusAnchor} href="#films">Статьи</Link>
-          {interactive && <Link onClick={focusAnchor} href="#loyalty">Атлас дилемм</Link>}
+          <Link onClick={focusAnchor} href="#films"><span aria-hidden="true">↓</span> Разборы по сценам</Link>
+          <Link onClick={focusAnchor} href="#studio">Киностудия</Link>
+          {articles && <Link onClick={focusAnchor} href="#articles">Статьи</Link>}
         </nav>
       </div>
     </section>

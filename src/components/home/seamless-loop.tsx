@@ -38,33 +38,36 @@ export function SeamlessLoop({ src, poster, width, height, playing, className }:
     const show = (v: HTMLVideoElement) => { v.style.opacity = "1"; v.setAttribute("data-playing", ""); };
     const hide = (v: HTMLVideoElement) => { v.style.opacity = "0"; v.removeAttribute("data-playing"); };
 
-    const onTimeUpdate = () => {
-      const f = front();
-      if (!f.duration || fadingRef.current) return;
-      if (f.currentTime >= f.duration - FADE) {
-        fadingRef.current = true;
-        const g = back();
-        g.currentTime = 0;
-        void g.play().catch(() => {
-          // Seam play rejected: keep the front copy alive instead of fading
-          // into a frozen back copy; the next timeupdate retries the seam.
-          fadingRef.current = false;
-          show(f); hide(g);
-        });
-        hide(f); show(g);
-      }
-    };
-    const onEnded = () => {
+    let active = true;
+    // Leave the bottom video opaque throughout the dissolve. Fading both
+    // layers at once exposes the poster at every seam.
+    const transition = () => {
+      if (!active || fadingRef.current) return;
       const f = front(), g = back();
-      f.pause(); hide(f); show(g);
-      frontRef.current = 1 - frontRef.current;
-      fadingRef.current = false;
-      // Guarantee the new front plays even if its seam start was rejected.
-      void g.play().catch(() => { hide(g); });
+      fadingRef.current = true;
+      g.currentTime = 0;
+      void g.play().then(() => {
+        if (!active || front() !== f) return;
+        show(g);
+        if (f === b) hide(b);
+        else f.removeAttribute("data-playing");
+        frontRef.current = 1 - frontRef.current;
+        fadingRef.current = false;
+      }).catch(() => {
+        if (!active) return;
+        fadingRef.current = false;
+        if (f.ended) void f.play().catch(() => { if (active) vids.forEach(hide); });
+      });
+    };
+    const onTimeUpdate = (event: Event) => {
+      const f = front();
+      if (event.currentTarget === f && f.duration > FADE && f.currentTime >= f.duration - FADE) transition();
+    };
+    const onEnded = (event: Event) => {
+      if (event.currentTarget === front()) transition();
     };
     const onError = (ev: Event) => {
-      // A failed source falls back to the poster plate underneath.
-      hide(ev.currentTarget as HTMLVideoElement);
+      if (ev.currentTarget === front()) vids.forEach(hide);
     };
     vids.forEach(v => {
       v.addEventListener("timeupdate", onTimeUpdate);
@@ -77,12 +80,13 @@ export function SeamlessLoop({ src, poster, width, height, playing, className }:
       // `!getAttribute("src")` guard kept a stale src on prop updates
       // (ENG negative control, issue #154): a version bump never reached DOM.
       vids.forEach(v => { if (v.getAttribute("src") !== src) v.src = src; v.muted = true; });
+      frontRef.current = 0;
       const f = front(), g = back();
       fadingRef.current = false;
       f.currentTime = 0;
-      show(f); hide(g);
+      hide(g);
       g.pause();
-      void f.play().catch(() => { hide(f); });
+      void f.play().then(() => { if (active) show(f); }).catch(() => { if (active) hide(f); });
     } else {
       // Honour the contract in the header comment literally: while playback is
       // not allowed no copy keeps a source. A paused element with a src may
@@ -90,12 +94,13 @@ export function SeamlessLoop({ src, poster, width, height, playing, className }:
       // Lite reader asked us not to spend. `load()` with no src resets the
       // element to its poster without raising a media error.
       vids.forEach(v => {
-        v.pause(); v.removeAttribute("data-playing");
+        v.pause(); hide(v);
         if (v.getAttribute("src") !== null) { v.removeAttribute("src"); v.load(); }
       });
     }
 
     return () => {
+      active = false;
       vids.forEach(v => {
         v.removeEventListener("timeupdate", onTimeUpdate);
         v.removeEventListener("ended", onEnded);

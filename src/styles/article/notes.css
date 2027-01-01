@@ -47,16 +47,28 @@ html:has(.readingNote[open]) { overflow:hidden; }
 .noteCopy :is(a,summary) { color:var(--instrument-gold); font-size:.89rem; line-height:1.5; min-height:44px; padding:.7rem 0; cursor:pointer; }
 .noteCopy details p { font-size:.86rem; }
 .noteCopy button { margin-top:.7rem; background:var(--instrument-selected); }
-.articleShell .articleNotes > summary {
-  border:none;
-  background:var(--instrument-base);
-  padding-inline:.7rem;
+.articleParagraph .productionRefs { display:inline; font-size:inherit; }
+.articleParagraph a.textRef,
+.articleParagraph .productionRefs a.textRef {
+  display:inline-block;
+  vertical-align:super;
+  text-align:center;
+  min-width:max(24px, 1.55rem);
+  min-height:24px;
+  font:500 .76rem/1.5rem var(--font-body);
+  font-variant-numeric:tabular-nums;
   color:var(--instrument-gold);
-  font-size:.83rem;
+  margin:0;
+  padding:0 .2rem;
+  background:none;
+  border:none;
+  text-decoration:none;
 }
-.articleShell .articleNotes li { padding-block:.5rem; }
-.articleNotes li a { display:inline-block; padding-block:.45rem; line-height:1.5; }
-.articleNotes .claimLedger { margin:.75rem 0; }
+.articleParagraph a.textRef:is(:hover,:focus-visible) {
+  text-decoration:underline;
+  text-underline-offset:.2em;
+}
+.articleParagraph a.textRef:focus-visible {outline:2px solid currentColor}
 @media (max-width:540px) {
   .readingNote { margin:auto auto max(.5rem, env(safe-area-inset-bottom)); }
 }

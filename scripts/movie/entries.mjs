@@ -31,12 +31,12 @@ try {
     };
     for (const [path, parent, label] of [
       ["/", ".observatoryHero", "studio"],
-      ["/#films", ".coverReelCard[data-watch]", "cover"],
+      ["/#films", "#films", "cover"],
       ["/films", ".filmRowPair", "catalog"],
       ["/films/the-truman-show", ".filmEntryPlate", "article"],
     ]) {
       await p.goto(base + path);
-      const link = p.locator(parent + " .movieWatchLink").first();
+      const link = p.locator(parent + (label === "cover" ? " a.coverReelLink" : " .movieWatchLink")).first();
       await link.waitFor();
       await link.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
       await shot(label);
@@ -56,15 +56,23 @@ try {
       assert(await p.evaluate(() => document.documentElement.scrollWidth === innerWidth));
       await link.click();
       await p.waitForSelector(".hall[data-ready=true]");
-      await p.waitForFunction(() => window.scrollY === 0);
-      assert.equal(await p.locator("main h1").textContent(), "Звезда на тротуаре");
+      if (label !== "article") await p.waitForFunction(() => window.scrollY === 0);
+      assert.equal(await p.locator(".hall h1").textContent(), "Звезда на тротуаре");
+      if (label === "article") {
+        assert.ok(await p.locator("dialog.cinemaVisit[open]").isVisible());
+        await p.locator(".hall .backToArticle").click();
+        await p.locator("dialog.cinemaVisit[open]").waitFor({state:"hidden"});
+        assert.ok(await link.isVisible());
+        console.log(width, label, "OK");
+        continue;
+      }
       assert.equal(await p.locator(".siteHeader").isVisible(), false);
       if (label === "cover") {
         await shot("opening");
         await p.locator(".mast .brand").click();
         await p.waitForURL(base + "/#films");
         await p.locator(".siteHeader").waitFor();
-        await p.locator(".coverReelCard[data-watch] .filmRow").first().click();
+        await p.locator("#articles .shelfStory").first().click();
         await p.waitForURL(base + "/films/the-truman-show");
       }
       console.log(width, label, "OK");

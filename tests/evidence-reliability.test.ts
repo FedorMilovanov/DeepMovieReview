@@ -1240,9 +1240,10 @@ test("a claim published in the article is counted against the reading the articl
       view.indexOf("function ArticleReadingBlock"));
     assert.match(
       blockView,
-      /data-reading-block[^>]*>[^\n]*<\/p>\s*\{supports\.length \|\| counter\.length \? \(\s*<details className="articleSupport articleNotes">[\s\S]*?<\/ul>\s*<ClaimLedgerNote support=\{block\.support\}/,
-      "the ledger note is mounted next to the paragraph it belongs to",
+      /data-reading-block[^>]*>[\s\S]*?className="textRef"[\s\S]*?#evidence-\$\{record.id\}[\s\S]*?<\/p>\s*\{block.support && <div hidden data-note-check>\s*<ClaimLedgerNote support=\{block\.support\}/,
+      "the source dialog receives the check from its own paragraph",
     );
+    assert.match(readFileSync("src/components/film-article/reading-note.tsx", "utf8"), /data-note-check/);
     const printed = printedAt("FULL");
     assert.ok(printed > 0, `${wired.join(", ")} is wired to print a reading and printed none`);
     assert.ok(

@@ -30,8 +30,12 @@ export async function verifyJournalSelection(page, base, { hydrated = false } = 
   await page.keyboard.press("Enter");
   await page.waitForURL(`${base}/#films`);
   if (hydrated) await page.waitForFunction(() => document.activeElement?.id === "films");
-  const card = page.locator('#films a[href="/films/the-truman-show"]');
-  assert.ok(await card.isVisible(), "keyboard selection reveals the published film");
+  const film = page.locator('#films a[href="/films/the-truman-show/watch"]');
+  assert.ok(await film.isVisible(), "keyboard selection reveals the scene reader");
+  assert.equal(await film.locator("video").count(), 2);
+  const card = page.locator('#articles a[href="/films/the-truman-show"]');
+  assert.ok(await card.isVisible(), "the illustrated article is available separately");
+  assert.equal(await card.locator("video").count(), 0);
   await card.focus();
   await page.keyboard.press("Enter");
   await page.waitForURL(`${base}/films/the-truman-show`);

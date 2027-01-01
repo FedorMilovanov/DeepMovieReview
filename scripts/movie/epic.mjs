@@ -67,7 +67,7 @@ try {
     assert.equal(await plain.locator(".pairStory").count(), 0);
     const anchors = await plain.locator(".openingRail a").evaluateAll(links =>
       links.map(link => document.getElementById(link.hash.slice(1))?.id));
-    assert.deepEqual(anchors, ["studio", "films"]);
+    assert.deepEqual(anchors, ["films", "studio", "articles"]);
     assert(await plain.locator('.parallelPair a[href*="/dive?act="]').count());
     await plain.close();
   }
@@ -76,6 +76,13 @@ try {
   assert.equal(await cards.count(), preview ? 2 : 1);
   assert.equal(await find("h1").count(), 1);
   assert.equal(await loop.count(), 2);
+  assert.equal(await loop.first().evaluate(video => getComputedStyle(video).objectFit), "contain");
+  assert.equal(await find(".prologue + #films").count(), 1);
+  if (!offline) {
+    assert.equal(await find("#articles .shelfStory img").count(), 2);
+    assert.equal(await find("#articles video").count(), 0);
+    assert.equal(await find("#films a.coverReelLink").first().getAttribute("href"), "/films/the-truman-show/watch");
+  }
   assert.equal(await find("#hero-title").textContent(), "За пределами кадра");
   assert.match(await find(".prologue").innerText(), /кино под капотом/i);
   assert.doesNotMatch(await find(".prologue").innerText(), /Труман|Форсаж|психолог|Черновик/i);
@@ -96,7 +103,7 @@ try {
   }
   await shot("home");
   if (!motion) {
-    for (const id of ["films", "loyalty"]) {
+    for (const id of offline ? ["films"] : ["films", "articles"]) {
       await find('.openingRail a[href="#' + id + '"]').click();
       await page.waitForFunction(key => location.hash === "#" + key && document.activeElement?.id === key, id);
       await page.evaluate(() => window.scrollTo({top:0, behavior:"instant"}));

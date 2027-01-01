@@ -12,6 +12,7 @@ import { DiveEntry } from "./dive-entry";
 import { StudyEntry } from "@/components/film-study/study-entry";
 import { SessionInvitation, type SessionInvite } from "@/components/film-session/session-invitation";
 import { ArticleTable } from "./article-table";
+import { ClaimLedgerNote } from "@/components/claim-ledger-note";
 import { ArticleContextSources } from "./article-context-sources";
 import { ArticleCorrectionTable } from "./article-correction-table";
 import Link from "next/link";
@@ -26,7 +27,6 @@ import type {
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { illustrationView } from "@/data/film-illustrations";
 import { accessibleImageAlt } from "@/lib/presentation-labels";
-import { ClaimLedgerNote } from "@/components/claim-ledger-note";
 import type { ArticleMeasurementView, ArticleProjection } from "@/lib/film-article";
 import { articleReadingMinutes } from "@/lib/film-article";
 import { withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
@@ -206,26 +206,22 @@ function ArticleBlockView({
       });
       const supports = records(block.support?.evidenceIds ?? []);
       const counter = records(block.support?.counterevidenceIds ?? []);
+      const order = Array.from(evidenceById?.keys() ?? []);
       return (
         <>
-          <p id={block.id} data-reading-block className="articleParagraph"><ScriptureText text={block.text} references={block.scriptureRefs} /></p>
-          {supports.length || counter.length ? (
-            <details className="articleSupport articleNotes">
-              <summary>Сцена и источники</summary>
-              <ul>
-                {[...supports.map(record => ({ record, counter: false })), ...counter.map(record => ({ record, counter: true }))].map(({ record, counter }, index) => (
-                  <li key={index}>
-                    <span>{record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>
-                    <div>
-                      <a href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>{counter ? "Контрдовод: " : ""}{record.label}</a>
-                      {record.id === "truman-ev-rain" && filmSlug === "the-truman-show" ? <a href="https://github.com/FedorMilovanov/DeepMovieReview/blob/main/docs/72-FILM-001-DIRECT-MASTER-RECHECK.md">Дополнительная сверка оригинала от 4 ноября 2026 года</a> : null}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <ClaimLedgerNote support={block.support} evidenceById={evidenceById} />
-            </details>
-          ) : null}
+          <p id={block.id} data-reading-block className="articleParagraph">
+            <ScriptureText text={block.text} references={block.scriptureRefs} />
+            {[...supports, ...counter].map(record => {
+              const number = order.indexOf(record.id) + 1;
+              const time = record.timestampSeconds === undefined ? "" : formatTimecode(record.timestampSeconds);
+              const label = [counter.includes(record) ? "Другой взгляд" : "", record.label, time].filter(Boolean).join(" · ");
+              return <a key={record.id} className="textRef" title={label} aria-label={`[${number}] ${label}`}
+                href={`${withSpoilerQuery(`/films/${filmSlug}`, spoilerLevel)}#evidence-${record.id}`}>[{number}]</a>;
+            })}
+          </p>
+          {block.support && <div hidden data-note-check>
+            <ClaimLedgerNote support={block.support} evidenceById={evidenceById} />
+          </div>}
           <ArticleContextSources ids={block.contextSourceIds} sources={contextSourcesById} />
         </>
       );
@@ -278,17 +274,18 @@ function ArticleBlockView({
                 </picture>
                 <figcaption>
                   <span>Кадр фильма · {still.caption}</span>
-                  <small>{still.credit}</small>
-                  <details className="articleSupport">
-                    <summary>Таймкод и основание</summary>
+                  <details className="frameCredit">
+                    <summary>
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                        <circle cx="12" cy="12" r="9" /><path d="M12 6v6l4 2" />
+                      </svg>
+                      Около {formatTimecode(still.sampleTimeSeconds)} · О кадре
+                    </summary>
+                    <small>{still.credit}</small>
                     {anchorDetail(item)}
-                    {still.samplingKind === "grid" ? (
-                      <small>Отметка сетки {formatTimecode(still.sampleTimeSeconds)} · шаг {still.samplingIntervalSeconds} с; время кадра может отличаться.</small>
-                    ) : still.samplingKind === "clip" ? (
-                      <small>Кадр из фрагмента {still.clip.file} · примерно {formatTimecode(still.sampleTimeSeconds)}; точный PTS не удостоверен.</small>
-                    ) : (
-                      <small>Выборка исходного MKV около {formatTimecode(still.sampleTimeSeconds)}; точный PTS не удостоверен.</small>
-                    )}
+                    <small>{still.samplingKind === "grid"
+                      ? `Для разбора брали по кадру каждые ${still.samplingIntervalSeconds} секунд.`
+                      : still.samplingKind === "clip" ? "Кадр из фрагмента сцены." : "Кадр из оригинальной версии фильма."}</small>
                   </details>
                 </figcaption>
               </figure>
@@ -343,7 +340,7 @@ function ArticleBlockView({
         </details>
       );
     case "corrections":
-      return <details id={block.id} className="articleVerdictContext"><summary>Редакционные уточнения к распространённым пересказам</summary><ArticleCorrectionTable block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel}
+      return <details id={block.id} className="articleVerdictContext"><summary>Что легко перепутать</summary><ArticleCorrectionTable block={block} filmSlug={filmSlug} spoilerLevel={spoilerLevel}
         evidenceById={evidenceById} describeMeasurement={describeMeasurement} /></details>;
   }
 }
@@ -495,7 +492,7 @@ export function ArticleView({
             {book && <SceneInvitation section={section} book={book} />}
             {section.moduleIds?.length ? (
               <details className="articleSupport">
-                <summary>Подробнее в аналитическом досье</summary>
+                <summary>Ещё об этой главе</summary>
                 <div className="articleModuleLinks">
                   {section.moduleIds.map(moduleId => <a className="articleModuleLink" key={moduleId}
                     href={`${withSpoilerQuery(pathname, spoilerLevel)}#${moduleId}`}>{moduleHeadings?.[moduleId] ?? moduleId} →</a>)}

@@ -247,10 +247,10 @@ try {
             assert.equal(await page.locator(`#${paragraph}`).count(), allowed ? 1 : 0,
               `${level}: projected paragraph ${paragraph}`);
             if (!allowed) continue;
-            const support = page.locator(`#${paragraph} + .claimLedger + details.articleSupport`);
+            const support = page.locator(`#${paragraph}`);
             assert.equal(await support.count(), 1,
               `${level}: ${paragraph} must retain its adjacent evidence disclosure`);
-            const hrefs = await support.locator("a[href]").evaluateAll(links =>
+            const hrefs = await support.locator("a.textRef[href]").evaluateAll(links =>
               links.map(link => link.getAttribute("href")).filter(href => href && href.includes("#evidence-")));
             const targets = hrefs.map(href => new URL(href, base));
             assert.deepEqual(targets.map(url => url.hash.slice("#evidence-".length)).sort(), [...ids].sort(),

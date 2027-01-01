@@ -6066,7 +6066,8 @@ test("scene quotations disclose grid, clip or direct-master provenance without e
     block.kind === "timeline" ? block.items : [])).find(item => item.id === "truman-article-anchor-radio");
   assert.ok(radioAnchor);
   assert.equal(radioAnchor.still, undefined, "a subtitle-only claim must not carry an unrelated frame");
-  assert.match(radioAnchor.label, /субтитр/i);
+  assert.equal(theTrumanShowCanonicalPackage.evidence?.find(r => r.id === radioAnchor.evidenceId)?.basis?.material, "subtitle-track");
+  assert.match(radioAnchor.label, /статистов/i);
   assert.doesNotMatch(radioAnchor.label, /оригинальн.{0,12}звук/i);
   assert.equal(items.filter((item) => item.still?.samplingKind === "grid").length, 4);
   const clips = items.filter((item) => item.still?.samplingKind === "clip");
@@ -6857,7 +6858,7 @@ test("scene clip findings distinguish sampled evidence from the original master"
   };
   const longest = block("truman-article-craft-hold-father");
   assert.ok(longest.kind === "measurement");
-  assert.match(longest.text, /детектор действительно пропустил смены/i);
+  assert.match(longest.text, /несколько склеек программа пропустила/i);
   const library = block("truman-article-craft-hold-library");
   assert.ok(library.kind === "measurement");
   assert.match(library.text, /не описание каждого момента/i);
@@ -6932,7 +6933,7 @@ test("published methodology does not turn supplied metadata into a viewing or au
   assert.ok(verdict && verdict.kind === "final-synthesis");
   assert.ok(verdict.qualifications.some((item) => /не заменяют просмотр со звуком/.test(item)));
   assert.doesNotMatch(verdict.qualifications.join(" "), /фильм при этом остаётся черновиком/);
-  assert.match(theTrumanShowArticle.closing?.text ?? "", /4 ноября 2026 года.*независимо пересчитан по SHA-256.*полного непрерывного просмотра со звуком это не заменяет/i);
+  assert.doesNotMatch(theTrumanShowArticle.closing?.text ?? "", /SHA-256|MKV|приёмк|залоченн/i);
   assert.doesNotMatch(theTrumanShowArticle.closing?.text ?? "", /исходный файл здесь повторно не проверялся/i);
   assert.doesNotMatch(theTrumanShowArticle.standfirst, /на измеренном файле/i);
   const productionMethod = theTrumanShowProductionDossier.sections.flatMap((section) => section.blocks)
@@ -6949,7 +6950,7 @@ test("published methodology does not turn supplied metadata into a viewing or au
     .find((block) => block.id === "truman-article-method-4");
   assert.ok(articleLimits?.kind === "paragraph");
   assert.match(articleLimits.text, /независимой возможности проверить/i);
-  assert.match(theTrumanShowArticle.closing?.text ?? "", /полного непрерывного просмотра со звуком это не заменяет/i);
+  assert.match(theTrumanShowArticle.closing?.text ?? "", /реплики переведены с английского/i);
   assert.match(theTrumanShowArticle.standfirst, /доверять собственным глазам/i);
   assert.doesNotMatch(theTrumanShowArticle.standfirst, /у каждой опоры указан материал/i);
 });
@@ -6962,23 +6963,22 @@ test("Film 001 reader distinguishes local master verification from detector reru
     return block.text;
   };
   const cast = paragraph("truman-article-cast-marlon");
-  assert.match(cast, /выборочная машинная сверка оригинальной английской дорожки.*повтор близких фраз/i);
-  assert.match(cast, /не удостоверила голоса.*интонации.*не проверялся/);
-  assert.doesNotMatch(cast, /звук и непрерывный монтаж мы не проверяли/);
-
+  assert.match(cast, /довер|поверить/i);
+  assert.doesNotMatch(cast, /машинная сверка|не удостоверила голоса/);
   const relationship = paragraph("truman-article-bonds-friendship-2");
   assert.match(relationship, /проверить слово Марлона/);
   const duel = blocks.find((item) => item.id === "truman-article-duel-promise");
   assert.ok(duel && duel.kind === "duel");
-  assert.match(duel.open, /машинное распознавание исходной английской дорожки.*не установило личность говорящего/i);
-  assert.match(duel.open, /не удостоверило интонацию/);
-  assert.match(duel.open, /нельзя решить, кто кому подсказывал/);
+  assert.match(duel.open, /повторяется почти слово в слово/i);
+  assert.doesNotMatch(duel.open, /машинное распознавание|голос принадлежит/i);
+  const proof = theTrumanShowCanonicalPackage.evidence?.find(r => r.id === "truman-ev-knife-call");
+  assert.match(proof?.basis?.note ?? "", /ASR не удостоверяет говорящего/);
 
   const totals = blocks.find((item) => item.id === "truman-article-craft-totals");
   assert.ok(totals && totals.kind === "measurement");
-  assert.match(totals.text, /SHA-256 исходного файла независимо пересчитан.*детектор кадровой разницы заново не запускался/);
+  assert.match(totals.text, /изображение.*субтитров/);
   const craftLimit = paragraph("truman-article-craft-4");
-  assert.match(craftLimit, /повторная проверка SHA-256.*не означает повторного запуска самого детектора/);
+  assert.doesNotMatch([totals.text, craftLimit].join(" "), /SHA-256|запуск.*детектор|заново пересчитали/i);
   assert.doesNotMatch([totals.text, craftLimit].join(" "), /сам файл здесь повторно не проверялся|повторно сам мастер мы не проверяли/);
 });
 
@@ -7214,7 +7214,9 @@ test("radio subtitle cue is not a verified radio frequency, speaker or audio", (
   assert.equal(interviews?.basis?.material, "subtitle-track");
   assert.deepEqual(interviews?.basis?.window, { from: 19.1, to: 24.474 });
   assert.equal(interviews?.basis?.outcome, "subtitle");
-  assert.match(interviews?.observation ?? "", /имя говорящего.*не указано.*звук/i);
+  assert.match(interviews?.basis?.note ?? "", /не удостоверяет голос или личность/i);
+  assert.match(interviews?.observation ?? "", /фальшивые эмоции/i);
+  assert.doesNotMatch(interviews?.observation ?? "", /в первом блоке|звук и интонацию|SRT/i);
   const dialogue = theTrumanShowCanonicalPackage.evidence?.find((record) => record.id === "truman-ev-dialog");
   assert.equal(dialogue?.basis?.material, "subtitle-track");
   assert.deepEqual(dialogue?.basis?.window, { from: 5544.206, to: 5593.579 });
@@ -7378,8 +7380,8 @@ test("corrected sources and absence claims stay within the public registry and s
   const row = corrections.rows.find((item) => item.id === "truman-article-correction-tunnel");
   const newspaper = corrections.rows.find((item) => item.id === "truman-article-correction-headline");
   assert.match(row?.commonClaim ?? "", /FilmPlotHub.*подкоп/i);
-  assert.match(row?.onScreen ?? "", /не подтверждают.*не доказывают отсутствия/i);
-  assert.match(newspaper?.onScreen ?? "", /отдельном кадре.*не исключает.*не устанавливает личность/i);
+  assert.match(row?.onScreen ?? "", /как именно.*не узнаём/i);
+  assert.match(newspaper?.onScreen ?? "", /CRACKDOWN ON HOMELESS.*узнать человека.*труднее/i);
   const markup = renderToStaticMarkup(createElement(ArticleCorrectionTable, {
     block: corrections, filmSlug: "the-truman-show", spoilerLevel: "FULL",
     evidenceById: new Map((pkg.evidence ?? []).map((record) => [record.id, record])),
@@ -7410,7 +7412,8 @@ test("confirmed sail number and stern name do not prove authorial Psalm intent o
   assert.equal(direct.basis?.outcome, "seen");
   assert.equal(direct.basis?.observations, 3);
   assert.match(direct.observation, /139.*отдельно подтверждают кадры 4980–4982 с.*не доказывают намеренную отсылку/i);
-  assert.match(voice.text, /субтитрах.*не устанавливает говорящего или звучание/i);
+  assert.match(voice.text, /создатель телешоу/i);
+  assert.match(pkg.evidence?.find(record => record.id === "truman-ev-dialog")?.basis?.note ?? "", /не устанавливают личности говорящих и звучание/i);
   assert.doesNotMatch(voice.text, /Хорив|Второзаконие|говорит Бог/i);
   assert.deepEqual(voice.scriptureRefs ?? [], []);
   assert.equal(pkg.evidence?.find((record) => record.id === "truman-ev-setting-sail")?.basis?.outcome, "seen");
@@ -7679,7 +7682,7 @@ test("article contextual bibliography is visible, resolved and not scene-proof d
   assert.equal(renderToStaticMarkup(createElement(ArticleContextSources, { ids: ["missing"], sources })), "");
   assert.equal(renderToStaticMarkup(createElement(ArticleContextSources, { ids: [source.id] })), "");
   const view = readFileSync("src/components/film-article/article-view.tsx", "utf8");
-  assert.match(view, /<\/details>\s*\) : null}\s*<ArticleContextSources ids={block.contextSourceIds}/,
+  assert.match(view, /<\/p>\s*\{block.support[^]*?<\/div>}\s*<ArticleContextSources ids={block.contextSourceIds}/,
     "contextual source stays outside the scene-proof disclosure");
 });
 
@@ -8007,7 +8010,7 @@ test("scene study resolves every beat from canonical evidence at its ceiling", (
     assert.equal(beat.timecode, formatTimecode(evidence!.timestampSeconds));
     assert.equal(beat.timecodeApproximate, evidence!.basis?.windowApproximate === true,
       `beat ${beat.id} must state the record's own binding precision, not assume a measured PTS`);
-    assert.equal(beat.observation, evidence!.observation);
+    assert.equal(beat.observation, evidence!.readerText ?? evidence!.observation);
     for (const position of study.positions) {
       assert.ok(beat.readings[position.id]?.text.trim(), `beat ${beat.id} needs a ${position.id} reading`);
     }

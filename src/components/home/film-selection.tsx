@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { IssueShelf } from "./issue-shelf";
 import { CoverReel } from "@/components/home/cover-reel";
 
 import type { CoverReelEntry } from "@/data/cover-reel";
@@ -46,13 +45,18 @@ export function FilmSelection({
   onRead: (film: CoverReelEntry) => void;
 }) {
   if (!allFilms.length) return null;
+  // The announcement contains only public artwork and title. A gated
+  // preview replaces it in place, without exposing a draft route.
+  const films = !offline && allFilms.length === 1 && allFilms[0].slug === "the-truman-show"
+    ? [...allFilms, {
+        slug: "announcement", title: "«Форсаж» · 2001", year: 2001, statusLabel: "Готовим разбор",
+        poster: "/covers/cinematic-nocturnal-poster.webp", video: "/covers/cinematic-nocturnal-light.mp4",
+        width: 1470, height: 630,
+      }]
+    : allFilms;
   return (
-    <>
-      <div id="films" tabIndex={-1} className="journalFilms coverReelSection" aria-label="Выбор фильма">
-        <CoverReel offline={offline} onRead={onRead} films={allFilms} motion={motion} />
-        {!offline && allFilms.some(f => f.href === "/films/the-truman-show") &&
-          <IssueShelf announce={allFilms.every(f => f.title !== "Форсаж")} />}
-      </div>
-    </>
+    <div id="films" tabIndex={-1} className="journalFilms coverReelSection" aria-label="Выбор фильма">
+      <CoverReel onRead={onRead} films={films} motion={motion} />
+    </div>
   );
 }

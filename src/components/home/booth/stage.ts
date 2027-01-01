@@ -15,6 +15,9 @@ export function mountBooth(canvas: HTMLCanvasElement, film: BoothFilm, onLost: (
     canvas,
     alpha: true,
     antialias: true,
+    // A settled pose has no animation loop. Keep its whole frame available
+    // as scrolling exposes previously clipped tiles of the canvas.
+    preserveDrawingBuffer: true,
     powerPreference: "low-power",
   });
   renderer.setClearColor(0, 0);

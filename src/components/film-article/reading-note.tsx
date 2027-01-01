@@ -31,7 +31,10 @@ function readNote(link: HTMLAnchorElement, article: HTMLElement): Note | undefin
     title, body,
     record: link.href,
     context: [text("time"), text("context")].filter(Boolean).join(" · "),
-    detail: text("detail"),
+    detail: [
+      text("detail"),
+      link.closest("[data-reading-block]")?.nextElementSibling?.closest("[data-note-check]")?.textContent?.trim(),
+    ].filter(Boolean).join(" "),
     original: entry.querySelector<HTMLAnchorElement>("a[data-note-original]")?.href,
     image: frame ? { src: frame.getAttribute("src")!, alt: frame.alt } : undefined,
   };
@@ -125,9 +128,9 @@ export function ReadingNote() {
           <small>{note.context}</small>
           <h2 id="reading-note-title">{note.title}</h2>
           <p>{note.body}</p>
-          {note.detail && <details><summary>Как проверяли</summary><p>{note.detail}</p></details>}
+          {note.detail && <details><summary>Об источнике</summary><p>{note.detail}</p></details>}
           {note.original && <a href={note.original} target="_blank" rel="noopener noreferrer">Открыть публикацию ↗</a>}
-          <a href={note.record} target="_blank" rel="noopener noreferrer">Полная запись в новой вкладке ↗</a>
+          <a href={note.record} target="_blank" rel="noopener noreferrer">Все сведения ↗</a>
           <button type="button" data-dismiss>Вернуться к тексту</button>
         </div>
       </div>}

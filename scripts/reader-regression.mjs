@@ -114,7 +114,7 @@ async function verifyCorrectedEvidenceNavigation(page, hydrated = false) {
   }
   const film = `${base}/films/the-truman-show`;
   await page.goto(`${film}/article?spoilers=MAJOR`, { waitUntil: "load" });
-  const call = page.locator('.articleSupport a[href*="#evidence-truman-ev-knife-call"]').first();
+  const call = page.locator('.articleParagraph a.textRef[href*="#evidence-truman-ev-knife-call"]').first();
   await reveal(page, call);
   const callHref = await call.getAttribute("href");
   assert.match(callHref ?? "", /spoilers=major#evidence-truman-ev-knife-call/);
@@ -137,7 +137,7 @@ async function verifyCorrectedEvidenceNavigation(page, hydrated = false) {
   // how many rows the table grows to.
   const correction = page.locator("#truman-article-correction-tunnel");
   await reveal(page, correction);
-  assert.match(await correction.innerText(), /не подтверждают.*не доказывают отсутствия/i);
+  assert.match(await correction.innerText(), /как именно.*не узнаём/i);
   const link = correction.locator('a[href*="#evidence-truman-ev-escape"]');
   const href = await link.getAttribute("href");
   assert.match(href ?? "", /spoilers=full#evidence-truman-ev-escape/);
@@ -373,13 +373,13 @@ for (const engine of requested) {
               // picture it belongs to, and a "timecode and basis" record the
               // reader can open. The audit follows the reader, so it opens it.
               assert.match(caption, /^Кадр фильма · \S/, `${jpeg}: the still names itself a film frame`);
-              assert.match(caption, /«Шоу Трумана» \(1998\), реж\. Питер Уир/, `${jpeg}: the still names its picture`);
-              assert.match(caption, /Таймкод и основание/, `${jpeg}: the still offers its timecode and basis`);
+              assert.match(await figure.locator("figcaption").textContent(), /«Шоу Трумана» \(1998\), реж\. Питер Уир/, `${jpeg}: the still names its picture`);
+              assert.match(caption, /Около .*О кадре/, `${jpeg}: the still offers its timecode and basis`);
               const basisDisclosure = figure.locator("details").first();
               await reveal(page, basisDisclosure);
               const basisText = await basisDisclosure.innerText();
               assert.match(basisText, /\d{1,2}:\d{2}/, `${jpeg}: the basis prints a timecode`);
-              if (/Прямая выборка исходного MKV|точный PTS кадра не удостоверен/.test(basisText)) direct++;
+              if (/Кадр из оригинальной версии фильма/.test(basisText)) direct++;
               else if (/фрагмент/i.test(basisText)) clips++;
               else grid++;
               const avif = await figure.locator('source[type="image/avif"]').getAttribute("srcset");
@@ -394,10 +394,8 @@ for (const engine of requested) {
           });
           await check(`${engine} no-js article paragraph evidence link`, page, async () => {
             await page.goto(`${base}/films/the-truman-show/article?spoilers=FULL`, { waitUntil: "load" });
-            const expandedSupport = page.locator(".articleSupport").first();
-            await expandedSupport.locator("summary").click();
-            assert.ok(await expandedSupport.locator("a").first().isVisible(), "multiple supports must expand without JavaScript");
-            const link = expandedSupport.locator("a").first();
+            const link = page.locator('.articleParagraph a.textRef[href*="#evidence-"]').first();
+            assert.ok(await link.isVisible(), "paragraph citations work without JavaScript");
             const href = await link.getAttribute("href");
             assert.match(href ?? "", /spoilers=full#evidence-truman-ev-/);
             await link.click();
@@ -445,7 +443,7 @@ for (const engine of requested) {
           });
           await check(`${engine} no-js article evidence link and detailed basis`, page, async () => {
             await page.goto(`${base}/films/the-truman-show/article?spoilers=FULL`, { waitUntil: "load" });
-            const link = page.locator('.articleSupport a[href*="#evidence-truman-ev-knife-tools"]').first();
+            const link = page.locator('.articleParagraph a.textRef[href*="#evidence-truman-ev-knife-tools"]').first();
             await reveal(page, link);
             assert.ok(await link.count(), "a paragraph cites the tools record");
             assert.match(await link.getAttribute("href") ?? "", /spoilers=full#evidence-truman-ev-knife-tools/);
@@ -474,8 +472,8 @@ for (const engine of requested) {
             const closingNote = page.locator(".articleClosing p").first();
             await reveal(page, closingNote);
             const closing = await closingNote.innerText();
-            assert.match(closing, /4 ноября 2026 года исходный MKV независимо пересчитан по SHA-256 и размеру/i);
-            assert.match(closing, /полного непрерывного просмотра со звуком это не заменяет/i);
+            assert.doesNotMatch(closing, /MKV|SHA-256|задаче №/i);
+            assert.match(closing, /Реплики переведены с английского/i);
           });
         }
         if (width === 390) {
@@ -506,7 +504,7 @@ for (const engine of requested) {
             const shelf = details.locator('a[href="/#films"]');
             assert.ok(await shelf.isVisible(), "the menu offers the films shelf");
             await page.goto(`${base}/`, { waitUntil: "load" });
-            assert.equal(await page.locator("#films a[href=\"/films/the-truman-show\"]").count() > 0, true,
+            assert.equal(await page.locator("#films a[href=\"/films/the-truman-show/watch\"]").count() > 0, true,
               "the shelf anchor the menu promises exists");
           });
         }
@@ -530,7 +528,7 @@ for (const engine of requested) {
       await verifyJournalSelection(page, base, { hydrated: true });
       await page.goBack({ waitUntil: "load" });
       await page.waitForURL(`${base}/#films`);
-      assert.ok(await page.locator('#films a[href="/films/the-truman-show"]').isVisible(), "Back restores actual journal cards");
+      assert.ok(await page.locator('#films a[href="/films/the-truman-show/watch"]').isVisible(), "Back restores actual journal cards");
       assert.equal(await page.locator(".articleShell").count(), 0, "Back must not leave a film under the home URL");
     });
     await check(`${engine} spoiler change loads the exact projected document`, page, async () => {
@@ -629,15 +627,24 @@ for (const engine of requested) {
       );
       assert.ok(refs.length > 0);
       for (const ref of refs) {
-        const number = /·\s*(\d+)\s*$/.exec(ref.text ?? "")?.[1];
+        const number = /(?:·\s*|^\[)(\d+)\]?\s*$/.exec(ref.text ?? "")?.[1];
         assert.ok(number && ref.heading?.startsWith(`${number}.`), `reference and registry number differ: ${JSON.stringify(ref)}`);
-        assert.ok(ref.aria?.startsWith(`${ref.text} — источник: `) && ref.aria.includes(ref.heading.slice(number.length + 1).trim()),
+        assert.ok(ref.aria?.startsWith(`${ref.text} `) && ref.aria.includes(ref.heading.slice(number.length + 1).trim()),
           `visible publisher and number, and the registry title, must be in the accessible name: ${JSON.stringify(ref)}`);
       }
-      const wiki = refs.filter((ref) => ref.text?.startsWith("Wikipedia ·"));
+      const wiki = refs.filter((ref) => ref.aria?.includes("Wikipedia ·"));
       assert.ok(new Set(wiki.map((ref) => ref.href)).size >= 2, "distinct Wikipedia sources must be reachable");
       assert.ok(new Set(wiki.map((ref) => ref.text)).size >= 2, "distinct sources from one publisher need distinct visible labels");
-      const firstLink = page.locator('a[href^="#source-"]').first();
+      const inline = page.locator(".productionParagraph .textRef").first();
+      const bounds = await inline.boundingBox();
+      assert.ok(bounds && bounds.width >= 24 && bounds.height >= 24);
+      await inline.click();
+      const note = page.locator(".readingNote[open]");
+      await note.waitFor();
+      assert.ok(await note.locator('a[href^="https:"]').first().isVisible());
+      await page.keyboard.press("Escape");
+      await note.waitFor({state:"hidden"});
+      const firstLink = page.locator('a[href^="#source-"]:not(.textRef)').first();
       assert.ok(await firstLink.count());
       const parentDisclosure = firstLink.locator("xpath=ancestor::details[1]");
       if (await parentDisclosure.count() && !(await parentDisclosure.evaluate((el) => el.open))) {

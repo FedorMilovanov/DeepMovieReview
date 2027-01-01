@@ -58,14 +58,14 @@ await shot("/films/the-truman-show/study/kitchen?spoilers=major", 1440, 900, fal
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await page.locator(".observatoryCta").click();
     await page.waitForURL(BASE + "/#films", { timeout: 8000 });
-    await page.locator('#films a.filmRow[href="/films/the-truman-show"]').click();
-    await page.waitForURL(BASE + "/films/the-truman-show", { timeout: 8000 });
-    await page.waitForSelector(".articleShell", { timeout: 8000 });
+    await page.locator('#films a.filmRow[href="/films/the-truman-show/watch"]').click();
+    await page.waitForURL(BASE + "/films/the-truman-show/watch", { timeout: 8000 });
+    await page.waitForSelector(".hall[data-ready=true]", { timeout: 8000 });
     await page.goBack();
     await page.waitForURL(BASE + "/#films", { timeout: 8000 });
     await page.locator("#films .filmRow").first().waitFor();
     const films = await page.locator("#films").count();
-    const cards = await page.locator('#films a.filmRow[href="/films/the-truman-show"]').count();
+    const cards = await page.locator('#films a.filmRow[href="/films/the-truman-show/watch"]').count();
     const article = await page.locator(".articleShell").count();
     record("back-nav restores #films", films === 1 && cards === 1 && article === 0, `films=${films} cards=${cards} article=${article}`);
   } catch (e) {
@@ -343,8 +343,8 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
         })),
         drafts: [...document.querySelectorAll('#films .coverReelLink[data-upcoming="true"]')].map(el => ({
           title: el.querySelector(".coverReelTitle strong")?.textContent.trim(),
-          status: el.querySelector(".coverReelStatus")?.innerText.trim(),
-          statusCount: el.querySelectorAll(".coverReelStatus,.coverReelAvailability").length,
+          status: el.querySelector(".coverReelStatus, .coverReelMeta small:last-child")?.innerText.trim(),
+          statusCount: el.querySelectorAll(".coverReelStatus,.coverReelMeta small + small").length,
           links: el.closest(".coverReelCard").querySelectorAll("a[href]").length,
           local: el.matches("button"),
         })),
@@ -375,10 +375,12 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
     const preview = process.env.DMR_PREVIEW_CONTENT_ENABLED;
     if (preview === "true") assert.ok(entries.some(e => e.slug === "the-fast-and-the-furious"));
     if (preview === "false") assert.equal(entries.length, 0);
-    record("РЕД.56 published cover links to the article; each permitted draft has one status and no public link",
-      comp.published.some(a => a.href === "/films/the-truman-show" && /опубликовано/i.test(a.status)) &&
-      comp.drafts.length === entries.length && entries.every(e => comp.drafts.some(d =>
-        d.title === e.title && /в разработке/i.test(d.status) && d.statusCount === 1 && d.links === 0 && d.local === !!e.parallel?.essay)),
+    record("РЕД.56 published cover links to the scene reader; each permitted draft has one status and no public link",
+      comp.published.some(a => a.href === "/films/the-truman-show/watch" && /опубликовано/i.test(a.status)) &&
+      comp.drafts.length === Math.max(1, entries.length) &&
+      (entries.length || comp.drafts.every(d => d.title === "«Форсаж» · 2001" && !d.local && !d.links && d.statusCount === 1)) &&
+      entries.every(e => comp.drafts.some(d =>
+        d.title === e.title && /в разработке|черновик/i.test(d.status) && d.statusCount === 1 && d.links === 0 && d.local === !!e.parallel?.essay)),
       JSON.stringify({ published: comp.published, drafts: comp.drafts }));
   } catch (e) {
     record("MOVIE homepage composition", false, String(e).split("\n")[0]);

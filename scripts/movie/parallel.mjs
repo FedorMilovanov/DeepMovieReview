@@ -115,11 +115,11 @@ try {
     await page.locator(".hall[data-ready=true]").waitFor();
     assert.match(await page.locator("main h1").innerText(), /Звезда\s+на тротуаре/);
     await page.locator(".mast .brand").click();
-    await page.locator(".coverReelCard[data-watch] .filmRow").waitFor();
+    await page.locator("a.coverReelLink").waitFor();
     if (offline) {
-      await page.locator(".coverReelCard[data-watch] .filmRow").click();
-      await page.locator("dialog.reading .readingText[data-length=full]").waitFor();
-      await page.keyboard.press("Escape");
+      await page.locator("a.coverReelLink").click();
+      await page.locator(".hall[data-ready=true]").waitFor();
+      assert.match(await page.locator(".hall h1").innerText(), /Звезда\s+на тротуаре/);
     }
     assert.deepEqual(errors, []);
     console.log(

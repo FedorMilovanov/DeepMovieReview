@@ -74,7 +74,10 @@ const artwork = {
 for (const film of [...films, ...drafts]) {
   film.poster = supply(film.poster);
   film.video = supply(film.video);
-  if (film.parallel) film.parallel.illustration = supply(film.parallel.illustration);
+  if (film.parallel) {
+    film.parallel.illustration = supply(film.parallel.illustration);
+    film.parallel.loyaltyArt = film.parallel.loyaltyArt.map(supply);
+  }
 }
 // Keep binary payloads out of the UTF-16 editorial JSON. Decode by asset
 // and reuse each blob URL across the picker, cover reel and comparison.

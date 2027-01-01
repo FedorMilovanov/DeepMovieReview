@@ -67,10 +67,15 @@ try {
   });
   await shot("index");
   const prompts = q(".caseStory > span");
+  const images = () => q(".caseArt img").evaluateAll(nodes =>
+    Promise.all(nodes.map(async img => { await img.decode(); return img.currentSrc; })));
+  const openingArt = await images();
   const start = await prompts.allTextContents();
   await q(".dilemmaPick button").nth(1).click();
   assert.match(await q(".dilemmaPick p").innerText(), /доверился/);
   assert((await prompts.allTextContents()).every((p, i) => p !== start[i]));
+  assert.equal(openingArt.length, start.length);
+  assert((await images()).every((src, i) => src !== openingArt[i]));
   const artwork = q(".caseArt").last();
   await artwork.evaluate((e) => e.scrollIntoView({block: "center", behavior: "instant"}));
   const art = await artwork.boundingBox();

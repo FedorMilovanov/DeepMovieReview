@@ -516,7 +516,7 @@ async function manifest(page) {
     sections: [...document.querySelectorAll(".articleSection")].map(section => ({
       id: section.id, title: document.getElementById(section.getAttribute("aria-labelledby"))?.textContent.trim(),
     })),
-    supportItems: [...document.querySelectorAll("details.articleSupport li")].map(item => item.textContent.trim()),
+    supportItems: [...document.querySelectorAll(".articleParagraph a.textRef")].map(item => item.textContent.trim()),
     decisionItems: [...document.querySelectorAll("details.articleVerdictContext :is(.filmDecisionOptions > *, .filmKnowledgeGrid > *, .filmDecisionContext > *)")].map(item => item.textContent.trim()),
     qualifications: [...document.querySelectorAll(".articleVerdictContext:last-of-type li")].map(item => item.textContent.trim()),
     tableCells: [...document.querySelectorAll("table.articleTable :is(th,td)")].map(cell => cell.textContent.trim()).filter(Boolean),
@@ -708,21 +708,25 @@ try {
         const sectionFocus = await page.locator("#films").evaluate(el=>({ outline:getComputedStyle(el).outlineStyle, marker:getComputedStyle(el.querySelector("h2"),"::before").borderInlineStartWidth, keyboard:el.matches(":focus-visible") }));
         assert.equal(sectionFocus.outline,"none","fragment focus must not frame the whole journal");
         if(sectionFocus.keyboard) assert.ok(parseFloat(sectionFocus.marker)>=3,"visible focus marker at journal heading");
-        const selectedFilm = page.locator(`#films a.filmRow[href="${article}"]`);
+        const selectedFilm = page.locator(`#films a.filmRow[href="${article}/watch"]`);
         await selectedFilm.scrollIntoViewIfNeeded();
         await selectedFilm.locator("img").evaluate(img=>img.decode());
         await assertNeutralSurface(selectedFilm, "journal film card");
         await page.screenshot({path:`${dir}/journal-${viewport.label}-selection.png`});
         await selectedFilm.click();
-        await page.waitForURL(url => url.pathname === article && !url.search);
-        await page.locator(".articleSection").first().waitFor({state:"visible"});
-        assert.equal(await page.locator(".articleSection").count(),1,"first reading stays spoiler-free");
+        await page.waitForURL(url => url.pathname === article + "/watch" && !url.search);
+        await page.locator(".hall[data-ready=true]").waitFor();
+        assert.match(await page.locator(".hall h1").innerText(),/Звезда\s+на тротуаре/i);
         await page.screenshot({path:`${dir}/journal-${viewport.label}-first-reading.png`});
         await page.goBack({waitUntil:"load"});
         await page.waitForURL(url => url.pathname === "/" && url.hash === "#films");
         assert.ok(await selectedFilm.evaluate(el=>{const box=el.getBoundingClientRect();return box.bottom>0&&box.top<innerHeight;}),"Back returns to the selected card");
-        await selectedFilm.click();
+        const story = page.locator(`#articles a.shelfStory[href="${article}"]`);
+        assert.equal(await story.locator("video").count(), 0);
+        await story.click();
         await page.waitForURL(url => url.pathname === article && !url.search);
+        await page.locator(".articleSection").first().waitFor({state:"visible"});
+        assert.equal(await page.locator(".articleSection").count(),1,"first reading stays spoiler-free");
         await page.locator(`.articleHeaderLinks a[href^="${article}/dive"]`).click();
         await page.waitForURL(url => url.pathname === article + "/dive");
         await page.locator('[aria-current="step"]', { hasText: "01 / SIRIUS" }).waitFor({ state: "attached" });
@@ -871,14 +875,16 @@ try {
         await page.screenshot({ path: `${dir}/reader-${viewport.label}-entry.png` });
 
         const paragraph = page.locator("#truman-article-method-2");
-        const support = paragraph.locator("xpath=following-sibling::details[1]");
-        await support.locator("summary").click();
-        assert.equal(await support.evaluate(el => el.open), true);
-        assert.ok(await support.locator("a[href*='#evidence-']").first().isVisible());
+        const support = paragraph.locator('a.textRef[href*="#evidence-"]').first();
+        await support.click();
+        const note = page.locator("dialog.readingNote[open]");
+        await note.waitFor();
+        assert.match(await note.innerText(), /самолёт/i);
         assert.equal(new URL(page.url()).pathname, article);
-        await assertNeutralSurface(support.locator("summary"), "opened evidence disclosure");
         await page.screenshot({ path: `${dir}/reader-${viewport.label}-evidence.png` });
-        await support.locator("summary").click();
+        await page.keyboard.press("Escape");
+        await note.waitFor({ state: "hidden" });
+        assert.ok(await support.evaluate(el => el === document.activeElement));
 
         const next = page.locator(".articleReveal a.buttonPrimary");
         const nextUrl = new URL(await next.getAttribute("href"), base);
@@ -981,7 +987,7 @@ try {
   await check("journal card stays spoiler-free while the catalogue carries the jacket", () =>
     withPage({ viewport: { width: 1440, height: 900 } }, "journal-card-parity", async page => {
       await page.goto(`${base}/#films`, { waitUntil: "load" });
-      const card = page.locator(`#films a.filmRow[href="${article}"]`);
+      const card = page.locator(`#films a.filmRow[href="${article}/watch"]`);
       await card.waitFor({state:"visible"});
       // D03: the home reel states status only — never teaser or analysis.
       assert.equal(await card.locator(".filmRowTeaser").count(),0,"journal card must not carry jacket copy");
@@ -1000,7 +1006,7 @@ try {
       await page.locator(".observatoryHero[data-motion='on']").waitFor();
       assert.equal(await page.locator(".observatoryHero video,.observatoryPicture").count(),0);
       await page.locator(".prologue video[src*='kling-hypnotic-motion.mp4']").first().waitFor({state:"attached"});
-      await page.locator("#films").scrollIntoViewIfNeeded();
+      await page.locator("#films").evaluate(el=>el.scrollIntoView({block:"start"}));
       await page.waitForFunction(() => !document.querySelector(".prologue video[src]"));
       const loops = page.locator(".coverReelCard").first().locator("video.coverReelVideo");
       assert.equal(await loops.count(),2);
@@ -1305,7 +1311,7 @@ try {
       assert.ok(await page.locator(".articleVerdictGrid").isVisible(), "textual verdict must print");
       assert.equal(await page.locator(".articleClosing").evaluate(element => getComputedStyle(element).breakInside), "avoid",
         "the editorial kicker, heading and note must stay together when possible");
-      const contents = await page.locator("details.articleSupport li, details.articleVerdictContext li").evaluateAll(items => items.map(item => {
+      const contents = await page.locator(".articleParagraph a.textRef, details.articleVerdictContext li").evaluateAll(items => items.map(item => {
         const rect = item.getBoundingClientRect();
         return { text: item.textContent.trim().slice(0, 100), visible: rect.width > 0 && rect.height > 0 && getComputedStyle(item).visibility === "visible" };
       }));

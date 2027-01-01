@@ -30,6 +30,7 @@ const trust = {
   "the-truman-show": {
     instrument: "camera",
     illustration: "/art/morning-letter.webp",
+    loyaltyArt: ["/art/truman-caric-friend-1200.jpg", "/art/truman-caric-window-1200.jpg", "/art/truman-caric-row-1200.jpg"],
     pairTitle: "Труман и Марлон",
     care: { image: "camera", prompt: "Трумана хотят уберечь от опасности. А кто спросил его, какой жизни он хочет?" },
     sympathy: { image: "cocoa", prompt: "Труман пытается поговорить с женой. Кому из двоих вы поверите сначала?" },
@@ -51,6 +52,7 @@ const trust = {
   "the-fast-and-the-furious": {
     instrument: "dial",
     illustration: "/art/counter-at-dusk.webp",
+    loyaltyArt: ["/movie/decisions/garage.webp", "/movie/booth/dial-detail.webp", "/movie/decisions/wrench.webp"],
     pairTitle: "Брайан и Доминик",
     care: { image: "wrench", prompt: "Брайану хочется выручить друга. Перед кем ещё он в ответе?" },
     sympathy: { image: "garage", prompt: "Доминик рассказывает о своём прошлом. Какую подробность легко упустить, когда жалеешь рассказчика?" },
@@ -111,7 +113,7 @@ export function projectParallel(slug: string) {
       if (!record || !pkg.scenes?.some((s) => s.id === record.sceneId && s.spoilerLevel === "NONE"))
         throw Error("Missing spoiler-free observation: " + id);
       record.sourceIds?.forEach((source) => cited.add(source));
-      const [label, text] = details[id] ?? [record.label, record.observation];
+      const [label, text] = details[id] ?? [record.label, record.readerText ?? record.observation];
       return { id, label, text };
     });
     const links = sources.filter(s => cited.has(s.id))
@@ -130,6 +132,7 @@ export function projectParallel(slug: string) {
     illustration: item.illustration,
     subject: item.subject,
     dilemma: item.dilemma,
+    loyaltyArt: item.loyaltyArt,
     sympathy: item.sympathy,
     care: item.care,
     instrument: item.instrument,

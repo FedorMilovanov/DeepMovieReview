@@ -65,70 +65,6 @@
 .coverReelAvailability[data-state="published"] { color:#e8cba1; }
 .coverReelAvailability[data-state="draft"] { color:#9aa1a9; }
 .coverReelStatus { flex:none; padding:.42em .8em; border:1px solid rgba(232,203,161,.55); border-radius:999px; font:500 .6rem var(--font-meta); letter-spacing:.18em; text-transform:uppercase; color:#f2eee6; background:rgba(6,16,24,.85); }
-/* The watch target owns its own column. The article remains the cover link,
-   including its visible label on the same baseline as the play button. */
-.coverReelCard[data-watch] {
-  --reel-edge: clamp(.8rem, 2.2vw, 1.25rem);
-  container: reel-choice / inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
-}
-.coverReelCard[data-watch] .coverReelLink {
-  grid-area: 1 / 1 / 2 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-  align-content: end;
-  padding: 0;
-  width: 100%;
-}
-.coverReelCard[data-watch] .coverReelCaption {
-  position: relative;
-  inset: auto;
-  grid-column: 1;
-  align-items: center;
-  padding: var(--reel-edge);
-}
-.coverReelCard[data-watch] .coverReelCta { min-height: max(44px, 2.5rem); }
-.coverReelCard .movieWatchLink {
-  grid-area: 1 / 2;
-  align-self: end;
-  z-index: 1;
-  margin: 0 var(--reel-edge) var(--reel-edge) 0;
-}
-@container reel-choice (max-width: 35rem) {
-  .coverReelCard[data-watch] .coverReelLink { aspect-ratio: 16 / 11; }
-  .coverReelCard[data-watch] .coverReelCaption {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    row-gap: .6rem;
-  }
-  .coverReelCard[data-watch] .coverReelTitle { grid-column: 1 / -1; }
-}
-@container reel-choice (max-width: 23rem) {
-  .coverReelCard .movieWatchVerb { display: none; }
-  .coverReelCard .movieWatchLink { padding-inline: .7rem; }
-  .coverReelCard[data-watch] .coverReelCta { letter-spacing: .05em; }
-  .coverReelCard[data-watch] .coverReelCta svg { display: none; }
-}
-@container reel-choice (max-width: 15.5rem) {
-  .coverReelCard[data-watch] .coverReelLink {
-    grid-row: 1 / 3;
-    grid-template-rows: subgrid;
-    aspect-ratio: auto;
-  }
-  .coverReelCard[data-watch] .coverReelCaption {
-    grid-area: 1 / 1 / 2 / -1;
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    padding-block: 5rem .3rem;
-  }
-  .coverReelCard .movieWatchLink {
-    grid-area: 2 / 1 / 3 / -1;
-    margin-inline-start: var(--reel-edge);
-  }
-}
 @media (max-width:760px) {
   .coverReelTrack { grid-auto-columns:min(420px, 90%); }
   /* РЕД.86 (GM-02, W13 batch) — no fixed min-height here: with aspect-ratio
@@ -153,23 +89,27 @@
 .coverReelKicker > span {display:none;}
 .coverReelTrack:has(>li:only-child) {grid-auto-columns:100%;}
 .coverReelTitle strong {font:500 clamp(1.08rem,2.6vw,2.6rem)/1.2 var(--font-body);text-transform:none;letter-spacing:-.03em;}
-.coverReelCta,.coverReelCard .movieWatchLink {font:500 .9rem/1.2 var(--font-body);text-transform:none;letter-spacing:0;}
-.coverReelCard[data-watch] .coverReelLink {aspect-ratio:2.39/1;}
-.coverReelCard[data-watch] .coverReelScrim {background:linear-gradient(180deg,transparent 38%,#03080e66 62%,#03080ef7 100%);}
-.coverReelCard[data-watch] .coverReelCaption {padding:clamp(1rem,2.6vw,3rem);align-items:end;}
-.coverReelCard[data-watch] .movieWatchLink {margin:0 clamp(1rem,2.6vw,3rem) clamp(1rem,2.6vw,3rem) 0;}
+.coverReelCard { container: reel-choice / inline-size; }
+.coverReelCta {
+  font:500 .92rem/1.2 var(--font-body);
+  text-transform:none;
+  letter-spacing:0;
+  color:#ffe2ae;
+  padding-block:.35rem;
+}
+.coverReelScrim {background:linear-gradient(180deg,transparent 36%,#03080e66 62%,#03080ef5);}
+.coverReelCaption {padding:clamp(1rem,3cqw,2rem);align-items:end;flex-wrap:wrap;}
 .coverReelTitle {gap:.6rem;}
 @container reel-choice (max-width:35rem) {
-  .coverReelCard[data-watch] .coverReelLink {aspect-ratio:16/11;}
-  .coverReelCard[data-watch] .coverReelScrim {background:linear-gradient(180deg,transparent 10%,#03080e99 42%,#03080eef 75%,#03080e 97%);}
-  .coverReelCard[data-watch] .coverReelCaption {padding:.8rem;}
-  .coverReelCard[data-watch] .movieWatchLink {margin:0 .8rem .8rem 0}
-  .coverReelCta,.coverReelCard .movieWatchLink {font-size:.82rem;}
+  .coverReelLink {aspect-ratio:16/11;}
+  .coverReelScrim {background:linear-gradient(180deg,transparent 10%,#03080e99 65%,#03080ef5);}
+  .coverReelCaption {padding:.8rem;gap:.45rem;flex-direction:column;align-items:start;}
+  .coverReelCta {font-size:.86rem;}
+  .coverReelTitle strong {font-size:clamp(1.2rem,7cqw,1.8rem);}
 }
-@container reel-choice (max-width:15.5rem) {
- .coverReelCard[data-watch] .coverReelLink {aspect-ratio:auto;}
- .coverReelCard[data-watch] .coverReelCaption {padding-block:5rem .3rem;}
- .coverReelCard[data-watch] .movieWatchLink {margin-inline:.8rem;}
+@container reel-choice (max-width:16rem) {
+  .coverReelLink {aspect-ratio:auto;}
+  .coverReelCaption {position:relative;padding-top:5rem;}
 }
 @media(max-width:760px) {
  .coverReel {width:89%;}
@@ -178,7 +118,17 @@
  .coverReelNav button {width:44px;height:44px;}
 }
 button.coverReelLink {width:100%;padding:0;text-align:left;cursor:pointer}
-button.coverReelLink .coverReelStatus::after {content:" ↗"}
+#articles {scroll-margin-top:var(--cinema-header); padding-block:clamp(2rem,6vw,6rem);background:#080e12;}
+.articleShelf > h2 {
+  width:min(87%,1480px);
+  margin:auto;
+  font:500 clamp(1.7rem,4.6vw,5rem)/1.12 "Movie Garamond",Georgia,serif;
+  text-transform:none;
+  letter-spacing:-.03em;
+}
+.articleShelf .shelfStory {grid-template-columns:1fr;align-content:start;}
+.articleShelf .shelfStory picture {aspect-ratio:2.39;min-height:0;}
+.articleShelf .shelfStory span {display:flex;align-items:center;min-height:44px;}
 
 /* Published companion essay and non-interactive editorial announcement. */
 .issueShelf {

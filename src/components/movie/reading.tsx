@@ -61,7 +61,6 @@ export function Note({ data, id }: { data: Edition; id: string }) {
         </figure>
       )}
       <p>{note.caption?.text ?? note.observation}</p>
-      <small>{note.outcome}</small>
       {detail?.reading && note.commentary && (
         <aside className="interpretation">
           <h3>Почему два номера?</h3>
@@ -72,7 +71,8 @@ export function Note({ data, id }: { data: Edition; id: string }) {
         </aside>
       )}
       <details>
-        <summary>Как это проверяли</summary>
+        <summary>Источник</summary>
+        <small>{note.outcome}</small>
         {note.caption && (
           <p>
             <strong>{note.title}</strong> · {note.observation}
@@ -181,7 +181,7 @@ export function Reading({
               <details className="inlineNote">
                 <summary>
                   <I name="shot" />
-                  Основания для этого абзаца
+                  {data.records[b.refs[0]].caption?.title ?? data.records[b.refs[0]].title}
                 </summary>
                 {b.refs.map((id) => (
                   <Note id={id} key={id} data={data} />
@@ -220,7 +220,7 @@ export function Reading({
             ))}
           </details>
           <details className="inlineNote">
-            <summary>На чём основана оценка</summary>
+            <summary>Детали сцены</summary>
             {scene.appraisal.refs.map((id) => (
               <Note data={data} key={id} id={id} />
             ))}

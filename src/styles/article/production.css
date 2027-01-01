@@ -245,15 +245,6 @@
 }
 
 
-.productionParagraphClaims {
-  margin: 0.5rem 0 var(--space-4);
-  color: var(--ink-2);
-  font-size: 0.875rem;
-}
-.productionParagraphClaims summary { cursor: pointer; color: var(--ink-1); }
-.productionParagraphClaims summary:focus-visible { outline: 2px solid var(--focus-color); }
-.productionParagraphClaims ul { display: grid; gap: 0.75rem; padding-left: 1.25rem; }
-.productionParagraphClaims li small { display: block; color: var(--ink-3); }
 .productionRefs { font-size: 0.875em; }
 .productionRefs a { margin: 0.2rem 0.4rem 0.2rem 0; }
 .productionSourceEntry h4 { display: block; margin: 0; font-size: 1rem; }
@@ -275,7 +266,5 @@
  .productionSourceGroup li { border-bottom:0; }
  .productionSourceEntry a { color:var(--instrument-ice); text-decoration:underline; text-underline-offset:.2em; }
  .productionSourceEntry small,.productionSourceNumber { color:var(--instrument-gold); }
- .productionParagraphClaims > summary { min-height:44px; padding:.65rem .75rem; border:1px solid var(--instrument-line); border-radius:4px; background:var(--instrument-base); color:var(--instrument-ice); }
- .productionParagraphClaims[open] > summary { color:var(--instrument-gold); border-color:var(--instrument-gold); }
 }
 @media screen and (max-width:40em) { .productionFacts dl > div,.productionTimeline li { grid-template-columns:minmax(0,1fr); gap:.4rem; } }

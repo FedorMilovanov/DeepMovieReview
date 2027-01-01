@@ -7,7 +7,7 @@ export function getDiveOpening(filmPackage: FilmPackage) {
   const observation = filmPackage.evidence?.find(record => record.id === "truman-ev-light" && record.spoilerLevel === "NONE");
   const report = filmPackage.evidence?.find(record => record.id === "truman-ev-light-explanation" && record.spoilerLevel === "NONE");
   if (!observation || !report) return undefined;
-  return { observation: observation.observation, report: report.observation };
+  return { observation: observation.observation, report: report.readerText ?? report.observation };
 }
 
 /** The next room gets only records actually permitted for this request. */

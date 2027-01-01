@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SeamlessLoop } from "@/components/home/seamless-loop";
-import { WatchLink } from "@/components/movie/watch-link";
 import type { CoverReelEntry } from "@/data/cover-reel";
 import { watchPath } from "@/lib/movie-path";
 
@@ -11,15 +10,15 @@ import { watchPath } from "@/lib/movie-path";
  * crossfade loop fades in over it only while the card is on screen and motion is
  * allowed. preload="none" + a lazily attached src keep lite/reduced-motion
  * readers and save-data connections on the still poster — no video bytes. */
-type PreviewAction = { offline?: boolean; onRead?: (film: CoverReelEntry) => void };
-function ReelCard({ film, motion, index, onRead, offline }: PreviewAction & { film: CoverReelEntry; motion: boolean; index: number }) {
+type PreviewAction = { onRead?: (film: CoverReelEntry) => void };
+function ReelCard({ film, motion, index, onRead }: PreviewAction & { film: CoverReelEntry; motion: boolean; index: number }) {
   const watchHref = film.href ? watchPath(film.slug) : null;
   const cardRef = useRef<HTMLLIElement>(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {
     const node = cardRef.current;
     if (!node || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(entries => setInView(entries[0].isIntersecting), { threshold: 0.55 });
+    const observer = new IntersectionObserver(entries => setInView(entries[0].intersectionRatio >= 0.55), { threshold: 0.55 });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
@@ -40,37 +39,34 @@ function ReelCard({ film, motion, index, onRead, offline }: PreviewAction & { fi
     <span className="coverReelCaption">
       <span className="coverReelTitle">
         <strong>{film.title}</strong>
-        {/* РЕД.56 — honest availability at a glance (SUPER MAX candidates VERNIER H1 /
-            OCTANT V1): the published flagship states «Опубликовано» beside its action,
-            the pair of the draft's «В разработке». Public card status only — the reel
-            stays minimal (homepage-audit D03 allows status, never teaser/analysis). */}
-        <span className="coverReelMeta">
+        {film.slug !== "announcement" && <span className="coverReelMeta">
           <small>{film.year}</small>
-          {film.href
-            ? <small className="coverReelAvailability" data-state="published">{film.statusLabel}</small>
-            : null}
-        </span>
+          {film.href ? <small className="coverReelAvailability" data-state="published">{film.statusLabel}</small>
+            : film.parallel?.essay && onRead ? <small>Черновик</small> : null}
+        </span>}
       </span>
-      {film.href
-        ? <span className="coverReelCta">{watchHref ? (offline ? "Читать первую главу" : "Читать статью") : "Открыть разбор"}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg></span>
+      {watchHref || (film.parallel?.essay && onRead)
+        ? <span className="coverReelCta">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l13-8Z" /></svg>
+            {watchHref ? "Разбор по сценам" : "Первая гонка"}
+          </span>
         : <span className="coverReelStatus">{film.statusLabel}</span>}
     </span>
   </>;
-  return <li ref={cardRef} className="coverReelCard" data-watch={watchHref ? true : undefined}>
+  return <li ref={cardRef} className="coverReelCard">
     {film.href
-      ? <Link className="coverReelLink filmRow" href={film.href}>{body}</Link>
+      ? <Link className="coverReelLink filmRow" href={watchHref ?? film.href} prefetch={false}>{body}</Link>
       : film.parallel?.essay && onRead
         ? <button type="button" className="coverReelLink filmRow" data-upcoming="true"
             onClick={() => onRead(film)}>{body}<span className="visuallyHidden">Открыть черновик разбора</span></button>
       : <div className="coverReelLink filmRow" data-upcoming="true" role="group" aria-label={`${film.title} (${film.year}) — ${film.statusLabel.toLowerCase()}`}>{body}</div>}
-    {watchHref ? <WatchLink href={watchHref} title={film.title} /> : null}
   </li>;
 }
 
 /** The journal’s film selection: a 2.39:1 reel of animated covers. Desktop
  * scrolls (buttons or wheel), mobile swipes; scroll-snap keeps cards aligned.
  * Posters render without scripting, so the choice survives a no-JS reader. */
-export function CoverReel({ films, motion, onRead, offline }: PreviewAction & { films: CoverReelEntry[]; motion: boolean }) {
+export function CoverReel({ films, motion, onRead }: PreviewAction & { films: CoverReelEntry[]; motion: boolean }) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
   const updateEdges = useCallback(() => {
@@ -106,7 +102,7 @@ export function CoverReel({ films, motion, onRead, offline }: PreviewAction & { 
   }
   return <section className="coverReel" aria-label="Выбор фильма — оживлённые обложки">
     <div className="coverReelHead">
-      <h2 className="coverReelKicker"><span aria-hidden="true" />Статьи о фильмах</h2>
+      <h2 className="coverReelKicker"><span aria-hidden="true" />Разборы по сценам</h2>
       {films.length > 1 && <div className="coverReelNav">
         <button type="button" tabIndex={-1} aria-label="Предыдущая обложка" disabled={edges.start} onClick={() => nudge(-1)}>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 5-5-5 5-5" /></svg>
@@ -118,7 +114,7 @@ export function CoverReel({ films, motion, onRead, offline }: PreviewAction & { 
     </div>
     <ul ref={trackRef} className="coverReelTrack" tabIndex={-1} onScroll={updateEdges}
       aria-label="Обложки фильмов — листайте стрелками или свайпом">
-      {films.map((film, index) => <ReelCard offline={offline} onRead={onRead} key={film.slug} film={film} motion={motion} index={index} />)}
+      {films.map((film, index) => <ReelCard onRead={onRead} key={film.slug} film={film} motion={motion} index={index} />)}
     </ul>
   </section>;
 }

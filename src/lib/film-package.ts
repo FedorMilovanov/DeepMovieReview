@@ -109,6 +109,8 @@ export type EvidenceReviewBasis = {
 };
 
 export type EvidenceRecord = {
+  /** Optional plain-language caption. Keep the underlying observation for verification. */
+  readerText?: string;
   id: string;
   label: string;
   observation: string;

@@ -274,7 +274,7 @@ export function projectSceneStudy(
         : evidence.basis.outcome === "pending"
           ? "pending"
           : "recorded",
-      observation: evidence.observation,
+      observation: evidence.readerText ?? evidence.observation,
       basis: evidence.basis,
       articleBlockId: beat.articleBlockId,
       delta: beat.delta,

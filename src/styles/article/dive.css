@@ -1,18 +1,17 @@
 /* DIVE: an optional cinematic research chamber. No film-specific selectors. */
 .diveEntry {
   position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  gap: var(--space-4); align-items: center; padding: var(--space-5);
-  overflow: hidden; border: 1px solid var(--stroke-warm); border-radius: var(--radius-panel);
-  background: var(--instrument-base); color: #f0eee7;
+  gap: var(--space-4); align-items: center; padding: clamp(1rem, 3vw, 2rem);
+  margin-block: 2rem;
+  background: radial-gradient(ellipse at 22% 50%, #20374a, transparent 56%), #0b1118;
+  color: #f0eee7;
 }
 .diveEntryCopy { display: grid; gap: var(--space-3); position: relative; min-width: 0; }
 .diveEntryCopy h3 { font-family: var(--font-display); font-size: var(--type-display-3); line-height: 1.2; margin: 0; }
 .diveEntryCopy p { margin: 0; line-height: 1.6; }
 .diveEntryCopy small, .diveFoot { color: #b7b7b7; font-size: .75rem; line-height: 1.5; }
 .diveEyebrow { font-family: var(--font-meta); font-size: .72rem; color: #e0c49a; letter-spacing: .11em; text-transform: uppercase; }
-.diveEntryOrb { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
-.diveEntryOrb svg { width:min(100%,180px); height:auto; color:#e0c49a; }
-.diveEntryOrb span { position:absolute; bottom:6%; left:6%; font:.75rem var(--font-meta); color:#e0c49a; letter-spacing:.16em; }
+.diveProp img { display:block; width:100%; height:auto; }
 .diveEntryAction svg { width:22px; height:22px; flex:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
 .diveEntryAction, .divePrimary, .diveChoice, .diveBranch, .diveSortButton, .diveExit, .diveBack {
   min-height: 44px; cursor: pointer; border: 1px solid var(--instrument-line-strong); border-radius: 5px;
@@ -79,7 +78,7 @@ html:has(.diveDialog[open]) { overflow: hidden; }
 @keyframes diveRoomArrival { from { opacity: .15; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
 @media (max-width: 760px) {
   .diveEntry { grid-template-columns: 1fr; padding: var(--space-4); }
-  .diveEntryOrb { width: 100px; justify-self: start; }
+  .diveProp { width:min(80%, 16rem);justify-self:center; }
   .diveDialog { width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; margin: 0; }
   .diveDialogBar { padding-top: max(.8rem, env(safe-area-inset-top)); }
   .diveJourney { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
@@ -144,9 +143,7 @@ html:has(.diveDialog[open]) { overflow: hidden; }
 }
 
 @media (max-width:760px) {
- .diveEntryOrb { width:76px; }
  .diveEntry { gap:.7rem; }
- .diveEntryOrb span { font-size:.65rem; }
 }
 @media (forced-colors:active) {
  .diveEntryAction,.divePrimary,.diveEntryAction:hover,.divePrimary:not(:disabled):hover { color:ButtonText; background:ButtonFace; border-color:ButtonText; box-shadow:none; }

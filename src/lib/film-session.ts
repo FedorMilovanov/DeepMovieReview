@@ -226,7 +226,7 @@ function resolveEvidence(
     if (!canRevealSpoiler(level, record.spoilerLevel)) {
       fail(`${context} cites evidence "${id}" that the current spoiler level cannot reveal.`);
     }
-    return { id: record.id, label: record.label, observation: record.observation };
+    return { id: record.id, label: record.label, observation: record.readerText ?? record.observation };
   });
 }
 

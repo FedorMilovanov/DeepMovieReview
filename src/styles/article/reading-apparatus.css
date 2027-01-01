@@ -292,7 +292,21 @@
  .articleVerdictGrid dd { color:var(--instrument-text); margin-top:.6rem; }
  .articleModuleLink { color:var(--instrument-ice); letter-spacing:0; text-transform:none; min-height:44px; }
  .articleShell .articleTitle,.articleShell .articleSectionHead h2 { text-transform:none; }
- .articleSceneStill figcaption { background:var(--instrument-base); padding:.75rem .85rem; border:1px solid var(--instrument-line); border-top:0; color:var(--instrument-muted); font-size:.76rem; letter-spacing:0; }
+ .articleSceneStill figcaption {padding:.7rem 0 0;gap:0;font:400 .93rem/1.55 var(--font-body);}
+ .frameCredit summary {
+   display:flex;
+   gap:.55rem;
+   width:fit-content;
+   align-items:center;
+   min-height:44px;
+   cursor:pointer;
+   color:var(--instrument-gold);
+ }
+ .frameCredit summary svg {width:1.1rem;height:1.1rem;}
+ .frameCredit summary::after {content:"";width:.44rem;height:.44rem;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);}
+ .frameCredit[open] summary::after {transform:rotate(225deg);}
+ .frameCredit summary:focus-visible {outline:2px solid currentColor}
+ .frameCredit small {display:block;margin-block:.6em}
  .articleSceneStill figcaption > span { color:var(--instrument-text); }
  .articleSceneStill figcaption small { color:var(--instrument-muted); }
 }

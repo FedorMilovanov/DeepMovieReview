@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
 import { FilmSelection, useReel } from "@/components/home/film-selection";
 import { focusAnchor as focusJournal } from "./focus-anchor";
+import { IssueShelf } from "./issue-shelf";
 import { Prologue } from "./prologue";
 import type { ObservatoryArtwork } from "@/data/observatory-artwork";
 import { FirstAct } from "./first-act";
@@ -115,14 +116,18 @@ export function ObservatoryHero({
   const inView = visible && documentVisible;
   useEffect(() => {
     if (!root.current || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= 0.1),
-      { threshold: [0, 0.1] });
-    observer.observe(root.current);
+    // Loading the 3D scene while just the top of the studio is visible
+    // competes with the two films playing directly above it.
+    const table = root.current.querySelector(".boothTable") ?? root.current;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= 0.4),
+      { threshold: [0, 0.4] });
+    observer.observe(table);
     return () => observer.disconnect();
-  }, []);
+  }, [current?.slug]);
   return (
     <>
-      <Prologue artwork={artwork} motion={motion && documentVisible} covered={!!(people || linked || reading)} />
+      <Prologue artwork={artwork} motion={motion && documentVisible} covered={!!(people || linked || reading)} articles={!preview} />
+      <FilmSelection offline={!!preview} onRead={openEssay} films={reel} motion={motion && documentVisible} />
       <section
         ref={root}
         className="observatoryHero"
@@ -217,7 +222,7 @@ export function ObservatoryHero({
                 <Link className="observatoryCta" href="#films" onClick={focusJournal}>
                   Выбрать фильм
                   <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <path d="M10 3v14m-6-6 6 6 6-6" />
+                    <path d="M10 17V3m-6 6 6-6 6 6" />
                   </svg>
                 </Link>
               )}
@@ -229,8 +234,8 @@ export function ObservatoryHero({
         <FirstAct film={reading} offline={!!preview} close={closeEssay} onPeople={setPeople}
           view={essay.view} select={(view) => openEssay(reading, view)} />
       )}
+      {!preview && <IssueShelf announce={false} />}
       {hydrated && <Dilemma films={choices} onSelect={setDestination} />}
-      <FilmSelection offline={!!preview} onRead={openEssay} films={reel} motion={motion && documentVisible} />
       <Parallel films={reel} offline={!!preview} onPeople={setPeople} onStory={film => {
         selectFilm(film);
         setDestination({ slug: film.slug, key: "friend", moment: 0, side: 0 });

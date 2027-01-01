@@ -116,7 +116,7 @@ export function project(level: SpoilerLevel, stills = filmStillsServable()) {
           title: e.label,
           caption: captions[e.id],
           time: formatTimecode(e.timestampSeconds),
-          observation: e.observation,
+          observation: e.readerText ?? e.observation,
           material: evidenceBasisMaterialLabels[basis.material],
           outcome: evidenceBasisOutcomeLabels[basis.outcome],
           approximate: !!basis.windowApproximate || !!still,

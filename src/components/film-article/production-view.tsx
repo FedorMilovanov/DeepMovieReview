@@ -38,7 +38,7 @@ type ProductionLookup = {
 function SourceRefs({ ids, lookup }: { ids: string[]; lookup: ProductionLookup }) {
   if (ids.length === 0) return null;
   return (
-    <span className="productionRefs" role="group" aria-label="Источники в реестре">
+    <span className="productionRefs" role="group" aria-label="Источники">
       {ids.map((id) => {
         const source = lookup.sources.get(id);
         const number = lookup.sourceNumbers.get(id);
@@ -53,38 +53,25 @@ function SourceRefs({ ids, lookup }: { ids: string[]; lookup: ProductionLookup }
   );
 }
 
-const claimStatusLabels: Record<ProductionClaim["status"], string> = {
-  CONFIRMED: "в реестре: подтверждено",
-  DISPUTED: "в реестре: оспаривается",
-  UNVERIFIED: "в реестре: не проверено",
-};
-
-function ParagraphClaims({ ids, lookup }: { ids?: string[]; lookup: ProductionLookup }) {
-  const claims = (ids ?? []).flatMap((id) => {
-    const claim = lookup.claims.get(id);
-    return claim ? [claim] : [];
-  });
-  if (!claims.length) return null;
-  return (
-    <details className="productionParagraphClaims">
-      <summary>На чём основан вывод</summary>
-      <ul>
-        {claims.map((claim) => (
-          <li key={claim.id}>
-            <span>{claim.text}</span>
-            <small>{claimStatusLabels[claim.status]}</small>
-            <SourceRefs ids={claim.sourceIds} lookup={lookup} />
-          </li>
-        ))}
-      </ul>
-    </details>
-  );
+function ParagraphSources({ ids, lookup }: { ids?: string[]; lookup: ProductionLookup }) {
+  const sources = [...new Set((ids ?? []).flatMap(id => lookup.claims.get(id)?.sourceIds ?? []))];
+  if (!sources.length) return null;
+  return <span className="productionRefs">
+    {sources.map(id => {
+      const source = lookup.sources.get(id);
+      const number = lookup.sourceNumbers.get(id);
+      if (!source || number === undefined) return null;
+      const label = `${source.publisher} · ${source.label}`;
+      return <a key={id} href={`#source-${id}`} className="textRef" title={label}
+        aria-label={`[${number}] ${label}`}>[{number}]</a>;
+    })}
+  </span>;
 }
 
 function ProductionBlockView({ block, lookup }: { block: ProductionBlock; lookup: ProductionLookup }) {
   switch (block.kind) {
     case "paragraph":
-      return <div className="productionParagraph"><p className="articleParagraph">{block.text}</p><ParagraphClaims ids={block.claimIds} lookup={lookup} /></div>;
+      return <div className="productionParagraph"><p className="articleParagraph">{block.text}<ParagraphSources ids={block.claimIds} lookup={lookup} /></p></div>;
     case "subhead":
       return <h3 className="articleSubhead">{block.text}</h3>;
     case "pullquote":

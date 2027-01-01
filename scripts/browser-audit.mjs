@@ -594,8 +594,8 @@ try {
     assertCheck("published home: the hero states the journal thesis", publishedHome.title.length > 0, publishedHome);
     assertCheck("published home: the hero sends the reader to the journal", publishedHome.cta === "#films" && publishedHome.journal, publishedHome);
     assertCheck(
-      "published home: the journal opens the film page",
-      /^\/films\/[a-z0-9-]+$/.test(publishedHome.cardHref ?? "") && /опубликовано/i.test(publishedHome.cardCopy),
+      "published home: the video opens the scene reader",
+      /^\/films\/[a-z0-9-]+\/watch$/.test(publishedHome.cardHref ?? "") && /опубликовано/i.test(publishedHome.cardCopy),
       publishedHome,
     );
     assertCheck("published home: the analysed material follows the hero", publishedHome.lensesAfterHero, publishedHome);

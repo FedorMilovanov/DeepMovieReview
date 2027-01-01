@@ -251,14 +251,16 @@ for (const name of selected) {
             await wrap.evaluate(el => { el.scrollLeft = 0; });
           }
           if (route.endsWith("/making")) {
-            const claims = page.locator(".productionParagraphClaims").first();
-            await claims.locator("summary").focus();
+            const citation = page.locator(".productionParagraph a.textRef").first();
+            await citation.focus();
             await page.keyboard.press("Enter");
-            assert.ok(await claims.evaluate(el => el.open), "paragraph sources open by keyboard");
-            assert.ok(await claims.locator("a").first().isVisible(), "claim has a reachable source");
-            await scan("production-claim-open", ".productionParagraphClaims");
-            await claims.locator("summary").focus();
-            await page.keyboard.press("Enter");
+            const note = page.locator("dialog.readingNote[open]");
+            await note.waitFor();
+            assert.ok(await note.locator('a[href^="https:"]').first().isVisible(), "the original is reachable");
+            await scan("production-claim-open", ".readingNote[open]");
+            await page.keyboard.press("Escape");
+            await note.waitFor({ state: "hidden" });
+            assert.ok(await citation.evaluate(el => el === document.activeElement));
           }
 
           if (route === "/") {

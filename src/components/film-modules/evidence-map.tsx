@@ -153,7 +153,7 @@ function EvidenceCard({
         ) : null}
       </div>
       <h3>{record.label}</h3>
-      <p>{record.observation}</p>
+      <p>{record.readerText ?? record.observation}</p>
       <EvidenceBasisLine basis={record.basis} />
       <dl className="evidenceMapMeta">
         {scene ? <div><dt>Сцена</dt><dd>{scene.shortLabel}</dd></div> : null}
@@ -358,7 +358,7 @@ function EvidenceRegister({
                 >
                   <th scope="row">
                     <span data-note-title>{record.label}</span>
-                    <p data-note-body className="evidenceRegisterObservation">{record.observation}</p>
+                    <p data-note-body className="evidenceRegisterObservation">{record.readerText ?? record.observation}</p>
                     <div className="evidenceRegisterMobileMeta">
                       <span>Таймкод: {record.timestampSeconds === undefined ? "—" : formatTimecode(record.timestampSeconds)}</span>
                       <span>Сцена: {scene ? <a href={`#scene-${scene.id}`}>{scene.shortLabel}</a> : "—"}</span>
