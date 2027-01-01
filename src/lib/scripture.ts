@@ -16,6 +16,7 @@ export const chapters = {
 export type Passage = {
   ref: `${keyof typeof chapters}:${string}`;
   context: string;
+  contextRefs?: readonly Passage["ref"][];
   application: string;
 };
 

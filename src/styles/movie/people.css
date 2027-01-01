@@ -565,7 +565,7 @@ body dialog.encounters .storyTrack button {
   font-size: clamp(0.79rem, 1.3vw, 0.92rem);
   color: #bfced1;
 }
-body dialog.encounters .storyTrack time {
+body dialog.encounters .storyTrack .beatNumber {
   display: block;
   position: relative;
   width: 100%;
@@ -579,7 +579,7 @@ body dialog.encounters .storyTrack button {
   justify-content: stretch;
   grid-template-columns: 100%;
 }
-body dialog.encounters .storyTrack time::before {
+body dialog.encounters .storyTrack .beatNumber::before {
   content: "";
   position: absolute;
   bottom: 0;
@@ -588,7 +588,7 @@ body dialog.encounters .storyTrack time::before {
   height: 1px;
   background: var(--rule);
 }
-body dialog.encounters .storyTrack [aria-pressed="true"] time::after {
+body dialog.encounters .storyTrack [aria-pressed="true"] .beatNumber::after {
   content: "";
   position: absolute;
   bottom: -3px;
@@ -601,7 +601,7 @@ body dialog.encounters .storyTrack [aria-pressed="true"] time::after {
 body dialog.encounters .storyTrack button:is(:hover, [aria-pressed="true"]) {
   color: var(--honey);
 }
-body dialog.encounters .storyTrack button:is(:hover, [aria-pressed="true"]) time::before {
+body dialog.encounters .storyTrack button:is(:hover, [aria-pressed="true"]) .beatNumber::before {
   background: currentColor;
 }
 body dialog.encounters .firstLook,
@@ -641,6 +641,16 @@ body dialog.encounters .readingNote {
 }
 body dialog.encounters .readingNote .scriptureLink {
   color: var(--frost);
+}
+body dialog.encounters .readingNote p .scriptureLink {
+  display: inline;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+body dialog.encounters .endingInvite button {
+  color: var(--frost);
+  margin-top: 6px;
 }
 body dialog.encounters .readingNote .application {
   font:
@@ -683,4 +693,58 @@ body dialog.encounters .storyInvite button {
   body dialog.encounters .storyTrack button {
     font-size: 0.76rem;
   }
+}
+
+body dialog.encounters .studyGate {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: clamp(32px, 7vw, 88px) 0;
+}
+body dialog.encounters .studyGate > button {
+  display: block;
+  margin-top: 15px;
+  color: var(--honey);
+}
+body dialog.encounters .studyGate > button:first-of-type {
+  padding: 10px 24px;
+  border-radius: 30px;
+  background: var(--brass, #f1ce97);
+  color: #141d22;
+}
+body dialog.encounters .studyGate > p:not(.castEyebrow) {
+  color: #d3dddf;
+  line-height: 1.65;
+  margin: 14px 0 24px;
+}
+body dialog.encounters .studyLink {
+  font: 400 0.84rem/1.5 var(--font-body);
+  border-top: 1px solid var(--rule);
+}
+body dialog.encounters .studyLink button {
+  color: var(--frost);
+}
+body dialog.encounters .studyLink input {
+  display: block;
+  margin: 8px 0;
+  border: 1px solid var(--rule);
+  background: transparent;
+  padding: 9px;
+  width: 100%;
+}
+body dialog.encounters .twoCases {
+  color: #dfeced;
+  padding-bottom: 20px;
+}
+body dialog.encounters .twoCases h3 {
+  font: 500 1.62rem/1.1 var(--serif);
+  color: var(--honey);
+  margin-bottom: 0.5em;
+}
+body dialog.encounters .twoCases p,
+body dialog.encounters .memoryNote details p {
+  font: 400 1.04rem/1.6 Georgia, serif;
+  margin-bottom: 0.7em;
+}
+body dialog.encounters .memoryNote > button {
+  color: var(--honey);
 }

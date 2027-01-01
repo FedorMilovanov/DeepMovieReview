@@ -30,7 +30,8 @@ import {
   projectFilmInvestigationEntryForSlug,
   projectFilmInvestigationForSlug,
 } from "../src/data/investigation-registry";
-import { SPOILER_LEVELS } from "../src/lib/spoilers";
+import { filterBySpoilerLevel, SPOILER_LEVELS } from "../src/lib/spoilers";
+import { projectFilmModules } from "../src/lib/film-module-projection";
 import { productionClaimValidationMap } from "../src/lib/film-investigation-integrity";
 import { validateFilmPackage, type FilmPackageValidationOptions } from "../src/lib/film-package-integrity";
 import {
@@ -1081,6 +1082,44 @@ test("Wave 3: investigation-registry provides zero-hardcode route projection and
   assert.equal(isMoralSynthesisMechanic(finish), true);
   if (isMoralSynthesisMechanic(finish)) {
     assert.deepEqual(finish.biblicalSynthesis?.scriptureRefs, ["Римлянам 12:17–21", "Римлянам 13:1–4"]);
+  }
+});
+
+test("Film 002 keeps later events out of earlier summaries, evidence and DIVE prose", () => {
+  const pkg = theFastAndTheFuriousDraftPackage;
+  for (const level of SPOILER_LEVELS) {
+    const investigation = projectFilmInvestigation(pkg, level);
+    assert.ok(investigation);
+    const modules = projectFilmModules(pkg.modules, level);
+    const evidence = filterBySpoilerLevel(pkg.evidence ?? [], level);
+    const scenes = filterBySpoilerLevel(pkg.scenes ?? [], level);
+    const payload = JSON.stringify({ film: pkg.film, investigation, modules, evidence, scenes });
+
+    if (level === "NONE" || level === "MINOR") {
+      assert.doesNotMatch(payload, /ff-ev-(?:father|quarter|racewars|reveal)|гаечн|после тюрьмы/i);
+      assert.doesNotMatch(payload, /ставка Джесси|как у Джесси|десять секунд, когда я свободен/i);
+    }
+    if (level === "ENDING" || level === "FULL") {
+      assert.match(payload, /ff-rel-keys/);
+      assert.match(payload, /ff-ev-jesse/);
+      continue;
+    }
+
+    // Locked act slugs are navigation metadata. Prose must not describe
+    // the final choice, the shooting or the outcome of the pursuit.
+    assert.doesNotMatch(payload, /ff-(?:ev|sc)-(?:keys|jesse|chase|racetwins)|ff-rel-keys|03 \/ KEYS/);
+    assert.doesNotMatch(payload, /ключ(?:ами|ей|и)(?![а-яё])|отпущение виновного|нарушивший закон ради друга/i);
+    assert.doesNotMatch(payload, /гибел[ьи] Джесси|смерть Джесси|Джесси (?:погиб|мёртв)|убивает младшего/i);
+    assert.doesNotMatch(payload, /по двору Торетто|телом Трана/i);
+
+    if (level === "MAJOR") {
+      const relation = modules.find((m) => m.id === "ff-mod-relationship");
+      assert.ok(relation && relation.kind === "relationship");
+      assert.deepEqual(
+        relation.events.map((event) => event.id),
+        ["ff-rel-entry", "ff-rel-rescue", "ff-rel-garage", "ff-rel-reveal"],
+      );
+    }
   }
 });
 

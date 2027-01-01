@@ -2,15 +2,15 @@ import { getFilmPackageBySlug } from "@/data/film-registry";
 import { projectFilmModules } from "@/lib/film-module-projection";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import { SCREENING_SLUG } from "@/lib/movie-path";
-import { friendship, homeMeetings, raceMeetings } from "./meetings";
+import { loyalty, homeMeetings, raceMeetings } from "./meetings";
 import { formatTimecode } from "@/lib/timecode";
 import { portraits } from "./portraits";
 
 // Keep the draft key, all late material and the joins on the server. An
 // alternative film is a new reading with its own disclosure boundary.
 const films = [
-  { slug: SCREENING_SLUG, prefix: "truman", meetings: homeMeetings },
-  { slug: "the-fast-and-the-furious", prefix: "ff", meetings: raceMeetings },
+  { slug: SCREENING_SLUG, prefix: "truman", meetings: homeMeetings, story: loyalty.bridge },
+  { slug: "the-fast-and-the-furious", prefix: "ff", meetings: raceMeetings, story: loyalty.garage },
 ];
 
 function available(slug: string, preview: boolean) {
@@ -68,24 +68,30 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
       passage: m.passage,
       refs: m.refs.map((s) => check(item.prefix + "-ev-" + s)),
     }));
-  const relationship = modules.find((m) => m.kind === "relationship" && m.id === "truman-mod-friendship");
+  const { module: moduleId, beats, ...invitation } = item.story;
+  const relationship = modules.find((m) => m.kind === "relationship" && m.id === moduleId);
   const episode = encounters.find((m) => m.key === "friend");
-  // The early shot on its own is MINOR. The arc, including its participants,
-  // is protected by the relationship's own MAJOR boundary.
+  // Both the characters and the relationship need to be visible. A single
+  // early act of kindness does not authorise the whole arc.
   const moments =
     relationship?.kind === "relationship" && episode
-      ? friendship.map((beat) => {
+      ? beats.map((beat, index) => {
+          if (!episode.sides.every((s) => s.id && relationship.participantCharacterIds?.includes(s.id)))
+            throw Error("Mismatched relationship: " + moduleId);
           const event = relationship.events.find((e) => e.id === beat.id);
-          const refs = event?.support?.evidenceIds?.map(check);
+          if (!event || !canRevealSpoiler(level, event.spoilerLevel))
+            throw Error("Event outside the selected reading: " + beat.id);
+          const refs = event.support?.evidenceIds?.map(check);
           if (!refs?.length) throw Error("No permitted event: " + beat.id);
           const seconds = Math.min(
             ...refs.map((id) => pkg.evidence!.find((e) => e.id === id)!.timestampSeconds ?? Infinity),
           );
-          if (!Number.isFinite(seconds)) throw Error("Untimed event: " + beat.id);
+          if (!provisional && !Number.isFinite(seconds)) throw Error("Untimed event: " + beat.id);
           const alternate = "sides" in beat ? beat : undefined;
           return {
             label: beat.label,
-            time: formatTimecode(seconds).replace(/^00:/, ""),
+            time: provisional ? null : formatTimecode(seconds).replace(/^00:/, ""),
+            ordinal: "0" + (index + 1),
             title: alternate?.title ?? episode.title,
             question: alternate?.question ?? episode.question,
             lead: alternate?.lead ?? episode.lead,
@@ -109,8 +115,9 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
     provisional,
     people,
     moments,
-    storyLevel:
-      item.slug === SCREENING_SLUG ? item.meetings.find((m) => m.key === "friend")?.level : undefined,
+    story: moments ? invitation : undefined,
+    storyLevel: item.meetings.find((m) => m.key === "friend")?.level,
+    levels: Object.fromEntries(item.meetings.map((m) => [m.key, m.level] as const)),
     encounters,
     records,
     partner:

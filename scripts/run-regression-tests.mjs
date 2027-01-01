@@ -37,6 +37,7 @@ try {
       buildDir + "/tests/preview-cover-reel-gate.test.js",
       buildDir + "/tests/movie-screen.test.js",
       buildDir + "/tests/movie-people.test.js",
+      buildDir + "/tests/movie-bookmark.test.js",
     ]);
   }
 } finally {

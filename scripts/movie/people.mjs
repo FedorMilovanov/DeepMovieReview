@@ -205,7 +205,7 @@ try {
     await ready();
     assert.match(await dialog.innerText(), /Мэрил/);
     await chairs.last().click();
-    await p.locator(".allPeople button").click();
+    await p.locator(".allPeople > button").click();
     await p.locator(".portraitPage").waitFor();
     await p.locator(".portraitMoves button").filter({ hasText: "К сцене" }).click();
     await p.locator(".hall[data-part='3'] .art[data-look='2']").waitFor();

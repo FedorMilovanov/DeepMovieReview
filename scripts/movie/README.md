@@ -2,6 +2,16 @@
 
 [Замысел MOVIE и находки из архивных веток](INTENT.md) covers the original 62 directions, editorial decisions and remaining gaps. Contains spoilers.
 
+## Атлас дилемм
+
+The first entry, `/#loyalty`, starts with a question about loyalty. Pick **Поступок**, **Тайна** or **Цена** to change both the illustrations and the two prompts. These illustrations share a vanishing point and are original interpretations. The source notes refer to the events in the film. The public build offers only the published case. The gated preview also includes the draft about Brian and Dom, with episode numbers pending verification against a specific cut.
+
+Enter at any moment. Choose an impression in the first episode and return to it in the third. Compare the same question in the other film and go back. Each film keeps its own answer until the conversation closes. **Кому служит тот, у кого есть власть?** offers a separately confirmed final scene. The reading on Romans connects the end of chapter 12 with the beginning of chapter 13. Both links lead to full chapters.
+
+**Ссылка на этот разбор** produces a location for a meeting, viewpoint or portrait. A fresh visit first requests the safe edition. Preview access, spoiler consent and personal choices never travel in the address. In the private HTML, append the supplied fragment to the address of the open file.
+
+Run `node scripts/movie/dilemma.mjs` with the same server and preview flags as the character checks below. Set `MOVIE_WIDTH` to 320, 390, 667, 1024 or 1440. Use `--offline` after regenerating the private export. Use `--gpu` to require WebGL in the conversation.
+
 ## Герои и выбор
 
 The studio opens a conversation without revealing the ending. Pick a chair or its caption. Each position changes what the reader knows and which question is at stake. The centre light restores the two-shot. Selected viewpoints have a short Scripture reading. Try **Место в зале → Друг** for the promise, or **Как меняется доверие?** in the opening conversation for three moments of friendship. The kitchen intentionally leaves the question open. A portrait may carry an editorial application and a link to the full chapter. No portrait requires a verse. The late portrait directory is also available from the closing montage. Follow someone back to their own scene or to the other person. Back keeps the selected perspective. Escape returns to the underlying reading.

@@ -6,6 +6,8 @@ import { useExperienceQuality } from "@/components/experience/experience-quality
 import { FilmSelection, useReel } from "@/components/home/film-selection";
 import { FirstAct } from "./first-act";
 import { Parallel } from "./parallel";
+import { Dilemma } from "./dilemma";
+import { parseStudyHash, type StudyBookmark } from "@/lib/movie/bookmark";
 import { People } from "@/components/movie/people";
 import { useHydrated } from "@/lib/use-hydrated";
 import type { CoverReelEntry } from "@/data/cover-reel";
@@ -45,7 +47,30 @@ export function ObservatoryHero({
 }) {
   const [reading, setReading] = useState<CoverReelEntry | null>(null);
   const [people, setPeople] = useState<string | null>(null);
+  const [destination, setDestination] = useState<StudyBookmark | null>(null);
   const reel = useReel(films, preview);
+  // A hash is a location, never consent. Wait for the gated reel before
+  // resolving a private title. Invalid links cannot trigger a draft request.
+  useEffect(() => {
+    function locate() {
+      if (location.hash === "#loyalty") document.getElementById("loyalty")?.scrollIntoView();
+      setDestination(parseStudyHash(location.hash));
+    }
+    const start = requestAnimationFrame(locate);
+    window.addEventListener("hashchange", locate);
+    return () => {
+      cancelAnimationFrame(start);
+      window.removeEventListener("hashchange", locate);
+    };
+  }, []);
+  const linked = destination && reel.some((f) => f.slug === destination.slug && f.parallel)
+    ? destination : undefined;
+  function dismiss() {
+    if (location.hash.startsWith("#study/"))
+      history.replaceState(history.state, "", location.pathname + location.search);
+    setDestination(null);
+    setPeople(null);
+  }
   const choices = reel.filter((f) => f.slug === issue?.slug || f.parallel?.instrument === "dial");
   const [slug, setSlug] = useState(issue?.slug);
   const current = choices.find((f) => f.slug === slug) ?? choices[0];
@@ -176,7 +201,7 @@ export function ObservatoryHero({
               film={issue}
               racing={racing}
               prints={prints}
-              visible={inView && !people}
+              visible={inView && !people && !linked}
               onPose={(object, detail) => setPose({ object, detail })}
             />
           )}
@@ -225,9 +250,12 @@ export function ObservatoryHero({
       {reading && (
         <FirstAct film={reading} offline={!!preview} close={() => setReading(null)} onPeople={setPeople} />
       )}
+      {hydrated && <Dilemma films={choices} onSelect={setDestination} />}
       <FilmSelection onRead={setReading} films={reel} motion={motion && documentVisible} />
       <Parallel films={reel} offline={!!preview} onPeople={setPeople} />
-      {people && <People slug={people} close={() => setPeople(null)} />}
+      {linked ? (
+        <People key={JSON.stringify(linked)} slug={linked.slug} close={dismiss} destination={linked} />
+      ) : people && <People slug={people} close={dismiss} />}
     </>
   );
 }

@@ -47,9 +47,10 @@ for (const [slug, count] of [
         assert(canRevealSpoiler(l, e.spoilerLevel));
         assert(canRevealSpoiler(l, scene.spoilerLevel));
       }
-      assert.equal(
-        data.encounters.length,
-        (slug === film ? [1, 3, 5, 6, 6] : [1, 3, 4, 5, 5])[SPOILER_LEVELS.indexOf(l)],
+      assert.equal(data.encounters.length, [1, 3, 5, 6, 6][SPOILER_LEVELS.indexOf(l)]);
+      assert.deepEqual(
+        data.encounters.map((m) => m.key),
+        Object.keys(data.levels).filter((key) => canRevealSpoiler(l, data.levels[key])),
       );
       for (const m of data.encounters) {
         assert.equal(m.sides.length, 2);
@@ -103,41 +104,89 @@ test("a draft profile must not disclose what happens in the final act", () => {
   );
   const dom = cast.find((c) => c.id === "ff-ch-dom")!;
   assert(!("arcSummary" in dom));
+  const study = projectPeople(draft, "MAJOR", true)!;
+  assert.doesNotMatch(JSON.stringify([dom, study]), /ff-ev-keys|ff-rel-keys|ключи|вместо ареста|Римлянам 13/i);
+  assert(!study.encounters.some((m) => m.key === "power"));
+  const ending = projectPeople(draft, "ENDING", true)!;
+  assert(ending.encounters.find((m) => m.key === "power")?.refs.includes("ff-ev-keys"));
+  assert.deepEqual(ending.moments, study.moments);
   const mia = cast.find((c) => c.id === "ff-ch-mia")!;
   assert.doesNotMatch(mia.fears ?? "", /гибел|смерт|убийств/i);
 });
 
-test("a friendship is a reading of three evidenced events, after permission only", () => {
-  for (const l of SPOILER_LEVELS) {
-    const study = projectPeople(film, l, false)!;
-    if (!canRevealSpoiler(l, "MAJOR")) {
-      assert.equal(study.moments, undefined);
-      assert.doesNotMatch(JSON.stringify(study), /Марлон|Обещание|truman-ev-marlon|обнимает отца/);
-      continue;
-    }
-    const moments = study.moments!;
-    assert.deepEqual(
-      moments.map((m) => m.time),
-      ["09:47", "57:39", "59:51"],
-    );
-    assert.deepEqual(
-      moments.map((m) => m.refs.length),
-      [1, 2, 1],
-    );
-    assert.deepEqual(
-      moments.map((m) => m.passage?.ref),
-      [undefined, "Ефесянам 4:20–25", undefined],
-    );
-    for (const m of moments) {
-      assert(m.refs.every((ref) => study.records[ref]));
-      assert.deepEqual(
-        m.sides.map((s) => s.id),
-        ["truman-ch-truman", "truman-ch-marlon"],
-      );
-    }
+test("Jesse's wager stays separate from the cross-film friendship", () => {
+  const truman = projectPeople(film, "MAJOR", true)!;
+  const fast = projectPeople(draft, "MAJOR", true)!;
+  assert.deepEqual(truman.partner?.levels, fast.levels);
+  assert.deepEqual(fast.partner?.levels, truman.levels);
+  assert.equal(truman.levels.stake, undefined);
+  assert.equal(fast.levels.stake, "MAJOR");
+  const stake = fast.encounters.find((m) => m.key === "stake")!;
+  assert.deepEqual(stake.sides.map((s) => s.id), ["ff-ch-jesse", null]);
+  assert.deepEqual(stake.refs, ["ff-ev-race", "ff-ev-racewars"]);
+  for (const study of [truman, fast]) {
+    const friend = study.encounters.find((m) => m.key === "friend")!;
+    assert.deepEqual(friend.sides, study.moments![1].sides);
+    assert.equal(friend.question, study.moments![1].question);
+    assert.equal(study.partner?.levels.friend, "MAJOR");
   }
-  assert.equal(projectPeople(draft, "FULL", true)?.moments, undefined);
 });
+
+for (const arc of [
+  {
+    slug: film,
+    participants: ["truman-ch-truman", "truman-ch-marlon"],
+    times: ["09:47", "57:39", "59:51"],
+    refs: [["truman-ev-beer"], ["truman-ev-marlon", "truman-ev-marlon-retake"], ["truman-ev-reunion"]],
+    hidden: /Марлон|Обещание|truman-ev-marlon|обнимает отца|К разговору о Фиджи/,
+    options: ["Близость", "Рекламу", "И то и другое"],
+  },
+  {
+    slug: draft,
+    participants: ["ff-ch-brian", "ff-ch-dom"],
+    times: [null, null, null],
+    refs: [["ff-ev-rescue"], ["ff-ev-quarter", "ff-ev-father"], ["ff-ev-reveal"]],
+    hidden: /ff-ev-(quarter|father|reveal|racewars)|Винс ранен|Оба мотива|К погоне после гонки/,
+    options: ["Помощь", "Расчёт", "Оба мотива"],
+  },
+] as const) {
+  test("friendship, its two viewpoints and reader responses unlock together for " + arc.slug, () => {
+    for (const l of SPOILER_LEVELS) {
+      const study = projectPeople(arc.slug, l, arc.slug === draft)!;
+      assert.equal(study.storyLevel, "MAJOR");
+      if (!canRevealSpoiler(l, "MAJOR")) {
+        assert.equal(study.moments, undefined);
+        assert.equal(study.story, undefined);
+        assert.doesNotMatch(JSON.stringify(study), arc.hidden);
+        continue;
+      }
+      const { moments, story } = study;
+      assert(moments && story);
+      assert.deepEqual(moments.map((m) => m.ordinal), ["01", "02", "03"]);
+      assert.deepEqual(moments.map((m) => m.time), arc.times);
+      assert.deepEqual(moments.map((m) => m.refs), arc.refs);
+      assert.deepEqual(
+        moments.map((m) => m.passage?.ref),
+        [undefined, arc.slug === film ? "Ефесянам 4:20–25" : undefined, undefined],
+      );
+      assert.equal(new Set(moments.map((m) => m.question)).size, 3);
+      for (const m of moments) {
+        assert.deepEqual(m.sides.map((s) => s.id), arc.participants);
+        assert.notEqual(m.sides[0].text, m.sides[1].text);
+        for (const ref of m.refs) {
+          assert(study.records[ref]);
+          if (study.provisional) assert.equal(study.records[ref].observation, undefined);
+        }
+      }
+      assert(story.first && story.back && story.cost && story.limit);
+      assert.deepEqual(story.options, arc.options);
+      assert.equal(story.answers.length, story.options.length);
+      assert.equal(new Set<string>(story.answers).size, story.options.length);
+      for (const answer of story.answers) assert.match(answer, /\?$/);
+      assert(!("module" in story || "beats" in story));
+    }
+  });
+}
 test("references remain optional, distinct from application and resolve to whole Synodal chapters", () => {
   for (const id of [film, draft]) {
     const study = projectPeople(id, "FULL", true)!;
@@ -145,6 +194,10 @@ test("references remain optional, distinct from application and resolve to whole
       const { passage } = paragraph;
       if (!passage) continue;
       assert.ok(passage.context && passage.application && passage.context !== passage.application);
+      for (const ref of passage.contextRefs ?? []) {
+        assert(passage.context.includes(ref));
+        assert(chapterUrl(ref));
+      }
       assert.match(chapterUrl(passage.ref)!, /^https:\/\/bible\.by\/syn\/\d+\/\d+\/$/);
     }
     for (const c of study.people.filter((c) =>

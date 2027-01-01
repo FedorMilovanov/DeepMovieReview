@@ -3,17 +3,9 @@
 import Link from "next/link";
 import { ScriptureText } from "@/components/scripture-text";
 import type { FilmSessionProjection } from "@/lib/film-session";
-import { canRevealSpoiler, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
+import { canRevealSpoiler, SPOILER_LEVEL_NAMES as levelNames, withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
 import styles from "./session.module.css";
 import { stepChoiceIndex } from "./step-choice";
-
-const levelNames: Record<SpoilerLevel, string> = {
-  NONE: "без спойлеров",
-  MINOR: "ранние повороты",
-  MAJOR: "середина фильма",
-  ENDING: "финал",
-  FULL: "весь фильм",
-};
 
 export function SessionThreshold({
   threshold,

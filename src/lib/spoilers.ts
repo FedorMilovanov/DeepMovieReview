@@ -9,7 +9,7 @@ export type SpoilerLevel = (typeof SPOILER_LEVELS)[number];
 export const SPOILER_LEVEL_NAMES: Record<SpoilerLevel, string> = {
   NONE: "без спойлеров",
   MINOR: "ранние повороты",
-  MAJOR: "середина фильма",
+  MAJOR: "ключевые события до финала",
   ENDING: "финал",
   FULL: "весь фильм",
 };

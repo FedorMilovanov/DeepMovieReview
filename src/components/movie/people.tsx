@@ -9,8 +9,10 @@ import { spoilerLevelName, type SpoilerLevel } from "@/lib/spoilers";
 import { countershotPrint, loadPeople } from "./load-people";
 import { Modal } from "./modal";
 import { I } from "./icons";
-import { ChapterLink } from "@/components/scripture-text";
+import { ChapterLink, ScriptureText } from "@/components/scripture-text";
 import type { Passage } from "@/lib/scripture";
+import type { StudyBookmark } from "@/lib/movie/bookmark";
+import { StudyLink } from "./study-link";
 
 function Stage({ angle }: { angle: number }) {
   const { ambientMedia, backend, forcedColors, reducedMotion, reportRendererFailure } =
@@ -65,14 +67,17 @@ type Target = {
   side?: number;
   passage?: boolean;
   moment?: number;
-  impression?: number;
+  landing?: boolean;
 };
 
 function ReadingNote({ passage }: { passage: Passage }) {
   return (
     <div className="readingNote">
-      <p>{passage.context}</p>
-      <ChapterLink reference={passage.ref} label="Читать главу целиком ↗" />
+      <p><ScriptureText text={passage.context} references={passage.contextRefs} /></p>
+      <ChapterLink
+        reference={passage.ref}
+        label={passage.contextRefs ? "Читать " + passage.ref.split(":")[0] + " целиком ↗" : "Читать главу целиком ↗"}
+      />
       <p className="application">{passage.application}</p>
     </div>
   );
@@ -81,7 +86,7 @@ const bridges: Record<string, string> = {
   morning: "Когда я становлюсь соучастником зрелища?",
   kitchen: "Что двое вправе знать друг о друге?",
   album: "Кто в семье решает за остальных?",
-  friend: "Кто расплачивается за желание остаться своим?",
+  friend: "Когда верность становится соучастием?",
   power: "Кому служит человек, наделённый властью?",
 };
 
@@ -114,6 +119,7 @@ export function People({
   slug,
   level = "NONE",
   meeting,
+  destination,
   passage,
   directory = false,
   close,
@@ -122,15 +128,22 @@ export function People({
   slug: string;
   level?: SpoilerLevel;
   meeting?: string;
+  destination?: StudyBookmark;
   passage?: boolean;
   directory?: boolean;
   close: () => void;
   visit?: (part: number, look: number) => void;
 }) {
   const [trail, setTrail] = useState<Target[]>([
-    { slug, level, key: meeting, passage, person: directory ? "first" : undefined },
+    {
+      slug, level, key: meeting, passage, person: directory ? "first" : undefined,
+      landing: !!destination, moment: meeting === "friend" && passage ? 1 : 0,
+    },
   ]);
   const target = trail[trail.length - 1];
+  const [impressions, setImpressions] = useState<Record<string, number | undefined>>({});
+  const impression = impressions[target.slug];
+  const track = useRef<HTMLDivElement>(null);
   const [pages, setPages] = useState<PeopleStudy[]>([]);
   const [failure, setFailure] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -155,7 +168,12 @@ export function People({
   useLayoutEffect(() => {
     top();
     if (study) box.current?.querySelector("h2")?.focus({ preventScroll: true });
-  }, [study, target.key, target.person]);
+  }, [study, target.key, target.person, target.landing]);
+  function revisit() {
+    revise({ moment: 0, passage: false });
+    track.current?.querySelector("button")?.focus({ preventScroll: true });
+    track.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }
   function go(next: Target) {
     setFailure(false);
     setTrail((old) => [...old, next]);
@@ -181,16 +199,28 @@ export function People({
       )}
     </>
   );
-  const frame = study?.encounters.find((m) => m.key === target.key) ?? study?.encounters[0];
+  const frame = target.key
+    ? study?.encounters.find((m) => m.key === target.key)
+    : study?.encounters[0];
   const person =
     target.person && study?.level === "FULL"
-      ? (study.people.find((c) => c.id === target.person) ?? study.people[0])
+      ? (target.person === "first" ? study.people[0] : study.people.find((c) => c.id === target.person))
       : undefined;
   const portrait = person?.portrait;
   const side = target.side ?? 0;
   const moments = frame?.key === "friend" ? study?.moments : undefined;
-  const index = target.moment ?? 1;
-  const shot = moments?.[index] ?? frame;
+  const index = moments ? (target.moment ?? 0) : 0;
+  const shot = moments ? moments[index] : frame;
+  const story = moments && study?.story;
+  const place: StudyBookmark | undefined = person
+    ? { slug: target.slug, person: person.id }
+    : frame && { slug: target.slug, key: frame.key, moment: index, side };
+  const landingLevel = destination && study && destination.slug === study.slug
+    ? "person" in destination
+      ? "FULL"
+      : (destination.key === "friend" || destination.moment === 0) &&
+          Object.hasOwn(study.levels, destination.key) ? study.levels[destination.key] : undefined
+    : undefined;
   const current = side === 0 ? undefined : shot?.sides[side - 1];
   const other = study?.people.find((c) => c.id === portrait?.other);
   const path = study && watchPath(study.slug);
@@ -206,25 +236,51 @@ export function People({
     revise({ side: next });
   }
   const required = frame && partner?.levels[frame.key];
-  const known = pages.find((p) => p.slug === partner?.slug && p.encounters.some((m) => m.key === frame?.key));
+  const known = [...pages].reverse().find((p) => p.slug === partner?.slug && p.encounters.some((m) => m.key === frame?.key));
+  const previous = trail.at(-2);
+  const across = previous && previous.slug !== target.slug &&
+    pages.find((p) => p.slug === previous.slug && p.level === previous.level);
+  const returning = across && (previous?.key ?? "morning") === frame?.key && (!moments || previous?.moment === index);
+  const comparison = moments && across && previous?.key === "friend";
   const parallel = partner && frame && required && bridge && (
     <button
       type="button"
-      onClick={() => go({ slug: partner.slug, level: known?.level ?? required, key: frame.key })}
+      onClick={() => returning ? back() : go({
+        slug: partner.slug, level: known?.level ?? required, key: frame.key, moment: index,
+      })}
     >
-      {bridge}
+      {moments ? ["Зачем помогать другому?", "Что я должен знать о друге?", "Кто ещё платит за наш выбор?"][index] : bridge}
       <span>
-        {required === "NONE" || known ? "В другом фильме" : "Открыть со спойлерами"} · {partner.title}
+        {returning ? "Вернуться" : required === "NONE" || known ? "В другом фильме" : "Открыть со спойлерами"} · {partner.title}
         {partner.provisional ? " (черновик)" : ""} →
       </span>
     </button>
   );
-  const previous = trail.at(-2);
-  const across = previous && previous.slug !== target.slug && pages.find((p) => p.slug === previous.slug);
   return (
     <Modal label="Герои и выбор" variant="encounters" close={close} toolbar={toolbar}>
       <section ref={box} className="encounterBody">
-        {!study || !frame || !shot ? (
+        {study && target.landing && destination && landingLevel ? (
+          <section className="studyGate">
+            <p className="castEyebrow">{study.title}{study.provisional ? " · Черновик" : ""}</p>
+            <h2 tabIndex={-1}>{"person" in destination ? "Портрет героя" :
+              destination.key === "friend" ? "Когда верность становится соучастием?" : "Разговор о сцене"}</h2>
+            <p>{landingLevel === "FULL" ? "В портрете обсуждается весь фильм, включая финал."
+              : landingLevel === "MAJOR" ? "В разборе есть важные повороты сюжета. Финал откроется только с вашего согласия."
+              : landingLevel === "NONE" ? "Можно читать без спойлеров."
+              : "В разбор войдут события фильма. Уровень раскрытия — " + spoilerLevelName(landingLevel) + "."}</p>
+            <button type="button" onClick={() => revise({
+              ...destination, landing: false, level: landingLevel,
+            })}>{"person" in destination ? "Открыть портрет" : "Перейти к разбору"} →</button>
+            {landingLevel !== "NONE" && (
+              <button type="button" onClick={() => revise({ landing: false })}>Начать без спойлеров</button>
+            )}
+          </section>
+        ) : study && (!frame || !shot || (target.person && !person) || target.landing) ? (
+          <div className="studyGate">
+            <p>Этого места нет в доступном разборе.</p>
+            <button type="button" onClick={close}>К фильмам</button>
+          </div>
+        ) : !study || !frame || !shot ? (
           <div className="castWaiting" role="status">
             {failure ? (
               <>
@@ -283,6 +339,7 @@ export function People({
                   )}
                   <p className="portraitQuestion">{portrait.reflection}</p>
                   <Evidence study={study} ids={portrait.evidence} />
+                  {place && <StudyLink key={person.id} place={place} />}
                   <div className="portraitMoves">
                     {study.encounters
                       .filter((m) => m.sides.some((s) => s.id === person.id))
@@ -292,7 +349,7 @@ export function People({
                           type="button"
                           onClick={() =>
                             go({
-                              ...target,
+                              slug: target.slug, level: target.level,
                               key: m.key,
                               person: undefined,
                               side: m.sides.findIndex((s) => s.id === person.id) + 1,
@@ -349,22 +406,23 @@ export function People({
                           ? "Весь фильм"
                           : study.level === "NONE"
                             ? "Без спойлеров"
-                            : "По ходу фильма"}
+                            : study.level === "ENDING" ? "Финал" : "По ходу фильма"}
                     </p>
                     {moments && (
                       <div
+                        ref={track}
                         className="storyTrack"
                         role="group"
-                        aria-label="Дружба Трумана и Марлона. Выберите момент"
+                        aria-label={frame.sides.map((s) => s.name).join(" и ") + ". Выберите момент"}
                       >
                         {moments.map((m, i) => (
                           <button
                             type="button"
-                            key={m.time}
+                            key={m.ordinal}
                             aria-pressed={i === index}
                             onClick={() => revise({ moment: i, passage: false })}
                           >
-                            <time>{m.time}</time>
+                            <span className="beatNumber">{m.time ?? "Эпизод " + m.ordinal}</span>
                             {m.label}
                           </button>
                         ))}
@@ -374,6 +432,23 @@ export function People({
                       <h2 tabIndex={-1}>{shot.title}</h2>
                       <p>{shot.lead}</p>
                     </div>
+                    {story && index === 0 && (
+                      <div className="firstLook" role="group" aria-label={story.first}>
+                        <h3>{story.first}</h3>
+                        {story.options.map((label, i) => (
+                          <button
+                            key={label}
+                            type="button"
+                            aria-pressed={impression === i}
+                            onClick={() => setImpressions((map) => ({
+                              ...map, [study.slug]: map[study.slug] === i ? undefined : i,
+                            }))}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     <div aria-live="polite" aria-atomic="true" className="witnessLine">
                       {current ? (
                         <>
@@ -384,36 +459,28 @@ export function People({
                         <p className="portraitQuestion">{shot.question}</p>
                       )}
                     </div>
-                    {moments && index === 0 && (
-                      <div className="firstLook" role="group" aria-label="Что вы заметили первым?">
-                        <h3>Что вы заметили первым?</h3>
-                        {["Близость", "Рекламу", "И то и другое"].map((label, i) => (
-                          <button
-                            key={i}
-                            type="button"
-                            aria-pressed={target.impression === i}
-                            onClick={() => revise({ impression: target.impression === i ? undefined : i })}
-                          >
-                            {label}
-                          </button>
-                        ))}
+                    {story && index === 2 && (
+                      <div className="memoryNote">
+                        {impression !== undefined && <p>{story.answers[impression]}</p>}
+                        <button type="button" onClick={revisit}>← {story.back}</button>
+                        <details key={study.slug}>
+                          <summary>Перед кем мы в ответе?</summary>
+                          <p>{story.cost}</p>
+                          <p>{story.limit}</p>
+                        </details>
                       </div>
                     )}
-                    {moments && index === 2 && target.impression !== undefined && (
-                      <div className="memoryNote">
-                        <button type="button" onClick={() => revise({ moment: 0 })}>
-                          ← К первому разговору
+                    {story && index === 2 && study.levels.power && !study.encounters.some((m) => m.key === "power") && (
+                      <details className="endingInvite" key={study.slug}>
+                        <summary>Кому служит тот, у кого есть власть?</summary>
+                        <p>Посмотрим, кто принимает решение и кто рискует в последней части фильма «{study.title}».</p>
+                        <button
+                          type="button"
+                          onClick={() => go({ slug: study.slug, level: study.levels.power, key: "power" })}
+                        >
+                          Открыть разбор с финалом →
                         </button>
-                        <p>
-                          {
-                            [
-                              "На мосту вы прежде всего заметили близость. Меняет ли её смысл то, что за объятием отца и сына наблюдали в аппаратной?",
-                              "На мосту вы сразу заметили рекламу. Значит ли это, что и в объятии отца и сына вы видите только работу на камеру?",
-                              "На мосту вы увидели и близость, и рекламу. Могло ли шоу воспользоваться тем, что для самого Трумана по-настоящему дорого?",
-                            ][target.impression]
-                          }
-                        </p>
-                      </div>
+                      </details>
                     )}
                     {shot.passage && (
                       <details
@@ -429,6 +496,7 @@ export function People({
                       </details>
                     )}
                     <Evidence key={study.slug + frame.key + index} study={study} ids={shot.refs} />
+                    {place && <StudyLink key={study.slug + frame.key + index + "-" + side} place={place} />}
                   </article>
                 </div>
                 <div className="castJunction">
@@ -450,6 +518,16 @@ export function People({
                     </div>
                   )}
                   <div className="crossing">
+                    {comparison && across.story && story && (
+                      <aside className="twoCases">
+                        <h3>Где кончается сходство?</h3>
+                        <p>{index === 0
+                          ? "На мосту мы видим привычную близость. В погоне — риск ради человека, с которым едва знаком. Ни давность дружбы, ни смелый поступок сами по себе не доказывают искренности."
+                          : index === 1
+                            ? "Один друг просит заверить его, что ему не лгут. Другой доверяет семейную историю, не зная, кто его слушает. В какой момент молчание уже помогает обману?"
+                            : "В одной истории тайна остаётся в руках тех, кто распоряжается встречей. В другой ради раненого человека приходится раскрыться. Всегда ли сберечь доверие друга — лучшее, что можно для него сделать?"}</p>
+                      </aside>
+                    )}
                     {parallel && required && required !== "NONE" && !known ? (
                       <details key={frame.key}>
                         <summary>
@@ -465,14 +543,14 @@ export function People({
                     {study.storyLevel && !study.moments && (
                       <details className="storyInvite">
                         <summary>Как меняется доверие?</summary>
-                        <p>Три эпизода о дружбе. Откроются события до середины фильма «{study.title}».</p>
+                        <p>Три эпизода о дружбе. Важные повороты сюжета фильма «{study.title}», без финала.</p>
                         <button
                           type="button"
                           onClick={() =>
                             go({ slug: study.slug, level: study.storyLevel!, key: "friend", moment: 0 })
                           }
                         >
-                          К первому разговору →
+                          {study.provisional ? "К первой поездке" : "К первому разговору"} →
                         </button>
                       </details>
                     )}
