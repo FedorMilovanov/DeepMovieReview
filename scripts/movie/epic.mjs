@@ -67,7 +67,7 @@ try {
     assert.equal(await plain.locator(".pairStory").count(), 0);
     const anchors = await plain.locator(".openingRail a").evaluateAll(links =>
       links.map(link => document.getElementById(link.hash.slice(1))?.id));
-    assert.deepEqual(anchors, ["films", "studio", "articles"]);
+    assert.deepEqual(anchors, ["films", "heroes", "studio", "articles"]);
     assert(await plain.locator('.parallelPair a[href*="/dive?act="]').count());
     await plain.close();
   }
@@ -103,7 +103,7 @@ try {
   }
   await shot("home");
   if (!motion) {
-    for (const id of offline ? ["films"] : ["films", "articles"]) {
+    for (const id of offline ? ["films"] : ["films", "heroes", "articles"]) {
       await find('.openingRail a[href="#' + id + '"]').click();
       await page.waitForFunction(key => location.hash === "#" + key && document.activeElement?.id === key, id);
       await page.evaluate(() => window.scrollTo({top:0, behavior:"instant"}));

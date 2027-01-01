@@ -39,14 +39,18 @@ export default async function PortraitPage({ params, searchParams }: Props) {
   const film = `/films/${slug}`;
   const index = film + "/heroes";
   const fromArticle = query.from === "article" && !item.next;
-  const back = withSpoilerQuery(fromArticle ? film + "#" + item.anchor : film, level);
+  const fromCast = query.from === "cast" && level === "FULL";
+  const fromIndex = query.from === "index" && level === "FULL";
+  const back = withSpoilerQuery(fromArticle ? film + "#" + item.anchor
+    : fromCast || fromIndex ? (fromIndex ? index : film) + "#movie-portraits" : film, level);
+  const returnLabel = fromArticle ? "К абзацу о дружбе" : fromCast || fromIndex ? "К портретам" : undefined;
   const sections = item.chapters.map(({ id, heading }, i) => ({ id, heading, number: i + 1 }));
   return (
     <article className={`articleShell ${styles.essay}`}>
       <script id="reading-outline-handover" dangerouslySetInnerHTML={{ __html: readingOutlineHandoverScript }} />
       <HashTarget />
       <nav className={styles.bar} aria-label="В этом фильме">
-        <a href={back}>← {fromArticle ? "К абзацу о дружбе" : book.title}</a>
+        <a href={back}>← {returnLabel ?? book.title}</a>
         <a href={withSpoilerQuery(index, level)}>Герои и поступки</a>
       </nav>
       <header className={styles.feature}>
@@ -90,7 +94,7 @@ export default async function PortraitPage({ params, searchParams }: Props) {
             Продолжить со спойлерами →
           </a>
         </>}
-        <a href={back}>← {fromArticle ? "Вернуться к абзацу о дружбе" : "К статье о фильме"}</a>
+        <a href={back}>← {returnLabel ?? "К статье о фильме"}</a>
       </footer>
       {!item.next && <ArticleCinema book={book} level={level} />}
     </article>

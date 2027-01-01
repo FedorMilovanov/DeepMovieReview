@@ -13,20 +13,21 @@ export function SiteFooter() {
     <footer className="siteFooter">
       <div className="footerBrand">
         <p>
-          <strong lang="en">{SITE_NAME}</strong> · Сначала фильм. Доказательства — потом вердикт.
+          <strong lang="en">{SITE_NAME}</strong> · Кино под капотом
         </p>
         <p>
-          Исследование кино через библейскую картину мира: история, люди, смысл,
-          моральная аргументация и синтез.
+          Что меняется в знакомой сцене, если посмотреть на неё глазами другого героя?
         </p>
       </div>
       <nav className="footerNav" aria-label="Карта сайта">
         <Link href="/films">Фильмы</Link>
+        <Link href="/#heroes">Герои и поступки</Link>
+        <Link href="/#articles">Статьи</Link>
         <Link href="/methodology">О журнале</Link>
       </nav>
       <div className="footerMeta">
         <p>Опубликовано: {publishedCount} {pluralRu(publishedCount, "разбор", "разбора", "разборов")}</p>
-        <p>© 2026 <span lang="en">{SITE_NAME}</span> · Черновики не являются опубликованными суждениями.</p>
+        <p>© 2026 <span lang="en">{SITE_NAME}</span></p>
       </div>
       <ExperienceControls />
     </footer>

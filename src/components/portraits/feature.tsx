@@ -25,18 +25,24 @@ export function PortraitFeature({ slug, index = false, level = "NONE" }: {
   if (!items.length) return null;
   const Heading = index ? "h1" : "h2";
   return (
-    <section className={styles.shelf} id="heroes" aria-labelledby="portraits-heading">
+    <section className={styles.shelf} data-index={index} id="heroes" tabIndex={-1} aria-labelledby="portraits-heading">
       <div className={styles.bar}>
         <Heading id="portraits-heading">Герои и поступки</Heading>
-        <a href={withSpoilerQuery(`/films/${slug}`, level)}>{publication().title} ↗</a>
+        {index ? (
+          <nav className={styles.routes} aria-label={publication().title}>
+            <a href={withSpoilerQuery(`/films/${slug}`, level)}>Статья о фильме</a>
+            <a href={`/films/${slug}/watch`}>Разбор по сценам</a>
+          </nav>
+        ) : <a href={`/films/${slug}/heroes`}>К другим героям →</a>}
       </div>
       {items.map(item => (
         <a className={styles.feature} key={item.person}
           href={withSpoilerQuery(`/films/${slug}/heroes/${item.person}`, level)}>
           <Cover item={item} lazy={!index} />
           <div className={styles.copy}>
+            <div className={styles.byline}>{publication().title} · Большой портрет</div>
             <strong>{item.name}</strong>
-            <p>{item.question}</p>
+            <p>{index ? item.title : item.question}</p>
             <span>Читать портрет <span aria-hidden="true">→</span></span>
           </div>
         </a>

@@ -128,7 +128,7 @@ export function ObservatoryHero({
   }, [current?.slug]);
   return (
     <>
-      <Prologue artwork={artwork} motion={motion && documentVisible} covered={!!(people || linked || reading)} articles={!preview} />
+      <Prologue artwork={artwork} motion={motion && documentVisible} covered={!!(people || linked || reading)} articles={!preview} heroes={!!portraits} />
       <FilmSelection offline={!!preview} onRead={openEssay} films={reel} motion={motion && documentVisible} />
       {portraits}
       <section

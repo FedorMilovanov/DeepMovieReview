@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { hasScreening, publication } from "@/data/movie/project";
 import { getObservatoryArtwork } from "@/data/observatory-artwork";
 import { ObservatoryHero } from "@/components/home/observatory-hero";
+import { portraitIndex } from "@/data/movie/long-portraits";
 import { PortraitFeature } from "@/components/portraits/feature";
 import { SixLenses } from "@/components/home/six-lenses";
 import { getCoverReel } from "@/data/cover-reel";
@@ -27,7 +28,7 @@ export default function HomePage() {
   return (
     <>
       <ObservatoryHero artwork={getObservatoryArtwork()} films={films} issue={issue}
-        portraits={issue && <PortraitFeature slug={issue.slug} />} />
+        portraits={issue && portraitIndex(issue.slug).length > 0 ? <PortraitFeature slug={issue.slug} /> : null} />
       <SixLenses illustration={{ src: relationshipMasterAsset.variants[0].src, alt: relationshipMasterAsset.alt }} />
     </>
   );

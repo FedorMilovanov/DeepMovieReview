@@ -1,6 +1,7 @@
 import { portraitIndex } from "@/data/movie/long-portraits";
 import { ArticleCinema } from "./article-cinema";
-import { BridgeMeeting, CharacterGallery, SceneInvitation } from "./scene-invitation";
+import { CharacterGallery } from "@/components/portraits/directory";
+import { BridgeMeeting, SceneInvitation } from "./scene-invitation";
 import { hasScreening, publication } from "@/data/movie/project";
 import { Conversation } from "./conversation";
 import { ReadingNote } from "./reading-note";
@@ -458,8 +459,9 @@ export function ArticleView({
         <div className="articleHeaderLinks">
           {filmSlug === "the-truman-show" && evidenceById?.has("truman-ev-light") && evidenceById.has("truman-ev-light-explanation") ? <Link href={diveHref}>Осмотреть прожектор ↗</Link> : null}
           <Link href={`/films/${filmSlug}/making`}>Как это снимали ↗</Link>
-          {essays.length > 0 && <a href={withSpoilerQuery(pathname + "/heroes", spoilerLevel)}>Герои и поступки ↗</a>}
-          {complete && book && spoilerLevel === "FULL" && <a href="#movie-portraits">Герои ↓</a>}
+          {essays.length > 0 && (complete && spoilerLevel === "FULL"
+            ? <a href="#movie-portraits">Герои и поступки ↓</a>
+            : <a href={withSpoilerQuery(pathname + "/heroes", spoilerLevel)}>Герои и поступки ↗</a>)}
         </div>
         </div>
       </header>
@@ -547,7 +549,7 @@ export function ArticleView({
         </section>
       ) : null}
 
-      {complete && book && spoilerLevel === "FULL" && <CharacterGallery slug={book.slug} />}
+      {book && <CharacterGallery slug={book.slug} level={spoilerLevel} embedded />}
       {article.closing && complete ? (
         <footer className="sectionShell sectionRule articleClosing">
           <details className="articleVerdictContext">

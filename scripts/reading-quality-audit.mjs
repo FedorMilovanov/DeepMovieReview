@@ -623,7 +623,7 @@ try {
         await stage.getByRole("button",{name:"К тексту",exact:true}).click();
         await returned(ship, top);
 
-        const portraits = page.locator(".castChoices a");
+        const portraits = page.locator(".castChoices a[data-cinema]");
         assert.equal(await portraits.count(),6);
         const friend = portraits.filter({hasText:"Марлон"});
         const origin = await place(friend);

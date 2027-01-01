@@ -103,17 +103,17 @@ export function CoverReel({ films, motion, onRead }: PreviewAction & { films: Co
   return <section className="coverReel" aria-label="Выбор фильма — оживлённые обложки">
     <div className="coverReelHead">
       <h2 className="coverReelKicker"><span aria-hidden="true" />Разборы по сценам</h2>
-      {films.length > 1 && <div className="coverReelNav">
-        <button type="button" tabIndex={-1} aria-label="Предыдущая обложка" disabled={edges.start} onClick={() => nudge(-1)}>
+      {films.length > 2 && <div className="coverReelNav">
+        <button type="button" aria-label="Предыдущая обложка" disabled={edges.start} onClick={() => nudge(-1)}>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 5-5-5 5-5" /></svg>
         </button>
-        <button type="button" tabIndex={-1} aria-label="Следующая обложка" disabled={edges.end} onClick={() => nudge(1)}>
+        <button type="button" aria-label="Следующая обложка" disabled={edges.end} onClick={() => nudge(1)}>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg>
         </button>
       </div>}
     </div>
     <ul ref={trackRef} className="coverReelTrack" tabIndex={-1} onScroll={updateEdges}
-      aria-label="Обложки фильмов — листайте стрелками или свайпом">
+      aria-label={films.length > 2 ? "Обложки фильмов — листайте стрелками или свайпом" : "Обложки фильмов"}>
       {films.map((film, index) => <ReelCard onRead={onRead} key={film.slug} film={film} motion={motion} index={index} />)}
     </ul>
   </section>;

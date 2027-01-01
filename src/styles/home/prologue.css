@@ -122,6 +122,14 @@
   .openingAbout {max-width:43ch;font-size:clamp(.94rem,3.8vw,1.06rem);line-height:1.52}
   .openingRail {font-size:clamp(.76rem,3.27vw,.95rem);gap:0;justify-content:space-between;margin-top:22px}
   .openingRail a {gap:5px}
+  .openingRail:has(a[href="#heroes"]) {
+    display:grid;
+    grid-template-columns:max-content max-content;
+    justify-content:start;
+    gap:0 clamp(1.25rem,8vw,3rem);
+    font-size:clamp(.85rem,3.8vw,1rem);
+  }
+  .openingRail:has(a[href="#heroes"]) a { width:fit-content; }
 }
 @media (max-height:520px) and (min-width:568px) and (orientation:landscape) {
   .prologueLight {height:100%;aspect-ratio:auto}
@@ -133,7 +141,7 @@
   .prologue h1 em {display:inline;font-size:1em}
   .openingLead {font-size:1.21rem;max-width:none;margin:14px 0 8px}
   .openingAbout {max-width:56vw;font-size:.84rem;line-height:1.38}
-  .openingRail {justify-content:start;gap:1.15rem;font-size:.77rem;margin-top:6px}
+  .openingRail, .openingRail:has(a[href="#heroes"]) {display:flex;justify-content:start;gap:1.15rem;font-size:.77rem;margin-top:6px}
 }
 @media (forced-colors:active) {
   .prologueLight {display:none}
