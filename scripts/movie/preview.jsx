@@ -44,7 +44,7 @@ function Studio({ initial }) {
     <div className="appShell" id="home">
       <SiteHeader />
       <main>
-        <ObservatoryHero films={films} issue={book} prints={booth} preview={drafts} />
+        <ObservatoryHero artwork={archive.artwork} films={films} issue={book} prints={booth} preview={drafts} />
         <div id="method" tabIndex={-1}>
           <SixLenses film={films.find((f) => f.slug === book.slug)} />
         </div>

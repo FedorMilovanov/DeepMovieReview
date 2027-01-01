@@ -445,6 +445,13 @@ async function checkEntranceFocus(page, selector) {
   }, selector, { timeout: 2500 });
 }
 
+async function enterStudio(page) {
+  await checkEntranceFocus(page, '.openingRail a[href="#studio"]');
+  await page.keyboard.press("Enter");
+  await page.waitForURL(url => url.hash === "#studio");
+  await page.waitForFunction(() => document.getElementById("studio").getBoundingClientRect().top < 115);
+}
+
 async function checkHomeActions(page, label) {
   const watch = page.locator(watchSelector);
   const journal = page.locator(journalSelector);
@@ -457,11 +464,11 @@ async function checkHomeActions(page, label) {
   const reachable = await watch.evaluate(el => {
     const r = el.getBoundingClientRect();
     const header = document.querySelector(".siteHeader").getBoundingClientRect();
-    return scrollY === 0 && r.height >= 44 && r.top >= header.bottom - 1 &&
+    return r.height >= 44 && r.top >= header.bottom - 1 &&
       r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth &&
       el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
   });
-  assert.ok(reachable, "the direct scene link is fully visible and usable before scrolling");
+  assert.ok(reachable, "the direct scene link is fully visible and usable on arrival in the studio");
   // The secondary link can sit directly on the photographic backdrop. Test
   // the painted pixels under both labels, including any nested text spans.
   const contrast = await renderedContrast(page,
@@ -597,6 +604,8 @@ try {
       withPage({ viewport: { width: viewport.width, height: viewport.height } }, "watch-" + viewport.label, async page => {
         await page.goto(base, { waitUntil: "load" });
         await page.locator(".boothAction[aria-pressed]").waitFor();
+        assert.ok(await page.locator(".prologue").evaluate(el => el.getBoundingClientRect().top < innerHeight));
+        await enterStudio(page);
         await checkHomeActions(page, viewport.label);
         await checkEntranceFocus(page, watchSelector);
         await page.keyboard.press("Enter");
@@ -605,7 +614,7 @@ try {
         assert.equal(await page.locator("main h1").textContent(), "Звезда на тротуаре");
         assert.equal(await page.locator("dialog[open]").count(), 0, "safe entry requires no consent");
         await page.goBack({ waitUntil: "load" });
-        await page.waitForURL(base + "/");
+        await page.waitForURL(base + "/#studio");
         await page.locator(watchSelector).waitFor();
         assert.equal(await page.locator(".hall").count(), 0);
       }));
@@ -613,7 +622,7 @@ try {
     await check(`reader journey ${viewport.label}: entry, opening, evidence, full text and legacy links`, () =>
       withPage({ viewport: { width: viewport.width, height: viewport.height } }, `reader-${viewport.label}`, async page => {
         await page.goto(base, { waitUntil: "load" });
-        const title = page.locator(".observatoryHero h1#hero-title");
+        const title = page.locator(".prologue h1#hero-title");
         assert.equal((await title.innerText()).replace(/\s+/g," ").trim(), "На чьей мы стороне?");
         for (const selector of [".observatoryPromise", ".observatoryIntro"]) {
           const copy = page.locator(selector);
@@ -632,6 +641,7 @@ try {
         await page.screenshot({path:`${dir}/observatory-${viewport.label}.png`});
         assert.equal(await page.locator(".siteHeader a[href$='/dive']").count(), 0, "global navigation must not pick a film");
         assert.equal(await page.locator(".lensStageSection, .characterGrid, .articleSection").count(),0,"journal does not embed a selected film's analysis");
+        await enterStudio(page);
         await checkEntranceFocus(page, journalSelector);
         await page.keyboard.press("Enter");
         await page.waitForURL(url => url.pathname === "/" && url.hash === "#films");
@@ -930,7 +940,9 @@ try {
       await page.goto(base, { waitUntil:"load" });
       await page.locator(".observatoryHero[data-motion='on']").waitFor();
       assert.equal(await page.locator(".observatoryHero video,.observatoryPicture").count(),0);
+      await page.locator(".prologue video[src*='kling-hypnotic-motion.mp4']").first().waitFor({state:"attached"});
       await page.locator("#films").scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => !document.querySelector(".prologue video[src]"));
       const loops = page.locator(".coverReelCard").first().locator("video.coverReelVideo");
       assert.equal(await loops.count(),2);
       await page.locator(".coverReelVideo[src]").first().waitFor({state:"attached",timeout:8000});

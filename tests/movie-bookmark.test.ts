@@ -97,3 +97,16 @@ test("the second look starts fresh even when shared from a completed comparison"
   for (const suffix of ["/", "/full", "/0/1", "?answer=2", "#2", "/reconsider"])
     assert.equal(parseStudyHash(hash + suffix), null);
 });
+
+test("a reverse angle keeps the original chair and moment but never carries consent", () => {
+  for (const moment of [0, 1, 2]) {
+    for (const side of [0, 1, 2]) {
+      const place = { slug, key: "friend", moment, side, backstage: true } as const;
+      const hash = studyHash(place);
+      assert.deepEqual(parseStudyHash(hash), place);
+      assert.equal(parseStudyHash(hash + "/full"), null);
+      assert.equal(parseStudyHash(hash.replace("/friend/", "/power/")), null);
+      assert.throws(() => studyHash({ ...place, key: "power" }));
+    }
+  }
+});

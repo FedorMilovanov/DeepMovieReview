@@ -22,9 +22,10 @@
 //
 // The defect is real, user-visible and cheap to fix: re-selecting the address the
 // reader is already on is a scroll, not a navigation. Keeping it away from the
-// router leaves the anchor effect below as the only owner of that landing, and
+// router leaves the same-document handler in charge of the landing, and
 // the address stays the one the reader asked for.
 
+import { focusAnchor } from "../../src/components/home/focus-anchor.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -40,33 +41,68 @@ function closeMenuBody() {
   return header.slice(start, end);
 }
 
+// Exercise the actual same-document handler. The 3D studio introduces a
+// second address: moving from #studio to #films must push a single new entry,
+// while pressing the same link again must only scroll and restore focus.
+function jump(from, to, options = {}) {
+  const calls = [];
+  const section = {
+    id: "films",
+    scrollIntoView: position => calls.push(["scroll", position]),
+    focus: position => calls.push(["focus", position]),
+  };
+  const globals = {
+    location: new URL(from, "https://movie.test"),
+    history: { pushState: (state, title, hash) => calls.push(["push", state, title, hash]) },
+    document: { getElementById: id => id === section.id ? section : null },
+  };
+  const previous = Object.getOwnPropertyDescriptors(globalThis);
+  try {
+    Object.assign(globalThis, globals);
+    const handled = focusAnchor({
+      button: 0,
+      currentTarget: new URL(to, globals.location),
+      preventDefault: () => calls.push(["prevent"]),
+      ...options,
+    });
+    return { handled, calls };
+  } finally {
+    for (const key of Object.keys(globals)) {
+      if (previous[key]) Object.defineProperty(globalThis, key, previous[key]);
+      else delete globalThis[key];
+    }
+  }
+}
+
+const landing = [
+  ["scroll", { block: "start", inline: "nearest" }],
+  ["focus", { preventScroll: true }],
+];
+
 test("a repeat of the address the reader is already on is intercepted before the router", () => {
   const body = closeMenuBody();
-  // Both halves of the condition matter: the same path AND the same fragment.
-  // A path-only guard would swallow a different fragment on the same page
-  // (`/#films` -> `/#methodology`), which is a real navigation.
-  assert.match(body, /destination\.hash\s*&&\s*destination\.pathname\s*===\s*window\.location\.pathname/,
-    "the guard must compare the destination path against the current path");
-  assert.match(body, /destination\.hash\s*===\s*window\.location\.hash/,
-    "the guard must compare the destination fragment against the current fragment");
-  assert.match(body, /event\.preventDefault\(\)/,
-    "the same-address repeat must be prevented, or the router appends the fragment again");
+  assert.match(body, /if \(focusAnchor\(event\)\) \{\s*setPendingAnchor\(null\);\s*return;/);
+  assert.deepEqual(jump("/#films", "/#films"), { handled: true, calls: [["prevent"], ...landing] });
 });
 
-test("the guard is not applied to a genuinely different destination", () => {
-  const body = closeMenuBody();
-  const guardAt = body.indexOf("event.preventDefault()");
-  const anchorAt = body.indexOf("setPendingAnchor(");
-  assert.ok(guardAt !== -1 && anchorAt !== -1 && guardAt < anchorAt,
-    "the interception must happen before the pending anchor is set, so the same-address case never enters the router path");
-  assert.match(body, /if \(event\.defaultPrevented \|\| event\.button !== 0 \|\| event\.metaKey \|\| event\.ctrlKey \|\| event\.altKey \|\| event\.shiftKey\) return;/,
-    "modified clicks must keep their plain browser behaviour: a new tab is not a same-address scroll");
+test("a different mounted fragment has its own history entry and exactly one hash", () => {
+  for (const from of ["/", "/#studio", "/#loyalty"]) {
+    assert.deepEqual(jump(from, "/#films"), {
+      handled: true,
+      calls: [["prevent"], ["push", { movieAnchor: "films" }, "", "#films"], ...landing],
+    });
+  }
 });
 
-test("the anchor effect still owns re-scrolling, so intercepting does not drop the landing", () => {
-  // `event.preventDefault()` stops the router and the browser's native fragment
-  // scroll together. If the effect below ever stops scrolling/focusing, the
-  // interception turns a wrong hash into a dead link.
+test("cross-route, external, missing and modified links are left to normal navigation", () => {
+  const untouched = { handled: false, calls: [] };
+  for (const target of ["/methodology#films", "https://example.org/#films", "#missing", "/"])
+    assert.deepEqual(jump("/#films", target), untouched);
+  for (const flag of ["metaKey", "ctrlKey", "altKey", "shiftKey", "defaultPrevented"])
+    assert.deepEqual(jump("/#films", "/#films", { [flag]: true }), untouched);
+  assert.deepEqual(jump("/#films", "/#films", { button: 1 }), untouched);
+});
+test("the pending anchor effect still scrolls and focuses after cross-route navigation", () => {
   assert.match(header, /target\.scrollIntoView\(\{ block: "start", inline: "nearest" \}\)/,
     "the pending-anchor effect must still scroll the destination into view");
   assert.match(header, /target\.focus\(\{ preventScroll: true \}\)/,

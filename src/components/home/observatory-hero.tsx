@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useExperienceQuality } from "@/components/experience/experience-quality-provider";
 import { FilmSelection, useReel } from "@/components/home/film-selection";
+import { focusAnchor as focusJournal } from "./focus-anchor";
+import { Prologue } from "./prologue";
+import type { ObservatoryArtwork } from "@/data/observatory-artwork";
 import { FirstAct } from "./first-act";
 import { Parallel } from "./parallel";
 import { Dilemma } from "./dilemma";
@@ -35,11 +38,13 @@ const opening = {
 };
 
 export function ObservatoryHero({
+  artwork,
   preview,
   prints,
   films,
   issue,
 }: {
+  artwork: ObservatoryArtwork;
   preview?: CoverReelEntry[];
   prints?: Record<string, string>;
   films: CoverReelEntry[];
@@ -88,6 +93,11 @@ export function ObservatoryHero({
     if (reading) setSlug(reading.slug);
     setEssay(null);
   }
+  function selectFilm(film: CoverReelEntry) {
+    if (film.slug === slug) return;
+    setSlug(film.slug);
+    setPose({ object: film.parallel?.instrument === "dial" ? "dial" : "camera", detail: false });
+  }
   const current = reading ?? choices.find((f) => f.slug === slug) ?? choices[0];
   const racing = current?.parallel?.instrument === "dial";
   const [pose, setPose] = useState<{ object: Prop | "dial"; detail: boolean }>({
@@ -105,50 +115,18 @@ export function ObservatoryHero({
   const inView = visible && documentVisible;
   useEffect(() => {
     if (!root.current || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver((entries) => setVisible(entries[0].isIntersecting));
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= 0.1),
+      { threshold: [0, 0.1] });
     observer.observe(root.current);
     return () => observer.disconnect();
   }, []);
-  // Navigation fix adapted from GM-02 bc5c4f7; retain the current artwork.
-  const journalFocusFrame = useRef<number | null>(null);
-  useEffect(
-    () => () => {
-      if (journalFocusFrame.current !== null) cancelAnimationFrame(journalFocusFrame.current);
-    },
-    [],
-  );
-  function focusJournal(event: MouseEvent<HTMLAnchorElement>) {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
-    if (journalFocusFrame.current !== null) cancelAnimationFrame(journalFocusFrame.current);
-    if (window.location.hash === "#films") {
-      event.preventDefault();
-      const journal = document.getElementById("films");
-      journal?.scrollIntoView({ block: "start", behavior: motion ? "smooth" : "instant" });
-      journal?.focus({ preventScroll: true });
-      return;
-    }
-    const deadline = performance.now() + 5000;
-    const attempt = () => {
-      journalFocusFrame.current = null;
-      if (window.location.hash === "#films") {
-        const target = document.getElementById("films");
-        target?.focus({ preventScroll: true });
-        if (target && document.activeElement === target) return;
-      }
-      if (performance.now() < deadline) journalFocusFrame.current = requestAnimationFrame(attempt);
-    };
-    journalFocusFrame.current = requestAnimationFrame(attempt);
-  }
   return (
     <>
+      <Prologue artwork={artwork} films={choices} motion={motion && documentVisible}
+        covered={!!(people || linked || reading)} onRead={film => {
+          selectFilm(film);
+          setDestination({ slug: film.slug, key: "friend", moment: 0, side: 0 });
+        }} />
       <section
         ref={root}
         className="observatoryHero"
@@ -158,17 +136,15 @@ export function ObservatoryHero({
         data-scene="studio"
         data-motion={motion ? "on" : "off"}
         data-visible={inView}
-        aria-labelledby="hero-title"
+        aria-labelledby="studio-title"
       >
         <div className="observatoryScene" aria-hidden="true">
           <div className="heroGrain" />
         </div>
         <div className="observatoryMain">
           <div className="boothTitle">
-            <p className="observatoryKicker">Разборы фильмов · Поступки и вера</p>
-            <h1 id="hero-title">
-              На чьей <em>мы стороне?</em>
-            </h1>
+            <p className="observatoryKicker">Киностудия · 3D</p>
+            <h2 id="studio-title">Внутри <em>сцены</em></h2>
             {choices.length > 1 && (
               <div className="filmPicker" role="group" aria-label="Выберите фильм">
                 {choices.map((f) => (
@@ -176,14 +152,7 @@ export function ObservatoryHero({
                     type="button"
                     key={f.slug}
                     aria-pressed={current === f}
-                    onClick={() => {
-                      if (current === f) return;
-                      setSlug(f.slug);
-                      setPose({
-                        object: f.parallel?.instrument === "dial" ? "dial" : "camera",
-                        detail: false,
-                      });
-                    }}
+                    onClick={() => selectFilm(f)}
                   >
                     <picture>
                       <img src={f.poster} width={74} height={48} alt="" />
@@ -247,9 +216,9 @@ export function ObservatoryHero({
                 </button>
               )}
               {racing ? (
-                <a href="#parallel" className="observatoryCta">
+                <Link href="#parallel" onClick={focusJournal} className="observatoryCta">
                   Сравнить фильмы ↓
-                </a>
+                </Link>
               ) : (
                 <Link className="observatoryCta" href="#films" onClick={focusJournal}>
                   Выбрать фильм

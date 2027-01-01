@@ -1,0 +1,54 @@
+body dialog.encounters .stageAngles {
+  position: relative;
+}
+body dialog.encounters [data-backstage="true"] .conversationStage + .chairs button:first-child::before {
+  inset-inline: 5% 66%;
+}
+body dialog.encounters [data-backstage="true"] .conversationStage + .chairs button:nth-child(2)::before {
+  inset-inline: 34% 34%;
+}
+body dialog.encounters [data-backstage="true"] .conversationStage + .chairs button:last-child::before {
+  inset-inline: 66% 5%;
+}
+body dialog.encounters .conversationStage + .chairs button[data-seat="1"] {
+  border-color: #3a9996;
+}
+body dialog.encounters .conversationStage + .chairs button[data-seat="2"] {
+  border-color: #b74955;
+}
+body dialog.encounters .conversationStage + .chairs button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+body dialog.encounters .reverseView {
+  display: grid;
+  justify-items: center;
+  margin-top: 12px;
+  text-align: center;
+}
+body dialog.encounters .reverseView button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  padding: 6px 21px;
+  font-size: 0.9rem;
+  color: var(--honey);
+}
+body dialog.encounters .reverseView button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: #d7bc8420;
+  border-color: var(--honey);
+}
+body dialog.encounters .reverseView button[aria-pressed="true"] svg {
+  transform: scaleX(-1);
+}
+body dialog.encounters .reverseView p {
+  margin: 10px 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  max-width: 39ch;
+  color: #bfc6c9;
+  text-wrap: balance;
+}

@@ -172,6 +172,7 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
           const alternate = "sides" in beat ? beat : undefined;
           return {
             lens: "lens" in beat ? projectLens(beat.lens, refs) : undefined,
+            outside: beat.outside,
             label: beat.label,
             time: provisional ? null : formatTimecode(seconds).replace(/^00:/, ""),
             ordinal: "0" + (index + 1),

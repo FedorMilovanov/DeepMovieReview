@@ -206,6 +206,13 @@ for (const arc of [
       }
       const { moments, story } = study;
       assert(moments && story);
+      assert.equal(story.reverse.prop, arc.slug === film ? "monitor" : "radio");
+      assert.equal(new Set(moments.map(m => m.outside.title)).size, 3);
+      for (const { outside } of moments) {
+        assert(outside.question.endsWith("?"));
+        assert(outside.reading.length > 50);
+        assert(!JSON.stringify(projectPeople(arc.slug, "NONE", true)).includes(outside.title));
+      }
       assert.deepEqual(moments.map((m) => m.ordinal), ["01", "02", "03"]);
       assert.deepEqual(moments.map((m) => m.time), arc.times);
       assert.deepEqual(moments.map((m) => m.refs), arc.refs);

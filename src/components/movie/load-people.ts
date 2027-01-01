@@ -1,3 +1,4 @@
+import type { ReverseProp } from "./scene/reverse";
 import type { PeopleStudy } from "@/data/movie/people";
 import { withSpoilerQuery, type SpoilerLevel } from "@/lib/spoilers";
 
@@ -7,6 +8,10 @@ export function decisionArt(name: string) {
 
 export function countershotPrint(angle: number) {
   return "/movie/objects/countershot" + (angle || "") + ".webp";
+}
+
+export function reversePrint(prop: ReverseProp, index: number) {
+  return "/movie/objects/" + prop + "-" + index + ".webp";
 }
 
 export async function loadPeople(

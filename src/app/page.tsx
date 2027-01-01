@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { hasScreening, publication } from "@/data/movie/project";
+import { getObservatoryArtwork } from "@/data/observatory-artwork";
 import { ObservatoryHero } from "@/components/home/observatory-hero";
 import { SixLenses } from "@/components/home/six-lenses";
 import { getCoverReel } from "@/data/cover-reel";
@@ -23,7 +24,7 @@ export default function HomePage() {
     : null;
   return (
     <>
-      <ObservatoryHero films={films} issue={issue} />
+      <ObservatoryHero artwork={getObservatoryArtwork()} films={films} issue={issue} />
       <SixLenses film={selected} />
     </>
   );

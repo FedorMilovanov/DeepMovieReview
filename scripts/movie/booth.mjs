@@ -33,7 +33,7 @@ try {
       await page.waitForTimeout(wait);
       await page.screenshot({ path: join(dir, name + "-" + width + ".jpg"), quality: 90 });
     };
-    await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.goto(base + "#studio", { waitUntil: "domcontentloaded" });
     const canvas = page.locator(".boothCanvas[data-ready=true]");
     await canvas.waitFor();
     await page.evaluate(() => document.fonts.ready.then(() => true));
@@ -119,12 +119,13 @@ try {
   ]) {
     const p = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
     p.setDefaultTimeout(14000);
-    await p.goto(base, { waitUntil: "domcontentloaded" });
+    await p.goto(base + "#studio", { waitUntil: "domcontentloaded" });
     await p.locator(".boothAction").waitFor();
+    if (process.env.DMR_PREVIEW_CONTENT_ENABLED === "true") await p.locator(".filmPicker button").nth(1).waitFor();
     await p.evaluate(() => document.fonts.ready.then(() => true));
     const targets = [
       ".observatoryKicker",
-      "#hero-title",
+      "#studio-title",
       ".observatoryPromise",
       ".observatoryIntro",
       ".observatoryActions",

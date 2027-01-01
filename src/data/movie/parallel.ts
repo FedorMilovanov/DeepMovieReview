@@ -27,6 +27,7 @@ const race = {
 const trust = {
   "the-truman-show": {
     instrument: "camera",
+    pairTitle: "Труман и Марлон",
     care: { image: "camera", prompt: "Трумана хотят уберечь от опасности. А кто спросил его, какой жизни он хочет?" },
     sympathy: { image: "cocoa", prompt: "Труман пытается поговорить с женой. Кому из двоих вы поверите сначала?" },
     dilemma: [
@@ -46,6 +47,7 @@ const trust = {
   },
   "the-fast-and-the-furious": {
     instrument: "dial",
+    pairTitle: "Брайан и Доминик",
     care: { image: "wrench", prompt: "Брайану хочется выручить друга. Перед кем ещё он в ответе?" },
     sympathy: { image: "garage", prompt: "Доминик рассказывает о своём прошлом. Какую подробность легко упустить, когда жалеешь рассказчика?" },
     dilemma: [
@@ -117,6 +119,7 @@ export function projectParallel(slug: string) {
     sympathy: item.sympathy,
     care: item.care,
     instrument: item.instrument,
+    pairTitle: item.pairTitle,
     heading: item.heading,
     readings: item.readings,
     ...references(item.evidence),

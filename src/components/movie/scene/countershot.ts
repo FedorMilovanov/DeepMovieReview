@@ -1,11 +1,12 @@
 import * as T from "three";
+import { reverseProp, type ReverseProp } from "./reverse";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 // A conversation seen from the auditorium, then from either side of the axis.
 // The two chairs stay put. Camera, key light and lens flare change together.
-export function mountCountershot(canvas: HTMLCanvasElement, onLost: () => void) {
+export function mountCountershot(canvas: HTMLCanvasElement, onLost: () => void, prop?: ReverseProp) {
   const renderer = new T.WebGLRenderer({
     canvas,
     alpha: true,
@@ -489,18 +490,26 @@ export function mountCountershot(canvas: HTMLCanvasElement, onLost: () => void) 
   scene.add(rim);
   const key = new T.SpotLight(0xffecd4, 0, 8, 0.456, 0.7, 1.52);
   scene.add(key, key.target);
+  const receiver = prop && reverseProp(prop);
+  if (receiver) scene.add(receiver);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let index = 0,
     frame = 0,
     alive = true,
-    angle = 0;
+    angle = 0,
+    behind = 0;
+  const direction = (pose: number) => pose >= 3 ? pose - 4 : pose === 1 ? -1 : pose === 2 ? 1 : 0;
   function paintStage() {
     if (!alive || document.hidden) return;
-    const turn = Math.abs(angle);
-    const yaw = 0.453 * angle;
-    const orbit = 11.04;
-    const lift = 0.151 + 0.089 * turn;
-    const gaze = vector(0.393 * angle, 0.88 - 0.028 * turn, 0);
+    const turn = Math.abs(angle) * (1 - behind);
+    const yaw = 0.453 * angle + behind * pi;
+    const approach = T.MathUtils.smoothstep(behind, .44, 1);
+    const orbit = T.MathUtils.lerp(11.04, 5.94 + Math.abs(angle) * 1.26, approach);
+    const lift = 0.151 + 0.089 * turn + .315 * Math.sin(pi * behind);
+    const gaze = vector(0.393 * angle * (1 - behind),
+      0.88 - 0.028 * turn + .97 * approach, -.95 * approach);
+    if (receiver) receiver.visible = behind > 0;
+    fill.position.set(-1, 4, 3 - 6 * behind);
     camera.position.set(Math.sin(yaw) * Math.cos(lift), Math.sin(lift), Math.cos(yaw) * Math.cos(lift));
     camera.position.multiplyScalar(orbit).add(gaze);
     camera.lookAt(gaze);
@@ -516,8 +525,8 @@ export function mountCountershot(canvas: HTMLCanvasElement, onLost: () => void) 
       highlights[i].opacity = 0.11 + 0.22 * Math.max(side, 0);
       panels[i].color.setHex(pigments[i]).multiplyScalar(1 + 0.48 * side);
     }
-    halo.material.opacity = 0.63 - 0.5 * turn;
-    flare.material.opacity = 0.59 - 0.55 * turn;
+    halo.material.opacity = (0.63 - 0.5 * turn) * (1 - behind);
+    flare.material.opacity = (0.59 - 0.55 * turn) * (1 - behind);
     renderer.render(scene, camera);
   }
   function resize() {
@@ -531,22 +540,26 @@ export function mountCountershot(canvas: HTMLCanvasElement, onLost: () => void) 
   }
   function settle() {
     cancelAnimationFrame(frame);
-    angle = index === 1 ? -1 : index === 2 ? 1 : 0;
+    angle = direction(index);
+    behind = Number(index >= 3);
     paintStage();
   }
   function focus(pose: number, immediate = false) {
-    if (!alive || !Number.isInteger(pose) || pose < 0 || pose > 2) return;
+    if (!alive || !Number.isInteger(pose) || pose < 0 || pose > (receiver ? 5 : 2)) return;
     index = pose;
-    const next = pose === 1 ? -1 : pose === 2 ? 1 : 0;
-    if (immediate || reduce.matches || document.hidden || angle === next) return settle();
+    const next = direction(pose);
+    const reverse = Number(pose >= 3);
+    if (immediate || reduce.matches || document.hidden || (angle === next && behind === reverse)) return settle();
     cancelAnimationFrame(frame);
     const start = performance.now(),
-      from = angle;
-    const duration = 615 + 174 * Math.abs(next - from);
+      from = angle,
+      startSide = behind;
+    const duration = 615 + 174 * Math.abs(next - from) + 580 * Math.abs(reverse - startSide);
     function tick(now: number) {
       if (!alive) return;
       const t = T.MathUtils.smootherstep(now - start, 0, duration);
       angle = T.MathUtils.lerp(from, next, t);
+      behind = T.MathUtils.lerp(startSide, reverse, t);
       paintStage();
       if (t < 1) frame = requestAnimationFrame(tick);
     }

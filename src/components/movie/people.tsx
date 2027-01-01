@@ -7,7 +7,8 @@ import type { PeopleStudy } from "@/data/movie/people";
 import type { Motive } from "@/data/movie/motives";
 import { watchPath } from "@/lib/movie-path";
 import { spoilerLevelName, type SpoilerLevel } from "@/lib/spoilers";
-import { countershotPrint, loadPeople } from "./load-people";
+import type { ReverseProp } from "./scene/reverse";
+import { countershotPrint, loadPeople, reversePrint } from "./load-people";
 import { DoubleFrame } from "./double-frame";
 import { MomentLens } from "./moment-lens";
 import { Modal } from "./modal";
@@ -19,7 +20,7 @@ import { StudyLink } from "./study-link";
 import { ProfileTurn } from "./profile-turn";
 import { Reconsider, type Impression } from "./reconsider";
 
-function Stage({ angle }: { angle: number }) {
+function Stage({ angle, prop }: { angle: number; prop?: ReverseProp }) {
   const { ambientMedia, backend, forcedColors, reducedMotion, reportRendererFailure } =
     useExperienceQuality();
   const enabled =
@@ -43,7 +44,7 @@ function Stage({ angle }: { angle: number }) {
     import("./scene/countershot")
       .then(({ mountCountershot }) => {
         if (cancelled) return;
-        model.current = mountCountershot(el, lost);
+        model.current = mountCountershot(el, lost, prop);
         model.current.focus(latest.current, true);
         if (el.dataset.live !== "false") el.dataset.live = "true";
       })
@@ -53,11 +54,11 @@ function Stage({ angle }: { angle: number }) {
       model.current?.dispose();
       model.current = null;
     };
-  }, [enabled, reportRendererFailure]);
+  }, [enabled, prop, reportRendererFailure]);
   return (
     <div className="conversationStage" aria-hidden="true">
       <picture>
-        <img src={countershotPrint(angle)} width="896" height="480" alt="" draggable={false} />
+        <img src={prop && angle >= 3 ? reversePrint(prop, angle - 3) : countershotPrint(angle)} width="896" height="480" alt="" draggable={false} />
       </picture>
       {enabled && <canvas ref={canvas} />}
     </div>
@@ -76,6 +77,7 @@ type Target = {
   revisited?: boolean;
   passage?: boolean;
   moment?: number;
+  backstage?: boolean;
   revealed?: Record<string, boolean>;
   landing?: boolean;
 };
@@ -307,9 +309,12 @@ export function People({
   const shot = moments ? moments[index] : frame;
   const lens = moments?.[index]?.lens;
   const story = moments && study?.story;
+  const backstage = !!(story && target.backstage);
+  const outside = backstage ? moments?.[index]?.outside : undefined;
+  const jump = index === 0 ? 2 : 0;
   const place: StudyBookmark | undefined = person
     ? { slug: target.slug, person: person.id, reverse: target.reverse }
-    : frame && { slug: target.slug, key: frame.key, moment: index, side };
+    : frame && { slug: target.slug, key: frame.key, moment: index, side, backstage: backstage || undefined };
   const note = secondLook?.passage;
   const landingLevel = destination && study && destination.slug === study.slug
     ? "reconsider" in destination ? "MAJOR" : "person" in destination
@@ -332,20 +337,20 @@ export function People({
     setTrail((old) => [...old.slice(0, -1), { ...old[old.length - 1], ...changes }]);
   }
   function setAngle(next: number) {
-    revise({ side: next, split: undefined });
+    revise({ side: next, split: undefined, backstage: false });
   }
   const required = frame && partner?.levels[frame.key];
   const known = [...pages].reverse().find((p) => p.slug === partner?.slug && p.encounters.some((m) => m.key === frame?.key));
   const previous = trail.at(-2);
   const across = previous && previous.slug !== target.slug &&
     pages.find((p) => p.slug === previous.slug && p.level === previous.level);
-  const returning = across && (previous?.key ?? "morning") === frame?.key && (!moments || previous?.moment === index);
+  const returning = across && (previous?.key ?? "morning") === frame?.key && (!moments || (previous?.moment === index && !!previous.backstage === backstage));
   const comparison = moments && across && previous?.key === "friend";
   const parallel = partner && frame && required && bridge && (
     <button
       type="button"
       onClick={() => returning ? back() : go({
-        slug: partner.slug, level: known?.level ?? required, key: frame.key, moment: index,
+        slug: partner.slug, level: known?.level ?? required, key: frame.key, moment: index, backstage,
       })}
     >
       {moments ? ["Зачем помогать другому?", "Что я должен знать о друге?", "Кто ещё платит за наш выбор?"][index] : bridge}
@@ -567,28 +572,43 @@ export function People({
                     ))}
                   </div>
                 )}
-                <div className="shotSpread" data-side={side}>
+                <div className="shotSpread" data-side={backstage ? 0 : side} data-backstage={backstage}>
                   <div className="setFocus">
-                    {frame.pair ? (
-                      <DoubleFrame pair={frame.pair} side={side} split={target.split ?? [50, 100, 0][side]}
-                        onSplit={split => revise({ split, side: split > 60 ? 1 : split < 40 ? 2 : 0 })} />
-                    ) : lens ? (
-                      <MomentLens key={lens.source} lens={lens} revealed={!!target.revealed?.[lens.source]}
-                        onChange={() => revise({ revealed: {
-                          ...target.revealed, [lens.source]: !target.revealed?.[lens.source],
-                        } })} />
-                    ) : trace ? <Witness trace={trace} key={trace.id} /> : <Stage angle={side} />}
-                    <div className="chairs" role="group" aria-label={trace ? "Моменты ссоры" : "С чьего места посмотреть"}>
-                      {(trace ? ["До просьбы", "Просьба", "После"] :
-                        [frame.sides[0].name, frame.pair ? "Сравнить" : "Общий план", frame.sides[1].name]).map((label, i) => {
-                        const n = [1, 0, 2][i];
-                        return (
-                          <button type="button" key={n} aria-pressed={side === n} onClick={() => setAngle(n)}>
-                            {label}
-                          </button>
-                        );
-                      })}
+                    <div className="stageAngles">
+                      {frame.pair ? (
+                        <DoubleFrame pair={frame.pair} side={side} split={target.split ?? [50, 100, 0][side]}
+                          onSplit={split => revise({ split, side: split > 60 ? 1 : split < 40 ? 2 : 0 })} />
+                      ) : lens && !backstage ? (
+                        <MomentLens key={lens.source} lens={lens} revealed={!!target.revealed?.[lens.source]}
+                          onChange={() => revise({ revealed: {
+                            ...target.revealed, [lens.source]: !target.revealed?.[lens.source],
+                          } })} />
+                      ) : trace ? <Witness trace={trace} key={trace.id} /> : <Stage angle={backstage ? 3 + index : side} prop={story?.reverse.prop} />}
+                      <div className="chairs" role="group" aria-label={trace ? "Моменты ссоры" : "С чьего места посмотреть"}>
+                        {(backstage ? [2, 0, 1] : [1, 0, 2]).map(n => {
+                          // The two seats exchange screen positions when the camera crosses the axis.
+                          const label = trace ? ["Просьба", "До просьбы", "После"][n]
+                            : n ? frame.sides[n - 1].name : frame.pair ? "Сравнить" : "Общий план";
+                          return (
+                            <button type="button" key={n} data-seat={n} aria-pressed={!backstage && side === n} onClick={() => setAngle(n)}>
+                              {label}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
+                    {story && (
+                      <div className="reverseView">
+                        <button type="button" aria-pressed={backstage} onClick={() => revise({ backstage: !backstage })}>
+                          <svg viewBox="0 0 32 22" width="32" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
+                            <path d="M12 16C-6 14 0 4 16 4s21 10 5 12m4-5-5 5 6 3" />
+                            <circle cx="16" cy="10" r="2" fill="currentColor" />
+                          </svg>
+                          {backstage ? "К разговору" : story.reverse.label}
+                        </button>
+                        {backstage && <p>{story.reverse.caption}</p>}
+                      </div>
+                    )}
                   </div>
                   <article className="shotCopy">
                     <p className="castEyebrow">
@@ -601,10 +621,10 @@ export function People({
                             : study.level === "ENDING" ? "Финал" : "По ходу фильма"}
                     </p>
                     <div aria-live="polite">
-                      <h2 tabIndex={-1}>{shot.title}</h2>
-                      <p>{shot.lead}</p>
+                      <h2 tabIndex={-1}>{outside?.title ?? shot.title}</h2>
+                      <p>{outside?.reading ?? shot.lead}</p>
                     </div>
-                    {story && index === 0 && (
+                    {!backstage && story && index === 0 && (
                       <div className="firstLook" role="group" aria-label={story.first}>
                         <h3>{story.first}</h3>
                         {story.options.map((label, i) => (
@@ -622,7 +642,7 @@ export function People({
                       </div>
                     )}
                     <div aria-live="polite" aria-atomic="true" className="witnessLine">
-                      {current ? (
+                      {outside ? <p className="portraitQuestion">{outside.question}</p> : current ? (
                         <>
                           <h3>{trace ? "Если мне ближе " + current.name : current.name}</h3>
                           <p>{current.text}</p>
@@ -631,6 +651,15 @@ export function People({
                         <p className="portraitQuestion">{shot.question}</p>
                       )}
                     </div>
+                    {outside && moments && (
+                      <button type="button" className="lookInvite" onClick={() => {
+                        revise({ moment: jump, passage: false });
+                        track.current?.querySelectorAll("button")[jump]?.focus({ preventScroll: true });
+                        top();
+                      }}>
+                        Сопоставить с эпизодом «{moments[jump].label}» →
+                      </button>
+                    )}
                     {frame.revisit && (
                       <div className="earlierMoment">
                         <button type="button" aria-expanded={!!target.revisited}
@@ -645,7 +674,7 @@ export function People({
                         )}
                       </div>
                     )}
-                    {story && index === 2 && (
+                    {!backstage && story && index === 2 && (
                       <div className="memoryNote">
                         {impression !== undefined && <p>{story.answers[impression]}</p>}
                         <button type="button" onClick={revisit}>← {story.back}</button>
@@ -656,7 +685,7 @@ export function People({
                         </details>
                       </div>
                     )}
-                    {story && index === 2 && study.levels.power && !study.encounters.some((m) => m.key === "power") && (
+                    {!backstage && story && index === 2 && study.levels.power && !study.encounters.some((m) => m.key === "power") && (
                       <details className="endingInvite" key={study.slug}>
                         <summary>Кому служит тот, у кого есть власть?</summary>
                         <p>Посмотрим, кто принимает решение и кто рискует в последней части фильма «{study.title}».</p>
@@ -668,7 +697,7 @@ export function People({
                         </button>
                       </details>
                     )}
-                    {shot.passage && (
+                    {!backstage && shot.passage && (
                       <details
                         className="passage"
                         key={study.slug + frame.key}
@@ -682,13 +711,13 @@ export function People({
                       </details>
                     )}
                     <Evidence key={study.slug + frame.key + index} study={study} ids={shot.refs} />
-                    {secondLook?.meeting === frame.key && secondLook.moment === index && (
+                    {!backstage && secondLook?.meeting === frame.key && secondLook.moment === index && (
                       <button type="button" className="lookInvite" onClick={() => previous?.reconsider && previous.slug === target.slug ? back() :
                         go({ slug: study.slug, level: study.level, reconsider: true })}>
                         {previous?.reconsider && previous.slug === target.slug ? "Вернуться к своей оценке" : "Как сочувствие меняет мой взгляд?"} →
                       </button>
                     )}
-                    {place && <StudyLink key={study.slug + frame.key + index + "-" + side} place={place} />}
+                    {place && <StudyLink key={study.slug + frame.key + index + "-" + side + "-" + backstage} place={place} />}
                   </article>
                 </div>
                 <div className="castJunction">

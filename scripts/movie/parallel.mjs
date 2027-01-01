@@ -37,7 +37,7 @@ try {
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message.slice(0, 180)));
     page.on("request", (r) => {
-      if (/kling-hypnotic/.test(r.url()) || (offline && /^https?:/.test(r.url())))
+      if ((!gpu && /kling-hypnotic-motion\.mp4/.test(r.url())) || (offline && /^https?:/.test(r.url())))
         errors.push(r.url().slice(0, 160));
     });
     const check = async (name) => {
@@ -50,7 +50,7 @@ try {
       if (gpu) await page.locator(".boothCanvas[data-ready=true][data-settled=true]").waitFor();
       else await page.locator(".boothPrint").evaluate((img) => img.decode());
     };
-    await page.goto(base);
+    await page.goto(base + "#studio");
     await page.locator(".boothAction").waitFor();
     assert.equal(await page.locator(".observatoryHero video").count(), 0);
     if (preview) await page.locator(".filmPicker button").nth(1).waitFor();
