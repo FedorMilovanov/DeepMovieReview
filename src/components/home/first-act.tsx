@@ -47,7 +47,7 @@ export function FirstAct({
           <p>{angle.text}</p>
         </div>
         <p>{essay.conclusion}</p>
-        <StudyNotes evidence={essay} provisional={study.provisional} summary="Проверить основание" />
+        <StudyNotes evidence={essay} provisional={study.provisional} summary="Ссылки на публикации" />
         {onPeople && (
           <button
             type="button"

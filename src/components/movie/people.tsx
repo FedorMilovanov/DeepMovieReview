@@ -105,7 +105,7 @@ function Evidence({ study, ids, complete = false }: {
   const linked = records.some((r) => r.href || r.additional.some((s) => s.href));
   return (
     <details className={complete ? "portraitSources" : "portraitEvidence"}>
-      <summary>{complete ? "Все источники портрета" : "На чём основан разбор"}</summary>
+      <summary>{complete ? "Все источники портрета" : "Сцены и ссылки"}</summary>
       {study.provisional && study.level !== "FULL" && typeof extra === "string" && (
         <button type="button" className="lookSources" disabled={extra === "loading"} onClick={() => setExtra("loading")}>
           {extra === "loading" ? "Загружаем ссылки…" : extra === "retry" ? "Не удалось загрузить ссылки. Повторить?" :
@@ -366,7 +366,7 @@ export function People({
           <>
             {study.provisional && (
               <p className="castDisclaimer">
-                Рабочее чтение по вторичным источникам. Детали ещё предстоит сверить с фильмом.
+                Это черновик по рецензиям и пересказам. В деталях возможны неточности.
               </p>
             )}
             {target.reconsider && secondLook && responseKey ? (

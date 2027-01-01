@@ -27,7 +27,7 @@ export function StudyNotes({
       <summary>{summary}</summary>
       {provisional && (
         <p>
-          Этот разбор пока основан на рецензиях и пересказах. Детали сцен ещё предстоит сверить с фильмом.
+          Пока разбираем «Форсаж» по рецензиям и пересказам. В деталях возможны неточности.
         </p>
       )}
       {evidence.notes.map((n) => (
@@ -120,7 +120,7 @@ export function Parallel({
                       {p.pairTitle} · История дружбы ↗
                     </a>
                   )}
-                  <StudyNotes evidence={p} provisional={p.provisional} summary="На чём основан разбор" />
+                  <StudyNotes evidence={p} provisional={p.provisional} summary="Сцены и ссылки" />
                   {interactive && onPeople && (
                     <button
                       className="peopleLink"
