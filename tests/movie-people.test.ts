@@ -2,6 +2,8 @@ import { trumanDoorSession } from "@/data/films/the-truman-show-session";
 import { chapterUrl } from "@/lib/scripture";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { essayHash, parseEssayHash, withView } from "@/lib/movie/bookmark";
+import { projectParallel } from "@/data/movie/parallel";
 import { projectPeople } from "@/data/movie/people";
 import { project } from "@/data/movie/project";
 import { getFilmPackageBySlug } from "@/data/film-registry";
@@ -309,4 +311,69 @@ test("only the garage offers an optional reading about hearing and doing", () =>
   assert.equal(passage.ref, "Иакова 1:18–27");
   assert.equal(chapterUrl(passage.ref), "https://bible.by/syn/45/1/");
   assert(!passage.context.includes("Доминик"));
+});
+
+test("opening invitations do not give away either protected conversation", () => {
+  for (const slug of [film, draft]) {
+    const offer = projectParallel(slug)!;
+    assert.doesNotMatch(JSON.stringify(offer), /какао|гибели отца|Линдер|избиени|гаечн/i);
+    assert(!JSON.stringify(offer).includes(projectPeople(slug, "MAJOR", true)!.secondLook!.question));
+  }
+});
+
+test("angles can cite only admitted evidence and obey the stills switch", () => {
+  const traces = (l: typeof SPOILER_LEVELS[number]) =>
+    projectPeople(film, l, false)!.encounters.find((m) => m.key === "kitchen")?.traces;
+  assert.equal(traces("MINOR"), undefined);
+  const original = process.env.DMR_FILM_STILLS_ENABLED;
+  try {
+    process.env.DMR_FILM_STILLS_ENABLED = "false";
+    const text = traces("MAJOR")!;
+    assert.equal(text.length, 3);
+    assert(text.every((t) => !t.still && t.caption && t.time));
+    assert(text[0].words);
+    assert.equal(new Set(text.map((t) => t.id)).size, 3);
+    for (const t of text) assert(projectPeople(film, "MAJOR", false)!.records[t.id]);
+  } finally {
+    if (original === undefined) delete process.env.DMR_FILM_STILLS_ENABLED;
+    else process.env.DMR_FILM_STILLS_ENABLED = original;
+  }
+});
+
+test("each draft citation gives the reader a research note at the selected level", () => {
+  for (const level of SPOILER_LEVELS) {
+    const study = projectPeople(draft, level, true)!;
+    const permitted = projectFilmModules(getFilmPackageBySlug(draft)!.modules, level)
+      .flatMap((m) => m.kind === "sources-method" ? m.sources : []);
+    for (const r of Object.values(study.records)) {
+      assert(r.research);
+      assert.equal(r.observation, undefined);
+      for (const link of [r, ...r.additional]) if (link.href)
+        assert(permitted.some((s) => s.href === link.href));
+    }
+  }
+  const bio = projectPeople(draft, "FULL", true)!.records["ff-ev-father"];
+  assert.equal(new URL(bio.href!).hostname, "www.vulture.com");
+  assert(bio.additional.some((s) => s.href && new URL(s.href).hostname === "www.imdb.com"));
+});
+
+test("a viewpoint is a location, not arbitrary return navigation", () => {
+  assert.deepEqual(parseEssayHash(essayHash(draft, "road")), { slug: draft, view: "road" });
+  assert.equal(withView("/dive?act=heist&spoilers=major#x", "road"), "/dive?act=heist&spoilers=major&view=road#x");
+  for (const h of ["#essay", "#essay/film/", "#essay/film/road/more", "#essay/film/https:%2f%2fx", "#essay/film/road?spoilers=full"])
+    assert.equal(parseEssayHash(h), null);
+});
+
+test("the scene text and the judgment do not infer a location or an exhausted alternative from isolated moments", () => {
+  const pkg = getFilmPackageBySlug(film)!;
+  const verdicts = pkg.modules.flatMap((m) => m.kind === "moral-analysis" ? m.events : []);
+  const s = verdicts.find((event) => event.id === "truman-moral-sylvia")!;
+  const k = verdicts.find((event) => event.id === "truman-moral-knife")!;
+  const scene = project("MAJOR", false).stops.find((stop) => stop.id === "truman-article-cast")!;
+  const note = scene.prose.find((b) => b.id === "truman-article-cast-sylvia")!;
+  assert.doesNotMatch(s.act + note.text, /в библиотеке/i);
+  assert(s.support?.evidenceIds?.includes("truman-ev-fiji"));
+  assert.ok(k.motive);
+  assert.doesNotMatch(k.motive, /исчерпаны/);
+  assert.notEqual(k.confidence, "HIGH");
 });

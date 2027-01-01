@@ -1,3 +1,4 @@
+import { projectParallel } from "@/data/movie/parallel";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFilmPackageBySlug } from "@/data/film-registry";
@@ -21,6 +22,7 @@ type DivePageProps = {
     spoilers?: string | string[];
     act?: string | string[];
     legacy?: string;
+    view?: string | string[];
   }>;
 };
 export const dynamicParams = false;
@@ -69,11 +71,15 @@ export default async function FilmDivePage({
     stills: filmStillsServable(),
     includePreview: isPreviewContentEnabled(),
   });
+  const view = typeof query.view === "string"
+    ? projectParallel(slug)?.essay?.views.find((v) => v.id === query.view)
+    : undefined;
   if (investigation && query.legacy !== "1")
     return (
       <FilmQuestEngine
         key={`${slug}:${level}:${investigation.activeActSlug}`}
         investigation={investigation}
+        viewpoint={view && { id: view.id, label: view.label, question: view.heading }}
         legacyHref={
           getDiveOpening(pkg)
             ? withSpoilerQuery(

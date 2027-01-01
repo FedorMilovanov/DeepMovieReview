@@ -222,3 +222,12 @@ dialog.firstAct {
 .firstAct .boothAction {
   --booth-gold: #e7d2a7;
 }
+
+.parallelPair article > .peopleLink,
+.parallelPair article > a {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  align-items: center;
+}

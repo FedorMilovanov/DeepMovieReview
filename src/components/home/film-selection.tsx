@@ -35,10 +35,12 @@ export function useReel(films: CoverReelEntry[], preview?: CoverReelEntry[]) {
 
 export function FilmSelection({
   films: allFilms,
+  offline,
   motion,
   onRead,
 }: {
   films: CoverReelEntry[];
+  offline?: boolean;
   motion: boolean;
   onRead: (film: CoverReelEntry) => void;
 }) {
@@ -46,7 +48,7 @@ export function FilmSelection({
   return (
     <>
       <div id="films" tabIndex={-1} className="journalFilms coverReelSection" aria-label="Выбор фильма">
-        <CoverReel onRead={onRead} films={allFilms} motion={motion} />
+        <CoverReel offline={offline} onRead={onRead} films={allFilms} motion={motion} />
       </div>
     </>
   );

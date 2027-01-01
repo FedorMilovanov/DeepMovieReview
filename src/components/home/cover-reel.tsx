@@ -11,8 +11,8 @@ import { watchPath } from "@/lib/movie-path";
  * crossfade loop fades in over it only while the card is on screen and motion is
  * allowed. preload="none" + a lazily attached src keep lite/reduced-motion
  * readers and save-data connections on the still poster — no video bytes. */
-type PreviewAction = { onRead?: (film: CoverReelEntry) => void };
-function ReelCard({ film, motion, index, onRead }: PreviewAction & { film: CoverReelEntry; motion: boolean; index: number }) {
+type PreviewAction = { offline?: boolean; onRead?: (film: CoverReelEntry) => void };
+function ReelCard({ film, motion, index, onRead, offline }: PreviewAction & { film: CoverReelEntry; motion: boolean; index: number }) {
   const watchHref = film.href ? watchPath(film.slug) : null;
   const cardRef = useRef<HTMLLIElement>(null);
   const [inView, setInView] = useState(false);
@@ -52,7 +52,7 @@ function ReelCard({ film, motion, index, onRead }: PreviewAction & { film: Cover
         </span>
       </span>
       {film.href
-        ? <span className="coverReelCta">{watchHref ? "Читать статью" : "Открыть разбор"}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg></span>
+        ? <span className="coverReelCta">{watchHref ? (offline ? "Читать первую главу" : "Читать статью") : "Открыть разбор"}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-5 5 5-5 5" /></svg></span>
         : <span className="coverReelStatus">{film.statusLabel}</span>}
     </span>
   </>;
@@ -70,7 +70,7 @@ function ReelCard({ film, motion, index, onRead }: PreviewAction & { film: Cover
 /** The first-screen film choice: a 2.39:1 reel of animated covers. Desktop
  * scrolls (buttons or wheel), mobile swipes; scroll-snap keeps cards aligned.
  * Posters render without scripting, so the choice survives a no-JS reader. */
-export function CoverReel({ films, motion, onRead }: PreviewAction & { films: CoverReelEntry[]; motion: boolean }) {
+export function CoverReel({ films, motion, onRead, offline }: PreviewAction & { films: CoverReelEntry[]; motion: boolean }) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
   const updateEdges = useCallback(() => {
@@ -118,7 +118,7 @@ export function CoverReel({ films, motion, onRead }: PreviewAction & { films: Co
     </div>
     <ul ref={trackRef} className="coverReelTrack" tabIndex={-1} onScroll={updateEdges}
       aria-label="Обложки фильмов — листайте стрелками или свайпом">
-      {films.map((film, index) => <ReelCard onRead={onRead} key={film.slug} film={film} motion={motion} index={index} />)}
+      {films.map((film, index) => <ReelCard offline={offline} onRead={onRead} key={film.slug} film={film} motion={motion} index={index} />)}
     </ul>
   </section>;
 }

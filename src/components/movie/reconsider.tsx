@@ -1,14 +1,11 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import type { Reconsideration } from "@/data/movie/reconsider";
 import { decisionArt } from "./load-people";
 import { StudyLink } from "./study-link";
 
-export type Impression = {
-  step: 0 | 1 | 2;
-  first?: number;
-  second?: number;
-  earlier?: boolean;
-};
+export type Impression =
+  | { step: 0; first?: number; second?: never; earlier?: never }
+  | { step: 1 | 2; first?: number; second?: number; earlier: boolean };
 
 function PrintRack({ story, back, opened }: { story: Reconsideration; back: boolean; opened: boolean }) {
   // Each vane carries a strip of both prints on opposite faces. Keep the
@@ -59,9 +56,11 @@ export function Reconsider({ story, slug, state, other, change, sources, passage
   passage: ReactNode;
   children: ReactNode;
 }) {
+  const toggle = useRef<HTMLButtonElement>(null);
   const { step, first, second } = state;
   const done = step === 2;
-  const earlier = !step || state.earlier;
+  const earlier = step === 0 || state.earlier;
+  const reviewing = step === 1 && state.earlier;
   const detail = story.details[earlier ? 0 : 1];
   const selected = step ? second : first;
   const both = first !== undefined && second !== undefined;
@@ -76,8 +75,8 @@ export function Reconsider({ story, slug, state, other, change, sources, passage
           <span>{detail.caption}</span>
           <small>Иллюстрация</small>
         </figcaption>
-        {step > 0 && (
-          <button type="button" className="lookAgain" onClick={() => change({ ...state, earlier: !earlier })}>
+        {state.step !== 0 && (
+          <button type="button" ref={toggle} className="lookAgain" onClick={() => change({ ...state, earlier: !earlier })}>
             {earlier ? "К новой детали →" : "← Вспомнить начало"}
           </button>
         )}
@@ -89,19 +88,34 @@ export function Reconsider({ story, slug, state, other, change, sources, passage
         {!done ? (
           <>
             <p className="lookAccount" aria-live="polite">{detail.text}</p>
-            <div className="lookChoices" role="group" aria-label={story.question}>
-              {story.options.map((label, index) => (
-                <button key={label} type="button" aria-pressed={selected === index}
-                  onClick={() => change({ ...state, [step ? "second" : "first"]: selected === index ? undefined : index })}>
-                  <span aria-hidden="true">{selected === index ? "●" : "○"}</span>{label}
+            {reviewing ? (
+              <div className="firstMemory" role="status">
+                <small>Ваш первый ответ</small>
+                <p>{first === undefined ? "Без ответа" : story.options[first]}</p>
+                <button className="lookNext" type="button" onClick={() => {
+                  toggle.current?.focus();
+                  change({ ...state, earlier: false });
+                }}>
+                  Вернуться ко второй детали →
                 </button>
-              ))}
-            </div>
-            <button type="button" className="lookNext" onClick={() =>
-              change({ ...state, step: step ? 2 : 1, earlier: false })}>
-              {step ? (both ? "Сопоставить ответы" : "Прочитать разбор") : "Открыть вторую деталь"} →
-            </button>
-            <small>Можно читать без ответа. Выбор забудется при закрытии окна.</small>
+              </div>
+            ) : <>
+              <div className="lookChoices" role="group" aria-label={story.question}>
+                {story.options.map((label, index) => (
+                  <button key={label} type="button" aria-pressed={selected === index}
+                    onClick={() => change(state.step === 0
+                      ? { step: 0, first: selected === index ? undefined : index }
+                      : { ...state, second: selected === index ? undefined : index })}>
+                    <span aria-hidden="true">{selected === index ? "●" : "○"}</span>{label}
+                  </button>
+                ))}
+              </div>
+              <button type="button" className="lookNext" onClick={() =>
+                change({ ...state, step: step ? 2 : 1, earlier: false })}>
+                {step ? (both ? "Сопоставить ответы" : "Прочитать разбор") : "Открыть вторую деталь"} →
+              </button>
+              <small>Можно читать без ответа. Выбор забудется при закрытии окна.</small>
+            </>}
           </>
         ) : (
           <>
@@ -129,7 +143,7 @@ export function Reconsider({ story, slug, state, other, change, sources, passage
             <p className="portraitQuestion">{story.reflection}</p>
             <div className="lookMoves">
               {children}
-              <button type="button" onClick={() => change({ step: 0 })}>Стереть ответы и начать заново</button>
+              <button type="button" onClick={() => change({ step: 0 })}>Начать этот фильм заново</button>
               <StudyLink place={{ slug, reconsider: true }} />
             </div>
           </>

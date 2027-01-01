@@ -47,3 +47,26 @@ export function parseStudyHash(hash: string): StudyBookmark | null {
   }
   return null;
 }
+
+// An editorial viewpoint is shareable. No answers, access level or URL
+// are ever accepted as a return destination.
+export function essayHash(slug: string, view: string) {
+  if (!identifier(slug) || !identifier(view)) throw new TypeError("Invalid viewpoint");
+  return "#essay/" + slug + "/" + view;
+}
+
+export function parseEssayHash(hash: string) {
+  const [prefix, slug, view, tail] = hash.split("/", 4);
+  return prefix === "#essay" && identifier(slug) && identifier(view) && tail === undefined
+    ? { slug, view } : null;
+}
+
+export function withView(href: string, view?: string) {
+  if (!view) return href;
+  if (!identifier(view)) throw new TypeError("Invalid viewpoint");
+  const [path, fragment] = href.split("#");
+  const [base, query] = path.split("?");
+  const params = new URLSearchParams(query);
+  params.set("view", view);
+  return base + "?" + params.toString() + (fragment ? "#" + fragment : "");
+}

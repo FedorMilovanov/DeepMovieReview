@@ -7,7 +7,7 @@ import { FilmSelection, useReel } from "@/components/home/film-selection";
 import { FirstAct } from "./first-act";
 import { Parallel } from "./parallel";
 import { Dilemma } from "./dilemma";
-import { parseStudyHash, type StudyBookmark } from "@/lib/movie/bookmark";
+import { essayHash, parseEssayHash, parseStudyHash, type StudyBookmark } from "@/lib/movie/bookmark";
 import { People } from "@/components/movie/people";
 import { useHydrated } from "@/lib/use-hydrated";
 import type { CoverReelEntry } from "@/data/cover-reel";
@@ -45,7 +45,7 @@ export function ObservatoryHero({
   films: CoverReelEntry[];
   issue: Issue | null;
 }) {
-  const [reading, setReading] = useState<CoverReelEntry | null>(null);
+  const [essay, setEssay] = useState<ReturnType<typeof parseEssayHash>>(null);
   const [people, setPeople] = useState<string | null>(null);
   const [destination, setDestination] = useState<StudyBookmark | null>(null);
   const reel = useReel(films, preview);
@@ -55,11 +55,14 @@ export function ObservatoryHero({
     function locate() {
       if (location.hash === "#loyalty") document.getElementById("loyalty")?.scrollIntoView();
       setDestination(parseStudyHash(location.hash));
+      setEssay(parseEssayHash(location.hash));
     }
     const start = requestAnimationFrame(locate);
+    window.addEventListener("popstate", locate);
     window.addEventListener("hashchange", locate);
     return () => {
       cancelAnimationFrame(start);
+      window.removeEventListener("popstate", locate);
       window.removeEventListener("hashchange", locate);
     };
   }, []);
@@ -73,7 +76,19 @@ export function ObservatoryHero({
   }
   const choices = reel.filter((f) => f.slug === issue?.slug || f.parallel?.instrument === "dial");
   const [slug, setSlug] = useState(issue?.slug);
-  const current = choices.find((f) => f.slug === slug) ?? choices[0];
+  const reading = essay && choices.find((f) =>
+    f.slug === essay.slug && f.parallel?.essay?.views.some((v) => v.id === essay.view));
+  function openEssay(film: CoverReelEntry, view = film.parallel?.essay?.views[0].id) {
+    if (!view) return;
+    history.replaceState(history.state, "", essayHash(film.slug, view));
+    setEssay({ slug: film.slug, view });
+  }
+  function closeEssay() {
+    history.replaceState(history.state, "", location.pathname + location.search);
+    if (reading) setSlug(reading.slug);
+    setEssay(null);
+  }
+  const current = reading ?? choices.find((f) => f.slug === slug) ?? choices[0];
   const racing = current?.parallel?.instrument === "dial";
   const [pose, setPose] = useState<{ object: Prop | "dial"; detail: boolean }>({
     object: "camera",
@@ -201,7 +216,7 @@ export function ObservatoryHero({
               film={issue}
               racing={racing}
               prints={prints}
-              visible={inView && !people && !linked}
+              visible={inView && !people && !linked && !reading}
               onPose={(object, detail) => setPose({ object, detail })}
             />
           )}
@@ -222,7 +237,7 @@ export function ObservatoryHero({
                 />
               )}
               {racing && current && (
-                <button className="movieWatchLink" type="button" onClick={() => setReading(current)}>
+                <button className="movieWatchLink" type="button" onClick={() => openEssay(current)}>
                   Первая гонка
                 </button>
               )}
@@ -247,11 +262,12 @@ export function ObservatoryHero({
           </div>
         </div>
       </section>
-      {reading && (
-        <FirstAct film={reading} offline={!!preview} close={() => setReading(null)} onPeople={setPeople} />
+      {reading && essay && (
+        <FirstAct film={reading} offline={!!preview} close={closeEssay} onPeople={setPeople}
+          view={essay.view} select={(view) => openEssay(reading, view)} />
       )}
       {hydrated && <Dilemma films={choices} onSelect={setDestination} />}
-      <FilmSelection onRead={setReading} films={reel} motion={motion && documentVisible} />
+      <FilmSelection offline={!!preview} onRead={openEssay} films={reel} motion={motion && documentVisible} />
       <Parallel films={reel} offline={!!preview} onPeople={setPeople} />
       {linked ? (
         <People key={JSON.stringify(linked)} slug={linked.slug} close={dismiss} destination={linked} />

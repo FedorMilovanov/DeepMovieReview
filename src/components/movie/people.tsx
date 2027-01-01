@@ -65,7 +65,6 @@ function Stage({ angle }: { angle: number }) {
 type Target = {
   slug: string;
   reconsider?: true;
-  response?: Impression;
   level: SpoilerLevel;
   key?: string;
   person?: string;
@@ -106,8 +105,31 @@ const bridges: Record<string, string> = {
   power: "Кому служит человек, наделённый властью?",
 };
 
-function Evidence({ study, ids, complete = false, offerLinks = false }: {
-  study: PeopleStudy; ids: string[]; complete?: boolean; offerLinks?: boolean;
+type Trace = NonNullable<PeopleStudy["encounters"][number]["traces"]>[number];
+
+function Witness({ trace }: { trace: Trace }) {
+  const [unavailable, setUnavailable] = useState(false);
+  const image = trace.still && !unavailable ? trace.still : undefined;
+  return (
+    <figure className="witnessFrame" aria-live="polite">
+      <div>
+        {image ? (
+          <picture>
+            <img src={image.src} alt={image.alt} onError={() => setUnavailable(true)} />
+          </picture>
+        ) : <p>{trace.words ? "«" + trace.words + "»" : trace.caption}</p>}
+      </div>
+      <figcaption>
+        <span>{trace.words ? "Субтитры" : image ? "Кадр" : "Описание кадра"} · около {trace.time}</span>
+        {(trace.words || image) && <p>{trace.caption}</p>}
+        {image && <small>{image.credit}</small>}
+      </figcaption>
+    </figure>
+  );
+}
+
+function Evidence({ study, ids, complete = false }: {
+  study: PeopleStudy; ids: string[]; complete?: boolean;
 }) {
   const [extra, setExtra] = useState<"idle" | "loading" | "retry" | PeopleStudy["records"]>("idle");
   useEffect(() => {
@@ -119,11 +141,11 @@ function Evidence({ study, ids, complete = false, offerLinks = false }: {
     return () => controller.abort();
   }, [study.slug, extra]);
   const records = ids.map((id) => (typeof extra === "object" && extra[id]) || study.records[id]);
-  const linked = records.some((r) => r.href);
+  const linked = records.some((r) => r.href || r.additional.some((s) => s.href));
   return (
     <details className={complete ? "portraitSources" : "portraitEvidence"}>
       <summary>{complete ? "Все источники портрета" : "На чём основан разбор"}</summary>
-      {offerLinks && study.provisional && study.level !== "FULL" && typeof extra === "string" && (
+      {study.provisional && study.level !== "FULL" && typeof extra === "string" && (
         <button type="button" className="lookSources" disabled={extra === "loading"} onClick={() => setExtra("loading")}>
           {extra === "loading" ? "Загружаем ссылки…" : extra === "retry" ? "Не удалось загрузить ссылки. Повторить?" :
             "Показать ссылки с полными спойлерами, включая финал"}
@@ -134,6 +156,7 @@ function Evidence({ study, ids, complete = false, offerLinks = false }: {
         <div key={ids[i]}>
           <strong>{r.title}</strong>
           {r.observation && <p>{r.observation}</p>}
+          {r.research && <p>{r.research}</p>}
           {r.source &&
             (r.href ? (
               <a href={r.href} target="_blank" rel="noopener noreferrer">
@@ -142,6 +165,10 @@ function Evidence({ study, ids, complete = false, offerLinks = false }: {
             ) : (
               <small>{r.source}</small>
             ))}
+          {!!r.additional.length && <small>Дополнительные материалы по теме</small>}
+          {r.additional.map((s) => s.href ? (
+            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>
+          ) : <small key={s.label}>{s.label}</small>)}
         </div>
       ))}
     </details>
@@ -176,6 +203,10 @@ export function People({
   const target = trail[trail.length - 1];
   const [impressions, setImpressions] = useState<Record<string, number | undefined>>({});
   const impression = impressions[target.slug];
+  // History can be popped without erasing a film's answers. This session
+  // ends with the dialog and never becomes part of a shared address.
+  const [responses, setResponses] = useState<Record<string, Impression>>({});
+  const restore = useRef<string | null>(null);
   const track = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const railId = useId();
@@ -185,6 +216,9 @@ export function People({
   const [retry, setRetry] = useState(0);
   const box = useRef<HTMLElement>(null);
   const study = pages.find((p) => p.slug === target.slug && p.level === target.level);
+  const secondLook = study?.secondLook;
+  const responseKey = secondLook && study.slug + "/" + secondLook.id;
+  const response = target.reconsider && responseKey ? responses[responseKey] : undefined;
   const top = () => {
     const dialog = box.current?.closest("dialog");
     if (dialog) dialog.scrollTop = 0;
@@ -203,8 +237,14 @@ export function People({
   }, [target.slug, target.level, study, retry]);
   useLayoutEffect(() => {
     top();
-    if (study) box.current?.querySelector("h2")?.focus({ preventScroll: true });
-  }, [study, target.key, target.person, target.landing, target.reconsider, target.response?.step]);
+    if (!study) return;
+    const link = restore.current && box.current?.querySelector<HTMLButtonElement>(restore.current);
+    restore.current = null;
+    if (link) {
+      link.focus({ preventScroll: true });
+      link.scrollIntoView({ block: "center", behavior: "instant" });
+    } else box.current?.querySelector("h2")?.focus({ preventScroll: true });
+  }, [study, target.key, target.person, target.landing, target.reconsider, response?.step]);
   useLayoutEffect(() => {
     const active = rail.current?.querySelector("button[aria-pressed=true]");
     if (rail.current && active) {
@@ -223,6 +263,9 @@ export function People({
     setTrail((old) => [...old, next]);
   }
   const back = () => {
+    const parent = trail.at(-2);
+    if (parent?.reconsider) restore.current = target.reconsider ? ".lookOther" : ".lookConversation";
+    else if (target.reconsider && parent?.slug === target.slug) restore.current = ".lookInvite";
     setFailure(false);
     setTrail((old) => old.slice(0, -1));
   };
@@ -261,7 +304,6 @@ export function People({
   const place: StudyBookmark | undefined = person
     ? { slug: target.slug, person: person.id, reverse: target.reverse }
     : frame && { slug: target.slug, key: frame.key, moment: index, side };
-  const secondLook = study?.secondLook;
   const note = secondLook?.passage;
   const landingLevel = destination && study && destination.slug === study.slug
     ? "reconsider" in destination ? "MAJOR" : "person" in destination
@@ -269,11 +311,14 @@ export function People({
       : (destination.key === "friend" || destination.moment === 0) &&
           Object.hasOwn(study.levels, destination.key) ? study.levels[destination.key] : undefined
     : undefined;
+  const trace = frame?.traces?.[side];
   const current = side === 0 ? undefined : shot?.sides[side - 1];
   const other = study?.people.find((c) => c.id === portrait?.other);
   const path = study && watchPath(study.slug);
   const linked = portrait?.scene;
   const partner = study?.partner;
+  const peer = partner && pages.find((p) => p.slug === partner.slug && p.secondLook);
+  const peerState = peer?.secondLook && responses[peer.slug + "/" + peer.secondLook.id];
   const bridge = frame && bridges[frame.key];
   const canRead = study?.level === "FULL";
   const read = (id?: string) => go({ slug: target.slug, level: "FULL", person: id ?? "first" });
@@ -355,16 +400,17 @@ export function People({
                 Рабочее чтение по вторичным источникам. Детали ещё предстоит сверить с фильмом.
               </p>
             )}
-            {target.reconsider && secondLook ? (
+            {target.reconsider && secondLook && responseKey ? (
               <Reconsider
+                key={responseKey}
                 story={secondLook}
                 slug={study.slug}
-                state={target.response ?? { step: 0 }}
-                other={across && across.secondLook && previous?.reconsider && previous.response?.step === 2 ? {
-                  story: across.secondLook, title: across.title, state: previous.response, provisional: across.provisional,
+                state={response ?? { step: 0 }}
+                other={peer?.secondLook && peerState?.step === 2 ? {
+                  story: peer.secondLook, title: peer.title, state: peerState, provisional: peer.provisional,
                 } : undefined}
-                change={(response) => revise({ response })}
-                sources={<Evidence key={study.slug} offerLinks study={study} ids={[...new Set(secondLook.details.flatMap((d) => d.refs))]} />}
+                change={(answer) => setResponses((saved) => ({ ...saved, [responseKey]: answer }))}
+                sources={<Evidence key={study.slug} study={study} ids={[...new Set(secondLook.details.flatMap((d) => d.refs))]} />}
                 passage={note && (
                   <details className="passage">
                     <summary>{note.heading} <span>{note.ref}</span></summary>
@@ -372,14 +418,15 @@ export function People({
                   </details>
                 )}
               >
-                <button type="button" onClick={() => go({
+                <button type="button" className="lookConversation" onClick={() => go({
                   slug: study.slug, level: study.level, key: secondLook.meeting, moment: secondLook.moment,
-                })}>Посмотреть разговор с двух сторон →</button>
+                })}>{study.encounters.find((m) => m.key === secondLook.meeting)?.traces
+                  ? "Проверить два кадра и реплику" : "Посмотреть разговор с двух сторон"} →</button>
                 {partner && (
                   <button type="button" className="lookOther"
                     onClick={() => previous?.reconsider && previous.slug === partner.slug ? back() :
                       go({ slug: partner.slug, level: "MAJOR", reconsider: true })}>
-                    {previous?.reconsider && previous.slug === partner.slug ? "Вернуться" : "Сравнить со спойлерами"} · {partner.title}
+                    {peerState ? "Вернуться" : "Сравнить со спойлерами"} · {partner.title}
                     {partner.provisional ? " (черновик)" : ""} →
                   </button>
                 )}
@@ -491,9 +538,10 @@ export function People({
               <>
                 <div className="shotSpread" data-side={side}>
                   <div className="setFocus">
-                    <Stage angle={side} />
-                    <div className="chairs" role="group" aria-label="С чьего места посмотреть">
-                      {[frame.sides[0].name, "Общий план", frame.sides[1].name].map((label, i) => {
+                    {trace ? <Witness trace={trace} key={trace.id} /> : <Stage angle={side} />}
+                    <div className="chairs" role="group" aria-label={trace ? "Моменты ссоры" : "С чьего места посмотреть"}>
+                      {(trace ? ["До просьбы", "Просьба", "После"] :
+                        [frame.sides[0].name, "Общий план", frame.sides[1].name]).map((label, i) => {
                         const n = [1, 0, 2][i];
                         return (
                           <button type="button" key={n} aria-pressed={side === n} onClick={() => setAngle(n)}>
@@ -557,7 +605,7 @@ export function People({
                     <div aria-live="polite" aria-atomic="true" className="witnessLine">
                       {current ? (
                         <>
-                          <h3>{current.name}</h3>
+                          <h3>{trace ? "Если мне ближе " + current.name : current.name}</h3>
                           <p>{current.text}</p>
                         </>
                       ) : (
@@ -602,9 +650,9 @@ export function People({
                     )}
                     <Evidence key={study.slug + frame.key + index} study={study} ids={shot.refs} />
                     {secondLook?.meeting === frame.key && secondLook.moment === index && (
-                      <button type="button" className="lookInvite" onClick={() => previous?.reconsider ? back() :
+                      <button type="button" className="lookInvite" onClick={() => previous?.reconsider && previous.slug === target.slug ? back() :
                         go({ slug: study.slug, level: study.level, reconsider: true })}>
-                        {previous?.reconsider ? "Вернуться к своей оценке" : "Как сочувствие меняет мой взгляд?"} →
+                        {previous?.reconsider && previous.slug === target.slug ? "Вернуться к своей оценке" : "Как сочувствие меняет мой взгляд?"} →
                       </button>
                     )}
                     {place && <StudyLink key={study.slug + frame.key + index + "-" + side} place={place} />}

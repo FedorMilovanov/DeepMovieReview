@@ -2,6 +2,7 @@ import type { Passage } from "@/lib/scripture";
 
 type Detail = { label: string; caption: string; text: string; image: string; refs: string[] };
 export type Reconsideration = {
+  id: string;
   question: string;
   options: [string, string, string, string];
   details: [Detail, Detail];
@@ -19,6 +20,7 @@ export type Reconsideration = {
 
 // The two exposures are an editorial ordering. They do not reconstruct the cut.
 export const kitchen: Reconsideration = {
+  id: "kitchen-sympathy",
   question: "Кого вам сейчас больше жаль?",
   options: ["Трумана", "Мэрил", "Обоих", "Трудно сказать"],
   details: [
@@ -43,6 +45,7 @@ export const kitchen: Reconsideration = {
 };
 
 export const garage: Reconsideration = {
+  id: "garage-judgment",
   question: "Можно ли оправдать поступок Доминика?",
   options: ["Да", "Отчасти", "Нет", "Трудно сказать"],
   details: [

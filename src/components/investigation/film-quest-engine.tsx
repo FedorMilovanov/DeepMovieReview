@@ -1,5 +1,6 @@
 "use client";
 
+import { essayHash, withView } from "@/lib/movie/bookmark";
 import { SITE_NAME } from "@/data/site-identity";
 import Link from "next/link";
 import Image from "next/image";
@@ -36,11 +37,17 @@ const kinds = {
 
 export function FilmQuestEngine({
   investigation: data,
+  viewpoint,
   legacyHref,
 }: {
   investigation: ProjectedFilmInvestigation;
+  viewpoint?: { id: string; label: string; question: string };
   legacyHref?: string;
 }) {
+  const continueAt = (url: string) => withView(url, viewpoint?.id);
+  const backToReading = viewpoint
+    ? <Link prefetch={false} href={"/" + essayHash(data.filmSlug, viewpoint.id)}>← Вернуться к чтению · {viewpoint.label}</Link>
+    : <Link href={data.contextNavigation.articleHref}>← Вернуться к чтению</Link>;
   const hydrated = useHydrated();
   const [state, setState] = useState(() =>
     createEmptyInvestigationState(data.filmSlug, "1970-01-01T00:00:00.000Z"),
@@ -146,9 +153,8 @@ export function FilmQuestEngine({
         <p className={styles.eyebrow}>
           {SITE_NAME} / ИССЛЕДОВАТЕЛЬСКАЯ ОБСЕРВАТОРИЯ
         </p>
-        <Link href={data.contextNavigation.articleHref}>
-          ← Вернуться к чтению
-        </Link>
+        {backToReading}
+        {viewpoint && <p>{viewpoint.question}</p>}
         <h1 id="investigation-title">{data.filmTitle}</h1>
         <details data-investigation-settings>
           <summary>
@@ -172,7 +178,7 @@ export function FilmQuestEngine({
               ([level, href]) => (
                 <Link
                   key={level}
-                  href={href}
+                  href={continueAt(href)}
                   aria-current={
                     level === data.spoilerLevel ? "page" : undefined
                   }
@@ -210,7 +216,7 @@ export function FilmQuestEngine({
             }
             .
           </p>
-          <Link href={data.lockedRequest.unlockHref}>
+          <Link href={continueAt(data.lockedRequest.unlockHref)}>
             Разрешить и открыть акт
           </Link>
         </aside>
@@ -221,11 +227,11 @@ export function FilmQuestEngine({
           {data.visibleActs.map((item) => (
             <Link
               key={item.id}
-              href={withInvestigationQuery(
+              href={continueAt(withInvestigationQuery(
                 `/films/${data.filmSlug}/dive`,
                 data.spoilerLevel,
                 item.slug,
-              )}
+              ))}
               aria-current={act?.id === item.id ? "step" : undefined}
             >
               {item.code}
@@ -234,11 +240,11 @@ export function FilmQuestEngine({
           {data.lockedActs.map((item) => (
             <Link
               key={item.id}
-              href={withInvestigationQuery(
+              href={continueAt(withInvestigationQuery(
                 `/films/${data.filmSlug}/dive`,
                 data.spoilerLevel,
                 item.slug,
-              )}
+              ))}
             >
               {item.code} · закрыто (
               {INVESTIGATION_SPOILER_LABELS_RU[item.requiredSpoilerLevel]})
@@ -590,6 +596,7 @@ export function FilmQuestEngine({
           </section>
           <footer className={styles.section}>
             <h2>Продолжить исследование</h2>
+            {viewpoint && backToReading}
             <div className={styles.actions}>
               {act.articleLinks.map((link) => (
                 <Link key={link.href} href={link.href}>

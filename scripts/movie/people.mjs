@@ -68,9 +68,13 @@ try {
       assert.deepEqual(box, [], n + " " + width);
       await p.screenshot({ path: resolve(output, "story-" + n + "-" + width + ".jpg"), quality: 90 });
     };
-    const ready = async () => {
+    const ready = async (kitchen = false) => {
       await p.locator(".shotSpread").waitFor();
-      if (gpu) await set.locator('canvas[data-live="true"]').waitFor();
+      if (kitchen) {
+        await p.locator(".witnessFrame figcaption").waitFor();
+        const image = p.locator(".witnessFrame img");
+        if (await image.count()) await image.evaluate((img) => img.decode());
+      } else if (gpu) await set.locator('canvas[data-live="true"]').waitFor();
     };
     const open = async () => {
       await p.locator(film).click();
@@ -174,7 +178,7 @@ try {
     await cast.filter({ hasText: "Мэрил" }).click();
     await shot("portrait");
     await p.locator(".portraitMoves button").first().click();
-    await ready();
+    await ready(true);
     assert.equal(await p.locator(".passage").count(), 0);
     await shot("kitchen");
     if (preview) {
@@ -188,7 +192,7 @@ try {
       if (!offline) assert.match(fetched.at(-1), /spoilers=minor/);
       await shot("trust");
       await p.locator(".portraitBack").click();
-      await ready();
+      await ready(true);
       assert.equal(await chairs.last().getAttribute("aria-pressed"), "true");
     }
     await p.locator(".portraitBack").click();
@@ -202,7 +206,7 @@ try {
     await p.locator(".contents button").nth(3).click();
     await p.locator(".allowFilm").click();
     await p.locator(".hall[data-part='3'] .sideReading").click();
-    await ready();
+    await ready(true);
     assert.match(await dialog.innerText(), /Мэрил/);
     await chairs.last().click();
     await p.locator(".allPeople > button").click();
@@ -211,7 +215,7 @@ try {
     await p.locator(".hall[data-part='3'] .art[data-look='2']").waitFor();
     assert.equal(await dialog.count(), 0);
     await p.locator(".sideReading").filter({ hasText: "Герои" }).click();
-    await ready();
+    await ready(true);
     assert.equal(await p.locator(".passage").count(), 0);
     await escape();
     await p.locator(".menu").click();

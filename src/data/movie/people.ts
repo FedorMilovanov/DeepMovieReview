@@ -1,3 +1,5 @@
+import { filmStillsServable } from "@/data/site-config";
+import { projectArticleSections } from "@/lib/film-article";
 import { getFilmPackageBySlug } from "@/data/film-registry";
 import { projectFilmModules } from "@/lib/film-module-projection";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
@@ -23,6 +25,34 @@ function available(slug: string, preview: boolean) {
   return { item, pkg };
 }
 
+// A draft can be discussed without treating a paraphrase as a verified
+// observation or sending full-plot source pages into a lower edition.
+const researchNotes: Record<string, string> = {
+  "ff-ev-cover": "Знакомство в лавке происходит во время работы Брайана под прикрытием.",
+  "ff-ev-team": "Мия работает в семейной лавке. Знакомство с ней сближает Брайана с окружением Доминика.",
+  "ff-ev-race": "Брайан ставит на кон свою машину. Во время заезда на экране ноутбука появляется предупреждение.",
+  "ff-ev-date": "Мия делает исключение из своего правила и идёт на свидание с Брайаном.",
+  "ff-ev-bbq": "За семейным столом молится тот, кто первым протянул руку к еде.",
+  "ff-ev-grace": "Джесси благодарит за детали двигателя. Летти отвечает шуткой о богах машин.",
+  "ff-ev-letty": "Летти сама участвует в гонках. По её шутке нельзя судить о её вере.",
+  "ff-ev-quarter": "Доминик говорит Брайану, что на короткое время заезда ему удаётся забыть обо всех заботах.",
+  "ff-ev-father": "О гибели отца и нападении на Линдера мы узнаём из рассказа Доминика. Версии Линдера здесь нет.",
+  "ff-ev-charger": "В гараже Доминик показывает машину, которую собирал вместе с отцом.",
+  "ff-ev-rescue": "Когда появляется полиция, Брайан увозит Доминика на своей машине.",
+  "ff-ev-racewars": "Джесси рискует отцовской машиной, хотя слышал предупреждение о сопернике.",
+  "ff-ev-hijack": "При нападении на грузовик в опасности оказывается водитель.",
+  "ff-ev-reveal": "Вызывая помощь раненому Винсу, Брайан при Доминике сообщает, что он полицейский.",
+  "ff-ev-keys": "У переезда Брайан отдаёт Доминику ключи. О причинах этого решения приходится судить отдельно.",
+  "ff-ev-heart": "Узнав о свидании, Доминик предупреждает Брайана, что заступится за сестру.",
+  "ff-ev-jesse": "Джесси возвращается за помощью. Вскоре его убивают.",
+};
+
+type Citation = { label: string; href?: string };
+type Basis = {
+  title: string; observation?: string; research?: string;
+  source?: string; href?: string; additional: Citation[];
+};
+
 export function projectPeople(slug: string, level: SpoilerLevel, preview: boolean) {
   const selected = available(slug, preview);
   if (!selected) return null;
@@ -34,7 +64,11 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
   const sources = modules.flatMap((m) => (m.kind === "sources-method" ? m.sources : []));
   const ids = new Set(cast.map((c) => c.id));
   const provisional = pkg.research?.state === "SECONDARY_SOURCES";
-  const records: Record<string, { title: string; observation?: string; source?: string; href?: string }> = {};
+  const records: Record<string, Basis> = {};
+  const frames = new Map((pkg.article && filmStillsServable()
+    ? projectArticleSections(pkg.article, level).visibleSections : []).flatMap((section) =>
+      section.blocks.flatMap((block) => block.kind === "timeline"
+        ? block.items.flatMap((i) => i.still ? [[i.evidenceId, i.still] as const] : []) : [])));
   function check(key: string) {
     if (records[key]) return key;
     const e = pkg.evidence?.find((r) => r.id === key);
@@ -50,7 +84,12 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
     const source = (key === "ff-ev-father" && e.sourceIds?.includes("ff-src-vulture")
       ? sources.find((s) => s.id === "ff-src-vulture") : undefined) ??
       sources.find((s) => e.sourceIds?.includes(s.id));
+    const research = provisional ? researchNotes[key] : undefined;
+    if (provisional && !research && !source) throw Error("No readable basis for " + key);
     records[key] = {
+      research,
+      additional: sources.filter((s) => s !== source && e.sourceIds?.includes(s.id))
+        .map(({ label, href }) => ({ label, href })),
       title: e.label,
       observation: provisional ? undefined : e.observation,
       source: source?.label,
@@ -64,6 +103,14 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
       key: m.key,
       title: m.title,
       lead: m.lead,
+      traces: m.traces?.map(({ ref, caption, words }) => {
+        if (!m.refs.includes(ref)) throw Error("Uncited angle " + ref);
+        const id = check(item.prefix + "-ev-" + ref);
+        const evidence = pkg.evidence!.find((e) => e.id === id)!;
+        const frame = frames.get(id);
+        return { id, caption, words, time: formatTimecode(evidence.timestampSeconds),
+          still: frame && { src: frame.src, alt: frame.alt, credit: frame.credit } };
+      }),
       sides: m.sides.map(([suffix, name, text]) => {
         const id = item.prefix + "-ch-" + suffix;
         if (suffix !== "viewer" && !ids.has(id)) throw Error("Participant outside the reading: " + id);

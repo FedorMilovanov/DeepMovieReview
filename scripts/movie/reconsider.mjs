@@ -85,7 +85,13 @@ try {
     const detail = await q(".lookAccount").innerText();
     await q(".lookAgain").click();
     assert.notEqual(await q(".lookAccount").innerText(), detail);
-    await q(".lookAgain").click();
+    assert.equal(await choices.count(), 0);
+    assert.equal(await q(".firstMemory p").innerText(), a === null ? "Без ответа" :
+      (label === "garage" ? "Нет" : "Трумана"));
+    await shot(label + "-memory");
+    await q(".firstMemory button").click();
+    assert.equal(await choices.count(), 4);
+    assert.equal(await q(".lookChoices [aria-pressed=true]").count(), 0);
     assert.equal(await q(".lookAccount").innerText(), detail);
     const options = await choices.allTextContents();
     if (b !== null) await choices.nth(b).click();
@@ -107,6 +113,7 @@ try {
   const entry = q(".caseEpisode");
   assert.equal(await entry.count(), preview ? 2 : 1);
   await q(".caseArt img").evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
+  assert.doesNotMatch(await q(".dilemmaCases").innerText(), /какао|гибели отца|Линдер/i);
   await shot("atlas");
   await entry.first().click();
   await gate.waitFor();
@@ -119,7 +126,30 @@ try {
   assert.equal(await q(".portraitEvidence strong").count(), 5);
   await q(".lookMoves > button").first().click();
   await q(".shotSpread").waitFor();
+  const witness = q(".witnessFrame");
+  assert.match(await witness.innerText(), /Сделай же что-нибудь/);
+  const controlsVisible = async () => {
+    if (width !== 667) return;
+    const rect = await q(".chairs").boundingBox();
+    assert(rect.y >= 0 && rect.y + rect.height <= height, "the three moments must fit in landscape");
+  };
+  await controlsVisible();
+  await shot("words");
+  const frames = ["Мэрил держит", "Труман удерживает"];
+  for (const [i, slot] of [0,2].entries()) {
+    await q(".chairs button").nth(slot).click();
+    assert.match(await q(".witnessLine").innerText(), i ? /кто сейчас/ : /ударить/);
+    if (process.env.DMR_FILM_STILLS_ENABLED !== "false") {
+      const still = witness.locator("img");
+      await still.evaluate((img) => img.decode());
+      assert((await still.getAttribute("alt")).includes(frames[i]));
+      assert.match(await witness.innerText(), /критического разбора/);
+    } else assert.equal(await witness.locator("img").count(), 0);
+    await controlsVisible();
+    await shot("angle-" + i);
+  }
   await q(".lookInvite").click();
+  assert(await q(".lookConversation").evaluate((el) => el === document.activeElement));
   assert.equal(await record.count(), 2);
   if (preview) {
     await q(".lookOther").click();
@@ -142,8 +172,14 @@ try {
     await q(".lookSources").click();
     await q(".portraitEvidence a").first().waitFor();
     assert.deepEqual(await q(".portraitEvidence a").evaluateAll((links) => links.map((a) => a.hostname)),
-      ["www.carsforsale.com","www.vulture.com"]);
+      ["www.carsforsale.com","www.autoevolution.com","www.vulture.com","www.imdb.com"]);
     assert.equal(await q(".portraitSpread").count(), 0);
+    await q(".lookOther").click();
+    assert.deepEqual(await record.allTextContents(),["Трумана","Обоих"]);
+    assert.equal(await pair.count(), 1);
+    await q(".lookOther").click();
+    await q(".castDisclaimer").waitFor();
+    assert.deepEqual(await record.allTextContents(),["Нет","Нет"]);
     await q(".lookOther").click();
     assert.deepEqual(await record.allTextContents(),["Трумана","Обоих"]);
   } else assert.equal(await q(".lookOther").count(), 0);

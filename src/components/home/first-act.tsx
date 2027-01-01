@@ -1,26 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { withView } from "@/lib/movie/bookmark";
 import type { CoverReelEntry } from "@/data/cover-reel";
 import { Modal } from "@/components/movie/modal";
 import { StudyNotes } from "./parallel";
 
 export function FirstAct({
   film,
+  view,
+  select,
   close,
   offline,
   onPeople,
 }: {
   film: CoverReelEntry;
+  view: string;
+  select: (id: string) => void;
   close: () => void;
   offline: boolean;
   onPeople?: (slug: string) => void;
 }) {
-  const [selected, setSelected] = useState(0);
   const study = film.parallel;
   if (!study?.essay) return null;
   const { essay } = study;
+  const angle = essay.views.find((v) => v.id === view);
+  if (!angle) return null;
   return (
     <Modal label={film.title + " · " + film.year} variant="firstAct" close={close}>
       <picture>
@@ -31,15 +36,15 @@ export function FirstAct({
         <h2>{essay.title}</h2>
         <p>{essay.lead}</p>
         <div className="parallelSteps" role="group" aria-label="Две точки зрения">
-          {essay.views.map((v, i) => (
-            <button key={v.label} type="button" aria-pressed={i === selected} onClick={() => setSelected(i)}>
+          {essay.views.map((v) => (
+            <button key={v.label} type="button" aria-pressed={angle === v} onClick={() => select(v.id)}>
               {v.label}
             </button>
           ))}
         </div>
         <div aria-live="polite">
-          <h3>{essay.views[selected].heading}</h3>
-          <p>{essay.views[selected].text}</p>
+          <h3>{angle.heading}</h3>
+          <p>{angle.text}</p>
         </div>
         <p>{essay.conclusion}</p>
         <StudyNotes evidence={essay} provisional={study.provisional} summary="Проверить основание" />
@@ -54,8 +59,10 @@ export function FirstAct({
             Герои и выбор
           </button>
         )}
-        {!offline && (
-          <Link prefetch={false} href={study.dive}>
+        {offline ? (
+          <p className="actStatus">В этой копии доступен разбор гонки. Четыре части исследования открываются на сайте предпросмотра.</p>
+        ) : (
+          <Link prefetch={false} href={withView(study.dive, angle.id)}>
             Все четыре части исследования ↗
           </Link>
         )}

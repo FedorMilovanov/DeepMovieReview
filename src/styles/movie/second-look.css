@@ -215,3 +215,13 @@ body dialog.encounters .secondLook .portraitQuestion {
     border: 1px solid ButtonText;
   }
 }
+
+body dialog.encounters .firstMemory {
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+body dialog.encounters .firstMemory p {
+  font: 500 1.85rem/1.1 var(--serif);
+  color: var(--honey);
+  margin: .25rem 0 1.15rem;
+}
