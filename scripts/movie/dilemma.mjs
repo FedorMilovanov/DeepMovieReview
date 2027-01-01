@@ -35,7 +35,7 @@ try {
   });
   const q = (s) => page.locator(s);
   page.setDefaultTimeout(28000);
-  const choice = q(".dilemmaCases button");
+  const choice = q(".caseEpisode");
   const open = q(".studyGate button").first();
   const track = q(".storyTrack button");
   const chairs = q(".chairs button");
@@ -71,7 +71,11 @@ try {
   await q(".dilemmaPick button").nth(1).click();
   assert.match(await q(".dilemmaPick p").innerText(), /доверился/);
   assert((await prompts.allTextContents()).every((p, i) => p !== start[i]));
-  await choice.last().click();
+  const artwork = q(".caseArt").last();
+  await artwork.evaluate((e) => e.scrollIntoView({block: "center", behavior: "instant"}));
+  const art = await artwork.boundingBox();
+  assert(art.width > 200 && art.height > 90);
+  await page.mouse.click(art.x + art.width / 2, art.y + art.height / 2);
   await open.waitFor();
   assert.equal(await track.count(), 0);
   assert(!calls.some((url) => url.includes("spoilers=")));

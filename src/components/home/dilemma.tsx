@@ -126,14 +126,20 @@ export function Dilemma({ films, onSelect }: {
       </div>
       <div className="dilemmaCases">
         {routes.map(({ slug, title, parallel }) => (
-          <button type="button" key={slug} onClick={() => onSelect({ slug, key: "friend", moment, side: 0 })}>
+          <div className="caseEntry" key={slug}>
             <span className="caseArt"><Crossing road={parallel?.instrument === "dial"} /></span>
-            <span className="caseStory">
-              <strong>{title}{parallel?.provisional && <small>Черновик</small>}</strong>
-              <span>{parallel?.dilemma[moment]}</span>
-              <b>К эпизоду 0{moment + 1} <span aria-hidden="true">↗</span></b>
-            </span>
-          </button>
+            <button type="button" className="caseEpisode" onClick={() => onSelect({ slug, key: "friend", moment, side: 0 })}>
+              <span className="caseStory">
+                <strong>{title}{parallel?.provisional && <small>Черновик</small>}</strong>
+                <span>{parallel?.dilemma[moment]}</span>
+                <b>К эпизоду 0{moment + 1} <span aria-hidden="true">↗</span></b>
+              </span>
+            </button>
+            <button type="button" className="caseProfiles" aria-label={"Мотивы героев · " + title}
+              onClick={() => onSelect({ slug, person: "first" })}>
+              Мотивы героев <span aria-hidden="true">↗</span>
+            </button>
+          </div>
         ))}
       </div>
       <p className="caseWarning">В каждом разборе три эпизода. Перед раскрытием сюжета можно выбрать чтение без спойлеров.</p>

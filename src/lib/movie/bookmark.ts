@@ -1,7 +1,7 @@
 /** A location only. The reader must still resolve it against the permitted film projection. */
 export type StudyBookmark =
   | { slug: string; key: string; moment: number; side: number }
-  | { slug: string; person: string };
+  | { slug: string; person: string; reverse?: true };
 
 function identifier(value: string) {
   return (
@@ -21,7 +21,7 @@ export function studyHash(b: StudyBookmark): string {
   if (!identifier(b.slug)) throw new TypeError("Invalid study slug");
   if ("person" in b) {
     if (!identifier(b.person)) throw new TypeError("Invalid portrait");
-    return `#study/${b.slug}/portrait/${b.person}`;
+    return `#study/${b.slug}/portrait/${b.person}` + (b.reverse === true ? "/reverse" : "");
   }
   if (!identifier(b.key) || !index(b.moment) || !index(b.side)) {
     throw new TypeError("Invalid meeting");
@@ -36,6 +36,8 @@ export function parseStudyHash(hash: string): StudyBookmark | null {
   const [prefix, slug, kind, id, moment, side] = parts;
   if (prefix !== "#study" || !identifier(slug) || !identifier(id)) return null;
   if (kind === "portrait" && parts.length === 4) return { slug, person: id };
+  if (kind === "portrait" && parts.length === 5 && parts[4] === "reverse")
+    return { slug, person: id, reverse: true };
   if (kind === "meeting" && parts.length === 6 && /^[1-3]$/.test(moment) && /^[0-2]$/.test(side)) {
     return { slug, key: id, moment: Number(moment) - 1, side: Number(side) };
   }

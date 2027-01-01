@@ -226,8 +226,7 @@ body dialog.encounters .chairs :first-child[aria-pressed="true"] {
 body dialog.encounters .chairs :last-child[aria-pressed="true"] {
   color: #ffb5a2;
 }
-body dialog.encounters .castEyebrow,
-body dialog.encounters .castRail > p {
+body dialog.encounters .castEyebrow {
   color: var(--honey);
   font: 500 0.69rem/1.5 var(--font-body);
   text-transform: uppercase;
@@ -285,13 +284,13 @@ body dialog.encounters details + details {
 body dialog.encounters details[open] {
   padding-bottom: 0.9rem;
 }
-body dialog.encounters .portraitEvidence :is(summary, a) {
+body dialog.encounters :is(.portraitSources, .portraitEvidence) :is(summary, a) {
   color: #d5e0e1;
 }
-body dialog.encounters .portraitEvidence div + div {
+body dialog.encounters :is(.portraitSources, .portraitEvidence) div + div {
   margin-top: 1.25rem;
 }
-body dialog.encounters .portraitEvidence :is(a, small) {
+body dialog.encounters :is(.portraitSources, .portraitEvidence) :is(a, small) {
   display: block;
   font: 400 0.83rem/1.45 var(--font-body);
   color: var(--frost);
@@ -384,51 +383,10 @@ body dialog.encounters .portraitMoves .followOther {
 body dialog.encounters .allPeople p {
   margin-bottom: 0.8rem;
 }
-body dialog.encounters .portraitSpread {
-  display: grid;
-  grid-template-columns: 26% minmax(0, 1fr);
-  gap: clamp(28px, 6vw, 105px);
-  padding: 38px 0 8px;
-}
-body dialog.encounters .castRail {
-  position: sticky;
-  align-self: start;
-  top: 90px;
-}
-body dialog.encounters .castRail > div {
-  display: grid;
-  gap: 2px;
-  margin-top: 1.2rem;
-}
-body dialog.encounters .castRail button {
-  font: 500 1.45rem/1.25 var(--serif);
-  padding-block: 10px;
-  border-bottom: 1px solid var(--rule);
-  color: #e0e2dc;
-}
-body dialog.encounters .castRail [aria-pressed="true"] {
-  color: var(--honey);
-  font-style: italic;
-  border-color: currentColor;
-}
-body dialog.encounters .portraitPage {
-  max-width: 59ch;
-}
-body dialog.encounters .portraitPage > p + p {
-  margin-top: 0.7rem;
-}
-body dialog.encounters .portraitPage .qualification {
-  color: #cbd2d0;
-}
 body dialog.encounters .portraitPage aside {
-  margin: 1.4rem 0;
+  margin: 0.5rem 0;
   border-left: 2px solid var(--honey);
   padding-left: clamp(15px, 2vw, 32px);
-}
-body dialog.encounters .portraitPage aside h3 {
-  font: 500 1rem/1.45 var(--font-body);
-  color: var(--honey);
-  margin-bottom: 0.6rem;
 }
 body dialog.encounters .portraitPage .portraitQuestion {
   margin-top: 1rem;
@@ -505,23 +463,6 @@ body dialog.encounters .castWaiting {
   body dialog.encounters .threadList button {
     max-width: none;
     flex-basis: 44%;
-  }
-  body dialog.encounters .portraitSpread {
-    display: block;
-    padding: 18px 0;
-  }
-  body dialog.encounters .castRail {
-    position: static;
-    margin-bottom: 1.45rem;
-  }
-  body dialog.encounters .castRail > div {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 10px;
-    margin-top: 4px;
-  }
-  body dialog.encounters .castRail button {
-    font-size: 1.15rem;
-    min-height: 44px;
   }
   body dialog.encounters .castDisclaimer {
     padding-top: 12px;
@@ -659,7 +600,7 @@ body dialog.encounters .readingNote .application {
   color: #f1ece2;
   margin-top: 0.4rem;
 }
-body dialog.encounters .portraitPage > p.portraitQuestion {
+body dialog.encounters .profileReading > p.portraitQuestion {
   margin-block: 1.32rem;
 }
 body dialog.encounters .storyInvite + details {

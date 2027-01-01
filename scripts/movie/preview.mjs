@@ -3,6 +3,7 @@ import { mkdirSync } from "node:fs";
 import { readFileSync as file, writeFileSync as write } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
+import { readStylesheet } from "../lib/style-sources.mjs";
 const destination = ".audit-build/movie";
 mkdirSync(destination, { recursive: true });
 const req = createRequire(resolve("package.json")),
@@ -181,8 +182,6 @@ for (const [family, slug] of [
       "}";
   }
 }
-const sheet = (name) =>
-  read("src/styles/" + name + ".css").replace(/@import "\.\/(.*?)";/g, (_, p) => read("src/styles/" + p));
 for (const name of [
   "tokens",
   "shell/base",
@@ -197,7 +196,7 @@ for (const name of [
   "tilt",
   "movie",
 ])
-  css += sheet(name);
+  css += readStylesheet("src/styles/" + name + ".css");
 css = css.replace(
   /url\("(\/movie\/fonts\/[^"]+)"\)/g,
   (_, p) => "url(" + data("font/woff2", "public" + p) + ")",

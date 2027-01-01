@@ -12,6 +12,14 @@ Enter at any moment. Choose an impression in the first episode and return to it 
 
 Run `node scripts/movie/dilemma.mjs` with the same server and preview flags as the character checks below. Set `MOVIE_WIDTH` to 320, 390, 667, 1024 or 1440. Use `--offline` after regenerating the private export. Use `--gpu` to require WebGL in the conversation.
 
+## Мотивы героев
+
+From the atlas choose **Мотивы героев** under a film. Full spoilers require confirmation. Choose **Кристоф** and drag the house slowly sideways. A quarter turn reveals a lock. Try **Доминик** in the draft for a steering wheel and a wrench. The two projections are cut from the same volume. Changing the angle preserves the observation and changes the interpretation and supporting records. Use the buttons to jump to either reading. **Сопоставить обе версии** opens the editorial assessment and its limits. A Scripture note is optional and opens separately.
+
+To compare with the previous continuous reading at `06a948e6`, open the portrait directory from the closing montage. At 390 px check the cast list, angle labels and expanded notes. At 667 × 375 the question and sculpture should appear side by side with a clear drag target. Verify that returning from a conversation restores the angle. A fresh visit to a link ending in `/reverse` still asks for spoiler consent.
+
+Run `MOVIE_WIDTH=390 node scripts/movie/profiles.mjs --offline` after regenerating the export. Repeat at 320, 667, 790 and 1440. Use `MOVIE_WIDTH=1024 node scripts/movie/profiles.mjs --offline --gpu` for the intermediate angles and simulated context loss. For a server, omit `--offline` and use the same environment as below. The local captures include `profiles-0-1-between-1024.jpg`, `profiles-0-1-passage-390.jpg` and `profiles-1-0-b-390.jpg` in preview. The public run must have just six portraits and one entry point.
+
 ## Герои и выбор
 
 The studio opens a conversation without revealing the ending. Pick a chair or its caption. Each position changes what the reader knows and which question is at stake. The centre light restores the two-shot. Selected viewpoints have a short Scripture reading. Try **Место в зале → Друг** for the promise, or **Как меняется доверие?** in the opening conversation for three moments of friendship. The kitchen intentionally leaves the question open. A portrait may carry an editorial application and a link to the full chapter. No portrait requires a verse. The late portrait directory is also available from the closing montage. Follow someone back to their own scene or to the other person. Back keeps the selected perspective. Escape returns to the underlying reading.

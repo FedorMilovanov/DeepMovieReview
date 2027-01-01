@@ -5,6 +5,7 @@ import { SCREENING_SLUG } from "@/lib/movie-path";
 import { loyalty, homeMeetings, raceMeetings } from "./meetings";
 import { formatTimecode } from "@/lib/timecode";
 import { portraits } from "./portraits";
+import { motives } from "./motives";
 
 // Keep the draft key, all late material and the joins on the server. An
 // alternative film is a new reading with its own disclosure boundary.
@@ -102,10 +103,16 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
         })
       : undefined;
   const people = cast.map((c) => {
-    const portrait = level === "FULL" ? portraits[c.id] : undefined;
+    const note = level === "FULL" ? portraits[c.id] : undefined;
+    const motive = note && motives[c.id];
+    const portrait = note && motive ? { ...note, motive } : undefined;
     if (level === "FULL" && (!portrait || !ids.has(portrait.other) || !portrait.evidence.length))
       throw Error("Missing portrait: " + c.id);
     portrait?.evidence.forEach(check);
+    for (const view of portrait?.motive.views ?? []) {
+      if (!view.evidence.length) throw Error("Unsupported reading: " + c.id);
+      view.evidence.forEach(check);
+    }
     return { id: c.id, name: c.name.split(" / ")[0], portrait };
   });
   return {

@@ -6,6 +6,15 @@ const slug = "film-2";
 const key = "a-choice";
 const person = "film2-ch-23";
 
+test("the other view of a portrait has its own strict address without granting access", () => {
+  const place = { slug, person, reverse: true } as const;
+  const hash = "#study/film-2/portrait/film2-ch-23/reverse";
+  assert.equal(studyHash(place), hash);
+  assert.deepEqual(parseStudyHash(hash), place);
+  for (const suffix of ["/", "/full", "?spoilers=full", "/1", "/reverse"])
+    assert.equal(parseStudyHash(hash + suffix), null);
+});
+
 test("meeting bookmarks use one-based moments and zero-based viewpoints", () => {
   for (const moment of [0, 1, 2]) {
     for (const side of [0, 1, 2]) {

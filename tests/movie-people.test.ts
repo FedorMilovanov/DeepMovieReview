@@ -7,9 +7,50 @@ import { project } from "@/data/movie/project";
 import { getFilmPackageBySlug } from "@/data/film-registry";
 import { SPOILER_LEVELS, canRevealSpoiler } from "@/lib/spoilers";
 import { projectFilmModules } from "@/lib/film-module-projection";
+import { silhouettes } from "@/lib/movie/silhouettes";
+import { motives } from "@/data/movie/motives";
 
 const film = "the-truman-show";
 const draft = "the-fast-and-the-furious";
+
+test("each full portrait has its own pair of supported readings and a distinct optical solid", () => {
+  const ids = [], shapes = new Set<string>();
+  for (const slug of [film, draft]) {
+    const full = projectPeople(slug, "FULL", true)!;
+    for (const p of full.people) {
+      ids.push(p.id);
+      const { question, views } = p.portrait!.motive;
+      assert(question.endsWith("?"));
+      assert.equal(views.length, 2);
+      assert.notEqual(views[0].figure, views[1].figure);
+      assert.notEqual(views[0].label, views[1].label);
+      assert.notEqual(views[0].reading, views[1].reading);
+      const shape = views.map((v) => v.figure).sort().join("/");
+      assert(!shapes.has(shape));
+      shapes.add(shape);
+      for (const v of views) {
+        assert(Object.hasOwn(silhouettes, v.figure));
+        assert(v.evidence.length > 0);
+        for (const ref of v.evidence) {
+          assert(full.records[ref]?.title);
+          if (slug === draft) assert(full.records[ref].href);
+        }
+      }
+    }
+  }
+  assert.deepEqual(ids.sort(), Object.keys(motives).sort());
+});
+
+test("motives and their sources cannot leak through the earlier character projections", () => {
+  for (const slug of [film, draft])
+    for (const level of SPOILER_LEVELS.filter((v) => v !== "FULL")) {
+      const snapshot = JSON.stringify(projectPeople(slug, level, true));
+      for (const { question, views } of Object.values(motives)) {
+        assert(!snapshot.includes(question));
+        for (const view of views) assert(!snapshot.includes(view.reading));
+      }
+    }
+});
 
 test("the public character reader cannot announce, project or cross into a draft", () => {
   for (const l of SPOILER_LEVELS) {
