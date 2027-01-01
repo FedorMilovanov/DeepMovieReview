@@ -35,12 +35,16 @@ async function checkPortrait(page, person) {
   const { portrait } = person;
   const panel = page.locator(".portraitPage");
   assert.equal(await panel.locator("h2").innerText(), portrait.motive.question);
-  const reading = await panel.locator(".profileReading").textContent();
-  for (const text of [portrait.moment, portrait.reading, portrait.caution]) {
-    assert.ok(reading.includes(text), person.name);
+  const visible = await panel.innerText();
+  let end = 0;
+  for (const text of [portrait.moment, portrait.reading, portrait.caution, portrait.reflection]) {
+    if (!text) continue;
+    const start = visible.indexOf(text, end);
+    assert.ok(start >= end, person.name + " should expose this before any disclosure: " + text);
+    end = start + text.length;
   }
-  const questions = await panel.locator(".portraitQuestion").allTextContents();
-  assert.deepEqual(questions, portrait.reflection ? [portrait.reflection] : []);
+  assert.deepEqual(await panel.locator(".portraitQuestion").allTextContents(),
+    portrait.reflection ? [portrait.reflection] : []);
   const note = portrait.passage;
   const paragraphs = await panel.locator(".passage aside p").allTextContents();
   assert.deepEqual(paragraphs, note ? [note.context, note.application] : []);
@@ -87,6 +91,10 @@ try {
     const dialog = p.locator("dialog.encounters");
     const set = p.locator(".conversationStage");
     const cast = p.locator(".castRail button");
+    async function selectPerson(button) {
+      if (!(await button.isVisible())) await p.locator(".showCast").click();
+      await button.click();
+    }
     const chairs = p.locator(".chairs button");
     const shot = async (n) => {
       await p.evaluate(async () => {
@@ -184,7 +192,7 @@ try {
       assert.match(await dialog.innerText(), /Брайан/);
       await all(5);
       for (let i = 0; i < 5; i++) {
-        await cast.nth(i).click();
+        await selectPerson(cast.nth(i));
         assert.equal(await cast.nth(i).getAttribute("aria-pressed"), "true");
         await checkPortrait(p, draft.people[i]);
       }
@@ -194,7 +202,7 @@ try {
     }
     await all(6);
     for (let i = 0; i < 6; i++) {
-      await cast.nth(i).click();
+      await selectPerson(cast.nth(i));
       assert.equal(await cast.nth(i).getAttribute("aria-pressed"), "true");
       const name = await cast.nth(i).innerText();
       await checkPortrait(p, published.people[i]);
@@ -203,7 +211,7 @@ try {
       assert((await p.locator(".portraitEvidence strong").count()) > 0);
       await p.locator(".portraitEvidence summary").click();
     }
-    await cast.filter({ hasText: "Мэрил" }).click();
+    await selectPerson(cast.filter({ hasText: "Мэрил" }));
     await shot("portrait");
     await p.locator(".portraitMoves button").first().click();
     await ready(true);

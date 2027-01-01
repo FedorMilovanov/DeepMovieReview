@@ -37,7 +37,7 @@ The four original still lifes under `public/movie/decisions` were generated with
 
 ## Мотивы героев
 
-From the atlas choose **Мотивы героев** under a film. Full spoilers require confirmation. Choose **Кристоф** and drag the house slowly sideways. A quarter turn reveals a lock. Try **Доминик** in the draft for a steering wheel and a wrench. The two projections are cut from the same volume. Changing the angle preserves the observation and changes the interpretation and supporting records. Use the buttons to jump to either reading. **Сопоставить обе версии** opens the editorial assessment and its limits. A Scripture note is optional and opens separately.
+В атласе открой **Мотивы героев** и подтверди раскрытие финала. У Кристофа дом при повороте становится замком. У Доминика в предпросмотре руль превращается в гаечный ключ. Можно выбрать ракурс кнопкой. Поступок, авторская мысль и её граница видны сразу и сохраняются при смене ракурса. **Сравнить оба взгляда** добавляет вторую трактовку. В разделе **Сцены и ссылки** первыми идут подтверждения выбранной версии, затем остальные эпизоды без повторов. Личный вопрос и разбор Писания необязательны.
 
 To compare with the previous continuous reading at `06a948e6`, open the portrait directory from the closing montage. At 390 px check the cast list, angle labels and expanded notes. At 667 × 375 the question and sculpture should appear side by side with a clear drag target. Verify that returning from a conversation restores the angle. A fresh visit to a link ending in `/reverse` still asks for spoiler consent.
 

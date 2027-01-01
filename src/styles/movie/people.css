@@ -253,13 +253,13 @@ body dialog.encounters details + details {
 body dialog.encounters details[open] {
   padding-bottom: 0.9rem;
 }
-body dialog.encounters :is(.portraitSources, .portraitEvidence) :is(summary, a) {
+body dialog.encounters .portraitEvidence :is(summary, a) {
   color: #d5e0e1;
 }
-body dialog.encounters :is(.portraitSources, .portraitEvidence) div + div {
+body dialog.encounters .portraitEvidence div + div {
   margin-top: 1.25rem;
 }
-body dialog.encounters :is(.portraitSources, .portraitEvidence) :is(a, small) {
+body dialog.encounters .portraitEvidence :is(a, small) {
   display: block;
   font: 400 0.83rem/1.45 var(--font-body);
   color: var(--frost);

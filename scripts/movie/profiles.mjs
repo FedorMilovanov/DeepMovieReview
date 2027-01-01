@@ -5,11 +5,14 @@ import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
+import { reviewData } from "./review-data.mjs";
 
 const output = resolve(".audit-build/movie");
 await mkdir(output, { recursive: true });
 const offline = process.argv.includes("--offline");
 const preview = offline || process.env.DMR_PREVIEW_CONTENT_ENABLED === "true";
+const { projectPeople, chapterUrl } = await reviewData();
+const books = ["the-truman-show", "the-fast-and-the-furious"].map((slug) => projectPeople(slug, "FULL", preview));
 const base = offline ? pathToFileURL(resolve(output, "MOVIE-Parallel.html")).href : process.env.BASE_URL;
 const gpu = process.argv.includes("--gpu");
 const width = Number(process.env.MOVIE_WIDTH ?? 390);
@@ -41,16 +44,37 @@ try {
   const gate = q(".studyGate button").first(), cast = q(".castRail button");
   const art = q(".turnObject"), choices = q(".turnChoices button");
   const flip = q(".turnChoices button").last();
-  const version = q(".profileReading > .version p");
+  const version = q(".profileAngles > .version p");
   const front = q(".portraitPage .profilePrint path").first();
   const select = q(".caseProfiles");
   async function capture(name) {
     await page.evaluate(() => document.fonts.ready.then(() => true));
     const overflow = await page.evaluate(() => [...document.querySelectorAll(
-      "html,dialog[open],.portraitSpread,.portraitPage,.profileReading,.turnChoices,.turnChoices button,.weigh,.portraitMoves",
+      "html,dialog[open],.portraitSpread,.portraitPage,.profileReading,.turnChoices,.turnChoices button,.secondVersion,.portraitMoves",
     )].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.className || e.tagName));
     assert.deepEqual(overflow, []);
     await page.screenshot({path: resolve(output, "profiles-" + name + "-" + width + ".jpg"), quality: 92});
+  }
+  async function checkFace(study, person, side) {
+    const { portrait } = person;
+    const view = portrait.motive.views[side];
+    assert.equal(await version.innerText(), view.reading);
+    assert.equal(await q(".portraitPage details[open]").count(), 0);
+    const argument = q(".portraitArgument");
+    assert.ok(await argument.isVisible(), person.name + " must be readable before expanding anything");
+    assert.deepEqual(await argument.locator("p:visible").allInnerTexts(), [portrait.reading, portrait.caution]);
+    assert.equal(await q(".portraitMoment").innerText(), portrait.moment);
+    assert.deepEqual(await q(".profileReading .portraitQuestion:visible").allInnerTexts(),
+      portrait.reflection ? [portrait.reflection] : []);
+    const sources = q(".portraitEvidence");
+    await sources.locator("summary").click();
+    const ids = [...new Set([...view.evidence, ...portrait.evidence, ...portrait.motive.views.flatMap(v => v.evidence)])];
+    const records = ids.map(id => study.records[id]);
+    assert.deepEqual(await sources.locator("strong").allTextContents(), records.map(r => r.title));
+    assert.deepEqual(await sources.locator("a").evaluateAll(links => links.map(a => a.getAttribute("href"))),
+      records.flatMap(r => [r, ...r.additional].flatMap(s => s.href ? [s.href] : [])));
+    assert.ok((await sources.locator("h4").first().innerText()).includes(view.label));
+    await sources.locator("summary").click();
   }
   async function ready() {
     await art.waitFor();
@@ -70,7 +94,9 @@ try {
     assert(!calls.some((r) => r.includes("spoilers=full")));
     await gate.click();
     await ready();
-    assert.equal(await cast.count(), film ? 5 : 6);
+    const study = books[film];
+    assert.equal(await cast.count(), study.people.length);
+    assert.equal(study.people.length, film ? 5 : 6);
     if (width <= 950) {
       await q(".showCast").click();
       assert.equal(await q(".showCast").getAttribute("aria-expanded"), "true");
@@ -78,15 +104,29 @@ try {
       await q(".showCast").click();
     }
     for (let i = 0; i < (film ? 5 : 6); i++) {
-      if (i) await cast.nth(i).click();
+      if (i) {
+        if (width <= 950 && i === 1) await q(".castStepper button").last().click();
+        else {
+          if (width <= 950) await q(".showCast").click();
+          await cast.nth(i).click();
+        }
+      }
       await ready();
       const id = film + "-" + i;
-      const label = await cast.nth(i).innerText();
+      const label = await cast.nth(i).textContent();
+      if (width <= 950) {
+        assert.equal(await q(".showCast").innerText(), label);
+        assert.equal(await q(".showCast").getAttribute("aria-expanded"), "false");
+      }
       const before = await version.innerText(), shape = await front.getAttribute("d");
       assert.equal(await choices.first().getAttribute("aria-pressed"), "true");
       assert.equal(await cast.nth(i).getAttribute("aria-pressed"), "true");
       assert.equal(await q(".profileReading details[open]").count(), 0);
+      const person = study.people[i];
+      assert.equal(label, person.name);
       await capture(id + "-a");
+      await checkFace(study, person, 0);
+      await art.evaluate(el => el.scrollIntoView({block: "center", behavior: "instant"}));
       if (i === 1) {
         await art.evaluate((e) => e.scrollIntoView({ block: "nearest", behavior: "instant" }));
         const bounds = await art.boundingBox();
@@ -121,27 +161,28 @@ try {
       assert.equal(await flip.getAttribute("aria-pressed"), "true", label);
       assert.notEqual(await front.getAttribute("d"), shape);
       assert.notEqual(await version.innerText(), before);
-      assert.equal(await q(".profileReading > .version h3").innerText(), await flip.innerText());
+      assert.equal(await q(".profileAngles > .version h3").innerText(), await flip.innerText());
       if (gpu) await page.waitForTimeout(900);
       await capture(id + "-b");
-      await q(".portraitEvidence summary").click();
-      assert(await q(".portraitEvidence strong").count() > 0);
-      await q(".portraitEvidence summary").click();
-      await q(".weigh > summary").click();
-      assert.equal(await q(".weigh .version p").innerText(), before);
-      assert.equal(await q(".weigh .version h3").innerText(), await choices.first().innerText());
+      await checkFace(study, person, 1);
+      await q(".portraitArgument").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      await capture(id + "-reading");
+      await q(".secondVersion > summary").click();
+      assert.equal(await q(".secondVersion .version p").innerText(), before);
+      assert.equal(await q(".secondVersion .version h3").innerText(), await choices.first().innerText());
       if (i === 1) {
-        await q(".weigh > summary").evaluate((e) => e.scrollIntoView({block: "center", behavior: "instant"}));
+        await q(".secondVersion > summary").evaluate((e) => e.scrollIntoView({block: "center", behavior: "instant"}));
         await capture(id + "-compare");
       }
-      assert((await q(".weigh .qualification").innerText()).length > 24);
-      await q(".portraitSources summary").click();
-      assert(await q(".portraitSources strong").count() >= await q(".portraitEvidence strong").count());
+      await q(".secondVersion > summary").click();
+      assert.equal(await q(".passage summary").count(), Number(Boolean(person.portrait.passage)));
       if (await q(".passage summary").count()) {
         assert(!(await q(".passage .readingNote").isVisible()));
         await q(".passage summary").click();
         await q(".passage .readingNote").waitFor();
-        assert.match(await q(".passage a").getAttribute("href"), /^https:\/\/bible\.by\/syn\/\d+\/\d+\/$/);
+        const note = person.portrait.passage;
+        assert.deepEqual(await q(".passage a").evaluateAll(links => links.map(a => a.getAttribute("href"))),
+          [...(note.contextRefs ?? []), note.ref].map(chapterUrl));
         await q(".passage").evaluate((e) => e.scrollIntoView({block: "center", behavior: "instant"}));
         await capture(id + "-passage");
       }

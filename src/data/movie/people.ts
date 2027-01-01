@@ -41,11 +41,24 @@ const researchNotes: Record<string, string> = {
   "ff-ev-charger": "В гараже Доминик показывает машину, которую собирал вместе с отцом.",
   "ff-ev-rescue": "Когда появляется полиция, Брайан увозит Доминика на своей машине.",
   "ff-ev-racewars": "Джесси рискует отцовской машиной, хотя слышал предупреждение о сопернике.",
+  "ff-ev-heist": "Во время последнего налёта водитель отстреливается. Винс повисает на грузовике, Доминик пытается его спасти.",
   "ff-ev-hijack": "При нападении на грузовик в опасности оказывается водитель.",
   "ff-ev-reveal": "Вызывая помощь раненому Винсу, Брайан при Доминике сообщает, что он полицейский.",
   "ff-ev-keys": "У переезда Брайан отдаёт Доминику ключи. О причинах этого решения приходится судить отдельно.",
   "ff-ev-heart": "Узнав о свидании, Доминик предупреждает Брайана, что заступится за сестру.",
   "ff-ev-jesse": "Джесси возвращается за помощью. Вскоре его убивают.",
+};
+
+// Reader headings can differ from the research ledger without changing its observations.
+const sceneHeadings: Record<string, string> = {
+  "truman-ev-marlon": "Слово Марлона",
+  "truman-ev-sylvia": "Предупреждение Сильвии",
+  "truman-ev-album": "Семейный альбом",
+  "truman-ev-light-explanation": "Новость по радио",
+  "truman-ev-knife-call": "Просьба о помощи",
+  "truman-ev-cocoa-subtitles": "Рекламная пауза",
+  "truman-ev-mococoa": "Мэрил на кухне",
+  "ff-ev-heist": "Винс на двери грузовика",
 };
 
 type Citation = { label: string; href?: string };
@@ -91,8 +104,8 @@ export function projectPeople(slug: string, level: SpoilerLevel, preview: boolea
       research,
       additional: sources.filter((s) => s !== source && e.sourceIds?.includes(s.id))
         .map(s => ({ label: readerSource(s, pkg.film), href: s.href })),
-      title: e.label,
-      observation: provisional ? undefined : e.observation,
+      title: sceneHeadings[key] ?? e.label,
+      observation: provisional ? undefined : e.readerText ?? e.observation,
       source: source && readerSource(source, pkg.film),
       href: source?.href,
     };

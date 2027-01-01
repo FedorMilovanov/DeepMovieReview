@@ -36,6 +36,48 @@ type Target = {
   landing?: boolean;
 };
 
+function CastChooser({ people, person, read }: {
+  people: PeopleStudy["people"];
+  person: PeopleStudy["people"][number];
+  read: (id: string) => void;
+}) {
+  const id = useId();
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const index = people.indexOf(person);
+  const prev = people[(index + people.length - 1) % people.length];
+  const next = people[(index + 1) % people.length];
+  return (
+    <nav className="castChooser" data-expanded={expanded} aria-label="Герои фильма">
+      <div className="castStepper">
+        <button type="button" aria-label={"Предыдущий герой · " + prev.name} onClick={() => read(prev.id)}>
+          <I name="left" />
+        </button>
+        <button type="button" ref={toggle} className="showCast" aria-expanded={expanded} aria-controls={id}
+          onClick={() => setExpanded(!expanded)}>
+          <I name="list" /> {person.name}
+        </button>
+        <button type="button" aria-label={"Следующий герой · " + next.name} onClick={() => read(next.id)}>
+          <I name="right" />
+        </button>
+      </div>
+      <div id={id} className="castRail">
+        {people.map((c) => (
+          <button type="button" key={c.id} aria-pressed={person.id === c.id} onClick={() => {
+            if (person.id !== c.id) read(c.id);
+            else if (expanded) {
+              setExpanded(false);
+              toggle.current?.focus({ preventScroll: true });
+            }
+          }}>
+            {c.name}
+          </button>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 function Version({ views, face, active }: { views: [Motive, Motive]; face: 0 | 1; active?: boolean }) {
   const view = views[face];
   return (
@@ -89,8 +131,8 @@ function Witness({ trace }: { trace: Trace }) {
   );
 }
 
-function Evidence({ study, ids, complete = false }: {
-  study: PeopleStudy; ids: string[]; complete?: boolean;
+function Evidence({ study, ids, selected }: {
+  study: PeopleStudy; ids: string[]; selected?: Motive;
 }) {
   const [extra, setExtra] = useState<"idle" | "loading" | "retry" | PeopleStudy["records"]>("idle");
   useEffect(() => {
@@ -104,8 +146,8 @@ function Evidence({ study, ids, complete = false }: {
   const records = ids.map((id) => (typeof extra === "object" && extra[id]) || study.records[id]);
   const linked = records.some((r) => r.href || r.additional.some((s) => s.href));
   return (
-    <details className={complete ? "portraitSources" : "portraitEvidence"}>
-      <summary>{complete ? "Все источники портрета" : "Сцены и ссылки"}</summary>
+    <details className="portraitEvidence">
+      <summary>Сцены и ссылки</summary>
       {study.provisional && study.level !== "FULL" && typeof extra === "string" && (
         <button type="button" className="lookSources" disabled={extra === "loading"} onClick={() => setExtra("loading")}>
           {extra === "loading" ? "Загружаем ссылки…" : extra === "retry" ? "Не удалось загрузить ссылки. Повторить?" :
@@ -115,6 +157,8 @@ function Evidence({ study, ids, complete = false }: {
       {linked && <p>Внешние страницы могут раскрывать сюжет.</p>}
       {records.map((r, i) => (
         <div key={ids[i]}>
+          {selected && i === 0 && <h4>К версии «{selected.label}»</h4>}
+          {selected && i === selected.evidence.length && <h4>Другие сцены портрета</h4>}
           <strong>{r.title}</strong>
           {r.observation && <p>{r.observation}</p>}
           {r.research && <p>{r.research}</p>}
@@ -171,9 +215,6 @@ export function People({
   const [responses, setResponses] = useState<Record<string, Impression>>({});
   const restore = useRef<string | null>(null);
   const track = useRef<HTMLDivElement>(null);
-  const rail = useRef<HTMLDivElement>(null);
-  const railId = useId();
-  const [expanded, setExpanded] = useState(false);
   const [pages, setPages] = useState<PeopleStudy[]>([]);
   const [failure, setFailure] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -208,14 +249,6 @@ export function People({
       link.scrollIntoView({ block: "center", behavior: "instant" });
     } else box.current?.querySelector("h2")?.focus({ preventScroll: true });
   }, [study, target.key, target.person, target.landing, target.reconsider, response?.step]);
-  useLayoutEffect(() => {
-    const active = rail.current?.querySelector("button[aria-pressed=true]");
-    if (rail.current && active) {
-      const bounds = rail.current.getBoundingClientRect();
-      const rect = active.getBoundingClientRect();
-      rail.current.scrollLeft += rect.left + rect.width / 2 - bounds.left - bounds.width / 2;
-    }
-  }, [study, target.person, expanded, target.landing]);
   function revisit() {
     revise({ moment: 0, passage: false });
     track.current?.querySelector("button")?.focus({ preventScroll: true });
@@ -402,54 +435,40 @@ export function People({
               </Reconsider>
             ) : person && portrait && version ? (
               <div className="portraitSpread">
-                <div className="castChooser" data-expanded={expanded}>
-                  <div className="castRail">
-                    <div id={railId} ref={rail} role="group" aria-label="Выбрать героя">
-                      {study.people.map((c) => (
-                        <button
-                          type="button"
-                          key={c.id}
-                          aria-pressed={person.id === c.id}
-                          onClick={() => {
-                            setExpanded(false);
-                            if (person.id !== c.id) read(c.id);
-                          }}
-                        >
-                          {c.name}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <button type="button" className="showCast" aria-expanded={expanded} aria-controls={railId}
-                    onClick={() => setExpanded(!expanded)}>
-                    {expanded ? "Свернуть" : "Все " + study.people.length}
-                    <span aria-hidden="true">{expanded ? "▴" : "▾"}</span>
-                  </button>
-                </div>
+                <CastChooser key={person.id} people={study.people} person={person} read={read} />
                 <article className="portraitPage">
                   <div className="profileHeading">
-                    <p className="castEyebrow">{person.name} · Два взгляда</p>
+                    <p className="castEyebrow"><span>{person.name} · </span>Два взгляда</p>
                     <h2 tabIndex={-1}>{portrait.motive.question}</h2>
+                    <p className="portraitMoment">{portrait.moment}</p>
                   </div>
-                  <ProfileTurn
-                    views={portrait.motive.views}
-                    face={face}
-                    choose={(n) => revise({ reverse: n ? true : undefined })}
-                  />
-                  <div className="profileReading" key={person.id}>
-                    <p>{portrait.moment}</p>
+                  <div className="profileAngles">
+                    <ProfileTurn
+                      views={portrait.motive.views}
+                      face={face}
+                      choose={(n) => revise({ reverse: n ? true : undefined })}
+                    />
                     <Version views={portrait.motive.views} face={face} active />
-                    <Evidence key={"version-" + face} study={study} ids={version.evidence} />
-                    <details className="weigh">
-                      <summary>Сопоставить обе версии</summary>
+                    <details className="secondVersion" key={person.id}>
+                      <summary>Сравнить оба взгляда</summary>
                       <Version views={portrait.motive.views} face={face ? 0 : 1} />
+                    </details>
+                  </div>
+                  <div className="profileReading" key={person.id}>
+                    <section className="portraitArgument">
                       <h3>{portrait.title}</h3>
                       <p>{portrait.reading}</p>
                       <p className="qualification">{portrait.caution}</p>
-                      <Evidence complete study={study} ids={[...new Set([
-                        ...portrait.evidence, ...portrait.motive.views.flatMap((v) => v.evidence),
-                      ])]} />
-                    </details>
+                    </section>
+                    {portrait.reflection && <p className="portraitQuestion">{portrait.reflection}</p>}
+                    <Evidence
+                      key={"version-" + face}
+                      study={study}
+                      selected={version}
+                      ids={[...new Set([
+                        ...version.evidence, ...portrait.evidence, ...portrait.motive.views.flatMap((v) => v.evidence),
+                      ])]}
+                    />
                     {portrait.passage && (
                       <details className="passage">
                         <summary>{portrait.passage.heading} <span>{portrait.passage.ref}</span></summary>
@@ -458,7 +477,6 @@ export function People({
                         </aside>
                       </details>
                     )}
-                    {portrait.reflection && <p className="portraitQuestion">{portrait.reflection}</p>}
                     {place && <StudyLink key={"share-" + face} place={place} />}
                   </div>
                   <div className="portraitMoves" key={"links-" + person.id}>

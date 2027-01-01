@@ -508,3 +508,25 @@ test("opening comparisons use distinct artwork and keep edition metadata out of 
     if (label) assert.doesNotMatch(label, /Viewing master|BDRip|\bMKV\b|\(EN\)/i);
   }
 });
+
+test("the published portraits use reader prose and the draft includes the people at risk", () => {
+  const book = projectPeople(film, "FULL", false)!;
+  const evidence = getFilmPackageBySlug(film)!.evidence!;
+  for (const person of book.people) {
+    const note = person.portrait!;
+    for (const id of [...note.evidence, ...note.motive.views.flatMap(v => v.evidence)]) {
+      const row = evidence.find(e => e.id === id)!;
+      const scene = book.records[id];
+      if (row.readerText) assert.equal(scene.observation, row.readerText);
+      assert.doesNotMatch(scene.title + scene.observation, /офлайн-распознавание|SRT|в журнале визуальной проверки/i);
+    }
+  }
+  assert(book.people.some(c => !c.portrait?.reflection && !c.portrait?.passage));
+  const garage = projectPeople(draft, "FULL", true)!;
+  const dom = garage.people.find(p => p.id === "ff-ch-dom")!.portrait!;
+  for (const key of ["ff-ev-father", "ff-ev-hijack", "ff-ev-heist"]) {
+    assert.ok(dom.evidence.includes(key));
+    assert.ok(garage.records[key].research && !garage.records[key].observation);
+  }
+  assert.equal(projectPeople(draft, "FULL", false), null);
+});
