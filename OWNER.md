@@ -2,7 +2,7 @@
 
 **Project/repository maintainer:** [FedorMilovanov](https://github.com/FedorMilovanov).
 
-DeepMovieReview is a source-traceable film-analysis platform. Its application code, editorial decisions, evidence model and operating contracts are maintained under human direction with AI-assisted engineering and research tools. **Repository ownership is not evidence that every line, asset or finding was independently authored or personally verified by the maintainer.**
+MOVIE (repository DeepMovieReview) is a source-traceable film-analysis platform. Its application code, editorial decisions, evidence model and operating contracts are maintained under human direction with AI-assisted engineering and research tools. **Repository ownership is not evidence that every line, asset or finding was independently authored or personally verified by the maintainer.**
 
 ## Attribution and intellectual-property boundaries
 
@@ -17,6 +17,7 @@ DeepMovieReview is a source-traceable film-analysis platform. Its application co
 | Boundary | Primary source |
 |---|---|
 | Current product status and architectural contract | [README.md](README.md), [AGENTS.md](AGENTS.md) |
+| Product intent, open tasks and editorial decisions | [Charter](docs/00-PROJECT-CHARTER.md), [Roadmap](docs/07-ROADMAP.md), [Decisions](docs/10-OPEN-QUESTIONS.md) |
 | Canonical published film package and its review basis | [src/data/films/the-truman-show-canonical.ts](src/data/films/the-truman-show-canonical.ts) |
 | Film-package integrity and linked evidence | [src/lib/film-package-integrity.ts](src/lib/film-package-integrity.ts) |
 | Spoiler-safe projection | [src/lib/film-module-projection.ts](src/lib/film-module-projection.ts) |

@@ -11,10 +11,19 @@ import { getFilmPackageBySlug } from "@/data/film-registry";
 import { SPOILER_LEVELS, canRevealSpoiler } from "@/lib/spoilers";
 import { projectFilmModules } from "@/lib/film-module-projection";
 import { silhouettes } from "@/lib/movie/silhouettes";
+import type { Portrait } from "@/data/movie/portraits";
 import { motives } from "@/data/movie/motives";
 
 const film = "the-truman-show";
 const draft = "the-fast-and-the-furious";
+
+test("a complete portrait can end with the author’s reading without a personal question or passage", () => {
+  const { title, moment, reading, caution, evidence, other } = projectPeople(film, "FULL", false)!.people[0].portrait!;
+  const note: Portrait = { title, moment, reading, caution, evidence, other };
+  assert.ok(note.reading && note.caution && note.evidence.length);
+  assert.equal(note.reflection, undefined);
+  assert.equal(note.passage, undefined);
+});
 
 test("each full portrait has its own pair of supported readings and a distinct optical solid", () => {
   const ids = [], shapes = new Set<string>();
@@ -111,7 +120,9 @@ for (const [slug, count] of [
     }
     for (const c of full.people) {
       const note = c.portrait!;
-      assert(note.caution && note.reflection);
+      assert(note.reading.trim() && note.caution.trim());
+      assert.notEqual(note.reading.trim(), note.caution.trim());
+      if (note.reflection !== undefined) assert(note.reflection.trim());
       assert(note.evidence.length > 0 && note.evidence.every((id) => full.records[id]));
       assert(full.people.some((x) => x.id === note.other && x.id !== c.id));
       assert(full.encounters.some((m) => m.sides.some((s) => s.id === c.id)));

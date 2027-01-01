@@ -1,3 +1,5 @@
+> **Архив MOVIE.** Ранний вариант главной и его порядок работ сняты с исполнения. Сохраняем исследования и приёмы. Состав экранов определяет [главная MOVIE](11-HOMEPAGE-ARCHITECTURE.md). [Действующие правила](README.md) · [Что делать дальше](07-ROADMAP.md).
+
 # DeepMovieReview — Phase 0.7 App Shell Hardening
 
 > Status: hardened foundation / Film 001 ingest active  

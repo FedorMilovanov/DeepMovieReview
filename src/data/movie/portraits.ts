@@ -8,7 +8,8 @@ export type Portrait = {
   reading: string;
   caution: string;
   passage?: Passage & { heading: string };
-  reflection: string;
+  /** Only when the reading genuinely opens a personal question. */
+  reflection?: string;
   evidence: string[];
   other: string;
   /** Scene and viewpoint in the reader, both one-based. */

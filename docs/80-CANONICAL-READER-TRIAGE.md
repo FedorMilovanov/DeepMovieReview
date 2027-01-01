@@ -1,3 +1,5 @@
+> **Архив MOVIE.** Сохраняем устройство исследования и проверенные приёмы. Состав команд, названия версий и назначение исполнителей устарели. Проверяй показ, статью и прежнее исследование отдельно. [Действующие правила](README.md) · [Что делать дальше](07-ROADMAP.md).
+
 # Unified reader: production triage after six-act integration
 
 > Evidence storage update: `assets/previews/*` references below are historical capture locations, no longer tracked. New runs write to ignored `browser-audit/` and CI publishes `investigation-<exact SHA>` artifacts. See docs/81-TEAM-REVIEW-INTEGRATION.md.

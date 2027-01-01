@@ -1,8 +1,8 @@
-# DeepMovieReview — Analysis Ontology v0.2
+# MOVIE · Словарь анализа
 
-> Status: domain expansion proposal  
-> Date: 2026-09-09  
-> Purpose: broaden the project from moral-event analysis into a full structured analysis of story, people, relationships, meaning, social models, narrative permission, craft and biblical judgment.
+Эти термины помогают автору исследовать фильм. Не превращать их в набор вкладок для читателя. [Редакционное применение](MOVIE-EDITORIAL.md) и [связи данных](02-INFORMATION-ARCHITECTURE.md) определяют, где уместны подробности.
+
+У поступка различай само действие, упущение, знание, намерение, доступную свободу, давление, обязанности, альтернативы, цену для каждого, последующее исправление и степень уверенности в каждом выводе. Различай очевидность зла и то, насколько монтаж делает его заметным. Сочувствие зрителя, одобрение автора и справедливость поступка исследуются отдельно. Ошибки непрерывности, логика сценария и эстетическая критика относятся к ремеслу.
 
 ## 1. Why this expansion is required
 

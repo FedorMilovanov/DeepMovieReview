@@ -1,3 +1,5 @@
+> **Архив MOVIE.** Сохраняем устройство исследования и проверенные приёмы. Состав команд, названия версий и назначение исполнителей устарели. Проверяй показ, статью и прежнее исследование отдельно. [Действующие правила](README.md) · [Что делать дальше](07-ROADMAP.md).
+
 # 77 — Investigation Architecture Contract (Wave 1–3: Full 6-Act Engine, Zero-Hardcode Registry & Multi-Film Proof)
 
 **Owner role:** MOVIE ARCHITECT MAX (`arena/065423c6-deepmoviereview`)  

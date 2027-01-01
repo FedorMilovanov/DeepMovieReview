@@ -1,11 +1,6 @@
-# DeepMovieReview — Homepage Data Contracts
+# MOVIE · Данные главной
 
-> Status: v0.1 implementation contract  
-> Date: 2026-09-09  
-> Scope: semantic data required by `14-HOMEPAGE-LAUNCH-CUT-V1.md`.  
-> Important: this document defines boundaries and payload shapes, not a final database ORM schema.
-
----
+Рабочая композиция и пути — в [правилах главной](11-HOMEPAGE-ARCHITECTURE.md). Приоритет у действующего [контракта](../src/lib/film-package.ts), [подбора обложек](../src/data/cover-reel.ts) и серверных ограничений. Разделяй доступность показа, статьи, портрета и анонса. Старые типы ниже — варианты проекций, без требования внедрить их целиком. Не отправлять сырой пакет, скрытый черновик или полный текст ради одного анонса.
 
 ## 1. Principle
 

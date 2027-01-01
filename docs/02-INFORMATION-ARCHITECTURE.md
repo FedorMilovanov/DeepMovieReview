@@ -1,7 +1,6 @@
-# DeepMovieReview — Information Architecture
+# MOVIE · Архитектура информации
 
-> Status: v0.2 foundation  
-> Purpose: define the long-term domain graph without forcing all features into MVP.
+Здесь сохранена подробная модель сущностей. [Маршруты](06-EXPERIENCE-BLUEPRINT.md) описывают её читательское применение. Упоминание сущности не создаёт обязательной страницы или поля выпуска. Действующие типы и проверки смотри в [контракте пакета](../src/lib/film-package.ts) и [проверке целостности](../src/lib/film-package-integrity.ts).
 
 ## 1. Architectural principle
 
@@ -688,7 +687,7 @@ Long-term primary surfaces:
 
 ### Home
 
-Cinematic demonstration of the complete analysis model.
+Вход в журнал, видеовыбор показа, самостоятельные портреты и статьи. Не демонстрировать устройство базы.
 
 ### Films
 
@@ -736,7 +735,7 @@ Later phase: reviews, debates, lists, trusted contributions.
 
 ## 18. Film page outline
 
-Suggested canonical content progression:
+Один из возможных порядков в большой статье. На главную и в показ он не переносится. У самостоятельной истории героя свой ритм.
 
 1. Film Hero / Living Frame
 2. Spoiler-safe Story at a Glance
@@ -987,26 +986,8 @@ Important analytical records should support status such as:
 
 Community suggestions should not overwrite editorial data directly.
 
-## 26. Immediate MVP data requirement
+## 26. Граница данных первого выпуска
 
-Even the one-film prototype should use real entities for at least:
+Используй стабильные идентификаторы фильма, редакции, героя, отношений, эпизода, поступка и опорного наблюдения. Для самостоятельного чтения нужны адрес, имя, безопасное введение, авторские главы с якорями и источниками, связи с эпизодами и явное состояние доступности. Материал появляется в открытой проекции только после проверки. Короткий портрет может жить без большой статьи. Полный текст не уходит на главную вместе с анонсом.
 
-- Film;
-- Film Edition;
-- Story Summary / Story Structure;
-- Scene;
-- Character;
-- one Character Arc;
-- one Relationship + Relationship Events if central;
-- Theme / Narrative Question / Narrative Claim;
-- at least one Teaching Signal or Narrative Permission observation;
-- Moral Event;
-- Decision when the film contains a meaningful dilemma;
-- Craft Observation where form materially shapes interpretation;
-- Biblical Principle;
-- Editorial Review;
-- Score Dimension;
-- Editorial Score;
-- Claim/Evidence relation.
-
-This prevents the prototype from becoming throwaway hard-coded presentation data.
+Тематический указатель выводится из уже проверенных случаев. Один поступок может иметь нескольких действующих лиц и пострадавших. Ошибку непрерывности связывай с сопоставимыми планами, а нравственный вывод — с действиями и знаниями героя. Не выводи одно из другого. Публикация не зависит от наличия числовых оценок, контакта с аудиторией или разбора отдельного стиха.

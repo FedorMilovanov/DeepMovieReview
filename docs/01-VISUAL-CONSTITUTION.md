@@ -1,8 +1,6 @@
-# DeepMovieReview — Visual Constitution
+# MOVIE · Визуальный язык
 
-> Visual direction: **Cinematic Moral Forensics**  
-> Status: v0.1 foundation  
-> Audited: 2026-09-09
+Действуют [композиция главной](11-HOMEPAGE-ARCHITECTURE.md) и [порядок проверки](09-AGENT-BUILD-RULES.md). Названия прежних экспериментов ниже служат внутренним словарём. Отдельные инструменты применяй по задаче, не переноси их названия в меню. Для чтения первичны лица, точная иллюстрация и типографика. Для показа — сцена, действие и его смысл.
 
 ## 1. Core art direction
 
@@ -164,25 +162,15 @@ Reserve for a few moments:
 
 Do not stack signature effects back-to-back.
 
-## 6. Hero experience
+## 6. Открытие журнала
 
-The homepage should begin almost empty.
+Сразу видны MOVIE, замысел и эпический пролог с молниями. Не задерживать читателя пустым экраном, курсором, проявлением манифеста или обязательной анимацией. Следующее действие — выбрать разбор фильма. Визуальное исследование с камерой живёт ниже. Не переносить сюда абстрактный граф нравственности.
 
-Suggested sequence:
-
-1. BLACK / near-black field.
-2. Minimal pointer / focus mark.
-3. Manifesto statement.
-4. A cinematic 2.39:1 frame emerges.
-5. Pointer proximity activates depth and relighting.
-6. Scroll begins to separate the frame into analytic layers.
-7. A small set of concepts appears: ACT / MOTIVE / CONSEQUENCE.
-8. The Moral Core starts forming from the analyzed material.
-9. Site opens into the catalog / atlas.
-
-Do not front-load menus, grids and cards before establishing identity.
+Предмет должен менять то, что мы понимаем. На мосту при смене ракурса открывается третий участник разговора. Половинки кухни показывают несовпадение происходящего в семье и продаваемого публике. Отражение в зале позволяет обсудить согласие на съёмку. Кинематографические переходы ориентируют в месте и времени. Смена ракурса не должна самопроизвольно менять главу, ответ или уровень раскрытия.
 
 ## 7. Film page visual dramaturgy
+
+Дальше перечислены возможные приёмы. Состав и порядок выбираются для каждой картины отдельно.
 
 The page should change visual language as analysis deepens.
 

@@ -1,402 +1,51 @@
-# DeepMovieReview — Phased Roadmap
+# MOVIE · Что делать дальше
 
-> Status: v0.2 planning framework  
-> Principle: prove depth and visual language before breadth or social scale.
+Единственная очередь первого выпуска. `npm run movie:brief` читает её прямо отсюда. Измерения ниже сделаны на [b08a8c2f](https://github.com/FedorMilovanov/DeepMovieReview/tree/b08a8c2f3d6ace8c86e99337b3f8988ef31f5c7c). Это исходное состояние, включая недостатки. На новой ревизии проверь только то, что затрагивает задачу. Изменение правил само по себе не закрывает ни одной правки сайта.
 
-## Phase 0 — Foundation / current
+## M01 · Открыто · Вернуть финалу «Трумана» точный смысл
 
-Goals:
+**Начни здесь.** Открой `/films/the-truman-show/watch#scene-9-3` и пройди с шестой сцены до конца. Прочти [партитуру](../src/data/movie/score.ts), [подбор фрагментов](../src/data/movie/selection.ts), [версию для сеанса](../src/data/films/the-truman-show-session.ts) и [разбор замысла](MOVIE-EDITORIAL.md). Сохрани зеркало и поворот к залу. Убери подмену зрителя фильма зрителем телешоу во всей цепочке, включая подписи, ответы и ссылки.
 
-- freeze expanded product thesis;
-- define methodology boundaries;
-- define homepage architecture;
-- define whole-film ontology;
-- define visual grammar;
-- define performance/accessibility constraints;
-- choose one pilot film;
-- create bounded design/technical spikes.
+| Место | Что проверить после изменения |
+| --- | --- |
+| 6 · Поиск | Хочу увидеть, жив ли Труман, и хочу, чтобы его поймали, — разные желания. Сопоставь монтаж поисков и ожидание у стены |
+| 7 · Голос | «Останься», «Уходи» и пропуск свободны. Мысленный опыт явно назван. Сайт не додумывает причину ответа |
+| 8 · Кресло | В обеих ветках и без ответа нет долга дать киногерою работу или ночлег, вины за билет и признания за читателя. Уточнить, у кого можно было спросить согласие на съёмку |
+| 9 · Зеркало | В зале появляется отражение. Меняется точка наблюдения. Убрать навязанное признание и Мф 7 о бревне, оставить вопрос о границе съёмки. Не подбирать замену стиху. Про 139 на парусе говорить рядом с лодкой, указать предел знания |
+| 10 · Пульт | Завершить наблюдаемым выбором охранников. Вопрос о нашей привычке уместен лишь как открытая возможность |
 
-Deliverables:
+Проверь также [исследование](../src/data/films/the-truman-show-investigation.ts), [производственные источники](../src/data/films/the-truman-show-production-sources.ts) и итог в статье. Проверь также подпись `bridges.morning` в [окне встречи](../src/components/movie/people.tsx) и разницу между невоплощённым замыслом режиссёра и тем, что оказалось в фильме. Ссылки на рождение Трумана и слова Марлона не доказывают вины посетителя кинотеатра. Сверь довод с опорой после сокращения текста, включая запасной режим. Смена формулировки может требовать смены источника.
 
-- project docs;
-- homepage launch-cut storyboard;
-- pilot content outline;
-- data fixtures for one film;
-- visual prototypes for signature interactions;
-- initial ER/schema draft;
-- editorial rubric calibration plan;
-- CI/performance budget proposal.
+В [браузерном сценарии](../scripts/movie/people.mjs) уже снято требование ссылки на конкретную главу в зеркале. Он сверяет все ракурсы с редакционными данными. При переводе M01 в «Принято» автоматическая проверка также ищет в партитуре три прежние реплики о вине зрителя. Перефразированный вывод нужно проверять при чтении. Исправление самой мысли и её применения остаётся открытым.
 
-Exit criteria:
+**Приёмка.** Отдельно воспроизвести оба ответа, пропуск, возврат, обновление и прямую ссылку. Не потерять управление с клавиатуры и без GPU. В исходнике нижний край кнопки в 9.3 оказывался у 821 px при 1366×815 и 755 px при 1280×720. Проверить достижимость при прокрутке, перекрытия и фокус на этих высотах и телефоне. Приложить сравнение фактических текстов и экранов. Проверить отсутствие прежнего вывода по смыслу, включая переименованный ракурс.
 
-- no contradiction between editorial model and database model;
-- homepage communicates story/character/relationships/themes as well as moral/biblical depth;
-- every signature effect has semantic purpose;
-- fallback path exists in prototype.
+## M02 · Открыто · Дать слово героям до вопроса о читателе
 
-## Phase 1 — One-film vertical slice
+В [портретах](../src/data/movie/portraits.ts) и [окне людей](../src/components/movie/people.tsx) на исходной ревизии во всех 11 случаях видны эпизод и одна из версий мотива. Личный вопрос читается без раскрытия, а авторское суждение и его оговорка спрятаны под «Сопоставить обе версии». Поменяй приоритет. Покажи действие и его цену, лучшую защиту героя, затем границу этой защиты. Поле личного вопроса уже допускает отсутствие. Пересмотри сами 11 реплик и убери навязанные ответы. Не заполняй пустоту универсальным «а вы?».
 
-Build one complete film analysis at production-level quality.
+Проверь [заметки по каждому человеку](MOVIE-CASES.md), переход между участниками и моментами, видимость аргумента, источника и возврат. Отдельно проверь все открытые портреты и пять героев «Форсажа» в предпросмотре. В [проверке поворота](../scripts/movie/profiles.mjs) старая привязка оговорки к `.weigh` должна уступить проверке её видимости без раскрытия при переносе текста. Сохрани проверку смены версии и соответствия источников. Нельзя считать 11 кратких карточек полным справочником или готовыми статьями.
 
-### Required whole-film content
+**Приёмка.** Без раскрытия служебной секции читатель может сказать, за что спорят о герое и что ограничивает вывод. Человек, который не ходит в церковь, может прочесть материал без вымышленной реплики от своего имени. Вариант без вопроса, без ссылки на Писание и без картинки сохраняет связность.
 
-- Home launch shell using selected sections from `11-HOMEPAGE-ARCHITECTURE.md`;
-- Film Hero / Living Frame;
-- Story at a Glance;
-- Synopsis / plot structure;
-- at least one Character Portrait/Arc;
-- at least one Relationship Observatory/Trace if the film provides a meaningful relationship;
-- `What the Film Appears to Say`;
-- one teaching/message or Narrative Permission example;
-- one `Form Shapes Sympathy` craft observation;
-- Editorial Snapshot;
-- Moral Timeline;
-- one Scene Autopsy;
-- one Decision Chamber if the film contains a genuine dilemma;
-- Depiction vs Endorsement section;
-- Psychological X-Ray;
-- Scripture / Principle section;
-- Final Synthesis;
-- sources/method version;
-- responsive mobile treatment;
-- reduced-motion/Lite path.
+## M03 · Открыто · Первый самостоятельный портрет Марлона
 
-### Optional only if time remains
+[Прочти образец](examples/MARLON.md) и проверь заново факты, пересказ, альтернативное прочтение и доказательства по конкретным сценам. Согласуй границу спойлеров с существующей моделью. Собери одну полноценную страницу «Герои и поступки» на общей системе чтения. Адреса и поведение описаны в [маршрутах](06-EXPERIENCE-BLUEPRINT.md). Не вставляй текст из документа в клиентский компонент или модальное окно.
 
-- one simple viewer film rating;
-- useful/not useful feedback.
+Свяжи имя на главной, указатель героев фильма, абзац основной статьи и два разговора на мосту. Дай возможность войти прямо, перейти к фрагменту и вернуться к абзацу. При переходе из показа верни ту же сцену, сторону и ракурс. Проверь глубокую ссылку, историю, отсутствие открытого сюжета в метаданных и отсутствие страницы у неопубликованного героя.
 
-Do **not** build social profiles, follower graphs or huge catalogs.
+**Приёмка.** Дочитать можно без 3D и опроса. По тексту можно объяснить, чем дружба Марлона помогает Труману и как эту же близость используют против него. Читатель может оспорить вывод, опираясь на видимый эпизод. Сначала сравнить целую страницу и чтение на телефоне. Лишь после этого переносить найденное решение на остальных.
 
-## Phase 1A — Signature technical/visual spikes
+## M04 · Открыто · Собрать и проверить первый выпуск
 
-Each spike is bounded and allowed to fail.
+Собери [главную](11-HOMEPAGE-ARCHITECTURE.md), показ, статью, портрет и переходы как единое издание. Подготовь доступный в конце статьи и напрямую указатель персонажей, укажи для каждого только реально доступное чтение. Отдели ещё не написанные материалы от доступных коротких портретов. Не называй подборку полной, пока не сверены имена и охват. Не блокируй первый выпуск ради всей будущей библиотеки.
 
-### A. Persistent GPU Stage
+**Приёмка.** Читатель с главной отличает разбор сцен от статьи и большого портрета. В публичной версии «Форсаж» виден как анонс, черновик недоступен даже через прямой адрес и данные. В предпросмотре работают только существующие маршруты. Проверить оба режима по [правилам реализации](09-AGENT-BUILD-RULES.md), включая старые входы. Прогнать действующие проверки выпуска на конкретном кандидате. Различать готовность ветки, слияние, развёртывание и проверку живого сайта.
 
-Prove one canvas can survive route/section transitions without leaking resources.
+## Как оставить продолжение
 
-### B. Living Frame
+У задачи меняется только состояние в заголовке. Для «Принято» добавь строку «Подтверждение — » с хешем проверенного изменения или ссылкой на него и конкретным наблюдением. Если часть осталась, сохрани «Открыто» и укажи, с какого действия продолжать. Формат проверяется автоматически. Саму ревизию, содержание и честность результата проверяет исполнитель. При внешней блокировке запиши причину и доступную независимую работу. Не присваивай приёмку владельца, если её не было. Свежая просьба может поменять порядок. Переставь целые блоки и сохрани идентификаторы.
 
-Master image + depth map + local light + safe mobile fallback.
+## После первого выпуска
 
-### C. Six Lenses
-
-Prove one film image can transition between `Story / People / Relationships / Ideas / Moral World / Craft` without becoming a six-card feature grid.
-
-### D. Relationship Trace
-
-Use `TRACE` to connect 3–5 relationship turning points through a film.
-
-### E. Moral / Analytical Lens
-
-Pointer/touch/keyboard-compatible examination state.
-
-### F. Scene Autopsy
-
-Depth separation + semantic DOM annotations.
-
-### G. Narrative Permission Map
-
-Prototype categorical film-world states without red/green moral-dashboard cliché.
-
-### H. Moral Core
-
-Deterministic semantic vector → geometry/material. Keep secondary to film/story at entry.
-
-### I. Knowledge Fog
-
-Character-known vs viewer-known state in Decision Chamber.
-
-### J. Shared media transition
-
-Film media → film hero using native/Motion transition first; GPU only if meaningful.
-
-## Phase 1B — Editorial/data spike
-
-Before production schema freezes, encode one pilot film with real entities for:
-
-- story summary/structure;
-- plot beats;
-- characters/arcs;
-- relationship/events;
-- themes/questions/claims;
-- teaching signals / Narrative Permission;
-- craft observations;
-- moral events;
-- decision;
-- principles;
-- claims/evidence.
-
-The purpose is to discover ontology failures before building the editorial CMS.
-
-## Phase 2 — Small curated corpus
-
-Target: 15–30 films chosen to stress-test the methodology, not to create “large database” optics.
-
-Selection should vary across:
-
-- genres;
-- eras;
-- story structures;
-- character complexity;
-- healthy/dysfunctional relationship models;
-- family/parent-child patterns;
-- youth-centered vs adult-centered stories;
-- satire/straight drama;
-- clear vs ambiguous themes/messages;
-- moral severity;
-- clear vs ambiguous narrative stance;
-- simple vs complex dilemmas;
-- strong/weak repentance arcs.
-
-Goals:
-
-- calibrate rubric;
-- test inter-editor consistency;
-- refine taxonomies;
-- prove search/filtering;
-- build Index catalog;
-- add compare prototype;
-- validate relationship/theme/message querying;
-- validate Moral Core comparability only after the semantic model is stable.
-
-## Phase 2A — Methodology calibration
-
-Editors independently analyze the same sample.
-
-Measure:
-
-- disagreement by dimension;
-- message/theme claim disagreement;
-- relationship-analysis disagreement;
-- category confusion;
-- dimensions with poor reliability;
-- over-precise numbers;
-- unclear biblical applications.
-
-Actions:
-
-- revise rubric;
-- version methodology;
-- convert weak numeric dimensions to categories/prose;
-- publish transparent methodology.
-
-## Phase 2B — Discovery foundations
-
-Once the corpus supports it, add early structured discovery:
-
-- themes/questions;
-- relationship types;
-- parent/youth/family tags;
-- narrative permission;
-- moral topics;
-- dilemmas.
-
-Do not expose empty atlas pages.
-
-## Phase 3 — Audience basics
-
-Only after the editorial product works independently.
-
-Add:
-
-- authentication;
-- Viewer Film Score;
-- useful/not useful;
-- interpretation/moral-perception question;
-- one or more Decision polls;
-- vote-first/crowd-second reveal;
-- weighted aggregates;
-- anomaly logging;
-- rating confidence state.
-
-Avoid open comments until moderation is ready.
-
-## Phase 4 — Structured community
-
-Add:
-
-- user reviews;
-- scene notes;
-- counterarguments;
-- factual correction proposals;
-- helpful/well-reasoned voting;
-- moderation queues;
-- contributor trust.
-
-Editorial records remain protected; community proposals create reviewable suggestions.
-
-## Phase 5 — Personal cinema layer
-
-Add:
-
-- profile;
-- watched;
-- watchlist;
-- rating history;
-- lists;
-- decision history;
-- private/public controls;
-- Moral Mirror descriptive comparisons.
-
-Still avoid sensitive identity inference.
-
-## Phase 6 — Meaning / Relationship / Formation Atlases
-
-When structured corpus is large enough, introduce cross-film discovery beyond moral categories.
-
-### Film Meaning Atlas
-
-- themes;
-- narrative questions;
-- worldview claims;
-- ending reversals;
-- discussion value.
-
-### Relationship Atlas
-
-- marriage/romance patterns;
-- parent-child arcs;
-- friendship/complicity;
-- mentors;
-- authority;
-- reconciliation/repair.
-
-### Youth & Formation Atlas
-
-- peer pressure;
-- adult role models;
-- rebellion/autonomy;
-- maturation;
-- risk/consequence patterns.
-
-### Narrative Permission Atlas
-
-Browse what films treat as condemned, costly, questioned, unchallenged, normalized, rewarded or celebrated.
-
-## Phase 7 — Moral Atlas
-
-Add:
-
-- moral complexity filters;
-- repentance/redemption;
-- romanticization / narrative stance;
-- difficult decisions;
-- editorial–audience gap;
-- polarization;
-- Moral Core browsing.
-
-The Moral Atlas becomes one major atlas among several, not the only conceptual map of the product.
-
-## Phase 8 — Dilemma Atlas / Parallels
-
-Build cross-film analytical products:
-
-- dilemma pages;
-- recurring moral-question taxonomy;
-- decision comparison;
-- known/unknown facts comparison;
-- pressure/coercion comparison;
-- narrative parallels;
-- relationship parallels;
-- editorial conclusions;
-- audience distributions.
-
-## Phase 9 — Advanced community intelligence
-
-Possible:
-
-- Audience Field visualization;
-- Reception Over Time;
-- trusted contributors;
-- reviewer compatibility;
-- taste-based film recommendations;
-- richer personal analytics.
-
-Must remain privacy-conscious and explainable.
-
-## Phase 10 — Editorial tooling / scale
-
-As corpus grows, invest heavily in internal tools:
-
-- film ingest;
-- edition/timestamp management;
-- story/plot editor;
-- character/arc editor;
-- relationship trace editor;
-- theme/question/claim graph;
-- teaching-signal / Narrative Permission editor;
-- craft-evidence editor;
-- scene editor;
-- moral-event editor;
-- decision editor;
-- claim/evidence graph;
-- rubric scoring;
-- Scripture-principle linking;
-- review workflow;
-- asset/depth/mask pipeline;
-- revision diff;
-- moderation dashboard;
-- aggregate inspection.
-
-A good public product will eventually depend on excellent editorial tooling.
-
-## Suggested first pilot film criteria
-
-Choose a film that has:
-
-- recognizable audience appeal;
-- a coherent but analyzable plot;
-- at least two strong characters;
-- at least one meaningful relationship arc;
-- themes/messages that can be argued from evidence;
-- several morally significant scenes;
-- preferably one genuinely difficult decision;
-- enough psychological depth;
-- a nontrivial depiction-vs-endorsement or Narrative Permission question;
-- strong visual material for Living Frame / Scene Autopsy;
-- a meaningful ending/synthesis;
-- no need to invent dozens of edge-case taxonomies immediately.
-
-Avoid beginning with the single most controversial culture-war film available. Prove the method before stress-testing public controversy.
-
-## Workstream separation
-
-### Editorial / Film Analysis
-
-Story, characters, relationships, themes, messages, craft, moral analysis, principles and pilot analysis.
-
-### Visual R&D
-
-Living Frame, Six Lenses, Relationship Trace, Lens, Scene Autopsy, Narrative Permission, Core, transitions.
-
-### Product/UX
-
-Homepage sequence, information architecture, spoiler flow, mobile, discovery and future community interactions.
-
-### Platform/Data
-
-Schema, versioning, APIs, search.
-
-### Performance/Accessibility
-
-Budgets, quality tiers, reduced motion, test matrix.
-
-### Community/Integrity
-
-Later: ratings, anti-abuse, moderation, privacy.
-
-Do not let visual R&D silently redesign methodology or let schema implementation collapse distinctions to simplify code.
-
-## Prioritization rule
-
-Prefer tasks that increase one of:
-
-- methodological credibility;
-- whole-film analytical depth;
-- visual distinctiveness tied to meaning;
-- accessibility/performance confidence;
-- future architectural optionality.
-
-Deprioritize work whose main purpose is to make the repository look large.
+Сначала сверить охват героев и выбрать следующую историю по силе материала. Затем собрать поперечные чтения о поступках, отношениях и языке кино из уже проверенных работ. Первая проба для второго фильма — [Доминик](examples/DOMINIC.md). Прежде чем открывать полный «Форсаж», сверить картину и подтвердить готовность каждого входа. За пределами первого выпуска остаются исторические параллели, читательские оценки и расширение каталога. Сохраняем [полный перечень идей](../scripts/movie/INTENT.md) и [историю решений](MOVIE-HERITAGE.md).

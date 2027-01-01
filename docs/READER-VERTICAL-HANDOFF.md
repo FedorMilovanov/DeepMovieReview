@@ -1,3 +1,5 @@
+> **Архив MOVIE.** Передача работы относится к прежнему кандидату. Его ветка, команда, приёмка и указания по выпуску не определяют текущую работу. [Действующие правила](README.md) · [Что делать дальше](07-ROADMAP.md).
+
 # Reader consolidation: engineering handoff, not release acceptance
 
 This slice stays on `arena/b698036e-deepmoviereview`.

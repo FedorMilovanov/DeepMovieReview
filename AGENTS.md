@@ -1,23 +1,23 @@
-# DeepMovieReview — coding agent entrypoint
+# MOVIE · Начало работы в любом чате
 
-Before changing product behavior, data contracts or visual language, read:
+Эти правила действуют для всего репозитория DeepMovieReview. Работай с реальным сайтом и продолжай принятое решение. Владельцу не нужно заново пересказывать историю MOVIE.
 
-1. `README.md`
-2. `docs/09-AGENT-BUILD-RULES.md`
-3. `docs/14-HOMEPAGE-LAUNCH-CUT-V1.md`
-4. `docs/15-HOMEPAGE-DATA-CONTRACTS.md`
-5. `docs/16-HOMEPAGE-ASSET-MOTION-PERFORMANCE-SPEC.md`
-6. `docs/05-TECHNICAL-ARCHITECTURE.md`
-7. `docs/28-PILOT-FILM-SELECTION.md`
-8. `docs/29-FILM-001-INGEST-STATUS.md`
-9. `docs/30-FILM-001-SECONDARY-RESEARCH.md`
-10. `docs/01-VISUAL-CONSTITUTION.md` and the owner directive in `docs/09-AGENT-BUILD-RULES.md` §26 (continuous visual craft, actual visual acceptance, asset reuse and delivery).
+1. Прочти последнюю задачу владельца. Сверь `git status -sb`, `git log -1 --oneline`, удалённую ветку и чужие незавершённые изменения. На момент принятия правил общая работа идёт в `codex/movie-scene-reader`. Если она уже включена в основную линию, продолжай с актуального потомка. Не пересоздавай старую ветку и не перезаписывай чужую работу.
+2. Выполни `npm run movie:brief` из корня. Без Node открой [замысел](docs/00-PROJECT-CHARTER.md) и [ход работ](docs/07-ROADMAP.md). При просьбе «продолжай» бери первую открытую задачу с учётом свежих указаний. Проверь, что проблема ещё есть. Исправь её и проверь результат на месте. Новый общий аудит нужен только по запросу либо при реальном расхождении источников.
+3. [Правила реализации](docs/09-AGENT-BUILD-RULES.md) действуют вместе с этими ограничениями. По задаче открой [редактуру](docs/MOVIE-EDITORIAL.md), [главную](docs/11-HOMEPAGE-ARCHITECTURE.md), [маршруты](docs/06-EXPERIENCE-BLUEPRINT.md) или [проверки показа](scripts/movie/README.md). [Указатель](docs/README.md) отделяет практические инструкции от исследований и истории.
+4. Возьми одну завершённую задачу в общей линии. Доведи до читателя содержание, переходы, состояние после возврата и запасной вариант без эффектов. Сопоставь исходник и результат. В [ходе работ](docs/07-ROADMAP.md) оставь точное продолжение, доказательство принятого изменения и границы проверки. Запусти `npm run movie:check`. Публикация и слияние требуют своих оснований.
 
-## Current implementation phase
+## Что сохраняем при любых изменениях
 
-Phase 1 — Film 001 vertical slice / canonical analysis.
+- MOVIE — многофильмовый журнал о человеке, поступке и языке кино. На главной сначала замысел и молнии, затем видео, ведущие в разборы по сценам. У статей свои иллюстрации. «Форсаж» на публике остаётся анонсом.
+- Сохрани интерактивный 3D-разбор, путь по порядку и свободу исследования. «Герои и поступки» — самостоятельное большое чтение с прямым входом. Короткий портрет и модальное окно его не заменяют. Не требуй пройти показ ради статьи.
+- Различай нравственную оценку поступка и ошибки кинематографистов. Отличай зрителя фильма от зрителя передачи внутри сюжета. Не приписывай читателю вину, веру или ответ. Писание приводи в контексте и только по существу. Зеркалу с залом не нужна ссылка на бревно.
+- Сохраняй сильную работу прежних авторов. Старые названия, квоты цитат, назначения исполнителей, задания по отдельным PR и отчёты о прохождении проверок не становятся действующими поручениями. [Карта находок](docs/MOVIE-HERITAGE.md) помогает вернуть конкретную идею без отката всей версии.
 
-Film 001 is **The Truman Show (1998)**, published in the registry with a LOCKED edition and an evidence graph. Review bases distinguish subtitle records, sampled frames, supplied clip frames and pending checks; the recorded master digest does not by itself establish a new complete viewing or audio review. Continue improving the analysis and its traceability without letting secondary sources or memory substitute for the film.
+## Если источники расходятся
+
+Новое прямое решение владельца по продукту уточняет старое. При изменении замысла обнови [решения](docs/10-OPEN-QUESTIONS.md), соответствующее правило и проверку в том же изменении. Устав задаёт цель, профильные правила — исполнение, дорожная карта — очерёдность. Код и воспроизведение на конкретной ревизии показывают фактическое состояние. Старый снимок, число тестов или запись «готово» не отменяют замечание владельца. Не отменяй требования безопасности, источников, доступности и разделения режимов ради сходства с макетом.
+
 
 ## Non-negotiable implementation boundaries
 
@@ -26,7 +26,7 @@ Film 001 is **The Truman Show (1998)**, published in the registry with a LOCKED 
 - Application routes and projections read film data only through `src/data/film-registry.ts`.
 - `src/data/film-fixtures.ts` is the raw construction source for structural fixtures. Real film packages live separately under `src/data/films/`. Do not import either raw source from routes or presentation components; application reads go through `src/data/film-registry.ts`.
 - `src/lib/film-package.ts` is the canonical runtime content contract. Do not reintroduce a parallel homepage/editorial schema.
-- Homepage content is a read-model produced by `src/lib/homepage-projection.ts`, not a second hand-authored review. Do not make optional analytical slices mandatory merely to satisfy homepage composition.
+- Check the actual home route in `src/app/page.tsx` and its cover selector `src/data/cover-reel.ts`. Preserve the constraints in `src/lib/homepage-projection.ts` where used. Keep one film record across all projections. Do not make optional analytical slices mandatory merely to satisfy homepage composition.
 - `src/lib/film-package-integrity.ts` is a publish/build gate. Never bypass or weaken referential validation to make fixture data compile.
 - Outside the explicit `SECONDARY_SOURCES` research tier, every high-level interpretive claim in a real-film package — including draft authoring after master lock — must trace to canonical evidence/source records. Research-tier claims are provisional hypotheses only: they must trace to declared non-`film-edition` research evidence and must never be presented or inherited as canonical without re-verification against the locked master. Do not use generic draft status as a bypass for unsupported analysis.
 - Relationship, Family/Youth and Moral Analysis module-level summary prose is itself an interpretive claim. Real-film summaries use `summarySupport`; nested-item support does not silently substitute for unsupported summary prose.
@@ -66,10 +66,7 @@ read `BASE_URL` from the environment, not positional arguments. Select engines/o
 the corresponding `READER_*`, `MOBILE_*` and `READING_*` variables. Other scripts (for example
 `canonical-reader-audit.mjs`) do accept a URL argument: inspect the actual entrypoint rather than assuming.
 
-The sandbox cannot reach the Playwright browser CDN. Use an available Chromium through `CHROME_BIN`;
-unless Firefox/WebKit binaries are already installed, their local execution is unavailable. Never
-report a Chromium-only run as three-engine or native Safari evidence. These operational clarifications
-were independently identified in MAX2's `4435d25deadef930f638810b24a2ccf9feea73d9`.
+If the browser CDN is unavailable, choose an installed Chromium via `CHROME_BIN` and list the engines actually exercised. Never report a Chromium-only run as Firefox, WebKit or native Safari evidence.
 
 ## Next.js specifics
 

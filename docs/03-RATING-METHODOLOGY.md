@@ -1,7 +1,6 @@
-# DeepMovieReview — Rating & Analysis Methodology
+# MOVIE · Методика различения и оценки
 
-> Status: v0.2 foundation  
-> This is a methodological framework, not final theology or final numerical calibration.
+Для конкретного разбора сначала используй [редакционные правила](MOVIE-EDITORIAL.md). Описанные ниже шкалы и калибровка — исследование будущей методики. В первом выпуске читатель получает аргумент. Балл не нужен. Степень уверенности, заметность проступка, тяжесть вреда и художественное качество независимы. Христианскую оценку не определяют голосованием.
 
 ## 1. First principle: no single master score
 

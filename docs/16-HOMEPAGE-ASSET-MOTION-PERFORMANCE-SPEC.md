@@ -1,10 +1,6 @@
-# DeepMovieReview — Homepage Asset, Motion & Performance Spec
+# MOVIE · Медиа, движение и производительность
 
-> Status: v0.1 production-prep specification  
-> Date: 2026-09-09  
-> Scope: media generation, depth/mask pipeline, motion ownership, quality tiers, responsive behavior, performance and test criteria for Homepage Launch Cut v1.
-
----
+Для действующей [главной](11-HOMEPAGE-ARCHITECTURE.md) проверь исходный кадр, постер и движущийся цикл, доступную остановку, отсутствие обрезки, 3D ниже видеополосы, статичные изображения статей и честную замену без GPU. Ниже сохранены медиаприёмы, метод измерений и технические ограничения. Последовательность экранов и исследовательских работ раннего прототипа заменена [текущим планом](07-ROADMAP.md).
 
 ## 1. Principle
 

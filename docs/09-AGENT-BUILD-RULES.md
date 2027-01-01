@@ -1,6 +1,8 @@
-# DeepMovieReview — Agent Build Rules
+# MOVIE · Правила реализации и приёмки
 
-> Purpose: stop future coding/design agents from simplifying away the product's core distinctions, collapsing whole-film analysis into a sin counter, or turning the project into an effect demo.
+[Начало](../AGENTS.md) · [Замысел](00-PROJECT-CHARTER.md) · [Текущая работа](07-ROADMAP.md) · [Редактура](MOVIE-EDITORIAL.md) · [Архив и назначение документов](README.md)
+
+Приступая к задаче, прочти §26.0, §26.1.1 и §26.6. Остальные разделы уточняют требования по областям. Названия инструментов и сущностей нужны команде. Читатель должен узнать человека, место и вопрос. Если старая задача описывает другой порядок, следуй [нынешним решениям](10-OPEN-QUESTIONS.md).
 
 ## 1. Product invariants
 
@@ -310,17 +312,9 @@ Do not animate every generated image the same way.
 
 Do not present invented AI editorial artwork as an authentic movie still.
 
-## 21. Homepage rule
+## 21. Главная
 
-The homepage must not open with a giant moral score or abstract Moral Core before establishing the film.
-
-Preferred sequence starts with:
-
-`FILM → STORY → PEOPLE → RELATIONSHIPS → IDEAS → MORAL WORLD → BIBLICAL LENS`.
-
-The homepage must communicate that DeepMovieReview analyzes more than objectionable content.
-
-See `11-HOMEPAGE-ARCHITECTURE.md`.
+Соблюдай [порядок главной](11-HOMEPAGE-ARCHITECTURE.md). Сначала журнал и видеопролог. Следом обложки ведут в существующие разборы по сценам. Видео без готового разбора допустимо как явно подписанный анонс без действия. Для статей выбирай самостоятельные неподвижные иллюстрации. Портрет имеет свой вход. Визуальный атлас, опрос, большой балл, предмет 3D или один частный фильм не подменяют замысел всего журнала.
 
 ## 22. Design review checklist
 
@@ -381,6 +375,18 @@ Do not let code become the only documentation of product philosophy.
 
 Adopted from the owner's development instructions of 2026-12-02 and the MOVIE SUPER MAX SOLO W9–W13 acceptance work. Applies to every current and future agent, not just a single conversation or branch.
 
+### 26.0. От замысла к принятому результату
+
+Следуй [Prototype Loop](https://github.com/FedorMilovanov/AuditRepo/blob/main/references/PROTOTYPE_LOOP_PROTOCOL.md). Исторический источник дополнений — [редакция 2dc3c2a2](https://github.com/FedorMilovanov/DeepMovieReview/blob/2dc3c2a21f4fe8bd7c46b802ff77557d45d2454d/docs/09-AGENT-BUILD-RULES.md).
+
+1. Восстанови исходное намерение и последние уточнения владельца. Сними **действующую версию** на нужном адресе. Найди причину за внешним симптомом. Назови одну вещь, которую читатель должен получить. Запиши, какую ценность уже нельзя потерять.
+2. Если препятствием служит модель, маршрут, композиция или способ письма, сделай новый целостный вариант этой части. Не замазывай противоречие стилями, дополнительным экраном, вторым состоянием или условием для одного slug. Локальную ошибку с ясной причиной исправляй по месту. Сначала один полный путь на реальном материале. Не переписывай заново рабочий сайт при каждой новой просьбе.
+3. Сравни **исходную идею, предыдущий экран и кандидата** на одинаковых данных и в одинаковых условиях. Отдельно оцени направление по смыслу, выразительности, доступности и поведению. Укажи, где стало лучше, где хуже и что осталось непроверенным. Исправь слабое место до переноса приёма на другие экраны.
+4. Положительный пример проходит. Отрицательный должен обнаруживать прежнюю ошибку. Проверь соседний случай, обратный переход, другой фильм, мобильную ширину и отключённые эффекты. Отдельно прочти текст без изображения и пройди с изображением без подсказок разработчика.
+5. Интегрируй выбранное решение в одну рабочую версию. После интеграции снова открой проблемный маршрут. Не оставляй конкурирующие флаги, две версии чтения одной цели или прототип как случайный публичный вход. Прежние ссылки и полезные исследования сохраняй с проверенным переходом.
+
+Смысловая проверка критична. Если интерфейс по-прежнему вынуждает обвинить себя в слежке за Труманом, замена стиха, иконки и нескольких слов ничего не исправила. Если текст глубокий, но его видно лишь после прохождения показа, самостоятельного портрета ещё нет.
+
 ### 26.1. Product outcome, not activity
 
 - Build a distinctive cinematic editorial research experience: visual excellence, intellectual depth, original and interesting analysis, and a coherent reader journey. The website itself is the deliverable. A working interface is the floor, not the artistic goal.
@@ -388,6 +394,14 @@ Adopted from the owner's development instructions of 2026-12-02 and the MOVIE SU
 - Develop the existing film evidence and editorial corpus rather than inventing unsupported facts. Connect observations, filmmaking craft, character knowledge, moral and biblical reasoning, alternative readings and limits of evidence. Do not equate more labels, boxes or effects with intelligence.
 - Each productive wave should lead to a reviewable product improvement, an integrated fix, or a specific reproducible blocker with an owner and next action. Counts of commits, comments, checks, screenshots and report pages are not quality metrics. A branch, patch, green local run or READY preview is not a shipped release.
 - Prefer a short feedback loop: inspect the actual page, make a purposeful improvement, compare before/after, run relevant checks, accept or revise, integrate, show the result. Do not repeatedly rediscover a known defect or audit an audit indefinitely. Stop when the scoped objective is actually accepted; then move to the next valuable improvement.
+
+#### 26.1.1. Фильм определяет форму, читатель — подачу
+
+- Собери авторский иллюстрированный журнал. Простая картина заслуживает ясного разбора. Сложная может потребовать большого портрета, нескольких взглядов, сопоставления сцен и самостоятельного разговора о Писании. Количество заполненных полей не определяет качество чтения.
+- Покажи, кто герой и что происходит, прежде чем требовать решения. Различай привлекательность экранного образа, реальные действия героя внутри истории и то, что фильм предлагает одобрить. Если герой боевика выглядит образцовым защитником семьи, проверь, куда он ведёт близких, кто может ему возразить и кому достаётся риск.
+- Назови поступок точно. Не смотри свысока на героя, режиссёра и читателя. Связь со своей жизнью возможна без присвоения чужого ответа. См. [примеры и границы](MOVIE-EDITORIAL.md).
+- Держи в поле зрения всю цепочку от обложки до возвращения. Не раскрывай редакционный аппарат вместо истории. Каждый используемый факт, подпись, пересказ, альтернативное прочтение, сноска и изображение проходят проверку происхождения и спойлеров.
+- Открой результат глазами новичка. Понятно ли, о ком речь, почему это важно и можно ли вернуться к сцене? Проверь, что человеку, уже видевшему фильм, доступен самостоятельный глубокий разбор.
 
 ### 26.2. Tests protect invariants, not yesterday's appearance
 
@@ -418,9 +432,17 @@ Adopted from the owner's development instructions of 2026-12-02 and the MOVIE SU
 - Use the library actively through small actual-page visual experiments, not just an inventory. Compare mobile and desktop, readability, focal point, hit testing, forced colors, motion and cost. Choose the better design and integrate only the selected assets. Keep source masters, derivative provenance and the canonical registry; do not bulk copy the pack, publish uncleared material, or pass generated art off as a film frame. If rights remain unverified, use an authorized internal prototype or a documented independently authored alternative.
 - Design standards are living documents. A coherent, more beautiful solution can supersede an earlier style after review; never preserve an inferior appearance solely because it is already tested.
 
-### 26.6. One integration line, differentiated roles
+### 26.6. Одна линия работы и передача результата
 
-- MOVIE SUPER MAX SOLO coordinates product priorities and final acceptance. Maintain one canonical integration candidate and one integration owner. Other agents deliver scoped changes or independent reviews through that owner; do not create competing release trunks, duplicate fixes, or merge unrelated experimental work wholesale.
-- Assign according to demonstrated strengths rather than report volume. Current role allocation (revisable with evidence): IRIS integration and delivery; GM-02 art direction and product visual authoring; ENG reader and interaction engineering; REGE evidence/editorial depth; VERNIER targeted hard technical/reader investigations; OCTANT adversarial audit and regression gaps; GAUGE independent exact-SHA engineering verification; SEXTANT independent visual and user-journey acceptance; BRAND/art-library owner provenance and selected asset integration with GM-02.
-- The integrator acknowledges a finding as accepted, rejected with evidence, deferred, or duplicate, and preserves useful work and authorship. Do not ask every agent to repeat the same broad review. Acknowledge assignments with a concrete deliverable or blocker, not plan-only status updates. Preserve independence between implementation and final review.
-- Keep releases small enough to finish. Once the chosen scope passes its applicable gates and visual acceptance, deliver the integrated candidate and pursue release under existing approval rules; do not keep expanding scope while the release is pending. Maintain a visible distinction between candidate, accepted, merged, deployed and live-verified. Preserve current public/preview separation and owner authorization boundaries.
+- Проверяй текущую ветку и порядок работы по [AGENTS.md](../AGENTS.md). Сохраняй авторство, полезные исследования и незавершённые изменения. Нет постоянного назначения прежним агентам. Старые роли в отчётах не дают полномочий, не требуют участия других исполнителей и не являются причиной отложить задачу.
+- Разделяй создание решения и его проверку. Не объявляй собственную проверку независимой. Если несколько участников уже работают, сверяй границы их задач. Не дублируй реализацию. Сохраняй одну общую версию для интеграции.
+- Перед заимствованием из старой ветки посмотри историю и разницу от общей базы. Перенеси конкретный результат с источником. Локально воспроизведи важное поведение. Не заменяй текущую ветку прежним деревом. Отдельный HTML для просмотра не определяет состояние сайта.
+- Заверши целую задачу. Передай идентификатор изменения, маршрут, что проверено, известное ограничение, адрес продолжения. Обновляй ту же [дорожную карту](07-ROADMAP.md) без нового отчёта на каждую правку. Слияние, выпуск и проверка живого сайта — отдельные действия.
+
+### 26.7. Защита от возврата старых решений
+
+Одинаковое утверждение может появиться в статье, выбранном отрывке, диалоге, подписи к иллюстрации, запасном тексте и данных по прямой ссылке. Проследи его от источника во все видимые варианты. Проверь открытый и закрытый режимы. Нельзя исправлять одно место, оставляя прежнее обвинение или спойлер в другом. Если изменился смысл, прежняя ссылка не наследуется автоматически.
+
+Для изменения поведения по возможности воспроизведи поломку до правки и покажи исправление после. Проверяй смысловые границы наряду с кодом. Сломанная ссылка, отсутствующий фокус, доступная черновая страница и потерянный ответ проверяются автоматикой. Плавность поворота камеры, качество аргумента и уместность отрывка проверяются при просмотре и чтении. Не фиксируй случайные CSS-значения, точное число сцен или обязательное присутствие спорной цитаты.
+
+После изменения правил синхронизируй затронутые входы, карту и тесты. Выполни `npm run movie:brief` и `npm run movie:check`. Проверка структуры документов не подтверждает качество сайта. При необходимости используй [сценарий проверки](60-AGENT-REVIEW-PROMPT.md) и [порядок продолжения после интеграции](62-POST-MERGE-AGENT-PROMPT.md).

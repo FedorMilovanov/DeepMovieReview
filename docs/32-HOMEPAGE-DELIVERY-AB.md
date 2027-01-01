@@ -1,3 +1,5 @@
+> **Архив MOVIE.** Ранний вариант главной и его порядок работ сняты с исполнения. Сохраняем исследования и приёмы. Состав экранов определяет [главная MOVIE](11-HOMEPAGE-ARCHITECTURE.md). [Действующие правила](README.md) · [Что делать дальше](07-ROADMAP.md).
+
 # DeepMovieReview — Homepage Delivery A/B
 
 > Status: shipped on `arena/01a09f09-deepmoviereview`

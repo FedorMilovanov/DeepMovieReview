@@ -1,3 +1,5 @@
+> **Архив MOVIE.** Состояние на дату исследования. Актуальный состав проверяй через `node scripts/canonical-inventory.mjs`. Условия перехода к публикации остаются в [AGENTS.md](../AGENTS.md). [Действующие правила](README.md) · [Что делать дальше](07-ROADMAP.md).
+
 # DeepMovieReview — Pilot Film Selection
 
 > Status: selected for Film 001

@@ -1,7 +1,6 @@
-# DeepMovieReview — Community & Audience Architecture
+# MOVIE · Будущая работа с читателями
 
-> Status: future-facing foundation  
-> Principle: design the data hooks now; do not overbuild social features in MVP.
+Перспектива после первого выпуска. Вопрос в интерактиве доброволен. Ответ, отказ и пропуск не являются публичным голосом или сведением о вере. Не включай личный выбор в общую ссылку. Не показывай вымышленных результатов, не собирай ответы без ясного основания и не смешивай мнения зрителей с редакционной позицией. См. [решения](10-OPEN-QUESTIONS.md).
 
 ## 1. Why this layer exists
 

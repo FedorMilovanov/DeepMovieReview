@@ -1,3 +1,5 @@
+> **Архив MOVIE.** Состояние на дату исследования. Актуальный состав проверяй через `node scripts/canonical-inventory.mjs`. Условия перехода к публикации остаются в [AGENTS.md](../AGENTS.md). В b08a8c2f у «Форсажа» 32 записи, все 14 оценок сцен черновые. [Действующие правила](README.md) · [Что делать дальше](07-ROADMAP.md).
+
 # DeepMovieReview — Film 002 Ingest Status
 
 > Film: **The Fast and the Furious (2001)** / «Форсаж»

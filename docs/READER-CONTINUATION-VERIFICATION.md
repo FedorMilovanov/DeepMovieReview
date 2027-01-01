@@ -1,3 +1,5 @@
+> **Архив MOVIE.** Передача работы относится к прежнему кандидату. Его ветка, команда, приёмка и указания по выпуску не определяют текущую работу. [Действующие правила](README.md) · [Что делать дальше](07-ROADMAP.md).
+
 # Existing article continuation: independent verification
 
 ## Review scope

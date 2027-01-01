@@ -5,6 +5,7 @@ import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
+import { reviewData } from "./review-data.mjs";
 
 const output = resolve(".audit-build/movie");
 await mkdir(output, { recursive: true });
@@ -12,6 +13,40 @@ const gpu = process.argv.includes("--gpu");
 const offline = process.argv.includes("--offline");
 const preview = offline || process.env.DMR_PREVIEW_CONTENT_ENABLED === "true";
 const base = offline ? pathToFileURL(resolve(output, "MOVIE-Parallel.html")).href : process.env.BASE_URL;
+const { project, projectPeople, chapterUrl } = await reviewData();
+const published = projectPeople("the-truman-show", "FULL", preview);
+const draft = preview && projectPeople("the-fast-and-the-furious", "FULL", true);
+const mirror = project("FULL").stops.find((stop) => stop.object === "mirror");
+assert(mirror, "the mirror is part of the closing sequence");
+
+async function checkLinks(container, refs) {
+  const expected = refs.map((ref) => {
+    const url = chapterUrl(ref);
+    assert.ok(url, ref);
+    return url;
+  });
+  const actual = await container.locator("a.scriptureLink").evaluateAll((anchors) =>
+    anchors.map((a) => [a.getAttribute("href"), a.getAttribute("rel")]),
+  );
+  assert.deepEqual(actual, expected.map((url) => [url, "noopener noreferrer"]));
+}
+
+async function checkPortrait(page, person) {
+  const { portrait } = person;
+  const panel = page.locator(".portraitPage");
+  assert.equal(await panel.locator("h2").innerText(), portrait.motive.question);
+  const reading = await panel.locator(".profileReading").textContent();
+  for (const text of [portrait.moment, portrait.reading, portrait.caution]) {
+    assert.ok(reading.includes(text), person.name);
+  }
+  const questions = await panel.locator(".portraitQuestion").allTextContents();
+  assert.deepEqual(questions, portrait.reflection ? [portrait.reflection] : []);
+  const note = portrait.passage;
+  const paragraphs = await panel.locator(".passage aside p").allTextContents();
+  assert.deepEqual(paragraphs, note ? [note.context, note.application] : []);
+  await checkLinks(panel, note ? [...(note.contextRefs ?? []), note.ref] : []);
+}
+
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
   args: [
@@ -151,13 +186,7 @@ try {
       for (let i = 0; i < 5; i++) {
         await cast.nth(i).click();
         assert.equal(await cast.nth(i).getAttribute("aria-pressed"), "true");
-        assert((await p.locator(".portraitPage .portraitQuestion").innerText()).length > 20);
-        assert.equal(
-          await p.locator(".portraitPage .scriptureLink").count(),
-          /Торетто/.test(await cast.nth(i).innerText()) && /Доминик/.test(await cast.nth(i).innerText())
-            ? 1
-            : 0,
-        );
+        await checkPortrait(p, draft.people[i]);
       }
       await shot("garage");
       await escape();
@@ -168,8 +197,7 @@ try {
       await cast.nth(i).click();
       assert.equal(await cast.nth(i).getAttribute("aria-pressed"), "true");
       const name = await cast.nth(i).innerText();
-      assert.equal(await p.locator(".portraitPage aside p").count(), /Мэрил|Мать/.test(name) ? 0 : 2);
-      assert.equal(await p.locator(".portraitPage .scriptureLink").count(), /Мэрил|Мать/.test(name) ? 0 : 1);
+      await checkPortrait(p, published.people[i]);
       if (/Марлон/.test(name)) await shot("friend");
       await p.locator(".portraitEvidence summary").click();
       assert((await p.locator(".portraitEvidence strong").count()) > 0);
@@ -230,9 +258,11 @@ try {
       await p.locator(".menu").click();
       await p.locator(".contents button:has(.sceneName)").nth(8).click();
       const script = p.locator(".hall[data-part='8'] .script");
-      for (const [view, chapter] of [[1, "19/138"], [2, "40/7"]]) {
+      for (const [view, cue] of mirror.cues.entries()) {
         await script.locator(".look").nth(view).click();
-        await script.locator(`a[href="https://bible.by/syn/${chapter}/"]`).waitFor();
+        const words = script.locator(".words");
+        assert.equal(await words.textContent(), cue.words);
+        await checkLinks(words, cue.scriptureRefs ?? []);
       }
       await p.locator(".options button").last().click();
       for (const option of await p.locator(".readingText .views button").all()) {

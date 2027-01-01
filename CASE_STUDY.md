@@ -1,5 +1,8 @@
 # Case study: film analysis as a verified evidence graph
 
+> Инженерный разбор относится к указанным в нём версиям. [Действующий замысел MOVIE](docs/00-PROJECT-CHARTER.md) и [очерёдность](docs/07-ROADMAP.md) ведутся отдельно.
+
+
 ## Problem
 
 A film can depict harmful behavior without endorsing it; a character's explanation need not justify the behavior; the film's craft and narrative intent are not reducible to a moral-event counter. A useful deep analysis must cover story, people, relationships, ideas, form, decisions and the editorial biblical lens **without** presenting a remembered scene, a secondary quotation or a hidden spoiler as verified direct evidence.

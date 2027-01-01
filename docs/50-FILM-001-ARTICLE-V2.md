@@ -1,3 +1,5 @@
+> **Архив MOVIE.** Материалы прежнего этапа. Читательский адрес статьи — `/films/the-truman-show`. [Правила подачи и ссылок](MOVIE-EDITORIAL.md). [Действующие правила](README.md) · [Что делать дальше](07-ROADMAP.md).
+
 # Film 001 — Article v2: the readable layer, and the claim it cost us
 
 > Film: **The Truman Show** (1998), реж. Питер Уир

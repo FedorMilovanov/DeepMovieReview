@@ -3,26 +3,14 @@ import { mkdirSync } from "node:fs";
 import { readFileSync as file, writeFileSync as write } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
+import { reviewData } from "./review-data.mjs";
 import { readStylesheet } from "../lib/style-sources.mjs";
 const destination = ".audit-build/movie";
 mkdirSync(destination, { recursive: true });
 const req = createRequire(resolve("package.json")),
   { build } = req("esbuild");
 const read = (f) => file(f, "utf8");
-const res = await build({
-  stdin: {
-    contents:
-      'export { project, publication } from "./src/data/movie/project";export {projectPeople} from "./src/data/movie/people"',
-    resolveDir: process.cwd(),
-  },
-  bundle: true,
-  format: "cjs",
-  platform: "node",
-  write: false,
-});
-const ref = { exports: {} };
-new Function("module", "require", res.outputFiles[0].text)(ref, req);
-const { project, publication, projectPeople } = ref.exports;
+const { project, publication, projectPeople } = await reviewData();
 const book = { ...publication(), catalog: "#films" };
 const data = (mime, path) => "data:" + mime + ";base64," + file(path).toString("base64");
 const lookup = {};

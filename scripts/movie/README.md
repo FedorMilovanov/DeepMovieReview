@@ -1,10 +1,24 @@
-# MOVIE · По сценам
+# MOVIE · Проверка действующего показа
 
-[Замысел MOVIE и находки из архивных веток](INTENT.md) covers the original 62 directions, editorial decisions and remaining gaps. Contains spoilers.
+[Начало](../../AGENTS.md) · [Очередь](../../docs/07-ROADMAP.md) · [Редакторские случаи](../../docs/MOVIE-CASES.md) · [62 направления](INTENT.md) · [Правила главной](../../docs/11-HOMEPAGE-ARCHITECTURE.md).
+
+Запусти `npm run movie:brief`. Прежде чем выбирать сценарий, сверь свой адрес, режим, уровень раскрытия и фактическую ревизию. Текущие прототипы показывают и сильные решения, и подтверждённые недостатки. Технический сценарий с устаревшей подписью исправляй вместе с содержанием, сохранив проверку самого действия.
+
+## Что открыть
+
+- `/` — пролог и ниже него `#films`. Сначала журнал, потом видеополоса. Публичный анонс «Форсажа» виден без доступа к его исследованию. Для обложки, переходов и студии проверить `node scripts/movie/epic.mjs` в целевом режиме, с движением и с `--gpu` на доступном WebGL.
+- `/films/the-truman-show/watch` — порядок сцен, ракурсы и меню. Вход `#scene-9-3` после предупреждения о развязке. Проверить сцены 6–10 целиком, обе ветки и отсутствие ответа. Перемена ракурса и смена сцены различаются.
+- `/#study/the-truman-show/meeting/friend/1/0` — прямая ссылка, выбор стороны, возврат к тому же моменту. Для проверки перехода в исследование второго фильма нужен сервер в режиме предпросмотра, см. `node scripts/movie/return.mjs`.
+- `/films/the-truman-show` — чтение. Вернуться из сцены к абзацу, из сноски к мысли. Страница большого портрета пока в плане. Быстрое раскрытие и полный текст проверять отдельно.
+- `node scripts/canonical-inventory.mjs` после установки зависимостей показывает действующие пакеты. Краткая сводка работает до установки зависимостей.
+
+## Как читать старые сценарии
+
+Далее даны воспроизводимые приёмы проверки по исходному коду b08a8c2f. Они не предписывают размещение блока на главной, конкретный текст, число остановок будущего фильма или обязательность стиха. Перед изменением сравни реальную страницу с [редакционными требованиями](../../docs/MOVIE-EDITORIAL.md).
 
 ## Атлас дилемм
 
-The first entry, `/#loyalty`, starts with a question about loyalty. Pick **Поступок**, **Тайна** or **Цена** to change both the illustrations and the two prompts. These illustrations share a vanishing point and are original interpretations. The source notes refer to the events in the film. The public build offers only the published case. The gated preview also includes the draft about Brian and Dom, with episode numbers pending verification against a specific cut.
+The optional entry at `/#loyalty` starts with a question about loyalty. Pick **Поступок**, **Тайна** or **Цена** to change both the illustrations and the two prompts. These illustrations share a vanishing point and are original interpretations. The source notes refer to the events in the film. The public build offers only the published case. The gated preview also includes the draft about Brian and Dom, with episode numbers pending verification against a specific cut.
 
 Enter at any moment. Choose an impression in the first episode and return to it in the third. Compare the same question in the other film and go back. Each film keeps its own answer until the conversation closes. **Кому служит тот, у кого есть власть?** offers a separately confirmed final scene. The reading on Romans connects the end of chapter 12 with the beginning of chapter 13. Both links lead to full chapters.
 
@@ -36,19 +50,19 @@ An alternate film is a separate choice. In preview, **Мэрил** leads to a qu
 
 Run `node scripts/movie/people.mjs` with `BASE_URL` and `CHROME_BIN` against a running build. Set `DMR_PREVIEW_CONTENT_ENABLED=true` when testing preview. For the private export, run `node scripts/movie/preview.mjs` followed by `node scripts/movie/people.mjs --offline`. Repeat either check with `--gpu` to require a live WebGL canvas. The default check verifies the poster path with reduced motion.
 
-Open `/films/the-truman-show/watch` or use **Разбор по сценам** in the opening studio, cover reel, catalogue or article. **Читать статью** keeps the original reading path. The canonical article, DIVE, making-of dossier, studies and sessions retain their own addresses. The scene reader does not embed any of those screens.
+Open `/films/the-truman-show/watch` or use **Разбор по сценам** in the studio below the film selection, cover reel, catalogue or article. **Читать статью** keeps the original reading path. The canonical article, DIVE, making-of dossier, studies and sessions retain their own addresses. The scene reader does not embed any of those screens.
 
 ## Home studio
 
-The studio has no background video. The graphite camera and coated lens use a neutral key and rim. The slate and lamp retain their own warm lighting. The camera opens the published study. Use **Навести резкость** to find the object reflected in the glass. Select **Свет** and **Прочесть надпись** to read its label. **Сверить версию** now opens viewpoint two of the opening scene. This is still the NONE edition. Choose **Хлопушка** and **Хлопнуть** to mark scene 04. **К сцене 04** requests a jump to the kitchen. The reader asks before loading this edition. Changing objects resets the entry point.
+Видеопролог с молниями открывает страницу. Фон самой студии ниже можно оставить неподвижным. The graphite camera and coated lens use a neutral key and rim. The slate and lamp retain their own warm lighting. The camera opens the published study. Use **Навести резкость** to find the object reflected in the glass. Select **Свет** and **Прочесть надпись** to read its label. **Сверить версию** now opens viewpoint two of the opening scene. This is still the NONE edition. Choose **Хлопушка** and **Хлопнуть** to mark scene 04. **К сцене 04** requests a jump to the kitchen. The reader asks before loading this edition. Changing objects resets the entry point.
 
 One WebGL context draws the selected model only on demand. The small image reflected in the lens is rendered from the same lamp geometry used in the reading. The eight static WebPs are renders of the two stages. The editor’s film-cover loops are only attached when their reel cards come into view and motion is allowed. The large illustration under the reel now accompanies six native questions. Each magnification uses the same illustration. The former emblem and superseded plates remain together under assets/entrance-history, outside public.
 
-## Two films and one question
+## «Форсаж» в двух режимах
 
-Use **Форсаж** in the opening selector, then **Добавить газ** and **Первая гонка**. The tachometer illustrates a shift of attention. It does not report film telemetry. Read the wager from the driver's position and then from the roadside. The second viewpoint is explicitly counterfactual. The lower draft cover opens the same reading. Use **Сравнить фильмы** to change perspective for both openings at once. The parallel asks what is seen, who knows more and how that knowledge changes responsibility. Each column has its own evidence. The final question cites Ephesians 4:25 with its original audience distinguished from the application.
+Публичная кинополоса показывает анонс без действия. Ни маршрут исследования, ни ссылки на неопубликованные данные не должны открываться. Для **предпросмотра** выбери «Форсаж» в студии ниже видеополосы. «Добавить газ» и «Первая гонка» позволяют сменить точку зрения. Тахометр иллюстрирует внимание и не показывает измерения из копии фильма. Один ракурс — мысленный опыт. При сопоставлении двух фильмов отдельно проверяй факты и основание каждой стороны.
 
-The live site delivers draft material only through the request-time preview gate. A public visitor sees the published study alone. Neither a draft nor its source list is a verified edition. The four-act investigation is reachable on the preview site. The private HTML includes its opening exercise and the comparison, plus the ten-scene Truman reader. It omits server-only research routes. Its archive contains later scenes and unverified material. Do not distribute that file as a public deployment.
+Предпросмотр открывает черновое исследование из четырёх частей. `/watch` второго фильма пока отсутствует. Локальный HTML содержит материалы обоих фильмов и спойлеры. Это частный экспорт без серверных маршрутов. Не публикуй его вместо приложения.
 
 Build the private review file in the ignored audit directory and exercise both rendering paths:
 
@@ -60,11 +74,9 @@ node scripts/movie/parallel.mjs --offline --gpu
 
 With a live server and the matching environment below, run `node scripts/movie/parallel.mjs` to check the published or preview route. The generator and the site share the registry projections, scene reader, editorial text, components and styles. The generator embeds media locally and supplies the private draft list explicitly. It never simulates a preview endpoint.
 
-## Product scope and gaps
+## Что считать результатом
 
-- [Charter](../../docs/00-PROJECT-CHARTER.md) and [roadmap](../../docs/07-ROADMAP.md). Story, relationships, form, moral judgment, biblical reasoning and the limits of the evidence belong together. This pair tests a single shared theme. It does not yet support topic search, comparison across a larger catalogue, audience responses or personal collections.
-- [Film 002](../../docs/31-FILM-002-INGEST-STATUS.md). An identified edition and scene-by-scene verification are still needed before promoting the research notes. Do not transfer the ten-scene score from the first film.
-- [Launch cut](../../docs/14-HOMEPAGE-LAUNCH-CUT-V1.md) and [data contracts](../../docs/15-HOMEPAGE-DATA-CONTRACTS.md). A useful next test is a relationship trace across several turning points, keeping the spectator's knowledge distinct from the character's and exposing later events only on request.
+Прогоны со статическими кадрами, в WebGL, в обычном режиме и в автономном экспорте проверяют разные вещи. Укажи режим каждого результата. Для художественной проверки проиграй переход и осмотри экран самостоятельно. Для редакционной — прочти реплики включая соседние сцены, переход к источнику и возврат. Статус принятия отмечается в [дорожной карте](../../docs/07-ROADMAP.md).
 
 ## What to try
 
@@ -75,7 +87,8 @@ Start by turning the light. Read the label, then compare what the picture shows 
 - In scene 6, run the projector and stop it. The model illustrates the act of looking. Its speed is not a measurement of the film's editing.
 - In scene 7, turn the bottle towards its neck and offer advice. Choose **Открыть бутылку** to let the ship out. Going straight to the empty seat in scene 8 changes its opening question. Choosing the same answer again clears it. You can also skip the question. Nothing is submitted.
 - In scene 8, take the neighbouring seat and turn up the folding seat to find the ticket. Open **Сцены** and **Как связаны сцены** to see how the kitchen and auditorium fit together.
-- In scene 9, open the book, then turn the mirror towards the auditorium. The reflection is a model of the seats. This uses no camera input. Check the two inscriptions separately. The note distinguishes the numbering of the psalm from a claim about authorial intent.
+- В девятой сцене поверни зеркало. Зал — модель, доступ к камере пользователя исключён. Отдельно проверь, что отражение не превращает зрителя фильма в соучастника передачи. Пределы применения Писания заданы в [редакционных правилах](../../docs/MOVIE-EDITORIAL.md).
+
 - In scene 10, change channels, turn the television off, and read the closing reflection. **Завершить** opens the editing table. **Начать заново** clears the answer, bookmarks and permission to show later acts.
 
 The editing table includes up to five pairs of original illustrations. Each appears once both viewpoints are available. **Право советовать** puts the bottle and the lens side by side. Swipe the strip or use the arrow keys to select a pair. Open either frame to visit its exact viewpoint and choose **К монтажной** to return. You can unlock each act in turn or explicitly choose **Открыть весь разбор с финалом** at the first prompt.
@@ -83,6 +96,10 @@ The editing table includes up to five pairs of original illustrations. Each appe
 The deck plays eight short optical transitions in either direction. The ship cuts directly to the empty seat. Each transition uses the two local model renders, releasing the previous WebGL scene before the next one starts. A key, touch, tab switch or resize interrupts the effect. Index jumps, history, shared links, reduced motion and static mode skip it altogether.
 
 The arrow keys change viewpoints and move between scenes. Escape closes a panel. **Читать глубже** remembers the selected chapter length, expanded notes and scroll position when dismissed. The chapter link opens the original section at the permitted spoiler level.
+
+## Как проверяются вопросы и ссылки
+
+`node scripts/movie/people.mjs` сверяет отрисованные портреты и ракурсы зеркала с [проекциями текущего выпуска](review-data.mjs). Если в редакционных данных нет вопроса или отрывка, пустого элемента на экране тоже не должно быть. Если есть отрывок, проверяются контекст, применение и ссылка. Проверка не выбирает стих по имени героя и не решает, верна ли аналогия. Эту часть отдельно прочти по [правилам редакции](../../docs/MOVIE-EDITORIAL.md).
 
 ## Data and rendering
 

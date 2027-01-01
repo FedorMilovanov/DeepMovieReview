@@ -458,7 +458,7 @@ export function People({
                         </aside>
                       </details>
                     )}
-                    <p className="portraitQuestion">{portrait.reflection}</p>
+                    {portrait.reflection && <p className="portraitQuestion">{portrait.reflection}</p>}
                     {place && <StudyLink key={"share-" + face} place={place} />}
                   </div>
                   <div className="portraitMoves" key={"links-" + person.id}>

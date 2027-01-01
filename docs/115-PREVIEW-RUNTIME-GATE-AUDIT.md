@@ -1,3 +1,5 @@
+> **Архив MOVIE.** Решения и поручения ниже относятся к указанной ревизии. Перепроверь применимость конкретной находки на текущем коде. [Действующие правила](README.md) · [Что делать дальше](07-ROADMAP.md).
+
 # 77 — Preview runtime gate: a preview build freezes the flag into static surfaces
 
 **Arena ref:** `arena/26be2cde-deepmoviereview` · **Date:** 2026-12-08
