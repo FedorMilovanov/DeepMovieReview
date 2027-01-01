@@ -60,7 +60,7 @@ const conversations: Record<string, Conversation[]> = {
   bonds: ["kitchen", "kitchen", "kitchen"],
   props: ["kitchen", "album", ""],
   craft: ["morning", "", "power"],
-  decision: ["power", "power*", "power"],
+  decision: [{ key: "power", label: "Кристоф", moment: 0 }, "power*", "power"],
   morality: ["kitchen", { key: "friend", label: "Марлон", moment: 1 }, "power"],
   biblical: ["power", "", ""],
   verdict: ["morning", "power", "morning"],

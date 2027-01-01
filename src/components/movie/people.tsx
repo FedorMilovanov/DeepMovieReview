@@ -308,7 +308,7 @@ export function People({
   const place: StudyBookmark | undefined = person
     ? { slug: target.slug, person: person.id, reverse: target.reverse }
     : frame && { slug: target.slug, key: frame.key, moment: index, side, backstage: backstage || undefined };
-  const author = person ?? (moments && study?.people.find(c => c.essay && frame?.sides.some(s => s.id === c.id)));
+  const author = person ?? (frame && study?.people.find(c => c.essay && frame.sides.some(s => s.id === c.id)));
   // Leave the live staging (including a nested screening, side and camera)
   // untouched. The downloadable screening has no server routes.
   const essay = author?.essay && study && typeof location !== "undefined" &&

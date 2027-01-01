@@ -49,6 +49,37 @@ test("a cover is independent of the protected portrait and only finished manuscr
   }
 });
 
+test("Christof has two disclosure boundaries and both visits exist at the level where they appear", () => {
+  const card = portraitIndex(film).find(item => item.person === "christof")!;
+  const article = getFilmPackageBySlug(film)!.article!;
+  const source = article.sections.find(s => s.blocks.some(b => b.id === card.anchor));
+  assert.equal(source?.spoilerLevel, "ENDING");
+  assert.equal(portraitReading(draft, card.person, "FULL"), undefined);
+  for (const level of SPOILER_LEVELS) {
+    const item = portraitReading(film, card.person, level)!;
+    const cast = projectPeople(film, level, false)!;
+    const middle = canRevealSpoiler(level, "MAJOR");
+    const final = canRevealSpoiler(level, "ENDING");
+    assert.equal(item.chapters.length, final ? 6 : middle ? 3 : 1);
+    assert.equal(item.next?.level, final ? undefined : middle ? "ENDING" : "MAJOR");
+    assert.equal(!!item.warning, !final);
+    if (!final) assert.doesNotMatch(JSON.stringify(item), /truman-ev-storm|Утро посреди ночи/);
+    const visits = item.chapters.flatMap(ch => ch.paragraphs.flatMap(b =>
+      typeof b === "object" && "meeting" in b ? [b] : []));
+    assert.deepEqual(visits.map(v => v.key ?? "friend"), final ? ["friend", "power"] : middle ? ["friend"] : []);
+    for (const v of visits) {
+      const frame = cast.encounters.find(m => m.key === (v.key ?? "friend"));
+      assert(frame);
+      if (v.key === "power") assert.equal(frame.sides[v.side - 1].id, card.character);
+      else assert(cast.moments?.[v.meeting]);
+    }
+    if (final) {
+      assert.equal(cast.people.find(c => c.id === card.character)?.essay, "/films/" + film + "/heroes/christof");
+      assert.equal(project(level).stops[6].cues[0].conversation?.label, card.name);
+    }
+  }
+});
+
 test("a complete portrait can end with the author’s reading without a personal question or passage", () => {
   const { title, moment, reading, caution, evidence, other } = projectPeople(film, "FULL", false)!.people[0].portrait!;
   const note: Portrait = { title, moment, reading, caution, evidence, other };

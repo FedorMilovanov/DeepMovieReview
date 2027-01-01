@@ -21,20 +21,26 @@ export function CharacterGallery({ slug, level, embedded = false }: {
     const faces = used.has(views[0].figure) ? [views[1], views[0]] : views;
     used.add(faces[0].figure);
     const long = essays.find(item => item.character === id);
+    const caption = (
+      <span>
+        <strong>{name}</strong>
+        {question}
+        <small>Два взгляда <span aria-hidden="true">↗</span></small>
+      </span>
+    );
     return [
       <div className="castEntry" key={id}>
-        <a className="castVisit" href={"/" + studyHash({ slug, person: id })} data-cinema="">
+        <a className="castVisit castRow" href={"/" + studyHash({ slug, person: id })} data-cinema="">
           <span className="castMedal" aria-hidden="true">
             {faces.map((v, i) => <ProfilePrint key={v.figure} shape={v.figure} second={i === 1} />)}
           </span>
-          <span>
-            <strong>{name}</strong>
-            {question}
-            <small>Два взгляда <span aria-hidden="true">↗</span></small>
-          </span>
+          {caption}
         </a>
         <details className="castText">
-          <summary>{name} · {question}</summary>
+          <summary className="castRow">
+            <span className="castToggle" aria-hidden="true" />
+            {caption}
+          </summary>
           <p>{portrait.moment}</p>
           {views.map(v => <p key={v.figure}><b>{v.label}.</b> {v.reading}</p>)}
           <p>{portrait.reading}</p>

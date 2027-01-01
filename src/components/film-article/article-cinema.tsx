@@ -23,6 +23,9 @@ function destination(link: HTMLAnchorElement, book: Publication, level: SpoilerL
   const study = parseStudyHash(link.hash);
   if (!study || study.slug !== book.slug) return null;
   if ("person" in study && level === "FULL") return { person: study.person };
+  if ("key" in study && study.key === "power" && study.moment === 0 && canRevealSpoiler(level, "ENDING")) {
+    return { meeting: study.key, moment: study.moment, side: study.side };
+  }
   if ("key" in study && study.key === "friend" && canRevealSpoiler(level, "MAJOR")) {
     return { meeting: study.key, moment: study.moment, side: study.side, backstage: study.backstage };
   }

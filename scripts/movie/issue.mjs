@@ -53,6 +53,35 @@ try {
   await plain.close();
   console.log("OK · six readings without JavaScript");
 
+  // Pause scripts after HTML has arrived. A visitor may already be reading
+  // a native disclosure when the dialog enhancer becomes available.
+  for (const width of [320, 390, 1280]) {
+    const slow = await browser.newPage({ viewport: { width, height: 820 }, reducedMotion: "reduce" });
+    slow.setDefaultTimeout(12000);
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    await slow.route(/\.js(\?|$)/, async route => { await pending; await route.continue(); });
+    try {
+      await slow.goto(index + full, { waitUntil: "commit" });
+      const first = slow.locator(".castText").first();
+      await first.locator("summary").waitFor();
+      await slow.evaluate(() => document.fonts.ready);
+      if (width === 390) await first.locator("summary").click();
+      const positions = () => slow.locator(".castEssay").evaluateAll(links =>
+        links.map(a => [a.offsetLeft, a.offsetTop]));
+      const initial = await positions();
+      release();
+      await slow.locator(".castVisit[aria-haspopup]").last().waitFor();
+      assert.deepEqual(await positions(), initial, "Essay links moved during hydration at " + width);
+      if (width === 390) assert(await first.locator("p").first().isVisible());
+    } finally {
+      release();
+      await slow.close();
+    }
+  }
+  console.log("OK · stable essay links and native disclosure during delayed startup");
+
+
   for (const [width, height] of [[390, 844], [1280, 800], [320, 568]]) {
     const p = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
     const q = s => p.locator(s);
@@ -91,7 +120,7 @@ try {
     await visits.first().waitFor();
     await check();
     assert.equal(await visits.count(), 6);
-    assert.equal(await q(".castEssay").count(), 1);
+    assert.equal(await q(".castEssay").count(), 2);
     for (const visit of await visits.all()) {
       const name = await visit.locator("strong").innerText();
       await visit.click();
@@ -105,13 +134,17 @@ try {
     }
     for (const url of [index, film]) {
       if (url === film) await p.goto(url + full);
-      await q(".castEssay").click();
-      await q("#tomorrow").waitFor();
-      await q("article nav a").first().click();
-      await p.waitForURL(url + full);
-      await p.waitForFunction(() => document.activeElement.id === "portraits-title");
-      const box = await q("#portraits-title").boundingBox();
-      assert(box.y >= (await q(".siteHeader").boundingBox()).height - 1 && box.y < height);
+      for (const [person, end] of [["marlon", "tomorrow"], ["christof", "return"]]) {
+        await visits.first().waitFor();
+        await q(`.castEssay[href*="/heroes/${person}?"]`).click();
+        await p.waitForURL(u => u.pathname.endsWith("/heroes/" + person) && u.searchParams.get("spoilers") === "full");
+        await q("#" + end).waitFor();
+        await q("article nav a").first().click();
+        await p.waitForURL(url + full);
+        await p.waitForFunction(() => document.activeElement.id === "portraits-title");
+        const box = await q("#portraits-title").boundingBox();
+        assert(box.y >= (await q(".siteHeader").boundingBox()).height - 1 && box.y < height);
+      }
     }
     assert.deepEqual(errors, []);
     console.log("OK ·", width, "six portraits, turns, focus and both returns");

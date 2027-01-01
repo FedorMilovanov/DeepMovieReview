@@ -7,14 +7,38 @@
   padding: clamp(2rem, 5vw, 5rem) 0;
 }
 .essay { padding-top: 1.1rem; }
+.shelf { scroll-margin-block-start: 0; }
 .shelf:focus { outline: none; }
 .shelf[data-index="true"] { padding-block: clamp(1.5rem, 3vw, 3rem); }
 .routes { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
-@media (min-width: 761px) {
-  .shelf[data-index="true"] .art { width: 41%; }
-  .shelf[data-index="true"] .copy { width: 54%; }
-  .shelf[data-index="true"] .copy strong { font-size: clamp(3rem, 5vw, 5rem); }
+.covers {
+  width: var(--measure);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: clamp(1.3rem, 3vw, 3rem);
 }
+.covers .feature {
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+.covers .art { width: 100%; aspect-ratio: 1.94; }
+.covers .art img { display: block; height: 100%; object-position: 50% 20%; }
+.covers .art::after { background: linear-gradient(transparent 68%, #101f21); }
+.covers .copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  margin: -4% 0 0;
+  padding: 0 6% 1.3rem;
+}
+.covers .copy strong { font-size: clamp(2.65rem, 4vw, 4.3rem); }
+.covers .copy p { font-size: clamp(1.35rem, 1.86vw, 2rem); margin-block: .8rem 1rem; }
+.covers .copy > span { margin-top: auto; }
+.covers .feature:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 .bar, .feature {
   width: var(--measure);
   margin-inline: auto;

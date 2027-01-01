@@ -1,17 +1,23 @@
 import { getFilmPackageBySlug } from "@/data/film-registry";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import { SCREENING_SLUG } from "@/lib/movie-path";
+import { christof } from "./christof";
 import { hasScreening } from "./project";
+
+type Visit = { label: string } & (
+  | { key?: "friend"; meeting: 0 | 1 | 2; side?: 0 | 1 | 2 }
+  | { key: "power"; meeting: 0; side: 0 | 1 | 2 }
+);
 
 type Chapter = {
   id: string;
   heading: string;
   level: SpoilerLevel;
   evidence: string[];
-  paragraphs: (string | { meeting: number; label: string } | { text: string; reference: string } | { pull: string })[];
+  paragraphs: (string | Visit | { text: string; reference: string } | { pull: string })[];
 };
 
-type LongPortrait = {
+export type LongPortrait = {
   slug: string;
   person: string;
   character: string;
@@ -21,6 +27,8 @@ type LongPortrait = {
   title: string;
   lead: string;
   anchor: string;
+  returnLabel: string;
+  warnings: Partial<Record<SpoilerLevel, string>>;
   chapters: Chapter[];
 };
 
@@ -31,6 +39,8 @@ const published: LongPortrait[] = [{
   person: "marlon",
   character: "truman-ch-marlon",
   name: "Марлон",
+  returnLabel: "К абзацу о дружбе",
+  warnings: { MAJOR: "Дальше — два разговора на мосту и важный поворот сюжета. Финал останется за кадром." },
   illustration: "illu-truman-caric-friend",
   question: "К кому идти, если сомневаешься даже в лучшем друге?",
   title: "Одолжи мне своё доброе имя",
@@ -105,7 +115,7 @@ const published: LongPortrait[] = [{
       ],
     },
   ],
-}];
+}, christof];
 
 function available(slug: string) {
   if (!hasScreening(slug)) return [];
@@ -136,5 +146,8 @@ export function portraitReading(slug: string, person: string, level: SpoilerLeve
   }
   const following = item.chapters[chapters.length];
   const next = following && { id: following.id, level: following.level };
-  return { ...item, chapters, next };
+  const { warnings, ...portrait } = item;
+  const warning = following && warnings[following.level];
+  if (next && !warning) throw Error("Missing portrait warning for " + person);
+  return { ...portrait, chapters, next, warning };
 }

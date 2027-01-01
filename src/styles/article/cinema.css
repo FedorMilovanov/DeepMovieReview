@@ -90,15 +90,15 @@
   border-top:1px solid #efd39942;
   padding-block:clamp(1.25rem,2.4vw,2.3rem);
 }
-.castVisit {
+.castRow {
   display:flex; gap:var(--gap); align-items:center;
   font:400 1rem/1.48 var(--font-body);
 }
-.castVisit > span:last-child { color:#dad9d7; }
-.castVisit small {
+.castRow > span:last-child { color:#dad9d7; }
+.castRow small {
   display:block; margin-top:.7rem; color:#edce9c; font-size:.93rem;
 }
-.castVisit strong {
+.castRow strong {
   display:block; margin-bottom:.45rem; color:#fff9ed;
   font:500 clamp(1.7rem,2.45vw,2.55rem)/1.08 "Movie Garamond",Georgia,serif;
   letter-spacing:-.025em;
@@ -108,11 +108,24 @@
 .castMedal svg+svg { transform:scaleX(0); }
 .castVisit:is(:hover,:focus-visible) svg:first-child { transform:scaleX(0); }
 .castVisit:is(:hover,:focus-visible) svg+svg { transform:scaleX(1); }
-.castText summary { cursor:pointer; padding-block:.5rem; color:#f1d8ae; }
+/* Reserve the same space before the dialog is ready. A slow script must
+   neither move the essay link nor close a reading already opened by hand. */
+.castText summary { cursor:pointer; list-style:none; }
+.castText summary::-webkit-details-marker { display:none; }
+.castToggle {
+  display:grid; place-items:center; flex:none;
+  width:var(--medal); aspect-ratio:220/140; color:#edce9c;
+}
+.castToggle::before {
+  content:"+"; display:grid; place-items:center; width:2.5rem; aspect-ratio:1;
+  border:1px solid #efd39969; border-radius:50%; font-size:1.55rem;
+}
+.castText[open] .castToggle::before { content:"−"; }
 .castText p { margin-top:.75rem; }
-.castVisit[aria-haspopup]+.castText { display:none; }
+.castVisit[aria-haspopup]+.castText:not([open],:focus-within),
+.castVisit:has(+ .castText:is([open],:focus-within)) { display:none; }
 .castVisit:not([aria-haspopup]) { display:none; }
-.castVisit[aria-haspopup]~.castEssay { margin-left:calc(var(--medal) + var(--gap)); }
+.castEntry .castEssay { margin-left:calc(var(--medal) + var(--gap)); }
 .castEssay { font-size:.94rem; text-wrap:balance; }
 .castGallery a:not(.castVisit):is(:hover,:focus-visible),
 .castVisit:is(:hover,:focus-visible) small { text-decoration:underline; }
@@ -137,9 +150,9 @@
   .sceneInvitation img { width:100%;max-height:10.2rem;object-fit:contain; margin:0; }
   .sceneInvitationCopy strong { font-size:1.42rem; }
   .castEntry { --medal:clamp(4.5rem,22vw,6.6rem); --gap:.5rem; }
-  .castVisit { font-size:.97rem; }
-  .castVisit strong { font-size:1.7rem; }
-  .castVisit[aria-haspopup]~.castEssay { margin-left:0; margin-top:.6rem; }
+  .castRow { font-size:.97rem; }
+  .castRow strong { font-size:1.7rem; }
+  .castEntry .castEssay { margin-left:0; margin-top:.6rem; }
 }
 html:has(.cinemaVisit[open]) { overflow:hidden; }
 dialog.cinemaVisit {

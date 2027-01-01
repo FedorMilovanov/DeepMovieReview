@@ -43,7 +43,7 @@ export default async function PortraitPage({ params, searchParams }: Props) {
   const fromIndex = query.from === "index" && level === "FULL";
   const back = withSpoilerQuery(fromArticle ? film + "#" + item.anchor
     : fromCast || fromIndex ? (fromIndex ? index : film) + "#movie-portraits" : film, level);
-  const returnLabel = fromArticle ? "К абзацу о дружбе" : fromCast || fromIndex ? "К портретам" : undefined;
+  const returnLabel = fromArticle ? item.returnLabel : fromCast || fromIndex ? "К портретам" : undefined;
   const sections = item.chapters.map(({ id, heading }, i) => ({ id, heading, number: i + 1 }));
   return (
     <article className={`articleShell ${styles.essay}`}>
@@ -77,7 +77,9 @@ export default async function PortraitPage({ params, searchParams }: Props) {
                   {block.text} <ChapterLink reference={block.reference} />
                 </p>
               );
-              const href = "/" + studyHash({ slug, key: "friend", moment: block.meeting, side: 0 });
+              const href = "/" + studyHash({
+                slug, key: block.key ?? "friend", moment: block.meeting, side: block.side ?? 0,
+              });
               return (
                 <a className={styles.visit} key={anchor} id={anchor} href={href} data-cinema="">
                   <span>{block.label}</span><small>К сцене <span aria-hidden="true">↗</span></small>
@@ -89,14 +91,15 @@ export default async function PortraitPage({ params, searchParams }: Props) {
       ))}
       <footer className={styles.end} id="continue">
         {item.next && <>
-          <p>Дальше — два разговора на мосту и важный поворот сюжета. Финал останется за кадром.</p>
+          <p>{item.warning}</p>
           <a className={styles.next} href={withSpoilerQuery(index + "/" + person + "#" + item.next.id, item.next.level)}>
-            Продолжить со спойлерами →
+            {item.next.level === "ENDING" ? "Читать с финалом" : "Продолжить со спойлерами"} →
           </a>
         </>}
         <a href={back}>← {returnLabel ?? "К статье о фильме"}</a>
       </footer>
-      {!item.next && <ArticleCinema book={book} level={level} />}
+      {item.chapters.some(ch => ch.paragraphs.some(b => typeof b !== "string" && "meeting" in b)) &&
+        <ArticleCinema book={book} level={level} />}
     </article>
   );
 }

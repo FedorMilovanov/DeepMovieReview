@@ -51,7 +51,7 @@ try {
     assert.equal(p.url(), essay);
     await fit();
     await q("article nav a[href$='/heroes']").first().click();
-    await q("#heroes strong").click();
+    await q("#heroes a[href$='/heroes/marlon']").click();
     await q("#continue a").first().click();
     await q("#evening [aria-haspopup=dialog]").waitFor();
     await q(".readingOutlineTrigger").waitFor();

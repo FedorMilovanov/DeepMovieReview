@@ -33,20 +33,22 @@ export function PortraitFeature({ slug, index = false, level = "NONE" }: {
             <a href={withSpoilerQuery(`/films/${slug}`, level)}>Статья о фильме</a>
             <a href={`/films/${slug}/watch`}>Разбор по сценам</a>
           </nav>
-        ) : <a href={`/films/${slug}/heroes`}>К другим героям →</a>}
+        ) : <a href={`/films/${slug}/heroes`}>Указатель героев →</a>}
       </div>
-      {items.map(item => (
-        <a className={styles.feature} key={item.person}
-          href={withSpoilerQuery(`/films/${slug}/heroes/${item.person}`, level)}>
-          <Cover item={item} lazy={!index} />
-          <div className={styles.copy}>
-            <div className={styles.byline}>{publication().title} · Большой портрет</div>
-            <strong>{item.name}</strong>
-            <p>{index ? item.title : item.question}</p>
-            <span>Читать портрет <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-      ))}
+      <div className={styles.covers}>
+        {items.map(item => (
+          <a className={styles.feature} key={item.person}
+            href={withSpoilerQuery(`/films/${slug}/heroes/${item.person}`, level)}>
+            <Cover item={item} lazy={!index} />
+            <div className={styles.copy}>
+              <div className={styles.byline}>{publication().title} · Большой портрет</div>
+              <strong>{item.name}</strong>
+              <p>{index ? item.title : item.question}</p>
+              <span>Читать портрет <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
     </section>
   );
 }
