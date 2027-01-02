@@ -26,7 +26,7 @@ function destination(link: HTMLAnchorElement, book: Publication, level: SpoilerL
   if ("key" in study && study.key === "power" && study.moment === 0 && canRevealSpoiler(level, "ENDING")) {
     return { meeting: study.key, moment: study.moment, side: study.side };
   }
-  if ("key" in study && study.key === "friend" && canRevealSpoiler(level, "MAJOR")) {
+  if ("key" in study && (study.key === "friend" || (study.key === "kitchen" && study.moment === 0)) && canRevealSpoiler(level, "MAJOR")) {
     return { meeting: study.key, moment: study.moment, side: study.side, backstage: study.backstage };
   }
   return null;

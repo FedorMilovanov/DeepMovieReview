@@ -20,7 +20,7 @@ const draft = "the-fast-and-the-furious";
 
 test("a cover is independent of the protected portrait and only finished manuscripts have an address", () => {
   assert.deepEqual(portraitIndex(draft), []);
-  assert.equal(portraitReading(film, "meryl", "FULL"), undefined);
+  assert.equal(portraitReading(film, "sylvia", "FULL"), undefined);
   assert.equal(portraitReading(draft, "marlon", "FULL"), undefined);
   const card = portraitIndex(film).find(item => item.person === "marlon")!;
   assert.equal("chapters" in card, false);
@@ -596,4 +596,19 @@ test("the published portraits use reader prose and the draft includes the people
     assert.ok(garage.records[key].research && !garage.records[key].observation);
   }
   assert.equal(projectPeople(draft, "FULL", false), null);
+});
+
+test("Meryl's three kitchen moments unlock with the marriage section", () => {
+  const card = portraitIndex(film).find(p => p.person === "meryl")!;
+  const section = getFilmPackageBySlug(film)!.article!.sections.find(s => s.blocks.some(b => b.id === card.anchor));
+  assert.equal(section?.spoilerLevel, "MAJOR");
+  for (const level of SPOILER_LEVELS) {
+    const allowed = canRevealSpoiler(level, "MAJOR");
+    const reading = portraitReading(film, card.person, level)!;
+    assert.equal(reading.chapters.length, allowed ? 5 : 1);
+    assert.equal(reading.next?.level, allowed ? undefined : "MAJOR");
+    const scene = projectPeople(film, level, false)!.encounters.find(m => m.key === "kitchen");
+    assert.equal(scene?.traces?.length, allowed ? 3 : undefined);
+    if (allowed) assert.equal(project(level).stops[3].cues[0].conversation?.label, card.name);
+  }
 });

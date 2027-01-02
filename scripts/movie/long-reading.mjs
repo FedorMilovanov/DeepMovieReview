@@ -25,7 +25,7 @@ try {
   assert.equal(await plain.locator("article section").count(), 6);
   assert.equal(await plain.locator(".scriptureLink").getAttribute("href"), "https://bible.by/syn/56/4/");
   assert.doesNotMatch(await plain.locator("head").innerHTML(), spoiler);
-  for (const url of [index + "/meryl", index + "/constructor", essay.replace("the-truman-show", "the-fast-and-the-furious")]) {
+  for (const url of [index + "/sylvia", index + "/constructor", essay.replace("the-truman-show", "the-fast-and-the-furious")]) {
     const result = await plain.goto(url);
     assert(result.status() === 404 || /В этом кадре пусто/.test(await plain.locator("body").innerText()));
     assert.equal(await plain.locator("#childhood").count(), 0);

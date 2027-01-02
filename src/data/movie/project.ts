@@ -57,7 +57,7 @@ const conversations: Record<string, Conversation[]> = {
   method: ["morning", "morning", "morning"],
   machine: ["", "", "morning"],
   cast: ["album", "beach", "beach"],
-  bonds: ["kitchen", "kitchen", "kitchen"],
+  bonds: [{ key: "kitchen", label: "Мэрил", moment: 0 }, "kitchen", "kitchen"],
   props: ["kitchen", "album", ""],
   craft: ["morning", "", "power"],
   decision: [{ key: "power", label: "Кристоф", moment: 0 }, "power*", "power"],

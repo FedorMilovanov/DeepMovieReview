@@ -1,3 +1,4 @@
+import { meryl } from "./meryl";
 import { getFilmPackageBySlug } from "@/data/film-registry";
 import { canRevealSpoiler, type SpoilerLevel } from "@/lib/spoilers";
 import { SCREENING_SLUG } from "@/lib/movie-path";
@@ -6,7 +7,7 @@ import { hasScreening } from "./project";
 
 type Visit = { label: string } & (
   | { key?: "friend"; meeting: 0 | 1 | 2; side?: 0 | 1 | 2 }
-  | { key: "power"; meeting: 0; side: 0 | 1 | 2 }
+  | { key: "power" | "kitchen"; meeting: 0; side: 0 | 1 | 2 }
 );
 
 type Chapter = {
@@ -115,7 +116,7 @@ const published: LongPortrait[] = [{
       ],
     },
   ],
-}, christof];
+}, christof, meryl];
 
 function available(slug: string) {
   if (!hasScreening(slug)) return [];

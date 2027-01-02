@@ -120,7 +120,7 @@ try {
     await visits.first().waitFor();
     await check();
     assert.equal(await visits.count(), 6);
-    assert.equal(await q(".castEssay").count(), 2);
+    assert.equal(await q(".castEssay").count(), 3);
     for (const visit of await visits.all()) {
       const name = await visit.locator("strong").innerText();
       await visit.click();
@@ -134,7 +134,7 @@ try {
     }
     for (const url of [index, film]) {
       if (url === film) await p.goto(url + full);
-      for (const [person, end] of [["marlon", "tomorrow"], ["christof", "return"]]) {
+      for (const [person, end] of [["marlon", "tomorrow"], ["christof", "return"], ["meryl", "monitor"]]) {
         await visits.first().waitFor();
         await q(`.castEssay[href*="/heroes/${person}?"]`).click();
         await p.waitForURL(u => u.pathname.endsWith("/heroes/" + person) && u.searchParams.get("spoilers") === "full");
